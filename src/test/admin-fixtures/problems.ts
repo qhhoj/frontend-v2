@@ -5,9 +5,6 @@ import type {
 } from '../../api/types/problem-editing';
 import type { ProblemData, TestCase } from '../../api/types/problem-data';
 
-/** The same shape as mock-api's `ok`, without importing mock-api. */
-const ok = (data: unknown) => ({ body: { data } });
-
 export const LANG_CPP20 = '0192a000-0000-7000-8000-00000000c020';
 export const LANG_PY3 = '0192a000-0000-7000-8000-0000000000b3';
 export const TYPE_GRAPH = '0192a000-0000-7000-8000-0000000007a1';
@@ -113,18 +110,6 @@ export const editableProblem = (overrides: Partial<EditableProblem> = {}): Edita
   organizations: [],
   editor: problemEditor(),
   ...overrides,
-});
-
-export const problemEditorRoutes = (problem: EditableProblem = editableProblem()) => ({
-  [`GET /problems/${problem.code}`]: ok(problem),
-  'GET /problems/meta': ok(problemEditingMeta()),
-  // The setup checklist of a private problem reads its test data.
-  [`GET /problems/${problem.code}/data`]: ok(problemData()),
-  // The data tab's Polygon card asks for the link; most problems have none.
-  [`GET /problems/${problem.code}/polygon`]: {
-    status: 404,
-    body: { error: { code: 'polygon_not_linked', message: 'polygon_not_linked' } },
-  },
 });
 
 export const testCase = (overrides: Partial<TestCase>): TestCase => ({

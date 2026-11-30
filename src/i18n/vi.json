@@ -22,7 +22,6 @@
     "runningCount": "{count} đang thi",
     "me": "Tôi",
     "back": "Quay lại",
-    "breadcrumb": "Vị trí trang",
     "rail": "Thanh bên"
   },
   "pages": {
@@ -95,7 +94,6 @@
       "daysShort": "{days} ng"
     },
     "participants": "{count} thí sinh",
-    "virtualExtra": "+{count} ảo",
     "rated": "Tính rating",
     "private": "Riêng tư",
     "organizationPrivate": "Nội bộ",
@@ -395,9 +393,6 @@
       "eventsNote": "Chấm tròn trên thước là các lần nộp của bạn.",
       "freezeNote": "Vùng gạch chéo: bảng xếp hạng đóng băng từ {time}."
     }
-  },
-  "placeholder": {
-    "pending": "Màn hình này đang chờ mockup được duyệt."
   },
   "bit": {
     "accepted": "Bit đội vương miện",
@@ -1408,21 +1403,6 @@
       "filters": "Bộ lọc",
       "compare": "So sánh"
     },
-    "strip": {
-      "passed": "{passed}/{outOf} test đúng",
-      "passedBatch": "{passed}/{outOf} subtask đúng",
-      "more": "còn {count} test",
-      "grading": "đang chấm",
-      "failure": "{count} {code}",
-      "cell": "Test {number}: {verdict}",
-      "cellBatch": "Subtask {number}: {verdict}",
-      "pending": "chưa chấm",
-      "hint": "Dùng phím mũi tên để xem từng test"
-    },
-    "ring": {
-      "label": "Điểm {percent}%",
-      "grading": "Đã chấm {percent}% số điểm"
-    },
     "mineSummary": "Bài nộp của bạn · {count} bài",
     "selectRow": "Chọn bài nộp {id}"
   },
@@ -1485,13 +1465,9 @@
     "disqualified": "Bị loại",
     "refreshFailed": "Không cập nhật được bảng, đang thử lại.",
     "scrollHint": "Vuốt ngang để xem các bài →",
-    "tied": "đồng hạng",
-    "tiedAt": "Đồng hạng {rank}",
-    "moreTied": "+{count} nữa",
     "virtual": "ảo",
     "virtualLegend": "Hàng có chip “ảo” là lượt thi ảo; hàng không có chip là kết quả thật.",
     "myRow": "Về hàng của tôi · #{rank}",
-    "moreTiedLabel": "{count} thí sinh đồng hạng nữa, xem bảng",
     "awaitingPublish": {
       "title": "Kết quả cuối đang chờ ban tổ chức công bố",
       "body": "Ô “?n” là bài nộp trong {minutes} phút cuối. Bảng sẽ mở khi ban tổ chức bấm Công bố.",
@@ -1499,9 +1475,6 @@
       "button": "Công bố kết quả",
       "confirmTitle": "Công bố kết quả cuối?",
       "confirmBody": "Bảng mở băng cho mọi người và được tính lại; thí sinh thấy kết quả thật ngay."
-    },
-    "pinned": {
-      "label": "Hàng của bạn"
     }
   },
   "formats": {
@@ -1607,12 +1580,6 @@
       "explainMin": "Mỗi subtask lấy điểm test thấp nhất của nó. Tổng {parts} = {cases}, quy đổi {percent}% × {max} = {points} điểm.",
       "rounding": "Điểm từng test làm tròn 2 chữ số khi hiển thị; tổng dùng điểm gốc, làm tròn 1 chữ số."
     },
-    "summary": {
-      "tiles": "Từng test",
-      "allCorrect": "Tất cả {count} test đúng · lâu nhất {time} · {memory}",
-      "table": "Bảng {count} test (thời gian, bộ nhớ)",
-      "moreLosses": "+{count} test mất điểm khác · Bảng {total} test"
-    },
     "cases": {
       "title": "Từng test",
       "scrollRegion": "Từng test, cuộn ngang",
@@ -1707,9 +1674,6 @@
       "ofLimit": "{value} trên {limit}"
     }
   },
-  "states": {
-    "title": "Trạng thái"
-  },
   "pager": {
     "previous": "Trang trước",
     "next": "Trang sau",
@@ -1752,7 +1716,6 @@
   },
   "ratingChart": {
     "label": "Biểu đồ rating qua {count} kỳ thi, cao nhất {max}, hiện tại {current}",
-    "pointTitle": "{contest}: {rating}",
     "hiddenContest": "Kỳ thi bạn không được xem",
     "heatmapLabel": "Biểu đồ hoạt động nộp bài 53 tuần",
     "activityLine": "{count} bài nộp trong 53 tuần qua · múi giờ {zone}",
@@ -1777,10 +1740,6 @@
     "title": "Biểu đồ rating",
     "place": "hạng {rank}",
     "delta": "Δ gần nhất",
-    "current": "Hiện tại",
-    "max": "Cao nhất",
-    "contests": "Số kỳ thi",
-    "noDelta": "—",
     "tierShort": {
       "newbie": "N",
       "pupil": "P",
@@ -1800,7 +1759,6 @@
     "write": "Viết bài",
     "joined": "{name} · Tham gia {date}",
     "joinedDate": "Tham gia {date}",
-    "rating": "Rating",
     "solvedLead": "Đã giải",
     "ratingSummary": "Cao nhất {max} · thấp nhất {min} · {count} kỳ thi",
     "tabs": {
@@ -1825,8 +1783,6 @@
       "rating": "Rating",
       "delta": "Thay đổi"
     },
-    "rankLine": "Hạng {rank}",
-    "stats": "Thống kê",
     "ppRank": "Hạng PP",
     "ppRankHint": "trong người dùng hoạt động",
     "ratingRank": "Hạng rating",
@@ -1883,13 +1839,9 @@
     "open": "Mở tự do",
     "private": "Cần duyệt",
     "unlisted": "Ẩn",
-    "members": "{count} thành viên",
-    "pp": "{pp} PP",
-    "ppLong": "{pp} điểm PP",
     "founded": "Lập ngày {date}",
     "slotsUnlimited": "Còn chỗ: không giới hạn",
     "slotsLeft": "còn {free} chỗ trên {slots}",
-    "breadcrumb": "Đường dẫn",
     "tabsLabel": "Mục tổ chức",
     "tabs": {
       "about": "Tổng quan",
@@ -1911,7 +1863,6 @@
     "topMembers": "Thành viên nổi bật theo điểm PP",
     "allMembers": "Xem tất cả thành viên",
     "pager": "Trang tổ chức",
-    "empty": "Chưa có tổ chức nào.",
     "notFoundTitle": "Không tìm thấy tổ chức",
     "notFoundBody": "Đường dẫn không đúng hoặc tổ chức đã bị xóa.",
     "backToList": "Xem các tổ chức",
@@ -2004,15 +1955,9 @@
     "write": "Viết bài",
     "rss": "Nguồn RSS",
     "pinned": "Ghim",
-    "pinnedLabel": "Đã ghim",
     "comments": "{count} bình luận",
-    "readMore": "Đọc tiếp",
     "pager": "Trang bài viết",
     "empty": "Chưa có bài viết nào",
-    "noComments": "Chưa có bình luận nào.",
-    "newProblems": "Bài tập mới",
-    "topContributors": "Top đóng góp",
-    "toLeaderboard": "Bảng xếp hạng",
     "title": "Blog",
     "myDrafts": "Bài nháp của tôi",
     "drafts": {
@@ -2027,13 +1972,9 @@
     }
   },
   "blogPost": {
-    "breadcrumb": "Đường dẫn",
     "back": "Bảng tin",
     "pinned": "Ghim",
     "comments": "{count} bình luận",
-    "author": "Tác giả",
-    "viewProfile": "Xem hồ sơ",
-    "morePosts": "Bài viết khác",
     "notFoundTitle": "Không tìm thấy bài viết",
     "notFoundBody": "Bài viết không tồn tại hoặc chưa được công khai.",
     "backToBlog": "Về blog",
@@ -2052,7 +1993,6 @@
     "title": "Bình luận",
     "showMore": "Xem thêm",
     "showLess": "Thu gọn",
-    "sectionLabel": "Bình luận về trang này",
     "count": "{count} bình luận",
     "pageOf": "trang {page} / {last}",
     "timeOrder": "cũ nhất trước",
@@ -2225,13 +2165,6 @@
     "contributive": "Đóng góp tốt",
     "general": "Vấn đề chung",
     "unassigned": "Chưa phân công",
-    "columns": {
-      "title": "Tiêu đề",
-      "status": "Trạng thái",
-      "assignees": "Người xử lý",
-      "messages": "Tin nhắn",
-      "updated": "Cập nhật"
-    },
     "footer": "{total} phiếu · 50 phiếu mỗi trang",
     "pager": "Trang phiếu",
     "staffFilters": "Với quyền xử lý phiếu, lọc thêm theo người tạo và người xử lý (nhiều tên đăng nhập, cách nhau bởi dấu phẩy).",
@@ -2395,8 +2328,7 @@
     "pickTitle": "Chọn hai bài nộp để so sánh",
     "pickBody": "Mở một bài nộp rồi bấm “So sánh với bài khác”, hoặc chọn hai bài trong danh sách bài nộp.",
     "toList": "Đến danh sách bài nộp",
-    "forbiddenBodyOwn": "Bạn không có quyền xem mã nguồn của bài này (cạnh {side}). Bên {otherSide} {otherId} vẫn là của bạn.",
-    "title": "So sánh bài nộp"
+    "forbiddenBodyOwn": "Bạn không có quyền xem mã nguồn của bài này (cạnh {side}). Bên {otherSide} {otherId} vẫn là của bạn."
   },
   "lowPower": {
     "editorHint": "Tab: thụt lề · Shift+Tab: lùi lề · Esc rồi Tab: rời ô soạn mã",
@@ -2449,11 +2381,9 @@
     "limitTitle": "Hôm nay bạn đã tạo tối đa {limit} liên kết ngắn.",
     "limitBody": "Thử lại vào ngày mai, hoặc dùng liên kết đầy đủ. Liên kết đã tạo trước đó vẫn sao chép được.",
     "clipboardBlocked": "Trình duyệt chặn sao chép. Chọn và sao chép thủ công:",
-    "manualLabel": "Liên kết ngắn",
-    "title": "Liên kết ngắn"
+    "manualLabel": "Liên kết ngắn"
   },
   "flatpage": {
-    "breadcrumb": "Đường dẫn",
     "home": "Trang chủ",
     "signInTitle": "Đăng nhập để đọc trang này",
     "signInBody": "Trang này chỉ mở cho thành viên đã đăng nhập.",
@@ -2656,8 +2586,7 @@
     "unknownTitle": "Thẻ “{slug}” không tồn tại.",
     "unknownBody": "Địa chỉ có ?tag={slug} nhưng danh mục không có thẻ này. Đang hiện toàn bộ kỳ thi.",
     "emptyTitle": "Chưa có kỳ thi với thẻ “{name}”.",
-    "emptyHint": "Thử bỏ thẻ hoặc chọn thẻ khác.",
-    "title": "Thẻ kỳ thi"
+    "emptyHint": "Thử bỏ thẻ hoặc chọn thẻ khác."
   },
   "joinRules": {
     "dialogTitle": "Quy định kỳ thi",

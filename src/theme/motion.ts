@@ -20,10 +20,6 @@ export function durationMs(name: MotionDuration): number {
   return raw.endsWith('ms') ? value : value * 1000;
 }
 
-/** The easing curve token, for `Element.animate({ easing })`. */
-export const easing = (name: 'ease' | 'ease-exit' | 'ease-move' | 'ease-spring'): string =>
-  `var(--qh-${name})`;
-
 /**
  * Waits that are not motion: a script names the wait here and never writes the number. They are plain numbers, not CSS
  * variables, because reduced motion and low power must not shorten them.

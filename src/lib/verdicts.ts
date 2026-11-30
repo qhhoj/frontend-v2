@@ -85,7 +85,6 @@ export const VERDICT_TONE_VARS: Record<VerdictTone, string> = {
 };
 /** The solid verdict block of a submission row (each lane's label colour on its fill); pending keeps the soft tint. System outcomes (IE, AB) are the `sys` block. */
 export type BlockTone = VerdictTone | 'sys';
-const SYSTEM_CODES: readonly VerdictCode[] = ['IE', 'AB'];
 export const BLOCK_TONE_CLASSES: Record<BlockTone, string> = {
   ac: 'bg-verdict-ac-solid text-verdict-ac-on',
   /** The partial ink is dark on light themes and pale on dark ones, so the text takes the card colour to stay readable on both. */
@@ -97,8 +96,6 @@ export const BLOCK_TONE_CLASSES: Record<BlockTone, string> = {
   sys: 'bg-verdict-sys-solid text-verdict-sys-on',
   pending: VERDICT_TONE_CLASSES.pending,
 };
-export const blockToneOf = ({ code, tone }: Verdict): BlockTone =>
-  SYSTEM_CODES.includes(code) ? 'sys' : tone;
 export const VERDICT_CODES = Object.keys(VERDICT_TONES) as VerdictCode[];
 
 export const verdictOfCode = (code: VerdictCode): Verdict => ({

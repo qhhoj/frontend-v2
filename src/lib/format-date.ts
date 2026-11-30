@@ -120,22 +120,6 @@ export interface DayTile {
   year: string | null;
 }
 
-/** The day tile of an instant, in the viewer's zone; `now` is the current instant, default `Date.now()`. */
-export function formatDayTile(date: string, locale: Locale, now?: number): DayTile {
-  // One formatter for both parts: the combined pattern gives the short month its tile form (`thg 10`).
-  const parts = new Intl.DateTimeFormat(INTL_LOCALES[locale], {
-    day: 'numeric',
-    month: 'short',
-  }).formatToParts(new Date(date));
-  const valueOf = (type: 'day' | 'month') => parts.find((part) => part.type === type)?.value ?? '';
-  const { year } = wallClockIn(date);
-  return {
-    day: valueOf('day'),
-    month: valueOf('month'),
-    year: isCurrentYear(year, now) ? null : String(year),
-  };
-}
-
 /**
  * `Thứ Năm, 08/10/2026`: the weekday and the date. The contest hero is the only place that spells the weekday (it says which
  * day of the week a one-day contest falls on); every other date stays a plain preset.

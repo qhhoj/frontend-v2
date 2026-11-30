@@ -46,11 +46,6 @@ export function freezeStart(contest: FreezeTimes): number | null {
   return freezes ? Date.parse(contest.endTime) - contest.frozenLastMinutes * MINUTE_MS : null;
 }
 
-export function freezeFraction(contest: FreezeTimes): number | null {
-  const from = freezeStart(contest);
-  return from === null ? null : contestProgress(contest, from);
-}
-
 /** Backend `isFrozen`: it stays frozen after the end until the freeze is set to 0. */
 export function isFrozenAt(contest: FreezeTimes, now: number): boolean {
   const from = freezeStart(contest);

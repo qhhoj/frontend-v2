@@ -1,12 +1,6 @@
 import type { SubmissionListItem } from '@/api/types/submissions';
 import { FINISHED_STATUSES } from '@/api/types/submissions';
-import {
-  NO_VALUE,
-  formatCaseMemory,
-  formatCaseTime,
-  formatNumber,
-  scoreBelowFull,
-} from '@/lib/format';
+import { formatNumber, scoreBelowFull } from '@/lib/format';
 import type { Locale } from '@/i18n';
 import { ringFraction } from '@/lib/grading';
 import { submissionVerdictOf } from '@/lib/verdicts';
@@ -107,12 +101,6 @@ export function gradingProgress(row: SubmissionListItem): string {
     return `${tests.statuses.length + tests.more}/${tests.total}`;
   return row.caseTotal > 0 ? `${Math.round(ringFraction(row) * PERCENT)}%` : '';
 }
-
-/** "0.12s · 3.2 MB": only a finished row has numbers worth showing. */
-export const costText = (row: SubmissionListItem) =>
-  isFinished(row) && row.time !== null && row.memory !== null
-    ? `${formatCaseTime(row.time)} · ${formatCaseMemory(row.memory)}`
-    : NO_VALUE;
 
 /** The score cell of a list row: the score once judged; while grading how far it got; empty otherwise (the verdict mark names the state). */
 export function scoreCellText(

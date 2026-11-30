@@ -22,7 +22,6 @@
     "runningCount": "{count} running",
     "me": "Me",
     "back": "Back",
-    "breadcrumb": "Breadcrumb",
     "rail": "Sidebar"
   },
   "pages": {
@@ -95,7 +94,6 @@
       "daysShort": "{days}d"
     },
     "participants": "{count} contestant | {count} contestants",
-    "virtualExtra": "+{count} virtual",
     "rated": "Rated",
     "private": "Private",
     "organizationPrivate": "Organization only",
@@ -395,9 +393,6 @@
       "eventsNote": "The dots on the scale are your submissions.",
       "freezeNote": "Hatched zone: the scoreboard is frozen from {time}."
     }
-  },
-  "placeholder": {
-    "pending": "This screen is waiting for an approved mock-up."
   },
   "bit": {
     "accepted": "Bit wearing a crown",
@@ -1408,21 +1403,6 @@
       "filters": "Filters",
       "compare": "Compare"
     },
-    "strip": {
-      "passed": "{passed}/{outOf} tests passed",
-      "passedBatch": "{passed}/{outOf} subtasks passed",
-      "more": "{count} more tests",
-      "grading": "judging",
-      "failure": "{count} {code}",
-      "cell": "Test {number}: {verdict}",
-      "cellBatch": "Subtask {number}: {verdict}",
-      "pending": "not judged yet",
-      "hint": "Use the arrow keys to read each test"
-    },
-    "ring": {
-      "label": "Score {percent}%",
-      "grading": "{percent}% of the points judged"
-    },
     "mineSummary": "Your submissions · {count}",
     "selectRow": "Select submission {id}"
   },
@@ -1485,13 +1465,9 @@
     "disqualified": "Disqualified",
     "refreshFailed": "Could not refresh the board, retrying.",
     "scrollHint": "Swipe sideways to see the problems →",
-    "tied": "tied",
-    "tiedAt": "Tied for {rank}",
-    "moreTied": "+{count} more",
     "virtual": "virtual",
     "virtualLegend": "Rows marked “virtual” are virtual runs; rows without it are real results.",
     "myRow": "Go to my row · #{rank}",
-    "moreTiedLabel": "{count} more tied, see the board",
     "awaitingPublish": {
       "title": "Final results are waiting for the organisers",
       "body": "A “?n” cell is a submission from the last {minutes} minute. The board opens when the organisers publish it. | A “?n” cell is a submission from the last {minutes} minutes. The board opens when the organisers publish it.",
@@ -1499,9 +1475,6 @@
       "button": "Publish results",
       "confirmTitle": "Publish the final results?",
       "confirmBody": "The board unfreezes for everyone and is rescored; contestants see the real results at once."
-    },
-    "pinned": {
-      "label": "Your row"
     }
   },
   "formats": {
@@ -1607,12 +1580,6 @@
       "explainMin": "Each subtask scores its lowest test. Sum {parts} = {cases}, scaled {percent}% × {max} = {points} points.",
       "rounding": "Test points show 2 decimals; the total uses exact points rounded to 1 decimal."
     },
-    "summary": {
-      "tiles": "Each test",
-      "allCorrect": "All {count} tests correct · slowest {time} · {memory}",
-      "table": "Table of {count} tests (time, memory)",
-      "moreLosses": "+{count} more tests lost points · Table of {total} tests"
-    },
     "cases": {
       "title": "Tests",
       "scrollRegion": "Tests, scrolls sideways",
@@ -1707,9 +1674,6 @@
       "ofLimit": "{value} of {limit}"
     }
   },
-  "states": {
-    "title": "Status"
-  },
   "pager": {
     "previous": "Previous page",
     "next": "Next page",
@@ -1752,7 +1716,6 @@
   },
   "ratingChart": {
     "label": "Rating over {count} contests, highest {max}, now {current}",
-    "pointTitle": "{contest}: {rating}",
     "hiddenContest": "A contest you cannot see",
     "heatmapLabel": "Submission activity over 53 weeks",
     "activityLine": "{count} submissions in the last 53 weeks · time zone {zone}",
@@ -1777,10 +1740,6 @@
     "title": "Rating chart",
     "place": "rank {rank}",
     "delta": "Δ latest",
-    "current": "Current",
-    "max": "Highest",
-    "contests": "Contests",
-    "noDelta": "—",
     "tierShort": {
       "newbie": "N",
       "pupil": "P",
@@ -1800,7 +1759,6 @@
     "write": "Write a post",
     "joined": "{name} · Joined {date}",
     "joinedDate": "Joined {date}",
-    "rating": "Rating",
     "solvedLead": "Solved",
     "ratingSummary": "Highest {max} · lowest {min} · {count} contests",
     "tabs": {
@@ -1825,8 +1783,6 @@
       "rating": "Rating",
       "delta": "Change"
     },
-    "rankLine": "Rank {rank}",
-    "stats": "Statistics",
     "ppRank": "PP rank",
     "ppRankHint": "among active users",
     "ratingRank": "Rating rank",
@@ -1883,13 +1839,9 @@
     "open": "Open to join",
     "private": "Approval needed",
     "unlisted": "Hidden",
-    "members": "{count} members",
-    "pp": "{pp} PP",
-    "ppLong": "{pp} performance points",
     "founded": "Founded {date}",
     "slotsUnlimited": "Places: unlimited",
     "slotsLeft": "{free} of {slots} places left",
-    "breadcrumb": "Breadcrumb",
     "tabsLabel": "Organization sections",
     "tabs": {
       "about": "Overview",
@@ -1911,7 +1863,6 @@
     "topMembers": "Top members by performance points",
     "allMembers": "See all members",
     "pager": "Organization pages",
-    "empty": "No organizations yet.",
     "notFoundTitle": "Organization not found",
     "notFoundBody": "The link is wrong or the organization was removed.",
     "backToList": "See all organizations",
@@ -2004,15 +1955,9 @@
     "write": "Write a post",
     "rss": "RSS feed",
     "pinned": "Pinned",
-    "pinnedLabel": "Pinned",
     "comments": "{count} comments",
-    "readMore": "Read more",
     "pager": "Post pages",
     "empty": "No posts yet",
-    "noComments": "No comments yet.",
-    "newProblems": "New problems",
-    "topContributors": "Top contributors",
-    "toLeaderboard": "Leaderboard",
     "title": "Blog",
     "myDrafts": "My drafts",
     "drafts": {
@@ -2027,13 +1972,9 @@
     }
   },
   "blogPost": {
-    "breadcrumb": "Breadcrumb",
     "back": "News feed",
     "pinned": "Pinned",
     "comments": "{count} comments",
-    "author": "Author",
-    "viewProfile": "View profile",
-    "morePosts": "More posts",
     "notFoundTitle": "Post not found",
     "notFoundBody": "The post does not exist or is not public yet.",
     "backToBlog": "Back to the blog",
@@ -2052,7 +1993,6 @@
     "title": "Comments",
     "showMore": "Show more",
     "showLess": "Show less",
-    "sectionLabel": "Comments on this page",
     "count": "{count} comment | {count} comments",
     "pageOf": "page {page} / {last}",
     "timeOrder": "oldest first",
@@ -2225,13 +2165,6 @@
     "contributive": "Good contribution",
     "general": "General issue",
     "unassigned": "Unassigned",
-    "columns": {
-      "title": "Title",
-      "status": "Status",
-      "assignees": "Assignees",
-      "messages": "Messages",
-      "updated": "Updated"
-    },
     "footer": "{total} tickets · 50 per page",
     "pager": "Ticket pages",
     "staffFilters": "Staff: also filter by creator and assignee (several usernames, comma-separated).",
@@ -2395,8 +2328,7 @@
     "pickTitle": "Pick two submissions to compare",
     "pickBody": "Open a submission and press “Compare with another”, or tick two rows in the submission list.",
     "toList": "Go to submissions",
-    "forbiddenBodyOwn": "You may not see this source (the {side} side). The {otherSide} side, {otherId}, is still yours.",
-    "title": "Compare submissions"
+    "forbiddenBodyOwn": "You may not see this source (the {side} side). The {otherSide} side, {otherId}, is still yours."
   },
   "lowPower": {
     "editorHint": "Tab: indent · Shift+Tab: outdent · Esc then Tab: leave the editor",
@@ -2449,11 +2381,9 @@
     "limitTitle": "You have created the maximum of {limit} short links today.",
     "limitBody": "Try again tomorrow, or use the full link. Links you made earlier can still be copied.",
     "clipboardBlocked": "The browser blocked copying. Select and copy it yourself:",
-    "manualLabel": "Short link",
-    "title": "Short link"
+    "manualLabel": "Short link"
   },
   "flatpage": {
-    "breadcrumb": "Breadcrumb",
     "home": "Home",
     "signInTitle": "Sign in to read this page",
     "signInBody": "This page is for signed-in members.",
@@ -2656,8 +2586,7 @@
     "unknownTitle": "There is no tag “{slug}”.",
     "unknownBody": "The address has ?tag={slug} but the catalogue has no such tag. Showing every contest.",
     "emptyTitle": "No contest has the tag “{name}” yet.",
-    "emptyHint": "Try removing the tag or picking another one.",
-    "title": "Contest tags"
+    "emptyHint": "Try removing the tag or picking another one."
   },
   "joinRules": {
     "dialogTitle": "Contest rules",

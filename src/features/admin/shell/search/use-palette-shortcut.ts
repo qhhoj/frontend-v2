@@ -19,6 +19,3 @@ export function usePaletteShortcut(open: () => void) {
   onMounted(() => window.addEventListener('keydown', onKeydown));
   onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 }
-
-/** The hint on the search button, shared with the public rail. */
-export { shortcutHint } from '@/lib/shortcut-hint';

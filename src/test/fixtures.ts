@@ -1,35 +1,23 @@
 import type {
-  Announcement,
   ContestDetail,
   ContestListItem,
   ContestProblem,
-  ContestStats,
   ContestListViewer,
   ContestViewer,
-  ParticipationSummary,
   ProblemCell,
   ProblemViewerResult,
-  Ranking,
   RankingRow,
 } from '../api/types/contests';
-import type {
-  Language,
-  ProblemDetail,
-  ProblemEditorial,
-  ProblemListItem,
-  ProblemMeta,
-} from '../api/types/problems';
+import type { Language, ProblemDetail, ProblemMeta } from '../api/types/problems';
 import type {
   SubmissionCase,
   SubmissionDetail,
   SubmissionListItem,
   SubmissionStats,
 } from '../api/types/submissions';
-import type { LeaderboardEntry, RatingHistoryEntry, UserPage } from '../api/types/users';
-import type { SecondFactorMethod, SessionResponse, SessionUser } from '../api/types/auth';
-import type { DataExportStatus } from '../api/types/account';
-import type { Profile, ProfileOrganization } from '../api/types/profile';
-import type { OrganizationListItem } from '../api/types/organizations';
+import type { RatingHistoryEntry, UserPage } from '../api/types/users';
+import type { SessionResponse, SessionUser } from '../api/types/auth';
+import type { Profile } from '../api/types/profile';
 
 export const sessionUser = (overrides: Partial<SessionUser> = {}): SessionUser => ({
   id: '0192a000-0000-7000-8000-000000000001',
@@ -62,13 +50,6 @@ export const sessionResponse = (overrides: Partial<SessionResponse> = {}): Sessi
   ...overrides,
 });
 
-/** A password-only session: no user yet, and the second factors the account can use (`[]` = disabled meanwhile). */
-export const partialSession = (
-  methods: SecondFactorMethod[] = ['totp', 'webauthn'],
-  username = 'user_01',
-): SessionResponse =>
-  sessionResponse({ user: null, twoFactorRequired: true, twoFactor: { username, methods } });
-
 /** `GET /auth/me` answers for a signed-in and a signed-out viewer. */
 export const signedIn = (overrides: Partial<SessionResponse> = {}) => ({
   body: { data: sessionResponse(overrides) },
@@ -88,29 +69,6 @@ export const profile = (overrides: Partial<Profile> = {}): Profile => ({
   appearance: null,
   bitRoam: { count: 1, on: false },
   organizations: [],
-  ...overrides,
-});
-
-export const profileOrganization = (
-  overrides: Partial<ProfileOrganization> = {},
-): ProfileOrganization => ({
-  id: '0192a000-0000-7000-8000-0000000001a1',
-  slug: 'lhp',
-  name: 'THPT Chuyên Lê Hồng Phong',
-  shortName: 'LHP',
-  isOpen: true,
-  isAdmin: false,
-  ...overrides,
-});
-
-export const dataExportStatus = (overrides: Partial<DataExportStatus> = {}): DataExportStatus => ({
-  state: 'none',
-  preparedAt: null,
-  readyAt: null,
-  expiresAt: null,
-  size: null,
-  nextPrepareAt: null,
-  canPrepare: true,
   ...overrides,
 });
 
@@ -260,46 +218,7 @@ export const contestItem = (overrides: Partial<ContestListItem> = {}): ContestLi
   ...overrides,
 });
 
-export const leaderboardEntry = (
-  rank: number,
-  username: string,
-  rating: number | null,
-): LeaderboardEntry => ({
-  rank,
-  id: `0192a000-0000-7000-8000-0000000001${String(rank).padStart(2, '0')}`,
-  username,
-  displayName: username,
-  points: 0,
-  performancePoints: 0,
-  problemCount: 0,
-  rating,
-  contributionPoints: 0,
-  displayRank: 'user',
-  organization: null,
-});
-
-export const problemItem = (overrides: Partial<ProblemListItem> = {}): ProblemListItem => ({
-  id: '0192a000-0000-7000-8000-0000000002a1',
-  code: 'lis',
-  name: 'Dãy con tăng dài nhất',
-  group: null,
-  authors: [],
-  types: [{ id: TYPE_DP_ID, name: 'dp', fullName: 'Quy hoạch động' }],
-  points: 1400,
-  partial: false,
-  userCount: 2011,
-  acRate: 55.2,
-  date: '2026-01-01T00:00:00Z',
-  isPublic: true,
-  isOrganizationPrivate: false,
-  hasPublicEditorial: false,
-  hasPdfStatement: false,
-  viewerStatus: null,
-  ...overrides,
-});
-
 export const RANKING_PROBLEM_IDS = ['prob-a', 'prob-b', 'prob-c'] as const;
-const [PROBLEM_A, PROBLEM_B, PROBLEM_C] = RANKING_PROBLEM_IDS;
 
 export const CONTEST_PROBLEM_IDS = RANKING_PROBLEM_IDS;
 const CONTEST_PROBLEM_NAMES = [
@@ -334,20 +253,6 @@ export const viewerResult = (
   isSolved: false,
   attempts: 0,
   hasPendingSubmission: false,
-  ...overrides,
-});
-
-export const participationSummary = (
-  overrides: Partial<ParticipationSummary> = {},
-): ParticipationSummary => ({
-  id: 'part-01',
-  virtual: 0,
-  isRegistered: false,
-  isDisqualified: false,
-  realStart: '2026-10-08T08:00:00Z',
-  endTime: '2026-10-08T11:24:37Z',
-  rulesAcceptedAt: null,
-  rulesAcceptedRevision: null,
   ...overrides,
 });
 
@@ -396,59 +301,6 @@ export const contestDetail = (overrides: Partial<ContestDetail> = {}): ContestDe
   ...overrides,
 });
 
-/** Ids grow with `index` like UUID v7, so a higher index is a newer announcement. */
-export const announcement = (
-  index: number,
-  overrides: Partial<Announcement> = {},
-): Announcement => ({
-  id: `0192a000-0000-7000-8000-0000000004${String(index).padStart(2, '0')}`,
-  title: `Thông báo ${index}`,
-  description: `Nội dung ${index}`,
-  descriptionHtml: `<p>Nội dung ${index}</p>`,
-  createdAt: `2026-10-08T0${Math.min(index, 9)}:00:00Z`,
-  ...overrides,
-});
-
-export const contestStats = (overrides: Partial<ContestStats> = {}): ContestStats => ({
-  problems: [
-    {
-      problemId: CONTEST_PROBLEM_IDS[0],
-      code: 'r42a',
-      name: 'Dãy số đẹp',
-      label: 'A',
-      results: { AC: 412, WA: 61, CE: 18, TLE: 9, ERR: 5, RJ: 0 },
-      total: 505,
-      acRate: 81.6,
-    },
-    {
-      problemId: CONTEST_PROBLEM_IDS[1],
-      code: 'r42b',
-      name: 'Trò chơi trên cây',
-      label: 'B',
-      results: { AC: 0, WA: 0, CE: 0, TLE: 0, ERR: 0, RJ: 0 },
-      total: 0,
-      acRate: 0,
-    },
-  ],
-  languages: [
-    {
-      languageId: '0192a000-0000-7000-8000-0000000000c1',
-      name: 'C++20',
-      languageKey: 'CPP20',
-      count: 1952,
-      acRate: 38.4,
-    },
-    {
-      languageId: '0192a000-0000-7000-8000-0000000000c2',
-      name: 'Python 3',
-      languageKey: 'PY3',
-      count: 402,
-      acRate: 21.9,
-    },
-  ],
-  ...overrides,
-});
-
 export const rankingRow = (
   rank: number,
   participationId: string,
@@ -472,57 +324,6 @@ export const rankingRow = (
   tiebreaker: 0,
   ratingChange: null,
   cells,
-});
-
-/** A frozen ICPC board: user_07 first-solved A, has B after one wrong try and C pending; user_01 is the viewer. */
-export const ranking = (overrides: Partial<Ranking> = {}): Ranking => ({
-  frozen: true,
-  problems: [
-    {
-      problemId: PROBLEM_A,
-      code: 'r42a',
-      label: 'A',
-      points: 1,
-      firstSolve: 'part-07',
-      acceptedCount: 4,
-    },
-    {
-      problemId: PROBLEM_B,
-      code: 'r42b',
-      label: 'B',
-      points: 1,
-      firstSolve: 'part-12',
-      acceptedCount: 2,
-    },
-    {
-      problemId: PROBLEM_C,
-      code: 'r42c',
-      label: 'C',
-      points: 1,
-      firstSolve: null,
-      acceptedCount: 0,
-    },
-  ],
-  rows: [
-    rankingRow(1, 'part-07', 'user_07', 2, 41, {
-      [PROBLEM_A]: { time: 540, points: 1, tries: 1 },
-      [PROBLEM_B]: { time: 1860, points: 1, tries: 2 },
-      [PROBLEM_C]: { time: null, points: 0, tries: 2, pending: true },
-    }),
-    rankingRow(2, 'part-12', 'user_12', 2, 55, {
-      [PROBLEM_A]: { time: 720, points: 1, tries: 1 },
-      [PROBLEM_B]: { time: 1320, points: 1, tries: 1 },
-      [PROBLEM_C]: { time: null, points: 0, tries: 4 },
-    }),
-    rankingRow(3, 'part-03', 'user_03', 1, 14, {
-      [PROBLEM_A]: { time: 840, points: 1, tries: 1 },
-    }),
-    rankingRow(4, 'part-01', 'user_01', 1, 18, {
-      [PROBLEM_A]: { time: 1080, points: 1, tries: 1 },
-      [PROBLEM_B]: { time: null, points: 0, tries: 2 },
-    }),
-  ],
-  ...overrides,
 });
 
 export const SCRATCH_ID = '0192a000-0000-7000-8000-0000000000f2';
@@ -590,16 +391,6 @@ export const problemDetail = (overrides: Partial<ProblemDetail> = {}): ProblemDe
   ...overrides,
 });
 
-export const problemEditorial = (overrides: Partial<ProblemEditorial> = {}): ProblemEditorial => ({
-  problem: { code: 'duongdi', name: 'Đường đi ngắn nhất' },
-  isPublic: true,
-  publishOn: '2026-09-30T00:00:00Z',
-  authors: [{ id: sessionUser().id, username: 'user_07', rating: null }],
-  contentHtml: '<p>Dùng Dijkstra.</p>',
-  canEdit: false,
-  ...overrides,
-});
-
 export const submissionCase = (overrides: Partial<SubmissionCase> = {}): SubmissionCase => ({
   position: 1,
   status: 'AC',
@@ -664,22 +455,6 @@ export const submissionStats = (overrides: Partial<SubmissionStats> = {}): Submi
   queueLength: 3,
   judgesOnline: 4,
   judgesTotal: 4,
-  ...overrides,
-});
-
-export const organizationItem = (
-  overrides: Partial<OrganizationListItem> = {},
-): OrganizationListItem => ({
-  id: '0192a000-0000-7000-8000-0000000000a1',
-  slug: 'thpt-a',
-  name: 'THPT A',
-  shortName: 'A',
-  isOpen: true,
-  isUnlisted: false,
-  memberCount: 120,
-  performancePoints: 4200,
-  slots: null,
-  problemCodePrefix: 'thpta_',
   ...overrides,
 });
 

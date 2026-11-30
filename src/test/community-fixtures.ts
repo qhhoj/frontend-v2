@@ -1,23 +1,12 @@
 import type { PostDetail, PostListItem } from '../api/types/blog';
-import type {
-  Comment,
-  CommentDetail,
-  CommentRevision,
-  CommentThreadPage,
-  RecentComment,
-} from '../api/types/comments';
-import type { Flatpage } from '../api/types/flatpages';
+import type { Comment, CommentThreadPage, RecentComment } from '../api/types/comments';
 import type { HomeResponse } from '../api/types/home';
 import type {
-  JoinRequest,
   OrganizationDetail,
   OrganizationListItem,
-  OrganizationMember,
   OrganizationSummary,
 } from '../api/types/organizations';
 import type {
-  CannedReply,
-  TicketDetail,
   TicketListItem,
   TicketMessage,
   TicketTimelineEntry,
@@ -73,36 +62,6 @@ export const organizationDetail = (
   },
   ...overrides,
 });
-export const member = (
-  rank: number,
-  username: string,
-  overrides: Partial<OrganizationMember> = {},
-): OrganizationMember => ({
-  rank,
-  id: communityId(400 + rank),
-  username,
-  displayName: username,
-  displayRank: 'user',
-  points: 4000 - rank,
-  performancePoints: 3000 - rank,
-  problemCount: 200 - rank,
-  rating: 1500,
-  ...overrides,
-});
-export const joinRequest = (overrides: Partial<JoinRequest> = {}): JoinRequest => ({
-  id: communityId(501),
-  organizationSlug: 'hcmus',
-  userId: communityId(903),
-  username: 'hieu_cpp',
-  state: 'P',
-  reason: 'Em muốn tham gia đội tuyển.',
-  createdAt: '2026-10-08T10:00:00Z',
-  decidedBy: null,
-  decidedByUsername: null,
-  decidedAt: null,
-  ...overrides,
-});
-
 export const postItem = (overrides: Partial<PostListItem> = {}): PostListItem => ({
   id: communityId(601),
   title: 'Hướng dẫn chi tiết: Quy hoạch động trên cây cho người mới',
@@ -164,25 +123,11 @@ export const commentThreadPage = (
   pagination: { page: 1, pageSize: 20, total: 1 },
   ...overrides,
 });
-export const commentDetail = (overrides: Partial<CommentDetail> = {}): CommentDetail => ({
-  ...comment(),
-  page: commentThreadPage().page,
-  hidden: false,
-  ...overrides,
-});
 export const recentComment = (overrides: Partial<RecentComment> = {}): RecentComment => ({
   ...comment(),
   page: { type: 'blog', key: communityId(601), title: 'Editorial QHH Round #11' },
   ...overrides,
 });
-export const commentRevision = (overrides: Partial<CommentRevision> = {}): CommentRevision => ({
-  at: '2026-10-08T14:02:00Z',
-  editor: VIEWER,
-  before: 'Bạn có thể giải thích vì sao phải lưu cả down và up?',
-  after: 'Bạn có thể giải thích vì sao phải lưu cả hai giá trị down và up không ạ?',
-  ...overrides,
-});
-
 export const ticketItem = (overrides: Partial<TicketListItem> = {}): TicketListItem => ({
   id: communityId(801),
   title: 'Test 17 của bài Trò chơi trên cây có vẻ sai',
@@ -217,19 +162,6 @@ export const messageEntry = (message: TicketMessage = ticketMessage()): TicketTi
   message,
   event: null,
 });
-/** The timeline follows `messages` unless a test gives its own. */
-export const ticketDetail = (overrides: Partial<TicketDetail> = {}): TicketDetail => {
-  const messages = overrides.messages ?? [ticketMessage()];
-  return {
-    ...ticketItem(),
-    notes: '',
-    messages,
-    timeline: messages.map(messageEntry),
-    can: { editNotes: false, markGood: false, assign: false, claim: false },
-    ...overrides,
-  };
-};
-
 export const timelineEvent = (
   overrides: Partial<TicketTimelineEvent> = {},
 ): TicketTimelineEvent => ({
@@ -240,23 +172,6 @@ export const timelineEvent = (
   at: '2026-10-08T14:22:00Z',
   ...overrides,
 });
-/** One event as a row of the thread's timeline. */
-export const eventEntry = (event: TicketTimelineEvent = timelineEvent()): TicketTimelineEntry => ({
-  kind: 'event',
-  at: event.at,
-  message: null,
-  event,
-});
-export const cannedReply = (overrides: Partial<CannedReply> = {}): CannedReply => ({
-  id: communityId(831),
-  title: 'Đã nhận phiếu',
-  body: 'Chào {tên}, cảm ơn bạn đã báo lỗi ở bài {bài}. Mình đang kiểm tra lại.',
-  order: 0,
-  createdAt: '2026-10-08T01:00:00Z',
-  updatedAt: '2026-10-08T01:00:00Z',
-  ...overrides,
-});
-
 export const homeResponse = (overrides: Partial<HomeResponse> = {}): HomeResponse => ({
   recentComments: [recentComment()],
   newProblems: [
@@ -285,14 +200,6 @@ export const homeResponse = (overrides: Partial<HomeResponse> = {}): HomeRespons
   counts: HOME_COUNTS,
   ...overrides,
 });
-export const flatpage = (overrides: Partial<Flatpage> = {}): Flatpage => ({
-  url: '/about/rules',
-  title: 'Quy tắc cộng đồng',
-  contentHtml: '<h2>1. Làm bài trung thực</h2><p>Không nộp lời giải chép.</p>',
-  registrationRequired: false,
-  ...overrides,
-});
-
 export const solved = (): SolvedResponse => ({
   groups: [
     {

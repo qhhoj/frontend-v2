@@ -6,7 +6,6 @@ import type { Schemas } from './schemas';
 export type TagProblemListItem = Schemas['TagProblemListItemResponse'];
 /** One tagged problem with who assigned each tag. */
 export type TagProblem = Schemas['TagProblemResponse'];
-export type TagGroup = Schemas['TagGroupResponse'];
 export type TagProblemQuery = QueryOf<'/tags'>;
 
 /** Public. Filter by `tag`, `search` (code or name) and `judges`. */

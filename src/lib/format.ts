@@ -68,15 +68,6 @@ export const greetingKey = (hour: number) =>
       ? 'home.greeting.afternoon'
       : 'home.greeting.evening';
 
-export const initials = (name: string) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => Array.from(word)[0] ?? '')
-    .join('')
-    .toLocaleUpperCase();
-
 /** Time, memory, limits and file sizes have one format site-wide; it lives in `measure.ts` and is imported from here. */
 export {
   formatCaseMemory,

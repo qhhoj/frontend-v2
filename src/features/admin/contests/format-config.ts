@@ -53,10 +53,3 @@ export function chooseFormat(
   form.formatName = name;
   form.formatConfig = { ...FORMAT_DEFAULTS[name] };
 }
-
-/** The formats the Basic view offers as cards; the others are picked in the Advanced view. */
-export const COMMON_FORMATS = [
-  'ioi',
-  'icpc',
-  'default',
-] as const satisfies readonly ContestFormatName[];
