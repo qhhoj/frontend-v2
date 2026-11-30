@@ -86,7 +86,7 @@ const ButtonContent = () => [props.loading ? spinner() : slots.icon?.(), slots.d
 const WithReason = (_props: object, { slots }: { slots: { default?: () => VNode[] } }) =>
   props.disabledReason === undefined
     ? slots.default?.()[0]
-    : h('span', { class: 'inline-flex items-center gap-2' }, [
+    : h('span', { class: 'inline-flex flex-wrap items-center gap-x-2 gap-y-1' }, [
         slots.default?.(),
         reason.value
           ? h('span', { id: reasonId, class: 'text-caption text-muted-foreground' }, reason.value)
