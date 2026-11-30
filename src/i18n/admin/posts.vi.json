@@ -8,6 +8,8 @@
     "scheduled": "Hẹn giờ",
     "note": "Nút ghim và bảng tin chỉ hiện với nhân viên có quyền tương ứng.",
     "organization": "Bài của tổ chức",
+    "other": "Danh sách khác",
+    "otherNone": "Không chọn",
     "any": "Mọi bài"
   },
   "table": {

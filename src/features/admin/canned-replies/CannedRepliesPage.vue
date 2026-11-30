@@ -8,6 +8,7 @@ import type { CannedReply } from '@/api/types/tickets';
 import { CANNED_REPLIES_MAX } from '@/api/types/tickets';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { useCannedRepliesQuery } from '@/features/tickets/tickets.queries';
+import AppButton from '@/components/ui/AppButton.vue';
 import AdminBit from '../shell/AdminBit.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import { isNotFound } from '../ui/admin-errors';
@@ -84,15 +85,15 @@ const tableRegion = () => document.getElementById('canned-replies-table');
 </script>
 
 <template>
-  <div data-testid="canned-replies" class="flex w-full flex-col gap-4">
+  <div data-testid="canned-replies" class="flex w-full flex-col gap-6">
     <AdminPageHeader
       :title="$t('admin.cannedReplies.title')"
       :lead="$t('admin.cannedReplies.lead')"
     >
       <template #actions>
-        <button type="button" :class="buttonClass('primary')" @click="openEditor(null)">
+        <AppButton tone="primary" @click="openEditor(null)">
           {{ $t('admin.cannedReplies.add') }}
-        </button>
+        </AppButton>
       </template>
     </AdminPageHeader>
     <AdminNotice v-if="refusalText" tone="danger" :title="refusalText" />
@@ -120,8 +121,8 @@ const tableRegion = () => document.getElementById('canned-replies-table');
         <span class="font-semibold break-words">{{ row.title }}</span>
       </template>
       <template #cell-body="{ row }">
-        <span class="line-clamp-2 max-w-2xl py-2 whitespace-pre-line text-muted-foreground">{{
-          row.body
+        <span class="block max-w-xl truncate text-muted-foreground" :title="row.body">{{
+          row.body.replace(/\s+/g, ' ')
         }}</span>
       </template>
       <template #actions="{ row }">

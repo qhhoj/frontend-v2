@@ -76,7 +76,7 @@ function onDrawerHidden() {
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
+  <div class="flex flex-col gap-6">
     <AdminPageHeader
       :title="$t('admin.shell.screens.integrations')"
       :lead="$t('admin.integrations.lead')"

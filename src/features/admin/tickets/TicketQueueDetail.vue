@@ -38,7 +38,7 @@ const { data: ticket, error, isPending, refetch } = useTicketQuery(props.ticketI
 const { isLive, announcement } = useTicketStream(props.ticketId);
 const { isPending: isSaving, failureKey, patch } = useTicketPatch(props.ticketId);
 const closeAfterReply = ref(false);
-/** Below `xl` the panel sits under the list: this takes the reader back to it. */
+/** Below `xl` the panel replaces the list: this takes the reader back to it. */
 const closePanel = () => router.replace({ query: { ...route.query, ticket: undefined } });
 
 const panel = useTemplateRef<ComponentPublicInstance>('panel');

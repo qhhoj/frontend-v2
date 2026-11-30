@@ -3173,6 +3173,7 @@
       "table": {
         "share": "Liên kết",
         "reason": "Lý do",
+        "status": "Trạng thái",
         "note": "Ghi chú",
         "reporter": "Người báo cáo",
         "createdAt": "Lúc báo cáo",

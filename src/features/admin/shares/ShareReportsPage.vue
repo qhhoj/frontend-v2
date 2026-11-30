@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { Check, Eye, X } from 'lucide-vue-next';
 import type { ShareReport, ShareReportOutcome, ShareReportQueue } from '@/api/types/shares';
+import type { ChipTone } from '@/components/ui/Chip.vue';
 import UserLink from '@/components/UserLink.vue';
 import { useSettleShareReports, useShareReportsQuery } from '@/features/shares/shares.queries';
 import { formatDate } from '@/lib/format-date';
@@ -14,6 +15,8 @@ import Chip from '@/components/ui/Chip.vue';
 import DataTable from '@/components/ui/DataTable.vue';
 import type { DataTableColumn } from '@/components/ui/DataTableColumns';
 import PageHeader from '@/components/ui/PageHeader.vue';
+import { navCrumbsOf } from '../shell/admin-nav';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
 import RowMenu from '@/components/ui/RowMenu.vue';
 import { useToast } from '@/components/ui/use-toast';
 import AdminFilterTabs from '../ui/AdminFilterTabs.vue';
@@ -24,6 +27,7 @@ import { adminRouteName } from '../admin-screens';
 const { t } = useI18n();
 const route = useRoute();
 const locale = useLocaleStore();
+const crumbs = computed(() => navCrumbsOf(route.path, t));
 const toast = useToast();
 const status = computed<ShareReportQueue>(() =>
   route.query.status === 'settled' ? 'settled' : 'open',
@@ -48,6 +52,7 @@ const tabs = computed<AdminFilterTab[]>(() => [
 const columns = computed<DataTableColumn[]>(() => [
   { key: 'share', label: t('share.reports.table.share'), priority: 'primary' },
   { key: 'reason', label: t('share.reports.table.reason') },
+  { key: 'status', label: t('share.reports.table.status'), priority: 'badge' },
   { key: 'note', label: t('share.reports.table.note'), cellClass: 'max-w-64 truncate' },
   { key: 'reporter', label: t('share.reports.table.reporter'), priority: 'meta' },
   { key: 'createdAt', label: t('share.reports.table.createdAt'), priority: 'meta' },
@@ -86,12 +91,25 @@ const menuItems = (report: ShareReport) => [
       ]
     : []),
 ];
+/** The reason sets the chip's weight: a leaked running-contest solution is the one that cannot wait. */
+const REASON_TONES: Record<string, ChipTone> = {
+  contest: 'danger',
+  abuse: 'warning',
+  spam: 'info',
+};
+const rowAttrs = (report: ShareReport) => ({
+  class: report.status === 'open' ? ROW_CUE_CLASSES.warning : undefined,
+});
 const codeOf = (report: ShareReport) => report.code;
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
-    <PageHeader :title="$t('admin.shell.screens.shareReports')" :lead="$t('share.reports.lead')" />
+  <div class="flex flex-col gap-6">
+    <PageHeader
+      :crumbs="crumbs"
+      :title="$t('admin.shell.screens.shareReports')"
+      :lead="$t('share.reports.lead')"
+    />
     <AdminFilterTabs :tabs="tabs" :current="status" :label="$t('share.reports.tabs.label')" />
     <DataTable
       data-testid="share-reports-table"
@@ -100,6 +118,7 @@ const codeOf = (report: ShareReport) => report.code;
       :rows="reports"
       :row-key="(report) => report.id"
       :row-label="(report) => codeOf(report) || report.id"
+      :row-attrs="rowAttrs"
       :label="$t('share.reports.table.caption')"
       :loading="isPending"
       :error="error"
@@ -119,8 +138,13 @@ const codeOf = (report: ShareReport) => report.code;
         </span>
       </template>
       <template #cell-reason="{ row }">
-        <Chip :tone="row.reason === 'contest' ? 'danger' : 'neutral'">
+        <Chip :tone="REASON_TONES[row.reason] ?? 'neutral'">
           {{ $t(`share.report.reason.${row.reason}`) }}
+        </Chip>
+      </template>
+      <template #cell-status="{ row }">
+        <Chip :tone="row.status === 'open' ? 'warning' : 'neutral'">
+          {{ $t(row.status === 'open' ? 'share.reports.tabs.open' : 'share.reports.tabs.settled') }}
         </Chip>
       </template>
       <template #cell-note="{ row }">{{ row.note || '—' }}</template>
