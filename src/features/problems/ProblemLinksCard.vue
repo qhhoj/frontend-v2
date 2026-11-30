@@ -90,7 +90,7 @@ const rows = computed<LinkRow[]>(() => [
 /** A hairline between rows, as on board C. */
 const DIVIDED = 'border-border not-first:border-t';
 const ROW =
-  'flex min-h-11 cursor-pointer items-center gap-3 rounded-row px-3 text-sm hover:bg-accent';
+  'flex min-h-10 touch:min-h-11 cursor-pointer items-center gap-3 rounded-row px-3 text-sm hover:bg-accent';
 </script>
 
 <template>

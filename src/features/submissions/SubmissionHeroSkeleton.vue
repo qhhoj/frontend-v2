@@ -19,7 +19,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
       </div>
       <SkeletonBlock data-skeleton-region="bit" class="ml-auto size-16 shrink-0 @2xl:size-24" />
       <div data-skeleton-region="actions" class="order-2 flex w-full gap-2 @xl:order-none">
-        <SkeletonBlock class="h-11 w-28 rounded-control" />
+        <SkeletonBlock class="h-(--qh-control) w-28 rounded-control" />
       </div>
     </div>
   </Card>

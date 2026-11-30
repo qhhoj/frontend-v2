@@ -66,7 +66,7 @@ const nameOf = (version: CommentVersion) =>
   <Modal v-model:visible="visible" size="lg">
     <template #header>
       <div class="flex flex-wrap items-baseline gap-2">
-        <h2 class="font-display text-subtitle leading-7 font-semibold">
+        <h2 class="text-subtitle leading-7 font-semibold">
           {{ $t('comments.revisions.title') }}
         </h2>
         <span v-if="versions.length" class="text-sm text-muted-foreground">

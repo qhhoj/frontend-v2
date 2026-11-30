@@ -47,7 +47,7 @@ const rowLabel = computed(() =>
     class="relative flex min-h-12 flex-col justify-center gap-0.5 overflow-hidden rounded-cell px-2.5 py-1.5 transition-opacity hover:opacity-90"
     :class="[BLOCK_TONE_CLASSES[blockToneOf(verdict)], compact ? 'w-24' : 'w-[7.875rem]']"
   >
-    <span class="font-display text-sm leading-[1.1] font-bold whitespace-nowrap">{{ label }}</span>
+    <span class="text-sm leading-[1.1] font-semibold whitespace-nowrap">{{ label }}</span>
     <span
       v-if="detail"
       class="truncate font-mono leading-tight"

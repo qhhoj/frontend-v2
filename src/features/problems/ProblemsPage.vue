@@ -120,7 +120,7 @@ const LEGEND_MARKS = [
       <p
         v-if="data"
         data-testid="problems-count"
-        class="min-h-11 content-center text-sm text-muted-foreground"
+        class="min-h-10 touch:min-h-11 content-center text-sm text-muted-foreground"
       >
         {{ countText }}
       </p>

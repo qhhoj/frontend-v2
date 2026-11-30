@@ -13,7 +13,7 @@ const session = useSessionStore();
     <Card padding="sm">
       <SkeletonBlock text class="mb-4 w-1/2 text-title" />
       <div class="flex flex-col gap-3">
-        <SkeletonBlock pill class="h-11 w-full" />
+        <SkeletonBlock pill class="h-(--qh-control) w-full" />
         <SkeletonBlock text class="w-3/4 text-meta" />
       </div>
     </Card>
