@@ -10,6 +10,17 @@ Owner asked 2026-11-30: more colour cues, a broken accent chooser, more kinds of
   drawer stagger, AnimatedNumber, SuccessCheck, ShimmerText, `t-stagger`, Card `interactive`, like pop, skeleton pulse.
 - `npm run check` and `vite build` pass on the merge (214 tests). Owner choice: ship the polish to staging first, in its own PR.
 
+## Status 2026-11-30 (later)
+
+- Polish: PR #560 merged to staging and deployed (2026-11-30).
+- Redesign: step 0 and pilots P1–P3 (9 pages) merged into `feat/page-redesign`; check and build pass. Sheets in
+  `.batch/redesign/pilot-sheets/`. Waiting for the owner to approve or redirect the direction before the 15 groups.
+- Owner: admin-judgeNew becomes a drawer from the judges list (yes, 2026-11-30) — group K2.
+- Redesign: spec at `.batch/redesign/SPEC.md` (untracked; 119 states mapped, 11 archetypes, 15 groups), agent brief
+  `.batch/redesign/BRIEF.md`. Branch `feat/page-redesign` (from the polish branch). Step 0 (SplitLayout, PageSection,
+  width tokens, StatGrid animated) running → `redesign/step0`. Then pilot P1–P3 (9 pages), owner review, then groups.
+- Open for the owner: admin-judgeNew as a drawer from the judges list (spec proposal, behaviour change).
+
 ## Next: redesign each page (owner choice 2026-11-30)
 
 - Scope: layout and hierarchy inside the current shadcn look and accent (no new visual direction). Use the new colour cues and
