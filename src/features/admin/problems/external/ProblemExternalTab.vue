@@ -8,6 +8,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import type { EditableProblem, ProblemEditingMeta } from '@/api/types/problem-editing';
 import AdminField from '../../ui/AdminField.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import AdminSwitch from '../../ui/AdminSwitch.vue';
 import { failureTextOf } from '../../ui/admin-errors';
 import { BUTTON, INPUT } from '../../ui/controls';
@@ -79,11 +80,7 @@ async function confirmRemove() {
             {{ $t('admin.externalJudge.verify.title', { title: form.title }) }}
           </p>
         </div>
-        <AdminStatus
-          v-if="verify.failure.value"
-          kind="refused"
-          :text="failureTextOf(verify.failure.value)"
-        />
+        <AdminRefusal :failure="verify.failure.value" />
         <ExternalLanguageTable
           v-if="remoteLanguages.length > 0"
           v-model="mapping"
@@ -139,11 +136,7 @@ async function confirmRemove() {
     @confirm="confirmRemove"
   >
     <template #error>
-      <AdminStatus
-        v-if="remove.failure.value"
-        kind="refused"
-        :text="failureTextOf(remove.failure.value)"
-      />
+      <AdminRefusal :failure="remove.failure.value" />
     </template>
   </ConfirmDialog>
 </template>

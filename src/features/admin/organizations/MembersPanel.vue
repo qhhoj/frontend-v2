@@ -13,9 +13,8 @@ import { pageFromQuery } from '@/lib/paging';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import AdminChip from '../ui/AdminChip.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import AdminUserLabel from '../ui/AdminUserLabel.vue';
-import { failureTextOf } from '../ui/admin-errors';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
@@ -258,11 +257,7 @@ async function confirmKick() {
       @confirm="confirmKick"
     >
       <template #error>
-        <AdminStatus
-          v-if="kick.failure.value"
-          kind="refused"
-          :text="failureTextOf(kick.failure.value)"
-        />
+        <AdminRefusal :failure="kick.failure.value" />
       </template>
     </ConfirmDialog>
     <ConfirmDialog
@@ -275,11 +270,7 @@ async function confirmKick() {
       @confirm="confirmRole"
     >
       <template #error>
-        <AdminStatus
-          v-if="role.write.failure.value"
-          kind="refused"
-          :text="failureTextOf(role.write.failure.value)"
-        />
+        <AdminRefusal :failure="role.write.failure.value" />
       </template>
     </ConfirmDialog>
   </section>

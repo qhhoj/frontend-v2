@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/vue-query';
+import { useViewerKeyed } from '@/features/contests/use-viewer-keyed';
 import { computed, toValue } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
 import { fetchComposeOptions, fetchMyDrafts, fetchPost, fetchPosts } from '@/api/blog.api';
@@ -7,11 +8,9 @@ import { ANONYMOUS_VIEWER, useViewerId } from '@/stores/use-viewer-id';
 import { keepPreviousForSameViewer } from '@/features/contests/keep-previous-for-viewer';
 
 export const usePostsQuery = (feed: MaybeRefOrGetter<PostFeed>, page: MaybeRefOrGetter<number>) => {
-  const viewer = useViewerId();
   return useQuery({
-    queryKey: computed(() => ['posts', 'list', toValue(feed), toValue(page), viewer.value]),
+    ...useViewerKeyed(() => ['posts', 'list', toValue(feed), toValue(page)]),
     queryFn: () => fetchPosts(toValue(feed), toValue(page)),
-    placeholderData: computed(() => keepPreviousForSameViewer(4, viewer.value)),
   });
 };
 

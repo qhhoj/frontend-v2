@@ -7,6 +7,9 @@ coverage/
 docs/superpowers/
 .superpowers/
 
+# generated from the committed openapi.json by `npm run api:types`
+src/api/generated/schema.d.ts
+
 # per-checkout TypeScript build info (worktrees share node_modules)
 .tsbuild/
 

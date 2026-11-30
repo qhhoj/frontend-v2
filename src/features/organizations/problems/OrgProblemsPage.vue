@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Plus, Tags } from 'lucide-vue-next';
+import { openWhileSet } from '@/lib/open-while-set';
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { OrganizationProblem } from '@/api/types/organization-problems';
@@ -72,12 +73,7 @@ function runTagBulk(command: BulkCommand) {
   bulk.run(command);
 }
 const editing = ref<OrganizationProblem | null>(null);
-const isTagsOpen = computed({
-  get: () => editing.value !== null,
-  set: (isOpen: boolean) => {
-    if (!isOpen) editing.value = null;
-  },
-});
+const isTagsOpen = openWhileSet(editing);
 const tagsFailure = computed(() =>
   actions.tagsMutation.error.value ? orgFailureText(actions.tagsMutation.error.value) : '',
 );

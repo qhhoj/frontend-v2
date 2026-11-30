@@ -6,7 +6,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../ui/AdminField.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
-import { failureTextOf } from '../ui/admin-errors';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { INPUT } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
@@ -90,11 +90,7 @@ function submit() {
     </AdminField>
     <template #error>
       <AdminStatus v-if="loadError" kind="refused" :text="loadError" />
-      <AdminStatus
-        v-if="save.failure.value"
-        kind="refused"
-        :text="failureTextOf(save.failure.value)"
-      />
+      <AdminRefusal :failure="save.failure.value" />
     </template>
   </ConfirmDialog>
 </template>

@@ -6,8 +6,7 @@ import { activityExportUrl, deleteAnonymousActivity } from '@/api/activity-admin
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
-import { failureTextOf } from '../ui/admin-errors';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { buttonClass } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
@@ -105,11 +104,7 @@ const MENU_ITEM =
       @confirm="anonymousRemoval.run()"
     >
       <template #error>
-        <AdminStatus
-          v-if="anonymousRemoval.failure.value"
-          kind="refused"
-          :text="failureTextOf(anonymousRemoval.failure.value)"
-        />
+        <AdminRefusal :failure="anonymousRemoval.failure.value" />
       </template>
     </ConfirmDialog>
   </div>

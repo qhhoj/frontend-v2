@@ -8,8 +8,7 @@ import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import { translate } from '@/i18n';
-import AdminStatus from '../ui/AdminStatus.vue';
-import { failureTextOf } from '../ui/admin-errors';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { buttonClass } from '../ui/controls';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import { seatsText } from './org-seats';
@@ -109,10 +108,6 @@ const recalculation = useOrganizationWrite<string, void>({
         {{ $t('common.rescore') }}
       </button>
     </div>
-    <AdminStatus
-      v-if="recalculation.failure.value"
-      kind="refused"
-      :text="failureTextOf(recalculation.failure.value)"
-    />
+    <AdminRefusal :failure="recalculation.failure.value" />
   </section>
 </template>

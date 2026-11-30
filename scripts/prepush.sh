@@ -5,6 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 base="$(git merge-base HEAD origin/main 2>/dev/null || true)"
+npm run api:types
 bash scripts/lint-changed.sh "$base" --fix
 node scripts/raw-elements.mjs --shrink
 bash scripts/lint-rules.sh

@@ -43,6 +43,26 @@ export const VERDICT_TONE_CLASSES: Record<VerdictTone, string> = {
   ce: 'bg-verdict-ce-bg text-verdict-ce',
   pending: 'bg-verdict-pending-bg text-verdict-pending',
 };
+/** The 3 px left edge of a submission row or card in its verdict's colour (the verdict badge in the row still names it). */
+export const VERDICT_EDGE_CLASSES: Record<VerdictTone, string> = {
+  ac: 'border-l-3 border-l-verdict-ac',
+  pc: 'border-l-3 border-l-verdict-partial',
+  wa: 'border-l-3 border-l-verdict-wa',
+  tle: 'border-l-3 border-l-verdict-tle',
+  rte: 'border-l-3 border-l-verdict-rte',
+  ce: 'border-l-3 border-l-verdict-ce',
+  pending: 'border-l-3 border-l-verdict-pending',
+};
+/** The same edge for a box that sets its own border at a breakpoint (`md:border`), which would otherwise override it. */
+export const VERDICT_EDGE_FORCED_CLASSES: Record<VerdictTone, string> = {
+  ac: 'border-l-3! border-l-verdict-ac!',
+  pc: 'border-l-3! border-l-verdict-partial!',
+  wa: 'border-l-3! border-l-verdict-wa!',
+  tle: 'border-l-3! border-l-verdict-tle!',
+  rte: 'border-l-3! border-l-verdict-rte!',
+  ce: 'border-l-3! border-l-verdict-ce!',
+  pending: 'border-l-3! border-l-verdict-pending!',
+};
 /** Custom properties of the verdict tones (tokens), for drawings that need a colour value (rings, strips). */
 export const VERDICT_TONE_VARS: Record<VerdictTone, string> = {
   ac: '--qh-verdict-ac',

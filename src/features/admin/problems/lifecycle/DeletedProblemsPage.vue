@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Trash2 } from 'lucide-vue-next';
+import { openWhileSet } from '@/lib/open-while-set';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -45,12 +46,7 @@ const graceText = (row: DeletedProblem) => {
 };
 
 const purging = ref<DeletedProblem | null>(null);
-const isPurgeOpen = computed({
-  get: () => purging.value !== null,
-  set: (isOpen: boolean) => {
-    if (!isOpen) purging.value = null;
-  },
-});
+const isPurgeOpen = openWhileSet(purging);
 const purgeFailure = computed(() =>
   purge.failure.value ? failureTextOf(purge.failure.value) : '',
 );
