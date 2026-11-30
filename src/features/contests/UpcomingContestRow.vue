@@ -42,7 +42,7 @@ const startsInText = computed(() =>
   >
     <span
       data-testid="day-chip"
-      class="flex size-16 shrink-0 flex-col items-center justify-center rounded-row bg-primary-soft text-primary-soft-foreground"
+      class="flex size-16 shrink-0 flex-col items-center justify-center rounded-row bg-info-bg text-info"
     >
       <span class="text-display leading-none font-bold">{{ dayTile.day }}</span>
       <span class="text-caption font-semibold">{{ dayTile.month }}</span>

@@ -130,3 +130,17 @@ export function countdownView(seconds: number): CountdownView {
   if (left < LONG_COUNTDOWN_SECONDS) return { kind: 'clock', text: formatDuration(left) };
   return { kind: 'words', ...daysHoursOf(left) };
 }
+
+const WARNING_SECONDS = 15 * 60;
+const URGENT_SECONDS = 5 * 60;
+/** Literal classes of the urgency of a running contest's time left: amber under 15 minutes, red under 5, plain otherwise. */
+export const COUNTDOWN_TONE_CLASSES = {
+  urgent: 'text-destructive',
+  soon: 'text-warning',
+  calm: '',
+} as const;
+/** How urgent the time left is (the digits stay: colour only adds to them). Not for a countdown to a start. */
+export function countdownUrgency(secondsLeft: number): keyof typeof COUNTDOWN_TONE_CLASSES {
+  if (secondsLeft < URGENT_SECONDS) return 'urgent';
+  return secondsLeft < WARNING_SECONDS ? 'soon' : 'calm';
+}

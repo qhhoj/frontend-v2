@@ -18,9 +18,18 @@ const props = defineProps<{
   detail?: string;
   to: RouteLocationRaw;
   needsAttention?: boolean;
+  tone?: 'destructive' | 'positive';
   /** The link line for a count above zero ("Xem 3 phiếu"); at zero, while loading or for a text value it reads "Mở danh sách". */
   linkText: string;
 }>();
+/** Amber needs attention, red is failing, green is healthy, none is idle (literal classes for Tailwind). */
+const TONES = {
+  warning: { edge: 'border-warning', icon: 'text-warning', value: 'text-warning' },
+  destructive: { edge: 'border-destructive', icon: 'text-destructive', value: 'text-destructive' },
+  positive: { edge: '', icon: 'text-positive', value: 'text-positive' },
+  none: { edge: '', icon: 'text-muted-foreground', value: '' },
+} as const;
+const look = computed(() => TONES[props.tone ?? (props.needsAttention ? 'warning' : 'none')]);
 const hasCount = computed(() => typeof props.value === 'number' && props.value > 0);
 </script>
 
@@ -31,7 +40,7 @@ const hasCount = computed(() => typeof props.value === 'number' && props.value >
       :class="[
         CARD,
         'flex h-full min-w-0 flex-col gap-1 p-4 wrap-anywhere hover:bg-accent',
-        needsAttention && 'border-verdict-tle',
+        look.edge,
       ]"
       :data-attention="needsAttention || undefined"
     >
@@ -39,14 +48,15 @@ const hasCount = computed(() => typeof props.value === 'number' && props.value >
         <component
           :is="icon"
           aria-hidden="true"
-          class="size-4 shrink-0 text-primary"
+          class="size-4 shrink-0"
+          :class="look.icon"
           :stroke-width="1.75"
         />{{ label }}
       </span>
       <span class="flex items-baseline gap-2">
         <span
           class="leading-9 font-semibold tabular-nums"
-          :class="needsAttention ? 'text-stat text-primary-text' : 'text-section'"
+          :class="[needsAttention ? 'text-stat' : 'text-section', look.value]"
         >
           {{ value ?? '…' }}
         </span>

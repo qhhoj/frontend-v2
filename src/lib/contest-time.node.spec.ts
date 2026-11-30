@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   contestProgress,
   countdownTarget,
+  countdownUrgency,
   countdownView,
   freezeStart,
   isFrozenAt,
@@ -105,5 +106,18 @@ describe('countdownView', () => {
       days: 13,
       hours: 21,
     });
+  });
+});
+
+describe('countdownUrgency', () => {
+  it('is amber under 15 minutes, red under 5 and calm above', () => {
+    expect([3600, 900, 899, 300, 299, 0].map(countdownUrgency)).toEqual([
+      'calm',
+      'calm',
+      'soon',
+      'soon',
+      'urgent',
+      'urgent',
+    ]);
   });
 });

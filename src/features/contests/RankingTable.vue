@@ -46,7 +46,7 @@ const RANK_STICKY = 'sticky left-0 z-10 bg-card';
 const NAME_STICKY = 'sticky left-20 z-10 bg-card';
 /** The viewer's row keeps its tint over the opaque sticky cells. */
 const stickyBackground = (row: RankingRow) =>
-  row.user.id === props.viewerId ? 'bg-linear-to-b from-accent to-accent' : '';
+  row.user.id === props.viewerId ? 'bg-linear-to-b from-primary-soft to-primary-soft' : '';
 const penalty = computed(() => isPenaltyFormat(props.context.formatName));
 const root = ref<HTMLElement | null>(null);
 const isMotionAllowed = useMotionAllowed();
@@ -168,7 +168,7 @@ const scoreHeaderKey = computed(() =>
             :key="row.participationId"
             :data-row-id="row.participationId"
             class="border-t border-border text-center"
-            :class="{ 'bg-accent': row.user.id === viewerId }"
+            :class="{ 'border-l-3 border-l-primary bg-primary-soft': row.user.id === viewerId }"
           >
             <td
               class="w-14 px-3 py-2.5 text-right"

@@ -11,7 +11,10 @@ import FactLine from '@/components/FactLine.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import DataTable from '@/components/ui/DataTable.vue';
 import type { DataTableColumn } from '@/components/ui/DataTableColumns';
+import Chip from '@/components/ui/Chip.vue';
 import { formatNumber, formatProblemPoints } from '@/lib/format';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
+import { tagToneOf } from '@/lib/tag-tone';
 import { COMPACT_LIST_BELOW_PX } from '@/lib/use-media-query';
 import { useLocaleStore } from '@/stores/locale.store';
 import ProblemStatusMark from './ProblemStatusMark.vue';
@@ -59,7 +62,7 @@ const columns = computed<DataTableColumn[]>(() => [
     key: 'types',
     label: t('problems.columns.types'),
     hideBelow: 'lg',
-    cellClass: 'w-64 max-w-64 truncate text-caption text-muted-foreground',
+    cellClass: 'w-64 max-w-64',
   },
   {
     key: 'points',
@@ -91,6 +94,22 @@ const namedTypes = (problem: ProblemListItem) =>
     .join(', ');
 /** The types column: a problem with no other type shows a dash. */
 const typesText = (problem: ProblemListItem) => namedTypes(problem) || '—';
+/** Solved and attempted rows carry a coloured edge and a faint tint; the status mark in the row says it in words. */
+const cueOf = (problem: ProblemListItem): string | undefined =>
+  problem.viewerStatus === 'solved'
+    ? ROW_CUE_CLASSES.positive
+    : problem.viewerStatus === 'attempted'
+      ? ROW_CUE_CLASSES.warning
+      : undefined;
+const rowAttrs = (problem: ProblemListItem) => ({
+  class: props.signedIn ? cueOf(problem) : undefined,
+});
+/** The named types as tag chips (two at most, then a count), each in its own stable tone. */
+const MAX_TYPE_CHIPS = 2;
+const typeList = (problem: ProblemListItem) =>
+  problem.types
+    .filter((type) => type.name !== UNCATEGORIZED_TYPE_NAME)
+    .map((type) => ({ id: type.id, label: problemTypeLabel(type), tone: tagToneOf(type.name) }));
 const pointsText = (problem: ProblemListItem) =>
   formatProblemPoints(problem.points, problem.partial, locale.locale);
 </script>
@@ -102,6 +121,7 @@ const pointsText = (problem: ProblemListItem) =>
     :row-key="(problem) => problem.id"
     :label="$t('problems.listName')"
     :row-to="(problem) => target(problem.code)"
+    :row-attrs="rowAttrs"
     :sort="sort ?? undefined"
     :loading="loading"
     :error="error"
@@ -132,7 +152,20 @@ const pointsText = (problem: ProblemListItem) =>
         <span v-if="namedTypes(row)" class="lg:hidden"> · {{ namedTypes(row) }}</span>
       </span>
     </template>
-    <template #cell-types="{ row }">{{ typesText(row) }}</template>
+    <template #cell-types="{ row }">
+      <span v-if="!typeList(row).length" class="text-muted-foreground">{{ typesText(row) }}</span>
+      <span v-else class="flex min-w-0 items-center gap-1">
+        <Chip
+          v-for="type in typeList(row).slice(0, MAX_TYPE_CHIPS)"
+          :key="type.id"
+          :tone="type.tone"
+          >{{ type.label }}</Chip
+        >
+        <Chip v-if="typeList(row).length > MAX_TYPE_CHIPS" class="shrink-0"
+          >+{{ typeList(row).length - MAX_TYPE_CHIPS }}</Chip
+        >
+      </span>
+    </template>
     <template #cell-points="{ row }">
       <span class="inline-flex items-center gap-2 font-medium">
         <ProblemTierMark :points="row.points" />
@@ -144,7 +177,11 @@ const pointsText = (problem: ProblemListItem) =>
 
     <!-- Below `sm` a row is a compact list row. -->
     <template #card="{ row }">
-      <CompactListRow :to="target(row.code)" :title="row.name">
+      <CompactListRow
+        :to="target(row.code)"
+        :title="row.name"
+        :class="signedIn && (cueOf(row) ?? 'border-l-3 border-l-transparent')"
+      >
         <template v-if="signedIn" #lead><ProblemStatusMark :status="row.viewerStatus" /></template>
         <template #meta>
           <FactLine

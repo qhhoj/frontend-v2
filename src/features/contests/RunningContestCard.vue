@@ -3,7 +3,7 @@ import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { computed } from 'vue';
 import type { ContestListItem } from '@/api/types/contests';
 import Card from '@/components/ui/Card.vue';
-import CountdownTimer from '@/components/CountdownTimer.vue';
+import ToneCountdown from './ToneCountdown.vue';
 import InlineBit from '@/components/InlineBit.vue';
 import { contestProgress, spanMessage } from '@/lib/contest-time';
 import { formatNumber } from '@/lib/format';
@@ -38,7 +38,7 @@ const perParticipation = computed(() =>
     as="article"
     data-testid="running-contest"
     :class="[
-      'grid gap-3 p-5',
+      'grid gap-3 border-l-4! border-l-positive! p-5',
       wide && 'md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-x-10',
     ]"
   >
@@ -65,6 +65,7 @@ const perParticipation = computed(() =>
       <div class="flex flex-col gap-1.5">
         <ProgressBar
           :value="progressPercent"
+          tone="success"
           :label="$t('home.anon.elapsed', { percent: progressPercent })"
         />
         <p
@@ -105,7 +106,7 @@ const perParticipation = computed(() =>
         <InlineBit kind="contest" />
         <!-- The hero's and the bar's clock: days and hours from 48 h, HH:MM:SS below. -->
         <i18n-t scope="global" keypath="contests.list.timeLeft" tag="p">
-          <template #span><CountdownTimer :until="contest.endTime" /></template>
+          <template #span><ToneCountdown :until="contest.endTime" /></template>
         </i18n-t>
       </div>
       <ContestCallLink

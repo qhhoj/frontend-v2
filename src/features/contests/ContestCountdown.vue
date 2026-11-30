@@ -4,6 +4,7 @@ import type { ContestDetail, ParticipationSummary } from '@/api/types/contests';
 import Chip from '@/components/ui/Chip.vue';
 import BitLoop from '@/components/BitLoop.vue';
 import CountdownTimer from '@/components/CountdownTimer.vue';
+import ToneCountdown from './ToneCountdown.vue';
 import InlineBit from '@/components/InlineBit.vue';
 import {
   LONG_COUNTDOWN_SECONDS,
@@ -67,7 +68,7 @@ const freezeClock = computed(() => {
     </p>
     <p :class="['leading-tight font-semibold whitespace-nowrap', sizeOf(virtualRun.endTime)]">
       <!-- The run's end leaves the hero's virtual view: the page reads the contest again for its new state. -->
-      <CountdownTimer
+      <ToneCountdown
         :key="virtualRun.endTime"
         :until="virtualRun.endTime"
         @elapsed="emit('elapsed')"
@@ -88,7 +89,8 @@ const freezeClock = computed(() => {
         {{ $t(LABELS[target.kind]) }}
       </p>
       <p :class="['leading-tight font-semibold whitespace-nowrap', sizeOf(target.at)]">
-        <CountdownTimer :key="target.at" :until="target.at" />
+        <ToneCountdown v-if="target.kind === 'end'" :key="target.at" :until="target.at" />
+        <CountdownTimer v-else :key="target.at" :until="target.at" />
       </p>
     </div>
     <p v-else class="flex-1 text-muted-foreground">

@@ -7,7 +7,7 @@ defineProps<{ phase: ContestPhase }>();
 /** An ended contest wears the pending verdict's grey pair. */
 const PHASE_TONES: Record<ContestPhase, ChipTone> = {
   running: 'success',
-  upcoming: 'accent',
+  upcoming: 'info',
   ended: 'P',
 };
 </script>

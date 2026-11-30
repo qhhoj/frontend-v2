@@ -70,6 +70,11 @@ function useJudgingTiles() {
         detail: t(`${LABEL}.judgesDetail`),
         to: { name: adminRouteName(can('judge.change_judge') ? 'judges' : 'rejudge') },
         needsAttention: data?.judgesOnline === 0,
+        tone: data
+          ? data.judgesOnline === 0
+            ? ('destructive' as const)
+            : ('positive' as const)
+          : undefined,
         linkText: t(`${LABEL}.links.judges`),
       },
     ];
@@ -136,6 +141,7 @@ const problemsTile = (
     query: { status: key === 'unpublished' ? 'private' : 'public' },
   },
   linkText: translate(`${LABEL}.links.problems`, numberOf(value)),
+  tone: key === 'published' ? 'positive' : undefined,
 });
 
 const aboutMineTile = (translate: Translate, value: number | null): OverviewTileSpec => ({

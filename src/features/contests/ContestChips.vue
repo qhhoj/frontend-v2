@@ -7,6 +7,7 @@ import Chip from '@/components/ui/Chip.vue';
 import ContestOrganizationChips from './ContestOrganizationChips.vue';
 import { useContestTagsCache } from './contest-extras.queries';
 import { catalogueBySlug, tagChipOf } from './tag-chips';
+import { tagToneOf } from '@/lib/tag-tone';
 
 const props = defineProps<{
   contest: ContestSummary;
@@ -26,8 +27,8 @@ const showOrganizations = computed(() => props.withTags && props.contest.organiz
 </script>
 
 <template>
-  <Chip>{{ formatLabel(contest.formatName) }}</Chip>
-  <Chip v-if="contest.isRated" tone="accent" :icon="TrendingUp">{{ $t('contests.rated') }}</Chip>
+  <Chip :tone="tagToneOf(contest.formatName)">{{ formatLabel(contest.formatName) }}</Chip>
+  <Chip v-if="contest.isRated" tone="info" :icon="TrendingUp">{{ $t('contests.rated') }}</Chip>
   <Chip v-if="withCodeNeeded && contest.requiresAccessCode" :icon="Lock">{{
     $t('contests.list.codeNeeded')
   }}</Chip>

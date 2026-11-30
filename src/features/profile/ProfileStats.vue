@@ -40,6 +40,7 @@ const tiles = computed<StatTile[]>(() => [
   {
     label: translate('profile.solved'),
     value: count(props.user.problemCount),
+    tone: 'success',
     phoneHidden: true,
   },
   {

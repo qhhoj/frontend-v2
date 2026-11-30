@@ -44,6 +44,7 @@ const ask = () => {
   <Notice
     v-if="isShown && !isEnded"
     role="status"
+    tone="warning"
     :title="$t('ranking.frozenTitle')"
     data-testid="freeze-notice"
   >
@@ -54,6 +55,7 @@ const ask = () => {
   <Notice
     v-else-if="isShown"
     role="status"
+    tone="warning"
     :title="$t('ranking.awaitingPublish.title')"
     data-testid="freeze-notice"
   >

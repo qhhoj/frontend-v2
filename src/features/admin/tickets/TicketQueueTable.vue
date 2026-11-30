@@ -100,7 +100,7 @@ const rowAttrs = (ticket: TicketListItem) => ({
       </button>
     </template>
     <template #cell-status="{ row }">
-      <AdminChip :tone="row.isOpen ? 'accent' : 'neutral'">
+      <AdminChip :tone="row.isOpen ? 'warning' : 'neutral'">
         {{ row.isOpen ? $t('admin.tickets.table.open') : $t('admin.tickets.table.closed') }}
       </AdminChip>
     </template>

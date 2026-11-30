@@ -56,7 +56,8 @@ const freezeClock = computed(() => {
         }"
       />
       <span
-        class="absolute inset-y-0 left-0 rounded-pill bg-primary"
+        class="absolute inset-y-0 left-0 rounded-pill"
+        :class="filledPercent < 100 ? 'bg-positive' : 'bg-muted-foreground'"
         :style="{ width: `${filledPercent}%` }"
       />
     </div>
