@@ -22,7 +22,7 @@ defineProps<{ stripClass: string }>();
     </div>
     <hr class="-mx-6 mt-4 border-border sm:-mx-8" />
     <div data-skeleton-region="tabs" class="mt-4 flex flex-wrap gap-2">
-      <SkeletonBlock v-for="index in TAB_COUNT" :key="index" pill class="h-11 w-24" />
+      <SkeletonBlock v-for="index in TAB_COUNT" :key="index" pill class="h-(--qh-control) w-24" />
     </div>
   </div>
 </template>

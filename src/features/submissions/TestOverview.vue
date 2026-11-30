@@ -129,7 +129,7 @@ const explanation = computed(() => {
     <ScrollRegion v-if="hasBatches" :label="$t('submission.overview.scrollRegion')">
       <table class="w-full border-collapse text-sm max-sm:block sm:min-w-[640px] xl:min-w-0">
         <caption
-          class="border-t border-border px-4 pt-4 pb-2 text-left text-sm font-bold max-sm:block sm:px-6"
+          class="border-t border-border px-4 pt-4 pb-2 text-left text-sm font-semibold max-sm:block sm:px-6"
         >
           {{
             $t('submission.overview.title')
@@ -158,7 +158,10 @@ const explanation = computed(() => {
             data-testid="overview-row"
             class="border-t border-border max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-2 max-sm:px-4 max-sm:py-3"
           >
-            <th scope="row" class="px-4 py-3.5 text-left align-top font-bold max-sm:p-0 sm:px-6">
+            <th
+              scope="row"
+              class="px-4 py-3.5 text-left align-top font-semibold max-sm:p-0 sm:px-6"
+            >
               <span class="whitespace-nowrap">{{ rowName(row) }}</span>
               <span
                 data-testid="overview-rule"
@@ -201,7 +204,7 @@ const explanation = computed(() => {
               </div>
             </td>
             <td
-              class="px-4 py-3.5 text-right font-mono font-bold whitespace-nowrap tabular-nums max-sm:col-start-2 max-sm:row-start-1 max-sm:p-0 sm:px-6"
+              class="px-4 py-3.5 text-right font-mono font-semibold whitespace-nowrap tabular-nums max-sm:col-start-2 max-sm:row-start-1 max-sm:p-0 sm:px-6"
               :class="running ? '' : EARNED_TONE_CLASSES[earnedTone(row.earned, row.max)]"
             >
               {{ earnedText(row) }}
@@ -213,7 +216,7 @@ const explanation = computed(() => {
     <div
       class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-2 border-foreground px-4 py-4 sm:px-6"
     >
-      <span class="font-bold">{{
+      <span class="font-semibold">{{
         $t(inContest ? 'submission.overview.problemTotal' : 'submission.overview.total')
       }}</span>
       <span

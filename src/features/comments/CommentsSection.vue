@@ -268,7 +268,7 @@ useCommentJump({
     <h2 v-if="isFolded" id="comments-heading">
       <AppButton tone="row" data-testid="comments-fold" aria-expanded="false" @click="unfold">
         <span class="section-title text-foreground">{{ $t('comments.title') }}</span>
-        <span class="font-mono text-sm text-muted-foreground">(0)</span>
+        <span class="text-sm text-muted-foreground tabular-nums">(0)</span>
         <ChevronDown aria-hidden="true" class="ml-auto size-5 text-muted-foreground" />
       </AppButton>
     </h2>

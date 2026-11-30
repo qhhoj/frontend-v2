@@ -94,13 +94,13 @@ const rows = computed(() =>
         <li
           v-for="{ submission, score } in rows"
           :key="submission.id"
-          class="flex min-h-11 items-center gap-2.5 border-t border-border"
+          class="flex min-h-10 touch:min-h-11 items-center gap-2.5 border-t border-border"
         >
           <RouterLink :to="{ name: 'submission', params: { id: submission.id } }">
             <VerdictBadge :verdict="submissionVerdictOf(submission)" size="sm" />
           </RouterLink>
           <p :data-scale="score.scale" :title="submission.contest?.name" class="min-w-0">
-            <span class="font-mono font-bold tabular-nums">{{ score.value }}</span
+            <span class="font-mono font-semibold tabular-nums">{{ score.value }}</span
             >{{ ' '
             }}<span class="text-meta whitespace-nowrap text-muted-foreground">{{
               score.outOf

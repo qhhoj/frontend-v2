@@ -57,7 +57,7 @@ const titleKey = computed(
   >
     <Lock v-if="reason === 'locked'" aria-hidden="true" class="size-6 text-muted-foreground" />
     <InlineBit v-else-if="reason !== 'signedOut' && reason !== 'needsSolved'" kind="security" />
-    <p class="font-display font-semibold text-foreground">
+    <p class="font-semibold text-foreground">
       {{ $t(titleKey, { count: requiredCount }) }}
     </p>
     <template v-if="reason === 'signedOut'">

@@ -139,7 +139,7 @@ function loadDroppedFile(event: DragEvent) {
     <div :class="classes.header">
       <h2
         v-if="layout === 'full'"
-        class="min-w-0 max-w-full basis-full truncate font-display text-base font-bold sm:basis-auto"
+        class="min-w-0 max-w-full basis-full truncate text-base font-semibold sm:basis-auto"
       >
         {{ problem.name }}
       </h2>
@@ -294,7 +294,7 @@ function loadDroppedFile(event: DragEvent) {
       <RouterLink
         :to="{ name: 'runtimes' }"
         data-testid="runtimes-link"
-        class="inline-flex min-h-11 items-center text-muted-foreground underline hover:text-foreground"
+        class="inline-flex min-h-10 touch:min-h-11 items-center text-muted-foreground underline hover:text-foreground"
         >{{ $t('submit.versions') }}</RouterLink
       >
     </div>

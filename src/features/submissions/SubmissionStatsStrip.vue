@@ -76,7 +76,7 @@ const figures = computed(() => {
           :class="{ 'max-sm:hidden': !PHONE_FIGURES.has(figure.id) }"
         >
           <dt class="order-2">{{ $t(figure.labelKey) }}</dt>
-          <dd class="order-1 m-0 font-mono text-sm font-bold text-foreground tabular-nums">
+          <dd class="order-1 m-0 font-mono text-sm font-semibold text-foreground tabular-nums">
             <SkeletonBlock
               v-if="pending && !stats"
               data-skeleton-region="value"

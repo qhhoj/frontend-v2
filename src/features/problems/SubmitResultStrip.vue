@@ -15,7 +15,7 @@ const result = reactive(props.result);
 <template>
   <div
     data-testid="submit-result"
-    class="flex min-h-11 items-center gap-3 rounded-row bg-muted px-3 py-1.5"
+    class="flex min-h-10 touch:min-h-11 items-center gap-3 rounded-row bg-muted px-3 py-1.5"
   >
     <VerdictRing
       size="sm"
@@ -32,7 +32,7 @@ const result = reactive(props.result);
       v-if="submissionId !== null"
       :to="{ name: 'submission', params: { id: submissionId } }"
       data-testid="submit-result-link"
-      class="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-primary-text underline"
+      class="inline-flex min-h-10 touch:min-h-11 shrink-0 items-center text-sm font-semibold text-primary-text underline"
       >{{ $t('submit.result.details') }}</RouterLink
     >
   </div>

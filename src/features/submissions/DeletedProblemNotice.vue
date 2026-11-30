@@ -16,7 +16,7 @@ defineProps<{ name: string }>();
   >
     <InlineBit :kind="DELETED_PROBLEM_BIT" />
     <div class="flex flex-col gap-1">
-      <h2 id="deleted-problem-title" class="font-display text-base font-bold">
+      <h2 id="deleted-problem-title" class="text-base font-semibold">
         {{ $t('deletedProblem.noticeTitle') }}
       </h2>
       <p class="text-muted-foreground">{{ $t('deletedProblem.noticeBody', { name }) }}</p>

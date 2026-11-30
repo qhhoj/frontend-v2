@@ -9,7 +9,7 @@ defineProps<{ problem: SubmissionListItem['problem']; label?: string; showCode?:
 
 <template>
   <div v-if="problem" class="truncate touch:-my-3.5 touch:py-3.5" :title="problem.code">
-    <span v-if="label" class="mr-1.5 font-display font-bold">{{ label }}</span>
+    <span v-if="label" class="mr-1.5 font-semibold">{{ label }}</span>
     <span v-if="problem.isDeleted" class="font-semibold text-foreground"
       >{{ problem.name }} <DeletedProblemChip
     /></span>

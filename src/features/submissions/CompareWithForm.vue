@@ -41,7 +41,7 @@ function submit() {
     <button
       type="button"
       data-testid="compare-open"
-      class="min-h-11 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+      class="min-h-10 touch:min-h-11 text-sm font-semibold text-primary underline-offset-4 hover:underline"
       :aria-expanded="isOpen"
       :aria-controls="formId"
       @click="toggle"
@@ -69,7 +69,7 @@ function submit() {
           spellcheck="false"
           :aria-invalid="errorKey ? 'true' : undefined"
           :aria-describedby="errorKey ? errorId : undefined"
-          class="min-h-11 min-w-0 flex-1 rounded-cell border border-input bg-card px-3 font-mono text-base"
+          class="min-h-(--qh-control) min-w-0 flex-1 rounded-control border border-input bg-card px-3 font-mono text-base"
         />
         <AppButton type="submit">
           {{ $t('sourceDiff.compare.submit') }}

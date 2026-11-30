@@ -34,7 +34,8 @@ const locale = useLocaleStore();
 const status = computed(() => viewerStatusOf(props.problem.viewerStatus));
 const points = computed(() => formatNumber(props.problem.points, locale.locale, 2, false));
 const io = computed(() => props.problem.io);
-const LINK = 'inline-flex min-h-11 items-center gap-1 font-semibold text-primary-text underline';
+const LINK =
+  'inline-flex min-h-10 touch:min-h-11 items-center gap-1 font-semibold text-primary-text underline';
 </script>
 
 <template>
@@ -42,17 +43,17 @@ const LINK = 'inline-flex min-h-11 items-center gap-1 font-semibold text-primary
     <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
       <li>
         <Chip size="md" :icon="Clock" :title="$t('problem.limits.time')">
-          <span class="font-mono tabular-nums">{{ formatTimeLimit(problem.timeLimit) }}</span>
+          <span class="tabular-nums">{{ formatTimeLimit(problem.timeLimit) }}</span>
         </Chip>
       </li>
       <li>
         <Chip size="md" :icon="Cpu" :title="$t('problem.limits.memory')">
-          <span class="font-mono tabular-nums">{{ formatMemoryLimit(problem.memoryLimit) }}</span>
+          <span class="tabular-nums">{{ formatMemoryLimit(problem.memoryLimit) }}</span>
         </Chip>
       </li>
       <li>
         <Chip size="md" :icon="Award" :title="$t('problem.limits.points')">
-          <span class="font-mono tabular-nums">{{ contestPoints ?? points }}</span>
+          <span class="tabular-nums">{{ contestPoints ?? points }}</span>
           <template v-if="contestPoints === null && problem.partial">
             · {{ $t('problem.strip.partial') }}</template
           >
@@ -60,7 +61,7 @@ const LINK = 'inline-flex min-h-11 items-center gap-1 font-semibold text-primary
       </li>
       <li v-if="io.mode === 'file'" data-testid="strip-io">
         <Chip size="md" :title="$t('problem.rail.facts.io')">
-          <span class="font-mono">{{ io.inputFile }} / {{ io.outputFile }}</span>
+          <span>{{ io.inputFile }} / {{ io.outputFile }}</span>
         </Chip>
       </li>
       <li v-if="contestProblem && ownContext" data-testid="strip-own-result">
@@ -84,7 +85,7 @@ const LINK = 'inline-flex min-h-11 items-center gap-1 font-semibold text-primary
         :class="LINK"
         >{{ $t('problem.tabs.editorial') }}</RouterLink
       >
-      <span v-if="contestPoints === null" class="font-mono tabular-nums">{{
+      <span v-if="contestPoints === null" class="tabular-nums">{{
         $t('problem.strip.solves', {
           rate: formatNumber(problem.acRate, locale.locale, 1),
           count: formatNumber(problem.userCount, locale.locale),

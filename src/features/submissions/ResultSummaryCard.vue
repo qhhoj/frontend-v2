@@ -193,7 +193,7 @@ const tableLink = computed(() =>
     <div class="border-t border-border px-4 sm:px-6">
       <a
         href="#cases"
-        class="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline"
+        class="inline-flex min-h-10 touch:min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline"
         >{{ tableLink }}</a
       >
     </div>
