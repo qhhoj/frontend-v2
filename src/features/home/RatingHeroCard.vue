@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { TrendingDown, TrendingUp } from 'lucide-vue-next';
-import { computed, useId } from 'vue';
-import BitLoop from '@/components/BitLoop.vue';
+import { computed } from 'vue';
 import BitMascot from '@/components/BitMascot.vue';
-import Card from '@/components/ui/Card.vue';
+import AnimatedNumber from '@/components/ui/AnimatedNumber.vue';
 import Chip from '@/components/ui/Chip.vue';
 import StatGrid from '@/components/ui/StatGrid.vue';
 import QueryState from '@/components/QueryState.vue';
@@ -12,13 +11,15 @@ import { useRatingHistoryQuery, useUserPageQuery } from '@/features/users/users.
 import { translate } from '@/i18n';
 import { formatNumber, greetingKey } from '@/lib/format';
 import { ratingTier, tierColor } from '@/lib/rating-tiers';
-import { TIER_TEXT_CLASSES } from '@/lib/tier-classes';
-import { sparklineAreaPath, sparklinePath } from '@/lib/sparkline';
 import { PLACEMENT_LOOKS } from '@/mascot/bit-sprite';
 import { useLocaleStore } from '@/stores/locale.store';
 import ContinueButton from './ContinueButton.vue';
-import RecentSubmissionsList from './RecentSubmissionsList.vue';
 
+/**
+ * The signed-in viewer's top of the home page: a greeting with the one primary ("Tiếp tục"), then one strip of figures
+ * (rating, solved, points, rank). The strip is the only place the numbers live; the recent submissions are a card of
+ * their own in the page's main column.
+ */
 const props = defineProps<{ username: string }>();
 const { data: user, isPending, error, refetch } = useUserPageQuery(() => props.username);
 const {
@@ -27,7 +28,6 @@ const {
   refetch: refetchHistory,
 } = useRatingHistoryQuery(() => props.username);
 const locale = useLocaleStore();
-const gradientId = useId();
 
 const ratings = computed(() =>
   (history.value ?? [])
@@ -39,197 +39,134 @@ const delta = computed(() =>
   ratings.value.length >= 2 ? ratings.value.at(-1)! - ratings.value.at(-2)! : null,
 );
 const tier = computed(() => ratingTier(user.value?.rating ?? null));
-/** The rating figure and its title wear the tier's colour (the title is also written out). */
-const tierInk = computed(() => TIER_TEXT_CLASSES[tierColor(tier.value)]);
 const greeting = greetingKey(new Date().getHours());
-/** An unrated student leads with the problems solved, a number that can grow every day; the rating once there is one. */
+/** An unrated student has no rating tile: the strip starts with the problems solved, a number that can grow every day. */
 const isRated = computed(() => tier.value !== null);
-/** The chart's box: a fixed 48 px band, at most 240 px wide, on the right of the card. */
-const CHART = { width: 240, height: 48 } as const;
-/** Two points make a bare diagonal that reads as a glitch, so the chart waits for a third. */
-const MIN_CHART_POINTS = 3;
-const showsChart = computed(() => isRated.value && ratings.value.length >= MIN_CHART_POINTS);
-const line = computed(() => sparklinePath(ratings.value, CHART.width, CHART.height));
-const area = computed(() => sparklineAreaPath(ratings.value, CHART.width, CHART.height));
-const headline = computed(() =>
-  isRated.value
-    ? String(user.value!.rating)
-    : formatNumber(user.value!.problemCount, locale.locale),
-);
+const RATING_LABEL = translate('home.rating');
+const POINTS_LABEL = translate('home.points');
+const RANK_LABEL = translate('home.rank');
+const SKELETON_TILES = 4;
 const tiles = computed(() =>
   user.value
     ? [
         ...(isRated.value
           ? [
               {
-                label: translate('home.solved'),
-                value: formatNumber(user.value.problemCount, locale.locale),
-                tone: 'success' as const,
+                label: RATING_LABEL,
+                value: user.value.rating ?? 0,
+                tone: tierColor(tier.value),
+                hint: translate(`tiers.${tier.value}`),
               },
             ]
           : []),
         {
-          label: translate('home.points'),
-          value: formatNumber(user.value.performancePoints, locale.locale, 1),
+          label: translate('home.solved'),
+          value: user.value.problemCount,
+          tone: 'success' as const,
         },
-        { label: translate('home.rank'), value: `#${user.value.rank}` },
+        { label: POINTS_LABEL, value: user.value.performancePoints },
+        { label: RANK_LABEL, value: user.value.rank },
       ]
     : [],
 );
+const formatPoints = (value: number) => formatNumber(value, locale.locale, 1);
+const formatRank = (value: number) => `#${value}`;
 </script>
 
 <template>
-  <Card
-    data-testid="rating-hero"
-    padding="lg"
-    class="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
-  >
-    <div class="min-w-0">
-      <QueryState
-        :loading="isPending"
-        :error="error || historyError"
-        @retry="
-          () => {
-            refetch();
-            refetchHistory();
-          }
-        "
-      >
-        <template #skeleton>
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <p data-skeleton-region="greeting" class="text-muted-foreground">
-                <SkeletonBlock text class="w-40" />
-              </p>
-              <div data-skeleton-region="rating" class="mt-2 flex flex-wrap items-end gap-4">
-                <SkeletonBlock class="h-15 w-44" />
-                <!-- The rank-up Bit's box (32 px, `--bit-px:2px`), so a rise does not move the row when it arrives. -->
-                <SkeletonBlock data-skeleton-region="rank-up" round class="mb-3 size-8 shrink-0" />
-              </div>
-              <p data-skeleton-region="tier" class="text-muted-foreground">
-                <SkeletonBlock text class="w-32" />
-              </p>
-            </div>
-            <!-- The hero Bit's box (16 pixels of 5 px, 7 px from sm up), so the card keeps its height. -->
-            <SkeletonBlock data-skeleton-region="bit" class="size-20 shrink-0 sm:size-28" />
+  <div data-testid="rating-hero" class="flex flex-col gap-6">
+    <QueryState
+      :loading="isPending"
+      :error="error || historyError"
+      @retry="
+        () => {
+          refetch();
+          refetchHistory();
+        }
+      "
+    >
+      <template #skeleton>
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div class="flex items-center gap-4">
+            <SkeletonBlock data-skeleton-region="bit" class="size-12 shrink-0" />
+            <p data-skeleton-region="greeting" class="text-subtitle leading-7">
+              <SkeletonBlock text class="w-56" />
+            </p>
           </div>
-          <div data-skeleton-region="chart" class="mt-4 flex h-12 justify-end">
-            <SkeletonBlock class="h-full w-full max-w-60" />
+          <SkeletonBlock pill class="h-(--qh-control) w-56 max-w-full" />
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div
+            v-for="tile in SKELETON_TILES"
+            :key="tile"
+            data-skeleton-region="tile"
+            class="min-w-0 rounded-row bg-muted p-4"
+          >
+            <p class="text-meta"><SkeletonBlock text class="w-14" /></p>
+            <p class="font-mono text-stat"><SkeletonBlock text class="w-20" /></p>
           </div>
-          <div class="mt-3 grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-3">
-            <div
-              v-for="tile in 3"
-              :key="tile"
-              data-skeleton-region="tile"
-              class="min-w-0 rounded-row bg-muted p-4"
-            >
-              <p class="text-meta"><SkeletonBlock text class="w-14" /></p>
-              <p class="font-mono text-stat"><SkeletonBlock text class="w-20" /></p>
-            </div>
-          </div>
-        </template>
-        <template v-if="user">
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <p class="text-muted-foreground">{{ $t(greeting, { username }) }}</p>
-              <div data-testid="rating-row" class="mt-2 flex flex-wrap items-end gap-4">
-                <span
-                  data-testid="hero-figure"
-                  class="font-mono text-score leading-none font-semibold tracking-tight tabular-nums"
-                  :class="isRated && tierInk"
-                  >{{ headline }}</span
-                >
-                <!-- The delta pill and the rank-up Bit wrap as one group, so the Bit always sits beside its delta. -->
-                <span
-                  v-if="isRated && delta !== null"
-                  class="mb-3 flex flex-nowrap items-center gap-2"
-                >
-                  <Chip
-                    size="md"
-                    :tone="delta >= 0 ? 'success' : 'danger'"
-                    :icon="delta >= 0 ? TrendingUp : TrendingDown"
-                    class="font-mono font-semibold"
-                  >
-                    {{ $t('home.ratingDelta', { delta: delta >= 0 ? `+${delta}` : `${delta}` }) }}
-                  </Chip>
-                  <BitLoop
-                    v-if="delta > 0"
-                    data-testid="rank-up-bit"
-                    kind="rankUp"
-                    class="[--bit-px:2px]"
-                  />
-                </span>
-              </div>
-              <p
-                data-testid="hero-caption"
-                class="text-muted-foreground"
-                :class="isRated && tierInk"
-              >
-                {{
-                  isRated
-                    ? $t('home.ratingTier', { tier: $t(`tiers.${tier}`) })
-                    : $t('home.solvedUnrated')
-                }}
-              </p>
-            </div>
+        </div>
+      </template>
+      <template v-if="user">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div class="flex min-w-0 items-center gap-4">
+            <!-- The page's one Bit: a 48 px box (3 px pixels), beside the greeting. -->
             <BitMascot
               data-testid="home-bit"
               :look="PLACEMENT_LOOKS.hero"
               blinks
-              class="[--bit-px:5px] sm:[--bit-px:7px]"
+              class="[--bit-px:3px]"
             />
+            <div class="min-w-0">
+              <p class="text-subtitle leading-7 font-semibold">{{ $t(greeting, { username }) }}</p>
+              <p v-if="!isRated" data-testid="hero-caption" class="text-sm text-muted-foreground">
+                {{ $t('home.solvedUnrated') }}
+              </p>
+            </div>
           </div>
-          <div v-if="showsChart" class="mt-4 flex justify-end">
-            <svg
-              data-testid="rating-chart"
-              :viewBox="`0 0 ${CHART.width} ${CHART.height}`"
-              preserveAspectRatio="none"
-              class="h-12 w-full max-w-60"
-              role="img"
-              :aria-label="
-                $t(
-                  'home.ratingChart',
-                  { count: ratings.length, first: ratings[0], last: ratings.at(-1) },
-                  ratings.length,
-                )
-              "
+          <ContinueButton :username="username" />
+        </div>
+        <StatGrid
+          data-testid="rating-row"
+          mode="stat"
+          :cols="tiles.length === SKELETON_TILES ? 4 : 3"
+          :items="tiles"
+        >
+          <template #value="{ item }">
+            <span
+              v-if="item.label === RATING_LABEL"
+              class="flex flex-wrap items-center gap-x-3 gap-y-1"
             >
-              <defs>
-                <linearGradient :id="`${gradientId}-line`" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" style="stop-color: var(--qh-chart-line-start)" />
-                  <stop offset="1" style="stop-color: var(--qh-accent)" />
-                </linearGradient>
-                <linearGradient :id="`${gradientId}-area`" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" style="stop-color: var(--qh-accent); stop-opacity: 0.22" />
-                  <stop offset="1" style="stop-color: var(--qh-accent); stop-opacity: 0" />
-                </linearGradient>
-              </defs>
-              <path data-testid="rating-chart-area" :d="area" :fill="`url(#${gradientId}-area)`" />
-              <line
-                data-testid="rating-chart-baseline"
-                x1="0"
-                :x2="CHART.width"
-                :y1="CHART.height - 0.5"
-                :y2="CHART.height - 0.5"
-                style="stroke: var(--qh-line-strong)"
-                vector-effect="non-scaling-stroke"
-              />
-              <path
-                :d="line"
-                fill="none"
-                :stroke="`url(#${gradientId}-line)`"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                vector-effect="non-scaling-stroke"
-              />
-            </svg>
-          </div>
-          <StatGrid mode="stat" :items="tiles" class="mt-3" />
-          <ContinueButton :username="username" class="mt-4" />
-        </template>
-      </QueryState>
-    </div>
-    <RecentSubmissionsList :username="username" />
-  </Card>
+              <span data-testid="hero-figure"
+                ><AnimatedNumber :value="Number(item.value)" variant="spin"
+              /></span>
+              <Chip
+                v-if="delta !== null"
+                :tone="delta >= 0 ? 'success' : 'danger'"
+                :icon="delta >= 0 ? TrendingUp : TrendingDown"
+                class="font-mono font-semibold"
+              >
+                <span aria-hidden="true">{{ delta >= 0 ? `+${delta}` : delta }}</span>
+                <span class="sr-only">{{
+                  $t('home.ratingDelta', { delta: delta >= 0 ? `+${delta}` : `${delta}` })
+                }}</span>
+              </Chip>
+            </span>
+            <AnimatedNumber
+              v-else-if="item.label === POINTS_LABEL"
+              :value="Number(item.value)"
+              :formatter="formatPoints"
+            />
+            <AnimatedNumber
+              v-else-if="item.label === RANK_LABEL"
+              :value="Number(item.value)"
+              variant="pop"
+              :formatter="formatRank"
+            />
+            <AnimatedNumber v-else :value="Number(item.value)" />
+          </template>
+        </StatGrid>
+      </template>
+    </QueryState>
+  </div>
 </template>

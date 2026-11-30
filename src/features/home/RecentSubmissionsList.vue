@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import EmptyState from '@/components/EmptyState.vue';
+import Card from '@/components/ui/Card.vue';
 import LanguageLabel from '@/components/language/LanguageLabel.vue';
 import SeeAllLink from '@/components/ui/SeeAllLink.vue';
 import QueryState from '@/components/QueryState.vue';
@@ -12,8 +13,8 @@ import { VERDICT_EDGE_CLASSES, submissionVerdictOf } from '@/lib/verdicts';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useRecentSubmissionsQuery } from './home.queries';
 
-/** The three newest submissions, a section of the personal card. */
-const VISIBLE = 3;
+/** The five newest submissions, a card of the main column (signed-in viewers only). */
+const VISIBLE = 5;
 const props = defineProps<{ username: string }>();
 const {
   data: submissions,
@@ -32,13 +33,12 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
 </script>
 
 <template>
-  <section data-testid="recent-submissions" class="flex min-w-0 flex-col">
-    <div class="mb-2 flex items-center justify-between gap-2">
-      <h2 class="text-title leading-5.5 font-semibold">{{ $t('home.recentSubmissions') }}</h2>
+  <Card data-testid="recent-submissions" padding="lg" :title="$t('home.recentSubmissions')">
+    <template #actions>
       <SeeAllLink :to="{ name: 'submissions', query: { user: username } }">{{
         $t('common.viewAll')
       }}</SeeAllLink>
-    </div>
+    </template>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton>
         <ul class="flex flex-col gap-2">
@@ -85,5 +85,5 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
         </li>
       </ul>
     </QueryState>
-  </section>
+  </Card>
 </template>
