@@ -7,6 +7,8 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/600.css';
 @import './motion.css';
+@import './transitions/checkbox-check.css';
+@import './transitions/toggle.css';
 @import './tokens.css';
 @import './shadcn.css';
 @import './themes/clay-light.css';

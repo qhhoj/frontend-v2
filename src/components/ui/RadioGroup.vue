@@ -1,10 +1,13 @@
 <script setup lang="ts" generic="T extends string | number">
-import { CHOICE_ROW, RADIO_INPUT } from './choice-classes';
+import { FieldLegend, FieldSet } from '@/components/shadcn/field';
+import { Label } from '@/components/shadcn/label';
+import { RadioGroup as ShadcnRadioGroup, RadioGroupItem } from '@/components/shadcn/radio-group';
+import { CHOICE_ROW, RADIO_DISABLED } from './choice-classes';
 
 /**
- * One choice among a few short options: a fieldset of radios, each in a 44 px row on touch. Options carry an optional
- * one-line `description`; `inline` lays them side by side. For options that need a sentence each, use `ChoiceCards`.
- * `legend` names the group (visually hidden with `legendHidden`).
+ * One choice among a few short options: a fieldset around shadcn's `RadioGroup`, each option in a 44 px row on touch. Options carry
+ * an optional one-line `description`; `inline` lays them side by side. For options that need a sentence each, use `ChoiceCards`.
+ * `legend` names the group (visually hidden with `legendHidden`). `name` posts the chosen value with a form.
  */
 /** Null while nothing is chosen. */
 const model = defineModel<T | null>({ required: true });
@@ -18,24 +21,28 @@ defineProps<{
 </script>
 
 <template>
-  <fieldset class="m-0 min-w-0 border-0 p-0">
-    <legend class="mb-1.5 text-sm font-semibold" :class="{ 'sr-only': legendHidden }">
+  <FieldSet class="m-0 min-w-0 gap-1.5 border-0 p-0">
+    <FieldLegend variant="label" class="mb-0 font-semibold" :class="{ 'sr-only': legendHidden }">
       {{ legend }}
-    </legend>
-    <div class="flex gap-x-6 gap-y-1" :class="inline ? 'flex-row flex-wrap' : 'flex-col'">
-      <label
+    </FieldLegend>
+    <ShadcnRadioGroup
+      :model-value="model ?? undefined"
+      :name="name"
+      :aria-label="legend"
+      class="gap-1"
+      :class="inline && 'flex flex-row flex-wrap gap-x-6'"
+      @update:model-value="model = $event as T"
+    >
+      <Label
         v-for="option in options"
         :key="option.value"
         :data-testid="`${name}-${option.value}`"
         :class="[CHOICE_ROW, option.disabled ? 'cursor-not-allowed' : 'cursor-pointer']"
       >
-        <input
-          v-model="model"
-          type="radio"
-          :name="name"
+        <RadioGroupItem
           :value="option.value"
-          :class="RADIO_INPUT"
           :disabled="option.disabled"
+          :class="['mt-0.5 touch:mt-0', RADIO_DISABLED]"
         />
         <span class="flex min-w-0 flex-col">
           <span
@@ -47,7 +54,7 @@ defineProps<{
             option.description
           }}</span>
         </span>
-      </label>
-    </div>
-  </fieldset>
+      </Label>
+    </ShadcnRadioGroup>
+  </FieldSet>
 </template>

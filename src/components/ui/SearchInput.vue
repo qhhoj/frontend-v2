@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import { Search, X } from 'lucide-vue-next';
 import { onBeforeUnmount, ref, watch } from 'vue';
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/shadcn/input-group';
+import { GROUP_CLASSES, GROUP_INPUT_CLASSES } from './FormField.control';
 import { useSplitAttrs } from './split-attrs';
 
 /**
- * The search box of a list: magnifier at the left, 16 px text, a control tall (44 px; 36 in admin), and a clear button
- * once there is text (`clearable`, on by default). `debounce` (ms) delays `v-model` after typing stops; without it every
- * keystroke updates it. Clearing applies at once. `label` is the accessible name; `class` goes to the frame, other
- * attributes (`maxlength`, `@keydown`) to the input.
+ * The search box of a list (shadcn `InputGroup`): magnifier at the left, 16 px text on touch, a control tall (44 px on touch;
+ * 36 px, 32 in admin), and a clear button once there is text (`clearable`, on by default). `debounce` (ms) delays `v-model`
+ * after typing stops; without it every keystroke updates it. Clearing applies at once. `label` is the accessible name; `class`
+ * goes to the frame, other attributes (`maxlength`, `@keydown`) to the input.
  */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
@@ -37,27 +44,27 @@ const clear = () => (typed.value = '');
 </script>
 
 <template>
-  <div v-bind="frame" class="relative min-w-0">
-    <Search
-      aria-hidden="true"
-      class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-    />
-    <input
+  <InputGroup v-bind="frame" :class="GROUP_CLASSES">
+    <InputGroupAddon align="inline-start">
+      <Search aria-hidden="true" />
+    </InputGroupAddon>
+    <InputGroupInput
       v-bind="input"
       v-model="typed"
       type="search"
       :aria-label="label"
       :placeholder="placeholder ?? label"
-      class="h-(--qh-control) w-full min-w-0 appearance-none rounded-cell border border-input bg-card pr-11 pl-9 text-base text-foreground placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+      :class="[GROUP_INPUT_CLASSES, 'appearance-none [&::-webkit-search-cancel-button]:hidden']"
     />
-    <button
-      v-if="clearable && typed"
-      type="button"
-      class="absolute top-1/2 right-0 flex size-(--qh-control) -translate-y-1/2 items-center justify-center rounded-cell text-muted-foreground hover:text-foreground"
-      :aria-label="$t('common.clearSearch')"
-      @click="clear"
-    >
-      <X aria-hidden="true" class="size-4" />
-    </button>
-  </div>
+    <InputGroupAddon v-if="clearable && typed" align="inline-end">
+      <InputGroupButton
+        size="icon-sm"
+        class="touch:size-11"
+        :aria-label="$t('common.clearSearch')"
+        @click="clear"
+      >
+        <X aria-hidden="true" />
+      </InputGroupButton>
+    </InputGroupAddon>
+  </InputGroup>
 </template>

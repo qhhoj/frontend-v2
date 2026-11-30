@@ -1,6 +1,7 @@
 import { buttonClasses } from '@/components/ui/button-classes';
 import type { ButtonTone } from '@/components/ui/button-classes';
 import { CARD_VARIANTS } from '@/components/ui/Card.variants';
+import { INPUT_LOOK } from '@/components/ui/FormField.control';
 
 /**
  * Admin control classes (design-system/qhhoj/pages/admin.md). Heights follow `--qh-control`: 44 px on public pages, and inside `.qh-admin` the small step
@@ -32,8 +33,8 @@ export const BUTTON = {
   danger: buttonClass('danger'),
 } as const;
 
-/** Text inputs, selects and textareas. Text stays at the inherited 16 px, so iOS does not zoom. Disabled: muted pair, no opacity. */
-export const INPUT = `${CONTROL_HEIGHT} w-full rounded-cell border border-input bg-card px-3 text-foreground aria-invalid:border-destructive aria-invalid:inset-ring aria-invalid:inset-ring-destructive disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground`;
+/** Text inputs, selects and textareas: shadcn's `Input` look (`INPUT_LOOK`, `components/ui/FormField.control.ts`) at the control height. Disabled: muted pair, no opacity. */
+export const INPUT = INPUT_LOOK;
 
 /** A checkbox styled as a pill: language and verdict pickers. */
 export const CHECK_CHIP = `inline-flex ${CONTROL_HEIGHT} items-center gap-2 rounded-pill border border-input px-3 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground`;
