@@ -5,9 +5,10 @@ import { useI18n } from 'vue-i18n';
 import { STAFF_USERS_PAGE_SIZE } from '@/api/users-admin.api';
 import EmptyState from '@/components/EmptyState.vue';
 import { ADMIN_BIT_KINDS } from '../shell/admin-bit';
+import AppButton from '@/components/ui/AppButton.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
+import { navCrumbsOf } from '../shell/admin-nav';
 import AdminFilterTabs from '../ui/AdminFilterTabs.vue';
-import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import { BUTTON } from '../ui/controls';
 import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
 import { useSessionStore } from '@/stores/session.store';
 import { usePermissions } from '@/stores/use-permissions';
@@ -28,6 +29,7 @@ import { useStaffUsersQuery } from './users.queries';
 
 const { t } = useI18n();
 const route = useRoute();
+const crumbs = computed(() => navCrumbsOf(route.path, t));
 const router = useRouter();
 const view = computed(() => usersViewFromQuery(route.query));
 const list = useStaffUsersQuery(() => staffUsersQueryOf(view.value));
@@ -103,31 +105,25 @@ const isRolesOpen = ref(false);
 
 <template>
   <div class="flex flex-col gap-6">
-    <AdminPageHeader :title="$t('admin.shell.screens.users')" :lead="$t('admin.users.lead')">
+    <PageHeader
+      :crumbs="crumbs"
+      :title="$t('admin.shell.screens.users')"
+      :lead="$t('admin.users.lead')"
+      :meta="countText ? [countText] : []"
+    >
       <template #actions>
-        <button
-          v-if="can('judge.change_profile')"
-          type="button"
-          :class="BUTTON.secondary"
-          @click="isRolesOpen = true"
-        >
+        <AppButton v-if="can('judge.change_profile')" @click="isRolesOpen = true">
           {{ $t('admin.users.roles.open') }}
-        </button>
-        <button
-          v-if="can('auth.add_user')"
-          type="button"
-          :class="BUTTON.primary"
-          @click="isCreateOpen = true"
-        >
+        </AppButton>
+        <AppButton v-if="can('auth.add_user')" tone="primary" @click="isCreateOpen = true">
           {{ $t('admin.users.create.open') }}
-        </button>
+        </AppButton>
       </template>
-    </AdminPageHeader>
+    </PageHeader>
     <div class="flex flex-col gap-3">
       <AdminFilterBar
         v-model:search="search"
         :search-label="$t('admin.users.list.search.label')"
-        :result-text="countText"
         :exact="exact"
       >
         <template #view>
