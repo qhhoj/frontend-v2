@@ -13,12 +13,12 @@ import { NAV_ITEM_CLASS, splitNavItems } from './nav-overflow';
 const route = useRoute();
 const isCurrent = useIsNavCurrent();
 const linkEvents = useNavLinkEvents();
-/** The current item gets an underline in the glass bar. */
+/** The current item is a filled ghost button (shadcn's navigation look); the others are muted until hovered. */
 const itemClass = (path: string) => [
   NAV_ITEM_CLASS,
   isCurrent(path)
-    ? 'relative font-bold text-primary-text after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:rounded-pill after:bg-primary'
-    : 'text-muted-foreground hover:text-foreground',
+    ? 'bg-accent text-accent-foreground'
+    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
 ];
 
 const wrapper = useTemplateRef<HTMLElement>('wrapper');
@@ -89,9 +89,9 @@ watch(() => route.path, refresh, { flush: 'post' });
     <nav
       ref="navElement"
       :aria-label="$t('nav.main')"
-      class="glass flex w-fit max-w-full gap-0.5 overflow-hidden rounded-pill p-1"
+      class="flex w-fit max-w-full gap-1 overflow-hidden"
     >
-      <div ref="track" class="flex w-max gap-0.5">
+      <div ref="track" class="flex w-max gap-1">
         <RouterLink
           v-for="item in visibleItems"
           :key="item.path"
@@ -112,7 +112,7 @@ watch(() => route.path, refresh, { flush: 'post' });
       inert
       class="pointer-events-none invisible absolute top-0 left-0 h-0 w-0 overflow-hidden"
     >
-      <div ref="measureRow" class="flex w-max gap-0.5">
+      <div ref="measureRow" class="flex w-max gap-1">
         <span
           v-for="item in NAV_ITEMS"
           :key="item.path"

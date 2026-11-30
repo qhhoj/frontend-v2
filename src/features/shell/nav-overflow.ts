@@ -1,6 +1,6 @@
 /** Classes shared by the visible nav items and the hidden copies that are measured, so both have the same width. */
 export const NAV_ITEM_CLASS =
-  'inline-flex min-h-11 items-center rounded-pill px-2 text-sm whitespace-nowrap sm:px-4 sm:text-base';
+  'inline-flex min-h-(--qh-control) items-center rounded-control px-3 text-sm font-medium whitespace-nowrap transition-colors';
 
 export interface NavSplit {
   /** Indexes of the items shown in the bar, in order. */

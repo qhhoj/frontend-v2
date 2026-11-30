@@ -29,35 +29,37 @@ const alerts = useNotificationAlerts();
 
 <template>
   <!-- `data-page-column`: the loading Bits keep to the gutters beside this column (`pageColumn`). -->
-  <header
-    data-page-column
-    class="page-gutter relative flex items-center gap-x-2 py-1.5 md:gap-x-5 md:py-4"
-  >
-    <BrandWordmark />
-    <OfficialModePill v-if="!isPhone" />
-    <AppNav v-if="!isPhone" />
-    <div class="ml-auto flex shrink-0 items-center gap-2">
-      <template v-if="!isPhone">
-        <LocaleToggle />
-        <AppearancePanel />
-      </template>
-      <template v-if="isPhone">
-        <NotificationBell />
-        <AppButton
-          v-if="!session.user && !isSessionPending"
-          :to="{ name: 'login', query: { redirect: route.fullPath } }"
-        >
-          {{ $t('account.login') }}
-        </AppButton>
-        <PhoneMenu />
-      </template>
-      <template v-else>
-        <NotificationBell />
-        <UserMenu />
-      </template>
+  <header class="border-b border-border">
+    <div
+      data-page-column
+      class="page-gutter relative flex items-center gap-x-2 py-1.5 md:gap-x-4 md:py-2.5"
+    >
+      <BrandWordmark />
+      <OfficialModePill v-if="!isPhone" />
+      <AppNav v-if="!isPhone" />
+      <div class="ml-auto flex shrink-0 items-center gap-2">
+        <template v-if="!isPhone">
+          <LocaleToggle />
+          <AppearancePanel />
+        </template>
+        <template v-if="isPhone">
+          <NotificationBell />
+          <AppButton
+            v-if="!session.user && !isSessionPending"
+            :to="{ name: 'login', query: { redirect: route.fullPath } }"
+          >
+            {{ $t('account.login') }}
+          </AppButton>
+          <PhoneMenu />
+        </template>
+        <template v-else>
+          <NotificationBell />
+          <UserMenu />
+        </template>
+      </div>
+      <p class="sr-only" aria-live="polite" data-testid="notification-arrived">
+        {{ alerts.arrivedText.value }}
+      </p>
     </div>
-    <p class="sr-only" aria-live="polite" data-testid="notification-arrived">
-      {{ alerts.arrivedText.value }}
-    </p>
   </header>
 </template>
