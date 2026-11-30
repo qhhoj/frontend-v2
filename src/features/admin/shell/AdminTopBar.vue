@@ -46,7 +46,7 @@ defineEmits<{ search: []; menu: [] }>();
     <!-- Below `lg` the link to the public site lives in the nav sheet. -->
     <RouterLink
       to="/"
-      class="hidden min-h-11 shrink-0 items-center text-sm font-semibold whitespace-nowrap text-primary-text underline lg:flex"
+      class="hidden min-h-(--qh-control) shrink-0 items-center text-sm font-semibold whitespace-nowrap text-primary-text underline lg:flex"
     >
       {{ $t('admin.shell.backToSite') }}
     </RouterLink>
@@ -59,7 +59,7 @@ defineEmits<{ search: []; menu: [] }>();
       aria-haspopup="dialog"
       :aria-expanded="isNavOpen"
       :aria-label="$t('admin.shell.navOpen')"
-      class="flex size-11 shrink-0 items-center justify-center rounded-cell border border-border-strong bg-card hover:bg-accent lg:hidden"
+      class="flex size-(--qh-control) shrink-0 items-center justify-center rounded-cell border border-border-strong bg-card hover:bg-accent lg:hidden"
       @click="$emit('menu')"
     >
       <Menu aria-hidden="true" class="size-5" />

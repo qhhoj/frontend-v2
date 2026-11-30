@@ -71,7 +71,7 @@ defineExpose({ save, discard });
     :class="[CARD, 'flex min-w-0 flex-col gap-4 p-4 sm:p-5']"
   >
     <header>
-      <h2 :id="headingId" class="font-display text-base font-semibold">
+      <h2 :id="headingId" class="text-base font-semibold">
         {{ $t('admin.site.notice.title') }}
       </h2>
       <p class="mt-0.5 max-w-prose text-sm text-muted-foreground">

@@ -238,7 +238,7 @@ defineExpose({
         :aria-invalid="invalid === 'true'"
       />
     </AdminField>
-    <label v-if="user.inContest" class="flex min-h-11 items-center gap-3 text-sm">
+    <label v-if="user.inContest" class="flex min-h-10 touch:min-h-11 items-center gap-3 text-sm">
       <input v-model="form.leaveCurrentContest" type="checkbox" class="size-5 accent-primary" />
       {{ $t('admin.users.edit.profile.leaveContest') }}
     </label>

@@ -151,7 +151,7 @@ defineExpose({ save, discard: discardEdits });
     :class="[CARD, 'flex min-w-0 flex-col']"
   >
     <header class="px-4 pt-4 sm:px-5">
-      <h2 :id="headingId" class="font-display text-base font-semibold">
+      <h2 :id="headingId" class="text-base font-semibold">
         {{ $t(`admin.settings.blocks.${block.id}.title`) }}
       </h2>
       <p class="mt-0.5 max-w-prose text-sm text-muted-foreground">

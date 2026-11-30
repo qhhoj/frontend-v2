@@ -20,7 +20,7 @@ const hasMore = () =>
 
 <template>
   <section class="flex flex-col gap-3" :aria-label="$t('admin.site.config.history.title')">
-    <h3 class="font-display text-base font-bold">{{ $t('admin.site.config.history.title') }}</h3>
+    <h3 class="text-base font-semibold">{{ $t('admin.site.config.history.title') }}</h3>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton><SkeletonBlock class="h-24 w-full" /></template>
       <p v-if="!data?.items.length" class="text-sm text-muted-foreground">

@@ -47,12 +47,12 @@ const rows = computed(() =>
     data-testid="admin-recent-changes"
   >
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="admin-recent-changes-title" class="font-display text-base font-semibold">
+      <h2 id="admin-recent-changes-title" class="text-base font-semibold">
         {{ $t('admin.audit.recent.title') }}
       </h2>
       <RouterLink
         :to="{ name: adminRouteName('log') }"
-        class="inline-flex min-h-11 items-center text-sm font-semibold text-primary-text hover:underline"
+        class="inline-flex min-h-(--qh-control) items-center text-sm font-semibold text-primary-text hover:underline"
       >
         {{ $t('admin.audit.recent.all') }}
       </RouterLink>

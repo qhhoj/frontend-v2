@@ -65,7 +65,7 @@ const isImpersonateOpen = ref(false);
       class="flex flex-col rounded-row border border-destructive px-4 py-4"
       :aria-label="$t('admin.users.edit.danger')"
     >
-      <h3 class="mb-2 font-display text-base font-semibold text-destructive">
+      <h3 class="mb-2 text-base font-semibold text-destructive">
         {{ $t('admin.users.edit.danger') }}
       </h3>
       <div class="flex flex-col divide-y divide-border">

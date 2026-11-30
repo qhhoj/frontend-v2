@@ -27,11 +27,7 @@ const headingId = useId();
     class="scroll-mt-4 border-t px-4 py-5 first:border-t-0 sm:px-5"
     :class="danger ? 'border-destructive' : 'border-border'"
   >
-    <h2
-      :id="headingId"
-      class="font-display text-base font-semibold"
-      :class="danger && 'text-destructive'"
-    >
+    <h2 :id="headingId" class="text-base font-semibold" :class="danger && 'text-destructive'">
       {{ title }}
     </h2>
     <p v-if="description" class="mt-0.5 text-sm text-muted-foreground">{{ description }}</p>

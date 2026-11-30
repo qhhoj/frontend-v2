@@ -52,7 +52,7 @@ const lines = computed(() => changeLinesOf(props.revision.changes));
         <div class="flex flex-wrap justify-end gap-2">
           <button
             type="button"
-            class="min-h-11 rounded-pill border border-border px-3 text-sm font-semibold hover:bg-accent"
+            class="min-h-(--qh-control) rounded-control border border-input px-3 text-sm font-semibold hover:bg-accent"
             :aria-expanded="isOpen"
             :aria-label="t('admin.pages.history.showChanges')"
             @click="emit('toggle')"

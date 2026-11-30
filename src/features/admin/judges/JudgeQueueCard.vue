@@ -48,7 +48,7 @@ const largest = computed(() =>
     aria-labelledby="judge-queue-title"
   >
     <header class="flex flex-wrap items-center gap-3">
-      <h2 id="judge-queue-title" class="font-display text-base font-bold">
+      <h2 id="judge-queue-title" class="text-base font-semibold">
         {{ $t('admin.judges.queue.title') }}
       </h2>
       <RouterLink
@@ -66,7 +66,7 @@ const largest = computed(() =>
       <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div v-for="tile in tiles" :key="tile.key">
           <dt class="text-sm text-muted-foreground">{{ $t(`admin.judges.queue.${tile.key}`) }}</dt>
-          <dd class="font-display text-display leading-8 font-semibold">{{ tile.value }}</dd>
+          <dd class="text-display leading-8 font-semibold">{{ tile.value }}</dd>
         </div>
       </dl>
       <ul v-if="alerts.length" role="alert" class="flex flex-col gap-2">

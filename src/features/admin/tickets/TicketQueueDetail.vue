@@ -145,7 +145,7 @@ const toggleGood = () => {
             @sent="onSent"
           >
             <template #options>
-              <label class="flex min-h-11 items-center gap-2 text-sm font-medium">
+              <label class="flex min-h-10 touch:min-h-11 items-center gap-2 text-sm font-medium">
                 <input
                   id="close-after-reply"
                   v-model="closeAfterReply"

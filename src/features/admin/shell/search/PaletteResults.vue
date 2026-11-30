@@ -31,7 +31,7 @@ const groups = computed(() =>
     >
       <span
         :id="`${listboxId}-${group.id}`"
-        class="px-3 pb-1 text-caption leading-4 font-bold tracking-wide text-muted-foreground uppercase"
+        class="px-3 pb-1 text-caption leading-4 font-semibold tracking-wide text-muted-foreground uppercase"
       >
         {{ $t(`admin.shell.search.groups.${group.id}`) }}
       </span>
@@ -41,7 +41,7 @@ const groups = computed(() =>
         :key="entry.key"
         role="option"
         :aria-selected="entry.key === activeKey"
-        class="flex min-h-11 cursor-pointer flex-col justify-center rounded-row px-3 py-1.5 aria-selected:bg-primary-soft aria-selected:text-primary-soft-foreground"
+        class="flex min-h-10 cursor-pointer flex-col touch:min-h-11 justify-center rounded-row px-3 py-1.5 aria-selected:bg-primary-soft aria-selected:text-primary-soft-foreground"
         @mousedown.prevent
         @mousemove="emit('hover', entry.key)"
         @click="emit('choose', entry)"
