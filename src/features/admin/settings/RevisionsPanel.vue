@@ -88,11 +88,7 @@ function restoreFailureText(failure: ApiError): string {
   <section ref="root" data-testid="revisions" :class="[CARD, 'flex flex-col gap-4 p-4']">
     <header class="flex flex-wrap items-start justify-between gap-2">
       <div class="flex flex-col gap-1">
-        <h2
-          ref="heading"
-          tabindex="-1"
-          class="font-display text-base font-semibold focus-visible:outline-none"
-        >
+        <h2 ref="heading" tabindex="-1" class="text-base font-semibold focus-visible:outline-none">
           {{ t('admin.settings.revisions.title', { key: settingKey }) }}
         </h2>
         <p class="text-sm text-muted-foreground">{{ t('admin.settings.revisions.subtitle') }}</p>

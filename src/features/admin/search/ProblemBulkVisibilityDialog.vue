@@ -57,7 +57,7 @@ const verb = computed(() => (props.isPublic ? 'publish' : 'unpublish'));
       <p class="font-mono text-caption leading-4 break-words text-muted-foreground">
         {{ codes.join(', ') }}
       </p>
-      <label v-if="canSetDate" class="flex min-h-11 items-center gap-3">
+      <label v-if="canSetDate" class="flex min-h-10 touch:min-h-11 items-center gap-3">
         <input v-model="setDateToNow" type="checkbox" class="size-5" />
         {{ $t('admin.problemList.bulk.setDateToNow') }}
       </label>

@@ -36,7 +36,7 @@ const ACTION_TONE: Record<string, ChipTone> = {
     class="flex min-w-0 flex-col gap-3"
   >
     <header>
-      <h3 :id="`org-history-${slug}`" class="font-display text-base font-semibold">
+      <h3 :id="`org-history-${slug}`" class="text-base font-semibold">
         {{ $t('admin.organizations.history.title') }}
       </h3>
       <p class="m-0 text-sm text-muted-foreground">{{ $t('admin.organizations.history.lead') }}</p>

@@ -51,7 +51,7 @@ const seatsText = computed(() => {
     class="flex min-w-0 flex-col gap-3"
   >
     <header class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-      <h3 :id="`join-requests-${slug}`" class="font-display text-base font-semibold">
+      <h3 :id="`join-requests-${slug}`" class="text-base font-semibold">
         {{ $t('admin.organizations.requests.title') }}
       </h3>
       <span data-testid="seats-line" class="text-sm text-muted-foreground tabular-nums">{{
