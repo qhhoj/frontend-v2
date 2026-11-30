@@ -1,5 +1,5 @@
-// A form control's border must reach 3:1 against its ground (WCAG 1.4.11, docs/design-language.md, Control border): `border-input`.
-// The hairline tokens `border-border` and `border-border-strong` are 1.3-1.8:1 and belong to cards, dividers and menus, never to a field.
+// A form control takes the one control border, `border-input` (shadcn's `--input`), so every field and outline button changes together.
+// The hairline tokens `border-border` and `border-border-strong` belong to cards, dividers and menus, never to a field.
 // A control is an `<input>`, `<select>` or `<textarea>`, or an element or string that styles one: a placeholder, a wrapper that shows focus-within
 // or a focused or checked child. Such a variant is `placeholder:`, `focus-within:`, `has-checked:`, `has-focus-visible:`, `has-[...focus|checked...]:`,
 // an arbitrary `[&:focus-within]:` or `[&:has(:checked)]:`, or a `group-`/`peer-` form of those, with or without a breakpoint prefix.

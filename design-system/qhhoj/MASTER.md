@@ -1,3 +1,8 @@
+> **Superseded on 2026-11-30** by the shadcn-vue rework for tokens, radii, control sizes, fonts, themes and motion
+> (shadcn look, Inter, light and dark only, transitions.dev motion). The current reference is the web-style skill
+> (`.claude/skills/qhhoj-web-style/SKILL.md`) and the kit README (`src/components/ui/README.md`).
+> The sections on layout rules, copy and the mascot still apply.
+
 # Clay — QHHOJ Design System (Master)
 
 Clay is the QHHOJ design language (tokens, primitives, rules, rollout: `docs/design-language.md`). Clay & ivory is its default theme, Glass an optional theme family.

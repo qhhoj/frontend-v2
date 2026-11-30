@@ -5,7 +5,7 @@ Why things are the way they are: [docs/decisions.md](docs/decisions.md).
 ## Stack
 
 - API types: `openapi-typescript` 7.13.0 (exact) generates `src/api/generated/schema.d.ts` from the committed backend snapshot
-- Vue 3.5, Vite 8, TypeScript 5.9 (strict, `noUncheckedIndexedAccess`), Vue Router 5, Pinia 4, @tanstack/vue-query 5, vue-i18n 11, Tailwind 4, PrimeVue 4.5.5 (MIT, unstyled), lucide-vue-next, @fontsource fonts
+- Vue 3.5, Vite 8, TypeScript 5.9 (strict, `noUncheckedIndexedAccess`), Vue Router 5, Pinia 4, @tanstack/vue-query 5, vue-i18n 11, Tailwind 4, shadcn-vue (on Reka UI), lucide-vue-next, @fontsource fonts
 - Versions are exact in `package.json`. TypeScript stays on 5.9: typescript-eslint 8 supports `<6.1`
 - Tests: Vitest 5 + jsdom + @vue/test-utils
 
@@ -49,12 +49,12 @@ Run `npm run prepush`. It runs Prettier and ESLint `--fix` on the files you chan
 
 ## Styling
 
-- Components use the semantic utilities from `src/theme/styles.css` only (`bg-surface`, `text-content`, `text-muted`, `border-line`, `rounded-card`, `font-display`, ...). Tailwind's own palette, fonts and radii are removed
+- Components use the semantic utilities from `src/theme/styles.css` only (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `rounded-card`, `font-sans`, ...: shadcn's names plus QHHOJ's extras; see the web-style skill). Tailwind's own palette and fonts are removed, and its radius steps belong to the generated components
 - No colour literals outside `src/theme/themes/*.css` (specs excepted): `npm run lint:tokens` fails on them. Bit's sprite palettes in `src/mascot/bit-sprite.ts` are the only exception (sprite colours, like an image asset); `lint:tokens` skips that one file
 - Classes picked at runtime come from a static `Record<..., string>` map (Tailwind must see the full class names)
 - Card: `Card` (a flat hairline card on shadcn's card surface); user-written HTML (posts, comments, about pages) goes in `UserContent`, which contains it (see decisions)
-- Overlays (menus, popovers) are opaque `bg-surface-solid`
-- PrimeVue is unstyled; its look lives in `src/theme/primevue-preset.ts` with the same utilities
+- Overlays (menus, popovers) are opaque (`bg-popover`)
+- Generated shadcn-vue components live in `src/components/shadcn/` and are never edited; the kit in `src/components/ui/` wraps them
 - Screens are built only from an approved mock-up; others get logic and plain placeholder markup
 
 ## Add a theme

@@ -1,62 +1,85 @@
 ---
 name: qhhoj-web-style
-description: Use for any QHHOJ frontend UI work — building or changing Vue components, pages, styles, Tailwind classes, layouts, mock-ups or screenshots, public or admin. Describes Clay, the site's design language: tokens, primitives, layout, phone rules, copy, and the mock-up process.
+description: Use for any QHHOJ frontend UI work — building or changing Vue components, pages, styles, Tailwind classes, layouts, mock-ups or screenshots, public or admin. Describes the site's UI system: shadcn-vue with the shadcn look, the kit, tokens, motion, layout, phone rules, copy, and the mock-up process.
 ---
 
-# Clay — QHHOJ web style
+# QHHOJ web style
 
-Follow this for every change that affects what the site looks like. Long form: `docs/design-language.md` (tokens, primitives, phases) and `design-system/qhhoj/MASTER.md` (themes, colour roles, checklist); page overrides in `design-system/qhhoj/pages/*.md`; Bit mascot in `design-system/qhhoj/mascot.md`.
+Follow this for every change that affects what the site looks like. Decisions: the 2026-11-30 entries of `docs/decisions.md`. `docs/design-language.md` and `design-system/qhhoj/MASTER.md` predate the rework: only their layout, copy and mascot sections still apply. Page overrides: `design-system/qhhoj/pages/*.md`. Mascot: `design-system/qhhoj/mascot.md`.
 
-## 1. Identity
+## 1. System
 
-- Clay is the QHHOJ design language. Clay & ivory is its default theme (light-first, ivory ground, white cards, hairline borders, solid clay primary, warm charcoal dark twin). Glass is an optional theme family (`glass-dark`, `glass-light`).
-- Components never know the theme. Use semantic utilities (`glass rounded-card`, `bg-surface`, `bg-gradient-accent`, `text-muted`, `border-line`); the theme decides what they render.
-- Bit, the pixel mascot, keeps its sprite colours in every theme. Rules: `mascot.md`.
+- The UI is shadcn-vue (the Vue port of shadcn/ui, on Reka UI) with the shadcn look: neutral greys, Inter, light and dark. The QHHOJ accent is `primary`. Motion follows transitions.dev.
+- Generated components live in `src/components/shadcn/`, kept as the CLI wrote them. Never edit or restyle them (one exception: a hard-coded English string may become a prop or slot, with a one-line comment). Lint, ESLint and Prettier skip the folder.
+- The kit in `src/components/ui/` wraps them. New code imports the kit; if a job has no part, add one to the kit instead of styling a generated component in a page.
+- Components never know the theme: use semantic classes (`bg-card`, `text-muted-foreground`, `border-border`); the theme files decide the values. No manual `dark:` colour overrides.
+- Bit, the pixel mascot, keeps its sprite colours in every theme.
+- Tailwind only generates classes written literally in source: never build class names with string replacement or template strings. Choose between whole class names with a `Record` or `cn()`. Tailwind reads `src/` and `index.html` only.
 
 ## 2. Tokens
 
-Type scale (font size only; leading comes from the primitive or a `leading-*` class):
+**Colour.** Classes use shadcn's names: `background`, `foreground`, `card`, `popover`, `primary` (+ `-foreground`), `secondary`, `muted`, `muted-foreground`, `accent`, `destructive`, `border`, `input`, `ring`. QHHOJ extras: `primary-text` (brand-coloured text, 4.5:1), `primary-soft` + `primary-soft-foreground` (active or selected tint), `border-strong` (menus, popovers), `positive`/`positive-bg`, `destructive-bg`, `warning`/`warning-bg`, `info`/`info-bg`, `tag-1..8`, `verdict-*` (verdicts only), `tier-*`. `accent` and `muted` now mean shadcn's hover fill and grey fill (not the brand colour or muted text): brand is `primary`, muted text is `text-muted-foreground`. The old names (`text-content`, `bg-surface`, `border-line`, `bg-accent-soft`, `ring-focus`, `text-negative` ...) are a lint error (`scripts/retired-utilities.mjs`). No colour literals outside `src/theme/themes/`.
 
-| Class                              | px  | Use                                                                                         |
-| ---------------------------------- | --- | ------------------------------------------------------------------------------------------- |
-| `text-tiny`                        | 11  | counts, badges                                                                              |
-| `text-caption`                     | 12  | chips, small labels                                                                         |
-| `text-meta`                        | 13  | table headers, hints, meta lines, errors                                                    |
-| `text-sm`                          | 14  | UI, controls, table cells (Tailwind's, leading 20)                                          |
-| `text-base`                        | 16  | prose and every input (Tailwind's, leading 24)                                              |
-| `text-title`                       | 17  | card titles (with `font-semibold`/`font-bold`)                                              |
-| `text-subtitle`                    | 18  | lead lines, dialog titles (add a `leading-*`)                                               |
-| `text-section`                     | 20  | section titles outside cards (add a `leading-*`)                                            |
-| `text-display`                     | 24  | display headings, big numbers (add a `leading-*`)                                           |
-| `page-title` utility / `text-page` | 26  | the one h1 per page                                                                         |
-| `text-stat`                        | 26  | stat values: `font-mono tabular-nums`; profile rating and overview tiles use `font-display` |
-| `text-hero`                        | 40  | countdowns only                                                                             |
-| `text-score`                       | 56  | the submission score, the home rating figure                                                |
+**Where values live.** Colours: `src/theme/themes/*.css` (`--qh-*`), aliased to shadcn's variables in `src/theme/shadcn.css`. Sizes: `src/theme/tokens.css`. Class names: `@theme` in `src/theme/styles.css`.
 
-Other tokens:
+**Radius** (shadcn `--radius` 10 px): `rounded-control` 8 (buttons, inputs) · `rounded-cell` 8 (code, small cells) · `rounded-row` 10 (inset tiles, notices, menus) · `rounded-card` 14 (cards, dialogs) · `rounded-pill` (chips, tabs, segmented) · `rounded-skeleton` 8. Stock `rounded-md|lg|xl` belong to generated components only; lint rejects them in app code.
 
-- Control height, three steps only: `md` 44 px `--qh-control` (every public control, toolbars included) · `sm` 36 px, 44 on coarse pointers `--qh-control-sm` (every control under `.qh-admin`, and any control inside a table or list row) · `lg` 56 px `--qh-control-lg` (submit swap card only). The scope sets the height: page-level controls pass no `size`, and `size="sm"` appears only inside a row. Use as `h-(--qh-control)`.
+**Control height**, three steps: `md` 36 px `--qh-control` · `sm` 32 px `--qh-control-sm` (inside a table or list row) · `lg` 40 px `--qh-control-lg`. All three are 44 px on touch (coarse pointer or viewport up to 640 px). `.qh-admin` (on `<html>` while the admin shell is mounted) makes the default control 32 px. Use as `min-h-(--qh-control)`. Page-level controls pass no `size`; `size="sm"` appears only inside a row.
+
+**Type scale** (font size only; add a `leading-*` where the step needs one):
+
+| Class                        | px  | Use                                                                 |
+| ---------------------------- | --- | ------------------------------------------------------------------- |
+| `text-tiny`                  | 11  | counts, badges                                                      |
+| `text-caption`               | 12  | chips, small labels                                                 |
+| `text-meta`                  | 13  | table headers, hints, meta lines, errors                            |
+| `text-sm` / `text-base`      | 14 / 16 | UI, controls, table cells / prose; inputs are 16 on touch       |
+| `text-title`                 | 17  | headings between base and subtitle (`Card title` is 16 semibold)    |
+| `text-subtitle`              | 18  | lead lines, dialog titles                                           |
+| `text-section`               | 20  | section titles (`section-title` utility)                            |
+| `text-display` / `text-page` | 24  | display headings, big numbers / the one h1 (`page-title` utility)   |
+| `text-stat`                  | 26  | stat values: `font-mono tabular-nums`                               |
+| `text-hero` / `text-score`   | 40 / 56 | countdowns / the submission score, home rating figure           |
+
+Stock `text-xs` and `text-lg` ... `text-9xl` are lint errors.
+
+**Shadows** are Tailwind's own (`shadow-xs` on controls and cards) plus `shadow-float`. The `glass` utility is the page card (card colour, hairline, `shadow-xs`); its name is left from the retired Glass look.
+
+**Dark mode.** `dark:` is `html[data-theme$='dark']`, not shadcn's `.dark` class (the pre-paint script, stores and backend drive that attribute). `touch:` and `no-touch:` are custom variants (coarse pointer or width up to 640 px, and its opposite).
+
+**Fonts.** Inter Variable (`font-sans`, `font-display`, `font-heading`) and JetBrains Mono 400/600 (`font-mono`), self-hosted through `@fontsource` and imported in `styles.css`. Never import Google Fonts.
+
+**Themes.** Light and dark only: `clay-light` and `clay-dark` (the ids stay because accounts store them; `registry.ts`). Glass is retired. Eight accent presets (`ACCENTS` in `src/theme/appearance.ts`) are rules in each theme file and change `primary`. Add a theme or accent: CONTRIBUTING.md.
+
+**Other tokens.**
+
 - Chips: `sm` 22 / `md` 28 px; an interactive chip gets its 44 px hit area from `::after`.
-- Dialog widths: `Modal` `sm` 480 · `md` 640 · `lg` 760, full screen under 640 px. No other widths.
-- Radius by role: controls `rounded-control` (pill on public pages; 12 px under `.qh-admin`) · inputs and code `rounded-cell` 12 · inset tiles and notices `rounded-row` 16 · cards and dialogs `rounded-card` 24 · chips, tabs, segmented `rounded-pill`. A menu or popover is `rounded-row`.
-- Spacing: page blocks 24 (`gap-6`) · card padding from `Card padding` (16/20/24, up to 32) · form fields 20 apart (`gap-5`) · label to input 6 · button groups 8 (`gap-2`). Titles: card `text-title` (through `Card title`), section `section-title`, dialog `text-subtitle`; `text-caption` is the 12 px step.
-- Z: `z-sticky` 10 · `z-savebar` 20 · `z-header` 30 · `z-bit` 40 · `z-overlay` 50 · `z-toast` 1200.
-- Colour roles: `content`, `muted`, `line`, `accent*`, `positive`, `negative`, `warning`/`warning-bg`, `info`/`info-bg`, `tag-1..8`, `verdict-*` (verdicts only), `tier-*`.
-- Control border: `border-line-control` on inputs, selects, textareas and secondary buttons (3:1 on their ground, WCAG 1.4.11); `border-line` stays the hairline of cards and dividers, `border-line-strong` the edge of menus and popovers.
-- Elevation: `shadow-float` on floating surfaces only (Modal, menus, popovers, toasts get it from the kit); everything else is flat.
-- Icons (Lucide): 14 dense admin chrome and small chips · 16 default · 20 hero and empty states, stroke 2 (Lucide's default; pass no `:stroke-width`). `IconButton` and `Chip` size an icon with no `size-*` class themselves. Glyphs (✓ ✗ ⋯ ↵) are icons.
+- Dialog widths: `Modal` `sm` 480 · `md` 640 · `lg` 760 (`lg` full screen under 640 px); without `size` 448. No other widths.
+- Spacing: page blocks 24 (`gap-6`) · card padding 16/20/24 (`Card padding`) · form fields 20 (`gap-5`) · label to input 6 · button groups 8 (`gap-2`).
+- Z: `z-sticky` 10 · `z-savebar` 20 · `z-header` 30 · `z-bit` 40 · `z-overlay` 50 · `z-toast` 1200. Never `z-50` or `z-[…]`.
+- Control border: inputs, selects, textareas and secondary buttons take `border-input`; `border-border` is the hairline of cards and dividers (lint refuses it on a form control). `--input` is shadcn's light hairline, below 3:1 on its ground, an owner choice (decisions 2026-11-30).
+- Icons (Lucide): 14 dense admin chrome and small chips · 16 default · 20 hero and empty states, stroke 2 (pass no `:stroke-width`). `IconButton` and `Chip` size an icon with no `size-*` class themselves. Glyphs (✓ ✗ ⋯ ↵) are icons.
 - Language marks: the one exception to Lucide-only. A programming language is shown as `LanguageLabel` (icon + name) or `LanguageIcon` (`src/components/language/`): a monochrome logo in the text colour, 16 px inline or a 32 px tile; versions share their language's icon; a language without a logo gets a Lucide icon or a short glyph in the same box. Never print `language.name` bare (native options and sentences excepted), never use a brand mark for anything but a language, never as a control. New logos and their licences: `src/assets/languages/LICENSES.md`.
-- Placeholder: muted text, never the content colour at 50 %.
-- Motion: `--qh-duration-fast` 150 ms, `--qh-duration` 200 ms, on colour, border and opacity only: `transition-colors`, never bare `transition`/`transition-all`/`transition-transform` (real motion such as a chevron turning is allowlisted with a reason in `scripts/transition-utilities.mjs`).
+- Placeholder: `text-muted-foreground`, never the content colour at 50 %.
 - Admin density: `--qa-row`, `--qa-control`, `--qa-chip`, `--qa-gap` are global (`src/theme/tokens.css`); `--qa-gutter` and `--qa-sidebar` are admin-shell only (`src/features/admin/ui/admin-density.css`).
 
-`npm run lint:tokens` fails on: raw colours outside `src/theme/themes/`, stock `rounded`/`rounded-lg`/`shadow-*` (the theme resets them, they render nothing; `shadow-float` and `shadow-glow` are ours), stock `text-lg` … `text-9xl` (use the steps above; a swapped `text-xl` keeps its line with `leading-7`), `rounded-tile`/`rounded-panel`, bare `transition`/`transition-all`/`transition-transform`, `uppercase` on a table header, `border-line`/`border-line-strong` on a form control (its border is `border-line-control`), `text-[<n>px]`, `rounded-[…]`, `z-[…]`. The only exceptions are listed per file in `ALLOWED` in `scripts/arbitrary-utilities.mjs`; do not add to it without a reason line in the PR.
+**Motion.**
 
-## 3. Primitives
+- Tokens are in `src/theme/motion.css` (the transitions.dev scale: `--duration-*`, `--ease-*`, `--distance-*`, `--scale-*`, `--blur-*`). Pick one by what the motion does, not its number: each token's usage is in its comment (for example `--duration-quick` closes and swaps, `--duration-fast` opens, `--duration-slow` opens a panel).
+- Recipes the app uses sit one per file in `src/theme/transitions/` (accordion, checkbox-check, icon-swap, learn-more-hover, menu-dropdown, modal, skeleton-reveal, tabs-sliding, toast, toggle) and are imported in `styles.css`. The kit applies them; a page does not hand-write motion.
+- Colour, border and opacity changes: `transition-colors` (it reads `--qh-duration-fast`). Bare `transition`, `transition-all` and `transition-transform` are lint errors; real motion is allowlisted with a reason in `scripts/transition-utilities.mjs`.
+- Add a recipe: read its file in the `transitions-dev` skill. Copy its CSS to `src/theme/transitions/<name>.css`, replacing literal durations and easings that have a same-usage token with the token and literal colours with theme variables, keeping its `prefers-reduced-motion` block and only the variables it needs (not all of `_root.css`). Add one `@import` after `./motion.css` in `styles.css`. Make sure only one animation runs on the element (`tw-animate-css` classes of a generated component may animate it too).
+- Reduced motion zeroes every `--duration-*`; low-power mode (`data-low-power` on `<html>`) stops motion. A recipe that moves or blurs still ships its own reduced-motion guard.
 
-The kit lives in `src/components/ui/`; new code imports from there. The part for each need, its key props and the wrapper it replaces: `src/components/ui/README.md` (the one copy; keep it current when a kit prop changes).
+`npm run lint:tokens` also fails on arbitrary `text-[<n>px]`, `rounded-[…]`, `z-[…]` (exceptions per file in `scripts/arbitrary-utilities.mjs`; add none without a reason line in the PR), a raw `<h1` outside `PageHeader`, an `EmptyState` without `#action`, and raw elements or old wrapper imports above a file's baseline.
 
-Thin wrappers kept for old call sites (ESLint rejects a new import of `AdminField`, `AdminChip`, `AdminPageHeader`, `AdminDataTable`, `AdminNotice`, `GlassCard` and the `controls.ts` classes; ledger in `docs/wrapper-migration.md`): `GlassCard`, `PillTabs`, `AdminPageHeader`, `AdminField`, `AdminChip`, `AdminTabs`, `AdminFilterTabs`, `AdminDataTable`, `AdminFilterBar`, `AdminSaveBar`, `AdminNotice`, `AdminSwitch` (adds `lockedBy`), `SettingsNotice`, `AuthNotice`, `SettingsCard`, `AuthField`, `use-admin-toast` (re-exports `useToast`), `controls.ts` classes. Use the `ui/` part in new code.
+## 3. The kit and the tools
+
+- The part for each job, its key props and what it replaces: `src/components/ui/README.md` (the one copy; keep it current when a kit prop changes). A job with a part never gets a hand-built recipe.
+- Thin wrappers (`AdminField`, `AdminChip`, `GlassCard`, `controls.ts` and others) stay for old call sites only; ESLint rejects a new import. List: `scripts/wrapper-imports.mjs`; ledger: `docs/wrapper-migration.md`.
+- `src/lib/cn.ts` is the class merger. The bare `cn` import is an alias to it (`vite.config.ts`, `tsconfig.app.json`), so generated components use it unedited. It knows our scales; without that, tailwind-merge takes `text-meta` for a colour and keeps both of `rounded-md rounded-control`. A new step of a scale in `styles.css` goes into `createCn` there.
+- Add a shadcn-vue component: `npx shadcn-vue@latest add <name> -y`; revert any change the CLI makes to `src/theme/styles.css` (`git checkout src/theme/styles.css`); pin every dependency it adds to an exact version in `package.json`; never import Google Fonts. Then render it from a kit part and add the part to the README.
+- Third-party skills `shadcn-vue`, `transitions-dev` and `transitions-polish` are pinned in `skills-lock.json`, restored with `npx skills experimental_install` and git-ignored. Read `shadcn-vue` before adding or composing a generated component, `transitions-dev` before adding a motion recipe, `transitions-polish` before tuning motion that already exists.
 
 ## 4. Rules
 
@@ -64,10 +87,10 @@ The kit part for each job is in `src/components/ui/README.md` (the one table; a 
 
 **Touch and inputs**
 
-- Every interactive element has a hit area of at least 44×44 px on a coarse pointer (padding or `::after`); every text input renders 16 px text at every width. OTP cells (60 px) and code editors are the exceptions.
+- Every interactive element has a hit area of at least 44×44 px on a coarse pointer (padding or `::after`); every text input renders 16 px text on touch screens (a global rule in `styles.css`). OTP cells (60 px) and code editors are the exceptions.
 - Helper text is one line (~60 chars); longer help goes behind a "?" button. An error replaces the hint. Optional fields say "(tùy chọn)".
 - Disabled = `aria-disabled` + muted token pair with the reason visible (hint or `#note`), never native `disabled` on a button, never `opacity`. A busy button shows a spinner (`AppButton loading`).
-- Active tab = `bg-accent-soft` + `text-accent-soft-text` + accent border.
+- A pressed toggle (`AppButton pressed`, `Chip pressed`) = `bg-primary-soft` + `text-primary-soft-foreground` + `border-primary`. Tabs wear shadcn's tabs look (`Tabs.classes.ts`).
 
 **Lists** (one pattern)
 
@@ -75,20 +98,20 @@ The kit part for each job is in `src/components/ui/README.md` (the one table; a 
 - The whole row opens the record through `rowTo` (in admin, its editor); the name cell stays a real link; no separate "Mở"/"Xem"/"Sửa" button repeats the row.
 - Other row actions: at most one visible `AppButton size="sm"`, the rest in `RowMenu` ("Thêm thao tác"), destructive items last and red.
 - Selection shows `BulkBar`; a bulk result is a toast with a count, per-row failures an inline `Notice` above the table.
-- Tables: numbers right-aligned `font-mono tabular-nums whitespace-nowrap`; headers `text-meta text-muted`. Public lists with more than 4 columns stack to cards under 640 px; ranking boards keep sticky rank + name and scroll sideways. Queues (tickets, reports) keep master-detail; below `xl` the detail replaces the list and has a back bar.
+- Tables: numbers right-aligned `font-mono tabular-nums whitespace-nowrap`; headers `text-meta text-muted-foreground`. Public lists with more than 4 columns stack to cards under 640 px; ranking boards keep sticky rank + name and scroll sideways. Queues (tickets, reports) keep master-detail; below `xl` the detail replaces the list and has a back bar.
 - No horizontal page scroll from 320 to 1440 px.
 
 **Create**
 
 - Creating starts from the list's `PageHeader` primary, labelled "Tạo <đối tượng>", never from an always-open inline card or a row menu.
-- A small record (8 fields or fewer) opens an `EditDrawer` (`Drawer` + form + `SaveBar variant="footer" allowClean` + leave guard) that also edits it. A large record (problem, contest) has a create page with only the required fields and lands on the editor's first unfinished step. A short public create is a `Modal` + `#footer`; a long one (ticket, post) is its own page.
+- A small record (8 fields or fewer) opens a `Drawer` (form + `SaveBar variant="footer" allowClean` + leave guard) that also edits it. A large record (problem, contest) has a create page with only the required fields and lands on the editor's first unfinished step. A short public create is a `Modal` + `#footer`; a long one (ticket, post) is its own page.
 - Success navigates to the new record; a failure is an inline `Notice`.
 
 **Save** (one commit model per screen: page, editor tab, drawer or dialog)
 
 - Fields save through `SaveBar` + `useLeaveGuard`. The label is "Lưu" and the noun goes in the status text; "Hủy thay đổi" asks to confirm when more than one change is pending; an editor tab with unsaved changes shows a dot and the count.
 - A SaveBar screen has no per-card Save button. A sub-record with its own lifecycle (webhook, test archive, file) opens in a `Modal` or `Drawer` with its own footer. A card on a tab without a page SaveBar may carry `SaveBar variant="footer"`, which is then the tab's one model.
-- Instant actions (applied on click) are for on/off state, uploads and lifecycle actions (publish, freeze, rejudge, delete). Each one shows its state next to the control ("Đang hiển thị · áp dụng ngay"), confirms when it changes what other users see or cannot be undone (`ConfirmDialog`, or `Switch confirm`), and on a screen with unsaved edits is offered as "Lưu rồi <động từ>" or blocked with the reason. An on/off inside a form saved later is a `Checkbox`.
+- Instant actions (applied on click) are for on/off state, uploads and lifecycle actions (publish, freeze, rejudge, delete). Each one shows its state next to the control ("Đang hiển thị · áp dụng ngay"), confirms when it changes what other users see or cannot be undone (`ConfirmDialog`), and on a screen with unsaved edits is offered as "Lưu rồi <động từ>" or blocked with the reason. An on/off inside a form saved later is a `Checkbox`.
 - Feedback: standing state or refusal → `Notice` next to its cause (`inline` for one line); form save → SaveBar text ("Đã lưu lúc 14:02", no toast); row, bulk and background actions → toast. A failure is an inline `Notice` next to its cause, never toast-only.
 
 **Primary action**

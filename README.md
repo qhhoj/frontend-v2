@@ -38,15 +38,16 @@ UI journeys are checked by agent-run Markdown click-by-click test scripts, kept 
 
 ```
 src/
-  main.ts, app-plugins.ts   bootstrap (Pinia, router, i18n, vue-query, PrimeVue unstyled)
+  main.ts, app-plugins.ts   bootstrap (Pinia, router, i18n, vue-query)
   router/                   route table, guards (session, 2FA, password change, admin area), safe redirects
   api/                      fetch client, SSE, DTO types, one <area>.api.ts per backend area
   stores/                   Pinia: session, locale (the theme store lives in theme/)
-  theme/                    tokens, one CSS file per theme, registry, theme store, PrimeVue preset
+  theme/                    tokens, one CSS file per theme, registry, theme store, motion tokens and recipes
   i18n/                     vi.json (default), en.json
   lib/                      pure helpers (verdicts, rating tiers, formats, dates, ranking cells)
+  components/shadcn/        generated shadcn-vue components (not edited)
   components/               shared UI parts
-  components/ui/            the Clay kit (AppButton, Card, DataTable, ...): see its README
+  components/ui/            the kit on shadcn-vue (AppButton, Card, DataTable, ...): see its README
   mascot/                   Bit, the pixel mascot: sprites, moods, placements
   assets/languages/         language logos and their licences
   features/<area>/          pages, their parts, <area>.queries.ts
@@ -55,7 +56,7 @@ src/
 scripts/check-tokens.mjs    lint:tokens
 scripts/check-vi-copy.mjs   lint:copy
 scripts/check-date-format.mjs  lint:dates (the rule and its allow-list: date-format-calls.mjs)
-design-system/qhhoj/        design notes (Clay; the Glass family is retired)
+design-system/qhhoj/        design notes (older than the shadcn-vue rework; see the web-style skill)
 ```
 
 Data flow: page -> `features/<area>/<area>.queries.ts` (vue-query) -> `api/<area>.api.ts` -> `api/client.ts`. Client state (session, theme, locale) is Pinia; server state is vue-query only.
@@ -67,7 +68,7 @@ Data flow: page -> `features/<area>/<area>.queries.ts` (vue-query) -> `api/<area
 | A colour, radius, blur or font                               | `src/theme/themes/<id>.css`, `src/theme/tokens.css`                                                                                                                                      |
 | Add a theme                                                  | [CONTRIBUTING.md](CONTRIBUTING.md#add-a-theme)                                                                                                                                           |
 | A utility name used by components                            | `src/theme/styles.css` (`@theme inline`)                                                                                                                                                 |
-| PrimeVue component styling                                   | `src/theme/primevue-preset.ts`                                                                                                                                                           |
+| A generated shadcn-vue component (add, not edit)             | `src/components/shadcn/`, [web-style skill](.claude/skills/qhhoj-web-style/SKILL.md)                                                                                                     |
 | A route or who may open it                                   | `src/router/routes.ts`, `src/router/guards.ts`                                                                                                                                           |
 | A backend call or DTO type                                   | `src/api/<area>.api.ts` (typed by route through `src/api/typed.ts`); `src/api/types/<area>.ts` are aliases of `src/api/generated/schema.d.ts`; after a backend change: `npm run api:gen` |
 | A live stream (SSE): connection, give-up, reconnect, refresh | `useLiveStream` in `src/api/events.ts`; what a frame means stays in the feature; burst windows in `src/lib/settle-window.ts`                                                             |

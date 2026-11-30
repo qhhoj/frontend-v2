@@ -60,11 +60,11 @@ const CHECKS = [
     find: perLine((line, rel) => bareTransitions(line).filter((name) => !MOTION[rel]?.[name])),
   },
   {
-    message: `Uppercase table header (a header is sentence case, muted, 13 px: text-meta text-muted, the DataTable recipe; docs/design-language.md):`,
+    message: `Uppercase table header (a header is sentence case, muted, 13 px: text-meta text-muted-foreground, the DataTable recipe; docs/design-language.md):`,
     find: tableHeaderUppercase,
   },
   {
-    message: `Hairline border on a form control (an input, select or textarea, or a wrapper that shows its focus or checked state, takes border-input: 3:1 on its ground, WCAG 1.4.11; docs/design-language.md):`,
+    message: `Hairline border on a form control (an input, select or textarea, or a wrapper that shows its focus or checked state, takes border-input, the one control border; the web-style skill, Tokens):`,
     find: hairlineControlBorders,
   },
   {
