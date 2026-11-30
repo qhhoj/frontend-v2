@@ -9,7 +9,9 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import VerdictBadge from '@/components/VerdictBadge.vue';
 import { formatRelative } from '@/lib/format-date';
 import { useNow } from '@/lib/use-now';
-import { VERDICT_EDGE_CLASSES, submissionVerdictOf } from '@/lib/verdicts';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
+import { submissionVerdictOf } from '@/lib/verdicts';
+import type { VerdictTone } from '@/lib/verdicts';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useRecentSubmissionsQuery } from './home.queries';
 
@@ -24,11 +26,14 @@ const {
 } = useRecentSubmissionsQuery(() => props.username);
 const locale = useLocaleStore();
 const now = useNow(60_000);
-/** A coloured edge in the verdict's colour; a submission still queued or judging is amber. */
-const edgeOf = (item: Parameters<typeof submissionVerdictOf>[0]) => {
-  const { tone } = submissionVerdictOf(item);
-  return tone === 'pending' ? 'border-l-3 border-l-warning' : VERDICT_EDGE_CLASSES[tone];
+/** A light tint by outcome (accepted green, wrong red, queued or judging amber); the verdict badge in the row says it in words. */
+const CUE_OF_TONE: Partial<Record<VerdictTone, string>> = {
+  ac: ROW_CUE_CLASSES.positive,
+  wa: ROW_CUE_CLASSES.destructive,
+  pending: ROW_CUE_CLASSES.warning,
 };
+const cueOf = (item: Parameters<typeof submissionVerdictOf>[0]) =>
+  CUE_OF_TONE[submissionVerdictOf(item).tone] ?? 'bg-card';
 const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
 </script>
 
@@ -64,8 +69,8 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
         <li v-for="item in visible" :key="item.id">
           <RouterLink
             :to="{ name: 'submission', params: { id: item.id } }"
-            class="flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-row bg-card px-3.5 py-3 text-foreground hover:bg-accent"
-            :class="edgeOf(item)"
+            class="flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-row px-3.5 py-3 text-foreground transition-colors hover:bg-accent"
+            :class="cueOf(item)"
           >
             <VerdictBadge :verdict="submissionVerdictOf(item)" />
             <span class="min-w-32 flex-1">
