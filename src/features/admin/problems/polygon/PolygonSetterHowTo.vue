@@ -21,7 +21,7 @@ const STEPS = ['access', 'package', 'paste'] as const;
         >
         <div class="flex min-w-0 flex-col gap-0.5">
           <span class="font-semibold">{{ $t(`admin.polygonLink.howTo.steps.${step}.title`) }}</span>
-          <i18n-t :keypath="`admin.polygonLink.howTo.steps.${step}.body`" tag="span">
+          <i18n-t scope="global" :keypath="`admin.polygonLink.howTo.steps.${step}.body`" tag="span">
             <template #account>
               <code class="font-mono font-semibold">{{
                 accountName || $t('admin.polygonLink.howTo.unnamed')

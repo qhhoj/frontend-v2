@@ -104,7 +104,7 @@ const perParticipation = computed(() =>
       <div class="flex items-center gap-2 font-semibold" :class="wide && 'md:text-title'">
         <InlineBit kind="contest" />
         <!-- The hero's and the bar's clock: days and hours from 48 h, HH:MM:SS below. -->
-        <i18n-t keypath="contests.list.timeLeft" tag="p">
+        <i18n-t scope="global" keypath="contests.list.timeLeft" tag="p">
           <template #span><CountdownTimer :until="contest.endTime" /></template>
         </i18n-t>
       </div>

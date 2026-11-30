@@ -26,14 +26,14 @@ const keysOf = (rows: LanguageRow[]) => rows.map((row) => row.key).join(', ');
   >
     <ul class="m-0 flex list-none flex-col gap-1 p-0">
       <li v-if="unserved.length > 0">
-        <i18n-t keypath="admin.languages.attention.unserved" tag="span">
+        <i18n-t scope="global" keypath="admin.languages.attention.unserved" tag="span">
           <template #keys>
             <strong class="font-mono">{{ keysOf(unserved) }}</strong>
           </template>
         </i18n-t>
       </li>
       <li v-if="lone.length > 0">
-        <i18n-t keypath="admin.languages.attention.single" tag="span">
+        <i18n-t scope="global" keypath="admin.languages.attention.single" tag="span">
           <template #keys>
             <strong class="font-mono">{{ keysOf(lone) }}</strong>
           </template>

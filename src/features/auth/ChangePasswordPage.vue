@@ -42,7 +42,7 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
     <div v-if="!passwordChanged" class="flex items-center gap-3">
       <InlineBit kind="sweat" class="shrink-0" />
       <Notice role="status" tone="warning" class="flex-1">
-        <i18n-t keypath="auth.changePassword.breached" tag="span">
+        <i18n-t scope="global" keypath="auth.changePassword.breached" tag="span">
           <template #username>
             <strong class="font-mono text-foreground">{{ session.user?.username }}</strong>
           </template>

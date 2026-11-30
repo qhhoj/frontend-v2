@@ -45,18 +45,26 @@ export const TABS_LIST_VARIANT: Record<TabsVariant, 'default' | 'line'> = {
   underline: 'line',
   rail: 'default',
 };
+export const tabsList = (variant: TabsVariant) => LIST[variant];
+
 /**
- * With the menu the list keeps room at its end for the "⋯" button (icon, "Thêm" and a 4 px gap, under 96 px), so the last tab can
- * scroll clear of it and the button's showing never changes a measured size.
+ * With the menu the strip keeps room at its end for the "⋯" button (icon, "Thêm" and a 4 px gap, under 96 px), so the last tab
+ * can scroll clear of it and the button's showing never changes a measured size. The room is padding of this wrapper around the
+ * list, not of the list: the muted track belongs to the list and keeps hugging its tabs, with no empty grey end while all fit.
  */
+const ROOM: Record<TabsVariant, string> = {
+  pill: 'flex min-w-max',
+  underline: 'flex min-w-max',
+  rail: 'flex min-w-max lg:min-w-0',
+};
 const MENU_ROOM: Record<TabsVariant, string> = {
   pill: 'pe-24',
   underline: 'pe-24',
   rail: 'pe-24 lg:pe-0',
 };
 
-export const tabsList = (variant: TabsVariant, hasMenu: boolean) =>
-  hasMenu ? cn(LIST[variant], MENU_ROOM[variant]) : LIST[variant];
+export const tabsRoom = (variant: TabsVariant, hasMenu: boolean) =>
+  hasMenu ? cn(ROOM[variant], MENU_ROOM[variant]) : ROOM[variant];
 
 /**
  * shadcn's `TabsTrigger` class string (src/components/shadcn/tabs/TabsTrigger.vue), for tabs that are links or that slide a pill:

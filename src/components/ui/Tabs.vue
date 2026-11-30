@@ -17,6 +17,7 @@ import {
   TABS_LIST_VARIANT,
   tabClass,
   tabsList,
+  tabsRoom,
   tabsScroller,
 } from './Tabs.classes';
 import type { TabsVariant } from './Tabs.classes';
@@ -185,60 +186,62 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
     <div class="relative min-w-0 flex-1">
       <div ref="scroller" :class="tabsScroller(variant, hasMenu)" @scroll.passive="measure">
         <span v-if="slides" ref="pill" aria-hidden="true" class="t-tabs-pill" :class="PILL_CLASS" />
-        <ul
-          :class="tabsList(variant, hasMenu && moreItems.length > 0)"
-          :data-variant="TABS_LIST_VARIANT[variant]"
-          :role="isTablist ? 'tablist' : undefined"
-          :aria-label="isTablist ? label : undefined"
-        >
-          <li
-            v-for="(item, index) in items"
-            :key="item.key"
-            class="flex"
-            :class="isHidden(item) && 'invisible'"
-            :role="isTablist ? 'presentation' : undefined"
+        <div :class="tabsRoom(variant, hasMenu)">
+          <ul
+            :class="tabsList(variant)"
+            :data-variant="TABS_LIST_VARIANT[variant]"
+            :role="isTablist ? 'tablist' : undefined"
+            :aria-label="isTablist ? label : undefined"
           >
-            <component
-              :is="item.to ? RouterLink : 'button'"
-              v-bind="tabAttrs(item)"
-              :data-tab-key="item.key"
-              :data-testid="item.testid"
-              :class="tabClass(variant, Boolean(item.to), slides)"
-              @click="item.to ? undefined : (current = item.key)"
-              @keydown="item.to ? undefined : onTabKeydown($event, index)"
+            <li
+              v-for="(item, index) in items"
+              :key="item.key"
+              class="flex"
+              :class="isHidden(item) && 'invisible'"
+              :role="isTablist ? 'presentation' : undefined"
             >
               <component
-                :is="item.icon"
-                v-if="item.icon"
-                aria-hidden="true"
-                class="size-4 shrink-0"
-              />
-              {{ item.label }}
-              <Chip
-                v-if="item.count != null"
-                size="sm"
-                class="font-mono tabular-nums"
-                :tone="COUNT_TONE[item.countTone ?? 'neutral']"
+                :is="item.to ? RouterLink : 'button'"
+                v-bind="tabAttrs(item)"
+                :data-tab-key="item.key"
+                :data-testid="item.testid"
+                :class="tabClass(variant, Boolean(item.to), slides)"
+                @click="item.to ? undefined : (current = item.key)"
+                @keydown="item.to ? undefined : onTabKeydown($event, index)"
               >
-                <span
-                  :data-testid="item.countTestid"
-                  :aria-hidden="item.countLabel ? 'true' : undefined"
-                  >{{ item.count }}</span
+                <component
+                  :is="item.icon"
+                  v-if="item.icon"
+                  aria-hidden="true"
+                  class="size-4 shrink-0"
+                />
+                {{ item.label }}
+                <Chip
+                  v-if="item.count != null"
+                  size="sm"
+                  class="font-mono tabular-nums"
+                  :tone="COUNT_TONE[item.countTone ?? 'neutral']"
                 >
-                <span v-if="item.countLabel" class="sr-only">{{ item.countLabel }}</span>
-              </Chip>
-              <span
-                v-if="item.dirty"
-                data-testid="tab-dirty"
-                class="inline-flex items-center gap-1 font-mono text-caption text-primary-text tabular-nums"
-              >
-                <StatusMark tone="accent" :label="t('form.saveBar.unsaved', item.dirty)" />
-                <span aria-hidden="true">{{ item.dirty }}</span>
-              </span>
-              <StatusMark v-if="item.alertLabel" tone="danger" :label="item.alertLabel" />
-            </component>
-          </li>
-        </ul>
+                  <span
+                    :data-testid="item.countTestid"
+                    :aria-hidden="item.countLabel ? 'true' : undefined"
+                    >{{ item.count }}</span
+                  >
+                  <span v-if="item.countLabel" class="sr-only">{{ item.countLabel }}</span>
+                </Chip>
+                <span
+                  v-if="item.dirty"
+                  data-testid="tab-dirty"
+                  class="inline-flex items-center gap-1 font-mono text-caption text-primary-text tabular-nums"
+                >
+                  <StatusMark tone="accent" :label="t('form.saveBar.unsaved', item.dirty)" />
+                  <span aria-hidden="true">{{ item.dirty }}</span>
+                </span>
+                <StatusMark v-if="item.alertLabel" tone="danger" :label="item.alertLabel" />
+              </component>
+            </li>
+          </ul>
+        </div>
       </div>
       <!-- Always laid out (hidden while nothing overflows) and over the strip, so its showing never resizes the strip. -->
       <span

@@ -2,6 +2,7 @@
 import type { CreditEntry } from '@/api/types/organization-usage';
 import EmptyState from '@/components/EmptyState.vue';
 import GlassCard from '@/components/GlassCard.vue';
+import ScrollRegion from '@/components/ScrollRegion.vue';
 import { actorName } from '@/lib/actor';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -27,8 +28,9 @@ const CELL = 'py-2 pr-3 align-middle';
     <EmptyState v-if="entries.length === 0" compact :kind="ORG_BITS.ledgerEmpty">
       {{ $t('orgQuota.ledgerEmpty') }}
     </EmptyState>
-    <div v-else class="overflow-x-auto">
-      <table class="w-full text-left text-sm">
+    <!-- min-w-lg: on a phone the table scrolls inside its card instead of squeezing the reason and name columns. -->
+    <ScrollRegion v-else :label="$t('orgQuota.ledger', { month: monthText })" no-hint>
+      <table class="w-full min-w-lg text-left text-sm">
         <thead class="text-muted-foreground">
           <tr>
             <th scope="col" :class="CELL">{{ $t('orgQuota.columns.at') }}</th>
@@ -57,6 +59,6 @@ const CELL = 'py-2 pr-3 align-middle';
           </tr>
         </tbody>
       </table>
-    </div>
+    </ScrollRegion>
   </GlassCard>
 </template>
