@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { QuotaMeter } from '@/api/types/organization-usage';
-import GlassCard from '@/components/GlassCard.vue';
 import ProgressBar from '@/components/ui/ProgressBar.vue';
 import type { ProgressTone } from '@/components/ui/ProgressBar.vue';
 import { meterPercent } from '@/lib/quota';
 
-/** One meter: the numbers, the percentage and a bar; colour follows the state but the numbers say it all. */
+/** One meter (a block inside the quota card, not a card of its own): the numbers, the percentage and a bar; colour follows the state but the numbers say it all. */
 const props = defineProps<{
   label: string;
   meter: QuotaMeter;
@@ -28,9 +27,9 @@ const state = computed(() => {
 </script>
 
 <template>
-  <GlassCard as="div" data-testid="quota-meter" class="flex flex-col gap-2 p-5">
+  <div data-testid="quota-meter" class="flex min-w-0 flex-col gap-2">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 class="text-base font-semibold tracking-tight">{{ label }}</h2>
+      <h2 class="text-sm font-semibold">{{ label }}</h2>
       <p class="font-semibold tabular-nums">{{ valueText }}</p>
     </div>
     <ProgressBar
@@ -43,5 +42,5 @@ const state = computed(() => {
       <span>{{ detail }}</span
       ><span v-if="!unlimited" class="tabular-nums">{{ percent.percent }}%</span>
     </div>
-  </GlassCard>
+  </div>
 </template>

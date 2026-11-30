@@ -3,13 +3,14 @@ import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { activate, resendActivation } from '@/api/auth.api';
 import { ApiError } from '@/api/client';
+import { translate } from '@/i18n';
 import InlineBit from '@/components/InlineBit.vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import SuccessCheck from '@/components/ui/SuccessCheck.vue';
 import { useWaitingWhile } from '@/stores/use-waiting-while';
 import type { BitKind } from '@/mascot/bit-frames';
 import type { BitMood } from '@/mascot/bit-moods';
 import { authErrorText } from './auth-errors';
-import AuthError from './AuthError.vue';
 import AuthLayout from './AuthLayout.vue';
 import EmailLinkRequest from './EmailLinkRequest.vue';
 import { AUTH_LINK } from './auth-link';
@@ -21,7 +22,7 @@ type ActivationState = 'pending' | 'activated' | 'linkDead' | 'linkResent' | 'fa
 const DONE_KEY = 'done';
 /**
  * The Activation board's cards per state: title, explanation (with the role it is announced with) and the Bit beside
- * it. A card without a Bit is a working or failed state, not a finished one.
+ * it. The pending card has no badge; the done card shows a success check instead of a Bit (see the template).
  */
 const CARDS: Record<
   ActivationState,
@@ -32,7 +33,6 @@ const CARDS: Record<
     titleKey: 'auth.activation.doneTitle',
     leadKey: 'auth.activation.doneLead',
     leadRole: 'status',
-    bit: 'crown',
   },
   linkDead: {
     titleKey: 'auth.activation.deadTitle',
@@ -41,7 +41,7 @@ const CARDS: Record<
     bit: 'sweat',
   },
   linkResent: { titleKey: 'auth.inbox.title', bit: 'envelope' },
-  failed: { titleKey: 'pages.activate' },
+  failed: { titleKey: 'pages.activate', leadRole: 'alert', bit: 'sweat' },
 };
 
 // Set before the activation request below (onMounted), so that request already carries no Referer.
@@ -70,6 +70,11 @@ const card = computed(() => {
   return { ...CARDS.activated, leadKey };
 });
 const errorText = ref<string | null>(null);
+/** A failed card's explanation is the error itself, announced as an alert. */
+const lead = computed(() => {
+  if (state.value === 'failed') return errorText.value ?? undefined;
+  return card.value.leadKey ? translate(card.value.leadKey) : undefined;
+});
 const asksForEmail = computed(() => state.value === 'linkDead' || state.value === 'linkResent');
 // The page shows nothing until the key is checked, so it is waiting on first data: the shell announces it and walks the Bits.
 useWaitingWhile(() => state.value === 'pending');
@@ -118,12 +123,14 @@ onMounted(() => {
 <template>
   <AuthLayout
     :title="$t(card.titleKey)"
-    :lead="card.leadKey ? $t(card.leadKey) : undefined"
+    :lead="lead"
     :lead-role="card.leadRole"
-    :centered="card.bit !== undefined"
-    brand
+    :centered="state === 'activated' || card.bit !== undefined"
   >
-    <template v-if="card.bit" #badge>
+    <template v-if="state === 'activated'" #badge>
+      <SuccessCheck size="lg" class="self-center" />
+    </template>
+    <template v-else-if="card.bit" #badge>
       <InlineBit :kind="card.bit" class="self-center" />
     </template>
     <AppButton
@@ -143,12 +150,9 @@ onMounted(() => {
         <p>{{ $t('auth.resend.sent', { email }) }}</p>
       </template>
     </EmailLinkRequest>
-    <template v-else>
-      <AuthError :text="errorText" />
-      <AppButton v-if="state === 'failed'" block @click="retryActivation">
-        {{ $t('common.retry') }}
-      </AppButton>
-    </template>
+    <AppButton v-else-if="state === 'failed'" tone="primary" block @click="retryActivation">
+      {{ $t('common.retry') }}
+    </AppButton>
     <p v-if="state !== 'activated'" class="text-center text-sm">
       <RouterLink :to="{ name: 'login', query: returnQuery }" :class="AUTH_LINK">{{
         $t('auth.backToLogin')

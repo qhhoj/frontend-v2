@@ -34,7 +34,7 @@ const options = computed(() =>
 <template>
   <Card id="low-power" data-testid="low-power-section" class="flex scroll-mt-24 flex-col gap-5 p-6">
     <div>
-      <h2 class="section-title">{{ $t('lowPower.title') }}</h2>
+      <h2 class="sr-only">{{ $t('lowPower.title') }}</h2>
       <p class="mt-1 text-meta text-muted-foreground">{{ $t('lowPower.lead') }}</p>
     </div>
     <ChoiceCards

@@ -1,18 +1,25 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
+import EmptyState from '@/components/EmptyState.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { usePermissions } from '@/stores/use-permissions';
-import { buttonClass } from '../ui/controls';
-import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import AdminBit from '../shell/AdminBit.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
+import { ADMIN_BIT_KINDS } from '../shell/admin-bit';
+import { navCrumbsOf } from '../shell/admin-nav';
 import { useJudgesQuery } from '../judges/judges.queries';
 import LanguageCoverageNotice from './LanguageCoverageNotice.vue';
 import LanguagesTable from './LanguagesTable.vue';
 import { singleJudgeLanguages, unservedLanguages, withCoverage } from './languages';
 import { useLanguagesAdminQuery } from './languages.queries';
 
+const { t } = useI18n();
+const route = useRoute();
+const crumbs = computed(() => navCrumbsOf(route.path, t));
 const { can } = usePermissions();
 const canSeeJudges = computed(() => can('judge.change_judge'));
 const canAdd = computed(() => can('judge.add_language'));
@@ -31,18 +38,19 @@ const judgeTotal = computed(() => judges.value?.length ?? null);
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
-    <AdminPageHeader :title="$t('admin.languages.title')" :lead="$t('admin.languages.lead')">
+  <div class="flex flex-col gap-6">
+    <PageHeader
+      :crumbs="crumbs"
+      :title="$t('admin.languages.title')"
+      :lead="$t('admin.languages.lead')"
+      :meta="data ? [$t('admin.languages.count', data.length)] : []"
+    >
       <template #actions>
-        <RouterLink
-          v-if="canAdd"
-          :to="{ name: 'admin-languageNew' }"
-          :class="buttonClass('primary')"
-        >
+        <AppButton v-if="canAdd" tone="primary" :to="{ name: 'admin-languageNew' }">
           {{ $t('admin.languages.actions.add') }}
-        </RouterLink>
+        </AppButton>
       </template>
-    </AdminPageHeader>
+    </PageHeader>
     <Notice v-if="!canEdit && canAdd" compact :role="null" :title="$t('admin.languages.addOnly')" />
     <QueryState v-if="canEdit" :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton>
@@ -58,17 +66,14 @@ const judgeTotal = computed(() => judges.value?.length ?? null);
       <LanguageCoverageNotice :unserved="unserved" :singles="singles" />
       <LanguagesTable :rows="rows" :judge-total="judgeTotal" :can-edit="canEdit">
         <template #empty>
-          <div class="flex flex-col items-center gap-3 px-4 py-8 text-center">
-            <AdminBit placement="empty" />
-            <p>{{ $t('admin.languages.empty') }}</p>
-            <RouterLink
-              v-if="canAdd"
-              :to="{ name: 'admin-languageNew' }"
-              :class="buttonClass('secondary')"
-            >
-              {{ $t('admin.languages.actions.add') }}
-            </RouterLink>
-          </div>
+          <EmptyState compact :kind="ADMIN_BIT_KINDS.empty">
+            {{ $t('admin.languages.empty') }}
+            <template v-if="canAdd" #action>
+              <AppButton :to="{ name: 'admin-languageNew' }">
+                {{ $t('admin.languages.actions.add') }}
+              </AppButton>
+            </template>
+          </EmptyState>
         </template>
         <template #footer>
           {{

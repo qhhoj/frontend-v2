@@ -41,6 +41,11 @@ const tabs = computed<TabItem[]>(() =>
     icon: section.icon,
   })),
 );
+/** The rail (240 px and a 24 px gap) sits beside the 48rem form column, so the page column grows by its width. */
+const PAGE_WIDTH = {
+  withRail: '[--page-width:calc(var(--qh-page-form)_+_16.5rem)]',
+  single: '[--page-width:var(--qh-page-form)]',
+} as const;
 const current = computed(() => SECTIONS.find((section) => section.route === route.name));
 /** Settings (a link once signed in), then the open section. */
 const crumbs = computed<PageCrumb[]>(() => [
@@ -53,11 +58,13 @@ const crumbs = computed<PageCrumb[]>(() => [
 </script>
 
 <template>
-  <div class="page-column">
-    <PageHeader :title="$t('pages.settings')" :crumbs="crumbs" />
+  <div class="page-column" :class="tabs.length > 1 ? PAGE_WIDTH.withRail : PAGE_WIDTH.single">
+    <PageHeader :title="$t('pages.settings')" :crumbs="crumbs">
+      <template v-if="$slots.actions" #actions><slot name="actions" /></template>
+    </PageHeader>
     <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
       <Tabs v-if="tabs.length > 1" variant="rail" :items="tabs" :label="$t('settings.sections')" />
-      <div class="flex min-w-0 flex-1 flex-col gap-5"><slot /></div>
+      <div class="flex min-w-0 flex-1 flex-col gap-6"><slot /></div>
     </div>
   </div>
 </template>

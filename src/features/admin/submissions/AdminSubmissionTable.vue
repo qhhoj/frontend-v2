@@ -11,6 +11,7 @@ import SubmissionProblemName from '@/features/submissions/SubmissionProblemName.
 import { formatCaseMemory, formatCaseTime } from '@/lib/format';
 import { copyText } from '@/lib/clipboard';
 import { formatClock, formatDate } from '@/lib/format-date';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
 import { useLocaleStore } from '@/stores/locale.store';
 import { submissionVerdictOf } from '@/lib/verdicts';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
@@ -85,6 +86,15 @@ const columns = computed<AdminColumn[]>(() => [
     priority: 'meta',
   },
 ]);
+/** A submission the judge could not finish is tinted red, one still waiting or being judged amber; its verdict chip says it in words. */
+const rowAttrs = (item: SubmissionListItem) => ({
+  class:
+    item.status === 'IE'
+      ? ROW_CUE_CLASSES.destructive
+      : item.status === 'QU' || item.status === 'P' || item.status === 'G'
+        ? ROW_CUE_CLASSES.warning
+        : undefined,
+});
 const pointsText = (item: SubmissionListItem) =>
   item.points === null || !item.problem ? '—' : `${item.points} / ${item.problem.points}`;
 
@@ -113,6 +123,7 @@ const menuItems = (row: SubmissionListItem): RowMenuItem[] => [
     :rows="items"
     :row-key="(item) => item.id"
     :row-label="(item) => shortId(item.id)"
+    :row-attrs="rowAttrs"
     :label="label"
     :selectable="selectable"
     :pager="pager"

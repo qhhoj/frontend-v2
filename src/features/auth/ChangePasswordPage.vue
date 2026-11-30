@@ -4,7 +4,6 @@ import Notice from '@/components/ui/Notice.vue';
 import { LogOut } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import InlineBit from '@/components/InlineBit.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { safeRedirect } from '@/router/safe-redirect';
 import { useSessionStore } from '@/stores/session.store';
@@ -39,16 +38,13 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
         {{ $t('account.logout') }}
       </AppButton>
     </template>
-    <div v-if="!passwordChanged" class="flex items-center gap-3">
-      <InlineBit kind="sweat" class="shrink-0" />
-      <Notice role="status" tone="warning" class="flex-1">
-        <i18n-t scope="global" keypath="auth.changePassword.breached" tag="span">
-          <template #username>
-            <strong class="font-mono text-foreground">{{ session.user?.username }}</strong>
-          </template>
-        </i18n-t>
-      </Notice>
-    </div>
+    <Notice v-if="!passwordChanged" role="status" tone="warning" bit="sweat">
+      <i18n-t scope="global" keypath="auth.changePassword.breached" tag="span">
+        <template #username>
+          <strong class="font-mono text-foreground">{{ session.user?.username }}</strong>
+        </template>
+      </i18n-t>
+    </Notice>
     <Notice v-if="sessionStale" role="status" tone="success">{{
       $t('auth.changePassword.changedNotLoaded')
     }}</Notice>

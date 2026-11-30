@@ -4,11 +4,12 @@ import { useI18n } from 'vue-i18n';
 import { Lock } from 'lucide-vue-next';
 import type { TotalPageMeta } from '@/api/client';
 import type { StaffUser } from '@/api/types/users-admin';
+import AppButton from '@/components/ui/AppButton.vue';
 import { formatAgo, formatDate } from '@/lib/format-date';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminChip from '../ui/AdminChip.vue';
 import AdminUserLabel from '../ui/AdminUserLabel.vue';
-import { buttonClass } from '../ui/controls';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
 import { memberRoleLabel } from './display-rank';
@@ -31,6 +32,12 @@ const emit = defineEmits<{ open: [username: string]; retry: [] }>();
 const { t } = useI18n();
 const locale = useLocaleStore();
 const now = Date.now();
+
+/** A banned account's row carries the red edge; the "Bị cấm" chip says the same in words. */
+const rowAttrs = (user: StaffUser) => ({
+  'data-testid': 'user-row',
+  class: userStatusOf(user) === 'banned' ? ROW_CUE_CLASSES.destructive : undefined,
+});
 
 const columns = computed<AdminColumn[]>(() => [
   { key: 'user', label: t('admin.users.list.columns.user'), priority: 'primary' },
@@ -55,7 +62,7 @@ const columns = computed<AdminColumn[]>(() => [
     :rows="users"
     :row-key="(user) => user.id"
     :row-label="(user) => user.username"
-    :row-attrs="() => ({ 'data-testid': 'user-row' })"
+    :row-attrs="rowAttrs"
     :label="$t('admin.users.list.region')"
     :loading="loading"
     :error="error"
@@ -84,7 +91,9 @@ const columns = computed<AdminColumn[]>(() => [
       <AdminChip v-else-if="row.isStaff" tone="info">
         {{ $t('admin.users.list.status.staff') }}
       </AdminChip>
-      <span v-else class="text-muted-foreground">{{ memberRoleLabel(row.displayRank) }}</span>
+      <span v-else class="whitespace-nowrap text-muted-foreground">{{
+        memberRoleLabel(row.displayRank)
+      }}</span>
     </template>
     <template #cell-status="{ row }"><UserStatusChips :status="userStatusOf(row)" /></template>
     <template #cell-banReason="{ row }">
@@ -104,16 +113,15 @@ const columns = computed<AdminColumn[]>(() => [
       <span v-else class="text-muted-foreground">{{ $t('admin.users.list.neverAccessed') }}</span>
     </template>
     <template #actions="{ row }">
-      <button
+      <AppButton
         v-if="!locks[row.id]"
-        type="button"
+        size="sm"
         data-testid="user-edit-open"
-        :class="buttonClass('secondary', 'sm')"
         :aria-label="$t('admin.users.list.openUser', { username: row.username })"
         @click="emit('open', row.username)"
       >
         {{ $t('common.edit') }}
-      </button>
+      </AppButton>
       <span
         v-else
         class="inline-flex items-center gap-1 px-2 text-caption leading-4 text-muted-foreground"

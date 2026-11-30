@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import QueryState from '@/components/QueryState.vue';
+import StatePanel from '@/components/StatePanel.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import Chip from '@/components/ui/Chip.vue';
+import StatGrid from '@/components/ui/StatGrid.vue';
+import type { StatItem } from '@/components/ui/StatGrid.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
-import AdminBit from '../shell/AdminBit.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import { shortId } from '../ui/short-id';
 import FragmentList from './FragmentList.vue';
@@ -16,6 +21,8 @@ import { useSimilarityPairQuery } from './similarity.queries';
 import { isNotFound } from '../ui/admin-errors';
 
 const route = useRoute();
+const router = useRouter();
+const { t } = useI18n();
 const locale = useLocaleStore();
 const pairId = computed(() => String(route.params.pairId));
 const pair = useSimilarityPairQuery(pairId);
@@ -26,6 +33,28 @@ const activeFragment = ref<number | null>(null);
 const leftFragmentOf = computed(() => fragmentOfLine(detail.value?.fragments ?? [], 'left'));
 const rightFragmentOf = computed(() => fragmentOfLine(detail.value?.fragments ?? [], 'right'));
 const count = (value: number) => formatNumber(value, locale.locale);
+/** A similarity this high is near-certain copying: its chip turns red (the percent is in the chip, so colour never stands alone). */
+const COPY_THRESHOLD = 0.9;
+const facts = computed<StatItem[]>(() => {
+  const pairDetail = detail.value;
+  if (!pairDetail) return [];
+  return [
+    { label: t('admin.similarity.pair.stats.problem'), value: pairDetail.problemCode },
+    { label: t('admin.similarity.pair.stats.language'), value: pairDetail.language },
+    {
+      label: t('admin.similarity.pair.stats.longest'),
+      value: t('admin.similarity.pairs.kgram', { count: count(pairDetail.longestFragment) }),
+    },
+    { label: t('admin.similarity.pair.stats.overlap'), value: count(pairDetail.totalOverlap) },
+    {
+      label: t('admin.similarity.pair.stats.fragments'),
+      value: t('admin.similarity.pair.stats.fragmentsLimit', {
+        count: count(pairDetail.fragmentCount),
+      }),
+    },
+  ];
+});
+const backToStart = () => router.push({ name: 'admin-similarity' });
 const trail = computed(() => [
   { label: detail.value?.problemCode ?? '', mono: true },
   { label: translate('admin.similarity.pair.crumbPair') },
@@ -46,12 +75,14 @@ function selectFragment(index: number) {
 </script>
 
 <template>
-  <section v-if="isMissing" class="flex flex-col items-center gap-3 px-6 py-8 text-center">
-    <AdminBit placement="refused" />
-    <h1 class="page-title">
-      {{ $t('admin.similarity.pair.notFound') }}
-    </h1>
-  </section>
+  <StatePanel
+    v-if="isMissing"
+    kind="notFound"
+    :title="$t('admin.similarity.pair.notFound')"
+    is-page-heading
+  >
+    <AppButton @click="backToStart">{{ $t('admin.similarity.notFound.back') }}</AppButton>
+  </StatePanel>
   <QueryState
     v-else
     :loading="pair.isPending.value"
@@ -59,7 +90,7 @@ function selectFragment(index: number) {
     @retry="pair.refetch()"
   >
     <template #skeleton><SkeletonBlock class="h-96 w-full" /></template>
-    <template v-if="detail">
+    <div v-if="detail" class="flex flex-col gap-6">
       <AdminPageHeader
         :trail="trail"
         :title="`${detail.left.username} ↔ ${detail.right.username}`"
@@ -70,55 +101,24 @@ function selectFragment(index: number) {
           })
         "
       >
+        <template #meta>
+          <Chip :tone="detail.similarity >= COPY_THRESHOLD ? 'danger' : 'neutral'">
+            {{ $t('admin.similarity.pair.stats.similarity') }} {{ percentText(detail.similarity) }}
+          </Chip>
+        </template>
         <template #actions>
-          <RouterLink
-            :to="{ name: 'admin-similarityPairs', params: { runId: detail.runId } }"
-            class="inline-flex min-h-(--qh-control) items-center font-semibold underline"
-          >
+          <AppButton :to="{ name: 'admin-similarityPairs', params: { runId: detail.runId } }">
             {{ $t('admin.similarity.pair.backToList') }}
-          </RouterLink>
+          </AppButton>
         </template>
       </AdminPageHeader>
-      <dl class="grid grid-cols-2 gap-3 text-sm md:grid-cols-6">
-        <div>
-          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.similarity') }}</dt>
-          <dd class="font-semibold">{{ percentText(detail.similarity) }}</dd>
-        </div>
-        <div>
-          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.problem') }}</dt>
-          <dd class="font-mono font-semibold">{{ detail.problemCode }}</dd>
-        </div>
-        <div>
-          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.language') }}</dt>
-          <dd class="font-semibold">{{ detail.language }}</dd>
-        </div>
-        <div>
-          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.longest') }}</dt>
-          <dd class="font-semibold">
-            {{ $t('admin.similarity.pairs.kgram', { count: count(detail.longestFragment) }) }}
-          </dd>
-        </div>
-        <div>
-          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.overlap') }}</dt>
-          <dd class="font-semibold">{{ count(detail.totalOverlap) }}</dd>
-        </div>
-        <div>
-          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.fragments') }}</dt>
-          <dd class="font-semibold">
-            {{
-              $t('admin.similarity.pair.stats.fragmentsLimit', {
-                count: count(detail.fragmentCount),
-              })
-            }}
-          </dd>
-        </div>
-      </dl>
+      <StatGrid :items="facts" />
       <FragmentList
         :fragments="detail.fragments"
         :active-index="activeFragment"
         @select="selectFragment"
       />
-      <div class="grid gap-4 lg:grid-cols-2">
+      <div class="grid gap-6 lg:grid-cols-2">
         <PairSourcePane
           data-testid="pane-left"
           side="left"
@@ -132,6 +132,6 @@ function selectFragment(index: number) {
           :fragment-of="rightFragmentOf"
         />
       </div>
-    </template>
+    </div>
   </QueryState>
 </template>

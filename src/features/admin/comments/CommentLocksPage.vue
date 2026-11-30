@@ -27,7 +27,6 @@ const keyOf = (link: CommentPageLink) => `${link.type}:${link.key}`;
 const columns = computed<AdminColumn[]>(() => [
   { key: 'title', label: t('admin.comments.locks.columns.page'), priority: 'primary' },
   { key: 'type', label: t('admin.comments.locks.columns.type') },
-  { key: 'key', label: t('admin.comments.locks.columns.key'), cellClass: 'font-mono' },
 ]);
 
 async function unlockPage(link: CommentPageLink) {

@@ -5,12 +5,9 @@ import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
-import PageHeader from '@/components/ui/PageHeader.vue';
-import { ratingTextClass } from '@/lib/tier-classes';
 import { usePageTitle } from '@/router/page-title';
 import ProfileHeader from './ProfileHeader.vue';
 import ProfileHeaderSkeleton from './ProfileHeaderSkeleton.vue';
-import ProfileTabsNav from './ProfileTabsNav.vue';
 import { useProfileUser } from './use-profile-user';
 
 const { username, query } = useProfileUser();
@@ -48,14 +45,7 @@ watch(user, (shown) => {
     <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton><ProfileHeaderSkeleton /></template>
       <template v-if="user">
-        <PageHeader
-          :title="user.username"
-          :title-class="ratingTextClass(user.rating)"
-          :crumbs="[{ label: $t('nav.users'), to: '/users' }]"
-          :back="{ to: '/users', label: $t('nav.users') }"
-        />
         <ProfileHeader :user="user" />
-        <ProfileTabsNav :username="user.username" />
         <RouterView />
       </template>
     </QueryState>

@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import Checkbox from '@/components/ui/Checkbox.vue';
+import FilterBar from '@/components/ui/FilterBar.vue';
+import Notice from '@/components/ui/Notice.vue';
 import PageHeader from '@/components/ui/PageHeader.vue';
-import SearchInput from '@/components/ui/SearchInput.vue';
-import ToolbarSelect from '@/components/ToolbarSelect.vue';
+import SegmentedControl from '@/components/ui/SegmentedControl.vue';
 import CreateShortcut from '@/features/admin/creation/CreateShortcut.vue';
 import { computed } from 'vue';
 import { translate } from '@/i18n';
-import { useDebouncedText } from '@/lib/use-debounced-text';
+import type { ContestPhase } from '@/api/types/contests';
 import { useContestTagsQuery } from './contest-extras.queries';
 import ContestGroup from './ContestGroup.vue';
 import ContestTagFilter from './ContestTagFilter.vue';
@@ -13,19 +15,23 @@ import { catalogueBySlug, tagFilterState } from './tag-chips';
 import { PHASE_ORDER, useContestListFilters } from './use-contest-list-filters';
 
 const { filters, update } = useContestListFilters();
-const search = useDebouncedText(
-  () => filters.value.search,
-  (text) => update({ search: text }),
-);
+const search = computed({
+  get: () => filters.value.search,
+  set: (text: string) => update({ search: text }),
+});
 const shownPhases = computed(() => (filters.value.phase ? [filters.value.phase] : PHASE_ORDER));
-/** The select's values are the URL's: `rated=1` for the rated-only choice, none for both. */
-const ratedOptions = computed(() => [
-  { value: 'any', label: translate('contests.list.ratedAny') },
-  { value: 'rated', label: translate('contests.list.ratedOnly') },
+/** One status choice: every group, or one group on its own (paged). */
+const phaseOptions = computed(() => [
+  { value: 'all', label: translate('contests.list.allPhases') },
+  ...PHASE_ORDER.map((phase) => ({ value: phase, label: translate(`contests.phase.${phase}`) })),
 ]);
-const ratedChoice = computed({
-  get: () => (filters.value.isRatedOnly ? 'rated' : 'any'),
-  set: (choice: string) => update({ isRatedOnly: choice === 'rated' }),
+const phaseChoice = computed({
+  get: () => filters.value.phase ?? 'all',
+  set: (choice: string) => update({ phase: choice === 'all' ? null : (choice as ContestPhase) }),
+});
+const isRatedOnly = computed({
+  get: () => filters.value.isRatedOnly,
+  set: (on: boolean) => update({ isRatedOnly: on }),
 });
 const { data: tags, isPending: isTagsPending, isError: hasTagsFailed } = useContestTagsQuery();
 const catalogue = computed(() => (tags.value ? catalogueBySlug(tags.value) : undefined));
@@ -38,37 +44,59 @@ const tagName = computed(() => {
   const slug = listFilters.value.tag;
   return slug === null ? null : (catalogue.value?.get(slug)?.name ?? slug);
 });
+/** The filters behind "Bộ lọc" show as removable chips; the search box and the status choice show themselves. */
+const chips = computed(() => [
+  ...(filters.value.isRatedOnly
+    ? [{ key: 'rated', label: translate('contests.list.ratedOnly') }]
+    : []),
+  ...(filters.value.tag ? [{ key: 'tag', label: tagName.value ?? filters.value.tag }] : []),
+]);
+const removeChip = (key: string) =>
+  update(key === 'rated' ? { isRatedOnly: false } : { tag: null });
+const clearAll = () => update({ isRatedOnly: false, tag: null });
 </script>
 
 <template>
   <div class="page-column">
     <PageHeader :title="$t('contests.title')">
-      <template #actions>
-        <SearchInput
-          v-model="search"
-          :label="$t('contests.list.search')"
-          :placeholder="$t('contests.list.searchPlaceholder')"
-          :maxlength="100"
-          class="w-full sm:w-64"
-        />
-        <ToolbarSelect
-          v-model="ratedChoice"
-          :label="$t('contests.list.ratedLabel')"
-          :options="ratedOptions"
-          :active="ratedChoice !== 'any'"
-          class="w-full sm:w-auto"
-        />
-        <CreateShortcut kind="contest" />
-      </template>
+      <template #actions><CreateShortcut kind="contest" /></template>
     </PageHeader>
-    <ContestTagFilter
-      :tags="tags ?? []"
-      :selected="filters.tag"
-      :state="tagState"
-      :is-loading="isTagsPending"
-      :has-failed="hasTagsFailed"
-      @select="(tag) => update({ tag })"
-    />
+    <FilterBar
+      v-model:search="search"
+      :search-label="$t('contests.list.search')"
+      :filter-count="chips.length"
+      :chips="chips"
+      @remove="removeChip"
+      @clear-all="clearAll"
+    >
+      <template #view>
+        <SegmentedControl
+          v-model="phaseChoice"
+          :label="$t('contests.title')"
+          :options="phaseOptions"
+          size="sm"
+        />
+      </template>
+      <template #filters>
+        <Checkbox v-model="isRatedOnly" :label="$t('contests.list.ratedOnly')" />
+        <div class="sm:col-span-2 lg:col-span-4">
+          <ContestTagFilter
+            :tags="tags ?? []"
+            :selected="filters.tag"
+            :state="tagState"
+            :is-loading="isTagsPending"
+            :has-failed="hasTagsFailed"
+            @select="(tag) => update({ tag })"
+          />
+        </div>
+      </template>
+    </FilterBar>
+    <Notice v-if="tagState === 'unknown'" inline role="status" data-testid="tag-unknown">
+      <strong class="font-semibold">{{
+        $t('contestTags.unknownTitle', { slug: filters.tag })
+      }}</strong>
+      {{ $t('contestTags.unknownBody', { slug: filters.tag }) }}
+    </Notice>
     <ContestGroup
       v-for="phase in shownPhases"
       :key="phase"

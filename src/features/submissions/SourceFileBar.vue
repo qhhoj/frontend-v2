@@ -10,10 +10,8 @@ import { sourceLineCount } from '@/lib/source';
 
 /** The file under the code (kept when the code is folded): its name, language, size and the three things to do with the file. */
 const props = defineProps<{
-  /** The submission whose source this is; a share passes `base` instead. */
-  id?: string;
-  /** The API path that has `/raw` and `/download` under it, for a file that is not a submission's source (a share). */
-  base?: string;
+  /** The submission whose source this is. */
+  id: string;
   filename: string | null;
   languageKey: string | null;
   languageName: string | null;
@@ -24,9 +22,7 @@ const bytes = computed(() => new TextEncoder().encode(props.text).length);
 const sizeText = computed(() =>
   bytes.value < 1024 ? `${bytes.value} B` : formatFileSize(bytes.value),
 );
-const fileBase = computed(
-  () => props.base ?? `${API_BASE}/submissions/${encodeURIComponent(props.id ?? '')}/source`,
-);
+const fileBase = computed(() => `${API_BASE}/submissions/${encodeURIComponent(props.id)}/source`);
 </script>
 
 <template>

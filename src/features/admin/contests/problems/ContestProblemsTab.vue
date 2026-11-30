@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useId, watch } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { Copy } from 'lucide-vue-next';
 import type { EditableContest } from '@/api/types/contest-editing';
 import BulkBar from '@/components/ui/BulkBar.vue';
@@ -55,21 +55,6 @@ function removeAt(index: number) {
   remove(index);
 }
 const isCopyOpen = ref(false);
-/**
- * Output prefix and submission cap are rarely set: their columns show on request, or once a row has one (and then stay,
- * so clearing the last value does not pull the box away mid-edit).
- */
-const showLimits = ref(false);
-const hasLimits = computed(() =>
-  rows.value.some((row) => row.outputPrefix !== null || row.maxSubmissions !== null),
-);
-watch(
-  hasLimits,
-  (has) => {
-    if (has) showLimits.value = true;
-  },
-  { immediate: true },
-);
 const copyPanelId = useId();
 const formId = useId();
 const HEAD = 'px-2 py-2 text-meta font-semibold text-muted-foreground';
@@ -133,7 +118,7 @@ const HEAD = 'px-2 py-2 text-meta font-semibold text-muted-foreground';
         </BulkBar>
 
         <div :class="[CARD, 'px-3 py-1 md:overflow-x-auto']">
-          <table class="w-full text-sm md:min-w-[720px]">
+          <table class="w-full text-sm md:min-w-[520px]">
             <caption class="sr-only">
               {{
                 $t('admin.contests.problems.tableLabel')
@@ -161,18 +146,6 @@ const HEAD = 'px-2 py-2 text-meta font-semibold text-muted-foreground';
                   {{ $t('admin.contests.problems.columns.points') }}
                 </th>
                 <th scope="col" :class="HEAD">
-                  {{ $t('admin.contests.problems.columns.partial') }}
-                </th>
-                <th scope="col" :class="HEAD">
-                  {{ $t('admin.contests.problems.columns.pretest') }}
-                </th>
-                <th v-if="showLimits" scope="col" :class="HEAD">
-                  {{ $t('admin.contests.problems.columns.prefix') }}
-                </th>
-                <th v-if="showLimits" scope="col" :class="HEAD">
-                  {{ $t('admin.contests.problems.columns.maxSubmissions') }}
-                </th>
-                <th scope="col" :class="HEAD">
                   {{ $t('admin.contests.problems.columns.order') }}
                 </th>
               </tr>
@@ -187,7 +160,6 @@ const HEAD = 'px-2 py-2 text-meta font-semibold text-muted-foreground';
                 :position="index + 1"
                 :count="rows.length"
                 :is-selected="selection.isSelected(row.problemId)"
-                :show-limits="showLimits"
                 @move="(delta) => move(index, delta)"
                 @move-to="(position) => moveTo(index, position - 1)"
                 @remove="removeAt(index)"
@@ -206,25 +178,6 @@ const HEAD = 'px-2 py-2 text-meta font-semibold text-muted-foreground';
           class="m-0 flex list-none flex-col gap-1 p-0 text-caption leading-4 text-muted-foreground"
         >
           <li>{{ $t('admin.contests.problems.orderLine') }}</li>
-          <li v-if="showLimits">{{ $t('admin.contests.problems.prefixLine') }}</li>
-          <li v-if="!hasLimits">
-            {{ $t('admin.contests.problems.limitsLine') }}
-            <button
-              type="button"
-              class="font-semibold text-primary-text underline"
-              :aria-pressed="showLimits"
-              data-testid="contest-limits-toggle"
-              @click="showLimits = !showLimits"
-            >
-              {{
-                $t(
-                  showLimits
-                    ? 'admin.contests.problems.hideLimits'
-                    : 'admin.contests.problems.showLimits',
-                )
-              }}
-            </button>
-          </li>
           <li>
             {{ $t('admin.contests.problems.rescoreWarning') }}
             <RouterLink

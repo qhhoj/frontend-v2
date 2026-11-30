@@ -18,9 +18,6 @@
   "features/problems/SourceUploadButton.vue": {
     "file": 1
   },
-  "features/runtimes/JudgeCard.vue": {
-    "verdict-tone": 1
-  },
   "features/runtimes/LanguageRow.vue": {
     "button": 1,
     "verdict-tone": 1

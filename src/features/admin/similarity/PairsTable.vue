@@ -3,10 +3,11 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SIMILARITY_PAIRS_PAGE_SIZE } from '@/api/similarity.api';
 import type { SimilarityPair } from '@/api/types/similarity';
+import AppButton from '@/components/ui/AppButton.vue';
+import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminUserLabel from '../ui/AdminUserLabel.vue';
-import { buttonClass } from '../ui/controls';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
 import { percentText } from './similarity-pairs';
@@ -21,6 +22,9 @@ defineEmits<{ reset: [] }>();
 const { t } = useI18n();
 const locale = useLocaleStore();
 const count = (value: number) => formatNumber(value, locale.locale);
+/** Share of the run's pairs at or above this similarity that reads as near-certain copying: the meter turns red. */
+const COPY_THRESHOLD = 0.9;
+const PERCENT = 100;
 
 const columns = computed<AdminColumn[]>(() => [
   { key: 'similarity', label: t('admin.similarity.pairs.columns.similarity'), align: 'end' },
@@ -64,13 +68,14 @@ const emptyTitle = computed(() =>
   >
     <template #cell-similarity="{ row }">
       <span class="inline-flex items-center justify-end gap-2">
-        <span aria-hidden="true" class="h-1.5 w-12 rounded-pill bg-muted">
-          <span
-            class="block h-full rounded-pill bg-primary"
-            :style="{ width: percentText(row.similarity) }"
+        <span class="w-16">
+          <ProgressBar
+            :value="row.similarity * PERCENT"
+            :tone="row.similarity >= COPY_THRESHOLD ? 'danger' : 'accent'"
+            :label="$t('admin.similarity.pairs.columns.similarity')"
           />
         </span>
-        <span class="font-semibold">{{ percentText(row.similarity) }}</span>
+        <span class="font-mono font-semibold tabular-nums">{{ percentText(row.similarity) }}</span>
       </span>
     </template>
     <template #cell-authors="{ row }">
@@ -90,12 +95,9 @@ const emptyTitle = computed(() =>
     <template #cell-overlap="{ row }">{{ count(row.totalOverlap) }}</template>
     <template #cell-fragments="{ row }">{{ count(row.fragmentCount) }}</template>
     <template #actions="{ row }">
-      <RouterLink
-        :to="{ name: 'admin-similarityPair', params: { pairId: row.id } }"
-        :class="buttonClass('secondary', 'sm')"
-      >
+      <AppButton size="sm" :to="{ name: 'admin-similarityPair', params: { pairId: row.id } }">
         {{ $t('admin.similarity.pairs.open') }}
-      </RouterLink>
+      </AppButton>
     </template>
     <template #empty>
       <div class="flex flex-col items-center gap-2 px-4 py-8 text-center">
@@ -103,9 +105,9 @@ const emptyTitle = computed(() =>
         <p class="m-0 text-sm text-muted-foreground">
           {{ $t('admin.similarity.pairs.emptyHint') }}
         </p>
-        <button type="button" :class="buttonClass('secondary', 'sm')" @click="$emit('reset')">
+        <AppButton size="sm" @click="$emit('reset')">
           {{ $t('admin.similarity.pairs.resetFilters') }}
-        </button>
+        </AppButton>
       </div>
     </template>
   </AdminDataTable>

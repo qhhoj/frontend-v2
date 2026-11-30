@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import type { SettingKey } from '@/api/types/settings-admin';
-import { INPUT } from '../ui/controls';
+import SelectField from '@/components/ui/SelectField.vue';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import RevisionsPanel from './RevisionsPanel.vue';
 import { SETTING_BLOCKS } from './setting-blocks';
@@ -27,9 +27,11 @@ function keyLabel(key: SettingKey, blockId: string): string {
   return i18n.te(field) ? t(field) : t(`admin.settings.blocks.${blockId}.title`);
 }
 
-function chooseKey(key: string) {
-  void router.replace({ query: { ...route.query, key } });
-}
+const chosenKey = computed({
+  get: () => settingKey.value as string,
+  set: (key: string | number | undefined) =>
+    void router.replace({ query: { ...route.query, key: String(key) } }),
+});
 </script>
 
 <template>
@@ -37,12 +39,7 @@ function chooseKey(key: string) {
     <label for="log-key" class="text-sm font-semibold">{{
       t('admin.settings.log.keyLabel')
     }}</label>
-    <select
-      id="log-key"
-      :value="settingKey"
-      :class="[INPUT, 'max-w-md']"
-      @change="chooseKey(($event.target as HTMLSelectElement).value)"
-    >
+    <SelectField id="log-key" v-model="chosenKey" class="max-w-md">
       <optgroup
         v-for="block in SETTING_BLOCKS"
         :key="block.id"
@@ -52,7 +49,7 @@ function chooseKey(key: string) {
           {{ keyLabel(key, block.id) }}
         </option>
       </optgroup>
-    </select>
+    </SelectField>
   </div>
   <RevisionsPanel :setting-key="settingKey" :can-restore="true" />
   <AdminNotice

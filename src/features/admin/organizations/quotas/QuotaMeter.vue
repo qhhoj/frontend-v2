@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { meterPercent } from '@/lib/quota';
 
-/** Above this share a meter turns caution (pages/admin.md, "Quotas"); at 100 % and over it turns negative. */
-const CAUTION_PERCENT = 80;
+/** Above this share a meter turns warning (pages/admin.md, "Quotas"); at 100 % and over it turns danger. */
+const WARNING_PERCENT = 80;
 const FULL_PERCENT = 100;
 
 /**
@@ -20,12 +21,15 @@ const props = defineProps<{
 }>();
 const share = computed(() => meterPercent({ used: props.used, limit: props.limit }));
 const tone = computed(() => {
-  if (share.value.percent >= FULL_PERCENT)
-    return { bar: 'bg-destructive', text: 'text-destructive' };
-  if (share.value.percent > CAUTION_PERCENT)
-    return { bar: 'bg-verdict-tle', text: 'text-verdict-tle' };
-  return { bar: 'bg-primary', text: 'text-muted-foreground' };
+  if (share.value.percent >= FULL_PERCENT) return 'danger' as const;
+  if (share.value.percent > WARNING_PERCENT) return 'warning' as const;
+  return 'accent' as const;
 });
+const TEXT_CLASSES = {
+  danger: 'text-destructive',
+  warning: 'text-warning',
+  accent: 'text-muted-foreground',
+};
 </script>
 
 <template>
@@ -37,26 +41,11 @@ const tone = computed(() => {
       </template>
       <template v-else>
         {{ format(limit) }}
-        <span class="font-semibold" :class="tone.text"
+        <span class="font-semibold" :class="TEXT_CLASSES[tone]"
           >· {{ $t('admin.quota.percent', { percent: share.percent }) }}</span
         >
       </template>
     </span>
-    <span
-      v-if="!unlimited"
-      role="meter"
-      :aria-label="label"
-      aria-valuemin="0"
-      :aria-valuemax="limit"
-      :aria-valuenow="Math.min(used, limit)"
-      :aria-valuetext="$t('admin.quota.percent', { percent: share.percent })"
-      class="block h-1.5 w-full overflow-hidden rounded-pill bg-muted"
-    >
-      <span
-        class="block h-full rounded-pill"
-        :class="tone.bar"
-        :style="{ width: `${share.barPercent}%` }"
-      />
-    </span>
+    <ProgressBar v-if="!unlimited" :value="share.barPercent" :tone="tone" :label="label" />
   </span>
 </template>

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import BitLoop from '@/components/BitLoop.vue';
-import AppButton from '@/components/ui/AppButton.vue';
 import Chip from '@/components/ui/Chip.vue';
 import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { computed } from 'vue';
@@ -9,17 +7,20 @@ import SeeAllLink from '@/components/ui/SeeAllLink.vue';
 import Card from '@/components/ui/Card.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
-import StateBit from '@/components/StateBit.vue';
 import ContestChips from '@/features/contests/ContestChips.vue';
 import PhasePill from '@/features/contests/PhasePill.vue';
 import { useSpanText } from '@/features/contests/use-span-text';
 import { useRunningContestsQuery } from '@/features/community/community.queries';
 import { contestProgress, spanMessage } from '@/lib/contest-time';
 import { formatNumber } from '@/lib/format';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 
-/** Two running contests at most; the bar and the time left move every 30 s, which is a minute's precision. */
+/**
+ * Two running contests at most, as rows with a green start edge (a live contest is a gain: `positive`); the bar and the time
+ * left move every 30 s, which is a minute's precision. With none running the card is not drawn: an empty feed is noise on the home page.
+ */
 const { data, isPending, error, refetch } = useRunningContestsQuery(2);
 const contests = computed(() => data.value?.items ?? []);
 const now = useNow(30_000);
@@ -32,52 +33,51 @@ const timeLeftOf = (contest: ContestListItem) =>
 </script>
 
 <template>
-  <Card data-testid="running-contests" padding="lg" :title="$t('home.anon.running')">
+  <Card
+    v-if="isPending || error || contests.length"
+    data-testid="running-contests"
+    padding="lg"
+    :title="$t('home.anon.running')"
+  >
     <template #actions>
-      <!-- The 32 px Bit of a running contest; the negative margin keeps the header's height when it arrives. -->
-      <BitLoop
-        v-if="contests.length"
-        data-testid="contest-bit"
-        kind="contest"
-        class="-my-1.5 [--bit-px:2px]"
-      />
       <Chip size="md" class="tabular-nums">{{ contests.length }}</Chip>
       <SeeAllLink :to="{ name: 'contests' }">{{ $t('home.anon.allContests') }}</SeeAllLink>
     </template>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton>
-        <div data-skeleton-region="running-contest" class="grid gap-3 md:grid-cols-2">
-          <!-- The loaded article's own rows, so the card keeps its height when the contests arrive. -->
+        <!-- The loaded rows' own lines, so the card keeps its height when the contests arrive. -->
+        <div data-skeleton-region="running-contest" class="flex flex-col gap-2">
           <div
             v-for="row in 2"
             :key="row"
-            class="flex flex-col gap-2.5 rounded-card border border-border p-4"
+            class="flex flex-col gap-2 rounded-row bg-muted/40 px-4 py-3"
           >
-            <SkeletonBlock pill class="h-7 w-24" />
-            <p class="text-subtitle leading-7 font-semibold tracking-tight">
-              <SkeletonBlock text class="w-3/4" />
-            </p>
+            <SkeletonBlock pill class="h-7 w-32" />
+            <p class="text-title leading-6 font-semibold"><SkeletonBlock text class="w-3/4" /></p>
             <p class="text-meta"><SkeletonBlock text class="w-1/2" /></p>
             <SkeletonBlock pill class="h-2 w-full" />
-            <p class="text-sm font-semibold"><SkeletonBlock text class="w-1/3" /></p>
-            <SkeletonBlock pill class="h-(--qh-control) w-32" />
           </div>
         </div>
       </template>
-      <div v-if="contests.length" class="grid gap-3 md:grid-cols-2">
-        <article
+      <ul v-if="contests.length" class="flex flex-col gap-2">
+        <li
           v-for="contest in contests"
           :key="contest.key"
-          class="flex flex-col gap-2.5 rounded-card border border-border border-l-4 border-l-positive p-4"
+          class="relative flex flex-col gap-2 rounded-row px-4 py-3 transition-colors hover:bg-accent"
+          :class="ROW_CUE_CLASSES.positive"
         >
           <div class="flex flex-wrap items-center gap-1.5">
             <PhasePill phase="running" />
             <ContestChips :contest="contest" />
+            <span class="ml-auto text-sm font-semibold tabular-nums">
+              {{ $t('contests.list.timeLeft', { span: timeLeftOf(contest) }) }}
+            </span>
           </div>
-          <h3 class="text-subtitle leading-7 font-semibold tracking-tight">
+          <h3 class="text-title leading-6 font-semibold">
+            <!-- The name is the row's real link; its box covers the whole row. -->
             <RouterLink
               :to="{ name: 'contest', params: { key: contest.key } }"
-              class="hover:text-primary-text"
+              class="after:absolute after:inset-0 after:content-[''] hover:text-primary-text"
               >{{ contest.name }}</RouterLink
             >
           </h3>
@@ -94,19 +94,8 @@ const timeLeftOf = (contest: ContestListItem) =>
             tone="success"
             :label="$t('home.anon.elapsed', { percent: percentOf(contest) })"
           />
-          <p class="text-sm font-semibold">
-            {{ $t('contests.list.timeLeft', { span: timeLeftOf(contest) }) }}
-          </p>
-          <AppButton :to="{ name: 'contest', params: { key: contest.key } }" class="self-start">{{
-            $t('home.anon.viewContest')
-          }}</AppButton>
-        </article>
-      </div>
-      <div v-else class="flex flex-wrap items-center gap-3 py-2">
-        <StateBit variant="contest" size="inline" />
-        <p class="text-muted-foreground">{{ $t('home.noLiveContest') }}</p>
-        <SeeAllLink :to="{ name: 'contests' }">{{ $t('home.browseContests') }}</SeeAllLink>
-      </div>
+        </li>
+      </ul>
     </QueryState>
   </Card>
 </template>

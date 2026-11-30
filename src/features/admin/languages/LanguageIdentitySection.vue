@@ -1,69 +1,54 @@
 <script setup lang="ts">
 import { Lock } from 'lucide-vue-next';
-import AdminFormSection from '../ui/form/AdminFormSection.vue';
-import AdminField from '../ui/AdminField.vue';
+import Card from '@/components/ui/Card.vue';
+import Chip from '@/components/ui/Chip.vue';
+import FormField from '@/components/ui/FormField.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import type { FieldErrors } from '../ui/admin-errors';
-import { INPUT } from '../ui/controls';
 import type { LanguageForm } from './language-form';
-import AdminChip from '../ui/AdminChip.vue';
 
 defineProps<{ mode: 'create' | 'edit'; errors: FieldErrors }>();
 const form = defineModel<LanguageForm>('form', { required: true });
 </script>
 
 <template>
-  <AdminFormSection :title="$t('admin.languages.form.groups.identity')" :columns="1">
+  <Card
+    padding="md"
+    :title="$t('admin.languages.form.groups.identity')"
+    class="flex flex-col gap-4"
+  >
     <div class="grid gap-5 md:grid-cols-2">
-      <AdminField
+      <FormField
         v-if="mode === 'create'"
-        v-slot="{ id, describedBy, invalid }"
         :label="$t('admin.languages.form.labels.key')"
         required
         input-id="language-key"
         :hint="$t('admin.languages.form.hints.key')"
         :error="errors.key"
       >
-        <input
-          :id="id"
-          v-model="form.key"
-          type="text"
-          autocomplete="off"
-          class="font-mono"
-          :aria-describedby="describedBy"
-          :aria-invalid="invalid === 'true'"
-          :class="INPUT"
-        />
-      </AdminField>
+        <TextInput v-model="form.key" type="text" autocomplete="off" class="font-mono" />
+      </FormField>
       <div v-else data-testid="language-key-sealed" class="flex flex-col gap-1.5">
-        <span class="text-sm font-semibold">{{ $t('admin.languages.form.labels.key') }}</span>
-        <div class="flex min-h-10 flex-wrap items-center gap-2 touch:min-h-11">
+        <span class="text-sm font-medium">{{ $t('admin.languages.form.labels.key') }}</span>
+        <div class="flex min-h-(--qh-control) flex-wrap items-center gap-2">
           <Lock aria-hidden="true" class="size-4 text-muted-foreground" />
           <span class="font-mono">{{ form.key }}</span>
-          <AdminChip>{{ $t('admin.languages.form.sealed') }}</AdminChip>
+          <Chip size="sm">{{ $t('admin.languages.form.sealed') }}</Chip>
         </div>
-        <p class="text-caption leading-4 text-muted-foreground">
+        <p class="text-meta text-muted-foreground">
           {{ $t('admin.languages.form.hints.sealed') }}
         </p>
       </div>
-      <AdminField
-        v-slot="{ id, describedBy, invalid }"
+      <FormField
         :label="$t('admin.languages.form.labels.name')"
         required
         input-id="language-name"
         :hint="$t('admin.languages.form.hints.name')"
         :error="errors.name"
       >
-        <input
-          :id="id"
-          v-model="form.name"
-          type="text"
-          :aria-describedby="describedBy"
-          :aria-invalid="invalid === 'true'"
-          :class="INPUT"
-        />
-      </AdminField>
-      <AdminField
-        v-slot="{ id, describedBy, invalid }"
+        <TextInput v-model="form.name" type="text" />
+      </FormField>
+      <FormField
         :label="$t('admin.languages.form.labels.shortName')"
         input-id="language-shortName"
         :hint="
@@ -73,31 +58,16 @@ const form = defineModel<LanguageForm>('form', { required: true });
         "
         :error="errors.shortName"
       >
-        <input
-          :id="id"
-          v-model="form.shortName"
-          type="text"
-          :aria-describedby="describedBy"
-          :aria-invalid="invalid === 'true'"
-          :class="INPUT"
-        />
-      </AdminField>
-      <AdminField
-        v-slot="{ id, describedBy, invalid }"
+        <TextInput v-model="form.shortName" type="text" />
+      </FormField>
+      <FormField
         :label="$t('admin.languages.form.labels.commonName')"
         required
         input-id="language-commonName"
         :error="errors.commonName"
       >
-        <input
-          :id="id"
-          v-model="form.commonName"
-          type="text"
-          :aria-describedby="describedBy"
-          :aria-invalid="invalid === 'true'"
-          :class="INPUT"
-        />
-      </AdminField>
+        <TextInput v-model="form.commonName" type="text" />
+      </FormField>
     </div>
-  </AdminFormSection>
+  </Card>
 </template>

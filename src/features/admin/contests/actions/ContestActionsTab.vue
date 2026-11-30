@@ -10,6 +10,7 @@ import {
 import { rebuildReplay } from '@/api/replay.api';
 import { CONTEST_ACTION_NAMES } from '@/api/types/contest-editing';
 import type { ContestActionName, EditableContest } from '@/api/types/contest-editing';
+import PageSection from '@/components/ui/PageSection.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
@@ -34,9 +35,6 @@ const SKELETON_HEIGHTS = [
   'h-[154px] lg:h-[178px]',
   'h-[198px] lg:h-[178px]',
 ];
-/** A group heading: the cards are the sections' content, so the heading stays small. */
-const GROUP =
-  'm-0 text-caption leading-4 font-semibold tracking-wide text-muted-foreground uppercase';
 const queryClient = useQueryClient();
 const viewer = useViewerId();
 const locale = useLocaleStore();
@@ -113,10 +111,7 @@ const runReplayRebuild = () => runAction(rebuildReplay);
 
 <template>
   <div class="flex flex-col gap-8">
-    <section class="flex flex-col gap-3" aria-labelledby="contest-actions-jobs">
-      <h2 id="contest-actions-jobs" :class="GROUP">
-        {{ $t('admin.contests.actions.groups.jobs') }}
-      </h2>
+    <PageSection :title="$t('admin.contests.actions.groups.jobs')">
       <QueryState :loading="isPending" :error="error" @retry="refetch()">
         <template #skeleton>
           <div class="grid gap-4 lg:grid-cols-2">
@@ -198,40 +193,28 @@ const runReplayRebuild = () => runAction(rebuildReplay);
           </ContestActionCard>
         </div>
       </QueryState>
-    </section>
-    <section
+    </PageSection>
+    <PageSection
       id="contest-actions-problem"
-      class="flex scroll-mt-20 flex-col gap-3"
-      aria-labelledby="contest-actions-problem-title"
+      class="scroll-mt-20"
+      :title="$t('admin.contests.actions.groups.problem')"
     >
-      <h2 id="contest-actions-problem-title" :class="GROUP">
-        {{ $t('admin.contests.actions.groups.problem') }}
-      </h2>
       <ContestProblemOpsCard :contest="contest" />
-    </section>
-    <section class="flex flex-col gap-3" aria-labelledby="contest-actions-board">
-      <h2 id="contest-actions-board" :class="GROUP">
-        {{ $t('admin.contests.actions.groups.board') }}
-      </h2>
+    </PageSection>
+    <PageSection :title="$t('admin.contests.actions.groups.board')">
       <div class="grid items-start gap-4 xl:grid-cols-2">
         <ContestFreezeLockCard :contest="contest" />
         <ContestPublishCard :contest="contest" :actions="actions" />
       </div>
-    </section>
-    <section class="flex flex-col gap-3" aria-labelledby="contest-actions-copy">
-      <h2 id="contest-actions-copy" :class="GROUP">
-        {{ $t('admin.contests.actions.groups.copy') }}
-      </h2>
+    </PageSection>
+    <PageSection :title="$t('admin.contests.actions.groups.copy')">
       <div class="grid items-start gap-4 xl:grid-cols-2">
         <ContestDataCard :contest-key="contest.key" :is-ended="hasEnded" />
         <ContestCloneCard :contest="contest" />
       </div>
-    </section>
-    <section class="flex flex-col gap-3" aria-labelledby="contest-actions-danger">
-      <h2 id="contest-actions-danger" :class="GROUP">
-        {{ $t('admin.contests.actions.groups.danger') }}
-      </h2>
+    </PageSection>
+    <PageSection :title="$t('admin.contests.actions.groups.danger')">
       <ContestDeleteCard :contest="contest" />
-    </section>
+    </PageSection>
   </div>
 </template>

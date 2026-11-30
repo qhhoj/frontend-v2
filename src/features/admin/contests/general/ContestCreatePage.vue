@@ -7,7 +7,10 @@ import type { ContestBody, EditableContest } from '@/api/types/contest-editing';
 import CreationOwnerPicker from '../../creation/CreationOwnerPicker.vue';
 import type { CreationOwner } from '../../creation/creation-owners';
 import { failureTextOf } from '../../ui/admin-errors';
-import AdminPageHeader from '../../ui/AdminPageHeader.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
+import { navCrumbsOf } from '../../shell/admin-nav';
+import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import AdminStatus from '../../ui/AdminStatus.vue';
 import { CARD, buttonClass } from '../../ui/controls';
 import AdminSaveBar from '../../ui/form/AdminSaveBar.vue';
@@ -28,6 +31,12 @@ import ContestBasicForm from './ContestBasicForm.vue';
  * afterwards, starting on the problems tab.
  */
 const router = useRouter();
+const route = useRoute();
+const { t } = useI18n();
+const crumbs = computed(() => [
+  ...navCrumbsOf(route.path, t),
+  { label: t('admin.contests.create.title') },
+]);
 const { can } = usePermissions();
 const form = ref(emptyContestForm());
 /**
@@ -78,12 +87,13 @@ async function create() {
 
 <template>
   <div class="flex flex-col gap-6">
-    <AdminPageHeader
+    <PageHeader
+      :crumbs="crumbs"
+      :back="{ to: { name: 'admin-contests' }, label: $t('admin.contests.index.title') }"
       :title="$t('admin.contests.create.title')"
       :lead="$t('admin.contests.create.lead')"
-      :back="{ to: { name: 'admin-contests' }, label: $t('admin.contests.index.title') }"
     />
-    <form class="flex max-w-4xl flex-col gap-6" novalidate @submit.prevent="create">
+    <form class="flex max-w-(--qa-form) flex-col gap-6" novalidate @submit.prevent="create">
       <div :class="[CARD, 'flex min-w-0 flex-col']">
         <ContestBasicForm v-model="form" :errors="shownErrors" :is-create="true" :owner="owner" />
         <div class="border-t border-border px-4 py-5 sm:px-5">

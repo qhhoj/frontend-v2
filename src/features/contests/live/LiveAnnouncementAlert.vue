@@ -88,7 +88,7 @@ const announcementsTab = computed(() => ({
     >
       <!-- Phone: one row under the contest bar; the body stays on the Announcements tab. -->
       <div
-        class="flex min-h-12 items-center gap-2 border-b border-l-3 border-b-border border-l-primary bg-card py-1 pr-2 pl-4 md:hidden"
+        class="flex min-h-12 items-center gap-2 border-b border-border bg-primary-soft py-1 pr-2 pl-4 text-primary-soft-foreground md:hidden"
       >
         <p class="min-w-0 flex-1 truncate text-sm">
           <span class="font-semibold">{{ $t('contests.announcements.alert.title') }}</span>

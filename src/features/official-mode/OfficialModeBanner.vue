@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useSessionStore } from '@/stores/session.store';
 import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
-import { NOTIFICATION_BITS } from '@/features/notifications/notification-bits';
 import { computed } from 'vue';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useNow } from '@/lib/use-now';
@@ -29,7 +28,7 @@ const session = useSessionStore();
       :aria-label="$t('officialMode.region')"
       class="page-gutter pt-4"
     >
-      <SettingsNotice tone="warning" :bit="NOTIFICATION_BITS.locked">
+      <SettingsNotice tone="warning">
         <strong class="block">{{
           until ? $t('officialMode.bannerUntil', { until }) : $t('officialMode.bannerTitle')
         }}</strong>

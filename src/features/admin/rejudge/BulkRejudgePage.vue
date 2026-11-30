@@ -52,22 +52,15 @@ function resetFilter() {
 <template>
   <div class="flex flex-col gap-6">
     <AdminPageHeader :title="$t('admin.shell.screens.rejudge')" :lead="$t('admin.rejudge.lead')" />
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:items-start">
-      <RejudgeFilterForm
-        v-model:filter="filter"
-        :languages="languages"
-        :errors="errors"
-        @rejudge="ask('rejudge')"
-        @rescore="ask('rescore')"
-        @reset="resetFilter"
-      />
-      <RejudgeSummary
-        class="lg:sticky lg:top-4"
-        :filter="filter"
-        :languages="languages"
-        :outcome="outcome"
-      />
-    </div>
+    <RejudgeFilterForm v-model:filter="filter" :languages="languages" :errors="errors" />
+    <RejudgeSummary
+      :filter="filter"
+      :languages="languages"
+      :outcome="outcome"
+      @rejudge="ask('rejudge')"
+      @rescore="ask('rescore')"
+      @reset="resetFilter"
+    />
     <RecentBatches />
     <BatchActionDialogs
       ref="dialogs"

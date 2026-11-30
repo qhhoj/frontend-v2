@@ -24,6 +24,9 @@
   --qh-notice-info-bg: var(--qh-accent-soft);
   --qh-page-max: 80rem;
   --qh-sidebar-width: 20rem;
+  /* Narrower page widths, set with `[--page-width:var(--qh-page-form)]` on a `page-column`: forms and settings 48rem, reading pages 45rem (about 75 characters a line). */
+  --qh-page-form: 48rem;
+  --qh-page-reading: 45rem;
   /* Radius by role, on shadcn's scale (--radius 10 px, theme/shadcn.css): controls, inputs and code 8, tiles, notices and menus 10, cards and dialogs 14. */
   --qh-radius-cell: calc(var(--radius) * 0.8);
   --qh-radius-row: var(--radius);
@@ -40,6 +43,8 @@
   --qa-control: var(--qh-control-sm);
   --qa-chip: 1.5rem;
   --qa-gap: 0.75rem;
+  /* The admin form column (an editor's cards, a settings page): `max-w-(--qa-form)`. */
+  --qa-form: 55rem;
   /* Colour, border and opacity changes read the motion scale (theme/motion.css). */
   --qh-duration-fast: var(--duration-quick);
   --qh-duration: var(--duration-fast);

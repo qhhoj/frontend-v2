@@ -11,6 +11,8 @@ import AdminField from '../ui/AdminField.vue';
 import AdminFilterTabs from '../ui/AdminFilterTabs.vue';
 import type { AdminFilterTab } from '../ui/AdminFilterTabs.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
+import FormField from '@/components/ui/FormField.vue';
+import SelectField from '@/components/ui/SelectField.vue';
 import { INPUT, buttonClass } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
@@ -21,7 +23,7 @@ import UnhideDialog from './UnhideDialog.vue';
 import { visibilityFailureText } from './post-visibility';
 import { usePostVisibility } from './use-post-visibility';
 import { useModerationPostsQuery } from './posts.queries';
-import { MODERATION_FEEDS, feedFromQuery, isQueueFeed, searchFeedOf } from './moderation';
+import { feedFromQuery, isQueueFeed, searchFeedOf } from './moderation';
 import type { ModerationFeed, PostFlags, RowFailure } from './moderation';
 import { useBulkHidePosts } from './use-bulk-hide-posts';
 
@@ -55,16 +57,39 @@ const applyOrganization = () => {
   const slug = organizationText.value.trim();
   if (slug !== organization.value) showFound(search.value, slug);
 };
-const chips = computed(() =>
-  organization.value
+/** The three lists staff open most sit in the segmented control; the other three live in the filter panel. */
+const MAIN_FEEDS: readonly ModerationFeed[] = ['all', 'global', 'hidden'];
+const OTHER_FEEDS: readonly ModerationFeed[] = ['scheduled', 'organization', 'any'];
+const isOtherFeed = computed(() => OTHER_FEEDS.includes(feed.value));
+const otherFeed = computed({
+  get: () => (isOtherFeed.value ? feed.value : ''),
+  set: (value: string) => {
+    const next = OTHER_FEEDS.find((candidate) => candidate === value);
+    if (!next) return;
+    const query: LocationQueryRaw = {
+      feed: next,
+      ...(search.value ? { search: search.value } : {}),
+      ...(organization.value ? { organization: organization.value } : {}),
+    };
+    void router.push({ name: adminRouteName('posts'), query });
+  },
+});
+const chips = computed(() => [
+  ...(isOtherFeed.value ? [{ key: 'feed', label: t(`admin.posts.feeds.${feed.value}`) }] : []),
+  ...(organization.value
     ? [
         {
           key: 'organization',
           label: t('admin.posts.search.organizationSummary', { slug: organization.value }),
         },
       ]
-    : [],
-);
+    : []),
+]);
+/** The feed chip returns to the default list; the organisation chip keeps the search. */
+const removeChip = (key: string) =>
+  key === 'feed'
+    ? void router.push({ name: adminRouteName('posts') })
+    : showFound(search.value, '');
 
 /** Ticked posts of the shown tab, hidden in one go; a new tab, page or search starts with none. */
 const selected = ref(new Set<string>());
@@ -101,7 +126,7 @@ const visibility = usePostVisibility();
 const hiddenQuery = useModerationPostsQuery('hidden', 1);
 const hiddenTotal = computed(() => hiddenQuery.data.value?.meta.total ?? 0);
 const feedTabs = computed<AdminFilterTab[]>(() =>
-  MODERATION_FEEDS.map((tabFeed) => ({
+  MAIN_FEEDS.map((tabFeed) => ({
     key: tabFeed,
     label: t(`admin.posts.feeds.${tabFeed}`),
     to: { name: adminRouteName('posts'), query: tabFeed === 'all' ? {} : { feed: tabFeed } },
@@ -179,8 +204,8 @@ async function confirmUnhide() {
       v-model:search="searchModel"
       :search-label="$t('admin.posts.search.placeholder')"
       :chips="chips"
-      :filter-count="organization ? 1 : 0"
-      @remove="showFound(search, '')"
+      :filter-count="chips.length"
+      @remove="removeChip"
       @clear-all="showFound('', '')"
     >
       <template #view>
@@ -193,6 +218,13 @@ async function confirmUnhide() {
         </div>
       </template>
       <template #filters>
+        <FormField :label="$t('admin.posts.feeds.other')" input-id="posts-other-feed">
+          <SelectField v-model="otherFeed" :placeholder="$t('admin.posts.feeds.otherNone')">
+            <option v-for="other in OTHER_FEEDS" :key="other" :value="other">
+              {{ $t(`admin.posts.feeds.${other}`) }}
+            </option>
+          </SelectField>
+        </FormField>
         <form class="contents" @submit.prevent="applyOrganization">
           <AdminField :label="$t('admin.posts.search.organization')" input-id="posts-organization">
             <input

@@ -8,6 +8,8 @@ import { translate } from '@/i18n';
 import type { ShortLink } from '@/api/types/short-links';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AdminBit from '../shell/AdminBit.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import Drawer from '@/components/ui/Drawer.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import AdminRefusal from '../ui/AdminRefusal.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
@@ -16,6 +18,7 @@ import ShortLinksTable from './ShortLinksTable.vue';
 import { shortLinksKey, useAdminShortLinksQuery } from './short-links.queries';
 
 const route = useRoute();
+const isCreateOpen = ref(false);
 const page = computed(() => Math.max(1, Number(route.query.page) || 1));
 const { data, isPending, error, refetch } = useAdminShortLinksQuery(page);
 const links = computed(() => data.value?.items ?? []);
@@ -43,12 +46,20 @@ const tableRegion = () => document.getElementById('short-links-table');
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
+  <div class="flex flex-col gap-6">
     <AdminPageHeader
       :title="$t('admin.shell.screens.shortLinks')"
       :lead="$t('admin.shortlinks.lead')"
-    />
-    <ShortLinkCreateForm />
+    >
+      <template #actions>
+        <AppButton tone="primary" data-testid="short-link-create" @click="isCreateOpen = true">
+          {{ $t('admin.shortlinks.form.title') }}
+        </AppButton>
+      </template>
+    </AdminPageHeader>
+    <Drawer v-model:visible="isCreateOpen" :title="$t('admin.shortlinks.form.title')">
+      <ShortLinkCreateForm @cancel="isCreateOpen = false" />
+    </Drawer>
     <ShortLinksTable
       :links="links"
       :meta="data?.meta"

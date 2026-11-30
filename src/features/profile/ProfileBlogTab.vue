@@ -24,11 +24,13 @@ const posts = computed(() => data.value?.items ?? []);
     <Card v-if="!posts.length" as="div">
       <EmptyState>{{ $t('profileTabs.noPosts') }}</EmptyState>
     </Card>
-    <ul v-else class="flex flex-col gap-3">
-      <li v-for="post in posts" :key="post.id">
-        <ProfilePostRow :post="post" />
-      </li>
-    </ul>
+    <Card v-else as="div" padding="sm">
+      <ul class="flex flex-col divide-y divide-border">
+        <li v-for="post in posts" :key="post.id">
+          <ProfilePostRow :post="post" />
+        </li>
+      </ul>
+    </Card>
     <NumberedPager
       v-if="data"
       :meta="data.meta"

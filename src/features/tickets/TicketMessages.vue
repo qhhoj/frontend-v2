@@ -11,7 +11,6 @@ import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import TicketEventRow from './TicketEventRow.vue';
-import { TICKET_BITS } from './ticket-bits';
 import { endsClosed, eventCount, threadRows } from './ticket-thread';
 
 /** The thread: messages and state changes by time. Counts are announced by the page's own region, not here. */
@@ -36,7 +35,7 @@ const when = (at: string) => formatDate(at, 'datetime', locale.locale);
         })
       }}
     </p>
-    <SettingsNotice v-if="hasHitCap" tone="info" :bit="TICKET_BITS.cap">
+    <SettingsNotice v-if="hasHitCap" tone="info">
       <strong class="block">{{ $t('ticketTimeline.capTitle') }}</strong>
       <span class="block">{{ $t('ticketTimeline.capBody') }}</span>
     </SettingsNotice>

@@ -275,6 +275,7 @@
     "list": {
       "search": "Tìm kỳ thi",
       "ratedLabel": "Rating",
+      "allPhases": "Tất cả",
       "ratedAny": "Tất cả",
       "ratedOnly": "Chỉ tính rating",
       "allGroups": "Xem tất cả nhóm",
@@ -983,6 +984,10 @@
     "confirm": "Xác nhận",
     "delete": "Xóa",
     "close": "Đóng",
+    "aside": "Thông tin thêm",
+    "back": "Quay lại",
+    "more": "Thêm",
+    "continue": "Tiếp tục",
     "table": {
       "actions": "Thao tác",
       "bulkLabel": "Thao tác hàng loạt",
@@ -1081,6 +1086,7 @@
     "ratingDelta": "{delta} sau kỳ thi gần nhất",
     "ratingTier": "Rating · {tier}",
     "ratingChart": "Rating qua {count} kỳ thi, từ {first} đến {last}",
+    "rating": "Rating",
     "solved": "Đã giải",
     "solvedUnrated": "Bài đã giải · chưa có rating",
     "points": "Điểm",
@@ -1229,6 +1235,9 @@
     "randomNone": "Không có bài phù hợp.",
     "randomFailed": "Chưa chọn được bài, thử lại.",
     "hideSolved": "Ẩn bài đã giải",
+    "solvedFilter": "Trạng thái giải",
+    "showAll": "Tất cả",
+    "showUnsolved": "Chưa giải",
     "hasEditorial": "Có lời giải",
     "filtering": "Đang lọc:",
     "clearAll": "Xóa tất cả",
@@ -1846,6 +1855,14 @@
       "contests": "Kỳ thi của tổ chức",
       "requests": "Yêu cầu tham gia",
       "pending": "{count} chờ"
+    },
+    "searchLabel": "Tìm tổ chức",
+    "manageTabs": {
+      "label": "Mục quản lý",
+      "requests": "Yêu cầu",
+      "members": "Thành viên",
+      "info": "Thông tin",
+      "history": "Lịch sử"
     }
   },
   "orgMembership": {
@@ -2115,7 +2132,6 @@
       "messages": "Tin nhắn",
       "updated": "Cập nhật"
     },
-    "footer": "{total} phiếu · 50 phiếu mỗi trang",
     "pager": "Trang phiếu",
     "staffFilters": "Với quyền xử lý phiếu, lọc thêm theo người tạo và người xử lý (nhiều tên đăng nhập, cách nhau bởi dấu phẩy).",
     "creator": "Người tạo",
@@ -2157,7 +2173,15 @@
       "failedTitle": "Chưa gửi được phiếu",
       "rateLimitedWait": "Bạn thử quá nhiều lần. Thử lại sau {seconds} giây."
     },
-    "title": "Phiếu hỗ trợ"
+    "title": "Phiếu hỗ trợ",
+    "searchLabel": "Tìm phiếu theo tiêu đề hoặc người tạo",
+    "count": "{total} phiếu",
+    "chips": {
+      "creator": "Người tạo: {names}",
+      "assignee": "Người xử lý: {names}",
+      "awaiting": "Chờ quản trị viên trả lời",
+      "aboutMine": "Về bài của tôi"
+    }
   },
   "ticket": {
     "title": "Chi tiết phiếu",
@@ -2204,7 +2228,8 @@
       "closed": "Phiếu đã đóng",
       "reopened": "Phiếu đã mở lại"
     },
-    "liveFooter": " · tin nhắn mới tự hiện nhờ luồng trực tiếp"
+    "liveFooter": " · tin nhắn mới tự hiện nhờ luồng trực tiếp",
+    "metaShort": "{date} · {count} tin nhắn"
   },
   "sourceDiff": {
     "compare": {
@@ -2786,7 +2811,8 @@
     "mismatch": "{count} máy khác phiên bản",
     "extension": "Đuôi file",
     "perJudge": "Phiên bản trên từng máy chấm",
-    "notInstalled": "chưa cài"
+    "notInstalled": "chưa cài",
+    "judges": "Máy chấm"
   },
   "postEditor": {
     "staff": "Tùy chọn của ban quản trị",
@@ -3115,6 +3141,7 @@
       "table": {
         "share": "Liên kết",
         "reason": "Lý do",
+        "status": "Trạng thái",
         "note": "Ghi chú",
         "reporter": "Người báo cáo",
         "createdAt": "Lúc báo cáo",

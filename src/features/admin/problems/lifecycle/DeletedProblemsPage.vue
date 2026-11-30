@@ -81,8 +81,9 @@ useFocusFallback(
     <AdminPageHeader
       :title="$t('admin.shell.screens.problemsDeleted')"
       :lead="$t('admin.lifecycle.deletedLead')"
-    />
-    <ProblemsIndexTabs />
+    >
+      <template #tabs><ProblemsIndexTabs /></template>
+    </AdminPageHeader>
     <AdminStatus v-if="refusal" kind="refused" :text="refusal" />
     <section
       ref="listSection"

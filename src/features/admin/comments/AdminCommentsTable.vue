@@ -5,6 +5,7 @@ import { Eye, EyeOff, Pencil } from 'lucide-vue-next';
 import type { NumberedPageMeta } from '@/api/client';
 import type { AdminCommentItem } from '@/api/types/comments';
 import { formatDate } from '@/lib/format-date';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminChip from '../ui/AdminChip.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
@@ -40,6 +41,11 @@ const columns = computed<AdminColumn[]>(() => [
   { key: 'page', label: t('admin.comments.columns.page') },
   { key: 'createdAt', label: t('admin.comments.columns.createdAt'), priority: 'meta' },
 ]);
+/** A hidden comment is the row that needs a look: a light warning tint, with the "Đã ẩn" chip saying it in words. */
+const rowAttrs = (item: AdminCommentItem) => ({
+  'data-comment': item.comment.id,
+  class: item.comment.hidden && !item.comment.deleted ? ROW_CUE_CLASSES.warning : undefined,
+});
 const menuItems = (item: AdminCommentItem) => [
   {
     label: t('common.edit'),
@@ -57,7 +63,7 @@ const menuItems = (item: AdminCommentItem) => [
     :rows="items"
     :row-key="(item) => item.comment.id"
     :row-label="(item) => $t('admin.comments.rowName', { page: item.page.title })"
-    :row-attrs="(item) => ({ 'data-comment': item.comment.id })"
+    :row-attrs="rowAttrs"
     :label="$t('admin.comments.all.title')"
     selectable
     :loading="loading"

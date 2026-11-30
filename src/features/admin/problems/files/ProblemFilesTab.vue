@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import Card from '@/components/ui/Card.vue';
 import type { EditableProblem, ProblemEditingMeta } from '@/api/types/problem-editing';
 import { UPLOAD_LIMITS } from '../../ui/upload-limits';
 import { acceptOfExtensions, IMAGE_ACCEPT, IMAGE_MAX_BYTES } from '../limits';
 import ProblemUploadCard from './ProblemUploadCard.vue';
 
 /**
- * Three tiles: images for the statement (address only), the PDF statement, the material for contestants.
+ * One card, three rows: images for the statement (address only), the PDF statement, the material for contestants.
  * The server decides who may upload the PDF and material (the global permission, or administering the problem's
  * organizations); a tile it refuses names the global permission.
  */
@@ -21,7 +22,7 @@ const materialAccept = computed(() => acceptOfExtensions(props.meta.materialExte
 </script>
 
 <template>
-  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+  <Card as="div" variant="flat" class="max-w-(--qa-form) divide-y divide-border">
     <ProblemUploadCard
       kind="image"
       test-id="upload-image"
@@ -53,5 +54,5 @@ const materialAccept = computed(() => acceptOfExtensions(props.meta.materialExte
       :locked-by="materialLock"
       :current-url="problem.materialUrl"
     />
-  </div>
+  </Card>
 </template>

@@ -7,7 +7,6 @@ import { useUserPageQuery } from '@/features/users/users.queries';
 import { translate } from '@/i18n';
 import { formatNumber, formatProblemPoints } from '@/lib/format';
 import { lastPageOf } from '@/lib/paging';
-import { PHONE_QUERY, useMediaQuery } from '@/lib/use-media-query';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import ProblemFilterChips from './ProblemFilterChips.vue';
@@ -68,9 +67,8 @@ const countText = computed(() => {
     ? translate('problems.results', { n: count }, total)
     : translate('problems.count', { n: count }, total);
 });
-/** The legend: desktop only, so a phone keeps the list on its first screen; status marks only mean something to a signed-in viewer. */
+/** The legend sits under the list on desktop only, so a phone keeps the list on its first screen; status marks only mean something to a signed-in viewer. */
 const partialSample = computed(() => formatProblemPoints(800, true, locale.locale));
-const isPhone = useMediaQuery(PHONE_QUERY);
 const LEGEND_MARKS = [
   { status: 'solved', labelKey: 'problems.solved' },
   { status: 'attempted', labelKey: 'problems.attempted' },
@@ -80,30 +78,13 @@ const LEGEND_MARKS = [
 
 <template>
   <div class="page-column">
-    <PageHeader :title="$t('problems.title')" :meta="solvedSummary ? [solvedSummary] : []">
-      <template v-if="solvedSummary || !isPhone" #meta>
-        <p
-          data-testid="problems-legend"
-          class="hidden flex-wrap items-center gap-x-2 gap-y-1 md:flex"
-        >
-          <template v-if="session.user !== null">
-            <span v-if="solvedSummary" aria-hidden="true">·</span>
-            <template v-for="(mark, index) in LEGEND_MARKS" :key="mark.labelKey">
-              <span v-if="index > 0" aria-hidden="true">·</span>
-              <span class="inline-flex items-center gap-1 lowercase">
-                <span aria-hidden="true" class="inline-flex"
-                  ><ProblemStatusMark :status="mark.status" class="size-3.5"
-                /></span>
-                {{ $t(mark.labelKey) }}
-              </span>
-            </template>
-            <span aria-hidden="true">·</span>
-          </template>
-          <span
-            ><b class="font-mono font-semibold text-foreground">{{ partialSample }}</b>
-            {{ $t('problems.legendPartial') }}</span
-          >
-        </p>
+    <PageHeader :title="$t('problems.title')">
+      <template v-if="data || solvedSummary" #meta>
+        <span v-if="data" data-testid="problems-count">{{ countText }}</span>
+        <template v-if="solvedSummary">
+          <span v-if="data" aria-hidden="true">·</span>
+          <span>{{ solvedSummary }}</span>
+        </template>
       </template>
       <template #actions><CreateShortcut kind="problem" /></template>
     </PageHeader>
@@ -117,13 +98,6 @@ const LEGEND_MARKS = [
     />
     <ProblemFilterChips :chips="chips" @remove="update" @clear-all="clearAll" />
     <div ref="listTop" class="flex scroll-mt-20 flex-col gap-3" :aria-busy="isPlaceholderData">
-      <p
-        v-if="data"
-        data-testid="problems-count"
-        class="min-h-10 touch:min-h-11 content-center text-sm text-muted-foreground"
-      >
-        {{ countText }}
-      </p>
       <ProblemTable
         :problems="problems"
         :sort="filters.sort"
@@ -136,6 +110,26 @@ const LEGEND_MARKS = [
         @retry="refetch()"
         @clear-filters="clearAll"
       />
+      <p
+        data-testid="problems-legend"
+        class="hidden flex-wrap items-center gap-x-2 gap-y-1 text-meta text-muted-foreground md:flex"
+      >
+        <template v-if="session.user !== null">
+          <template v-for="mark in LEGEND_MARKS" :key="mark.labelKey">
+            <span class="inline-flex items-center gap-1 lowercase">
+              <span aria-hidden="true" class="inline-flex"
+                ><ProblemStatusMark :status="mark.status" class="size-3.5"
+              /></span>
+              {{ $t(mark.labelKey) }}
+            </span>
+            <span aria-hidden="true">·</span>
+          </template>
+        </template>
+        <span
+          ><b class="font-mono font-semibold text-foreground">{{ partialSample }}</b>
+          {{ $t('problems.legendPartial') }}</span
+        >
+      </p>
     </div>
   </div>
 </template>

@@ -160,10 +160,6 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
       />
       <AuthError :id="CODE_ERROR_ID" :text="summary" />
       <AuthSubmit :pending="pending">{{ $t('auth.twoFactor.submit') }}</AuthSubmit>
-      <AppButton v-if="view === 'app' && keyUsable" block @click="signInWithKey">
-        <template #icon><Fingerprint aria-hidden="true" class="size-5" /></template>
-        {{ $t('auth.twoFactor.useKey') }}
-      </AppButton>
     </form>
     <template v-else-if="view === 'key'">
       <!-- Always mounted: a live region inserted already holding its text is often not announced. -->
@@ -182,7 +178,16 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
     <AppButton v-else-if="view === 'sessionChanged'" tone="primary" block @click="signOut">
       {{ $t('auth.twoFactor.signInAgain') }}
     </AppButton>
-    <p v-if="hasCode" class="text-center text-sm">
+    <div v-if="hasCode" class="flex flex-col items-center gap-2 text-center text-sm touch:gap-4">
+      <AppButton
+        v-if="view === 'app' && keyUsable"
+        tone="link"
+        class="font-semibold"
+        @click="signInWithKey"
+      >
+        <template #icon><Fingerprint aria-hidden="true" class="size-4" /></template>
+        {{ $t('auth.twoFactor.useKey') }}
+      </AppButton>
       <AppButton
         tone="link"
         class="font-semibold"
@@ -190,7 +195,7 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
       >
         {{ view === 'backup' ? $t('auth.twoFactor.useApp') : $t('auth.twoFactor.useBackup') }}
       </AppButton>
-    </p>
+    </div>
     <template #after>
       <p
         v-if="username"

@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router';
 import { ApiError } from '@/api/client';
 import EmptyState from '@/components/EmptyState.vue';
 import LoadMore from '@/components/LoadMore.vue';
+import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
@@ -28,7 +29,14 @@ const now = Date.now();
   <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
     <template #skeleton><ProfileTabSkeleton :rows="3" kind="list" /></template>
     <Card v-if="!comments.length" as="div">
-      <EmptyState>{{ $t('profileTabs.noComments') }}</EmptyState>
+      <EmptyState>
+        {{ $t('profileTabs.noComments') }}
+        <template #action>
+          <AppButton :to="{ name: 'user', params: { username } }">
+            {{ $t('profile.tabs.overview') }}
+          </AppButton>
+        </template>
+      </EmptyState>
     </Card>
     <ul v-else class="flex flex-col gap-4">
       <li v-for="comment in comments" :key="comment.id">

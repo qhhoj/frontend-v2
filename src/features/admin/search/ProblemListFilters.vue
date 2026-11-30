@@ -5,6 +5,8 @@ import { useI18n } from 'vue-i18n';
 import type { RouteLocationRaw } from 'vue-router';
 import { useRoute } from 'vue-router';
 import type { ProblemEditingMeta } from '@/api/types/problem-editing';
+import FormField from '@/components/ui/FormField.vue';
+import SelectField from '@/components/ui/SelectField.vue';
 import AdminField from '../ui/AdminField.vue';
 import AdminFilterTabs from '../ui/AdminFilterTabs.vue';
 import type { AdminFilterTab } from '../ui/AdminFilterTabs.vue';
@@ -12,7 +14,7 @@ import { INPUT } from '../ui/controls';
 import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
 import type { ActiveFilter } from '../ui/table/AdminFilterBar.vue';
 import { filterQueryOf, PROBLEM_STATUS_FILTERS } from './problem-list-filters';
-import type { FilterPatch, ProblemListFilters } from './problem-list-filters';
+import type { FilterPatch, ProblemListFilters, ProblemStatusFilter } from './problem-list-filters';
 
 /**
  * The staff problem list's filter row: search (with the exact-code "Mở" row), the status segments, and the "Bộ lọc" panel
@@ -33,8 +35,11 @@ const search = computed({
   get: () => props.filters.q,
   set: (text: string) => emit('change', { q: text.trim() }),
 });
+/** The bar offers three statuses; the review queue and the unfinished list sit in the panel. */
+const BAR_STATUSES = ['all', 'public', 'private'] as const;
+const isPanelStatus = (status: string) => !(BAR_STATUSES as readonly string[]).includes(status);
 const statusTabs = computed<AdminFilterTab[]>(() =>
-  PROBLEM_STATUS_FILTERS.map((status) => ({
+  BAR_STATUSES.map((status) => ({
     key: status,
     label: t(`admin.problemList.status.${status}`),
     to: { query: filterQueryOf(route.query, { status }) },
@@ -59,8 +64,12 @@ const typeNameOf = (id: string) => {
   return type ? problemTypeLabel(type) : id;
 };
 const chips = computed<ActiveFilter[]>(() => {
-  const { groupId, typeId, author } = props.filters;
+  const { groupId, typeId, author, status } = props.filters;
   return [
+    isPanelStatus(status) && {
+      key: 'status',
+      label: t('admin.problemList.chips.status', { name: t(`admin.problemList.status.${status}`) }),
+    },
     groupId && {
       key: 'groupId',
       label: t('admin.problemList.chips.group', { name: nameOf(props.meta?.groups, groupId) }),
@@ -72,8 +81,14 @@ const chips = computed<ActiveFilter[]>(() => {
     author && { key: 'author', label: t('admin.problemList.chips.author', { name: author }) },
   ].filter((chip): chip is ActiveFilter => Boolean(chip));
 });
-const remove = (key: string) => emit('change', { [key]: '' });
-const clearAll = () => emit('change', { groupId: '', typeId: '', author: '' });
+const remove = (key: string) => emit('change', { [key]: key === 'status' ? 'all' : '' });
+const clearAll = () =>
+  emit('change', {
+    groupId: '',
+    typeId: '',
+    author: '',
+    ...(isPanelStatus(props.filters.status) && { status: 'all' as const }),
+  });
 </script>
 
 <template>
@@ -96,6 +111,16 @@ const clearAll = () => emit('change', { groupId: '', typeId: '', author: '' });
       />
     </template>
     <template #filters>
+      <FormField input-id="problem-filter-status" :label="$t('admin.problemList.statusLabel')">
+        <SelectField
+          :model-value="filters.status"
+          @update:model-value="(value) => emit('change', { status: value as ProblemStatusFilter })"
+        >
+          <option v-for="status in PROBLEM_STATUS_FILTERS" :key="status" :value="status">
+            {{ $t(`admin.problemList.status.${status}`) }}
+          </option>
+        </SelectField>
+      </FormField>
       <AdminField
         v-slot="{ id }"
         input-id="problem-filter-group"

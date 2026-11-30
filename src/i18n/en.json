@@ -275,6 +275,7 @@
     "list": {
       "search": "Find a contest",
       "ratedLabel": "Rating",
+      "allPhases": "All",
       "ratedAny": "All",
       "ratedOnly": "Rated only",
       "allGroups": "View all groups",
@@ -983,6 +984,10 @@
     "confirm": "Confirm",
     "delete": "Delete",
     "close": "Close",
+    "aside": "More about this page",
+    "back": "Back",
+    "more": "More",
+    "continue": "Continue",
     "table": {
       "actions": "Actions",
       "bulkLabel": "Bulk actions",
@@ -1081,6 +1086,7 @@
     "ratingDelta": "{delta} at the last contest",
     "ratingTier": "Rating · {tier}",
     "ratingChart": "Rating over {count} contest, from {first} to {last} | Rating over {count} contests, from {first} to {last}",
+    "rating": "Rating",
     "solved": "Solved",
     "solvedUnrated": "Problems solved · no rating yet",
     "points": "Points",
@@ -1229,6 +1235,9 @@
     "randomNone": "No matching problem.",
     "randomFailed": "Could not pick a problem, try again.",
     "hideSolved": "Hide solved",
+    "solvedFilter": "Solved status",
+    "showAll": "All",
+    "showUnsolved": "Unsolved",
     "hasEditorial": "Has editorial",
     "filtering": "Filtering:",
     "clearAll": "Clear all",
@@ -1846,6 +1855,14 @@
       "contests": "The organization's contests",
       "requests": "Join requests",
       "pending": "{count} waiting"
+    },
+    "searchLabel": "Search organizations",
+    "manageTabs": {
+      "label": "Management sections",
+      "requests": "Requests",
+      "members": "Members",
+      "info": "Information",
+      "history": "History"
     }
   },
   "orgMembership": {
@@ -2115,7 +2132,6 @@
       "messages": "Messages",
       "updated": "Updated"
     },
-    "footer": "{total} tickets · 50 per page",
     "pager": "Ticket pages",
     "staffFilters": "Staff: also filter by creator and assignee (several usernames, comma-separated).",
     "creator": "Creator",
@@ -2157,7 +2173,15 @@
       "failedTitle": "The ticket was not sent",
       "rateLimitedWait": "Too many attempts. Try again in {seconds} seconds."
     },
-    "title": "Support tickets"
+    "title": "Support tickets",
+    "searchLabel": "Search tickets by title or creator",
+    "count": "{total} tickets",
+    "chips": {
+      "creator": "Creator: {names}",
+      "assignee": "Assignee: {names}",
+      "awaiting": "Awaiting staff",
+      "aboutMine": "About my problems"
+    }
   },
   "ticket": {
     "title": "Ticket",
@@ -2204,7 +2228,8 @@
       "closed": "The ticket was closed",
       "reopened": "The ticket was reopened"
     },
-    "liveFooter": " · new messages appear live"
+    "liveFooter": " · new messages appear live",
+    "metaShort": "{date} · {count} messages"
   },
   "sourceDiff": {
     "compare": {
@@ -2786,7 +2811,8 @@
     "mismatch": "{count} on another version",
     "extension": "File extension",
     "perJudge": "Version on each judge",
-    "notInstalled": "not installed"
+    "notInstalled": "not installed",
+    "judges": "Judges"
   },
   "postEditor": {
     "staff": "Staff options",
@@ -3115,6 +3141,7 @@
       "table": {
         "share": "Link",
         "reason": "Reason",
+        "status": "Status",
         "note": "Note",
         "reporter": "Reporter",
         "createdAt": "Reported",

@@ -3,7 +3,6 @@ import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
 import { computed, ref, toRef } from 'vue';
 import type { ProblemTag } from '@/api/types/organization-problems';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import GlassCard from '@/components/GlassCard.vue';
 import InlineBit from '@/components/InlineBit.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
@@ -16,7 +15,7 @@ import OrgTagDialog from './OrgTagDialog.vue';
 import { orgFailureText } from './org-problem-errors';
 import { useOrgTagActions } from './use-org-tag-actions';
 
-/** The side card: the organization's tags (max 100) with add, edit and delete for its administrators. */
+/** The body of the tags drawer: the organization's tags (max 100) with add, edit and delete for its administrators. */
 const MAX_TAGS = 100;
 const props = defineProps<{
   slug: string;
@@ -64,20 +63,14 @@ function confirmDelete() {
 </script>
 
 <template>
-  <GlassCard
-    as="section"
+  <section
     data-testid="org-tag-catalogue"
-    aria-labelledby="org-tags-title"
-    class="flex flex-col gap-3 p-5"
+    :aria-label="$t('orgProblems.tags.title')"
+    class="flex flex-col gap-4"
   >
-    <header class="flex items-center justify-between gap-2">
-      <h2 id="org-tags-title" class="text-base font-semibold tracking-tight">
-        {{ $t('orgProblems.tags.title') }}
-      </h2>
-      <span class="text-sm text-muted-foreground">{{
-        $t('orgProblems.tags.count', { count: tags.length, max: MAX_TAGS })
-      }}</span>
-    </header>
+    <p class="text-sm text-muted-foreground">
+      {{ $t('orgProblems.tags.count', { count: tags.length, max: MAX_TAGS }) }}
+    </p>
     <QueryState :loading="isLoading" :error="error" @retry="$emit('retry')">
       <template #skeleton>
         <ul data-skeleton-region="org-tag-list" class="flex flex-col gap-1">
@@ -142,5 +135,5 @@ function confirmDelete() {
         </p>
       </template>
     </ConfirmDialog>
-  </GlassCard>
+  </section>
 </template>

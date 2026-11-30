@@ -10,7 +10,7 @@ import SubmissionProblemName from './SubmissionProblemName.vue';
 import SubmissionSourceLink from './SubmissionSourceLink.vue';
 import SubmissionVerdictBlock from './SubmissionVerdictBlock.vue';
 import type { ColumnKey } from './submission-table-cells';
-import { costText, verdictEdgeOf } from './submission-row';
+import { costText, pendingTintOf } from './submission-row';
 import { useRowOpen } from './row-open';
 import { NO_VALUE } from '@/lib/format';
 
@@ -47,7 +47,7 @@ const costOf = (row: SubmissionListItem) =>
       :data-id="row.id"
       class="flex cursor-pointer items-center gap-3 border-t border-border px-3 py-2.5 first:border-t-0 hover:bg-accent"
       :class="[
-        verdictEdgeOf(row),
+        pendingTintOf(row),
         {
           'row-added': highlightIds.has(row.id),
           'bg-primary-soft hover:bg-primary-soft':

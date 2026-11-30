@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import SettingsCard from '@/features/account/settings/SettingsCard.vue';
+import Card from '@/components/ui/Card.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
@@ -25,7 +25,13 @@ const instantOrNotYet = (instant: string | null) =>
 
 <template>
   <section data-testid="run-summary">
-    <SettingsCard :title="$t('admin.similarity.summary.heading', { id: shortId(run.id) })">
+    <Card
+      as="div"
+      variant="flat"
+      padding="md"
+      :title="$t('admin.similarity.summary.heading', { id: shortId(run.id) })"
+      class="flex flex-col gap-5"
+    >
       <dl class="grid gap-4 sm:grid-cols-2">
         <div>
           <dt class="text-sm text-muted-foreground">
@@ -105,6 +111,6 @@ const instantOrNotYet = (instant: string | null) =>
       >
         {{ $t('admin.similarity.summary.viewPairs', { count: count(pairs) }) }}
       </RouterLink>
-    </SettingsCard>
+    </Card>
   </section>
 </template>

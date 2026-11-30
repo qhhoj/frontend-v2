@@ -2,13 +2,10 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { SubmissionListItem } from '@/api/types/submissions';
-import { IN_PROGRESS_STATUSES } from '@/api/types/submissions';
-import InlineBit from '@/components/InlineBit.vue';
 import Card from '@/components/ui/Card.vue';
 import SeeAllLink from '@/components/ui/SeeAllLink.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
-import StateBit from '@/components/StateBit.vue';
 import VerdictBadge from '@/components/VerdictBadge.vue';
 import { GLOBAL_SCOPE } from '@/features/submissions/list/submission-scope';
 import { useScopedSubmissionListQuery } from '@/features/submissions/submissions.queries';
@@ -17,7 +14,7 @@ import { formatNumber, scoreBelowFull } from '@/lib/format';
 import { formatAgoCompact } from '@/lib/format-date';
 import { useNow } from '@/lib/use-now';
 import { submissionVerdictOf } from '@/lib/verdicts';
-import { verdictEdgeOf } from '@/features/submissions/submission-row';
+import { pendingTintOf } from '@/features/submissions/submission-row';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import { railScore } from './rail-score';
@@ -52,10 +49,6 @@ const {
   refetch,
 } = useScopedSubmissionListQuery(GLOBAL_SCOPE, filters);
 const latest = computed(() => list.value?.items.slice(0, SHOWN) ?? []);
-const isJudging = computed(() => {
-  const first = latest.value[0];
-  return first !== undefined && IN_PROGRESS_STATUSES.includes(first.status);
-});
 /** The score's value, and what it is out of with the scale's name: "250", "/ 250 điểm kỳ thi". */
 function scoreParts(submission: SubmissionListItem) {
   const { scale, points, max, digits } = railScore(submission, props.scale);
@@ -76,9 +69,8 @@ const rows = computed(() =>
 </script>
 
 <template>
-  <Card padding="sm" :title="$t('problem.rail.mine.title')" data-testid="rail-my-submissions">
+  <Card padding="md" :title="$t('problem.rail.mine.title')" data-testid="rail-my-submissions">
     <template #actions>
-      <StateBit v-if="isJudging" variant="judging" size="tiny" />
       <SeeAllLink
         :to="{ name: 'submissions', query: { problem: code, user: session.user?.username } }"
         >{{ $t('common.viewAll') }}</SeeAllLink
@@ -88,15 +80,15 @@ const rows = computed(() =>
       <template #skeleton>
         <SkeletonBlock v-for="row in SHOWN" :key="row" class="h-11" />
       </template>
-      <p v-if="!latest.length" class="flex items-center gap-2 text-sm text-muted-foreground">
-        <InlineBit kind="asleep" />{{ $t('problem.noSubmissions') }}
+      <p v-if="!latest.length" class="text-sm text-muted-foreground">
+        {{ $t('problem.noSubmissions') }}
       </p>
-      <ol v-else class="flex flex-col">
+      <ol v-else class="flex flex-col divide-y divide-border">
         <li
           v-for="{ submission, score } in rows"
           :key="submission.id"
-          class="flex min-h-10 touch:min-h-11 items-center gap-2.5 border-t border-border pl-2"
-          :class="verdictEdgeOf(submission)"
+          class="flex min-h-11 items-center gap-2.5 pl-2"
+          :class="pendingTintOf(submission)"
         >
           <RouterLink :to="{ name: 'submission', params: { id: submission.id } }">
             <VerdictBadge :verdict="submissionVerdictOf(submission)" size="sm" />

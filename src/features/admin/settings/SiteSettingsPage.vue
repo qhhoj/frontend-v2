@@ -199,7 +199,7 @@ const SAVE_FORM_ID = 'site-settings-save';
 
 <template>
   <AdminPageHeader :title="t('admin.settings.title')" :lead="t('admin.settings.lead')" />
-  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+  <div class="flex max-w-(--qa-form) flex-wrap items-center gap-x-4 gap-y-2">
     <SearchInput
       v-model="searchText"
       class="w-full sm:max-w-sm"
@@ -235,7 +235,7 @@ const SAVE_FORM_ID = 'site-settings-save';
       class="grid min-w-0 items-start gap-6"
       :class="historyKey && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]'"
     >
-      <div class="flex min-w-0 flex-col gap-6">
+      <div class="flex max-w-(--qa-form) min-w-0 flex-col gap-6">
         <section
           v-for="tab in tabsShown"
           v-show="isTabShown(tab)"
@@ -247,10 +247,7 @@ const SAVE_FORM_ID = 'site-settings-save';
           <h2 v-if="hits" class="text-sm font-semibold text-muted-foreground">
             {{ t(`admin.settings.tabs.${tab}`) }}
           </h2>
-          <div
-            class="grid min-w-0 items-start gap-4"
-            :class="!historyKey && !hits && blocksOf(tab).length > 1 && 'xl:grid-cols-2'"
-          >
+          <div class="flex min-w-0 flex-col gap-6">
             <SettingBlock
               v-for="block in blocksOf(tab)"
               v-show="blockHasHits(block)"

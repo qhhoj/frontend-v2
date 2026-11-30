@@ -2,7 +2,9 @@
 import PageHeader from '@/components/ui/PageHeader.vue';
 import SegmentedControl from '@/components/ui/SegmentedControl.vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import Notice from '@/components/ui/Notice.vue';
 import { computed, nextTick, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { BALLOON_PAGE_SIZE } from '@/api/balloons.api';
 import { ApiError } from '@/api/client';
@@ -30,6 +32,7 @@ import BalloonRow from './BalloonRow.vue';
 import { useBalloonDelivery } from './use-balloon-delivery';
 
 const SKELETON_ROWS = 6;
+const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const key = computed(() => String(route.params.key));
@@ -94,6 +97,14 @@ async function toggleKeepingFocus(item: Balloon) {
   const target = buttons?.[Math.min(index, (buttons?.length ?? 1) - 1)];
   (target ?? root.value?.querySelector<HTMLElement>('[aria-pressed="true"]'))?.focus();
 }
+const listTo = { name: 'contests' };
+const contestTo = computed(() => ({ name: 'contest', params: { key: key.value } }));
+const crumbs = computed(() => [
+  { label: t('contests.title'), to: listTo },
+  { label: contest.value?.name ?? key.value, to: contestTo.value },
+  { label: t('balloons.title') },
+]);
+const back = computed(() => ({ to: contestTo.value, label: contest.value?.name ?? key.value }));
 const go = (patch: Record<string, string | undefined>) =>
   void router.replace({ query: { ...route.query, page: undefined, ...patch } });
 </script>
@@ -115,15 +126,8 @@ const go = (patch: Record<string, string | undefined>) =>
       :body="$t('balloons.forbiddenBody')"
     />
     <template v-else>
-      <PageHeader :title="$t('balloons.title')">
+      <PageHeader :title="$t('balloons.title')" :crumbs="crumbs" :back="back">
         <template #start><InlineBit :kind="EXTRAS_BITS.balloonsHeading" /></template>
-        <template #lead>
-          <RouterLink
-            :to="{ name: 'contest', params: { key } }"
-            class="text-primary-text underline"
-            >{{ contest?.name ?? key }}</RouterLink
-          >
-        </template>
         <template #actions>
           <AppButton :to="{ name: 'contest-balloons-print', params: { key } }">{{
             $t('balloons.printLink')
@@ -138,24 +142,22 @@ const go = (patch: Record<string, string | undefined>) =>
         class="self-start whitespace-nowrap"
         @update:model-value="go({ state: $event === 'pending' ? undefined : $event })"
       />
-      <p v-if="isHidden" data-testid="balloons-frozen" class="text-sm text-muted-foreground">
-        {{ $t('balloons.frozenNote') }}
-      </p>
-      <p
+      <Notice v-if="isHidden" inline data-testid="balloons-frozen">{{
+        $t('balloons.frozenNote')
+      }}</Notice>
+      <Notice
         v-if="delivery.failure.value"
-        role="alert"
+        tone="danger"
+        :bit="EXTRAS_BITS.balloonRefused"
         data-testid="balloon-failure"
-        class="flex items-center gap-2.5 text-verdict-wa"
       >
-        <InlineBit :kind="EXTRAS_BITS.balloonRefused" /><span
-          >{{ $t(deliveryFailureKey(delivery.failure.value))
-          }}<template v-if="retryAfterOf(delivery.failure.value) !== null">
-            {{
-              $t('balloons.retryAfter', { seconds: retryAfterOf(delivery.failure.value) })
-            }}</template
-          ></span
+        {{ $t(deliveryFailureKey(delivery.failure.value))
+        }}<template v-if="retryAfterOf(delivery.failure.value) !== null">
+          {{
+            $t('balloons.retryAfter', { seconds: retryAfterOf(delivery.failure.value) })
+          }}</template
         >
-      </p>
+      </Notice>
       <QueryState :loading="isPending" :error="error" @retry="refetch()">
         <template #skeleton>
           <Card as="div" data-region="balloon-list" class="flex flex-col gap-3 p-4">
@@ -181,6 +183,7 @@ const go = (patch: Record<string, string | undefined>) =>
               v-for="item in queue.items"
               :key="balloonRowId(item)"
               :balloon="item"
+              :show-state="state === 'all'"
               :is-busy="delivery.busyId.value === balloonRowId(item)"
               @toggle="toggleKeepingFocus(item)"
             />

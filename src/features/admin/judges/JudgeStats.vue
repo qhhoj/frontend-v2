@@ -1,55 +1,45 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import StatGrid from '@/components/ui/StatGrid.vue';
+import type { StatItem } from '@/components/ui/StatGrid.vue';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
-import AdminBit from '../shell/AdminBit.vue';
-import { CARD } from '../ui/controls';
-import type { JudgeStats, JudgeStatus } from './judge-stats';
+import type { JudgeStats } from './judge-stats';
 
-/** The online, blocked and disabled tiles also filter the list (`status`); pressing the active one clears it. */
+/** One strip of figures: judges online, mean load, blocked and disabled (the list's status filter sits in its filter bar). */
 const props = defineProps<{ stats: JudgeStats }>();
-const status = defineModel<JudgeStatus | null>('status', { default: null });
+const { t } = useI18n();
 const locale = useLocaleStore();
-const meanLoadText = computed(() =>
-  props.stats.meanLoad === null ? null : formatNumber(props.stats.meanLoad, locale.locale, 2),
-);
-const toggle = (next: JudgeStatus) => (status.value = status.value === next ? null : next);
-const TILE = `${CARD} flex flex-col items-start px-4 py-3 text-left hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary-soft`;
-const STATIC_TILE = `${CARD} px-4 py-3`;
+const items = computed<StatItem[]>(() => [
+  {
+    label: t('admin.judges.stats.online'),
+    value: props.stats.online,
+    hint: t('admin.judges.stats.ofTotal', { total: props.stats.total }),
+    tone: props.stats.online > 0 ? 'success' : undefined,
+  },
+  {
+    label: t('admin.judges.stats.load'),
+    value:
+      props.stats.meanLoad === null
+        ? t('admin.judges.stats.noLoad')
+        : formatNumber(props.stats.meanLoad, locale.locale, 2),
+  },
+  {
+    label: t('admin.judges.stats.blocked'),
+    value: props.stats.blocked,
+    tone: props.stats.blocked > 0 ? 'danger' : undefined,
+  },
+  {
+    label: t('admin.judges.stats.disabled'),
+    value: props.stats.disabled,
+    tone: props.stats.disabled > 0 ? 'warning' : undefined,
+  },
+]);
 </script>
 
 <template>
-  <section data-testid="judge-stats" class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-    <button
-      type="button"
-      :class="TILE"
-      :aria-pressed="status === 'online'"
-      @click="toggle('online')"
-    >
-      <span class="text-display leading-8 font-semibold"
-        >{{ stats.online }} / {{ stats.total }}</span
-      >
-      <span class="flex items-center gap-1.5 text-sm text-muted-foreground">
-        <AdminBit v-if="stats.online > 0" placement="queued" />
-        {{ $t('admin.judges.stats.online') }}
-      </span>
-    </button>
-    <div :class="STATIC_TILE">
-      <p class="text-display leading-8 font-semibold">
-        {{ meanLoadText ?? $t('admin.judges.stats.noLoad') }}
-      </p>
-      <p class="text-sm text-muted-foreground">{{ $t('admin.judges.stats.load') }}</p>
-    </div>
-    <button
-      v-for="key in ['blocked', 'disabled'] as const"
-      :key="key"
-      type="button"
-      :class="TILE"
-      :aria-pressed="status === key"
-      @click="toggle(key)"
-    >
-      <span class="text-display leading-8 font-semibold">{{ stats[key] }}</span>
-      <span class="text-sm text-muted-foreground">{{ $t(`admin.judges.stats.${key}`) }}</span>
-    </button>
+  <section data-testid="judge-stats" :aria-label="$t('admin.judges.stats.label')">
+    <StatGrid :items="items" :cols="4" mode="stat" animated />
   </section>
 </template>

@@ -5,7 +5,6 @@ import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
 import { monthLabel, nextMonthStart } from '@/lib/quota';
 import { translate } from '@/i18n';
 import { useLocaleStore } from '@/stores/locale.store';
-import { ORG_BITS } from '../org-bits';
 import { quotaNoticeOf } from './quota-text';
 
 /** The banner: healthy, 80 % warning (with warn or enforce wording) or the blocking notice. */
@@ -13,11 +12,6 @@ const props = defineProps<{ usage: OrganizationUsage }>();
 const state = computed(() => quotaNoticeOf(props.usage));
 const locale = useLocaleStore();
 const TONES = { healthy: 'info', near: 'warning', blocked: 'error' } as const;
-const BITS = {
-  healthy: ORG_BITS.quotaHealthy,
-  near: ORG_BITS.quotaNear,
-  blocked: ORG_BITS.quotaBlocked,
-} as const;
 const modeText = computed(() =>
   translate(props.usage.enforcing ? 'orgQuota.enforceMode' : 'orgQuota.warnMode'),
 );
@@ -49,7 +43,6 @@ const detail = computed(() => {
   <SettingsNotice
     data-testid="quota-notice"
     :tone="TONES[state.kind]"
-    :bit="BITS[state.kind]"
     :role="state.kind === 'blocked' ? 'alert' : 'status'"
   >
     <strong>{{ headline }}</strong> {{ detail }}

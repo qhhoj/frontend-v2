@@ -5,14 +5,20 @@
     "empty": "Chưa có máy chấm nào.",
     "emptyAdd": "Tạo máy chấm",
     "search": "Tìm máy chấm",
-    "searchPlaceholder": "Tên hoặc IP"
+    "searchPlaceholder": "Tên hoặc IP",
+    "all": "Tất cả",
+    "count": "{count} máy chấm | {count} máy chấm",
+    "shown": "Hiện {count} máy",
+    "statusLabel": "Lọc theo trạng thái"
   },
   "stats": {
     "online": "đang trực tuyến",
     "load": "tải trung bình",
     "noLoad": "–",
     "blocked": "bị chặn",
-    "disabled": "đã tắt"
+    "disabled": "đã tắt",
+    "ofTotal": "trên {total} máy",
+    "label": "Tổng quan máy chấm"
   },
   "notes": {
     "load": "Tải là trung bình của máy chấm báo về; trạng thái trực tuyến cập nhật khi tải lại.",
@@ -108,7 +114,8 @@
       "noJudge": "{count} bài nộp {subject} đang chờ nhưng không máy chấm trực tuyến nào chạy được ngôn ngữ này.",
       "pinnedOffline": "{count} bài nộp đang chờ riêng máy chấm {subject}, mà máy này không hoạt động.",
       "stale": "Bài nộp chờ lâu nhất đã quá 5 phút: hàng đợi có thể đang tắc."
-    }
+    },
+    "alertCount": "{count} cảnh báo | {count} cảnh báo"
   },
   "table": {
     "caption": "Máy chấm",

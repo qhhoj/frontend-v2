@@ -43,22 +43,18 @@ const ask = () => {
 <template>
   <Notice
     v-if="isShown && !isEnded"
+    inline
     role="status"
     tone="warning"
-    :title="$t('ranking.frozenTitle')"
     data-testid="freeze-notice"
   >
+    <strong class="font-semibold">{{ $t('ranking.frozenTitle') }}.</strong>
     {{
       $t('ranking.frozenBody', { minutes: contest.frozenLastMinutes }, contest.frozenLastMinutes)
     }}
   </Notice>
-  <Notice
-    v-else-if="isShown"
-    role="status"
-    tone="warning"
-    :title="$t('ranking.awaitingPublish.title')"
-    data-testid="freeze-notice"
-  >
+  <Notice v-else-if="isShown" inline role="status" tone="warning" data-testid="freeze-notice">
+    <strong class="font-semibold">{{ $t('ranking.awaitingPublish.title') }}.</strong>
     {{
       contest.viewer.canEdit
         ? $t(
@@ -73,7 +69,7 @@ const ask = () => {
           )
     }}
     <template v-if="contest.viewer.canEdit" #action>
-      <AppButton tone="primary" data-testid="publish-results" @click="ask">
+      <AppButton tone="link" data-testid="publish-results" @click="ask">
         <template #icon><Sparkles class="size-4" aria-hidden="true" /></template>
         {{ $t('ranking.awaitingPublish.button') }}
       </AppButton>

@@ -32,15 +32,10 @@ const ACTION_TONE: Record<string, ChipTone> = {
 <template>
   <section
     data-testid="org-history"
-    :aria-labelledby="`org-history-${slug}`"
+    :aria-label="$t('admin.organizations.history.title')"
     class="flex min-w-0 flex-col gap-3"
   >
-    <header>
-      <h3 :id="`org-history-${slug}`" class="text-base font-semibold">
-        {{ $t('admin.organizations.history.title') }}
-      </h3>
-      <p class="m-0 text-sm text-muted-foreground">{{ $t('admin.organizations.history.lead') }}</p>
-    </header>
+    <p class="m-0 text-sm text-muted-foreground">{{ $t('admin.organizations.history.lead') }}</p>
     <div :class="[CARD, 'px-4']">
       <QueryState
         :loading="history.isPending.value"

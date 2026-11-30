@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="Row">
+import type { RouteLocationRaw } from 'vue-router';
 import type { NumberedPageMeta } from '@/api/client';
 import DataTable from '@/components/ui/DataTable.vue';
 import type { AdminColumn } from './table-columns';
@@ -16,6 +17,8 @@ const props = withDefaults(
     label: string;
     rowLabel?: (row: Row) => string;
     rowAttrs?: (row: Row) => Record<string, string | undefined>;
+    /** A row opens this page on click, and its first cell becomes a link (DataTable's `rowTo`). */
+    rowTo?: (row: Row) => RouteLocationRaw;
     selectable?: boolean;
     loading?: boolean;
     error?: unknown;
@@ -31,6 +34,7 @@ const props = withDefaults(
   {
     rowLabel: undefined,
     rowAttrs: undefined,
+    rowTo: undefined,
     selectable: false,
     loading: false,
     error: undefined,
@@ -69,6 +73,7 @@ const STACK_BELOW_PX = 768;
     :label="label"
     :row-label="rowLabel"
     :row-attrs="rowAttrs"
+    :row-to="rowTo"
     :selectable="selectable"
     :loading="loading"
     :error="error"

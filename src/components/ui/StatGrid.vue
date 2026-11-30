@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { TIER_TEXT_CLASSES } from '@/lib/tier-classes';
+import AnimatedNumber from './AnimatedNumber.vue';
 import { CARD_VARIANTS } from './Card.variants';
 import type { TierColor } from '@/lib/rating-tiers';
 
@@ -25,8 +26,10 @@ const props = withDefaults(
     cols?: 2 | 3 | 4;
     /** `fact`: plain label/value pairs. `stat`: big mono numbers in tinted tiles. */
     mode?: 'fact' | 'stat';
+    /** Numeric values go through `AnimatedNumber` (subtle): a figure that changes while the page is open is seen changing. Text values stay text. */
+    animated?: boolean;
   }>(),
-  { cols: undefined, mode: 'fact' },
+  { cols: undefined, mode: 'fact', animated: false },
 );
 
 const COLUMNS = {
@@ -68,7 +71,10 @@ const look = computed(() => MODES[props.mode]);
       <dt class="text-meta leading-4.5 text-muted-foreground">{{ item.label }}</dt>
       <dd class="m-0" :class="[look.value, item.tone && TONES[item.tone]]">
         <!-- A rich value (a rating with its delta chip): the slot replaces the plain text, the tone still colours it. -->
-        <slot name="value" :item="item">{{ item.value }}</slot>
+        <slot name="value" :item="item">
+          <AnimatedNumber v-if="animated && typeof item.value === 'number'" :value="item.value" />
+          <template v-else>{{ item.value }}</template>
+        </slot>
       </dd>
       <dd v-if="item.hint" class="m-0 mt-1 text-meta leading-4.5 text-muted-foreground">
         {{ item.hint }}

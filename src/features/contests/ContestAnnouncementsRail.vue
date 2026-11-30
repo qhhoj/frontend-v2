@@ -5,6 +5,7 @@ import { ANNOUNCEMENT_FIRST_PAGE } from '@/api/contests.api';
 import type { ContestDetail } from '@/api/types/contests';
 import EmptyState from '@/components/EmptyState.vue';
 import Card from '@/components/ui/Card.vue';
+import SeeAllLink from '@/components/ui/SeeAllLink.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AnnouncementItem from './AnnouncementItem.vue';
@@ -31,11 +32,13 @@ const isLive = computed(
 </script>
 
 <template>
-  <Card class="p-5">
-    <div class="mb-1 flex items-center justify-between gap-3">
-      <h2 class="section-title">{{ $t('contests.tabs.announcements') }}</h2>
+  <Card padding="md" :title="$t('contests.tabs.announcements')">
+    <template #actions>
       <Chip v-if="isLive" tone="success">{{ $t('contests.announcements.live') }}</Chip>
-    </div>
+      <SeeAllLink :to="{ name: 'contest-announcements', params: { key: contest.key } }">{{
+        $t('common.viewAll')
+      }}</SeeAllLink>
+    </template>
     <div v-if="isPending" data-skeleton-region="announcement-rail" class="flex flex-col gap-2 py-3">
       <SkeletonBlock text class="w-2/3" />
       <SkeletonBlock text class="w-full" />
@@ -50,10 +53,5 @@ const isLive = computed(
       :is-unread="isUnread(item, seenAnnouncementId(viewerId, contest.key))"
       is-compact
     />
-    <RouterLink
-      :to="{ name: 'contest-announcements', params: { key: contest.key } }"
-      class="inline-flex min-h-(--qh-control) items-center text-primary-text underline"
-      >{{ $t('common.viewAll') }}</RouterLink
-    >
   </Card>
 </template>

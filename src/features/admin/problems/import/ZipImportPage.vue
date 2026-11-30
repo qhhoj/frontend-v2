@@ -64,6 +64,8 @@ const refusal = computed(() =>
       :stop="stop"
     />
     <AdminStatus v-if="refusal" kind="refused" :text="refusal" />
-    <ImportOptionsForm :is-pending="isPending" :server-errors="fieldErrors" @start="run" />
+    <div class="max-w-(--qa-form)">
+      <ImportOptionsForm :is-pending="isPending" :server-errors="fieldErrors" @start="run" />
+    </div>
   </div>
 </template>

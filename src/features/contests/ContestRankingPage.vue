@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PageHeader from '@/components/ui/PageHeader.vue';
 import { LocateFixed } from 'lucide-vue-next';
 import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -10,7 +9,7 @@ import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
 import Notice from '@/components/ui/Notice.vue';
 import SegmentedControl from '@/components/ui/SegmentedControl.vue';
-import SearchInput from '@/components/ui/SearchInput.vue';
+import FilterBar from '@/components/ui/FilterBar.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { rankingSummary } from './ranking-summary';
@@ -20,7 +19,7 @@ import type { RankingContext } from '@/lib/ranking-cells';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
-import ContestTabs from './ContestTabs.vue';
+import ContestCompactHeader from './ContestCompactHeader.vue';
 import { ownSubmissionsOnly } from './own-submissions';
 import { podiumRows } from './podium-rows';
 import RankingSkeleton from './RankingSkeleton.vue';
@@ -131,8 +130,10 @@ const skeletonHasTimeColumn = computed(
     showsCumtime(contest.value.formatName),
 );
 const podium = computed(() => podiumRows(ranking.value?.rows ?? []));
-/** A podium of people who all scored nothing says nothing the board does not: it is shown once someone has points. */
-const hasPodium = computed(() => podium.value.some((row) => row.score > 0));
+/** The podium comes after the end (while the contest runs the board is the story) and once someone has points. */
+const hasPodium = computed(
+  () => contest.value?.phase === 'ended' && podium.value.some((row) => row.score > 0),
+);
 const summary = computed(() =>
   contest.value
     ? rankingSummary(
@@ -188,51 +189,23 @@ async function goToMyRow() {
   <div class="page-column">
     <QueryState :loading="contestPending" :error="contestError" @retry="refetchContest()">
       <template #skeleton>
-        <SkeletonBlock data-skeleton-region="nav" pill class="h-[52px] w-72 max-w-full" />
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div data-skeleton-region="title">
-            <div class="page-title">
-              <SkeletonBlock text class="w-80 max-w-full" />
-            </div>
-            <p class="mt-1 text-meta text-muted-foreground"><SkeletonBlock text class="w-56" /></p>
+        <div data-skeleton-region="title">
+          <div class="page-title">
+            <SkeletonBlock text class="w-80 max-w-full" />
           </div>
-          <div data-skeleton-region="controls" class="flex flex-wrap items-center gap-2.5">
-            <SkeletonBlock pill class="h-(--qh-control) w-44" />
-            <SkeletonBlock pill class="h-(--qh-control) w-48" />
-          </div>
+          <p class="mt-1 text-meta text-muted-foreground"><SkeletonBlock text class="w-56" /></p>
+        </div>
+        <SkeletonBlock data-skeleton-region="nav" pill class="h-11 w-96 max-w-full" />
+        <div data-skeleton-region="controls" class="flex flex-wrap items-center gap-2">
+          <SkeletonBlock pill class="h-(--qh-control) w-56 flex-1" />
+          <SkeletonBlock pill class="h-(--qh-control) w-48" />
         </div>
       </template>
       <template v-if="contest">
-        <ContestTabs :contest-key="key" :phase="contest.phase" />
-        <PageHeader :title="contest.name">
+        <ContestCompactHeader :contest="contest">
           <template #meta>{{ summary }}</template>
-          <template #actions>
-            <p
-              v-if="running"
-              class="glass flex h-(--qh-control) items-center gap-2.5 rounded-pill px-4.5"
-            >
-              <span aria-hidden="true" class="size-2 rounded-full bg-positive" />
-              <span class="sr-only">{{ $t('ranking.timeLeft') }}</span>
-              <ToneCountdown
-                :key="ownEndTime(contest.endTime, liveRun)"
-                :until="ownEndTime(contest.endTime, liveRun)"
-                class="font-semibold"
-                @elapsed="refetchContest()"
-              />
-            </p>
-            <SegmentedControl
-              :label="$t('ranking.viewMode')"
-              :options="viewModes"
-              :model-value="viewMode"
-              class="whitespace-nowrap"
-              @update:model-value="setViewMode"
-            />
-            <AppButton
-              v-if="myRow && !isComparing"
-              tone="primary"
-              data-testid="my-row"
-              @click="goToMyRow"
-            >
+          <template v-if="myRow && !isComparing" #actions>
+            <AppButton tone="primary" data-testid="my-row" @click="goToMyRow">
               <template #icon><LocateFixed class="size-4" aria-hidden="true" /></template>
               {{
                 myRow.rank === null || myRow.isDisqualified
@@ -240,22 +213,40 @@ async function goToMyRow() {
                   : $t('ranking.myRow', { rank: myRow.rank })
               }}
             </AppButton>
-            <SearchInput
-              v-model="search"
-              :label="$t('ranking.searchLabel')"
-              class="w-full sm:w-48"
+          </template>
+        </ContestCompactHeader>
+        <!-- One status line: the clock and what the board hides or freezes. Without any of them the line takes no room. -->
+        <div
+          data-testid="ranking-status"
+          class="hidden flex-wrap items-center gap-x-5 gap-y-2 has-[*]:flex"
+        >
+          <p v-if="running" class="inline-flex items-center gap-2 text-sm">
+            <span aria-hidden="true" class="size-2 rounded-full bg-positive" />
+            <span class="text-muted-foreground">{{ $t('contests.detail.timeLeft') }}</span>
+            <ToneCountdown
+              :key="ownEndTime(contest.endTime, liveRun)"
+              :until="ownEndTime(contest.endTime, liveRun)"
+              class="font-mono font-semibold tabular-nums"
+              @elapsed="refetchContest()"
+            />
+          </p>
+          <RankingFreezeNotice :contest="contest" :is-board-frozen="ranking?.frozen ?? false" />
+          <Notice v-if="isBoardHidden" inline role="status" data-testid="ranking-hidden">
+            <strong class="font-semibold">{{ $t('ranking.hiddenTitle') }}.</strong>
+            {{ $t(hiddenBodyKey) }}
+          </Notice>
+        </div>
+        <FilterBar v-model:search="search" :search-label="$t('ranking.searchLabel')">
+          <template #view>
+            <SegmentedControl
+              :label="$t('ranking.viewMode')"
+              :options="viewModes"
+              :model-value="viewMode"
+              class="whitespace-nowrap"
+              @update:model-value="setViewMode"
             />
           </template>
-        </PageHeader>
-        <RankingFreezeNotice :contest="contest" :is-board-frozen="ranking?.frozen ?? false" />
-        <Notice
-          v-if="isBoardHidden"
-          role="status"
-          :title="$t('ranking.hiddenTitle')"
-          data-testid="ranking-hidden"
-        >
-          {{ $t(hiddenBodyKey) }}
-        </Notice>
+        </FilterBar>
       </template>
     </QueryState>
     <QueryState
@@ -267,6 +258,7 @@ async function goToMyRow() {
       <template #skeleton>
         <div class="flex flex-col gap-5">
           <Card
+            v-if="contest.phase === 'ended'"
             as="div"
             data-skeleton-region="podium"
             class="grid divide-y divide-border overflow-hidden lg:grid-cols-3 lg:divide-x lg:divide-y-0"

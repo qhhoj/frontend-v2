@@ -16,7 +16,9 @@ import AdminField from '../../ui/AdminField.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';
 import type { FieldErrors } from '../../ui/admin-errors';
 import { failureTextOf } from '../../ui/admin-errors';
-import { BUTTON, CARD, INPUT } from '../../ui/controls';
+import { BUTTON, INPUT } from '../../ui/controls';
+import Card from '@/components/ui/Card.vue';
+import Disclosure from '@/components/ui/Disclosure.vue';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { PROBLEM_INDEX_KEY, PUBLIC_PROBLEMS_KEY } from '../problem-editing.queries';
 import { EDIT_ALL_PROBLEM } from './field-lock';
@@ -49,6 +51,9 @@ const isOwnerReady = ref(false);
 const isOwnerBlocked = ref(false);
 const localErrors = ref<FieldErrors>({});
 const suggestedCode = ref('');
+/** Limits, points and group have defaults, so they sit behind a disclosure; a refusal on one of them opens it. */
+const OPTIONAL_FIELDS = ['timeLimit', 'memoryLimit', 'points', 'groupId'] as const;
+const isOptionalOpen = ref(false);
 
 const typeId = computed({
   get: () => form.value.typeIds[0] ?? '',
@@ -102,6 +107,10 @@ async function suggest() {
   if (body) await suggestMutation.run(body);
 }
 
+watch(errors, (shown) => {
+  if (OPTIONAL_FIELDS.some((field) => field in shown)) isOptionalOpen.value = true;
+});
+
 // A message describes the values it was made from: editing a field retires it until the next submit.
 watch(
   [form, owner],
@@ -115,8 +124,8 @@ watch(
 </script>
 
 <template>
-  <form class="flex max-w-3xl flex-col gap-5" novalidate @submit.prevent="create">
-    <section :class="CARD" class="flex flex-col gap-5 p-4 sm:p-5">
+  <form class="flex max-w-(--qa-form) flex-col gap-5" novalidate @submit.prevent="create">
+    <Card variant="flat" padding="md" class="flex flex-col gap-5">
       <CreationOwnerPicker
         v-model="owner"
         v-model:ready="isOwnerReady"
@@ -145,83 +154,89 @@ watch(
           />
         </AdminField>
       </div>
-      <div class="grid gap-5 sm:grid-cols-3">
-        <AdminField
-          v-slot="{ id, describedBy }"
-          input-id="problem-timeLimit"
-          :label="$t('admin.problems.general.limits.timeLimit')"
-          :hint="$t('admin.creation.problem.timeHint')"
-          :error="errors.timeLimit"
+      <AdminField
+        v-slot="{ id, describedBy }"
+        input-id="problem-type"
+        :label="$t('admin.creation.problem.type')"
+        :error="errors.typeIds"
+        required
+      >
+        <select
+          :id="id"
+          v-model="typeId"
+          :class="INPUT"
+          :aria-describedby="describedBy"
+          :aria-invalid="errors.typeIds ? 'true' : undefined"
         >
-          <input
-            :id="id"
-            v-model.number="form.timeLimit"
-            type="number"
-            step="0.01"
-            inputmode="decimal"
-            :class="INPUT"
-            :aria-describedby="describedBy"
-            :aria-invalid="errors.timeLimit ? 'true' : undefined"
-          />
-        </AdminField>
-        <AdminField
-          v-slot="{ id, describedBy }"
-          input-id="problem-memoryLimit"
-          :label="$t('admin.problems.general.limits.memoryLimit')"
-          :hint="$t('admin.creation.problem.memoryHint')"
-          :error="errors.memoryLimit"
-        >
-          <input
-            :id="id"
-            v-model.number="form.memoryLimit"
-            type="number"
-            step="1"
-            inputmode="numeric"
-            :class="INPUT"
-            :aria-describedby="describedBy"
-            :aria-invalid="errors.memoryLimit ? 'true' : undefined"
-          />
-        </AdminField>
-        <AdminField
-          v-slot="{ id, describedBy }"
-          input-id="problem-points"
-          :label="$t('admin.problems.general.limits.points')"
-          :hint="$t('admin.creation.problem.pointsHint')"
-          :error="errors.points"
-        >
-          <input
-            :id="id"
-            v-model.number="form.points"
-            type="number"
-            step="1"
-            inputmode="numeric"
-            :class="INPUT"
-            :aria-describedby="describedBy"
-            :aria-invalid="errors.points ? 'true' : undefined"
-          />
-        </AdminField>
-      </div>
-      <div class="grid gap-5 sm:grid-cols-2">
-        <AdminField
-          v-slot="{ id, describedBy }"
-          input-id="problem-type"
-          :label="$t('admin.creation.problem.type')"
-          :error="errors.typeIds"
-          required
-        >
-          <select
-            :id="id"
-            v-model="typeId"
-            :class="INPUT"
-            :aria-describedby="describedBy"
-            :aria-invalid="errors.typeIds ? 'true' : undefined"
+          <option value="">{{ $t('admin.creation.problem.pickType') }}</option>
+          <option v-for="type in meta.types" :key="type.id" :value="type.id">
+            {{ problemTypeLabel(type) }}
+          </option>
+        </select>
+      </AdminField>
+    </Card>
+    <Disclosure
+      v-model:open="isOptionalOpen"
+      :label="$t('admin.problems.general.create.optional')"
+      data-testid="create-optional"
+    >
+      <Card variant="flat" padding="md" class="flex flex-col gap-5">
+        <div class="grid gap-5 sm:grid-cols-3">
+          <AdminField
+            v-slot="{ id, describedBy }"
+            input-id="problem-timeLimit"
+            :label="$t('admin.problems.general.limits.timeLimit')"
+            :hint="$t('admin.creation.problem.timeHint')"
+            :error="errors.timeLimit"
           >
-            <option value="">{{ $t('admin.creation.problem.pickType') }}</option>
-            <option v-for="type in meta.types" :key="type.id" :value="type.id">
-              {{ problemTypeLabel(type) }}
-            </option>
-          </select>
-        </AdminField>
+            <input
+              :id="id"
+              v-model.number="form.timeLimit"
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              :class="INPUT"
+              :aria-describedby="describedBy"
+              :aria-invalid="errors.timeLimit ? 'true' : undefined"
+            />
+          </AdminField>
+          <AdminField
+            v-slot="{ id, describedBy }"
+            input-id="problem-memoryLimit"
+            :label="$t('admin.problems.general.limits.memoryLimit')"
+            :hint="$t('admin.creation.problem.memoryHint')"
+            :error="errors.memoryLimit"
+          >
+            <input
+              :id="id"
+              v-model.number="form.memoryLimit"
+              type="number"
+              step="1"
+              inputmode="numeric"
+              :class="INPUT"
+              :aria-describedby="describedBy"
+              :aria-invalid="errors.memoryLimit ? 'true' : undefined"
+            />
+          </AdminField>
+          <AdminField
+            v-slot="{ id, describedBy }"
+            input-id="problem-points"
+            :label="$t('admin.problems.general.limits.points')"
+            :hint="$t('admin.creation.problem.pointsHint')"
+            :error="errors.points"
+          >
+            <input
+              :id="id"
+              v-model.number="form.points"
+              type="number"
+              step="1"
+              inputmode="numeric"
+              :class="INPUT"
+              :aria-describedby="describedBy"
+              :aria-invalid="errors.points ? 'true' : undefined"
+            />
+          </AdminField>
+        </div>
         <AdminField
           v-slot="{ id, describedBy }"
           input-id="problem-group"
@@ -233,41 +248,45 @@ watch(
             </option>
           </select>
         </AdminField>
-      </div>
-    </section>
+      </Card>
+    </Disclosure>
     <div class="flex flex-col gap-3">
-      <div class="flex flex-wrap items-center gap-3">
-        <button
-          v-if="canCreate"
-          type="submit"
-          :class="BUTTON.primary"
-          :aria-disabled="createMutation.isPending.value || !isOwnerReady ? 'true' : undefined"
-        >
-          {{ $t('admin.problems.general.create.createButton') }}
-        </button>
-        <p
-          v-if="isOwnerBlocked"
-          class="text-sm text-muted-foreground"
-          data-testid="creation-blocked"
-        >
-          {{ $t('admin.creation.owner.blocked') }}
-        </p>
-        <button
-          v-if="canSuggest"
-          type="button"
-          :class="BUTTON.secondary"
-          :aria-disabled="suggestMutation.isPending.value ? 'true' : undefined"
-          @click="suggest"
-        >
-          {{ $t('admin.problems.general.create.suggestButton') }}
-        </button>
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <div class="flex min-w-0 flex-col gap-1">
+          <p class="m-0 text-sm text-muted-foreground">
+            {{ $t('admin.problems.general.create.required') }}
+          </p>
+          <p
+            v-if="isOwnerBlocked"
+            class="m-0 text-sm text-muted-foreground"
+            data-testid="creation-blocked"
+          >
+            {{ $t('admin.creation.owner.blocked') }}
+          </p>
+          <p v-else class="m-0 text-sm text-muted-foreground">
+            {{ $t('admin.creation.problem.nextNote') }}
+          </p>
+        </div>
+        <div class="ml-auto flex flex-wrap items-center gap-3">
+          <button
+            v-if="canSuggest"
+            type="button"
+            :class="BUTTON.secondary"
+            :aria-disabled="suggestMutation.isPending.value ? 'true' : undefined"
+            @click="suggest"
+          >
+            {{ $t('admin.problems.general.create.suggestButton') }}
+          </button>
+          <button
+            v-if="canCreate"
+            type="submit"
+            :class="BUTTON.primary"
+            :aria-disabled="createMutation.isPending.value || !isOwnerReady ? 'true' : undefined"
+          >
+            {{ $t('admin.problems.general.create.createButton') }}
+          </button>
+        </div>
       </div>
-      <p class="text-sm text-muted-foreground">
-        {{ $t('admin.problems.general.create.required') }}
-      </p>
-      <p v-if="!isOwnerBlocked" class="text-sm text-muted-foreground">
-        {{ $t('admin.creation.problem.nextNote') }}
-      </p>
       <AdminStatus
         v-if="createMutation.failure.value && Object.keys(errors).length === 0"
         kind="refused"

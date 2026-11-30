@@ -34,7 +34,7 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
 </script>
 
 <template>
-  <article class="flex min-w-0 flex-col gap-5">
+  <article class="flex min-w-0 flex-col gap-6">
     <PageHeader
       data-testid="post-header"
       :title="post.title"

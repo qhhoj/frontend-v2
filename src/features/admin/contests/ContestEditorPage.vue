@@ -1,20 +1,24 @@
 <script setup lang="ts">
 import { formatLabel } from '@/lib/contest-format';
-import { Copy, ExternalLink, Trash2, Users } from 'lucide-vue-next';
+import { ArrowUpRight, Copy, Trash2, Users } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import AdminBit from '../shell/AdminBit.vue';
-import AdminChip from '../ui/AdminChip.vue';
-import AdminPageHeader from '../ui/AdminPageHeader.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import Chip from '@/components/ui/Chip.vue';
+import type { MenuEntry } from '@/components/ui/Menu.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
+import { navCrumbsOf } from '../shell/admin-nav';
 import AdminTabs from '../ui/AdminTabs.vue';
 import { routeTabs } from '../ui/admin-tabs';
 import { isNotFound } from '../ui/admin-errors';
-import { CARD, OVERFLOW_ITEM, buttonClass } from '../ui/controls';
+import { CARD, buttonClass } from '../ui/controls';
 import { useEditableContestQuery } from './contest-editing.queries';
 import { CONTEST_TABS, contestTabComponent, contestTabCount, contestTabOf } from './contest-tabs';
 import ContestPhaseChip from './list/ContestPhaseChip.vue';
@@ -48,18 +52,32 @@ const LIST = { name: 'admin-contests' } as const;
 
 /** The header's "⋯ Thêm": Nhân bản… and Xóa…, the same dialogs as the list's row menu and the Actions tab. */
 const router = useRouter();
+const { t } = useI18n();
 const { can } = usePermissions();
 const isCloneOpen = ref(false);
 const isDeleteOpen = ref(false);
 const deleteBlock = computed(() => deleteBlockedBy(contest.value?.settings?.isVisible));
-function openClone(close: () => void) {
-  close();
-  isCloneOpen.value = true;
-}
-function openDelete(close: () => void) {
-  close();
-  isDeleteOpen.value = true;
-}
+const crumbs = computed(() => [...navCrumbsOf(route.path, t), { label: key.value, mono: true }]);
+const overflow = computed<MenuEntry[]>(() => {
+  if (!isEditable.value) return [];
+  const items: MenuEntry[] = [];
+  if (can('judge.clone_contest')) {
+    items.push({
+      label: t('admin.ui.row.clone'),
+      icon: Copy,
+      run: () => (isCloneOpen.value = true),
+    });
+  }
+  items.push({
+    label: t('admin.ui.row.remove'),
+    icon: Trash2,
+    danger: true,
+    disabled: Boolean(deleteBlock.value),
+    hint: deleteBlock.value || undefined,
+    run: () => (isDeleteOpen.value = true),
+  });
+  return items;
+});
 </script>
 
 <template>
@@ -80,14 +98,15 @@ function openDelete(close: () => void) {
       </RouterLink>
     </div>
     <div v-else-if="contest" class="flex flex-col gap-4">
-      <AdminPageHeader
-        :trail="[{ label: contest.key, mono: true }]"
-        :title="contest.name"
+      <PageHeader
+        :crumbs="crumbs"
         :back="{ to: LIST, label: $t('admin.contests.backToList') }"
+        :title="contest.name"
+        :overflow="overflow"
       >
         <template #meta>
           <ContestPhaseChip :phase="contest.phase" />
-          <AdminChip>{{ formatLabel(contest.formatName) }}</AdminChip>
+          <Chip>{{ formatLabel(contest.formatName) }}</Chip>
           <ContestWindowText :start-time="contest.startTime" :end-time="contest.endTime" />
           <span class="inline-flex items-center gap-1 whitespace-nowrap">
             <Users aria-hidden="true" class="size-3.5" :stroke-width="1.75" />
@@ -99,42 +118,12 @@ function openDelete(close: () => void) {
           </span>
         </template>
         <template #actions>
-          <RouterLink
-            :to="{ name: 'contest', params: { key: contest.key } }"
-            :class="buttonClass('secondary')"
-          >
-            <ExternalLink aria-hidden="true" class="size-4" :stroke-width="1.75" />
+          <AppButton :to="{ name: 'contest', params: { key: contest.key } }">
             {{ $t('admin.contests.view') }}
-          </RouterLink>
+            <template #icon><ArrowUpRight aria-hidden="true" class="size-4" /></template>
+          </AppButton>
         </template>
-        <template v-if="isEditable" #overflow="{ close }">
-          <button
-            v-if="can('judge.clone_contest')"
-            type="button"
-            :class="OVERFLOW_ITEM"
-            @click="openClone(close)"
-          >
-            <Copy aria-hidden="true" class="size-4 text-muted-foreground" :stroke-width="1.75" />
-            {{ $t('admin.ui.row.clone') }}
-          </button>
-          <button
-            type="button"
-            :class="[OVERFLOW_ITEM, 'text-destructive']"
-            :disabled="Boolean(deleteBlock)"
-            :title="deleteBlock"
-            data-testid="contest-header-delete"
-            @click="openDelete(close)"
-          >
-            <Trash2 aria-hidden="true" class="size-4" :stroke-width="1.75" />
-            <span class="flex flex-col">
-              {{ $t('admin.ui.row.remove') }}
-              <span v-if="deleteBlock" class="text-caption leading-4 text-muted-foreground">{{
-                deleteBlock
-              }}</span>
-            </span>
-          </button>
-        </template>
-      </AdminPageHeader>
+      </PageHeader>
       <div v-if="!isEditable" :class="[CARD, 'flex flex-wrap items-center gap-3 p-5']">
         <AdminBit placement="forbidden" />
         <p class="m-0">{{ $t('admin.contests.cannotEdit', { key: contest.key }) }}</p>

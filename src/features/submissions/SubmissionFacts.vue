@@ -26,7 +26,7 @@ const now = useNow(CLOCK_REFRESH_MS);
 </script>
 
 <template>
-  <Card as="aside" data-testid="submission-facts" class="rounded-card p-6 sm:p-8">
+  <Card as="aside" data-testid="submission-facts" padding="md">
     <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
       <template v-if="inContest">
         <dt data-fact="contest" class="text-meta text-muted-foreground">

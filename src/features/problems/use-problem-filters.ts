@@ -93,13 +93,12 @@ export function useProblemFilters() {
   return { filters, page, update, clearAll };
 }
 
-/** How many of the filters behind the phone's "Bộ lọc" button (all but search and sort) narrow the list; the points range counts once. */
+/** How many of the filters behind the "Bộ lọc" button (all but search, the solved choice on the bar and sort) narrow the list; the points range counts once. */
 export function panelFilterCount(filters: ProblemFilters): number {
   return [
     filters.groupId !== null,
     filters.typeIds.length > 0,
     filters.pointsMin !== null || filters.pointsMax !== null,
-    filters.hideSolved,
     filters.hasEditorial,
   ].filter(Boolean).length;
 }

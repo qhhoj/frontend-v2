@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import EmptyState from '@/components/EmptyState.vue';
+import Card from '@/components/ui/Card.vue';
 import LanguageLabel from '@/components/language/LanguageLabel.vue';
 import SeeAllLink from '@/components/ui/SeeAllLink.vue';
 import QueryState from '@/components/QueryState.vue';
@@ -8,12 +9,14 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import VerdictBadge from '@/components/VerdictBadge.vue';
 import { formatRelative } from '@/lib/format-date';
 import { useNow } from '@/lib/use-now';
-import { VERDICT_EDGE_CLASSES, submissionVerdictOf } from '@/lib/verdicts';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
+import { submissionVerdictOf } from '@/lib/verdicts';
+import type { VerdictTone } from '@/lib/verdicts';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useRecentSubmissionsQuery } from './home.queries';
 
-/** The three newest submissions, a section of the personal card. */
-const VISIBLE = 3;
+/** The five newest submissions, a card of the main column (signed-in viewers only). */
+const VISIBLE = 5;
 const props = defineProps<{ username: string }>();
 const {
   data: submissions,
@@ -23,22 +26,24 @@ const {
 } = useRecentSubmissionsQuery(() => props.username);
 const locale = useLocaleStore();
 const now = useNow(60_000);
-/** A coloured edge in the verdict's colour; a submission still queued or judging is amber. */
-const edgeOf = (item: Parameters<typeof submissionVerdictOf>[0]) => {
-  const { tone } = submissionVerdictOf(item);
-  return tone === 'pending' ? 'border-l-3 border-l-warning' : VERDICT_EDGE_CLASSES[tone];
+/** A light tint by outcome (accepted green, wrong red, queued or judging amber); the verdict badge in the row says it in words. */
+const CUE_OF_TONE: Partial<Record<VerdictTone, string>> = {
+  ac: ROW_CUE_CLASSES.positive,
+  wa: ROW_CUE_CLASSES.destructive,
+  pending: ROW_CUE_CLASSES.warning,
 };
+const cueOf = (item: Parameters<typeof submissionVerdictOf>[0]) =>
+  CUE_OF_TONE[submissionVerdictOf(item).tone] ?? 'bg-card';
 const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
 </script>
 
 <template>
-  <section data-testid="recent-submissions" class="flex min-w-0 flex-col">
-    <div class="mb-2 flex items-center justify-between gap-2">
-      <h2 class="text-title leading-5.5 font-semibold">{{ $t('home.recentSubmissions') }}</h2>
+  <Card data-testid="recent-submissions" padding="lg" :title="$t('home.recentSubmissions')">
+    <template #actions>
       <SeeAllLink :to="{ name: 'submissions', query: { user: username } }">{{
         $t('common.viewAll')
       }}</SeeAllLink>
-    </div>
+    </template>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton>
         <ul class="flex flex-col gap-2">
@@ -64,8 +69,8 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
         <li v-for="item in visible" :key="item.id">
           <RouterLink
             :to="{ name: 'submission', params: { id: item.id } }"
-            class="flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-row bg-card px-3.5 py-3 text-foreground hover:bg-accent"
-            :class="edgeOf(item)"
+            class="flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-row px-3.5 py-3 text-foreground transition-colors hover:bg-accent"
+            :class="cueOf(item)"
           >
             <VerdictBadge :verdict="submissionVerdictOf(item)" />
             <span class="min-w-32 flex-1">
@@ -85,5 +90,5 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
         </li>
       </ul>
     </QueryState>
-  </section>
+  </Card>
 </template>

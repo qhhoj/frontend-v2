@@ -4,10 +4,9 @@ import AppButton from '@/components/ui/AppButton.vue';
 import Chip from '@/components/ui/Chip.vue';
 
 /**
- * "Bộ lọc nâng cao" ("Bộ lọc" on phones): opens the panel `panelId`; `count` is how many filters only the panel shows.
- * `phoneCount` counts them below sm, where the panel also holds filters the chip row hides there (the language).
+ * "Bộ lọc": opens the panel `panelId`; `count` is how many filters only the panel shows (the language included).
  */
-const props = defineProps<{ open: boolean; count: number; phoneCount?: number; panelId: string }>();
+defineProps<{ open: boolean; count: number; panelId: string }>();
 defineEmits<{ toggle: [] }>();
 </script>
 
@@ -20,11 +19,7 @@ defineEmits<{ toggle: [] }>();
     @click="$emit('toggle')"
   >
     <template #icon><SlidersHorizontal class="size-4" aria-hidden="true" /></template>
-    <span class="sm:hidden">{{ $t('submissions.quick.filters') }}</span>
-    <span class="max-sm:hidden">{{ $t('submissions.quick.advanced') }}</span>
-    <Chip v-if="(props.phoneCount ?? count) > 0" class="font-mono tabular-nums sm:hidden">{{
-      props.phoneCount ?? count
-    }}</Chip>
-    <Chip v-if="count" class="font-mono tabular-nums max-sm:hidden">{{ count }}</Chip>
+    {{ $t('submissions.quick.filters') }}
+    <Chip v-if="count" size="sm" class="font-mono tabular-nums">{{ count }}</Chip>
   </AppButton>
 </template>

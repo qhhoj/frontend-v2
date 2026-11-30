@@ -1,20 +1,23 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { ArrowUpRight, Check, Copy, Globe, Lightbulb, Lock, Minus, Users } from 'lucide-vue-next';
 import type { EditableProblem } from '@/api/types/problem-editing';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
+import AppButton from '@/components/ui/AppButton.vue';
+import Chip from '@/components/ui/Chip.vue';
+import type { ChipTone } from '@/components/ui/Chip.vue';
+import type { MenuEntry } from '@/components/ui/Menu.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
 import AdminBit from '../shell/AdminBit.vue';
-import AdminChip from '../ui/AdminChip.vue';
-import type { ChipTone } from '../ui/AdminChip.vue';
-import AdminPageHeader from '../ui/AdminPageHeader.vue';
+import { navCrumbsOf } from '../shell/admin-nav';
 import AdminTabs from '../ui/AdminTabs.vue';
 import ProblemSetupChecklist from './ProblemSetupChecklist.vue';
 import { routeTabs } from '../ui/admin-tabs';
-import { OVERFLOW_ITEM, buttonClass } from '../ui/controls';
 import { isNotFound } from '../ui/admin-errors';
 import ProblemCloneDialog from './general/ProblemCloneDialog.vue';
 import { useEditableProblemQuery, useProblemEditingMetaQuery } from './problem-editing.queries';
@@ -22,6 +25,7 @@ import { PROBLEM_TABS, problemTabComponent, problemTabOf } from './problem-tabs'
 import { STATEMENT_SLOTS, writtenSlots } from './statements/statement-drafts';
 
 const route = useRoute();
+const { t } = useI18n();
 const { can } = usePermissions();
 const code = computed(() => String(route.params.code));
 const problem = useEditableProblemQuery(code);
@@ -36,10 +40,10 @@ const isCloneOpen = ref(false);
 /** The header's status chip: public (or shown to organization members only), a suggestion still under review, or private. */
 function statusOf(detail: EditableProblem): { key: string; tone: ChipTone; icon: typeof Globe } {
   if (detail.isPublic && detail.isOrganizationPrivate) {
-    return { key: 'members', tone: 'positive', icon: Users };
+    return { key: 'members', tone: 'success', icon: Users };
   }
-  if (detail.isPublic) return { key: 'public', tone: 'positive', icon: Globe };
-  if (detail.editor?.suggester) return { key: 'suggested', tone: 'caution', icon: Lightbulb };
+  if (detail.isPublic) return { key: 'public', tone: 'success', icon: Globe };
+  if (detail.editor?.suggester) return { key: 'suggested', tone: 'warning', icon: Lightbulb };
   return { key: 'private', tone: 'neutral', icon: Lock };
 }
 const status = computed(() => (problem.data.value ? statusOf(problem.data.value) : null));
@@ -64,18 +68,31 @@ const previousPaddingTop = root.style.scrollPaddingTop;
 onMounted(() => (root.style.scrollPaddingTop = '3.5rem'));
 onBeforeUnmount(() => (root.style.scrollPaddingTop = previousPaddingTop));
 
+/** The trail leads with the nav's group and screen, then the problem's code; below `md` the nearest link is the back link. */
+const crumbs = computed(() => [...navCrumbsOf(route.path, t), { label: code.value, mono: true }]);
+const back = computed(() => {
+  const target = crumbs.value.filter((crumb) => 'to' in crumb && crumb.to).at(-1);
+  if (!target?.to) return null;
+  return {
+    to: target.to,
+    label: target.label,
+    ariaLabel: t('admin.shell.backTo', { label: target.label }),
+  };
+});
+const overflow = computed<MenuEntry[]>(() =>
+  canClone.value
+    ? [{ label: t('admin.problems.clone.open'), icon: Copy, run: () => (isCloneOpen.value = true) }]
+    : [],
+);
+
 const retry = () => {
   void problem.refetch();
   void meta.refetch();
 };
-function openClone(close: () => void) {
-  close();
-  isCloneOpen.value = true;
-}
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-6">
     <p v-if="isMissing" role="alert" class="flex items-center gap-3">
       <AdminBit placement="refused" />{{ $t('admin.problems.notFound', { code }) }}
     </p>
@@ -88,23 +105,21 @@ function openClone(close: () => void) {
       <template #skeleton>
         <SkeletonBlock
           data-skeleton-region="problem-editor-header"
-          class="h-[10.25rem] w-full rounded-row sm:h-[4.75rem]"
+          class="h-32 w-full rounded-row sm:h-20"
         />
         <SkeletonBlock data-skeleton-region="problem-editor-body" class="h-96 w-full rounded-row" />
       </template>
       <template v-if="problem.data.value && meta.data.value">
-        <AdminPageHeader
-          :trail="[{ label: code, mono: true }]"
+        <PageHeader
+          :crumbs="crumbs"
+          :back="back"
           :title="problem.data.value.name"
-          :lead="$t(tab.leadKey)"
+          :overflow="overflow"
         >
           <template #meta>
-            <AdminChip
-              ><span class="font-mono">{{ code }}</span></AdminChip
-            >
-            <AdminChip v-if="status" :tone="status.tone" :icon="status.icon">
+            <Chip v-if="status" :tone="status.tone" :icon="status.icon">
               {{ $t(`admin.problems.header.${status.key}`) }}
-            </AdminChip>
+            </Chip>
             <ul
               v-if="written.length"
               data-testid="statement-slots"
@@ -112,36 +127,34 @@ function openClone(close: () => void) {
               :aria-label="$t('admin.problems.statements.written.label')"
             >
               <li v-for="item in written" :key="item.slot" :data-written-slot="item.slot">
-                <AdminChip
-                  :tone="item.isWritten ? 'positive' : 'neutral'"
+                <Chip
+                  :tone="item.isWritten ? 'success' : 'neutral'"
                   :icon="item.isWritten ? Check : Minus"
                 >
                   <span aria-hidden="true">{{
                     $t(`admin.problems.statements.written.short.${item.slot}`)
                   }}</span>
                   <span class="sr-only">{{ item.spoken }}</span>
-                </AdminChip>
+                </Chip>
               </li>
             </ul>
           </template>
           <template #actions>
-            <RouterLink :to="{ name: 'problem', params: { code } }" :class="buttonClass()">
+            <AppButton :to="{ name: 'problem', params: { code } }">
               {{ $t('admin.problems.view') }}
-              <ArrowUpRight aria-hidden="true" class="size-4" :stroke-width="1.75" />
-            </RouterLink>
+              <template #icon><ArrowUpRight aria-hidden="true" class="size-4" /></template>
+            </AppButton>
           </template>
-          <template v-if="canClone" #overflow="{ close }">
-            <button type="button" :class="OVERFLOW_ITEM" @click="openClone(close)">
-              <Copy aria-hidden="true" class="size-4 text-muted-foreground" :stroke-width="1.75" />
-              {{ $t('admin.problems.clone.open') }}
-            </button>
-          </template>
-        </AdminPageHeader>
-        <ProblemSetupChecklist v-if="canEdit" :problem="problem.data.value" />
+        </PageHeader>
         <AdminTabs
           sticky
           :tabs="routeTabs(PROBLEM_TABS, { code })"
           :label="$t('admin.problems.tabsLabel')"
+        />
+        <ProblemSetupChecklist
+          v-if="canEdit"
+          :problem="problem.data.value"
+          class="max-w-(--qa-form)"
         />
         <p v-if="!canEdit" role="alert" class="flex items-center gap-3">
           <AdminBit placement="forbidden" />{{ $t('admin.problems.cannotEdit', { code }) }}

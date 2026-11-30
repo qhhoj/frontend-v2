@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import PageHeader from '@/components/ui/PageHeader.vue';
-import { ChevronRight, FilePen, Pencil, Rss } from 'lucide-vue-next';
+import { FilePen, Pencil, Rss } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
-import StateBit from '@/components/StateBit.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import type { PostFeed } from '@/api/types/blog';
 import NewProblemsCard from '@/features/community/NewProblemsCard.vue';
@@ -15,11 +14,10 @@ import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
 import Chip from '@/components/ui/Chip.vue';
 import IconButton from '@/components/ui/IconButton.vue';
-import Tabs from '@/components/ui/Tabs.vue';
-import type { TabItem } from '@/components/ui/Tabs.vue';
+import SegmentedControl from '@/components/ui/SegmentedControl.vue';
+import type { SegmentOption } from '@/components/ui/SegmentedControl.vue';
+import SplitLayout from '@/components/ui/SplitLayout.vue';
 import { useSessionStore } from '@/stores/session.store';
-import PostCard from './PostCard.vue';
-import PostCardSkeleton from './PostCardSkeleton.vue';
 import PostRow from './PostRow.vue';
 import PostRowSkeleton from './PostRowSkeleton.vue';
 import { useMyDraftsQuery, usePostsQuery } from './blog.queries';
@@ -30,19 +28,19 @@ const session = useSessionStore();
 const { t } = useI18n();
 const { data, isPending, error, refetch } = usePostsQuery(feed, page);
 const items = computed(() => data.value?.items ?? []);
-/** Pinned posts lead as cards; the rest of the page is the compact list. */
-const pinned = computed(() => items.value.filter((post) => post.sticky));
-const posts = computed(() => items.value.filter((post) => !post.sticky));
-/** Only the first page of the newsfeed can open with pinned cards. */
-const expectsPinned = computed(() => feed.value === 'global' && page.value === 1);
+/** Pinned posts lead the list, marked by their chip. */
+const posts = computed(() => [
+  ...items.value.filter((post) => post.sticky),
+  ...items.value.filter((post) => !post.sticky),
+]);
 const meta = computed(() => data.value?.meta);
 /** The signed-in viewer's unpublished posts: a link to them while there are any. */
 const drafts = useMyDraftsQuery(1);
 const draftCount = computed(() => (session.user ? (drafts.data.value?.meta.total ?? 0) : 0));
 const FEEDS: PostFeed[] = ['global', 'all'];
-const feedTabs = computed<TabItem[]>(() =>
+const feedOptions = computed<SegmentOption[]>(() =>
   FEEDS.map((key) => ({
-    key,
+    value: key,
     label: t(`blog.feeds.${key}`),
     to: { name: 'blog', query: key === 'global' ? {} : { feed: key } },
   })),
@@ -56,47 +54,33 @@ watch([feed, page], () => listTop.value?.scrollIntoView({ block: 'start' }));
 <template>
   <div class="page-column">
     <PageHeader :title="$t('blog.title')" :lead="$t('blog.lead')">
-      <template #start><StateBit variant="writing" size="inline" /></template>
-    </PageHeader>
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <Tabs
-        :model-value="feed"
-        :items="feedTabs"
-        :label="$t('blog.feedsLabel')"
-        overflow="scroll"
-      />
-      <div class="flex flex-wrap items-center gap-2.5">
-        <AppButton v-if="session.user" tone="primary" :to="{ name: 'post-new' }">
+      <template v-if="session.user" #actions>
+        <AppButton tone="primary" :to="{ name: 'post-new' }">
           <template #icon><Pencil aria-hidden="true" class="size-4" /></template>
           {{ $t('blog.write') }}
+        </AppButton>
+      </template>
+    </PageHeader>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <SegmentedControl
+        :model-value="feed"
+        :options="feedOptions"
+        :label="$t('blog.feedsLabel')"
+        size="sm"
+      />
+      <div class="flex flex-wrap items-center gap-2">
+        <AppButton v-if="draftCount > 0" :to="{ name: 'post-drafts' }" data-testid="my-drafts">
+          <template #icon><FilePen aria-hidden="true" class="size-4" /></template>
+          {{ $t('blog.myDrafts') }}
+          <Chip size="sm">{{ draftCount }}</Chip>
         </AppButton>
         <IconButton href="/api/internal/feeds/blog/rss" :label="$t('blog.rss')">
           <Rss aria-hidden="true" />
         </IconButton>
       </div>
     </div>
-    <section
-      v-if="pinned.length || (isPending && expectsPinned)"
-      :aria-label="$t('blog.pinnedLabel')"
-      class="grid gap-4 sm:grid-cols-2"
-    >
-      <template v-if="isPending">
-        <PostCardSkeleton v-for="card in 2" :key="card" />
-      </template>
-      <PostCard v-for="post in pinned" v-else :key="post.id" :post="post" />
-    </section>
-    <RouterLink
-      v-if="draftCount > 0"
-      :to="{ name: 'post-drafts' }"
-      data-testid="my-drafts"
-      class="glass flex min-h-14 items-center gap-3 rounded-card px-4 font-semibold hover:bg-accent sm:px-5"
-    >
-      <FilePen aria-hidden="true" class="size-5 text-primary-text" />
-      <span class="flex-1">{{ $t('blog.myDrafts') }}</span>
-      <Chip size="md">{{ draftCount }}</Chip>
-      <ChevronRight aria-hidden="true" class="size-4 text-muted-foreground" />
-    </RouterLink>
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]">
+    <!-- The feed first on a phone, the rail's cards after it. -->
+    <SplitLayout :aside-first-below-lg="false">
       <div ref="listTop" class="scroll-mt-20">
         <Card as="div" data-testid="post-list" class="overflow-hidden">
           <QueryState :loading="isPending" :error="error" @retry="refetch()">
@@ -105,24 +89,25 @@ watch([feed, page], () => listTop.value?.scrollIntoView({ block: 'start' }));
                 <PostRowSkeleton v-for="row in 6" :key="row" />
               </div>
             </template>
-            <StatePanel v-if="!items.length" kind="communityEmpty" :title="$t('blog.empty')" />
-            <div v-else-if="posts.length" class="divide-y divide-border">
+            <StatePanel v-if="!items.length" kind="communityEmpty" :title="$t('blog.empty')">
+              <AppButton v-if="session.user" tone="primary" :to="{ name: 'post-new' }">
+                {{ $t('blog.write') }}
+              </AppButton>
+            </StatePanel>
+            <div v-else class="divide-y divide-border">
               <PostRow v-for="post in posts" :key="post.id" :post="post" />
             </div>
             <NumberedPager v-if="meta" class="p-4" :meta="meta" :label="$t('blog.pager')" />
           </QueryState>
         </Card>
       </div>
-      <Card as="aside" class="relative divide-y divide-border [&>section]:p-4 sm:[&>section]:p-5">
-        <StateBit
-          variant="community"
-          size="tiny"
-          class="absolute top-4 right-4 sm:top-5 sm:right-5"
-        />
-        <RecentCommentsCard embedded :limit="3" />
-        <NewProblemsCard embedded :limit="4" />
-        <TopContributorsCard embedded :limit="3" />
-      </Card>
-    </div>
+      <template #aside>
+        <Card as="div" class="divide-y divide-border [&>section]:p-4 sm:[&>section]:p-5">
+          <RecentCommentsCard embedded :limit="3" />
+          <NewProblemsCard embedded :limit="4" />
+          <TopContributorsCard embedded :limit="3" />
+        </Card>
+      </template>
+    </SplitLayout>
   </div>
 </template>

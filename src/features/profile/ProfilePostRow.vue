@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { PostListItem } from '@/api/types/blog';
-import Card from '@/components/ui/Card.vue';
 import UserContent from '@/components/UserContent.vue';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
@@ -12,7 +11,7 @@ const locale = useLocaleStore();
 </script>
 
 <template>
-  <Card as="article" class="flex flex-col gap-2 p-4 sm:p-5">
+  <article class="flex flex-col gap-1.5 px-2 py-3">
     <h2 class="text-base font-semibold tracking-tight">
       <RouterLink
         :to="{ name: 'post', params: { id: post.id } }"
@@ -31,5 +30,5 @@ const locale = useLocaleStore();
         })
       }}
     </p>
-  </Card>
+  </article>
 </template>
