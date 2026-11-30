@@ -1,6 +1,6 @@
 # UI rework: shadcn-vue + transitions.dev
 
-Branch `feat/shadcn-rework` (from `main`), pushed at `57e1ed59` plus this note; no PR opened. Owner choices (2026-11-30):
+Branch `feat/shadcn-rework` (from `main`), pushed; verified at `ddafd694`; no PR opened. Owner choices (2026-11-30):
 shadcn-vue (the Vue port; shadcn/ui is React-only), start from main, shadcn look with the QHHOJ accent as primary,
 straight through. Decisions: the 2026-11-30 entries at the end of `docs/decisions.md`.
 
@@ -19,12 +19,18 @@ straight through. Decisions: the 2026-11-30 entries at the end of `docs/decision
 
 ## How it was checked
 
-- Fresh clone of the branch: `npm ci`, `npm run check` (API check, ESLint, Prettier, lint rules, typecheck, 202 tests) and
-  `vite build` all pass.
-- Browser QA in Chromium: every overlay, form flow and motion recipe, with motion on, reduced motion and low-power mode.
+- Fresh clone of the branch at `ddafd694`: `npm ci`, `npm run check` (API check, ESLint, Prettier, lint rules, typecheck,
+  202 tests) and `vite build` pass. `npx skills experimental_install -a claude-code -y` restores the three skills there.
+- Browser QA in Chromium, twice (after the kit, and again on the final code): Modal, ConfirmDialog, Drawer, Menu (keyboard
+  navigation included), Popover, ComboBox, toasts, tabs (overflow resized 1440 to 360 and back on 8 strips), form controls,
+  sign-in with a refused login, the submit form, and the controls the page pass swapped to kit parts. Motion on, reduced
+  motion and low-power. Dev console: only the fake API's 401/404.
 - Screenshots of all 113 routes (119 page states) at 1440 light, 390 light and 1440 dark with fake API data: no page errors.
-  Harness: `node .batch/shots/run.mjs [names|--group=<g>] [--no-build] [--sheets]` -> `.batch/shots/out/` (sheets in `out/sheets/`).
-  Not checked: a real backend, real data volumes, Safari and Firefox, a screen reader.
+  Reviewed as contact sheets (thumbnail size) plus about 40 pages at full size; not a page-by-page before/after comparison.
+  Harness: `node .batch/shots/run.mjs [names|--group=<g>] [--no-build] [--sheets]` -> `.batch/shots/out/`, sheets in
+  `.batch/shots/out/sheets/`.
+- NOT checked: a real backend and real data volumes; Safari (WebKit will not launch on this machine) and Firefox; touch
+  devices; a screen reader. Safari matters: an old note said a bundled web font once dropped glyphs there, and Inter is bundled.
 
 ## For the owner before merging
 
@@ -45,8 +51,9 @@ straight through. Decisions: the 2026-11-30 entries at the end of `docs/decision
   raw-element ratchet tracks their move to kit parts).
 - App code imports icons from `lucide-vue-next` (deprecated name); the shadcn folder uses `@lucide/vue`. One codemod later.
 - `SearchInput` has no clear animation and underline tabs do not slide (recipes 13 and 16 not applied there).
-- Phone: the organization quota ledger table is cramped at 390 px. One `[intlify] Not found parent scope` dev warning on /contests.
 - `docs/design-language.md` and `design-system/qhhoj/MASTER.md` carry a "superseded" note, not a rewrite.
+
+- Ten merged agent branches remain on origin (`kit/display|forms|overlays|themes`, `pages/admin-a|admin-b|community|contests|problems-submissions|shell-auth-account`): delete when the owner agrees.
 
 ## Next (if wanted)
 
