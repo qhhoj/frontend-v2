@@ -38,7 +38,7 @@ function sourceRevision(specPath) {
   return head.stdout.trim() + (changes.stdout.trim() ? '-dirty' : '');
 }
 
-/** Copies the backend's document next to the types, records where it came from, then generates from the copy. */
+/** Copies the backend's document next to the types, records where it came from, then generates the (untracked) types from the copy. */
 async function sync(from) {
   if (!existsSync(from))
     fail(`No OpenAPI document at ${from}: set OPENAPI_SPEC to the backend's openapi.json.`);
@@ -61,18 +61,23 @@ function checkAgainstBackend(backendPath) {
     );
 }
 
-/** Fails when schema.d.ts is not what the committed snapshot generates (and, with --backend, when the snapshot lags the backend). */
-async function check({ againstBackend }) {
-  if (!existsSync(SNAPSHOT) || !existsSync(SCHEMA))
-    fail(
-      'src/api/generated/ has no snapshot or schema.d.ts: run `npm run api:gen` and commit the result.',
-    );
+/** Writes schema.d.ts (untracked) from the committed snapshot alone; leaves the file alone when its content is unchanged, so the .tsbuild cache stays warm. */
+async function writeTypes() {
+  if (!existsSync(SNAPSHOT))
+    fail(`No snapshot at ${SNAPSHOT}: run \`npm run api:gen\` and commit it.`);
   const fresh = await generateSchema(SNAPSHOT);
-  if (fresh !== readFileSync(SCHEMA, 'utf8'))
-    fail('src/api/generated/schema.d.ts is stale: run `npm run api:gen` and commit the result.');
+  if (existsSync(SCHEMA) && readFileSync(SCHEMA, 'utf8') === fresh) return;
+  writeFileSync(SCHEMA, fresh);
+}
+
+/** With --backend, fails when the snapshot lags the backend checkout. */
+function check({ againstBackend }) {
+  if (!existsSync(SNAPSHOT))
+    fail('src/api/generated/ has no snapshot: run `npm run api:gen` and commit it.');
   if (againstBackend) checkAgainstBackend(sourcePath());
 }
 
-if (process.argv.includes('--check'))
-  await check({ againstBackend: process.argv.includes('--backend') });
+if (process.argv.includes('--types')) await writeTypes();
+else if (process.argv.includes('--check'))
+  check({ againstBackend: process.argv.includes('--backend') });
 else await sync(sourcePath());

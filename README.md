@@ -20,7 +20,7 @@ API_ORIGIN=http://localhost:3001 npm run dev
 
 `API_ORIGIN` defaults to `http://localhost:3000`.
 
-- `npm run api:gen` copies `../backend-v2/openapi.json` (or `OPENAPI_SPEC=/path/to/openapi.json`) to `src/api/generated/openapi.json`, records the backend commit in `openapi.source` and regenerates `schema.d.ts`; commit all three. `npm run api:check` (CI) fails when they disagree; `npm run api:check -- --backend` also fails when the snapshot lags the backend checkout.
+- `npm run api:gen` copies `../backend-v2/openapi.json` (or `OPENAPI_SPEC=/path/to/openapi.json`) to `src/api/generated/openapi.json`, records the backend commit in `openapi.source`; commit both. `schema.d.ts` is not committed: `npm run api:types` writes it from the snapshot (typecheck, build, dev and CI run it first). `npm run api:check -- --backend` fails when the snapshot lags the backend checkout.
 
 | Command             | Purpose                                                                                                                                                                                                         |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
