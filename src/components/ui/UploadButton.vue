@@ -4,7 +4,7 @@ import { formatFileSize } from '@/lib/format';
 import { buttonClasses } from './button-classes';
 
 /**
- * A file picker drawn as a secondary button. Checks the size locally and refuses a pick while an upload runs (said in words, never dropped silently).
+ * A file picker drawn as a secondary button (the kit's shadcn button recipe, shadcn's focus ring while the hidden input has focus). Checks the size locally and refuses a pick while an upload runs (said in words, never dropped silently).
  * Server answers (413, 429) belong to the consumer, which shows them through `failureTextOf`.
  */
 const props = defineProps<{
@@ -56,7 +56,7 @@ defineOptions({ name: 'UiUploadButton' });
       :for="id"
       :class="[
         buttonClasses({ tone: 'secondary', size: 'md' }),
-        'cursor-pointer focus-within:ring-2 focus-within:ring-primary',
+        'cursor-pointer has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50',
       ]"
     >
       {{ isPending ? $t('common.upload.uploading') : label }}

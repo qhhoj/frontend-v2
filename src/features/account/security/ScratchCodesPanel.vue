@@ -61,7 +61,7 @@ function clearPrintScope() {
 function finish() {
   if (acknowledged.value) return emit('done');
   reminded.value = true;
-  checkbox.value?.$el.querySelector('input')?.focus();
+  checkbox.value?.$el.querySelector<HTMLElement>('[role="checkbox"]')?.focus();
 }
 /** Leaving is held back until the viewer answers the dialog. Leave repeats the navigation once: a Back goes back, anything else pushes. */
 function leaveAnyway() {
