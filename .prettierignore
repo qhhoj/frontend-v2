@@ -8,6 +8,7 @@ src/components/shadcn/
 src/theme/vendor/
 .batch/
 .claude/skills/
+.claude/worktrees/
 skills-lock.json
 playwright-report/
 test-results/

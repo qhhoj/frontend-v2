@@ -15,6 +15,7 @@ export default defineConfigWithVueTs(
       'src/components/shadcn/',
       '.superpowers/',
       '.batch/',
+      '.claude/',
     ],
   },
   pluginVue.configs['flat/recommended'],
