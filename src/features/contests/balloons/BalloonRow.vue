@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import AppButton from '@/components/ui/AppButton.vue';
+import Chip from '@/components/ui/Chip.vue';
 import { Star } from 'lucide-vue-next';
 import type { Balloon } from '@/api/types/contest-ops';
 import { ratingTextClass } from '@/lib/tier-classes';
 import { formatClock } from '@/lib/format-date';
 import { isDelivered, solvedAtText, swatchClassOf } from './balloon-queue';
 
-defineProps<{ balloon: Balloon; isBusy: boolean }>();
+/** `showState`: the list mixes waiting and delivered rows (the "all" view), so each says which it is. */
+defineProps<{ balloon: Balloon; isBusy: boolean; showState?: boolean }>();
 const emit = defineEmits<{ toggle: [] }>();
 </script>
 
@@ -24,8 +26,14 @@ const emit = defineEmits<{ toggle: [] }>();
       >{{ balloon.problemLabel }}</span
     >
     <div class="min-w-0">
-      <p class="truncate font-semibold" :class="ratingTextClass(balloon.team.rating)">
-        {{ balloon.team.username }}
+      <p
+        class="flex items-center gap-2 font-semibold"
+        :class="ratingTextClass(balloon.team.rating)"
+      >
+        <span class="truncate">{{ balloon.team.username }}</span>
+        <Chip v-if="showState" :tone="isDelivered(balloon) ? 'success' : 'warning'">{{
+          $t(isDelivered(balloon) ? 'balloons.states.delivered' : 'balloons.states.pending')
+        }}</Chip>
       </p>
       <p class="text-sm text-muted-foreground">
         {{ balloon.problemCode }} ·

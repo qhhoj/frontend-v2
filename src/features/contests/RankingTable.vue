@@ -168,7 +168,7 @@ const scoreHeaderKey = computed(() =>
             :key="row.participationId"
             :data-row-id="row.participationId"
             class="border-t border-border text-center"
-            :class="{ 'border-l-3 border-l-primary bg-primary-soft': row.user.id === viewerId }"
+            :class="{ 'bg-primary-soft': row.user.id === viewerId }"
           >
             <td
               class="w-14 px-3 py-2.5 text-right"

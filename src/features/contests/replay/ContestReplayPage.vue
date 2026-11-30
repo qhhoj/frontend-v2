@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PageHeader from '@/components/ui/PageHeader.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { LocateFixed } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
@@ -13,7 +12,7 @@ import { translate } from '@/i18n';
 import { rankingSummary } from '../ranking-summary';
 import { useSessionStore } from '@/stores/session.store';
 import ContestNotFound from '../ContestNotFound.vue';
-import ContestTabs from '../ContestTabs.vue';
+import ContestCompactHeader from '../ContestCompactHeader.vue';
 import { useContestQuery } from '../contests.queries';
 import ReplayEventFeed from './ReplayEventFeed.vue';
 import ReplayPlayerBar from './ReplayPlayerBar.vue';
@@ -85,21 +84,20 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
     <ContestNotFound v-if="isMissing" />
     <QueryState v-else :loading="contestPending" :error="contestError" @retry="refetchContest()">
       <template #skeleton>
-        <SkeletonBlock data-skeleton-region="nav" pill class="h-[52px] w-72 max-w-full" />
         <div data-skeleton-region="title">
-          <p class="text-muted-foreground"><SkeletonBlock text class="w-56" /></p>
-          <div class="mt-1 page-title">
+          <div class="page-title">
             <SkeletonBlock text class="w-80 max-w-full" />
           </div>
+          <p class="mt-1 text-meta text-muted-foreground"><SkeletonBlock text class="w-56" /></p>
         </div>
+        <SkeletonBlock data-skeleton-region="nav" pill class="h-11 w-72 max-w-full" />
       </template>
       <template v-if="contest">
-        <ContestTabs :contest-key="key" :phase="contest.phase" />
-        <PageHeader :title="contest.name">
-          <template #above>
-            <p class="text-muted-foreground">{{ summary }}</p>
+        <ContestCompactHeader :contest="contest">
+          <template #meta>
+            <span>{{ summary }}</span>
           </template>
-        </PageHeader>
+        </ContestCompactHeader>
       </template>
     </QueryState>
     <p role="status" data-testid="replay-announcement" class="sr-only">{{ announcement }}</p>
@@ -116,23 +114,19 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
             <Card
               data-skeleton-region="player"
               data-replay-part="player"
-              class="flex flex-col gap-3 p-4 sm:p-5"
+              class="flex flex-col gap-2 p-4"
             >
-              <div class="flex flex-wrap items-center gap-3">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <SkeletonBlock pill class="h-(--qh-control) w-28" />
                 <p class="font-mono"><SkeletonBlock text class="w-40" /></p>
-                <span class="hidden flex-1 sm:block" />
+                <span class="order-last basis-full sm:order-none sm:flex-1 sm:basis-48"
+                  ><SkeletonBlock class="h-(--qh-control) w-full"
+                /></span>
                 <SkeletonBlock pill class="h-[52px] w-[184px]" />
               </div>
-              <div class="relative">
-                <span class="mt-2 inline-block h-(--qh-control) w-full"
-                  ><SkeletonBlock class="size-full"
-                /></span>
-              </div>
-              <p class="font-mono text-caption leading-4"><SkeletonBlock text class="w-full" /></p>
               <p class="text-caption leading-4"><SkeletonBlock text class="w-56" /></p>
             </Card>
-            <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
+            <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_18rem]">
               <Card as="div" data-replay-part="board" class="overflow-hidden">
                 <div
                   v-for="row in BOARD_SKELETON_ROWS"
@@ -179,7 +173,7 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
             <InlineBit kind="crown" />
             {{ $t('replay.player.finished') }}
           </p>
-          <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_18rem]">
             <Card as="div" data-replay-part="board" class="overflow-hidden">
               <div v-if="myRowId" class="flex justify-end px-5 pt-4">
                 <AppButton @click="goToMyRow">

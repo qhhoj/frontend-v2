@@ -24,7 +24,7 @@ const SKELETON_CHIPS = 5;
 <template>
   <!-- A site without tags shows no chip row at all: no empty box under the title. -->
   <div
-    v-if="hasFailed || isLoading || tags.length || state === 'unknown'"
+    v-if="hasFailed || isLoading || tags.length"
     data-testid="tag-filter"
     class="flex min-w-0 flex-col gap-2"
   >
@@ -86,17 +86,5 @@ const SKELETON_CHIPS = 5;
         </li>
       </ul>
     </nav>
-    <p
-      v-if="state === 'unknown'"
-      data-testid="tag-unknown"
-      role="status"
-      class="flex items-center gap-2.5 text-sm"
-    >
-      <InlineBit :kind="EXTRAS_BITS.tagNotice" />
-      <span
-        ><strong>{{ $t('contestTags.unknownTitle', { slug: selected }) }}</strong>
-        {{ $t('contestTags.unknownBody', { slug: selected }) }}</span
-      >
-    </p>
   </div>
 </template>

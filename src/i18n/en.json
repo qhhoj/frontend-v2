@@ -277,6 +277,7 @@
     "list": {
       "search": "Find a contest",
       "ratedLabel": "Rating",
+      "allPhases": "All",
       "ratedAny": "All",
       "ratedOnly": "Rated only",
       "allGroups": "View all groups",
