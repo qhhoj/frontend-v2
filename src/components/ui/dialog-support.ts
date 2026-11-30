@@ -1,31 +1,38 @@
 export type ModalSize = 'sm' | 'md' | 'lg';
 
-const WIDTHS: Record<ModalSize, string> = { sm: '30rem', md: '40rem', lg: '47.5rem' };
+/*
+ * Every class is written out in full: Tailwind generates only the class names it can read in the source, so a name built from a
+ * template string (a width or a variant prefix) is never emitted and the dialog silently loses it.
+ */
+const FULL_SCREEN_PLAIN =
+  'max-sm:h-dvh max-sm:max-h-dvh max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:ring-0 max-sm:top-0 max-sm:left-0 max-sm:translate-x-0 max-sm:translate-y-0';
+const FULL_SCREEN_ALERT =
+  'data-[size=default]:max-sm:h-dvh data-[size=default]:max-sm:max-h-dvh data-[size=default]:max-sm:w-screen data-[size=default]:max-sm:max-w-none data-[size=default]:max-sm:rounded-none data-[size=default]:max-sm:ring-0 data-[size=default]:max-sm:top-0 data-[size=default]:max-sm:left-0 data-[size=default]:max-sm:translate-x-0 data-[size=default]:max-sm:translate-y-0';
+const CLASSES = {
+  plain: {
+    none: 'max-w-[calc(100%-2rem)] sm:max-w-md',
+    sm: 'max-w-[calc(100%-2rem)] sm:w-[30rem] sm:max-w-[calc(100%-2rem)]',
+    md: 'max-w-[calc(100%-2rem)] sm:w-[40rem] sm:max-w-[calc(100%-2rem)]',
+    lg: 'max-w-[calc(100%-2rem)] sm:w-[47.5rem] sm:max-w-[calc(100%-2rem)] ' + FULL_SCREEN_PLAIN,
+  },
+  alert: {
+    none: 'data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:max-w-md',
+    sm: 'data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:w-[30rem] data-[size=default]:sm:max-w-[calc(100%-2rem)]',
+    md: 'data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:w-[40rem] data-[size=default]:sm:max-w-[calc(100%-2rem)]',
+    lg:
+      'data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:w-[47.5rem] data-[size=default]:sm:max-w-[calc(100%-2rem)] ' +
+      FULL_SCREEN_ALERT,
+  },
+} as const;
 
 /**
  * The width classes of a dialog (Modal, ConfirmDialog): sm 480, md 640, lg 760 px, never wider than the viewport minus 2 rem
  * (shadcn's own caps are replaced, since tailwind-merge only drops a cap of the same variant). Without a size the dialog keeps
- * shadcn's 448 px. `lg` fills the screen below 640 px; sm and md stay a centred card. `prefix` is the variant shadcn's content
- * wears for its width (AlertDialog: `data-[size=default]:`).
+ * shadcn's 448 px. `lg` fills the screen below 640 px; sm and md stay a centred card. `alert` is AlertDialog, whose content
+ * wears its width under the `data-[size=default]:` variant.
  */
-export function dialogWidthClass(size: ModalSize | undefined, prefix = ''): string {
-  const margin = `${prefix}max-w-[calc(100%-2rem)]`;
-  if (!size) return `${margin} ${prefix}sm:max-w-md`;
-  const width = `${margin} ${prefix}sm:w-[${WIDTHS[size]}] ${prefix}sm:max-w-[calc(100%-2rem)]`;
-  if (size !== 'lg') return width;
-  const full = [
-    'h-dvh',
-    'max-h-dvh',
-    'w-screen',
-    'max-w-none',
-    'rounded-none',
-    'ring-0',
-    'top-0',
-    'left-0',
-    'translate-x-0',
-    'translate-y-0',
-  ];
-  return `${width} ${full.map((name) => `${prefix}max-sm:${name}`).join(' ')}`;
+export function dialogWidthClass(size: ModalSize | undefined, alert = false): string {
+  return CLASSES[alert ? 'alert' : 'plain'][size ?? 'none'];
 }
 
 /** Fields first (or an `[autofocus]` element), then the footer's first enabled button (Cancel on a confirm). */

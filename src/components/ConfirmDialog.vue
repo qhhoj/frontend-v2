@@ -89,9 +89,8 @@ function returnFocus() {
 }
 watch(visible, (isOpen) => !isOpen && returnFocus(), { flush: 'post' });
 onBeforeUnmount(returnFocus);
-const SIZE_VARIANT = 'data-[size=default]:';
 const panelClass = computed(() =>
-  cn('flex max-h-[calc(100dvh-2rem)] flex-col', dialogWidthClass(props.size, SIZE_VARIANT)),
+  cn('flex max-h-[calc(100dvh-2rem)] flex-col', dialogWidthClass(props.size, true)),
 );
 /** The body text is the dialog's description; without it Reka's default description id would point at nothing. */
 const describedBy = computed(() => (props.body ? {} : { 'aria-describedby': undefined }));

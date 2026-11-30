@@ -33,11 +33,12 @@ const grouped = computed(() => ({ ...input.value, ...wiring.value }));
 <template>
   <Input v-if="!$slots.prefix && !$slots.suffix" v-bind="bare" v-model="model" />
   <InputGroup v-else v-bind="frame" :class="GROUP_CLASSES">
-    <InputGroupAddon v-if="$slots.prefix" align="inline-start"
+    <!-- py-0: the addon's own padding plus a 32 px button would make the frame 44 px tall, taller than every other control. -->
+    <InputGroupAddon v-if="$slots.prefix" align="inline-start" class="py-0"
       ><slot name="prefix"
     /></InputGroupAddon>
     <InputGroupInput v-bind="grouped" v-model="model" :class="GROUP_INPUT_CLASSES" />
-    <InputGroupAddon v-if="$slots.suffix" align="inline-end"
+    <InputGroupAddon v-if="$slots.suffix" align="inline-end" class="py-0"
       ><slot name="suffix"
     /></InputGroupAddon>
   </InputGroup>

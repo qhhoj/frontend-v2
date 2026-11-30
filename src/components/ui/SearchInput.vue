@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Search, X } from 'lucide-vue-next';
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { onBeforeUnmount, ref, useTemplateRef, watch } from 'vue';
 import {
   InputGroup,
   InputGroupAddon,
@@ -40,15 +40,21 @@ function commit(text: string) {
   timer = undefined;
   if (text !== model.value) model.value = text;
 }
-const clear = () => (typed.value = '');
+const field = useTemplateRef<{ $el: HTMLElement }>('field');
+/** The clear button goes away with the text, so focus moves back to the box (it would otherwise fall to the page). */
+function clear() {
+  typed.value = '';
+  field.value?.$el.focus();
+}
 </script>
 
 <template>
   <InputGroup v-bind="frame" :class="GROUP_CLASSES">
-    <InputGroupAddon align="inline-start">
+    <InputGroupAddon align="inline-start" class="py-0">
       <Search aria-hidden="true" />
     </InputGroupAddon>
     <InputGroupInput
+      ref="field"
       v-bind="input"
       v-model="typed"
       type="search"
@@ -56,7 +62,7 @@ const clear = () => (typed.value = '');
       :placeholder="placeholder ?? label"
       :class="[GROUP_INPUT_CLASSES, 'appearance-none [&::-webkit-search-cancel-button]:hidden']"
     />
-    <InputGroupAddon v-if="clearable && typed" align="inline-end">
+    <InputGroupAddon v-if="clearable && typed" align="inline-end" class="py-0">
       <InputGroupButton
         size="icon-sm"
         class="touch:size-11"
