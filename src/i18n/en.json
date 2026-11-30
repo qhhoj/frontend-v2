@@ -992,6 +992,10 @@
     "confirm": "Confirm",
     "delete": "Delete",
     "close": "Close",
+    "aside": "More about this page",
+    "back": "Back",
+    "more": "More",
+    "continue": "Continue",
     "table": {
       "actions": "Actions",
       "bulkLabel": "Bulk actions",

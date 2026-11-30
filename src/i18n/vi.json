@@ -992,6 +992,10 @@
     "confirm": "Xác nhận",
     "delete": "Xóa",
     "close": "Đóng",
+    "aside": "Thông tin thêm",
+    "back": "Quay lại",
+    "more": "Thêm",
+    "continue": "Tiếp tục",
     "table": {
       "actions": "Thao tác",
       "bulkLabel": "Thao tác hàng loạt",

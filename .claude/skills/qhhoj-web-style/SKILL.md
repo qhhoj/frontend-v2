@@ -161,6 +161,20 @@ The kit part for each job is in `src/components/ui/README.md` (the one table; a 
 - Empty states always offer one next step (`EmptyState`'s `#action`, `DataTable #emptyAction`; `lint:tokens` checks it); an unknown record id is a `StatePanel kind="notFound"` with a way back, never a bare line; a loading state is `QueryState` with a `#skeleton` shaped from the real component, never fixed pixel heights.
 - Person names in mock-ups, placeholders, examples and fixtures shown on screen: only `bitcoder` (a handle, not a real-looking personal name).
 
+## Page layout
+
+The rules every page follows (spec: `.batch/redesign/SPEC.md` §1; archetypes there too):
+
+1. **Width.** Public pages sit in `page-column` (max `--qh-page-max` 80rem, gutters 16/32 px, 24 px between blocks). Forms and settings add `[--page-width:var(--qh-page-form)]` (48rem), reading pages `[--page-width:var(--qh-page-reading)]` (45rem), a literal class on the same element. Admin tables use the full column, admin forms `max-w-(--qa-form)` (55rem), editors add the 240 px section rail (`w-60`). Auth uses `AuthLayout`'s `width` steps.
+2. **Header.** One visible `PageHeader`: `crumbs` from `md`, `back` below, the title, a `meta` line of at most 4 facts, at most one primary in `#actions` (right-most), the rest in `overflow`, tabs in `#tabs` (never above the title), the record's logo, avatar or Bit in `#start`. Exceptions: the home page's `sr-only` header and auth cards.
+3. **Sections.** 24 px between blocks (`gap-6`), `Card padding="md"` with `gap-4` inside, form fields `gap-5`. A section title is `Card title` + `#actions` (one `SeeAllLink`), or `PageSection` when the rows have no card. No card inside a card: inner items are rows (`divide-y divide-border`) or `Card variant="inset"`.
+4. **Above the fold.** At 1440x900 the header and the first screen of the main job. At 390 the title and main content start within 600 px: at most one `Notice` and one strip between header and content.
+5. **One column or a rail.** Lists, forms, boards and reading pages are one column. Only a record page gets `SplitLayout` (rail 20rem, at most 3 cards: action, facts, links). Below `lg` the action card comes first, facts join the header meta, links go last.
+6. **Filters.** One `FilterBar` under the header: search, one `SegmentedControl` for the status choice, the rest behind a "Bộ lọc" `Popover`, active filters as removable `Chip`s; at most 4 controls visible.
+7. **States.** `QueryState` with a `#skeleton` shaped like the block; `EmptyState` with one `#action` for the main list, other empty blocks hidden; a failure is a `Notice` with "Thử lại"; an unknown id is `StatePanel kind="notFound"`. One Bit per view.
+8. **Phone (under 640 px).** One column, `back` instead of crumbs, actions wrap under the title, `Tabs overflow="menu"`, tables over 4 columns `stack="card"`, boards scroll sideways inside `ScrollRegion`; no sideways page scroll from 320 px.
+9. **Calm density.** Kit defaults (36 px controls, 32 in admin), text no smaller than `text-caption` except counts; at most 7 visible tabs, 7 public table columns, 5 chips in a row and 2 content columns.
+
 ## 5. Process
 
 - Explore visual changes as mock-ups built with the stageshow skill (faux product UI, stills or short animations, kept outside the repo in `.batch/`). Pick the option yourself, record it in `docs/decisions.md`, then port it to real Vue components with the tokens and primitives above. The mock-up is the reference for the port, not code to copy: stageshow is React; this app is Vue.
