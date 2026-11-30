@@ -9,7 +9,7 @@ import type {
 } from '@/api/types/problem-editing';
 import { translate } from '@/i18n';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import { CARD } from '../../ui/controls';
+import Card from '@/components/ui/Card.vue';
 import AdminCheckbox from '../../ui/form/AdminCheckbox.vue';
 import AdminDateTimeField from '../../ui/form/AdminDateTimeField.vue';
 import { provideDateValidity } from '@/components/ui/date-validity';
@@ -94,34 +94,38 @@ async function save() {
   <form class="flex flex-col gap-4" novalidate @submit.prevent="save">
     <fieldset
       :disabled="mutation.isPending.value"
-      :class="[CARD, 'm-0 flex min-w-0 flex-col gap-5 p-4 sm:p-5']"
+      class="m-0 flex min-w-0 flex-col gap-4 border-0 p-0"
     >
-      <div class="grid gap-4 md:grid-cols-2 md:items-start">
-        <AdminCheckbox
-          v-model="draft.isPublic"
-          class="md:mt-7"
-          input-id="editorial-isPublic"
-          :label="$t('admin.problems.editorial.public')"
-          :description="$t('admin.problems.editorial.publicHint')"
+      <Card as="div" variant="flat" padding="md" class="flex flex-col gap-5">
+        <div class="grid gap-4 md:grid-cols-2 md:items-start">
+          <AdminCheckbox
+            v-model="draft.isPublic"
+            class="md:mt-7"
+            input-id="editorial-isPublic"
+            :label="$t('admin.problems.editorial.public')"
+            :description="$t('admin.problems.editorial.publicHint')"
+          />
+          <AdminDateTimeField
+            v-model="draft.publishOn"
+            input-id="editorial-publishOn"
+            :label="$t('admin.problems.editorial.publishOn')"
+            :hint="$t('admin.problems.editorial.publishOnHint')"
+          />
+        </div>
+        <UsernameChips
+          v-model="draft.authors"
+          class="max-w-xl"
+          :label="$t('admin.problems.editorial.authors')"
         />
-        <AdminDateTimeField
-          v-model="draft.publishOn"
-          input-id="editorial-publishOn"
-          :label="$t('admin.problems.editorial.publishOn')"
-          :hint="$t('admin.problems.editorial.publishOnHint')"
+      </Card>
+      <Card as="div" variant="flat" padding="md">
+        <MarkdownField
+          v-model="draft.content"
+          :label="$t('admin.problems.editorial.content')"
+          preview-style="solution"
+          :error="contentError"
         />
-      </div>
-      <UsernameChips
-        v-model="draft.authors"
-        class="max-w-xl"
-        :label="$t('admin.problems.editorial.authors')"
-      />
-      <MarkdownField
-        v-model="draft.content"
-        :label="$t('admin.problems.editorial.content')"
-        preview-style="solution"
-        :error="contentError"
-      />
+      </Card>
     </fieldset>
     <AdminStatus
       v-if="mutation.failure.value"

@@ -59,7 +59,8 @@
   "chips": {
     "group": "Nhóm: {name}",
     "type": "Loại: {name}",
-    "author": "Tác giả: {name}"
+    "author": "Tác giả: {name}",
+    "status": "Trạng thái: {name}"
   },
   "menu": {
     "label": "Thao tác khác cho {code}",

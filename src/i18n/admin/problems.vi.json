@@ -29,6 +29,7 @@
       "lead": "Chọn nơi đặt bài, nhập mã, tên và giới hạn. Phần còn lại chỉnh sau ở các tab của bài.",
       "leadSuggest": "Không có quyền tạo bài thì bài được gửi dưới dạng đề xuất để nhân viên duyệt.",
       "createButton": "Tạo bài",
+      "optional": "Giới hạn, điểm và nhóm",
       "suggestButton": "Gửi đề xuất bài",
       "suggested": "Đã gửi đề xuất {code}.",
       "required": "Các mục có * là bắt buộc.",
@@ -360,7 +361,7 @@
         "stock": {
           "label": "Có sẵn",
           "description": "Đúng với hầu hết bài; không cần tải tệp.",
-          "otherRule": "Quy tắc có sẵn. Đổi quy tắc ở tab Nâng cao."
+          "otherRule": "Quy tắc có sẵn. Đổi quy tắc ở mục Nâng cao."
         },
         "testlib": {
           "label": "Testlib",
@@ -504,12 +505,12 @@
       "checkerOptionsTitle": "Trình chấm chi tiết",
       "checkerOptionsDescription": "Quy tắc so sánh và các tùy chọn của nó; loại trình chấm chọn ở tab Cơ bản.",
       "checkerNoOptions": "Loại trình chấm này không có tùy chọn thêm.",
-      "ioOtherGrader": "Bài kiểu “{grader}” không đọc input theo cách này. Đổi kiểu bài ở tab Nâng cao."
+      "ioOtherGrader": "Bài kiểu “{grader}” không đọc input theo cách này. Đổi kiểu bài ở mục Nâng cao."
     },
     "basic": {
       "summary": "{count} test · tổng {points} điểm",
       "summaryEmpty": "Chưa có test. Tải gói zip rồi bấm “Tạo test từ gói zip”.",
-      "summaryMore": "Sửa từng test, nhóm test và pretest ở tab Nâng cao."
+      "summaryMore": "Sửa từng test, nhóm test và pretest ở mục Nâng cao."
     },
     "chunked": {
       "hashing": "Đang kiểm tra tệp",

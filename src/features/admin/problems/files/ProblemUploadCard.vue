@@ -4,7 +4,7 @@ import { ExternalLink, FileText, Image, Package, Trash2 } from 'lucide-vue-next'
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import CopyButton from '@/components/CopyButton.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import { CARD, iconButtonClass } from '../../ui/controls';
+import { iconButtonClass } from '../../ui/controls';
 import { needsPermissionText } from '../../ui/permission-text';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import { failureReasonOf } from '../failure-reason';
@@ -12,7 +12,7 @@ import { useProblemUpload } from './use-problem-upload';
 import type { ProblemUploadKind } from './use-problem-upload';
 
 /**
- * One upload tile: what it holds now (file name, open link, copy address, remove), then "Tải lên" or "Thay". An image tile
+ * One upload row: what it holds now (file name, open link, copy address, remove), then "Tải lên" or "Thay". An image tile
  * holds nothing (each upload only returns an address to paste into the statement). A locked tile names the permission instead.
  */
 const props = defineProps<{
@@ -52,7 +52,7 @@ const buttonKey = computed(() =>
 </script>
 
 <template>
-  <section :data-testid="testId" :class="[CARD, 'flex flex-col gap-3 p-4 sm:p-5']">
+  <section :data-testid="testId" class="flex flex-col gap-3 p-4 sm:p-5">
     <header class="flex items-start gap-3">
       <span
         aria-hidden="true"

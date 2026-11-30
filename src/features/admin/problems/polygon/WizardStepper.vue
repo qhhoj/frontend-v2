@@ -3,7 +3,7 @@ import { Check } from 'lucide-vue-next';
 import { WIZARD_STEPS, stepStatusOf } from './polygon-wizard';
 import type { WizardStep } from './polygon-wizard';
 
-/** The three steps as a strip; the current one is `aria-current`, the earlier ones carry a check. */
+/** The three steps as an underline strip (state, not links); the current one is `aria-current`, the earlier ones carry a check. */
 defineProps<{ current: WizardStep }>();
 const MARK_CLASS = {
   done: 'bg-verdict-ac-bg text-verdict-ac',
@@ -13,16 +13,19 @@ const MARK_CLASS = {
 </script>
 
 <template>
-  <ol :aria-label="$t('admin.polygonLink.wizard.stepsLabel')" class="flex flex-wrap gap-2">
+  <ol
+    :aria-label="$t('admin.polygonLink.wizard.stepsLabel')"
+    class="m-0 flex list-none flex-wrap gap-x-1 border-b border-border p-0"
+  >
     <li
       v-for="(step, index) in WIZARD_STEPS"
       :key="step"
       :aria-current="stepStatusOf(step, current) === 'current' ? 'step' : undefined"
-      class="flex min-h-9 items-center gap-2 rounded-pill border px-3 text-sm font-semibold touch:min-h-11"
+      class="-mb-px flex min-h-10 items-center gap-2 border-b-2 px-3 text-sm font-medium touch:min-h-11"
       :class="
         stepStatusOf(step, current) === 'current'
-          ? 'border-primary text-primary-text'
-          : 'border-border text-muted-foreground'
+          ? 'border-primary font-semibold text-foreground'
+          : 'border-transparent text-muted-foreground'
       "
     >
       <span

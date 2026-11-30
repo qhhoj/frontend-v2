@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { ChevronRight } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import QueryState from '@/components/QueryState.vue';
+import Disclosure from '@/components/ui/Disclosure.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { usePermissions } from '@/stores/use-permissions';
 import { useSessionStore } from '@/stores/session.store';
 import { canUseAdmin } from '../../admin-access';
 import { ADMIN_SCREENS } from '../../admin-screens';
 import AdminPageHeader from '../../ui/AdminPageHeader.vue';
-import { CARD, buttonClass } from '../../ui/controls';
+import { buttonClass } from '../../ui/controls';
 import PolygonConfigureStep from './PolygonConfigureStep.vue';
 import PolygonLinkStep from './PolygonLinkStep.vue';
 import PolygonNotConnected from './PolygonNotConnected.vue';
@@ -35,8 +35,6 @@ const { can } = usePermissions();
 const session = useSessionStore();
 const canImportZip = computed(() => canUseAdmin(session.user, ADMIN_SCREENS.problemImport));
 const isHistoryOpen = ref(false);
-const onHistoryToggle = (event: Event) =>
-  (isHistoryOpen.value = (event.target as HTMLDetailsElement).open);
 
 /** The sidebar link (no `?job=`) or a pasted job link reuses this page: the URL decides the step then. */
 watch(
@@ -119,21 +117,13 @@ const LEAD_KEYS = {
         @started="(jobId, body, draft) => send({ type: 'started', jobId, body, draft })"
       />
     </QueryState>
-    <details
+    <Disclosure
       v-if="state.step === 'link' && can('judge.edit_all_problem')"
-      :class="[CARD, 'group px-4 py-1 md:px-5']"
+      v-model:open="isHistoryOpen"
+      :label="$t('admin.polygonLink.history.showAll')"
       data-testid="polygon-all-syncs"
-      @toggle="onHistoryToggle"
     >
-      <summary class="flex min-h-(--qh-control) cursor-pointer items-center gap-2 font-semibold">
-        <ChevronRight
-          aria-hidden="true"
-          class="size-4 text-muted-foreground transition-transform group-open:rotate-90"
-          :stroke-width="1.75"
-        />
-        {{ $t('admin.polygonLink.history.showAll') }}
-      </summary>
       <PolygonSyncHistory v-if="isHistoryOpen" :code="null" class="mb-4" />
-    </details>
+    </Disclosure>
   </div>
 </template>
