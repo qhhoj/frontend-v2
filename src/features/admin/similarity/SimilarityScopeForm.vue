@@ -57,7 +57,7 @@ const submitView = () => {
         :label="$t('admin.similarity.scope.kindLegend')"
         :options="kindOptions"
         size="sm"
-        class="mt-6"
+        class="sm:mt-6"
       />
       <FormField
         class="min-w-60 flex-1"
@@ -70,7 +70,7 @@ const submitView = () => {
       >
         <TextInput v-model="typed" autocomplete="off" />
       </FormField>
-      <AppButton type="submit" class="mt-6">{{ $t('admin.similarity.scope.view') }}</AppButton>
+      <AppButton type="submit" class="sm:mt-6">{{ $t('admin.similarity.scope.view') }}</AppButton>
     </form>
     <p v-if="!scope" class="mt-3 text-sm text-muted-foreground">
       {{ $t('admin.similarity.scope.noScope') }}
