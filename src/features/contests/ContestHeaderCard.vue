@@ -18,6 +18,13 @@ import ContestCountdown from './ContestCountdown.vue';
 import ContestTimeBar from './ContestTimeBar.vue';
 import PhasePill from './PhasePill.vue';
 
+/** Running: a green edge; upcoming: blue; ended: none (neutral). The pill inside names the phase in words. */
+const PHASE_EDGE = {
+  running: 'border-l-4! border-l-positive!',
+  upcoming: 'border-l-4! border-l-info!',
+  ended: '',
+} as const;
+
 /**
  * `run`: the viewer's running participation here. The contest bar then carries the clock, so a phone drops the big
  * countdown; a run's countdown counts the run's own time (a virtual run, or a live window shorter than the contest).
@@ -56,6 +63,7 @@ const oneDay = computed(() =>
   <Card
     data-testid="contest-header"
     class="grid gap-5 p-5 md:grid-cols-[minmax(0,1fr)_minmax(260px,320px)] md:p-6"
+    :class="PHASE_EDGE[phase]"
   >
     <div class="flex min-w-0 flex-col gap-3">
       <div>

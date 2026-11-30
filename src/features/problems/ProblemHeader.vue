@@ -6,6 +6,7 @@ import type { ProblemSection } from '@/features/admin/edit-link/admin-edit-targe
 import type { ProblemDetail } from '@/api/types/problems';
 import Chip from '@/components/ui/Chip.vue';
 import { useSessionStore } from '@/stores/session.store';
+import { tagToneOf } from '@/lib/tag-tone';
 import { problemTypeLabel } from './problem-type-label';
 
 /**
@@ -26,9 +27,12 @@ const session = useSessionStore();
           <span class="font-mono text-muted-foreground [overflow-wrap:anywhere]">{{
             problem.code
           }}</span>
-          <Chip v-if="problem.group" data-testid="problem-group-chip" tone="accent">{{
-            problemTypeLabel(problem.group)
-          }}</Chip>
+          <Chip
+            v-if="problem.group"
+            data-testid="problem-group-chip"
+            :tone="tagToneOf(problem.group.name)"
+            >{{ problemTypeLabel(problem.group) }}</Chip
+          >
           <Chip v-if="problem.externalJudge" data-testid="external-judge-badge">{{
             $t('problem.externalJudge', { oj: problem.externalJudge.oj })
           }}</Chip>

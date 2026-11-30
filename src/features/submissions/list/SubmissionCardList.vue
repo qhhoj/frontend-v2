@@ -14,7 +14,7 @@ import SubmissionProblemName from '../SubmissionProblemName.vue';
 import SubmissionSourceLink from '../SubmissionSourceLink.vue';
 import { useRowOpen } from '../row-open';
 import type { ColumnKey } from '../submission-table-cells';
-import { isFinished } from '../submission-row';
+import { isFinished, verdictEdgeOf } from '../submission-row';
 import ScoreRing from './ScoreRing.vue';
 import TestStrip from './TestStrip.vue';
 
@@ -80,6 +80,7 @@ const PILL =
       :data-id="row.id"
       class="@container grid min-h-14 cursor-pointer items-center gap-x-3 gap-y-2 bg-card px-3 py-2 hover:bg-accent max-md:border-t max-md:border-border max-md:first:border-t-0 md:gap-x-4 md:rounded-row md:border md:border-border md:px-5 md:py-3.5"
       :class="[
+        verdictEdgeOf(row, true),
         pickedIds
           ? 'grid-cols-[auto_auto_minmax(0,1fr)_auto_auto] md:grid-cols-[auto_auto_minmax(0,1fr)_16.5rem_auto]'
           : 'grid-cols-[auto_minmax(0,1fr)_auto_auto] md:grid-cols-[auto_minmax(0,1fr)_16.5rem_auto]',

@@ -25,6 +25,25 @@
   z-index: 0;
   pointer-events: none;
 }
+/* The underline variant slides a 2 px bar instead of a pill: same tween, written on a thinner element (use-sliding-pill.ts, mode 'bar'). */
+.t-tabs-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  opacity: 0;
+  transform: translate(0, 0);
+  transition:
+    transform var(--tabs-dur) var(--tabs-ease),
+    width var(--tabs-dur) var(--tabs-ease);
+  will-change: transform, width;
+  z-index: 2;
+  pointer-events: none;
+}
+.t-tabs-bar[data-ready] {
+  opacity: 1;
+}
 /* Shown once the first position is written (no tween from 0,0). */
 .t-tabs-pill[data-ready] {
   opacity: 1;
@@ -32,6 +51,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .t-tabs-pill,
+  .t-tabs-bar,
   .t-tab {
     transition: none !important;
   }

@@ -37,7 +37,7 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
   <article data-testid="post-row" class="px-4 py-4 sm:px-5 sm:py-5">
     <div class="flex min-w-0 flex-col gap-2">
       <h2 class="line-clamp-2 text-subtitle leading-snug font-semibold [overflow-wrap:anywhere]">
-        <Chip v-if="post.sticky" tone="accent" class="mr-2 align-middle">{{
+        <Chip v-if="post.sticky" tone="info" class="mr-2 align-middle">{{
           $t('blog.pinned')
         }}</Chip>
         <Chip v-if="unpublished" class="mr-2 align-middle">{{

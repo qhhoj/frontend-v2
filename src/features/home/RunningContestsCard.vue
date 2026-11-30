@@ -68,7 +68,7 @@ const timeLeftOf = (contest: ContestListItem) =>
         <article
           v-for="contest in contests"
           :key="contest.key"
-          class="flex flex-col gap-2.5 rounded-card border border-border p-4"
+          class="flex flex-col gap-2.5 rounded-card border border-border border-l-4 border-l-positive p-4"
         >
           <div class="flex flex-wrap items-center gap-1.5">
             <PhasePill phase="running" />
@@ -91,6 +91,7 @@ const timeLeftOf = (contest: ContestListItem) =>
           </p>
           <ProgressBar
             :value="percentOf(contest)"
+            tone="success"
             :label="$t('home.anon.elapsed', { percent: percentOf(contest) })"
           />
           <p class="text-sm font-semibold">

@@ -46,7 +46,13 @@ const actionTone = computed(() =>
 </script>
 
 <template>
-  <Card as="article" data-testid="organization-card" padding="md" class="flex flex-col gap-3.5">
+  <Card
+    as="article"
+    data-testid="organization-card"
+    padding="md"
+    class="flex flex-col gap-3.5"
+    :class="isMember && 'border-l-4! border-l-primary!'"
+  >
     <div class="flex min-w-0 items-center gap-3">
       <OrganizationLogo :organization="organization" />
       <div class="min-w-0 flex-1">

@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router';
 import type { ContestDetail } from '@/api/types/contests';
 import type { ProblemDetail } from '@/api/types/problems';
 import Chip from '@/components/ui/Chip.vue';
+import LimitChip from './LimitChip.vue';
 import PdfLink from './PdfLink.vue';
 import OwnResultChip from '@/features/contests/OwnResultChip.vue';
 import { formatMemoryLimit, formatNumber, formatTimeLimit } from '@/lib/format';
@@ -42,22 +43,22 @@ const LINK =
   <div data-testid="problem-limit-strip" class="mt-3 flex flex-col gap-1">
     <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
       <li>
-        <Chip size="md" :icon="Clock" :title="$t('problem.limits.time')">
+        <LimitChip kind="time" :icon="Clock" :title="$t('problem.limits.time')">
           <span class="tabular-nums">{{ formatTimeLimit(problem.timeLimit) }}</span>
-        </Chip>
+        </LimitChip>
       </li>
       <li>
-        <Chip size="md" :icon="Cpu" :title="$t('problem.limits.memory')">
+        <LimitChip kind="memory" :icon="Cpu" :title="$t('problem.limits.memory')">
           <span class="tabular-nums">{{ formatMemoryLimit(problem.memoryLimit) }}</span>
-        </Chip>
+        </LimitChip>
       </li>
       <li>
-        <Chip size="md" :icon="Award" :title="$t('problem.limits.points')">
+        <LimitChip kind="points" :icon="Award" :title="$t('problem.limits.points')">
           <span class="tabular-nums">{{ contestPoints ?? points }}</span>
           <template v-if="contestPoints === null && problem.partial">
             · {{ $t('problem.strip.partial') }}</template
           >
-        </Chip>
+        </LimitChip>
       </li>
       <li v-if="io.mode === 'file'" data-testid="strip-io">
         <Chip size="md" :title="$t('problem.rail.facts.io')">

@@ -4,7 +4,7 @@ import { LocateFixed } from 'lucide-vue-next';
 import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
-import CountdownTimer from '@/components/CountdownTimer.vue';
+import ToneCountdown from './ToneCountdown.vue';
 import EmptyState from '@/components/EmptyState.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
@@ -211,9 +211,9 @@ async function goToMyRow() {
               v-if="running"
               class="glass flex h-(--qh-control) items-center gap-2.5 rounded-pill px-4.5"
             >
-              <span aria-hidden="true" class="size-2 rounded-full bg-primary" />
+              <span aria-hidden="true" class="size-2 rounded-full bg-positive" />
               <span class="sr-only">{{ $t('ranking.timeLeft') }}</span>
-              <CountdownTimer
+              <ToneCountdown
                 :key="ownEndTime(contest.endTime, liveRun)"
                 :until="ownEndTime(contest.endTime, liveRun)"
                 class="font-semibold"

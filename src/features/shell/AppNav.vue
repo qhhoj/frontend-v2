@@ -13,11 +13,11 @@ import { NAV_ITEM_CLASS, splitNavItems } from './nav-overflow';
 const route = useRoute();
 const isCurrent = useIsNavCurrent();
 const linkEvents = useNavLinkEvents();
-/** The current item is a filled ghost button (shadcn's navigation look); the others are muted until hovered. */
+/** The current item wears the brand tint (the one colour cue of the bar); the others are muted until hovered. */
 const itemClass = (path: string) => [
   NAV_ITEM_CLASS,
   isCurrent(path)
-    ? 'bg-accent text-accent-foreground'
+    ? 'bg-primary-soft text-primary-soft-foreground'
     : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
 ];
 

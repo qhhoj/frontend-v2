@@ -1,0 +1,42 @@
+/* transitions.dev 03 notification badge (.claude/skills/transitions-dev/03-notification-badge.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* The badge is keyframes with no resting hidden state, so nothing stays hidden under low power: the wrapper (`t-badge is-new`) slides in diagonally once, and the dot (`t-badge-dot`) pops. Key the dot by its text and a changed count pops it again, without the slide. The trigger never moves; position stays the caller's classes. */
+:root {
+  --badge-slide-dur: var(--duration-fast);
+  --badge-pop-dur: var(--duration-very-slow);
+  --badge-fade-dur: var(--duration-slow);
+  --badge-blur: var(--blur-small);
+  --badge-offset-x: -8.2px;
+  --badge-offset-y: 12.4px;
+  --badge-slide-ease: var(--ease-smooth-out);
+  --badge-pop-ease: var(--ease-bounce);
+}
+@keyframes t-badge-slide-in {
+  from {
+    transform: translate(var(--badge-offset-x), var(--badge-offset-y));
+  }
+}
+@keyframes t-badge-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+    filter: blur(var(--badge-blur));
+  }
+}
+/* First appearance: the wrapper slides in and the dot pops. */
+.t-badge.is-new {
+  animation: t-badge-slide-in var(--badge-slide-dur) var(--badge-slide-ease);
+}
+.t-badge.is-new .t-badge-dot {
+  animation: t-badge-pop var(--badge-pop-dur) var(--badge-pop-ease);
+}
+.t-badge-dot {
+  display: block;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-badge,
+  .t-badge-dot {
+    animation: none !important;
+  }
+}

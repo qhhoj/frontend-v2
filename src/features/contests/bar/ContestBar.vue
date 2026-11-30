@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import type { CurrentParticipation } from '@/api/types/contests';
-import CountdownTimer from '@/components/CountdownTimer.vue';
+import ToneCountdown from '../ToneCountdown.vue';
 import { navSectionOverride } from '@/features/shell/nav-section';
 import { usePublishedHeight } from '@/features/problems/use-dock-height';
 import { useSessionStore } from '@/stores/session.store';
@@ -93,7 +93,7 @@ const LINK = [
       </RouterLink>
       <p class="shrink-0 font-semibold text-foreground">
         <span class="sr-only">{{ $t('ranking.timeLeft') }}</span>
-        <CountdownTimer
+        <ToneCountdown
           :key="current.participation.endTime"
           :until="current.participation.endTime"
         />

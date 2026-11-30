@@ -50,7 +50,7 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
           >
             <Chip>{{ post.organization.shortName }}</Chip>
           </RouterLink>
-          <Chip v-if="post.sticky" tone="accent">{{ $t('blogPost.pinned') }}</Chip>
+          <Chip v-if="post.sticky" tone="info">{{ $t('blogPost.pinned') }}</Chip>
         </div>
       </template>
       <template #meta>

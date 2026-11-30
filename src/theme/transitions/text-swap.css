@@ -1,0 +1,50 @@
+/* transitions.dev 04 text states swap (.claude/skills/transitions-dev/04-text-states-swap.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* Reduced form of the three-phase script: the new text is in the DOM at once (assistive tech, tests, layout) and rises in from below with a blur, while the old text stays one beat as an `aria-hidden` copy over it and leaves upward. Both are keyframes (no hidden resting state, so low power shows the text), replayed by re-creating the element: components/ui/TextSwap.vue. */
+:root {
+  --text-swap-dur: var(--duration-quick);
+  --text-swap-translate-y: var(--distance-micro);
+  --text-swap-blur: var(--blur-small);
+  --text-swap-ease: var(--ease-in-out);
+}
+.t-text-swap {
+  position: relative;
+  display: inline-block;
+}
+.t-text-swap-new {
+  display: inline-block;
+  animation: t-text-swap-in var(--text-swap-dur) var(--text-swap-ease) backwards;
+}
+.t-text-swap-old {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: t-text-swap-out var(--text-swap-dur) var(--text-swap-ease) forwards;
+}
+@keyframes t-text-swap-in {
+  from {
+    transform: translateY(var(--text-swap-translate-y));
+    filter: blur(var(--text-swap-blur));
+    opacity: 0;
+  }
+}
+@keyframes t-text-swap-out {
+  to {
+    transform: translateY(calc(var(--text-swap-translate-y) * -1));
+    filter: blur(var(--text-swap-blur));
+    opacity: 0;
+  }
+}
+/* The old copy only exists for the exit: where animations are off it must not sit over the new text. */
+:root[data-low-power] .t-text-swap-old {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-text-swap-new {
+    animation: none !important;
+  }
+  .t-text-swap-old {
+    display: none;
+  }
+}

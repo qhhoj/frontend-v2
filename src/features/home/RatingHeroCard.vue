@@ -11,7 +11,8 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { useRatingHistoryQuery, useUserPageQuery } from '@/features/users/users.queries';
 import { translate } from '@/i18n';
 import { formatNumber, greetingKey } from '@/lib/format';
-import { ratingTier } from '@/lib/rating-tiers';
+import { ratingTier, tierColor } from '@/lib/rating-tiers';
+import { TIER_TEXT_CLASSES } from '@/lib/tier-classes';
 import { sparklineAreaPath, sparklinePath } from '@/lib/sparkline';
 import { PLACEMENT_LOOKS } from '@/mascot/bit-sprite';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -38,6 +39,8 @@ const delta = computed(() =>
   ratings.value.length >= 2 ? ratings.value.at(-1)! - ratings.value.at(-2)! : null,
 );
 const tier = computed(() => ratingTier(user.value?.rating ?? null));
+/** The rating figure and its title wear the tier's colour (the title is also written out). */
+const tierInk = computed(() => TIER_TEXT_CLASSES[tierColor(tier.value)]);
 const greeting = greetingKey(new Date().getHours());
 /** An unrated student leads with the problems solved, a number that can grow every day; the rating once there is one. */
 const isRated = computed(() => tier.value !== null);
@@ -61,6 +64,7 @@ const tiles = computed(() =>
               {
                 label: translate('home.solved'),
                 value: formatNumber(user.value.problemCount, locale.locale),
+                tone: 'success' as const,
               },
             ]
           : []),
@@ -132,6 +136,7 @@ const tiles = computed(() =>
                 <span
                   data-testid="hero-figure"
                   class="font-mono text-score leading-none font-semibold tracking-tight tabular-nums"
+                  :class="isRated && tierInk"
                   >{{ headline }}</span
                 >
                 <!-- The delta pill and the rank-up Bit wrap as one group, so the Bit always sits beside its delta. -->
@@ -155,7 +160,11 @@ const tiles = computed(() =>
                   />
                 </span>
               </div>
-              <p data-testid="hero-caption" class="text-muted-foreground">
+              <p
+                data-testid="hero-caption"
+                class="text-muted-foreground"
+                :class="isRated && tierInk"
+              >
                 {{
                   isRated
                     ? $t('home.ratingTier', { tier: $t(`tiers.${tier}`) })

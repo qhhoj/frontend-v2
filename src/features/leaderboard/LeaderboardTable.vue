@@ -13,6 +13,7 @@ import DataTable from '@/components/ui/DataTable.vue';
 import type { DataTableColumn } from '@/components/ui/DataTableColumns';
 import { formatNumber } from '@/lib/format';
 import { medalClass } from '@/lib/medal';
+import { tagToneOf } from '@/lib/tag-tone';
 import { WIDE_QUERY, useMediaQuery } from '@/lib/use-media-query';
 import UserAvatar from '@/mascot/avatar/UserAvatar.vue';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -71,7 +72,10 @@ const changeSort = (key: string | undefined) => {
 const rowAttrs = (entry: LeaderboardEntry) => ({
   id: rowAnchor(entry.username),
   tabindex: '-1',
-  class: entry.username === props.viewerName ? 'bg-primary-soft' : 'target:bg-primary-soft',
+  class:
+    entry.username === props.viewerName
+      ? 'border-l-3 border-l-primary bg-primary-soft'
+      : 'target:bg-primary-soft',
 });
 const valueOf = (entry: LeaderboardEntry, key: string) => {
   const value = entry[key as RankField];
@@ -144,7 +148,12 @@ watch(() => [props.entries, route.hash], scrollToTarget, { immediate: true });
         </span>
       </span>
     </template>
-    <template #cell-organization="{ row }">{{ row.organization?.shortName ?? '—' }}</template>
+    <template #cell-organization="{ row }">
+      <Chip v-if="row.organization" :tone="tagToneOf(row.organization.shortName)">{{
+        row.organization.shortName
+      }}</Chip>
+      <template v-else>—</template>
+    </template>
     <template v-for="column in valueColumns" :key="column.key" #[`cell-${column.key}`]="{ row }">
       {{ valueOf(row, column.key) }}
     </template>

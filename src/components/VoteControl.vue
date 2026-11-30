@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import type { VoteResponse, VoteScore } from '@/api/types/votes';
 import { useVote } from '@/features/vote/use-vote';
 
@@ -25,6 +27,41 @@ const press = async (pressed: 1 | -1) => {
   if (!props.canVote || vote.isPending.value) return;
   if (await vote.cast(pressed)) emit('voted');
 };
+/**
+ * transitions.dev 23 (like button) on the up-vote: when the viewer's vote turns on, the arrow pops once and eight small dots fly out
+ * of it. Only on the way in (taking the vote back or voting down shows nothing), once per vote, and never under reduced motion or
+ * in low-power mode.
+ */
+const motion = useMotionAllowed();
+const burst = ref(false);
+const particles = ref<Record<string, string>[]>([]);
+let burstTimer: ReturnType<typeof setTimeout> | undefined;
+const PARTICLES = 8;
+const BURST_MS = 800;
+const sprinkle = () =>
+  Array.from({ length: PARTICLES }, (_unused, index) => {
+    const angle = ((index + Math.random() * 0.5) / PARTICLES) * Math.PI * 2;
+    const reach = 18 + Math.random() * 8;
+    return {
+      '--px': `${(Math.cos(angle) * reach).toFixed(1)}px`,
+      '--py': `${(Math.sin(angle) * reach).toFixed(1)}px`,
+      '--pdelay': `${Math.round(Math.random() * 40)}ms`,
+      '--psize': (0.8 + Math.random() * 0.8).toFixed(2),
+    };
+  });
+watch(
+  () => vote.viewerVote.value,
+  async (now, before) => {
+    if (now !== 1 || before === 1 || !motion.value) return;
+    clearTimeout(burstTimer);
+    particles.value = sprinkle();
+    burst.value = false;
+    await nextTick();
+    burst.value = true;
+    burstTimer = setTimeout(() => (burst.value = false), BURST_MS);
+  },
+);
+onBeforeUnmount(() => clearTimeout(burstTimer));
 const ARROW =
   'inline-flex size-11 items-center justify-center rounded-full hover:bg-accent aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground';
 </script>
@@ -41,10 +78,13 @@ const ARROW =
         :aria-pressed="vote.viewerVote.value === 1"
         :aria-disabled="canVote ? undefined : 'true'"
         :title="canVote ? undefined : disabledReason"
-        :class="ARROW"
+        :class="[ARROW, 't-like relative', burst && 'is-bursting']"
         @click="press(1)"
       >
-        <ChevronUp aria-hidden="true" class="size-5" />
+        <span class="t-like-icon"><ChevronUp aria-hidden="true" class="size-5" /></span>
+        <span aria-hidden="true" class="t-like-particles text-primary">
+          <i v-for="(style, index) in particles" :key="index" :style="style" />
+        </span>
       </button>
       <span
         data-testid="vote-score"

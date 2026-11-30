@@ -14,6 +14,7 @@ import {
   formatProblemPoints,
   formatTimeLimit,
 } from '@/lib/format';
+import { tagToneOf } from '@/lib/tag-tone';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useContestProblem } from './use-contest-problem';
 import { viewerStatusOf } from './viewer-status';
@@ -83,6 +84,13 @@ const siteFacts = computed(() => [
 const types = computed(() =>
   props.problem.types.filter((type) => type.name !== UNCATEGORIZED_TYPE_NAME),
 );
+/** The three limits wear their own ink (time, memory, points); the other facts stay plain. */
+const LIMIT_INK: Record<string, string> = {
+  time: 'text-limit-time',
+  memory: 'text-limit-memory',
+  points: 'text-limit-points',
+  contestPoints: 'text-limit-points',
+};
 const facts = computed(() => contestFacts.value ?? siteFacts.value);
 /** File I/O shows the exact names (the contestant types them into `freopen`/`assign`); standard I/O reads in words. */
 const ioFacts = computed(() => {
@@ -102,7 +110,7 @@ const status = computed(() => viewerStatusOf(props.problem.viewerStatus));
     <dl data-testid="limits" :class="['grid grid-cols-2 gap-x-3 gap-y-3.5', narrow?.limits]">
       <div v-for="fact in facts" :key="fact.key">
         <dt class="text-meta text-muted-foreground">{{ $t(fact.label) }}</dt>
-        <dd class="mt-0.5 text-title font-semibold tabular-nums">
+        <dd class="mt-0.5 text-title font-semibold tabular-nums" :class="LIMIT_INK[fact.key]">
           {{ fact.value }}
         </dd>
       </div>
@@ -145,7 +153,7 @@ const status = computed(() => viewerStatusOf(props.problem.viewerStatus));
       >
         <ul id="problem-types" class="flex flex-wrap gap-1.5">
           <li v-for="type in types" :key="type.id">
-            <Chip size="md">{{ problemTypeLabel(type) }}</Chip>
+            <Chip size="md" :tone="tagToneOf(type.name)">{{ problemTypeLabel(type) }}</Chip>
           </li>
         </ul>
       </Disclosure>

@@ -71,7 +71,7 @@ export const tabsRoom = (variant: TabsVariant, hasMenu: boolean) =>
  * the trigger there is a Reka button, a link tab cannot be one. Keep in step with that file when shadcn is upgraded.
  */
 const TRIGGER_BASE =
-  'gap-1.5 rounded-control border border-transparent px-2 py-1 text-sm font-medium [&_svg:not([class*=size-])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-colors group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 group-data-[variant=line]/tabs-list:bg-transparent after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5';
+  'gap-1.5 rounded-control border border-transparent px-2 py-1 text-sm font-medium [&_svg:not([class*=size-])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-colors group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 group-data-[variant=line]/tabs-list:bg-transparent after:absolute after:bg-primary after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5';
 
 /**
  * The active look, written out once per state attribute: a button tab carries shadcn's `data-active`, a link tab the router's
@@ -89,6 +89,16 @@ const SIZE = 'h-auto min-h-(--qh-control) flex-none px-3';
 export const SLIDING_ACTIVE =
   'data-active:bg-transparent dark:data-active:border-transparent dark:data-active:bg-transparent';
 
+/**
+ * The underline variant slides its own bar (`t-tabs-bar`), so the active trigger's `after` underline stays hidden: written out in
+ * full, and last in `tabClass` so it wins over the active look above it.
+ */
+export const SLIDING_BAR_ACTIVE =
+  'group-data-[variant=line]/tabs-list:data-active:after:opacity-0 group-data-[variant=line]/tabs-list:aria-[current=page]:after:opacity-0';
+
+/** The sliding bar: the primary colour, 2 px (its height is in the recipe CSS). */
+export const BAR_CLASS = 'bg-primary';
+
 /** The sliding pill: the active trigger's look (raised on the muted track), as its own element. */
 export const PILL_CLASS =
   'rounded-control border border-border bg-background dark:border-input dark:bg-input/30';
@@ -101,13 +111,19 @@ const VARIANT_EXTRA: Record<TabsVariant, string> = {
 };
 
 /** One tab's classes: shadcn's trigger look, `link` for a router link, `sliding` when a pill slides under the tabs instead. */
-export function tabClass(variant: TabsVariant, link: boolean, sliding: boolean): string {
+export function tabClass(
+  variant: TabsVariant,
+  link: boolean,
+  sliding: boolean,
+  bar = false,
+): string {
   return cn(
     TRIGGER_BASE,
     link ? ACTIVE_LINK : ACTIVE_BUTTON,
     SIZE,
     VARIANT_EXTRA[variant],
     sliding && SLIDING_ACTIVE,
+    bar && SLIDING_BAR_ACTIVE,
     't-tab',
   );
 }

@@ -1,7 +1,11 @@
 /* shadcn-vue's theme variables, as aliases of the theme files' own values (themes/*.css, tokens.css). Components and pages
    use the shadcn names (bg-background, text-muted-foreground, bg-primary ...); a theme or an accent preset changes the
-   --qh-* value and every alias follows. --primary is the QHHOJ accent (owner choice 2026-11-30). */
-:root {
+   --qh-* value and every alias follows. --primary is the QHHOJ accent (owner choice 2026-11-30).
+   The aliases are declared again on every element that carries its own accent preset ([data-accent]: a swatch of the accent
+   chooser, a preview): a custom property that reads var() is resolved where it is declared, so an alias declared on :root
+   alone would keep the page's accent inside such an element. */
+:root,
+[data-accent] {
   --radius: 0.625rem;
   --background: var(--qh-ground);
   --foreground: var(--qh-text);

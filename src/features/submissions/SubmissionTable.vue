@@ -24,7 +24,7 @@ import {
   fullColumnClass,
 } from './submission-table-cells';
 import type { ColumnKey, ColumnSlot } from './submission-table-cells';
-import { costText } from './submission-row';
+import { costText, verdictEdgeOf } from './submission-row';
 import { useRowOpen } from './row-open';
 import { useIsNarrow } from './use-card-compact';
 import { NO_VALUE } from '@/lib/format';
@@ -147,10 +147,13 @@ const widthOf = (key: ColumnSlot) => fullColumnClass(key, !props.columnKeys);
             :key="row.id"
             :data-id="row.id"
             class="cursor-pointer border-t border-border hover:bg-accent"
-            :class="{
-              'row-added': highlightIds.has(row.id),
-              'bg-primary-soft hover:bg-primary-soft': isOwn(row),
-            }"
+            :class="[
+              verdictEdgeOf(row),
+              {
+                'row-added': highlightIds.has(row.id),
+                'bg-primary-soft hover:bg-primary-soft': isOwn(row),
+              },
+            ]"
             @click="openRow($event, row.id)"
             @auxclick="openRowInTab($event, row.id)"
           >

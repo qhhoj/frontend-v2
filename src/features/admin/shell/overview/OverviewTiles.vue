@@ -37,6 +37,7 @@ const hasTiles = computed(
         :detail="tile.detail"
         :to="tile.to"
         :needs-attention="tile.needsAttention"
+        :tone="tile.tone"
         :link-text="tile.linkText"
       />
     </ul>
