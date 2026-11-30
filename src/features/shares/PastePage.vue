@@ -26,7 +26,7 @@ import { shareFailureOf } from './share-failure';
 import { useCreatePasteShare } from './shares.queries';
 
 /**
- * `/paste` ("Dán mã"): the editor first, then one row with language, title, expiry and the create button. A visitor sees a
+ * `/paste` ("Dán mã"): one row with language, title, expiry and the create button, then the editor. A visitor sees a
  * sign-in notice above the editor and can type at once: the draft is kept in this browser (`paste-draft.ts`) across the
  * sign-in, and removed once the link exists. Creating lands on the new share's page.
  */
@@ -130,7 +130,7 @@ const loginTo = computed(() => ({
 </script>
 
 <template>
-  <div class="page-column">
+  <div class="page-column [--page-width:var(--qh-page-form)]">
     <PageHeader :title="$t('share.paste.title')" :lead="$t('share.paste.lead')" />
     <Notice v-if="!isSignedIn" tone="info" data-testid="paste-sign-in">
       <strong>{{ $t('share.paste.signInTitle') }}</strong> {{ $t('share.paste.signInBody') }}
@@ -150,6 +150,42 @@ const loginTo = computed(() => ({
       </template>
     </Notice>
     <form class="flex flex-col gap-4" @submit.prevent="submit">
+      <div class="grid gap-4 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:items-end">
+        <FormField :label="$t('share.paste.language')">
+          <LanguagePicker
+            :languages="languages"
+            :selected-id="language?.id ?? null"
+            :selected="language"
+            :is-sheet="false"
+            @pick="pickedLanguageId = $event"
+          />
+        </FormField>
+        <FormField :label="$t('share.paste.titleLabel')" optional>
+          <TextInput
+            v-model="title"
+            maxlength="100"
+            :placeholder="$t('share.paste.titlePlaceholder')"
+          />
+        </FormField>
+        <FormField :label="$t('share.expiry.label')">
+          <SelectField v-model="expiry">
+            <option v-for="value in SHARE_EXPIRIES" :key="value" :value="value">
+              {{ $t(`share.expiry.option.${value}`) }}
+            </option>
+          </SelectField>
+        </FormField>
+        <AppButton
+          tone="primary"
+          type="submit"
+          class="max-sm:w-full"
+          data-testid="paste-create"
+          :aria-describedby="blockedReason ? 'paste-blocked' : undefined"
+          :loading="create.isPending.value"
+          :disabled="blockedReason !== null"
+        >
+          {{ $t('share.paste.create') }}
+        </AppButton>
+      </div>
       <CodeEditor
         v-model="source"
         :label="$t('share.paste.editor')"
@@ -178,45 +214,17 @@ const loginTo = computed(() => ({
           {{ $t('share.paste.fromClipboard') }}
         </AppButton>
       </div>
+      <p
+        v-if="blockedReason"
+        id="paste-blocked"
+        class="m-0 text-meta text-muted-foreground sm:text-right"
+        data-testid="paste-blocked"
+      >
+        {{ $t(blockedReason) }}
+      </p>
       <Notice v-if="clipboardDenied" tone="warning" inline>{{
         $t('share.paste.clipboardDenied')
       }}</Notice>
-      <div class="flex flex-wrap items-end gap-x-4 gap-y-4">
-        <FormField :label="$t('share.paste.language')">
-          <LanguagePicker
-            :languages="languages"
-            :selected-id="language?.id ?? null"
-            :selected="language"
-            :is-sheet="false"
-            @pick="pickedLanguageId = $event"
-          />
-        </FormField>
-        <FormField :label="$t('share.paste.titleLabel')" optional class="min-w-48 flex-1">
-          <TextInput
-            v-model="title"
-            maxlength="100"
-            :placeholder="$t('share.paste.titlePlaceholder')"
-          />
-        </FormField>
-        <FormField :label="$t('share.expiry.label')">
-          <SelectField v-model="expiry">
-            <option v-for="value in SHARE_EXPIRIES" :key="value" :value="value">
-              {{ $t(`share.expiry.option.${value}`) }}
-            </option>
-          </SelectField>
-        </FormField>
-        <AppButton
-          tone="primary"
-          type="submit"
-          class="max-sm:w-full"
-          data-testid="paste-create"
-          :loading="create.isPending.value"
-          :disabled="blockedReason !== null"
-          :disabled-reason="blockedReason ? $t(blockedReason) : undefined"
-        >
-          {{ $t('share.paste.create') }}
-        </AppButton>
-      </div>
       <ShareFailureNotice v-if="failureKey" :message-key="failureKey" />
     </form>
     <ConfirmDialog

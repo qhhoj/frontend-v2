@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Flag, ShieldAlert, ShieldCheck, Trash2 } from 'lucide-vue-next';
+import { ShieldAlert, ShieldCheck, Trash2 } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import type { ShareView } from '@/api/types/shares';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -12,7 +12,6 @@ import { translate } from '@/i18n';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useRouter } from 'vue-router';
-import ReportShareDialog from './ReportShareDialog.vue';
 import ShareLinkBox from './ShareLinkBox.vue';
 import TakedownDialog from './TakedownDialog.vue';
 import { expiryMessage } from './share-expiry';
@@ -22,14 +21,13 @@ import { useDeleteShare, useRestoreShare } from './shares.queries';
 
 /**
  * The rail's details: who and when, the problem (only when the API names it, that is, the viewer may open it), the
- * expiry and the actions by who is looking: report for a signed-in reader, copy and delete for the owner, takedown or
- * restore for staff. Little-used actions come last.
+ * expiry and the actions by who is looking: delete for the owner, takedown or restore for staff (a reader's "report"
+ * is in the page header's menu). Little-used actions come last.
  */
 const props = defineProps<{ share: ShareView }>();
 const locale = useLocaleStore();
 const router = useRouter();
 const toast = useToast();
-const isReportOpen = ref(false);
 const isTakedownOpen = ref(false);
 const isDeleteOpen = ref(false);
 const failureKey = ref<string | null>(null);
@@ -108,15 +106,7 @@ const restoreShare = () => run(() => restore.mutateAsync(props.share.code));
     <p v-if="!share.hiddenReason && !isTakenDown" class="m-0 text-meta text-muted-foreground">
       {{ $t('share.details.public') }}
     </p>
-    <div class="flex flex-wrap gap-2">
-      <AppButton
-        v-if="share.viewer.canReport"
-        data-testid="share-report"
-        @click="isReportOpen = true"
-      >
-        <template #icon><Flag aria-hidden="true" class="size-4" /></template>
-        {{ $t('share.report.open') }}
-      </AppButton>
+    <div v-if="share.viewer.canTakeDown || share.viewer.canDelete" class="flex flex-wrap gap-2">
       <AppButton
         v-if="share.viewer.canTakeDown && !isTakenDown"
         data-testid="share-takedown"
@@ -144,11 +134,6 @@ const restoreShare = () => run(() => restore.mutateAsync(props.share.code));
         {{ $t('share.delete.confirm') }}
       </AppButton>
     </div>
-    <ReportShareDialog
-      v-model:visible="isReportOpen"
-      :code="share.code"
-      @sent="toast.show({ text: $t('share.report.sent') })"
-    />
     <TakedownDialog v-model:visible="isTakedownOpen" :code="share.code" />
     <ConfirmDialog
       v-model:visible="isDeleteOpen"
