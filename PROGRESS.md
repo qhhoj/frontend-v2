@@ -10,15 +10,18 @@ Owner asked 2026-11-30: more colour cues, a broken accent chooser, more kinds of
   drawer stagger, AnimatedNumber, SuccessCheck, ShimmerText, `t-stagger`, Card `interactive`, like pop, skeleton pulse.
 - `npm run check` and `vite build` pass on the merge (214 tests). Owner choice: ship the polish to staging first, in its own PR.
 
-## Status 2026-11-30 (evening)
+## Status 2026-11-30 (night)
 
 - Polish: PR #560 merged to staging and deployed.
-- Redesign: step 0, the pilot (owner approved) and all 15 page groups are merged into `feat/page-redesign`; GitHub
-  Actions CI green at `82a447e8` (full checks run there, not locally — owner: local runs too heavy).
-- Owner rules added today: no coloured side-bar indicators (tint + chip/dot instead); admin new judge is a drawer.
-- Running: clean-up pass (`redesign/cleanup`): last side bars, retire VERDICT_EDGE_*, a lint rule against side bars,
-  FilterBar optional search, AdminDataTable rowTo, SettingsNotice bit prop, ticket thread first on phone, small leftovers.
-- Next: merge clean-up, raw-elements shrink, CI, 1440/390 sheets, then a staging PR (owner asked for staging viewing).
+- Redesign: all 15 groups + clean-up merged in `feat/page-redesign`, staging merged in (conflicts resolved; #557's
+  openWhileSet kept). PR #561 → staging open; waiting for the owner's go to merge. Sheets (1440/390 light) in
+  `.batch/shots/out/sheets/`.
+- Owner rules today: no coloured side bars (lint: `scripts/side-bars.mjs`); new judge is a drawer; heavy checks run in
+  GitHub Actions (`gh workflow run ci.yml --ref <branch>`), not locally.
+- Not checked: dark mode after the redesign, real backend, fixture-less states (upcoming/ended/virtual contests,
+  leaderboard viewer row, unread notifications, contest-tag colours).
+- Lesson: merging staging after a squash-merged polish PR revived edits the redesign had undone (verdict edge maps,
+  leaderboard bar). After such a merge, diff the merge against the pre-merge head for files of the squashed PR.
 
 ## Next: redesign each page (owner choice 2026-11-30)
 
