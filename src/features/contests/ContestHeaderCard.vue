@@ -20,10 +20,10 @@ import ContestTabs from './ContestTabs.vue';
 import ContestTimeBar from './ContestTimeBar.vue';
 import PhasePill from './PhasePill.vue';
 
-/** Running: a green edge; upcoming: blue; ended: none (neutral). The pill in the header names the phase in words. */
-const PHASE_EDGE = {
-  running: 'border-l-4! border-l-positive!',
-  upcoming: 'border-l-4! border-l-info!',
+/** Running: a light green tint; upcoming: blue; ended: none (neutral). No side bar: the pill in the header names the phase in words. */
+const PHASE_TINT = {
+  running: 'bg-positive/5',
+  upcoming: 'bg-info/5',
   ended: '',
 } as const;
 
@@ -115,7 +115,7 @@ const hidesClockOnPhone = computed(() => props.run && !ratingChange.value);
       padding="md"
       data-testid="contest-time-strip"
       class="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-8"
-      :class="PHASE_EDGE[phase]"
+      :class="PHASE_TINT[phase]"
     >
       <div
         :class="[

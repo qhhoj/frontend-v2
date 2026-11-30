@@ -15,7 +15,6 @@ import { usePageTitle } from '@/router/page-title';
 import { useSessionStore } from '@/stores/session.store';
 import ContestCompactHeader from './ContestCompactHeader.vue';
 import ContestNotFound from './ContestNotFound.vue';
-import ContestTabs from './ContestTabs.vue';
 import { useContestQuery } from './contests.queries';
 import { ownSubmissionsOnly } from './own-submissions';
 
@@ -54,7 +53,6 @@ const emptyNextOf = (code: string): ContestProblem => {
   <div class="page-column">
     <ContestNotFound v-if="isMissing" />
     <template v-else>
-      <ContestTabs :contest-key="key" :phase="contest?.phase" />
       <ContestCompactHeader v-if="contest" :contest="contest" />
       <div
         v-if="isOwnOnly && !isVisitorOnOwnList"

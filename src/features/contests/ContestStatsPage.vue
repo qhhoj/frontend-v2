@@ -3,7 +3,8 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { ApiError } from '@/api/client';
-import BitLoop from '@/components/BitLoop.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import StatePanel from '@/components/StatePanel.vue';
 import Card from '@/components/ui/Card.vue';
 import StatGrid from '@/components/ui/StatGrid.vue';
 import QueryState from '@/components/QueryState.vue';
@@ -12,7 +13,6 @@ import { usePageTitle } from '@/router/page-title';
 import { useLocaleStore } from '@/stores/locale.store';
 import ContestCompactHeader from './ContestCompactHeader.vue';
 import ContestNotFound from './ContestNotFound.vue';
-import ContestTabs from './ContestTabs.vue';
 import { useContestQuery, useContestStatsQuery } from './contests.queries';
 import LanguageStatsTable from './LanguageStatsTable.vue';
 import ProblemResultsTable from './ProblemResultsTable.vue';
@@ -49,19 +49,17 @@ const tiles = computed(() =>
   <div class="page-column">
     <ContestNotFound v-if="isMissing" />
     <template v-else>
-      <ContestTabs :contest-key="key" :phase="contest?.phase" />
       <ContestCompactHeader v-if="contest" :contest="contest" />
-      <Card v-if="isClosed" as="div" class="flex flex-col items-center gap-2 px-6 py-8 text-center">
-        <BitLoop kind="security" :label="$t('contests.stats.closedTitle')" class="[--bit-px:4px]" />
-        <strong class="block text-foreground">{{ $t('contests.stats.closedTitle') }}</strong>
-        <p class="text-muted-foreground">{{ $t('contests.stats.closedBody') }}</p>
-        <RouterLink
-          :to="{ name: 'contest-ranking', params: { key } }"
-          class="mt-2 inline-flex min-h-(--qh-control) items-center text-primary-text underline"
-        >
+      <StatePanel
+        v-if="isClosed"
+        kind="forbidden"
+        :title="$t('contests.stats.closedTitle')"
+        :body="$t('contests.stats.closedBody')"
+      >
+        <AppButton tone="primary" :to="{ name: 'contest-ranking', params: { key } }">
           {{ $t('contests.stats.toRanking') }}
-        </RouterLink>
-      </Card>
+        </AppButton>
+      </StatePanel>
       <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
         <template #skeleton>
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -80,7 +78,7 @@ const tiles = computed(() =>
           <SkeletonBlock data-skeleton-region="problem-results" class="h-72 w-full rounded-card" />
         </template>
         <template v-if="stats">
-          <StatGrid data-testid="stats-tiles" :items="tiles" :cols="4" mode="stat" />
+          <StatGrid data-testid="stats-tiles" :items="tiles" :cols="4" mode="stat" animated />
           <ProblemResultsTable :problems="stats.problems" :solver-counts="solverCounts" />
           <LanguageStatsTable :languages="stats.languages" />
         </template>

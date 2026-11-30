@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import PageHeader from '@/components/ui/PageHeader.vue';
+import Tabs from '@/components/ui/Tabs.vue';
+import type { TabItem } from '@/components/ui/Tabs.vue';
 import AppButton from '@/components/ui/AppButton.vue';
-import { ArrowLeft, Info, TriangleAlert } from 'lucide-vue-next';
+import { Info, TriangleAlert } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -17,12 +18,11 @@ import { SUBMISSION_PAGE_SIZE } from '@/features/submissions/list/submission-sco
 import { useContestBestSubmissionsQuery } from '@/features/submissions/submissions.queries';
 import { formatDate } from '@/lib/format-date';
 import { pageFromQuery } from '@/lib/paging';
-import { PHONE_QUERY, useMediaQuery } from '@/lib/use-media-query';
 import { usePageTitle } from '@/router/page-title';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import ContestNotFound from '../ContestNotFound.vue';
-import ContestTabs from '../ContestTabs.vue';
+import ContestCompactHeader from '../ContestCompactHeader.vue';
 import { useContestQuery } from '../contests.queries';
 
 /** `/contests/:key/problems/:code/best`: the best submission of each user on one contest problem, A-E chips to switch problem. */
@@ -64,11 +64,16 @@ const statusOf = (failure: unknown) => (failure instanceof ApiError ? failure.st
 const isMissing = computed(
   () => statusOf(contestError.value) === 404 || statusOf(error.value) === 404,
 );
-/** The back button sits in the header from `md`; a phone reaches the contest through the tabs. */
-const isPhone = useMediaQuery(PHONE_QUERY);
+/** The problem letters: one tab each, the open problem lit by the route's code. */
+const problemTabs = computed<TabItem[]>(() =>
+  problems.value.map((problem) => ({
+    key: problem.code,
+    label: problem.label,
+    isCurrent: problem.code === code.value,
+    to: { name: 'contest-problem-best', params: { key: key.value, code: problem.code } },
+  })),
+);
 const isRefused = computed(() => statusOf(error.value) === 403);
-const CHIP =
-  'inline-flex min-h-(--qh-control) min-w-(--qh-control) items-center justify-center rounded-control border border-border-strong px-4 font-semibold text-muted-foreground hover:bg-accent aria-[current=page]:border-primary aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-soft-foreground';
 </script>
 
 <template>
@@ -80,26 +85,13 @@ const CHIP =
       </AppButton></StatePanel
     >
     <template v-else>
-      <ContestTabs :contest-key="key" :phase="contest?.phase" current="contest" />
-      <PageHeader :title="heading" :lead="contest?.name">
-        <template v-if="!isPhone" #actions>
-          <AppButton :to="{ name: 'contest', params: { key } }">
-            <template #icon><ArrowLeft class="size-4" aria-hidden="true" /></template>
-            {{ $t('contests.best.back') }}
-          </AppButton>
-        </template>
-      </PageHeader>
-      <nav :aria-label="$t('contests.best.problems')" class="flex flex-wrap gap-2">
-        <RouterLink
-          v-for="problem in problems"
-          :key="problem.problemId"
-          :to="{ name: 'contest-problem-best', params: { key, code: problem.code } }"
-          :aria-current="problem.code === code ? 'page' : undefined"
-          :title="problem.name"
-          :class="CHIP"
-          >{{ problem.label }}</RouterLink
-        >
-      </nav>
+      <ContestCompactHeader v-if="contest" :contest="contest" :title="heading" current="contest" />
+      <Tabs
+        v-if="problems.length"
+        :items="problemTabs"
+        :label="$t('contests.best.problems')"
+        overflow="scroll"
+      />
       <StatePanel
         v-if="isRefused"
         kind="forbidden"

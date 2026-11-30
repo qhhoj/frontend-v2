@@ -21,7 +21,6 @@ import {
 import ContestAnnouncementComposer from './ContestAnnouncementComposer.vue';
 import ContestCompactHeader from './ContestCompactHeader.vue';
 import ContestNotFound from './ContestNotFound.vue';
-import ContestTabs from './ContestTabs.vue';
 import { useContestAnnouncementsQuery, useContestQuery } from './contests.queries';
 import { isAnnouncementStreamPaused } from './use-announcement-feed';
 
@@ -75,12 +74,12 @@ const goTo = (next: number) =>
   <div class="page-column">
     <ContestNotFound v-if="isMissing" />
     <template v-else>
-      <ContestTabs :contest-key="key" :phase="contest?.phase" />
-      <ContestCompactHeader v-if="contest" :contest="contest" />
+      <ContestCompactHeader v-if="contest" :contest="contest">
+        <template v-if="isLive" #meta>
+          <Chip tone="success">{{ $t('contests.announcements.live') }}</Chip>
+        </template>
+      </ContestCompactHeader>
       <ContestAnnouncementComposer v-if="contest?.viewer.canEdit" :contest="contest" />
-      <div v-if="isLive" class="flex justify-end">
-        <Chip tone="success">{{ $t('contests.announcements.live') }}</Chip>
-      </div>
       <QueryState :loading="isPending" :error="error" @retry="refetch()">
         <template #skeleton>
           <Card as="div" class="px-5">
