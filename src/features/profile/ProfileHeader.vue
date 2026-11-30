@@ -5,22 +5,22 @@ import AdminEditLink from '@/features/admin/edit-link/AdminEditLink.vue';
 import { userEditTarget } from '@/features/admin/edit-link/admin-edit-targets';
 import UnbanUserDialog from '@/features/admin/users/UnbanUserDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';
-import Card from '@/components/ui/Card.vue';
+import AnimatedNumber from '@/components/ui/AnimatedNumber.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
 import Chip from '@/components/ui/Chip.vue';
 import UserAvatar from '@/mascot/avatar/UserAvatar.vue';
 import { translate } from '@/i18n';
-import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
 import { hasPermission } from '@/lib/permissions';
 import { ratingTier, tierColor } from '@/lib/rating-tiers';
-import { TIER_TEXT_CLASSES } from '@/lib/tier-classes';
+import { TIER_TEXT_CLASSES, ratingTextClass } from '@/lib/tier-classes';
 import { isBannedPage } from '@/lib/user-ban';
 import { useLocaleStore } from '@/stores/locale.store';
 import ShortLinkButton from '@/features/short-links/ShortLinkButton.vue';
 import { shortLinkPath } from '@/features/short-links/short-link-path';
 import { useSessionStore } from '@/stores/session.store';
 import BanUserDialog from './BanUserDialog.vue';
-import { RATING_BOX_CLASSES } from './profile-geometry';
+import ProfileTabsNav from './ProfileTabsNav.vue';
 
 const props = defineProps<{ user: UserPage }>();
 const session = useSessionStore();
@@ -52,83 +52,38 @@ const joinedLine = computed(() =>
 </script>
 
 <template>
-  <Card
+  <PageHeader
     data-testid="profile-header"
-    class="grid gap-6 p-6 md:grid-cols-[minmax(0,1fr)_16rem] md:p-8"
+    :title="user.username"
+    :title-class="ratingTextClass(user.rating)"
+    :crumbs="[{ label: $t('nav.users'), to: '/users' }]"
+    :back="{ to: '/users', label: $t('nav.users') }"
   >
-    <div class="flex min-w-0 flex-col gap-4">
-      <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <UserAvatar :username="user.username" :size="96" />
-        <div class="flex min-w-0 flex-col gap-1.5">
-          <div class="flex min-w-0 flex-wrap items-center gap-2">
-            <Chip size="md">
-              <span :class="tierClass">{{ $t(tierLabelKey) }}</span>
-            </Chip>
-            <Chip v-if="isOwn" size="md" tone="accent">{{ $t('profile.own') }}</Chip>
-          </div>
-          <p class="text-muted-foreground">{{ joinedLine }}</p>
-          <ul v-if="user.organizations.length" class="mt-1 flex flex-wrap gap-1.5">
-            <li v-for="organization in user.organizations" :key="organization.id">
-              <Chip
-                interactive
-                :to="{ name: 'organization', params: { slug: organization.slug } }"
-                :title="organization.name"
-              >
-                {{ organization.shortName }}
-              </Chip>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div v-if="isOwn || canBan || isSignedIn" class="flex flex-wrap items-center gap-2.5">
-        <template v-if="isOwn">
-          <AppButton tone="primary" to="/settings">{{ $t('profile.edit') }}</AppButton>
-          <AppButton to="/blog/new">{{ $t('profile.write') }}</AppButton>
-        </template>
-        <BanUserDialog v-else-if="canBan" :key="user.username" :username="user.username" />
-        <template v-else-if="canUnban">
-          <AppButton data-testid="unban-open" @click="isUnbanOpen = true">
-            {{ $t('profile.ban.unban') }}
-          </AppButton>
-          <UnbanUserDialog
-            :key="user.username"
-            v-model:visible="isUnbanOpen"
-            :username="user.username"
-          />
-        </template>
-        <AdminEditLink :to="editTarget" />
-        <ShortLinkButton :path="shortLinkPath({ kind: 'user', username: user.username })" />
-      </div>
-      <p v-if="banReason || canUnban" data-testid="ban-status" class="text-sm text-destructive">
-        {{
-          banReason
-            ? $t('profile.ban.bannedWithReason', { reason: banReason })
-            : $t('profile.ban.banned')
-        }}
-      </p>
-    </div>
-    <div data-testid="rating-box" :class="RATING_BOX_CLASSES">
-      <!-- Without a rating the box leads with the problems solved, a number a new student can raise every day. -->
-      <template v-if="user.rating === null">
-        <p class="text-sm text-muted-foreground">{{ $t('profile.solvedLead') }}</p>
-        <p data-testid="rating-figure" class="text-stat leading-10 font-semibold">
-          {{ formatNumber(user.problemCount, locale.locale) }}
-        </p>
-      </template>
-      <template v-else>
-        <p class="text-sm text-muted-foreground">{{ $t('profile.rating') }}</p>
-        <p
-          data-testid="rating-figure"
-          :class="tierClass"
-          class="text-stat leading-10 font-semibold"
-        >
-          {{ user.rating }}
-        </p>
-      </template>
-      <p
-        v-if="user.rating !== null && user.ratingSummary"
-        class="min-h-10 text-sm text-muted-foreground"
+    <template #start><UserAvatar :username="user.username" :size="96" /></template>
+    <template #meta>
+      <Chip size="md">
+        <span :class="tierClass">{{ $t(tierLabelKey) }}</span>
+      </Chip>
+      <Chip v-if="isOwn" size="md" tone="accent">{{ $t('profile.own') }}</Chip>
+      <span v-if="user.rating !== null" data-testid="rating-box">
+        {{ $t('profile.rating') }}
+        <strong data-testid="rating-figure" :class="tierClass" class="font-semibold">
+          <AnimatedNumber :value="user.rating" variant="spin" />
+        </strong>
+      </span>
+      <span>{{ joinedLine }}</span>
+      <Chip
+        v-for="organization in user.organizations"
+        :key="organization.id"
+        interactive
+        :to="{ name: 'organization', params: { slug: organization.slug } }"
+        :title="organization.name"
       >
+        {{ organization.shortName }}
+      </Chip>
+    </template>
+    <template v-if="(user.rating !== null && user.ratingSummary) || banReason || canUnban" #lead>
+      <span v-if="user.rating !== null && user.ratingSummary" class="block">
         {{
           $t('profile.ratingSummary', {
             max: user.ratingSummary.max,
@@ -136,7 +91,34 @@ const joinedLine = computed(() =>
             count: user.ratingSummary.contests,
           })
         }}
-      </p>
-    </div>
-  </Card>
+      </span>
+      <span v-if="banReason || canUnban" data-testid="ban-status" class="block text-destructive">
+        {{
+          banReason
+            ? $t('profile.ban.bannedWithReason', { reason: banReason })
+            : $t('profile.ban.banned')
+        }}
+      </span>
+    </template>
+    <template v-if="isOwn || canBan || canUnban || isSignedIn" #actions>
+      <template v-if="isOwn">
+        <AppButton to="/blog/new">{{ $t('profile.write') }}</AppButton>
+        <AppButton tone="primary" to="/settings">{{ $t('profile.edit') }}</AppButton>
+      </template>
+      <BanUserDialog v-else-if="canBan" :key="user.username" :username="user.username" />
+      <template v-else-if="canUnban">
+        <AppButton data-testid="unban-open" @click="isUnbanOpen = true">
+          {{ $t('profile.ban.unban') }}
+        </AppButton>
+        <UnbanUserDialog
+          :key="user.username"
+          v-model:visible="isUnbanOpen"
+          :username="user.username"
+        />
+      </template>
+      <AdminEditLink :to="editTarget" />
+      <ShortLinkButton :path="shortLinkPath({ kind: 'user', username: user.username })" />
+    </template>
+    <template #tabs><ProfileTabsNav :username="user.username" /></template>
+  </PageHeader>
 </template>

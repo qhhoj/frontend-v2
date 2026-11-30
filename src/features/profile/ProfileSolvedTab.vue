@@ -3,7 +3,9 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import type { SolvedGroup } from '@/api/types/users';
 import EmptyState from '@/components/EmptyState.vue';
+import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
+import PageSection from '@/components/ui/PageSection.vue';
 import Chip from '@/components/ui/Chip.vue';
 import QueryState from '@/components/QueryState.vue';
 import { useSolvedQuery } from '@/features/users/users.queries';
@@ -24,31 +26,31 @@ const isFullScore = (points: number, total: number) => points >= total;
   <QueryState :loading="isPending" :error="error" @retry="refetch()">
     <template #skeleton><ProfileTabSkeleton :rows="3" kind="groups" /></template>
     <Card v-if="!groups.length" as="div">
-      <EmptyState>{{ $t('profileTabs.noSolved') }}</EmptyState>
+      <EmptyState>
+        {{ $t('profileTabs.noSolved') }}
+        <template #action>
+          <AppButton to="/problems">{{ $t('nav.problems') }}</AppButton>
+        </template>
+      </EmptyState>
     </Card>
     <div v-else class="flex flex-col gap-4">
-      <section
-        v-for="(group, index) in groups"
+      <PageSection
+        v-for="group in groups"
         :key="group.name"
-        :aria-labelledby="`solved-group-${index}`"
+        :title="group.name"
+        :count="
+          $t('profileTabs.groupLine', {
+            count: group.problems.length,
+            points: formatNumber(group.points, locale.locale, 1),
+          })
+        "
       >
-        <Card as="div" class="flex flex-col gap-3 p-4 sm:p-5">
-          <h2 :id="`solved-group-${index}`" class="text-base font-semibold tracking-tight">
-            {{ group.name }}
-            <span class="ml-2 text-sm font-normal text-muted-foreground">
-              {{
-                $t('profileTabs.groupLine', {
-                  count: group.problems.length,
-                  points: formatNumber(group.points, locale.locale, 1),
-                })
-              }}
-            </span>
-          </h2>
+        <Card as="div" padding="sm">
           <ul class="flex flex-col divide-y divide-border">
             <li
               v-for="problem in group.problems"
               :key="problem.code"
-              class="flex flex-wrap items-center justify-between gap-2 py-2.5"
+              class="flex flex-wrap items-center justify-between gap-2 px-2 py-2.5"
             >
               <div class="flex min-w-0 flex-col">
                 <RouterLink
@@ -72,7 +74,7 @@ const isFullScore = (points: number, total: number) => points >= total;
             </li>
           </ul>
         </Card>
-      </section>
+      </PageSection>
     </div>
   </QueryState>
 </template>

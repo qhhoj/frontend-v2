@@ -30,7 +30,7 @@ const hasChips = computed(() => !props.isStale);
     data-testid="notification-row"
     :data-unread="item.unread"
     class="flex items-start gap-3 border-t border-border py-3 first:border-t-0"
-    :class="item.unread && 'border-l-3 border-l-primary bg-primary-soft/40 pl-2'"
+    :class="item.unread && 'rounded-row bg-primary-soft/40 px-2'"
   >
     <span
       aria-hidden="true"

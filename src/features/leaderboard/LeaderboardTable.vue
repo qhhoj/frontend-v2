@@ -72,10 +72,7 @@ const changeSort = (key: string | undefined) => {
 const rowAttrs = (entry: LeaderboardEntry) => ({
   id: rowAnchor(entry.username),
   tabindex: '-1',
-  class:
-    entry.username === props.viewerName
-      ? 'border-l-3 border-l-primary bg-primary-soft'
-      : 'target:bg-primary-soft',
+  class: entry.username === props.viewerName ? 'bg-primary-soft' : 'target:bg-primary-soft',
 });
 const valueOf = (entry: LeaderboardEntry, key: string) => {
   const value = entry[key as RankField];
