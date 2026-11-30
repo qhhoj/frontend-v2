@@ -4,7 +4,8 @@ import { computed, toRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import type { ContestPhase } from '@/api/types/contests';
-import PillTabs, { type PillTab } from '@/components/PillTabs.vue';
+import Tabs from '@/components/ui/Tabs.vue';
+import type { TabItem } from '@/components/ui/Tabs.vue';
 import {
   contestEditTarget,
   type ContestEditScreen,
@@ -15,9 +16,18 @@ import { useUnreadAnnouncementCount } from './announcement-seen';
 import { useContestQuery } from './contests.queries';
 import { useStreamedContest } from './live/use-streamed-contest';
 
-/** `current` names the tab to light up on a page that is not a tab's own route (a problem's best submissions lights `contest`). */
+/**
+ * `current` names the tab to light up on a page that is not a tab's own route (a problem's best submissions lights `contest`).
+ * `inHeader`: the strip sits in the page's `PageHeader #tabs` (underline look, extra tabs behind "⋯ Thêm"); otherwise it is
+ * the pill strip above a page that has not moved its tabs yet.
+ */
 const { t } = useI18n();
-const props = defineProps<{ contestKey: string; phase?: ContestPhase; current?: string }>();
+const props = defineProps<{
+  contestKey: string;
+  phase?: ContestPhase;
+  current?: string;
+  inHeader?: boolean;
+}>();
 interface ContestTab {
   name: string;
   labelKey: string;
@@ -66,20 +76,20 @@ const isStreaming = computed(
     !streamed.isPending.value &&
     streamed.contest.value?.key !== props.contestKey,
 );
-const tabs = computed<PillTab[]>(() => {
+const tabs = computed<TabItem[]>(() => {
   const own = visibleTabs.value.map((tab) => ({
     key: tab.name,
     label: t(tab.labelKey),
     to: { name: tab.name, params: { key: props.contestKey } },
     isCurrent: tab.name === props.current,
-    badge:
-      tab.name === 'contest-announcements' && unread.value > 0
-        ? {
-            text: String(unread.value),
-            tone: 'accent' as const,
-            srLabel: t('contests.announcements.unread', { count: unread.value }, unread.value),
-          }
-        : undefined,
+    ...(tab.name === 'contest-announcements' && unread.value > 0
+      ? {
+          count: String(unread.value),
+          countTone: 'accent' as const,
+          countLabel: t('contests.announcements.unread', { count: unread.value }, unread.value),
+          countTestid: 'tab-badge',
+        }
+      : {}),
   }));
   const balloons = {
     key: 'contest-balloons',
@@ -98,6 +108,11 @@ const tabs = computed<PillTab[]>(() => {
 </script>
 
 <template>
-  <PillTabs :tabs="tabs" :label="t('contests.tabs.label')" />
+  <Tabs
+    :items="tabs"
+    :label="t('contests.tabs.label')"
+    :variant="inHeader ? 'underline' : 'pill'"
+    :overflow="inHeader ? 'menu' : 'scroll'"
+  />
   <AnnouncementLiveRegion :contest-key="contestKey" :is-streaming="isStreaming" />
 </template>

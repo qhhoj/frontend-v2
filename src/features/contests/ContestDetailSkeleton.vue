@@ -2,46 +2,42 @@
 import Card from '@/components/ui/Card.vue';
 import { computed } from 'vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
+import SplitLayout from '@/components/ui/SplitLayout.vue';
 import { useSessionStore } from '@/stores/session.store';
 
 const session = useSessionStore();
-/** Signed-in viewers get the short-link button under the countdown. */
+/** Signed-in viewers get the short-link button beside the action. */
 const hasActionRow = computed(() => session.status === 'authenticated');
 </script>
 
 <template>
-  <SkeletonBlock data-skeleton-region="tabs" pill class="h-[52px] w-96 max-w-full" />
-  <Card
-    as="div"
-    data-skeleton-region="contest-header"
-    class="grid gap-5 p-5 md:grid-cols-[minmax(0,1fr)_minmax(260px,320px)] md:p-6"
-  >
-    <!-- Line boxes mirror ContestHeaderCard: the authors line shows from md up only. -->
-    <div class="flex flex-col gap-3">
-      <div class="flex flex-wrap items-center gap-1.5">
-        <SkeletonBlock pill class="h-7 w-48" />
-        <!-- The phone chips row wraps to a second line. -->
-        <SkeletonBlock pill class="h-6 w-28 sm:hidden" />
+  <!-- Line boxes mirror ContestHeaderCard: the header (title, chips, actions, tabs), then the time strip. -->
+  <div class="flex flex-col gap-6">
+    <div data-skeleton-region="contest-header">
+      <div class="page-title">
+        <SkeletonBlock text class="w-3/4" />
       </div>
-      <div>
-        <div class="page-title">
-          <SkeletonBlock text class="w-3/4" />
-        </div>
-        <p class="mt-1 hidden items-center gap-1.5 text-sm md:flex">
-          <SkeletonBlock class="size-6 shrink-0" />
-          <SkeletonBlock text class="w-48" />
-        </p>
+      <div class="mt-1 flex flex-wrap items-center gap-2">
+        <SkeletonBlock pill class="h-7 w-28" />
+        <SkeletonBlock pill class="h-6 w-16" />
+        <SkeletonBlock pill class="h-6 w-24" />
       </div>
-      <!-- The bar, its two end labels, then the length line. -->
-      <div class="flex flex-col gap-1.5">
-        <SkeletonBlock class="h-2 w-full" />
-        <p class="text-caption"><SkeletonBlock text class="w-full" /></p>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <SkeletonBlock pill class="h-(--qh-control) w-28" />
+        <SkeletonBlock v-if="hasActionRow" pill class="h-(--qh-control) w-(--qh-control)" />
       </div>
-      <p class="text-sm"><SkeletonBlock text class="w-80 max-w-full" /></p>
+      <div data-skeleton-region="tabs" class="mt-3 md:mt-4">
+        <SkeletonBlock pill class="h-11 w-96 max-w-full" />
+      </div>
     </div>
-    <div class="flex flex-col gap-4">
+    <Card
+      as="div"
+      padding="md"
+      data-skeleton-region="contest-time"
+      class="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-8"
+    >
       <div data-skeleton-region="countdown" class="flex items-center gap-3">
-        <!-- The stopwatch Bit box: 32 rows of 3 px on a phone; from md up a running contest's notice-size Bit and timer (98 px), an upcoming contest's 4 px Bit is 30 px taller. -->
+        <!-- The stopwatch Bit box: 32 rows of 3 px on a phone; from md up a running contest's notice-size Bit and timer (98 px). -->
         <SkeletonBlock round class="size-24 shrink-0 md:size-[98px]" />
         <div class="flex min-w-0 flex-1 flex-col">
           <p class="text-caption"><SkeletonBlock text class="w-20" /></p>
@@ -50,26 +46,24 @@ const hasActionRow = computed(() => session.status === 'authenticated');
           </p>
         </div>
       </div>
-      <!-- ContestActions, then the short-link row. -->
-      <SkeletonBlock pill class="h-(--qh-control) w-full" />
-      <SkeletonBlock v-if="hasActionRow" pill class="h-(--qh-control) w-full" />
-    </div>
-  </Card>
-  <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]">
-    <Card as="div" data-skeleton-region="problems" class="flex flex-col px-5">
-      <div v-for="row in 3" :key="row" class="py-3">
-        <SkeletonBlock text class="w-full" />
+      <!-- The bar, its two end labels, then the length line. -->
+      <div class="flex flex-col gap-1.5">
+        <SkeletonBlock class="h-2 w-full" />
+        <p class="text-caption"><SkeletonBlock text class="w-full" /></p>
+        <p class="text-sm"><SkeletonBlock text class="w-80 max-w-full" /></p>
       </div>
     </Card>
-    <aside class="flex flex-col gap-5">
-      <Card as="div" data-skeleton-region="rules" class="p-5">
-        <dl class="flex flex-col gap-2.5 text-sm">
-          <div v-for="row in 6" :key="row" class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3">
-            <dt><SkeletonBlock text class="w-20" /></dt>
-            <dd><SkeletonBlock text class="w-full" /></dd>
-          </div>
-        </dl>
+    <SplitLayout :aside-first-below-lg="false">
+      <Card as="div" data-skeleton-region="problems" class="flex flex-col px-5">
+        <div v-for="row in 3" :key="row" class="py-3">
+          <SkeletonBlock text class="w-full" />
+        </div>
       </Card>
-    </aside>
+      <template #aside>
+        <Card as="div" data-skeleton-region="rules" padding="md">
+          <SkeletonBlock text class="w-40" />
+        </Card>
+      </template>
+    </SplitLayout>
   </div>
 </template>

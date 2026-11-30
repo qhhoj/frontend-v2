@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
 import { ApiError } from '@/api/client';
 import QueryState from '@/components/QueryState.vue';
+import SplitLayout from '@/components/ui/SplitLayout.vue';
 import CommentsSection from '@/features/comments/CommentsSection.vue';
 import ShortLinkButton from '@/features/short-links/ShortLinkButton.vue';
 import { shortLinkPath } from '@/features/short-links/short-link-path';
@@ -19,7 +20,6 @@ import ContestJoinRulesCard from './ContestJoinRulesCard.vue';
 import ContestNotFound from './ContestNotFound.vue';
 import ContestProblemsTable from './ContestProblemsTable.vue';
 import ContestRulesCard from './ContestRulesCard.vue';
-import ContestTabs from './ContestTabs.vue';
 import { acceptanceOf } from './join-rules';
 import { useContestQuery } from './contests.queries';
 
@@ -66,25 +66,17 @@ onBeforeUnmount(() => clearTimeout(catchUpTimer));
     <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton><ContestDetailSkeleton /></template>
       <template v-if="contest">
-        <ContestTabs :contest-key="key" :phase="contest.phase" />
         <ContestHeaderCard :contest="contest" :run="run" @elapsed="onCountdownElapsed">
           <template #actions>
             <ContestActions :contest="contest" :current="current" />
             <ShortLinkButton compact :path="shortLinkPath({ kind: 'contest', key: contest.key })" />
           </template>
         </ContestHeaderCard>
-        <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]">
-          <div class="flex min-w-0 flex-col gap-6">
-            <ContestProblemsTable :contest="contest" />
-            <ContestIntroCard :contest="contest" />
-            <CommentsSection
-              v-if="!isUnderway"
-              type="contest"
-              :page-key="contest.key"
-              class="mt-2"
-            />
-          </div>
-          <aside :aria-label="$t('contests.detail.aside')" class="flex flex-col gap-6">
+        <SplitLayout :aside-label="$t('contests.detail.aside')" :aside-first-below-lg="false">
+          <ContestProblemsTable :contest="contest" />
+          <ContestIntroCard :contest="contest" />
+          <CommentsSection v-if="!isUnderway" type="contest" :page-key="contest.key" />
+          <template #aside>
             <ContestAnnouncementsRail v-if="isUnderway" :contest="contest" />
             <ContestJoinRulesCard
               :contest="contest"
@@ -92,8 +84,8 @@ onBeforeUnmount(() => clearTimeout(catchUpTimer));
             />
             <ContestRulesCard :contest="contest" />
             <ContestAnnouncementsRail v-if="!isUnderway" :contest="contest" />
-          </aside>
-        </div>
+          </template>
+        </SplitLayout>
       </template>
     </QueryState>
   </div>

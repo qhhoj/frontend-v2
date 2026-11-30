@@ -7,8 +7,12 @@ defineProps<{ contest: ContestDetail }>();
 </script>
 
 <template>
-  <Card v-if="contest.descriptionHtml" data-testid="contest-intro" class="p-5 md:p-6">
-    <h2 class="mb-2 section-title">{{ $t('contests.rules.intro') }}</h2>
+  <Card
+    v-if="contest.descriptionHtml"
+    data-testid="contest-intro"
+    padding="md"
+    :title="$t('contests.rules.intro')"
+  >
     <UserContent :html="contest.descriptionHtml" />
   </Card>
 </template>

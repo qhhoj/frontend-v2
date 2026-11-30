@@ -8,13 +8,11 @@ import ProblemPointsPicker from './ProblemPointsPicker.vue';
 import ProblemTypePicker from './ProblemTypePicker.vue';
 import type { ProblemFilters } from './use-problem-filters';
 
-/** The problem list's filters besides search and sort: inline on a wide screen, behind "Bộ lọc" on a phone. */
+/** The problem list's filters besides search, the solved choice and sort: the body of the "Bộ lọc" panel. */
 const props = defineProps<{
   filters: ProblemFilters;
   types: CatalogItem[];
   groups: CatalogItem[];
-  /** "Ẩn bài đã giải" means nothing without a signed-in viewer. */
-  signedIn: boolean;
 }>();
 const emit = defineEmits<{ update: [patch: Partial<ProblemFilters>] }>();
 
@@ -42,13 +40,6 @@ const groupOptions = computed(() => [
     :max="filters.pointsMax"
     @change="emit('update', $event)"
   />
-  <AppButton
-    v-if="signedIn"
-    :pressed="filters.hideSolved"
-    @click="emit('update', { hideSolved: !filters.hideSolved })"
-  >
-    {{ $t('problems.hideSolved') }}
-  </AppButton>
   <AppButton
     :pressed="filters.hasEditorial"
     @click="emit('update', { hasEditorial: !filters.hasEditorial })"
