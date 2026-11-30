@@ -91,7 +91,7 @@ async function submit() {
 </script>
 
 <template>
-  <AuthLayout v-if="phase === 'sent'" :title="$t('auth.inbox.title')" centered brand>
+  <AuthLayout v-if="phase === 'sent'" :title="$t('auth.inbox.title')" centered>
     <template #badge>
       <InlineBit kind="envelope" class="self-center" />
     </template>
@@ -115,7 +115,6 @@ async function submit() {
     :lead="$t('auth.mailUnavailable.lead')"
     lead-role="alert"
     centered
-    brand
   >
     <template #badge>
       <InlineBit kind="sweat" class="self-center" />
@@ -166,6 +165,7 @@ async function submit() {
           :errors="fieldErrors"
         />
       </div>
+      <AuthError :text="summary" />
       <div>
         <Checkbox
           v-model="acceptedRules"
@@ -179,7 +179,6 @@ async function submit() {
           {{ $t('auth.rulesRequired') }}
         </p>
       </div>
-      <AuthError :text="summary" />
       <AuthSubmit :pending="pending">{{ $t('auth.submitRegister') }}</AuthSubmit>
       <p class="text-center text-sm text-muted-foreground">
         {{ $t('auth.haveAccountPrompt') }}
