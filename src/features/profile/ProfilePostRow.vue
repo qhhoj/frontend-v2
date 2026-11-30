@@ -13,7 +13,7 @@ const locale = useLocaleStore();
 
 <template>
   <Card as="article" class="flex flex-col gap-2 p-4 sm:p-5">
-    <h2 class="font-display text-base font-bold">
+    <h2 class="text-base font-semibold tracking-tight">
       <RouterLink
         :to="{ name: 'post', params: { id: post.id } }"
         class="text-foreground hover:text-primary-text hover:underline"

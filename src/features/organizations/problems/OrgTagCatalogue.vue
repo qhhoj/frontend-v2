@@ -71,7 +71,7 @@ function confirmDelete() {
     class="flex flex-col gap-3 p-5"
   >
     <header class="flex items-center justify-between gap-2">
-      <h2 id="org-tags-title" class="font-display text-base font-bold">
+      <h2 id="org-tags-title" class="text-base font-semibold tracking-tight">
         {{ $t('orgProblems.tags.title') }}
       </h2>
       <span class="text-sm text-muted-foreground">{{
@@ -81,7 +81,11 @@ function confirmDelete() {
     <QueryState :loading="isLoading" :error="error" @retry="$emit('retry')">
       <template #skeleton>
         <ul data-skeleton-region="org-tag-list" class="flex flex-col gap-1">
-          <li v-for="index in 3" :key="index" class="flex min-h-11 items-center gap-2">
+          <li
+            v-for="index in 3"
+            :key="index"
+            class="flex min-h-10 touch:min-h-11 items-center gap-2"
+          >
             <SkeletonBlock pill class="h-6 w-28" />
           </li>
         </ul>

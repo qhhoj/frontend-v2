@@ -6,7 +6,7 @@ defineProps<{ title: string; description: string }>();
 <template>
   <section class="grid gap-4 py-6 first:pt-0 last:pb-0 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8">
     <div>
-      <h3 class="font-display text-base font-bold">{{ title }}</h3>
+      <h3 class="text-base font-semibold tracking-tight">{{ title }}</h3>
       <p class="mt-1 text-sm text-muted-foreground">{{ description }}</p>
     </div>
     <div class="flex min-w-0 flex-col gap-4"><slot /></div>

@@ -100,7 +100,7 @@ async function insertCanned(filled: string, title: string) {
           :rows="isFolded ? 1 : 4"
           :placeholder="isFolded ? $t('ticket.replyFolded') : $t('ticket.replyPlaceholder')"
           class="rounded-cell border border-input bg-card px-3.5 py-2.5 text-base font-normal text-foreground placeholder:text-muted-foreground"
-          :class="isFolded ? 'min-h-11 resize-none' : 'min-h-28'"
+          :class="isFolded ? 'min-h-(--qh-control) resize-none' : 'min-h-28'"
         />
       </label>
       <p v-if="failureKey" role="alert" class="text-meta text-destructive">

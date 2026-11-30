@@ -30,7 +30,8 @@ const assignedLink = computed(() => ({
 }));
 const STRIP =
   'flex min-h-[68px] flex-wrap items-center gap-3 rounded-row bg-muted px-4 py-3 text-sm';
-const LINK = 'inline-flex min-h-11 items-center font-semibold text-primary-text hover:underline';
+const LINK =
+  'inline-flex min-h-10 touch:min-h-11 items-center font-semibold text-primary-text hover:underline';
 </script>
 
 <template>
@@ -56,7 +57,9 @@ const LINK = 'inline-flex min-h-11 items-center font-semibold text-primary-text 
         }}
       </RouterLink>
     </template>
-    <span v-else class="min-h-11 content-center">{{ $t('ticketAlerts.clear') }}</span>
+    <span v-else class="min-h-10 touch:min-h-11 content-center">{{
+      $t('ticketAlerts.clear')
+    }}</span>
   </section>
   <div
     v-else-if="isHandler && query.isLoading.value"
@@ -65,6 +68,8 @@ const LINK = 'inline-flex min-h-11 items-center font-semibold text-primary-text 
     :class="STRIP"
   >
     <SkeletonBlock class="size-12" />
-    <span class="inline-flex min-h-11 items-center"><SkeletonBlock text class="w-56" /></span>
+    <span class="inline-flex min-h-10 touch:min-h-11 items-center"
+      ><SkeletonBlock text class="w-56"
+    /></span>
   </div>
 </template>

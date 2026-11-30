@@ -35,7 +35,7 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
       :to="{ name: 'post', params: { id: post.id } }"
       tabindex="-1"
       aria-hidden="true"
-      class="flex h-36 shrink-0 items-center justify-center overflow-hidden bg-primary-soft"
+      class="flex h-36 shrink-0 items-center justify-center overflow-hidden bg-muted"
     >
       <img v-if="image" :src="image" alt="" loading="lazy" class="size-full object-cover" />
       <BitLoop v-else kind="writing" class="[--bit-px:5px]" />

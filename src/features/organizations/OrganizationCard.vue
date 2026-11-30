@@ -50,18 +50,18 @@ const actionTone = computed(() =>
     <div class="flex min-w-0 items-center gap-3">
       <OrganizationLogo :organization="organization" />
       <div class="min-w-0 flex-1">
-        <h3 class="truncate font-bold">
+        <h3 class="truncate font-semibold">
           <RouterLink :to="organizationRoute" class="hover:underline">
             {{ organization.name }}
           </RouterLink>
         </h3>
-        <span class="font-mono text-caption leading-4 text-muted-foreground">{{
+        <span class="text-caption leading-4 text-muted-foreground">{{
           organization.shortName
         }}</span>
       </div>
       <span
         :aria-label="$t('orgs.rankBadge', { rank })"
-        class="shrink-0 font-display font-bold text-muted-foreground"
+        class="shrink-0 font-semibold text-muted-foreground"
         :class="medalClass(rank)"
       >
         #{{ rank }}
@@ -70,11 +70,11 @@ const actionTone = computed(() =>
     <dl class="grid grid-cols-2 gap-2 tabular-nums">
       <div class="flex flex-col gap-0.5">
         <dt class="text-caption leading-4 text-muted-foreground">{{ $t('orgs.membersLabel') }}</dt>
-        <dd class="font-bold">{{ memberCount }}</dd>
+        <dd class="font-semibold">{{ memberCount }}</dd>
       </div>
       <div class="flex flex-col gap-0.5">
         <dt class="text-caption leading-4 text-muted-foreground">{{ $t('orgs.ppLabel') }}</dt>
-        <dd class="font-bold text-positive">{{ performancePoints }}</dd>
+        <dd class="font-semibold text-positive">{{ performancePoints }}</dd>
       </div>
     </dl>
     <div

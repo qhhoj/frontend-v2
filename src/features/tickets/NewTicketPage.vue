@@ -120,7 +120,7 @@ const trimmedCode = computed(() => draft.problemCode.trim());
       </GlassCard>
 
       <GlassCard as="aside" class="h-fit p-6">
-        <h2 class="font-display text-base font-bold">{{ $t('tickets.new.before') }}</h2>
+        <h2 class="text-base font-semibold tracking-tight">{{ $t('tickets.new.before') }}</h2>
         <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
           <li>
             <RouterLink

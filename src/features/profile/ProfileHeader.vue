@@ -111,7 +111,7 @@ const joinedLine = computed(() =>
       <!-- Without a rating the box leads with the problems solved, a number a new student can raise every day. -->
       <template v-if="user.rating === null">
         <p class="text-sm text-muted-foreground">{{ $t('profile.solvedLead') }}</p>
-        <p data-testid="rating-figure" class="font-display text-stat leading-10 font-semibold">
+        <p data-testid="rating-figure" class="text-stat leading-10 font-semibold">
           {{ formatNumber(user.problemCount, locale.locale) }}
         </p>
       </template>
@@ -120,7 +120,7 @@ const joinedLine = computed(() =>
         <p
           data-testid="rating-figure"
           :class="tierClass"
-          class="font-display text-stat leading-10 font-semibold"
+          class="text-stat leading-10 font-semibold"
         >
           {{ user.rating }}
         </p>

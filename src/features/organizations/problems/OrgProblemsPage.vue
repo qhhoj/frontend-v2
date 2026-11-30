@@ -9,6 +9,7 @@ import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import Chip from '@/components/ui/Chip.vue';
 import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
 import { useFocusFallback } from '@/lib/use-focus-fallback';
 import { ORG_BITS } from '../org-bits';
@@ -104,11 +105,9 @@ function saveTags(tagIds: string[]) {
   />
   <section v-else-if="organization" data-testid="org-problems-tab" class="flex flex-col gap-5">
     <SettingsNotice v-if="!isAdmin" tone="info" :bit="ORG_BITS.memberReadOnly">
-      <span
-        class="mr-2 rounded-pill bg-primary-soft px-2 py-0.5 text-sm font-semibold"
-        data-testid="read-only-badge"
-        >{{ $t('orgProblems.readOnlyBadge') }}</span
-      >
+      <Chip tone="info" class="mr-2" data-testid="read-only-badge">{{
+        $t('orgProblems.readOnlyBadge')
+      }}</Chip>
       {{ $t('orgProblems.memberReadOnly') }}
     </SettingsNotice>
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)] lg:items-start">
@@ -174,7 +173,7 @@ function saveTags(tagIds: string[]) {
             <button
               v-if="filters.archived === 'false'"
               type="button"
-              class="ml-1 inline-flex min-h-11 items-center font-semibold text-primary-text underline"
+              class="ml-1 inline-flex min-h-10 touch:min-h-11 items-center font-semibold text-primary-text underline"
               @click="applyFilters({ archived: 'true' })"
             >
               {{ $t('orgProblems.showArchived') }}

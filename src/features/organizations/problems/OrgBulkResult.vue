@@ -21,7 +21,7 @@ const isFull = computed(() => isFullSuccess(props.result));
     class="glass flex flex-col gap-3 rounded-card p-5"
   >
     <div class="flex items-start justify-between gap-3">
-      <h2 id="org-bulk-result-title" class="font-display text-base font-bold">
+      <h2 id="org-bulk-result-title" class="text-base font-semibold tracking-tight">
         {{
           $t(
             'orgProblems.bulk.resultTitle',

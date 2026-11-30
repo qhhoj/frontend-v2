@@ -25,7 +25,7 @@ const isEmpty = computed(() => query.isSuccess.value && posts.value.length === 0
 
 <template>
   <Card v-if="!isEmpty || props.keepsEmpty" padding="md" class="flex flex-col gap-3">
-    <h2 class="font-display text-base font-bold text-primary-text">{{ $t('orgs.posts') }}</h2>
+    <h2 class="text-base font-semibold tracking-tight">{{ $t('orgs.posts') }}</h2>
     <QueryState
       :loading="query.isPending.value"
       :error="query.error.value"

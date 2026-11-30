@@ -35,6 +35,11 @@ const TAB_COUNT = 5;
     </div>
   </Card>
   <div data-skeleton-region="tabs" class="flex gap-2 overflow-hidden">
-    <SkeletonBlock v-for="index in TAB_COUNT" :key="index" class="min-h-11 w-28 shrink-0" pill />
+    <SkeletonBlock
+      v-for="index in TAB_COUNT"
+      :key="index"
+      class="min-h-(--qh-control) w-28 shrink-0"
+      pill
+    />
   </div>
 </template>
