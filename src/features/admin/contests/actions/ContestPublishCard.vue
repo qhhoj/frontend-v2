@@ -113,7 +113,7 @@ const summaryText = computed(() =>
       {{ $t('admin.contestPublish.notEnded') }}
     </p>
     <template v-else>
-      <label class="flex min-h-11 items-center gap-3 font-semibold">
+      <label class="flex min-h-(--qh-control) items-center gap-3 font-semibold">
         <input v-model="withEditorials" type="checkbox" class="size-4 accent-primary" />
         {{ $t('admin.contestPublish.withEditorials') }}
       </label>

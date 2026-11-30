@@ -61,13 +61,13 @@ const buttonKey = computed(() =>
         <component :is="ICONS[kind]" class="size-[18px]" :stroke-width="1.75" />
       </span>
       <div class="min-w-0">
-        <h2 class="font-display text-base font-semibold">{{ title }}</h2>
+        <h2 class="text-base font-semibold">{{ title }}</h2>
         <p class="text-sm text-muted-foreground">{{ lead }}</p>
       </div>
     </header>
     <div
       v-if="keepsFile || upload.url.value"
-      class="flex min-h-11 flex-wrap items-center gap-2 rounded-cell border border-border px-3 py-2 text-sm"
+      class="flex min-h-(--qh-control) flex-wrap items-center gap-2 rounded-cell border border-border px-3 py-2 text-sm"
     >
       <template v-if="shownUrl">
         <span class="min-w-0 flex-1 truncate font-mono" :title="shownUrl">{{ fileName }}</span>

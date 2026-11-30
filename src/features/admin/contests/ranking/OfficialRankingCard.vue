@@ -82,12 +82,12 @@ const submitUrl = () => upload.run({ url: urlText.value.trim() });
       <div class="flex flex-col gap-5">
         <fieldset class="flex flex-wrap gap-4">
           <legend class="sr-only">{{ $t('admin.contests.ranking.official.sourceLegend') }}</legend>
-          <label class="flex min-h-11 items-center gap-2"
+          <label class="flex min-h-(--qh-control) items-center gap-2"
             ><input v-model="mode" type="radio" value="csv" :name="sourceName" />{{
               $t('admin.contests.ranking.official.modeCsv')
             }}</label
           >
-          <label class="flex min-h-11 items-center gap-2"
+          <label class="flex min-h-(--qh-control) items-center gap-2"
             ><input v-model="mode" type="radio" value="url" :name="sourceName" />{{
               $t('admin.contests.ranking.official.modeUrl')
             }}</label

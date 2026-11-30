@@ -84,7 +84,7 @@ const emptyTitle = computed(() =>
       <span class="font-mono">{{ row.problemCode }}</span>
     </template>
     <template #cell-language="{ row }">
-      <span class="font-mono">{{ row.language }}</span>
+      <span>{{ row.language }}</span>
     </template>
     <template #cell-longest="{ row }">{{ count(row.longestFragment) }}</template>
     <template #cell-overlap="{ row }">{{ count(row.totalOverlap) }}</template>

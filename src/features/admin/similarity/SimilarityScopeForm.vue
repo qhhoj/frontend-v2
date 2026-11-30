@@ -43,11 +43,11 @@ const submitView = () => {
         <legend class="mb-2 text-sm font-semibold">
           {{ $t('admin.similarity.scope.kindLegend') }}
         </legend>
-        <label class="inline-flex min-h-11 items-center gap-2">
+        <label class="inline-flex min-h-(--qh-control) items-center gap-2">
           <input v-model="kind" type="radio" value="problem" />
           {{ $t('admin.similarity.scope.problem') }}
         </label>
-        <label class="inline-flex min-h-11 items-center gap-2">
+        <label class="inline-flex min-h-(--qh-control) items-center gap-2">
           <input v-model="kind" type="radio" value="contest" />
           {{ $t('admin.similarity.scope.contest') }}
         </label>

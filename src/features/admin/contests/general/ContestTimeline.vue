@@ -62,7 +62,7 @@ const percent = (fraction: number) => `${(fraction * 100).toFixed(2)}%`;
         <span class="text-muted-foreground">{{
           $t(`admin.contests.general.timeline.${point.key}`)
         }}</span>
-        <span class="font-mono tabular-nums">{{ shortTime(point.at) }}</span>
+        <span class="tabular-nums">{{ shortTime(point.at) }}</span>
       </li>
     </ol>
   </div>

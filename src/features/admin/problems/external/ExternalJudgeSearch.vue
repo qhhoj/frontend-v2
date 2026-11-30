@@ -54,7 +54,7 @@ const search = useAdminMutation({
         <li v-for="item in items" :key="`${item.oj}/${item.problemId}`">
           <button
             type="button"
-            class="flex min-h-11 w-full flex-wrap items-baseline gap-x-3 rounded-row border border-border px-3 py-2 text-left hover:bg-accent"
+            class="flex min-h-10 touch:min-h-11 w-full flex-wrap items-baseline gap-x-3 rounded-row border border-border px-3 py-2 text-left hover:bg-accent"
             @click="emit('pick', item)"
           >
             <span class="font-mono text-sm">{{ item.oj }} · {{ item.problemId }}</span>

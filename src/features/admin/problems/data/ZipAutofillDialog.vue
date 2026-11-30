@@ -78,7 +78,7 @@ const CELL = 'border-b border-border px-2 py-1.5';
         <label
           v-for="option in ['append', 'replace'] as const"
           :key="option"
-          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-input px-4 text-sm font-semibold has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+          class="inline-flex min-h-(--qh-control) cursor-pointer items-center gap-2 rounded-control border border-input px-4 text-sm font-semibold has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
         >
           <input v-model="mode" type="radio" :value="option" class="sr-only" />
           {{ $t(`admin.problems.data.autofill.modes.${option}`, { count: cases.length }) }}

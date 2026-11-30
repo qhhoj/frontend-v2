@@ -60,9 +60,7 @@ const LINK =
         <span class="text-caption leading-4 text-muted-foreground">{{
           $t(`admin.contests.general.rail.${stat.key}`)
         }}</span>
-        <span class="font-display text-section leading-7 font-semibold tabular-nums">{{
-          stat.value
-        }}</span>
+        <span class="text-section leading-7 font-semibold tabular-nums">{{ stat.value }}</span>
         <span v-if="stat.note" class="text-caption leading-4 text-muted-foreground">
           {{ $t(`admin.contests.general.rail.${stat.note.key}`, { count: stat.note.count }) }}
         </span>

@@ -9,6 +9,8 @@ import AdminLeaveGuard from '../../ui/form/AdminLeaveGuard.vue';
 import AdminSaveBar from '../../ui/form/AdminSaveBar.vue';
 import MarkdownField from '../../ui/MarkdownField.vue';
 import { needsPermissionText } from '../../ui/permission-text';
+import SegmentedControl from '@/components/ui/SegmentedControl.vue';
+import type { SegmentOption } from '@/components/ui/SegmentedControl.vue';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import { failureReasonOf } from '../failure-reason';
 import { IMAGE_ACCEPT, IMAGE_MAX_BYTES } from '../limits';
@@ -78,45 +80,33 @@ const otherUnsavedText = computed(() => {
   );
   return others.join(' · ') || undefined;
 });
-const SEGMENT =
-  'inline-flex min-h-8 items-center gap-1.5 rounded-pill px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground touch:min-h-10 aria-checked:bg-primary-soft aria-checked:text-primary-soft-foreground';
+const slotOptions = computed<SegmentOption[]>(() =>
+  STATEMENT_SLOTS.map((item) => ({
+    value: item,
+    label: t(`admin.problems.statements.slots.${item}`),
+    testid: `statement-slot-${item}`,
+    badge:
+      item !== 'original' && !drafts.value[item].exists
+        ? t('admin.problems.statements.missing')
+        : undefined,
+    dot:
+      changesBySlot.value[item] > 0
+        ? { label: t('admin.problems.statements.unsaved'), tone: 'accent' as const }
+        : undefined,
+  })),
+);
 </script>
 
 <template>
   <form ref="root" class="flex flex-col gap-4" novalidate @submit.prevent="save">
     <div :class="[CARD, 'flex flex-col gap-4 p-4 sm:p-5']">
-      <div
-        role="radiogroup"
-        :aria-label="$t('admin.problems.statements.slotsLabel')"
-        class="flex max-w-full flex-wrap gap-1 self-start rounded-pill border border-border bg-muted p-1"
-      >
-        <button
-          v-for="item in STATEMENT_SLOTS"
-          :key="item"
-          type="button"
-          role="radio"
-          :data-slot="item"
-          :aria-checked="slot === item"
-          :class="SEGMENT"
-          @click="slot = item"
-        >
-          {{ $t(`admin.problems.statements.slots.${item}`) }}
-          <span
-            v-if="item !== 'original' && !drafts[item].exists"
-            class="text-caption leading-4 font-normal"
-          >
-            ({{ $t('admin.problems.statements.missing') }})
-          </span>
-          <span
-            v-if="changesBySlot[item] > 0"
-            data-unsaved
-            class="inline-flex items-center gap-1 text-caption leading-4 font-normal"
-          >
-            <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-primary" />
-            {{ $t('admin.problems.statements.unsaved') }}
-          </span>
-        </button>
-      </div>
+      <SegmentedControl
+        size="sm"
+        :label="$t('admin.problems.statements.slotsLabel')"
+        :options="slotOptions"
+        :model-value="slot"
+        @update:model-value="(value) => (slot = value as typeof slot)"
+      />
       <AdminField
         v-if="slot !== 'original'"
         v-slot="{ id, describedBy, invalid }"

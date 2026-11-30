@@ -45,7 +45,7 @@ const detailTo = (run: SimilarityRun) => ({
 
 <template>
   <section class="flex flex-col gap-3">
-    <h2 class="font-display text-base font-semibold">
+    <h2 class="text-base font-semibold">
       {{
         'problem' in scope
           ? $t('admin.similarity.runs.ofProblem', { code: scope.problem })

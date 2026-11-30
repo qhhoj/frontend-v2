@@ -17,7 +17,7 @@ const { can } = usePermissions();
   >
     <AdminBit placement="security" />
     <div class="min-w-[min(100%,16rem)] flex-1">
-      <h2 class="font-bold">{{ $t('admin.externalJudge.notConnected.title') }}</h2>
+      <h2 class="font-semibold">{{ $t('admin.externalJudge.notConnected.title') }}</h2>
       <p class="text-sm text-muted-foreground">
         {{
           can('judge.change_settings')

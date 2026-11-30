@@ -29,7 +29,7 @@ const ROW_KEYS = [
 <template>
   <div class="flex flex-col gap-5">
     <section :class="[CARD, 'flex flex-col gap-4 p-5']" aria-labelledby="rejudge-summary-title">
-      <h2 id="rejudge-summary-title" class="font-display text-base font-semibold">
+      <h2 id="rejudge-summary-title" class="text-base font-semibold">
         {{ $t('admin.rejudge.summary.title') }}
       </h2>
       <dl class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
@@ -42,7 +42,7 @@ const ROW_KEYS = [
     </section>
 
     <section v-if="outcome" class="flex flex-col gap-3" aria-labelledby="rejudge-outcome-title">
-      <h2 id="rejudge-outcome-title" class="font-display text-base font-bold">
+      <h2 id="rejudge-outcome-title" class="text-base font-semibold">
         {{ $t('admin.rejudge.summary.lastResult') }}
       </h2>
       <AdminStatus :kind="outcome.kind" :text="outcome.text" :data-placement="outcome.kind" />

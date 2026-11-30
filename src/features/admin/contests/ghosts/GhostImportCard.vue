@@ -188,7 +188,7 @@ function startReplace() {
       <a
         :href="csvUrl"
         download
-        class="inline-flex min-h-11 items-center font-semibold text-primary-text underline"
+        class="inline-flex min-h-(--qh-control) items-center font-semibold text-primary-text underline"
         >{{ $t('admin.ghosts.import.download') }}</a
       >
       <template #error>

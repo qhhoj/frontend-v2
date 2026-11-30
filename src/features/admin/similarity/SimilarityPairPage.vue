@@ -73,7 +73,7 @@ function selectFragment(index: number) {
         <template #actions>
           <RouterLink
             :to="{ name: 'admin-similarityPairs', params: { runId: detail.runId } }"
-            class="inline-flex min-h-11 items-center font-semibold underline"
+            class="inline-flex min-h-(--qh-control) items-center font-semibold underline"
           >
             {{ $t('admin.similarity.pair.backToList') }}
           </RouterLink>
@@ -90,7 +90,7 @@ function selectFragment(index: number) {
         </div>
         <div>
           <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.language') }}</dt>
-          <dd class="font-mono font-semibold">{{ detail.language }}</dd>
+          <dd class="font-semibold">{{ detail.language }}</dd>
         </div>
         <div>
           <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.longest') }}</dt>

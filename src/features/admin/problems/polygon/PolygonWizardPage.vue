@@ -125,7 +125,7 @@ const LEAD_KEYS = {
       data-testid="polygon-all-syncs"
       @toggle="onHistoryToggle"
     >
-      <summary class="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+      <summary class="flex min-h-(--qh-control) cursor-pointer items-center gap-2 font-semibold">
         <ChevronRight
           aria-hidden="true"
           class="size-4 text-muted-foreground transition-transform group-open:rotate-90"

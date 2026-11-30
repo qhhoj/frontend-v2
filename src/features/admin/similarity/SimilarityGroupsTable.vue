@@ -41,7 +41,7 @@ const columns = computed<AdminColumn[]>(() => [
       <span class="font-mono font-semibold">{{ row.problemCode }}</span>
     </template>
     <template #cell-language="{ row }"
-      ><span class="font-mono">{{ row.language }}</span></template
+      ><span>{{ row.language }}</span></template
     >
     <template #cell-pairs="{ row }">{{ pairsOf(row) }}</template>
     <template #cell-submissions="{ row }">{{ count(row.submissionCount) }}</template>

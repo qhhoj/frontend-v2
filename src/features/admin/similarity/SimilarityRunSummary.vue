@@ -101,7 +101,7 @@ const instantOrNotYet = (instant: string | null) =>
       <RouterLink
         v-if="pairs !== null"
         :to="{ name: 'admin-similarityPairs', params: { runId: run.id } }"
-        class="inline-flex min-h-11 items-center font-semibold underline"
+        class="inline-flex min-h-(--qh-control) items-center font-semibold underline"
       >
         {{ $t('admin.similarity.summary.viewPairs', { count: count(pairs) }) }}
       </RouterLink>

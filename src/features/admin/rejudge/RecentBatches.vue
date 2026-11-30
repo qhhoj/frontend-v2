@@ -36,7 +36,7 @@ function filterText(entry: SubmissionBatchLog): string {
 
 <template>
   <section class="flex flex-col gap-3" aria-labelledby="recent-batches">
-    <h2 id="recent-batches" class="font-display text-base font-semibold">
+    <h2 id="recent-batches" class="text-base font-semibold">
       {{ $t('admin.rejudge.history.title') }}
     </h2>
     <AdminDataTable
