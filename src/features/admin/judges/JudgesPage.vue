@@ -6,8 +6,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import type { Judge } from '@/api/types/judges-admin';
 import AdminBit from '../shell/AdminBit.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
-import { failureTextOf } from '../ui/admin-errors';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { buttonClass } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import JudgeActionDialogs from './JudgeActionDialogs.vue';
@@ -88,11 +87,7 @@ onBeforeRouteLeave(() => {
         </div>
       </template>
       <JudgeStats v-model:status="listFilter.status" :stats="stats" />
-      <AdminStatus
-        v-if="writes.patch.failure.value"
-        kind="refused"
-        :text="failureTextOf(writes.patch.failure.value)"
-      />
+      <AdminRefusal :failure="writes.patch.failure.value" />
       <JudgesTable
         v-model:search="listFilter.search"
         :judges="shown"

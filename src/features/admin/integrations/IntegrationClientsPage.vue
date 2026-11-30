@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { openWhileSet } from '@/lib/open-while-set';
 import { onBeforeRouteLeave, useRoute } from 'vue-router';
 import { revokeIntegrationClient } from '@/api/integration-clients.api';
 import type { CreatedIntegrationClient, IntegrationClient } from '@/api/types/integration-clients';
@@ -9,11 +10,10 @@ import { useSessionStore } from '@/stores/session.store';
 import AdminBit from '../shell/AdminBit.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import AdminDrawer from '../ui/AdminDrawer.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import RevealKeyDialog from '../ui/RevealKeyDialog.vue';
-import { failureTextOf } from '../ui/admin-errors';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import IntegrationClientForm from './IntegrationClientForm.vue';
 import IntegrationClientsTable from './IntegrationClientsTable.vue';
@@ -47,12 +47,7 @@ const revoke = useAdminMutation<IntegrationClient, void>({
     pending.value = null;
   },
 });
-const isConfirmOpen = computed({
-  get: () => pending.value !== null,
-  set: (isOpen: boolean) => {
-    if (!isOpen) pending.value = null;
-  },
-});
+const isConfirmOpen = openWhileSet(pending);
 function askToRevoke(client: IntegrationClient) {
   revoke.reset();
   pending.value = client;
@@ -134,11 +129,7 @@ function onDrawerHidden() {
       @confirm="confirmRevoke"
     >
       <template #error>
-        <AdminStatus
-          v-if="revoke.failure.value"
-          kind="refused"
-          :text="failureTextOf(revoke.failure.value)"
-        />
+        <AdminRefusal :failure="revoke.failure.value" />
       </template>
     </ConfirmDialog>
     <RevealKeyDialog

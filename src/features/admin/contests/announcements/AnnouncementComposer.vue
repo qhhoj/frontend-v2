@@ -3,10 +3,9 @@ import { toRef } from 'vue';
 import type { Announcement } from '@/api/types/contest-editing';
 import AdminBit from '../../shell/AdminBit.vue';
 import AdminField from '../../ui/AdminField.vue';
-import AdminStatus from '../../ui/AdminStatus.vue';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { CARD, INPUT, buttonClass } from '../../ui/controls';
 import { translate } from '@/i18n';
-import { failureTextOf } from '../../ui/admin-errors';
 import AnnouncementPreview from './AnnouncementPreview.vue';
 import { COMPOSE_HEADING_ID } from './composer-heading';
 import { useAnnouncementComposer } from './use-announcement-composer';
@@ -86,11 +85,7 @@ const { title, description, post, errors, submit } = useAnnouncementComposer(
       >
         {{ $t('admin.contests.announcements.post') }}
       </button>
-      <AdminStatus
-        v-if="post.failure.value"
-        kind="refused"
-        :text="failureTextOf(post.failure.value)"
-      />
+      <AdminRefusal :failure="post.failure.value" />
     </div>
   </form>
 </template>

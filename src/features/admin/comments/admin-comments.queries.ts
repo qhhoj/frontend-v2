@@ -1,20 +1,17 @@
 import { useQuery } from '@tanstack/vue-query';
-import { computed, toValue } from 'vue';
+import { useViewerKeyed } from '@/features/contests/use-viewer-keyed';
+import { toValue } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
 import { fetchAdminComments, setCommentsHidden } from '@/api/comments.api';
 import type { AdminCommentQuery } from '@/api/comments.api';
-import { useViewerId } from '@/stores/use-viewer-id';
 import { useAdminMutation } from '../ui/use-admin-mutation';
-import { keepPreviousForSameViewer } from '@/features/contests/keep-previous-for-viewer';
 
 const COMMENTS_KEY = ['admin', 'comments'] as const;
 
 export const useAdminCommentsQuery = (query: MaybeRefOrGetter<AdminCommentQuery>) => {
-  const viewer = useViewerId();
   return useQuery({
-    queryKey: computed(() => [...COMMENTS_KEY, toValue(query), viewer.value]),
+    ...useViewerKeyed(() => [...COMMENTS_KEY, toValue(query)]),
     queryFn: () => fetchAdminComments(toValue(query)),
-    placeholderData: computed(() => keepPreviousForSameViewer(3, viewer.value)),
   });
 };
 

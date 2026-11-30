@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
+import { useViewerKeyed } from '@/features/contests/use-viewer-keyed';
 import { computed, toValue } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
 import {
@@ -8,9 +9,7 @@ import {
   settleManyCommentReports,
 } from '@/api/comments.api';
 import type { CommentReportOutcome, CommentReportQueue } from '@/api/types/comments';
-import { useViewerId } from '@/stores/use-viewer-id';
 import { useAdminMutation } from '../ui/use-admin-mutation';
-import { keepPreviousForSameViewer } from '@/features/contests/keep-previous-for-viewer';
 
 const REPORTS_KEY = ['admin', 'comment-reports'] as const;
 
@@ -20,12 +19,10 @@ export const useCommentReportsQuery = (
   isEnabled: MaybeRefOrGetter<boolean> = true,
   status: MaybeRefOrGetter<CommentReportQueue> = 'open',
 ) => {
-  const viewer = useViewerId();
   return useQuery({
-    queryKey: computed(() => [...REPORTS_KEY, toValue(status), toValue(page), viewer.value]),
+    ...useViewerKeyed(() => [...REPORTS_KEY, toValue(status), toValue(page)]),
     queryFn: () => fetchCommentReports(toValue(page), toValue(status)),
     enabled: computed(() => toValue(isEnabled)),
-    placeholderData: computed(() => keepPreviousForSameViewer(4, viewer.value)),
   });
 };
 

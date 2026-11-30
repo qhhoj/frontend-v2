@@ -15,9 +15,8 @@ import { formatInZone } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AdminChip from '../../ui/AdminChip.vue';
-import AdminStatus from '../../ui/AdminStatus.vue';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import AdminUserLabel from '../../ui/AdminUserLabel.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { buttonClass } from '../../ui/controls';
 import AdminDataTable from '../../ui/table/AdminDataTable.vue';
 import AdminFilterBar from '../../ui/table/AdminFilterBar.vue';
@@ -188,7 +187,7 @@ const showUser = (username: string) => change({ user: username, search: '', kind
       :results="resultRows"
       reason-prefix="admin.contests.bulk.reasons"
     />
-    <AdminStatus v-if="directFailure" kind="refused" :text="failureTextOf(directFailure)" />
+    <AdminRefusal :failure="directFailure" />
     <AdminDataTable
       v-model:selected="selected"
       :pager="

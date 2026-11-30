@@ -7,8 +7,7 @@ import { formatNumber } from '@/lib/format';
 import { formatMebibytes } from '@/lib/quota';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminField from '../../ui/AdminField.vue';
-import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { INPUT } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import {
@@ -130,11 +129,7 @@ function submit() {
       </span>
     </label>
     <template #error>
-      <AdminStatus
-        v-if="save.failure.value"
-        kind="refused"
-        :text="failureTextOf(save.failure.value)"
-      />
+      <AdminRefusal :failure="save.failure.value" />
     </template>
   </ConfirmDialog>
 </template>
