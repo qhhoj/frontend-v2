@@ -3,6 +3,7 @@ import { computed, ref, toRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
 import QueryState from '@/components/QueryState.vue';
+import SplitLayout from '@/components/ui/SplitLayout.vue';
 import ContestProblemSwitcher from '@/features/contests/ContestProblemSwitcher.vue';
 import { useProblemRail } from '@/features/contests/use-problem-rail';
 import NotFoundPage from '@/features/not-found/NotFoundPage.vue';
@@ -11,6 +12,7 @@ import { translate } from '@/i18n';
 import { usePageTitle } from '@/router/page-title';
 import { useLocaleStore } from '@/stores/locale.store';
 import ProblemContent from './ProblemContent.vue';
+import ProblemHeaderSkeleton from './ProblemHeaderSkeleton.vue';
 import ProblemRailSkeleton from './ProblemRailSkeleton.vue';
 import StatementSkeleton from './StatementSkeleton.vue';
 import { PROBLEM_LAYOUT } from './problem-layout';
@@ -92,9 +94,7 @@ watch(
     v-else
     :class="[
       'page-column',
-      contest && railEntries
-        ? 'lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start'
-        : '[--page-width:80rem]',
+      contest && railEntries ? 'lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start' : '',
     ]"
   >
     <ContestProblemSwitcher
@@ -104,12 +104,19 @@ watch(
       :entries="railEntries"
       :carries-contest="isReadOnlyContest"
     />
-    <div class="flex min-w-0 flex-col gap-5">
+    <div class="flex min-w-0 flex-col gap-6">
       <QueryState :loading="isPending" :error="error" @retry="refetch()">
         <template #skeleton>
-          <div :class="layout.grid">
-            <StatementSkeleton header :strip-class="layout.strip" :class="layout.left" />
-            <ProblemRailSkeleton data-testid="problem-rail" :class="layout.rail" />
+          <div class="flex flex-col gap-6">
+            <ProblemHeaderSkeleton />
+            <SplitLayout v-if="!contest || !railEntries" :aside-first-below-lg="false">
+              <StatementSkeleton />
+              <template #aside><ProblemRailSkeleton data-testid="problem-rail" /></template>
+            </SplitLayout>
+            <div v-else :class="layout.grid">
+              <StatementSkeleton />
+              <ProblemRailSkeleton data-testid="problem-rail" />
+            </div>
           </div>
         </template>
         <ProblemContent

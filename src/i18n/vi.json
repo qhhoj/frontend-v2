@@ -2833,7 +2833,8 @@
     "mismatch": "{count} máy khác phiên bản",
     "extension": "Đuôi file",
     "perJudge": "Phiên bản trên từng máy chấm",
-    "notInstalled": "chưa cài"
+    "notInstalled": "chưa cài",
+    "judges": "Máy chấm"
   },
   "postEditor": {
     "staff": "Tùy chọn của ban quản trị",

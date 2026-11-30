@@ -22,7 +22,7 @@ import {
 } from './test-overview';
 
 /**
- * The result summary above the source, below `xl` only (from `xl` the full table stands beside the source instead): one
+ * The result summary above the full table, below `xl` only (from `xl` the table alone has room to stand first): one
  * numbered tile per test, grouped by subtask, and the tests that lost points opened with their judge text. A tile opens or
  * closes its test inside this card, so the reader never jumps past the code; the full table (`#cases`) keeps times and memory.
  */

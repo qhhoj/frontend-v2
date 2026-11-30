@@ -2833,7 +2833,8 @@
     "mismatch": "{count} on another version",
     "extension": "File extension",
     "perJudge": "Version on each judge",
-    "notInstalled": "not installed"
+    "notInstalled": "not installed",
+    "judges": "Judges"
   },
   "postEditor": {
     "staff": "Staff options",

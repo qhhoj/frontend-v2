@@ -23,7 +23,7 @@ const props = defineProps<{
   problemSource: ProblemPickerSource;
   showUser: boolean;
   showStatusGroups: boolean;
-  /** The language choice, shown here only on a phone (the chip row holds it from sm). */
+  /** The language choice. */
   languages: Language[];
 }>();
 const emit = defineEmits<{ update: [patch: Partial<SubmissionFilters>]; reset: [] }>();
@@ -51,7 +51,8 @@ const resultLabel = (code: SubmissionResult) => `${code} ${translate(`verdicts.$
   <Card
     as="section"
     :aria-label="$t('submissions.quick.advanced')"
-    class="grid gap-x-6 gap-y-4 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]"
+    padding="md"
+    class="grid gap-x-6 gap-y-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]"
   >
     <div class="flex items-center justify-between md:col-span-2">
       <h2 class="text-title leading-5.5 font-semibold">{{ $t('submissions.quick.advanced') }}</h2>
@@ -96,7 +97,7 @@ const resultLabel = (code: SubmissionResult) => `${code} ${translate(`verdicts.$
       </fieldset>
     </div>
     <LanguageFilterSelect
-      class="w-fit sm:hidden"
+      class="w-fit"
       :filters="filters"
       :languages="languages"
       @update="emit('update', $event)"

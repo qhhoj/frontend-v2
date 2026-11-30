@@ -4,31 +4,20 @@ import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import type { ContestDetail } from '@/api/types/contests';
 import type { ProblemDetail } from '@/api/types/problems';
-import Card from '@/components/ui/Card.vue';
+import SplitLayout from '@/components/ui/SplitLayout.vue';
 import Tabs from '@/components/ui/Tabs.vue';
-import UserName from '@/components/UserName.vue';
-import CommentsSection from '@/features/comments/CommentsSection.vue';
 import ProblemArchivedNotice from '@/features/organizations/problems/ProblemArchivedNotice.vue';
 import { useMediaQuery } from '@/lib/use-media-query';
 import { useSessionStore } from '@/stores/session.store';
-import EditorialTab from './EditorialTab.vue';
-import NoStatement from './NoStatement.vue';
-import PdfStatement from './PdfStatement.vue';
-import ProblemFactsCard from './ProblemFactsCard.vue';
 import ProblemHeader from './ProblemHeader.vue';
-import ProblemLimitStrip from './ProblemLimitStrip.vue';
-import ProblemLinksCard from './ProblemLinksCard.vue';
-import ProblemMySubmissions from './ProblemMySubmissions.vue';
-import ProblemSubmitCard from './ProblemSubmitCard.vue';
-import StatementBody from './StatementBody.vue';
-import StatementNote from './StatementNote.vue';
+import ProblemMain from './ProblemMain.vue';
+import ProblemRail from './ProblemRail.vue';
 import SubmitDock from './SubmitDock.vue';
-import { hasNoStatement } from './statement-presence';
+import { problemPanelId } from './problem-layout';
 import type { PROBLEM_LAYOUT } from './problem-layout';
 import { useScoreScale } from './use-contest-problem';
 import { useSubmitForm } from './use-submit-form';
 
-const DEFAULT_TAB = 'statement';
 /**
  * A loaded problem: header with tabs, the panels, the rail and the submit dock. The page keys it by code, so another problem
  * never inherits the typed code, pick or file.
@@ -71,106 +60,75 @@ const scoreScale = useScoreScale(() => props.problem, scaleContest);
 const hasEditorial = computed(() => props.tabs.some((candidate) => candidate.id === 'editorial'));
 const { t } = useI18n();
 const tabItems = computed(() =>
-  props.tabs.map(({ id, labelKey }) => ({ key: id, label: t(labelKey), panelId: panelIdOf(id) })),
+  props.tabs.map(({ id, labelKey }) => ({
+    key: id,
+    label: t(labelKey),
+    panelId: problemPanelId(id),
+  })),
 );
-function panelIdOf(tabId: string) {
-  return `problem-panel-${tabId}`;
-}
 </script>
 
 <template>
   <ProblemArchivedNotice :code="problem.code" :organization-ids="problem.organizations" />
-  <div :class="layout.grid">
-    <!-- The statement tab's card carries the problem header; on the editorial tab the card is header and tabs only. -->
-    <Card as="div" data-testid="statement-card" :class="['min-w-0 p-6 sm:p-8', layout.left]">
-      <ProblemHeader :problem="problem" :section="tab === 'editorial' ? 'editorial' : 'statement'">
-        <template #strip>
-          <ProblemLimitStrip
-            :problem="problem"
-            :is-signed-in="isSignedIn"
-            :has-editorial="hasEditorial"
-            :contest="contest"
-            :class="layout.strip"
-          />
-        </template>
-        <Tabs
-          v-if="tabs.length > 1"
-          v-model="tab"
-          :items="tabItems"
-          :label="$t('problem.tabsLabel')"
-          overflow="scroll"
-        />
-      </ProblemHeader>
-      <div
-        :id="panelIdOf(DEFAULT_TAB)"
-        :role="tabs.length > 1 ? 'tabpanel' : undefined"
-        :aria-labelledby="tabs.length > 1 ? `${panelIdOf(DEFAULT_TAB)}-tab` : undefined"
-        :hidden="tab !== DEFAULT_TAB"
-        :tabindex="tab === DEFAULT_TAB ? 0 : undefined"
-      >
-        <template v-if="tab === DEFAULT_TAB">
-          <StatementNote v-if="!problem.translated && !problem.pdfStatementUrl" class="mt-4" />
-          <PdfStatement
-            v-if="problem.pdfStatementUrl"
-            :problem="problem"
-            :url="problem.pdfStatementUrl"
-            :untranslated="!problem.translated"
-            class="mt-4 mb-6 last:mb-0"
-          />
-          <NoStatement
-            v-if="hasNoStatement(problem)"
-            :code="problem.code"
-            :can-edit="problem.canEdit"
-            class="mt-4"
-          />
-          <StatementBody v-else :html="problem.descriptionHtml" class="mt-4" />
-          <p v-if="problem.authors.length" class="mt-6 text-sm text-muted-foreground">
-            {{ $t('problem.authors') }}
-            <template v-for="(author, index) in problem.authors" :key="author.id"
-              ><template v-if="index">, </template
-              ><UserName :username="author.username" :rating="author.rating"
-            /></template>
-          </p>
-        </template>
-      </div>
-    </Card>
-    <aside
-      data-testid="problem-rail"
-      :aria-label="$t('problem.rail.railLabel')"
-      :class="['-m-1 flex min-w-0 flex-col gap-3.5 p-1', layout.rail]"
-    >
-      <ProblemSubmitCard v-if="!usesSheet" v-model:open="submitOpen" :is-signed-in="isSignedIn" />
-      <ProblemFactsCard
+  <ProblemHeader
+    :problem="problem"
+    :is-signed-in="isSignedIn"
+    :contest="contest"
+    :section="tab === 'editorial' ? 'editorial' : 'statement'"
+  >
+    <Tabs
+      v-if="tabs.length > 1"
+      v-model="tab"
+      :items="tabItems"
+      :label="$t('problem.tabsLabel')"
+      variant="underline"
+      overflow="menu"
+    />
+  </ProblemHeader>
+  <SplitLayout
+    v-if="!contest"
+    :aside-label="$t('problem.rail.railLabel')"
+    :aside-first-below-lg="false"
+  >
+    <ProblemMain
+      :problem="problem"
+      :tab="tab"
+      :tab-count="tabs.length"
+      :has-editorial="hasEditorial"
+      @gone="$emit('gone')"
+    />
+    <template #aside>
+      <ProblemRail
+        v-model:open="submitOpen"
         :problem="problem"
         :is-signed-in="isSignedIn"
-        :contest="contest"
-        :narrow="layout.facts"
+        :uses-sheet="usesSheet"
+        :has-editorial="hasEditorial"
+        :scale="scoreScale"
       />
-      <ProblemMySubmissions v-if="isSignedIn" :code="problem.code" :scale="scoreScale" />
-      <ProblemLinksCard :problem="problem" :has-editorial="hasEditorial" :show-pdf="!usesSheet" />
-    </aside>
-    <div :class="['min-w-0', layout.left]">
-      <CommentsSection
-        v-if="tab === DEFAULT_TAB"
-        type="problem"
-        :page-key="problem.code"
-        :contest-key="problem.contest?.contestKey ?? null"
-        placeholder-key="comments.composer.problemPlaceholder"
-        fold-when-empty
-        class="mt-3"
+    </template>
+  </SplitLayout>
+  <!-- Inside a contest the contest's rail is already on the left: the two columns wait for `xl`. -->
+  <div v-else :class="layout.grid">
+    <div class="flex min-w-0 flex-col gap-6">
+      <ProblemMain
+        :problem="problem"
+        :tab="tab"
+        :tab-count="tabs.length"
+        :has-editorial="hasEditorial"
+        @gone="$emit('gone')"
       />
-      <div
-        v-if="hasEditorial"
-        :id="panelIdOf('editorial')"
-        role="tabpanel"
-        :aria-labelledby="`${panelIdOf('editorial')}-tab`"
-        :hidden="tab !== 'editorial'"
-        :tabindex="tab === 'editorial' ? 0 : undefined"
-      >
-        <!-- Mounted only while selected, so the editorial request is lazy. -->
-        <EditorialTab v-if="tab === 'editorial'" :code="problem.code" @gone="$emit('gone')" />
-      </div>
     </div>
+    <aside :aria-label="$t('problem.rail.railLabel')" class="flex min-w-0 flex-col gap-6">
+      <ProblemRail
+        v-model:open="submitOpen"
+        :problem="problem"
+        :is-signed-in="isSignedIn"
+        :uses-sheet="usesSheet"
+        :has-editorial="hasEditorial"
+        :scale="scoreScale"
+      />
+    </aside>
   </div>
   <!-- Keyed by code: another problem never inherits the typed code, pick or file. -->
   <SubmitDock
