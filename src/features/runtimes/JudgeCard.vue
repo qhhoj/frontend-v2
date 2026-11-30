@@ -21,7 +21,7 @@ const uptime = computed(() =>
     class="flex flex-col gap-3"
   >
     <header class="flex items-center justify-between gap-2">
-      <h3 class="font-display text-subtitle leading-7 font-bold">{{ judge.name }}</h3>
+      <h3 class="text-subtitle leading-7 font-semibold tracking-tight">{{ judge.name }}</h3>
       <span
         class="flex items-center gap-1.5 text-sm"
         :class="{ 'text-muted-foreground': !judge.online }"
@@ -50,13 +50,15 @@ const uptime = computed(() =>
       <dl class="flex flex-col gap-1 text-sm">
         <div class="flex justify-between gap-3">
           <dt class="text-muted-foreground">{{ $t('runtimes.ping') }}</dt>
-          <dd class="font-mono font-bold">
+          <dd class="font-mono font-semibold">
             {{ judge.pingMs === null ? '—' : `${judge.pingMs} ms` }}
           </dd>
         </div>
         <div v-if="uptime" class="flex justify-between gap-3">
           <dt class="text-muted-foreground">{{ $t('runtimes.uptime') }}</dt>
-          <dd class="font-bold">{{ $t(`runtimes.uptimeUnit.${uptime.unit}`, uptime.count) }}</dd>
+          <dd class="font-semibold">
+            {{ $t(`runtimes.uptimeUnit.${uptime.unit}`, uptime.count) }}
+          </dd>
         </div>
       </dl>
     </template>

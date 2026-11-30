@@ -80,7 +80,7 @@ async function submit() {
         </div>
         <a
           :href="props.enrollment.otpauthUrl"
-          class="inline-flex min-h-11 items-center font-semibold text-primary-text max-md:hidden"
+          class="inline-flex min-h-10 touch:min-h-11 items-center font-semibold text-primary-text max-md:hidden"
           >{{ $t('settings.totp.openApp') }}</a
         >
       </div>

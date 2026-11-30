@@ -52,7 +52,7 @@ const items = computed<MenuEntry[]>(() => [
     v-else-if="isSessionPending"
     pill
     data-testid="account-placeholder"
-    class="h-11 w-36"
+    class="h-(--qh-control) w-36"
   />
   <div v-else class="flex items-center gap-2">
     <AppButton :to="{ name: 'login', query: { redirect: route.fullPath } }">

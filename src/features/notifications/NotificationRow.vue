@@ -33,13 +33,13 @@ const hasChips = computed(() => !props.isStale);
   >
     <span
       aria-hidden="true"
-      class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-primary-soft text-primary-soft-foreground"
+      class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-muted text-muted-foreground"
     >
       <component :is="icon" class="size-5" />
     </span>
     <button
       type="button"
-      class="flex min-h-11 min-w-0 flex-1 flex-col gap-1 rounded-row px-1 text-left hover:bg-accent"
+      class="flex min-h-10 touch:min-h-11 min-w-0 flex-1 flex-col gap-1 rounded-row px-1 text-left hover:bg-accent"
       @click="emit('open', item)"
     >
       <span class="flex flex-wrap items-center gap-2">

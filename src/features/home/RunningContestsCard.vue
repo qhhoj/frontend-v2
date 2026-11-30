@@ -41,7 +41,7 @@ const timeLeftOf = (contest: ContestListItem) =>
         kind="contest"
         class="-my-1.5 [--bit-px:2px]"
       />
-      <Chip size="md" class="font-mono tabular-nums">{{ contests.length }}</Chip>
+      <Chip size="md" class="tabular-nums">{{ contests.length }}</Chip>
       <SeeAllLink :to="{ name: 'contests' }">{{ $t('home.anon.allContests') }}</SeeAllLink>
     </template>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
@@ -54,10 +54,10 @@ const timeLeftOf = (contest: ContestListItem) =>
             class="flex flex-col gap-2.5 rounded-card border border-border p-4"
           >
             <SkeletonBlock pill class="h-7 w-24" />
-            <p class="font-display text-subtitle leading-7 font-semibold">
+            <p class="text-subtitle leading-7 font-semibold tracking-tight">
               <SkeletonBlock text class="w-3/4" />
             </p>
-            <p class="font-mono text-meta"><SkeletonBlock text class="w-1/2" /></p>
+            <p class="text-meta"><SkeletonBlock text class="w-1/2" /></p>
             <SkeletonBlock pill class="h-2 w-full" />
             <p class="text-sm font-semibold"><SkeletonBlock text class="w-1/3" /></p>
             <SkeletonBlock pill class="h-(--qh-control) w-32" />
@@ -74,14 +74,14 @@ const timeLeftOf = (contest: ContestListItem) =>
             <PhasePill phase="running" />
             <ContestChips :contest="contest" />
           </div>
-          <h3 class="font-display text-subtitle leading-7 font-semibold">
+          <h3 class="text-subtitle leading-7 font-semibold tracking-tight">
             <RouterLink
               :to="{ name: 'contest', params: { key: contest.key } }"
               class="hover:text-primary-text"
               >{{ contest.name }}</RouterLink
             >
           </h3>
-          <p class="font-mono text-meta text-muted-foreground">
+          <p class="text-meta text-muted-foreground">
             {{
               $t('home.anon.contestants', {
                 key: contest.key,

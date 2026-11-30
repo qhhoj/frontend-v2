@@ -35,8 +35,7 @@ const detailId = computed(() => `language-${props.language.key}`);
       <span class="min-w-32 flex-1">
         <b>{{ language.name }}</b>
         <span class="block text-caption leading-4 text-muted-foreground"
-          >{{ compiler ?? $t('runtimes.noJudge') }}
-          <span v-if="common" class="font-mono">{{ common }}</span></span
+          >{{ compiler ?? $t('runtimes.noJudge') }} <span v-if="common">{{ common }}</span></span
         >
       </span>
       <Chip v-if="odd.size" tone="tag-4">{{ $t('runtimes.mismatch', { count: odd.size }) }}</Chip>

@@ -29,7 +29,8 @@ const LANGUAGES: ReadonlyArray<{ value: Locale; label: string }> = [
   { value: 'vi', label: 'Tiếng Việt' },
   { value: 'en', label: 'English' },
 ];
-const ROW = 'flex min-h-11 items-center gap-3 rounded-pill px-3 font-semibold hover:bg-accent';
+const ROW =
+  'flex min-h-10 touch:min-h-11 items-center gap-3 rounded-row px-3 font-semibold hover:bg-accent';
 const HEADING = 'mb-2 text-sm font-semibold text-muted-foreground';
 
 const session = useSessionStore();

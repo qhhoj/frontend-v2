@@ -24,7 +24,7 @@ const ROW = 'grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-2';
   >
     <div class="text-center text-meta"><SkeletonBlock text class="w-32" /></div>
     <div :class="ROW">
-      <SkeletonBlock v-for="placeholder in 2" :key="placeholder" pill class="h-11" />
+      <SkeletonBlock v-for="placeholder in 2" :key="placeholder" pill class="h-(--qh-control)" />
     </div>
   </div>
   <div v-else-if="providers?.length" data-testid="social-buttons" class="flex flex-col gap-4">

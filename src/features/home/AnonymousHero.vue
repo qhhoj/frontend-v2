@@ -44,12 +44,12 @@ const formatCount = (value: number) => formatNumber(value, locale.locale);
         <AppButton to="/login" class="max-sm:hidden">{{ $t('home.anon.signIn') }}</AppButton>
         <RouterLink
           to="/login"
-          class="inline-flex min-h-11 items-center px-3 font-semibold text-primary-text hover:underline sm:hidden"
+          class="inline-flex min-h-10 touch:min-h-11 items-center px-3 font-semibold text-primary-text hover:underline sm:hidden"
           >{{ $t('home.anon.signIn') }}</RouterLink
         >
         <RouterLink
           to="/problems"
-          class="inline-flex min-h-11 items-center px-3 font-semibold text-primary-text hover:underline"
+          class="inline-flex min-h-10 touch:min-h-11 items-center px-3 font-semibold text-primary-text hover:underline"
           >{{ $t('home.anon.problems') }}</RouterLink
         >
       </div>
