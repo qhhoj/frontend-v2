@@ -2160,7 +2160,6 @@
       "messages": "Messages",
       "updated": "Updated"
     },
-    "footer": "{total} tickets · 50 per page",
     "pager": "Ticket pages",
     "staffFilters": "Staff: also filter by creator and assignee (several usernames, comma-separated).",
     "creator": "Creator",
@@ -2202,7 +2201,15 @@
       "failedTitle": "The ticket was not sent",
       "rateLimitedWait": "Too many attempts. Try again in {seconds} seconds."
     },
-    "title": "Support tickets"
+    "title": "Support tickets",
+    "searchLabel": "Search tickets by title or creator",
+    "count": "{total} tickets",
+    "chips": {
+      "creator": "Creator: {names}",
+      "assignee": "Assignee: {names}",
+      "awaiting": "Awaiting staff",
+      "aboutMine": "About my problems"
+    }
   },
   "ticket": {
     "title": "Ticket",
@@ -2249,7 +2256,8 @@
       "closed": "The ticket was closed",
       "reopened": "The ticket was reopened"
     },
-    "liveFooter": " · new messages appear live"
+    "liveFooter": " · new messages appear live",
+    "metaShort": "{date} · {count} messages"
   },
   "sourceDiff": {
     "compare": {

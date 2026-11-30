@@ -6,6 +6,7 @@ import { ApiError } from '@/api/client';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import SplitLayout from '@/components/ui/SplitLayout.vue';
 import { usePageTitle } from '@/router/page-title';
 import TicketHeader from './TicketHeader.vue';
 import TicketMessages from './TicketMessages.vue';
@@ -67,20 +68,23 @@ function takeSentFlag(current: Router): boolean {
           :body="$t('ticket.sentBody')"
         />
         <!-- Keyed by ticket: a jump between tickets remounts the panels, so drafts and PATCHes never cross over. -->
-        <div
-          :key="ticket.id"
-          class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]"
-        >
-          <div class="flex min-w-0 flex-col gap-5">
-            <TicketHeader :ticket="ticket" />
+        <div :key="ticket.id" class="flex flex-col gap-6">
+          <TicketHeader :ticket="ticket" />
+          <SplitLayout :aside-label="$t('ticket.status')">
             <TicketMessages :ticket="ticket" :is-live="isLive" />
-            <TicketReply :ticket-id="ticket.id" :canned-context="cannedContext" />
-          </div>
-          <div class="flex min-w-0 flex-col gap-5">
-            <TicketSidePanel :ticket="ticket" />
-            <TicketNotes v-if="ticket.notes !== null" :ticket="ticket" />
-            <TicketStaffActions v-if="ticket.can.markGood || ticket.can.assign" :ticket="ticket" />
-          </div>
+            <!-- The reply box stays in reach at the end of a long thread; it folds to one row until it takes focus. -->
+            <div class="sticky bottom-4 z-sticky rounded-card shadow-float">
+              <TicketReply :ticket-id="ticket.id" :canned-context="cannedContext" compact />
+            </div>
+            <template #aside>
+              <TicketSidePanel :ticket="ticket" />
+              <TicketNotes v-if="ticket.notes !== null" :ticket="ticket" />
+              <TicketStaffActions
+                v-if="ticket.can.markGood || ticket.can.assign"
+                :ticket="ticket"
+              />
+            </template>
+          </SplitLayout>
         </div>
       </template>
     </QueryState>

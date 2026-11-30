@@ -129,7 +129,7 @@ const fixedAuthor = computed(() =>
         @submit.prevent="publish"
         @keydown.enter="blockImplicitSubmit"
       >
-        <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
           <div class="flex min-w-0 flex-col gap-5">
             <FormField
               :label="$t('postEditor.fields.title')"
