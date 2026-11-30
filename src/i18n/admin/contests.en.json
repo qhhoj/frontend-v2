@@ -328,7 +328,11 @@
     "empty": "No problems yet. Add one in the box above.",
     "tools": "Add problems",
     "rejudgeLine": "Rejudge or rescore one problem:",
-    "rejudgeLink": "Actions tab."
+    "rejudgeLink": "Actions tab.",
+    "options": "Options",
+    "optionsFor": "Options for problem {code}",
+    "partialHint": "Score by the share of tests passed.",
+    "pretestHint": "Judge on pretests only while the contest runs."
   },
   "announcements": {
     "composeTitle": "Post an announcement",

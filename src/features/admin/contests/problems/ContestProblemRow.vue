@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { checked } from '../../ui/use-row-selection';
-import { ArrowDown, ArrowUp, X } from 'lucide-vue-next';
+import { ArrowDown, ArrowUp, SlidersHorizontal, X } from 'lucide-vue-next';
+import { ref } from 'vue';
+import Drawer from '@/components/ui/Drawer.vue';
+import Chip from '@/components/ui/Chip.vue';
+import IconButton from '@/components/ui/IconButton.vue';
 import { INPUT, iconButtonClass } from '../../ui/controls';
 import { numberBoxValue } from '../../ui/form/number-box';
 import type { ProblemRow } from './contest-problems';
 
 /**
- * One problem of the contest order: its label, points, flags, and with `showLimits` its output prefix and cap, with
- * select, move and remove. Below `md` the row turns into a card: every cell shows its own caption.
+ * One problem of the contest order: its label, points, flags, and its points and order, with
+ * select, move and remove. Partial scoring, pretest, output cut and submission cap are the row's options, in a drawer
+ * ("Tùy chọn") with a chip under the name for each one set. Below `md` the row turns into a card.
  */
 const row = defineModel<ProblemRow>({ required: true });
 const props = defineProps<{
@@ -16,7 +21,6 @@ const props = defineProps<{
   position: number;
   count: number;
   isSelected: boolean;
-  showLimits: boolean;
 }>();
 const emit = defineEmits<{
   move: [delta: -1 | 1];
@@ -31,6 +35,7 @@ function commitPosition(event: Event) {
   if (Number.isInteger(typed) && typed !== props.position) emit('moveTo', typed);
   input.value = String(props.position);
 }
+const isOptionsOpen = ref(false);
 const CELL = 'px-2 py-3 max-md:p-0';
 const CAPTION = 'block text-caption leading-4 text-muted-foreground md:hidden';
 const ICON_BUTTON = iconButtonClass('ghost', 'sm');
@@ -63,6 +68,27 @@ const ICON_BUTTON = iconButtonClass('ghost', 'sm');
           {{ row.code }}
         </div>
       </div>
+
+      <div
+        v-if="
+          row.partial || row.isPretested || row.outputPrefix !== null || row.maxSubmissions !== null
+        "
+        class="mt-1 flex flex-wrap gap-1"
+        data-testid="contest-problem-options-summary"
+      >
+        <Chip v-if="row.partial" size="sm">{{
+          $t('admin.contests.problems.columns.partial')
+        }}</Chip>
+        <Chip v-if="row.isPretested" size="sm">{{
+          $t('admin.contests.problems.columns.pretest')
+        }}</Chip>
+        <Chip v-if="row.outputPrefix !== null" size="sm">
+          {{ $t('admin.contests.problems.columns.prefix') }} {{ row.outputPrefix }}
+        </Chip>
+        <Chip v-if="row.maxSubmissions !== null" size="sm">
+          {{ $t('admin.contests.problems.columns.maxSubmissions') }} {{ row.maxSubmissions }}
+        </Chip>
+      </div>
       <p v-if="issue" class="text-sm text-destructive">{{ issue }}</p>
     </td>
     <td :class="CELL">
@@ -74,54 +100,6 @@ const ICON_BUTTON = iconButtonClass('ghost', 'sm');
         :aria-label="$t('admin.contests.problems.pointsFor', { code: row.code })"
         :class="INPUT"
         class="md:w-24 md:min-w-20"
-      />
-    </td>
-    <td :class="CELL">
-      <label class="flex min-h-11 items-center gap-2 md:block md:min-h-0">
-        <input
-          v-model="row.partial"
-          type="checkbox"
-          class="size-4 accent-primary"
-          :aria-label="$t('admin.contests.problems.partialFor', { code: row.code })"
-        />
-        <span class="text-sm md:hidden">{{ $t('admin.contests.problems.columns.partial') }}</span>
-      </label>
-    </td>
-    <td :class="CELL">
-      <label class="flex min-h-11 items-center gap-2 md:block md:min-h-0">
-        <input
-          v-model="row.isPretested"
-          type="checkbox"
-          class="size-4 accent-primary"
-          :aria-label="$t('admin.contests.problems.pretestFor', { code: row.code })"
-        />
-        <span class="text-sm md:hidden">{{ $t('admin.contests.problems.columns.pretest') }}</span>
-      </label>
-    </td>
-    <td v-if="showLimits" :class="CELL">
-      <span :class="CAPTION">{{ $t('admin.contests.problems.columns.prefix') }}</span>
-      <input
-        :value="row.outputPrefix ?? ''"
-        type="number"
-        min="0"
-        :placeholder="$t('admin.contests.problems.prefixDefault')"
-        :aria-label="$t('admin.contests.problems.prefixFor', { code: row.code })"
-        :class="INPUT"
-        class="md:w-28 md:min-w-24"
-        @input="row.outputPrefix = numberBoxValue($event)"
-      />
-    </td>
-    <td v-if="showLimits" :class="CELL">
-      <span :class="CAPTION">{{ $t('admin.contests.problems.columns.maxSubmissions') }}</span>
-      <input
-        :value="row.maxSubmissions ?? ''"
-        type="number"
-        min="1"
-        :placeholder="$t('admin.contests.problems.maxNone')"
-        :aria-label="$t('admin.contests.problems.maxFor', { code: row.code })"
-        :class="INPUT"
-        class="md:w-28 md:min-w-24"
-        @input="row.maxSubmissions = numberBoxValue($event)"
       />
     </td>
     <td :class="CELL" class="max-md:col-span-full">
@@ -155,6 +133,15 @@ const ICON_BUTTON = iconButtonClass('ghost', 'sm');
         >
           <ArrowDown aria-hidden="true" class="size-4" />
         </button>
+        <IconButton
+          size="sm"
+          :label="$t('admin.contests.problems.optionsFor', { code: row.code })"
+          :aria-expanded="isOptionsOpen"
+          data-testid="contest-problem-options"
+          @click="isOptionsOpen = true"
+        >
+          <SlidersHorizontal aria-hidden="true" />
+        </IconButton>
         <button
           type="button"
           :class="ICON_BUTTON"
@@ -164,6 +151,72 @@ const ICON_BUTTON = iconButtonClass('ghost', 'sm');
           <X aria-hidden="true" class="size-4" />
         </button>
       </div>
+      <Drawer
+        v-model:visible="isOptionsOpen"
+        size="sm"
+        :title="$t('admin.contests.problems.options')"
+        :subtitle="`${label} · ${row.name}`"
+      >
+        <div class="flex flex-col gap-5">
+          <label class="flex items-start gap-3 text-sm">
+            <input
+              v-model="row.partial"
+              type="checkbox"
+              class="mt-0.5 size-4 accent-primary"
+              :aria-label="$t('admin.contests.problems.partialFor', { code: row.code })"
+            />
+            <span class="flex flex-col">
+              <span class="font-semibold">{{ $t('admin.contests.problems.columns.partial') }}</span>
+              <span class="text-muted-foreground">{{
+                $t('admin.contests.problems.partialHint')
+              }}</span>
+            </span>
+          </label>
+          <label class="flex items-start gap-3 text-sm">
+            <input
+              v-model="row.isPretested"
+              type="checkbox"
+              class="mt-0.5 size-4 accent-primary"
+              :aria-label="$t('admin.contests.problems.pretestFor', { code: row.code })"
+            />
+            <span class="flex flex-col">
+              <span class="font-semibold">{{ $t('admin.contests.problems.columns.pretest') }}</span>
+              <span class="text-muted-foreground">{{
+                $t('admin.contests.problems.pretestHint')
+              }}</span>
+            </span>
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm">
+            <span class="font-semibold">{{ $t('admin.contests.problems.columns.prefix') }}</span>
+            <input
+              :value="row.outputPrefix ?? ''"
+              type="number"
+              min="0"
+              :placeholder="$t('admin.contests.problems.prefixDefault')"
+              :aria-label="$t('admin.contests.problems.prefixFor', { code: row.code })"
+              :class="INPUT"
+              @input="row.outputPrefix = numberBoxValue($event)"
+            />
+            <span class="text-caption text-muted-foreground">{{
+              $t('admin.contests.problems.prefixLine')
+            }}</span>
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm">
+            <span class="font-semibold">{{
+              $t('admin.contests.problems.columns.maxSubmissions')
+            }}</span>
+            <input
+              :value="row.maxSubmissions ?? ''"
+              type="number"
+              min="1"
+              :placeholder="$t('admin.contests.problems.maxNone')"
+              :aria-label="$t('admin.contests.problems.maxFor', { code: row.code })"
+              :class="INPUT"
+              @input="row.maxSubmissions = numberBoxValue($event)"
+            />
+          </label>
+        </div>
+      </Drawer>
     </td>
   </tr>
 </template>

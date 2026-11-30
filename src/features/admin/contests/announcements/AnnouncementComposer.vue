@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { toRef } from 'vue';
 import type { Announcement } from '@/api/types/contest-editing';
-import AdminBit from '../../shell/AdminBit.vue';
 import AdminField from '../../ui/AdminField.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import { CARD, INPUT, buttonClass } from '../../ui/controls';
+import { INPUT, buttonClass } from '../../ui/controls';
 import { translate } from '@/i18n';
 import { failureTextOf } from '../../ui/admin-errors';
 import AnnouncementPreview from './AnnouncementPreview.vue';
-import { COMPOSE_HEADING_ID } from './composer-heading';
 import { useAnnouncementComposer } from './use-announcement-composer';
 
 const props = defineProps<{ contestKey: string; isPushedLive: boolean }>();
@@ -23,17 +21,7 @@ const { title, description, post, errors, submit } = useAnnouncementComposer(
 </script>
 
 <template>
-  <form
-    :class="[CARD, 'flex flex-col gap-4 p-5 xl:sticky xl:top-16']"
-    novalidate
-    @submit.prevent="submit"
-  >
-    <header class="flex items-center gap-3">
-      <AdminBit placement="composing" />
-      <h2 :id="COMPOSE_HEADING_ID" tabindex="-1" class="m-0 text-base font-semibold">
-        {{ $t('admin.contests.announcements.composeTitle') }}
-      </h2>
-    </header>
+  <form class="flex flex-col gap-4" novalidate @submit.prevent="submit">
     <AdminField
       input-id="announcement-title"
       :label="$t('admin.contests.announcements.titleLabel')"

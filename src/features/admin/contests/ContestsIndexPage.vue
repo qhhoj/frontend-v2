@@ -1,31 +1,39 @@
 <script setup lang="ts">
 import { Plus } from 'lucide-vue-next';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
+import AppButton from '@/components/ui/AppButton.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
 import { usePermissions } from '@/stores/use-permissions';
 import { ADMIN_SCREENS } from '../admin-screens';
-import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import { buttonClass } from '../ui/controls';
+import { navCrumbsOf } from '../shell/admin-nav';
 import ContestList from './list/ContestList.vue';
 
 const { canAny } = usePermissions();
+const { t } = useI18n();
+const route = useRoute();
+const crumbs = computed(() => navCrumbsOf(route.path, t));
 </script>
 
 <template>
   <div class="flex flex-col gap-6">
-    <AdminPageHeader
+    <PageHeader
+      :crumbs="crumbs"
       :title="$t('admin.contests.index.title')"
       :lead="$t('admin.contests.index.lead')"
     >
       <template #actions>
-        <RouterLink
+        <AppButton
           v-if="canAny(ADMIN_SCREENS.contestNew.permission)"
+          tone="primary"
           :to="{ name: 'admin-contestNew' }"
-          :class="buttonClass('primary')"
         >
-          <Plus aria-hidden="true" class="size-4" :stroke-width="1.75" />
+          <template #icon><Plus aria-hidden="true" class="size-4" :stroke-width="1.75" /></template>
           {{ $t('admin.contests.index.create') }}
-        </RouterLink>
+        </AppButton>
       </template>
-    </AdminPageHeader>
+    </PageHeader>
     <ContestList />
   </div>
 </template>

@@ -13,11 +13,14 @@ import ContestSummaryRail from './ContestSummaryRail.vue';
 import { CONTEST_BASIC_FIELDS } from './contest-views';
 import { useContestForm } from './use-contest-form';
 
-/** The general tab: the form card, the summary (a strip above it, a rail from 1280 px), and the save bar with its leave guard. */
+/** The general tab: the form (basics, then the "Nâng cao" disclosure), the summary (a strip above it, a rail from 1280 px), and the save bar with its leave guard. */
 const props = defineProps<{ contest: EditableContest }>();
 const { form, seed, errors, dirtyCount, savedAt, pendingPatch, save, discard, mutation } =
   useContestForm(() => props.contest);
-const { view, errorViews, revealErrors } = useEditorView(() => errors.value, CONTEST_BASIC_FIELDS);
+const { view, errorViews, revealErrors, showView } = useEditorView(
+  () => errors.value,
+  CONTEST_BASIC_FIELDS,
+);
 /** One save for both views; a refusal in the view out of sight brings that view up. */
 async function submit() {
   await save();
@@ -37,13 +40,16 @@ const pageFailure = computed(() =>
 
 <template>
   <form class="flex flex-col gap-4" novalidate @submit.prevent="submit">
-    <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_15rem] xl:items-start">
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,var(--qa-form))_15rem] xl:items-start">
       <ContestSummaryRail
         :contest="contest"
         :has-sections="view === 'advanced'"
         class="xl:order-last"
       />
-      <fieldset :disabled="mutation.isPending.value" class="m-0 min-w-0 border-0 p-0">
+      <fieldset
+        :disabled="mutation.isPending.value"
+        class="m-0 max-w-(--qa-form) min-w-0 border-0 p-0"
+      >
         <ContestGeneralForm
           v-model="form"
           :errors="errors"
@@ -53,6 +59,7 @@ const pageFailure = computed(() =>
           :error-views="errorViews"
           :saved="seed"
           has-rail
+          @show-view="showView"
         />
         <p v-if="view === 'basic'" class="mt-3 text-sm" data-testid="contest-basic-problems">
           {{
