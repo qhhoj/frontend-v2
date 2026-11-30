@@ -21,7 +21,8 @@
     "summary": "{count} languages · {online} judges online",
     "summaryNoJudges": "{count} languages",
     "inProblemChip": "In new problems",
-    "versions": "Run by"
+    "versions": "Run by",
+    "language": "Language"
   },
   "empty": "No languages yet.",
   "form": {
@@ -82,5 +83,6 @@
     "add": "Create language"
   },
   "addOnly": "You can add new languages only; the list of existing languages is not available to you.",
-  "judgesUnavailable": "The judges could not be loaded, so judge coverage is not shown."
+  "judgesUnavailable": "The judges could not be loaded, so judge coverage is not shown.",
+  "count": "{count} language | {count} languages"
 }

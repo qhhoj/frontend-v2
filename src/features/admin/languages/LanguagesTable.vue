@@ -2,99 +2,84 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import LanguageIcon from '@/components/language/LanguageIcon.vue';
-import AdminChip from '../ui/AdminChip.vue';
-import AdminDataTable from '../ui/table/AdminDataTable.vue';
-import type { AdminColumn } from '../ui/table/table-columns';
+import Chip from '@/components/ui/Chip.vue';
+import DataTable from '@/components/ui/DataTable.vue';
+import type { DataTableColumn } from '@/components/ui/DataTableColumns';
 import { hasVersionDrift } from './languages';
 import type { LanguageRow } from './languages';
 
 /**
- * The languages list. With the judges loaded (`judgeTotal` not null) it adds the coverage column: "5 / 5" judges, a meter that
- * repeats that text, the online count, and the judges behind it. Below 768 px each language is a card.
+ * The languages list: key and name in one cell (the row opens its editor), the extension, and, with the judges loaded
+ * (`judgeTotal` not null), one count chip of the judges that run it (warning when one judge carries it, danger when none is
+ * online) with the judges behind it. Below 768 px each language is a card.
  */
 const props = defineProps<{ rows: LanguageRow[]; judgeTotal: number | null; canEdit: boolean }>();
 const { t } = useI18n();
 
-const columns = computed<AdminColumn[]>(() => [
-  { key: 'key', label: t('admin.languages.table.key'), priority: 'primary' },
-  { key: 'inProblem', label: t('admin.languages.table.inProblem'), priority: 'badge' },
-  { key: 'name', label: t('admin.languages.table.name') },
-  { key: 'extension', label: t('admin.languages.table.extension') },
+const columns = computed<DataTableColumn[]>(() => [
+  { key: 'key', label: t('admin.languages.table.language'), priority: 'primary' },
+  { key: 'extension', label: t('admin.languages.table.extension'), priority: 'secondary' },
   ...(props.judgeTotal === null
     ? []
     : ([
-        { key: 'coverage', label: t('admin.languages.table.coverage') },
+        { key: 'coverage', label: t('admin.languages.table.coverage'), priority: 'badge' },
         { key: 'versions', label: t('admin.languages.table.versions'), priority: 'meta' },
-      ] satisfies AdminColumn[])),
+      ] satisfies DataTableColumn[])),
 ]);
-const percentOf = (count: number) =>
-  props.judgeTotal ? Math.round((count / props.judgeTotal) * 100) : 0;
+const coverageTone = (row: LanguageRow) => {
+  if (!row.onlineJudges?.length) return 'danger';
+  return row.onlineJudges.length === 1 ? 'warning' : 'success';
+};
 </script>
 
 <template>
-  <AdminDataTable
+  <DataTable
+    density="compact"
+    :stack-below="768"
     :columns="columns"
     :rows="rows"
     :row-key="(row) => row.key"
     :row-label="(row) => row.name"
+    :row-to="
+      canEdit ? (row) => ({ name: 'admin-languageEdit', params: { key: row.key } }) : undefined
+    "
     :label="$t('admin.languages.table.caption')"
   >
     <template #cell-key="{ row }">
-      <RouterLink
-        v-if="canEdit"
-        :to="{ name: 'admin-languageEdit', params: { key: row.key } }"
-        class="font-mono font-semibold text-primary-text underline-offset-2 hover:underline"
-        >{{ row.key }}</RouterLink
-      >
-      <span v-else class="font-mono font-semibold">{{ row.key }}</span>
-    </template>
-    <template #cell-inProblem="{ row }">
-      <AdminChip v-if="row.includeInProblem" tone="accent">
-        {{ $t('admin.languages.table.inProblemChip') }}
-      </AdminChip>
-      <span v-else class="text-muted-foreground">—</span>
-    </template>
-    <template #cell-name="{ row }">
-      <span class="inline-flex flex-wrap items-center gap-1.5">
-        <!-- Icon and a name that may wrap: this column shares the row with the per-judge versions. -->
+      <span class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
         <LanguageIcon :language-key="row.key" />
-        {{ row.name }}
-        <AdminChip v-if="row.fileOnly">{{ $t('admin.languages.table.fileOnly') }}</AdminChip>
+        <span class="font-semibold">{{ row.name }}</span>
+        <span class="font-mono text-caption text-muted-foreground">{{ row.key }}</span>
+        <Chip v-if="row.includeInProblem" size="sm" tone="accent">
+          {{ $t('admin.languages.table.inProblemChip') }}
+        </Chip>
+        <Chip v-if="row.fileOnly" size="sm">{{ $t('admin.languages.table.fileOnly') }}</Chip>
       </span>
     </template>
     <template #cell-extension="{ row }">
       <span class="font-mono">.{{ row.extension }}</span>
     </template>
     <template #cell-coverage="{ row }">
-      <span class="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span class="font-mono whitespace-nowrap tabular-nums">{{
-          $t('admin.languages.table.judgesCount', {
-            count: row.judges?.length ?? 0,
-            total: judgeTotal,
-          })
-        }}</span>
-        <span aria-hidden="true" class="h-1.5 w-16 rounded-pill bg-muted">
-          <span
-            class="block h-full rounded-pill bg-primary"
-            :style="{ width: `${percentOf(row.judges?.length ?? 0)}%` }"
-          />
-        </span>
-        <span
-          class="whitespace-nowrap"
-          :class="
-            row.onlineJudges?.length ? 'text-muted-foreground' : 'font-semibold text-destructive'
-          "
-        >
+      <span class="inline-flex flex-wrap items-center gap-2">
+        <Chip :tone="coverageTone(row)" size="sm">
+          {{
+            $t('admin.languages.table.judgesCount', {
+              count: row.judges?.length ?? 0,
+              total: judgeTotal,
+            })
+          }}
+        </Chip>
+        <span class="text-caption whitespace-nowrap text-muted-foreground">
           {{ $t('admin.languages.table.onlineCount', { count: row.onlineJudges?.length ?? 0 }) }}
         </span>
-        <AdminChip v-if="hasVersionDrift(row)" tone="caution">
+        <Chip v-if="hasVersionDrift(row)" size="sm" tone="warning">
           {{ $t('admin.languages.table.versionDrift') }}
-        </AdminChip>
+        </Chip>
       </span>
     </template>
     <template #cell-versions="{ row }">
       <details v-if="row.versions?.length" class="py-1.5">
-        <summary class="w-fit cursor-pointer text-primary-text">
+        <summary class="w-fit cursor-pointer whitespace-nowrap text-primary-text">
           {{ $t('admin.languages.table.showJudges') }}
         </summary>
         <ul class="mt-1 font-mono text-caption leading-4">
@@ -112,5 +97,5 @@ const percentOf = (count: number) =>
     <template #footer>
       <slot name="footer" />
     </template>
-  </AdminDataTable>
+  </DataTable>
 </template>

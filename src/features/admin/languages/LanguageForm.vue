@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import type { LanguageAdmin } from '@/api/types/languages-admin';
-import AdminStatus from '../ui/AdminStatus.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import Card from '@/components/ui/Card.vue';
+import Disclosure from '@/components/ui/Disclosure.vue';
+import Notice from '@/components/ui/Notice.vue';
 import { failureTextOf } from '../ui/admin-errors';
-import { CARD, buttonClass } from '../ui/controls';
 import AdminLeaveGuard from '../ui/form/AdminLeaveGuard.vue';
 import AdminSaveBar from '../ui/form/AdminSaveBar.vue';
 import LanguageContentSection from './LanguageContentSection.vue';
@@ -18,16 +20,31 @@ const { form, mode, errors, changeCount, savedAt, isPending, failure, submit, di
 const pageFailure = computed(() =>
   failure.value && Object.keys(errors.value).length === 0 ? failureTextOf(failure.value) : null,
 );
+/** The optional text sits behind a disclosure; it opens by itself for a language that has some, or when a refusal names it. */
+const isContentOpen = ref(
+  Boolean(props.language?.template || props.language?.info || props.language?.description),
+);
+const hasContentError = computed(() =>
+  Boolean(errors.value.template || errors.value.info || errors.value.description),
+);
 </script>
 
 <template>
-  <form class="flex flex-col gap-5" @submit.prevent="submit">
-    <fieldset :disabled="isPending" :class="[CARD, 'm-0 flex min-w-0 flex-col p-0']">
+  <form class="flex max-w-(--qa-form) flex-col gap-6" @submit.prevent="submit">
+    <fieldset :disabled="isPending" class="m-0 flex min-w-0 flex-col gap-6 border-0 p-0">
       <LanguageIdentitySection v-model:form="form" :mode="mode" :errors="errors" />
       <LanguageEditorSection v-model:form="form" :errors="errors" />
-      <LanguageContentSection v-model:form="form" :errors="errors" />
+      <Card padding="md">
+        <Disclosure
+          :open="isContentOpen || hasContentError"
+          :label="$t('admin.languages.form.groups.content')"
+          @update:open="isContentOpen = $event"
+        >
+          <LanguageContentSection v-model:form="form" :errors="errors" />
+        </Disclosure>
+      </Card>
     </fieldset>
-    <AdminStatus v-if="pageFailure" kind="refused" :text="pageFailure" />
+    <Notice v-if="pageFailure" tone="danger" compact>{{ pageFailure }}</Notice>
     <AdminSaveBar
       data-testid="language-save-bar"
       :dirty-count="changeCount"
@@ -41,9 +58,9 @@ const pageFailure = computed(() =>
         <span class="text-muted-foreground">{{ $t('admin.languages.form.required') }}</span>
       </template>
       <template v-if="mode === 'create'" #actions>
-        <RouterLink :to="{ name: 'admin-languages' }" :class="buttonClass('ghost')">
-          {{ $t('common.cancel') }}
-        </RouterLink>
+        <AppButton tone="ghost" :to="{ name: 'admin-languages' }">{{
+          $t('common.cancel')
+        }}</AppButton>
       </template>
     </AdminSaveBar>
     <AdminLeaveGuard v-if="mode === 'edit'" :dirty-count="changeCount" />

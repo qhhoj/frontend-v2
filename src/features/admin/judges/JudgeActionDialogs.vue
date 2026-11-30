@@ -63,7 +63,8 @@ async function remove() {
   await nextTick();
   cache.remove(judgeName);
 }
-const searchBox = () => document.getElementById(JUDGE_SEARCH_ID);
+/** `JUDGE_SEARCH_ID` is the filter bar's wrapper; the search input is inside it. */
+const searchBox = () => document.getElementById(JUDGE_SEARCH_ID)?.querySelector('input') ?? null;
 const disconnectFailure = computed(() =>
   writes.disconnect.failure.value ? failureTextOf(writes.disconnect.failure.value) : null,
 );

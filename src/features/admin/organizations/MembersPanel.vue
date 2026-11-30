@@ -67,7 +67,6 @@ const roleText = computed(() => {
 });
 
 const isDialogOpen = ref(false);
-const sectionId = `org-members-${props.slug}`;
 const section = ref<HTMLElement | null>(null);
 /** The kicked member's row held the opener; the panel is the stable place left. */
 const focusPanel = () => section.value;
@@ -190,12 +189,9 @@ async function confirmKick() {
   <section
     ref="section"
     tabindex="-1"
-    :aria-labelledby="sectionId"
+    :aria-label="$t('admin.organizations.members.title')"
     class="flex min-w-0 flex-col gap-3 focus-visible:outline-none"
   >
-    <h3 :id="sectionId" class="text-base font-semibold">
-      {{ $t('admin.organizations.members.title') }}
-    </h3>
     <AdminFilterBar
       v-model:search="searchText"
       :search-label="$t('admin.organizations.members.search')"
