@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, ref, watch } from 'vue';
 import { readStorage, writeStorage } from '@/lib/storage';
-import { appearanceVariables, parseAppearance } from './appearance';
+import { parseAppearance } from './appearance';
 import type { Appearance } from './appearance';
 
 /** This browser's own choice. */
@@ -22,16 +22,8 @@ const rememberLook = (key: string, look: Appearance | null) =>
 /** `null` removes everything: the page is the site's own look. */
 function paint(look: Appearance | null) {
   const root = document.documentElement;
-  if (!look) {
-    delete root.dataset.accent;
-    root.style.removeProperty('--qh-glass-level');
-    root.style.removeProperty('--qh-blob-strength');
-    return;
-  }
-  const variables = appearanceVariables(look);
-  root.dataset.accent = variables.accent;
-  root.style.setProperty('--qh-glass-level', variables.glass);
-  root.style.setProperty('--qh-blob-strength', variables.blobStrength);
+  if (look) root.dataset.accent = look.accent;
+  else delete root.dataset.accent;
 }
 
 /** Where the look comes from. One object, so each action changes it in a single assignment. */

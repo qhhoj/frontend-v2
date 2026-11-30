@@ -1,8 +1,6 @@
-/* Dark: shadcn neutral (near-black ground, dark grey cards) with the lighter QHHOJ accent as primary. No blur, no blobs. Every text pair is checked by themes.node.spec.ts. */
+/* Dark: shadcn neutral (near-black ground, dark grey cards) with the lighter QHHOJ accent as primary. Every text pair is checked by themes.node.spec.ts. */
 :root[data-theme='clay-dark'] {
   color-scheme: dark;
-  --qh-blur: 0px;
-  --qh-blob-display: none;
   --qh-ground: #0a0a0a;
   --qh-surface: #171717;
   --qh-surface-strong: #262626;
@@ -24,8 +22,6 @@
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #f4a98b;
   --qh-bit-halo: var(--qh-text-muted);
-  --qh-gradient-accent: linear-gradient(90deg, #d97757, #d97757);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
   --qh-shadow-float: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
   --qh-positive: #86efac;
   --qh-negative: #fca5a5;
@@ -96,9 +92,6 @@
   --qh-syntax-string: #86efac;
   --qh-syntax-comment: #a39b8f;
   --qh-syntax-function: #7dd3fc;
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
   --qh-coin-1: linear-gradient(135deg, #f0a58c, #d97757);
   --qh-coin-2: linear-gradient(135deg, #a9cdb0, #6fae86);
   --qh-coin-3: linear-gradient(135deg, #f6d27a, #e0a93b);
@@ -108,7 +101,7 @@
   --qh-on-coin: #1a1816;
 }
 
-/* Accent presets, one rule per id in src/theme/appearance.ts; the clay rule repeats the base above. Every rule keeps the theme flat (opaque hover, transparent blobs, one-colour gradient, invisible glow). Checked by themes.node.spec.ts. */
+/* Accent presets, one rule per id in src/theme/appearance.ts; the clay rule repeats the base above. Checked by themes.node.spec.ts. */
 :root[data-theme='clay-dark'][data-accent='clay'],
 :root[data-theme='clay-dark'] [data-accent='clay'] {
   --qh-surface-hover: #262626;
@@ -120,11 +113,6 @@
   --qh-accent-soft-text: #f8cdb9;
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #f4a98b;
-  --qh-gradient-accent: linear-gradient(90deg, #d97757, #d97757);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
 }
 
 :root[data-theme='clay-dark'][data-accent='orchid'],
@@ -138,11 +126,6 @@
   --qh-accent-soft-text: #fed7ff;
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #fdb8ff;
-  --qh-gradient-accent: linear-gradient(90deg, #fc72ff, #fc72ff);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
 }
 
 :root[data-theme='clay-dark'][data-accent='ocean'],
@@ -156,11 +139,6 @@
   --qh-accent-soft-text: #bae6fd;
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #7dd3fc;
-  --qh-gradient-accent: linear-gradient(90deg, #38bdf8, #38bdf8);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
 }
 
 :root[data-theme='clay-dark'][data-accent='mint'],
@@ -174,11 +152,6 @@
   --qh-accent-soft-text: #a7f3d0;
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #6ee7b7;
-  --qh-gradient-accent: linear-gradient(90deg, #34d399, #34d399);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
 }
 
 :root[data-theme='clay-dark'][data-accent='sunset'],
@@ -192,11 +165,6 @@
   --qh-accent-soft-text: #fed7aa;
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #fdba74;
-  --qh-gradient-accent: linear-gradient(90deg, #fb923c, #fb923c);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
 }
 
 :root[data-theme='clay-dark'][data-accent='gold'],
@@ -210,11 +178,6 @@
   --qh-accent-soft-text: #fef3c7;
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #fde68a;
-  --qh-gradient-accent: linear-gradient(90deg, #facc15, #facc15);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
 }
 
 :root[data-theme='clay-dark'][data-accent='mono'],
@@ -228,11 +191,6 @@
   --qh-accent-soft-text: #f3f4f6;
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #e5e7eb;
-  --qh-gradient-accent: linear-gradient(90deg, #e5e7eb, #e5e7eb);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
 }
 
 :root[data-theme='clay-dark'][data-accent='red'],
@@ -246,9 +204,4 @@
   --qh-accent-soft-text: #f5d0ca;
   --qh-on-accent: #1a1816;
   --qh-focus-ring: #eeb2aa;
-  --qh-gradient-accent: linear-gradient(90deg, #d0766c, #d0766c);
-  --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-blob-1: rgba(26, 24, 22, 0);
-  --qh-blob-2: rgba(26, 24, 22, 0);
-  --qh-blob-3: rgba(26, 24, 22, 0);
 }

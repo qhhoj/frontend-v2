@@ -21,7 +21,7 @@ export const useThemeStore = defineStore('theme', () => {
   const accountTheme = ref<string | null>(null);
 
   // A theme painted from the account stays until the account, a choice or the OS says otherwise: the local
-  // preference cannot know the account's theme, while `auto` and `glass-auto` resolve afresh by today's OS scheme.
+  // preference cannot know the account's theme, while `auto` resolves afresh by today's OS scheme.
   const cachedTheme = THEMES.find((theme) => theme.id === readStorage(RESOLVED_KEY));
   const holdingCache = ref(cachedTheme !== undefined && readStorage(RESOLVED_BY_KEY) === 'account');
 
@@ -34,7 +34,7 @@ export const useThemeStore = defineStore('theme', () => {
   media?.addEventListener('change', onSystemChange);
   onScopeDispose(() => media?.removeEventListener('change', onSystemChange));
 
-  /** What the Style and Mode controls show as selected: the account's theme while signed in, else the browser's choice. */
+  /** What the Mode control shows as selected: the account's theme while signed in, else the browser's choice. */
   const preference = computed(() => accountTheme.value ?? localPreference.value);
   const theme = computed(
     () =>

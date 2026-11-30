@@ -55,7 +55,7 @@ src/
 scripts/check-tokens.mjs    lint:tokens
 scripts/check-vi-copy.mjs   lint:copy
 scripts/check-date-format.mjs  lint:dates (the rule and its allow-list: date-format-calls.mjs)
-design-system/qhhoj/        design notes (Clay & ivory default, Glass optional)
+design-system/qhhoj/        design notes (Clay; the Glass family is retired)
 ```
 
 Data flow: page -> `features/<area>/<area>.queries.ts` (vue-query) -> `api/<area>.api.ts` -> `api/client.ts`. Client state (session, theme, locale) is Pinia; server state is vue-query only.

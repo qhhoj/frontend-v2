@@ -11,8 +11,6 @@
 @import './shadcn.css';
 @import './themes/clay-light.css';
 @import './themes/clay-dark.css';
-@import './themes/glass-dark.css';
-@import './themes/glass-light.css';
 @import 'tw-animate-css';
 
 /* Dark mode is the theme attribute (html[data-theme], set before first paint), not shadcn's .dark class. */
@@ -186,9 +184,7 @@
   --radius-pill: var(--qh-radius-pill);
   --radius-skeleton: var(--qh-radius-skeleton);
   --radius-control: var(--qh-radius-control);
-  --shadow-glow: var(--qh-glow);
   --shadow-float: var(--qh-shadow-float);
-  --blur-glass: var(--qh-blur-live);
   --ease-standard: var(--qh-ease);
   --default-transition-duration: var(--qh-duration-fast);
   --default-transition-timing-function: var(--qh-ease);
@@ -235,21 +231,11 @@
   letter-spacing: -0.025em;
   line-height: 1.75rem;
 }
-/* The page card (the name is from the old Glass look): shadcn's card surface, hairline and smallest shadow; frosted only in a Glass theme. */
+/* The page card (the name is from the old Glass look, retired 2026-11-30): shadcn's card surface, hairline and smallest shadow. */
 @utility glass {
   background-color: var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
-  -webkit-backdrop-filter: blur(var(--qh-blur-live));
-  backdrop-filter: blur(var(--qh-blur-live));
-}
-@utility bg-gradient-accent {
-  background-image: var(--qh-gradient-accent);
-}
-/* Background blobs are shown or hidden by the theme (`--qh-blob-display`): Clay has none. */
-@utility blob-field {
-  display: var(--qh-blob-display);
-  opacity: var(--qh-blob-strength);
 }
 /* Loading indicators keep their own durations (--qh-duration is 0 under reduced motion) and switch themselves off there. */
 @keyframes qh-skeleton-pulse {
@@ -318,15 +304,6 @@
 }
 @utility bg-first-solve {
   background-image: linear-gradient(90deg, var(--qh-first-solve-bg), var(--qh-first-solve-bg-2));
-}
-@utility blob-1 {
-  background: radial-gradient(closest-side, var(--qh-blob-1), transparent);
-}
-@utility blob-2 {
-  background: radial-gradient(closest-side, var(--qh-blob-2), transparent);
-}
-@utility blob-3 {
-  background: radial-gradient(closest-side, var(--qh-blob-3), transparent);
 }
 @utility coin-1 {
   background-image: var(--qh-coin-1);
@@ -444,27 +421,10 @@
   }
 }
 
-/* Same specificity as the theme selectors and later in the cascade: these win. */
-@supports not (backdrop-filter: blur(1px)) {
-  :root,
-  :root[data-theme] {
-    --qh-surface: var(--qh-surface-solid);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root,
-  :root[data-theme] {
-    --qh-blur: 0px;
-    --qh-surface: var(--qh-surface-solid);
-  }
-}
-
 /* Low-power mode (src/theme/low-power.store.ts and the pre-paint script write `data-low-power` on <html>; F2's replay reads it too):
-   no blur, no blobs, no motion. `[data-theme]` keeps this above the theme files' own `--qh-blur` and `--qh-blob-display`. */
+   no motion. `[data-theme]` keeps this above the theme files' own values. */
 :root[data-low-power],
 :root[data-low-power][data-theme] {
-  --qh-blur: 0px;
-  --qh-blob-display: none;
   --qh-duration-fast: 0ms;
   --qh-duration: 0ms;
 }

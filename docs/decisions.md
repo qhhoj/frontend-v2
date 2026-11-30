@@ -68,6 +68,7 @@ What the code does and why. Conventions are in [CONTRIBUTING.md](../CONTRIBUTING
 - The pre-paint script in `index.html` applies the last painted theme id (`qhhoj.resolvedTheme`) when `qhhoj.resolvedBy` is `account`, else the local preference — no flash of the wrong theme. It repeats the registry ids and each theme's ground (address-bar colour); `prepaint.spec.ts` enforces that they match.
 - Glass: reduced transparency: card surface opaque and blur 0; no `backdrop-filter` support: card surface opaque, inner tiles and hover rows keep their Glass tint (Clay is always opaque); reduced motion: durations 0 — glass stays readable.
 - Background blobs: phones get two 300 px blobs; blob-3 is hidden below 768 px wide or at 759 px high and under — on narrow or short screens its centre would sink into blob-2 and break contrast.
+- Glass retired with the shadcn rework (2026-11-30): `glass-light` and `glass-dark` and their blobs, blur, glow and gradient are deleted, and the personal look is only the accent (the backend still gets `glass: 0, glow: 100`). Stored `glass-light`, `glass-dark` and `glass-auto` resolve to the light, dark and automatic theme like the legacy `light`/`dark`, so no account needs a migration. Why: shadcn's flat neutral look has no frosted cards, and two themes are half the palette to keep readable. The ids `clay-light` and `clay-dark` stay because accounts and browsers store them.
 
 ## User content
 

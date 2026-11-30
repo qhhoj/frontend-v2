@@ -19,7 +19,7 @@ import Card from '@/components/ui/Card.vue';
         <span class="text-primary-text underline">{{ $t('appearance.previewLink') }}</span>
       </p>
       <span
-        class="bg-gradient-accent flex h-13 items-center justify-center rounded-pill font-display font-bold text-primary-foreground"
+        class="bg-primary flex h-13 items-center justify-center rounded-pill font-display font-bold text-primary-foreground"
       >
         {{ $t('appearance.previewSubmit') }}
       </span>
@@ -27,7 +27,7 @@ import Card from '@/components/ui/Card.vue';
     <span
       class="inline-flex h-10 w-fit items-center gap-2 rounded-pill border border-primary bg-primary-soft px-3.5 text-sm text-primary-soft-foreground"
     >
-      <span class="bg-gradient-accent size-6 rounded-full" />
+      <span class="bg-primary size-6 rounded-full" />
       {{ $t('appearance.previewTag') }}
     </span>
   </div>

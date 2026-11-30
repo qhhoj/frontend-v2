@@ -26,7 +26,7 @@ const isPressed = (accent: string) => shown.value.accent === accent;
       @click="update({ accent: preset.id })"
     >
       <!-- The swatch carries its own preset's tokens (themes/*.css match any descendant [data-accent]). -->
-      <span :data-accent="preset.id" class="bg-gradient-accent size-7 rounded-full" />
+      <span :data-accent="preset.id" class="bg-primary size-7 rounded-full" />
     </IconButton>
   </div>
 </template>

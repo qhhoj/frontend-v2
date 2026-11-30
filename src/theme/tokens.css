@@ -40,16 +40,6 @@
   --qa-control: var(--qh-control-sm);
   --qa-chip: 1.5rem;
   --qa-gap: 0.75rem;
-  /* Personal look (appearance.ts): --qh-glass-level 0 is the theme's own glass, 100 is opaque with no blur; blob strength is the opacity of the blobs. Unset, they equal the site look. */
-  --qh-glass-level: 0;
-  --qh-blob-strength: 1;
-  /* color-mix() needs Chromium 111, Safari 16.2 or Firefox 113. Older browsers reject the value where it is used and paint no surface; wrap a fallback in @supports (background: color-mix(in srgb, red, blue)) if those browsers matter. */
-  --qh-surface-live: color-mix(
-    in srgb,
-    var(--qh-surface-solid) calc(var(--qh-glass-level) * 1%),
-    var(--qh-surface)
-  );
-  --qh-blur-live: calc(var(--qh-blur) * (100 - var(--qh-glass-level)) / 100);
   /* Colour, border and opacity changes read the motion scale (theme/motion.css). */
   --qh-duration-fast: var(--duration-quick);
   --qh-duration: var(--duration-fast);
