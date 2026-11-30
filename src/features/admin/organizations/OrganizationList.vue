@@ -6,12 +6,12 @@ import { useRoute, useRouter } from 'vue-router';
 import type { NumberedPageMeta } from '@/api/client';
 import type { OrganizationListFilters } from '@/api/organizations-admin.api';
 import type { OrganizationListItem } from '@/api/types/organizations';
+import FormField from '@/components/ui/FormField.vue';
+import SelectField from '@/components/ui/SelectField.vue';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
 import HighlightedText from '../search/HighlightedText.vue';
 import AdminChip from '../ui/AdminChip.vue';
-import AdminField from '../ui/AdminField.vue';
-import { INPUT } from '../ui/controls';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
 import type { ActiveFilter } from '../ui/table/AdminFilterBar.vue';
@@ -118,25 +118,22 @@ const number = (value: number) => formatNumber(value, locale.locale);
       @clear-all="clearFilters"
     >
       <template #filters>
-        <AdminField
+        <FormField
           v-for="filter in FILTERS"
           :key="filter.key"
-          v-slot="{ id }"
           :input-id="`org-filter-${filter.key}`"
           :label="$t(filter.labelKey)"
         >
-          <select
-            :id="id"
+          <SelectField
             :data-testid="`filter-${filter.key}`"
-            :class="INPUT"
-            :value="flagText(filters[filter.key])"
-            @change="setFilter(filter.key, ($event.target as HTMLSelectElement).value)"
+            :model-value="flagText(filters[filter.key])"
+            @update:model-value="setFilter(filter.key, String($event))"
           >
             <option value="">{{ $t('admin.organizations.filters.any') }}</option>
             <option value="1">{{ $t(filter.yesKey) }}</option>
             <option value="0">{{ $t(filter.noKey) }}</option>
-          </select>
-        </AdminField>
+          </SelectField>
+        </FormField>
       </template>
     </AdminFilterBar>
     <AdminDataTable

@@ -5,14 +5,20 @@
     "empty": "No judges yet.",
     "emptyAdd": "Create judge",
     "search": "Find a judge",
-    "searchPlaceholder": "Name or IP"
+    "searchPlaceholder": "Name or IP",
+    "all": "All",
+    "count": "{count} judge | {count} judges",
+    "shown": "Showing {count}",
+    "statusLabel": "Filter by status"
   },
   "stats": {
     "online": "online",
     "load": "mean load",
     "noLoad": "–",
     "blocked": "blocked",
-    "disabled": "disabled"
+    "disabled": "disabled",
+    "ofTotal": "of {total}",
+    "label": "Judge overview"
   },
   "notes": {
     "load": "Load is the mean the judges report; online status refreshes when the page reloads.",
@@ -108,7 +114,8 @@
       "noJudge": "{count} {subject} submissions are waiting but no online judge runs that language.",
       "pinnedOffline": "{count} submissions are waiting for judge {subject} alone, which is not working.",
       "stale": "The oldest waiting submission has waited over 5 minutes: the queue may be stuck."
-    }
+    },
+    "alertCount": "{count} alert | {count} alerts"
   },
   "table": {
     "caption": "Judges",

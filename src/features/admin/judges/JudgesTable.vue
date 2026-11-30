@@ -4,9 +4,9 @@ import type { Component } from 'vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { Judge } from '@/api/types/judges-admin';
+import AppButton from '@/components/ui/AppButton.vue';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
-import { INPUT, buttonClass } from '../ui/controls';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
 import type { RowMenuItem } from '../ui/table/AdminRowMenu.vue';
@@ -14,14 +14,12 @@ import type { AdminColumn } from '../ui/table/table-columns';
 import type { JudgeAction } from './judge-actions';
 import JudgeStatusChip from './JudgeStatusChip.vue';
 import { pingMs } from './judge-stats';
-import { JUDGE_SEARCH_ID } from './judges.queries';
 
 /**
  * The judges list: one visible row action (Tắt / Bật lại), the rest in ⋯ with Chặn and Xóa last. Each row keeps
  * `data-testid="judge-row"`; below 768 px the rows are cards.
  */
 defineProps<{ judges: Judge[]; filtered: boolean; isBusy: boolean }>();
-const search = defineModel<string>('search', { required: true });
 const emit = defineEmits<{
   toggleDisabled: [judge: Judge];
   act: [action: JudgeAction, judge: Judge];
@@ -78,16 +76,6 @@ function menuOf(judge: Judge): RowMenuItem[] {
     :filtered="filtered"
     @clear-filters="emit('clearFilters')"
   >
-    <template #toolbar>
-      <label class="sr-only" :for="JUDGE_SEARCH_ID">{{ $t('admin.judges.index.search') }}</label>
-      <input
-        :id="JUDGE_SEARCH_ID"
-        v-model="search"
-        type="search"
-        :class="[INPUT, 'max-w-sm']"
-        :placeholder="$t('admin.judges.index.searchPlaceholder')"
-      />
-    </template>
     <template #cell-name="{ row }">
       <span class="block font-mono font-semibold break-all">{{ row.name }}</span>
       <span
@@ -110,14 +98,9 @@ function menuOf(judge: Judge): RowMenuItem[] {
       <span class="font-mono">{{ row.lastIp ?? '—' }}</span>
     </template>
     <template #actions="{ row }">
-      <button
-        type="button"
-        :class="buttonClass('secondary', 'sm')"
-        :aria-busy="isBusy || undefined"
-        @click="emit('toggleDisabled', row)"
-      >
+      <AppButton size="sm" :loading="isBusy" @click="emit('toggleDisabled', row)">
         {{ row.isDisabled ? $t('admin.judges.row.enable') : $t('admin.judges.row.disable') }}
-      </button>
+      </AppButton>
       <AdminRowMenu :label="$t('common.table.rowMenu', { name: row.name })" :items="menuOf(row)" />
     </template>
     <template v-if="!filtered && judges.length === 0" #empty>

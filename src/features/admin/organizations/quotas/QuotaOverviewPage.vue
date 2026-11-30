@@ -2,16 +2,18 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import AppButton from '@/components/ui/AppButton.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
+import { ROW_CUE_CLASSES } from '@/lib/row-cue';
 import type { UsageOverviewRow, UsageSort } from '@/api/types/organization-usage';
 import { formatNumber } from '@/lib/format';
 import { pageFromQuery } from '@/lib/paging';
-import { formatMebibytes } from '@/lib/quota';
+import { formatMebibytes, meterPercent } from '@/lib/quota';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminFilterTabs from '../../ui/AdminFilterTabs.vue';
 import type { AdminFilterTab } from '../../ui/AdminFilterTabs.vue';
-import AdminPageHeader from '../../ui/AdminPageHeader.vue';
+import { navCrumbsOf } from '../../shell/admin-nav';
 import AdminTabs from '../../ui/AdminTabs.vue';
-import { buttonClass } from '../../ui/controls';
 import AdminDataTable from '../../ui/table/AdminDataTable.vue';
 import type { AdminColumn } from '../../ui/table/table-columns';
 import { useOrganizationViewTabs } from '../use-organization-view-tabs';
@@ -50,15 +52,32 @@ const columns = computed<AdminColumn[]>(() => [
 const credits = (value: number) => formatNumber(value, locale.locale);
 const mib = (bytes: number) => formatMebibytes(bytes, locale.locale);
 const { tabs: viewTabs } = useOrganizationViewTabs();
+const crumbs = computed(() => navCrumbsOf(route.path, t));
+/** An organization at its limit on either meter gets a light red tint (the meter's own text says it too). */
+const isOver = (row: UsageOverviewRow) =>
+  !row.unlimited &&
+  (meterPercent({ used: row.creditsUsed, limit: row.creditsLimit }).percent >= 100 ||
+    meterPercent({ used: row.storageUsed, limit: row.storageLimit }).percent >= 100);
+const rowAttrs = (row: UsageOverviewRow) => ({
+  class: isOver(row) ? ROW_CUE_CLASSES.destructive : undefined,
+});
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
-    <AdminPageHeader
+  <div class="flex flex-col gap-6">
+    <PageHeader
+      :crumbs="crumbs"
       :title="$t('admin.shell.screens.organizationQuotas')"
       :lead="$t('admin.quota.lead')"
-    />
-    <AdminTabs :tabs="viewTabs" current="quotas" :label="$t('admin.organizations.views.label')" />
+    >
+      <template #tabs>
+        <AdminTabs
+          :tabs="viewTabs"
+          current="quotas"
+          :label="$t('admin.organizations.views.label')"
+        />
+      </template>
+    </PageHeader>
     <AdminDataTable
       :pager="data?.meta ? { meta: data.meta, label: $t('admin.quota.pager') } : undefined"
       data-testid="quota-overview"
@@ -66,6 +85,7 @@ const { tabs: viewTabs } = useOrganizationViewTabs();
       :rows="rows"
       :row-key="(row: UsageOverviewRow) => row.slug"
       :row-label="(row: UsageOverviewRow) => row.name"
+      :row-attrs="rowAttrs"
       :label="$t('admin.quota.tableCaption')"
       :loading="isPending"
       :error="error"
@@ -121,14 +141,13 @@ const { tabs: viewTabs } = useOrganizationViewTabs();
         />
       </template>
       <template #actions="{ row }">
-        <button
-          type="button"
-          :class="buttonClass('secondary', 'sm')"
+        <AppButton
+          size="sm"
           :aria-label="$t('admin.quota.editLabel', { name: row.name })"
           @click="editing = row"
         >
           {{ $t('common.edit') }}
-        </button>
+        </AppButton>
       </template>
     </AdminDataTable>
     <QuotaEditDialog

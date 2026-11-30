@@ -21,7 +21,8 @@
     "summary": "{count} ngôn ngữ · {online} máy chấm trực tuyến",
     "summaryNoJudges": "{count} ngôn ngữ",
     "inProblemChip": "Có trong bài mới",
-    "versions": "Máy chạy"
+    "versions": "Máy chạy",
+    "language": "Ngôn ngữ"
   },
   "empty": "Chưa có ngôn ngữ nào.",
   "form": {
@@ -82,5 +83,6 @@
     "add": "Tạo ngôn ngữ"
   },
   "addOnly": "Bạn chỉ được thêm ngôn ngữ mới, không xem hay sửa được danh sách ngôn ngữ hiện có.",
-  "judgesUnavailable": "Không tải được máy chấm, nên không hiện máy chấm hỗ trợ."
+  "judgesUnavailable": "Không tải được máy chấm, nên không hiện máy chấm hỗ trợ.",
+  "count": "{count} ngôn ngữ | {count} ngôn ngữ"
 }

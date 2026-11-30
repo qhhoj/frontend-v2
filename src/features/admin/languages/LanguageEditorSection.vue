@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import AdminFormSection from '../ui/form/AdminFormSection.vue';
+import Card from '@/components/ui/Card.vue';
+import Checkbox from '@/components/ui/Checkbox.vue';
+import FormField from '@/components/ui/FormField.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
-import AdminField from '../ui/AdminField.vue';
 import type { FieldErrors } from '../ui/admin-errors';
-import { INPUT } from '../ui/controls';
 import { megabytesOf } from './language-form';
 import type { LanguageForm } from './language-form';
 
@@ -27,94 +28,55 @@ const fileSizeHint = computed(() => {
 </script>
 
 <template>
-  <AdminFormSection :title="$t('admin.languages.form.groups.editor')" :columns="1">
+  <Card padding="md" :title="$t('admin.languages.form.groups.editor')" class="flex flex-col gap-4">
     <div class="grid gap-5 md:grid-cols-2">
-      <AdminField
-        v-slot="{ id, describedBy, invalid }"
+      <FormField
         :label="$t('admin.languages.form.labels.ace')"
         required
         input-id="language-ace"
         :hint="$t('admin.languages.form.hints.editor')"
         :error="errors.ace"
       >
-        <input
-          :id="id"
-          v-model="form.ace"
-          type="text"
-          class="font-mono"
-          :aria-describedby="describedBy"
-          :aria-invalid="invalid === 'true'"
-          :class="INPUT"
-        />
-      </AdminField>
-      <AdminField
-        v-slot="{ id, describedBy, invalid }"
+        <TextInput v-model="form.ace" type="text" class="font-mono" />
+      </FormField>
+      <FormField
         :label="$t('admin.languages.form.labels.pygments')"
         required
         input-id="language-pygments"
         :hint="$t('admin.languages.form.hints.editor')"
         :error="errors.pygments"
       >
-        <input
-          :id="id"
-          v-model="form.pygments"
-          type="text"
-          class="font-mono"
-          :aria-describedby="describedBy"
-          :aria-invalid="invalid === 'true'"
-          :class="INPUT"
-        />
-      </AdminField>
-      <AdminField
-        v-slot="{ id, describedBy, invalid }"
+        <TextInput v-model="form.pygments" type="text" class="font-mono" />
+      </FormField>
+      <FormField
         :label="$t('admin.languages.form.labels.extension')"
         required
         input-id="language-extension"
         :hint="$t('admin.languages.form.hints.extension')"
         :error="errors.extension"
       >
-        <input
-          :id="id"
-          v-model="form.extension"
-          type="text"
-          class="font-mono"
-          :aria-describedby="describedBy"
-          :aria-invalid="invalid === 'true'"
-          :class="INPUT"
-        />
-      </AdminField>
-      <AdminField
-        v-slot="{ id, describedBy, invalid }"
+        <TextInput v-model="form.extension" type="text" class="font-mono" />
+      </FormField>
+      <FormField
         :label="$t('admin.languages.form.labels.fileSize')"
         input-id="language-fileSizeLimit"
         :hint="fileSizeHint"
         :error="errors.fileSizeLimit"
       >
-        <input
-          :id="id"
-          v-model="form.fileSizeLimit"
-          type="text"
-          inputmode="numeric"
-          :aria-describedby="describedBy"
-          :aria-invalid="invalid === 'true'"
-          :class="INPUT"
+        <TextInput v-model="form.fileSizeLimit" type="text" inputmode="numeric" />
+      </FormField>
+      <div class="flex flex-col gap-1 md:col-span-2">
+        <Checkbox
+          v-model="form.fileOnly"
+          input-id="language-fileOnly"
+          :label="$t('admin.languages.form.labels.fileOnly')"
         />
-      </AdminField>
-      <div class="flex flex-col gap-3 md:col-span-2">
-        <label class="flex min-h-10 touch:min-h-11 items-center gap-2">
-          <input id="language-fileOnly" v-model="form.fileOnly" type="checkbox" class="size-5" />
-          {{ $t('admin.languages.form.labels.fileOnly') }}
-        </label>
-        <label class="flex min-h-10 touch:min-h-11 items-center gap-2">
-          <input
-            id="language-includeInProblem"
-            v-model="form.includeInProblem"
-            type="checkbox"
-            class="size-5"
-          />
-          {{ $t('admin.languages.form.labels.includeInProblem') }}
-        </label>
+        <Checkbox
+          v-model="form.includeInProblem"
+          input-id="language-includeInProblem"
+          :label="$t('admin.languages.form.labels.includeInProblem')"
+        />
       </div>
     </div>
-  </AdminFormSection>
+  </Card>
 </template>

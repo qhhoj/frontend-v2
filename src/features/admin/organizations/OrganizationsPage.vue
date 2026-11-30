@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { Plus } from 'lucide-vue-next';
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import type { OrganizationDetail as Organization } from '@/api/types/organizations';
 import { pageFromQuery } from '@/lib/paging';
 import { usePermissions } from '@/stores/use-permissions';
+import AppButton from '@/components/ui/AppButton.vue';
+import PageHeader from '@/components/ui/PageHeader.vue';
+import { navCrumbsOf } from '../shell/admin-nav';
 import { searchQueryOf } from '../search/index-search';
-import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import AdminTabs from '../ui/AdminTabs.vue';
-import { buttonClass } from '../ui/controls';
 import AllRequestsPanel from './AllRequestsPanel.vue';
 import OrganizationDetail from './OrganizationDetail.vue';
 import OrganizationList from './OrganizationList.vue';
@@ -28,6 +30,8 @@ import { useOrganizationViewTabs } from './use-organization-view-tabs';
 const NEW_ORGANIZATION = 'new';
 const route = useRoute();
 const router = useRouter();
+const { t } = useI18n();
+const crumbs = computed(() => navCrumbsOf(route.path, t));
 const { can } = usePermissions();
 const { tabs: viewTabs, canSeeQueue } = useOrganizationViewTabs();
 const view = computed(() => organizationsViewOf(route.query, canSeeQueue.value));
@@ -64,28 +68,30 @@ function searchFor(text: string) {
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
-    <AdminPageHeader
+  <div class="flex flex-col gap-6">
+    <PageHeader
+      :crumbs="crumbs"
       :title="$t('admin.organizations.title')"
       :lead="$t('admin.organizations.lead')"
     >
       <template v-if="canAdd && view === 'organizations'" #actions>
-        <button type="button" :class="buttonClass('primary')" @click="startCreate">
-          <Plus aria-hidden="true" class="size-4" :stroke-width="1.75" />
+        <AppButton tone="primary" @click="startCreate">
+          <template #icon><Plus aria-hidden="true" class="size-4" /></template>
           {{ $t('admin.organizations.actions.create') }}
-        </button>
+        </AppButton>
       </template>
-    </AdminPageHeader>
-    <AdminTabs
-      v-if="viewTabs.length > 1"
-      :tabs="viewTabs"
-      :current="view"
-      :label="$t('admin.organizations.views.label')"
-    />
+      <template v-if="viewTabs.length > 1" #tabs>
+        <AdminTabs
+          :tabs="viewTabs"
+          :current="view"
+          :label="$t('admin.organizations.views.label')"
+        />
+      </template>
+    </PageHeader>
     <AllRequestsPanel v-if="view === 'requests'" />
     <div
       v-else
-      class="grid items-start gap-5"
+      class="grid items-start gap-6"
       :class="orgParam !== null && 'xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'"
     >
       <OrganizationList
