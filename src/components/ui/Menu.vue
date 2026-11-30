@@ -1,11 +1,16 @@
 <!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
 <script setup lang="ts">
-import PrimeMenu from 'primevue/menu';
-import type { MenuItem } from 'primevue/menuitem';
 import type { Component } from 'vue';
-import { computed, ref } from 'vue';
+import { computed, ref, useTemplateRef } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
 import { useRouter } from 'vue-router';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/shadcn/dropdown-menu';
 
 export interface MenuEntry {
   label: string;
@@ -18,51 +23,31 @@ export interface MenuEntry {
   disabled?: boolean;
   /** A short line under the label, e.g. why a disabled item is disabled. */
   hint?: string;
+  /** A separator above this item (a plain item set apart from the ones before it). Destructive items get one anyway. */
+  separated?: boolean;
 }
 
 /**
- * A popup list of actions, destructive ones last and separated. The `trigger` slot draws the opener and gets `toggle`,
- * `open` (aria-expanded) and `setOpener` (a template ref callback, so focus returns to it before an item runs).
- * `label` names the list. An item with `to` is a real link (`href`: open in a new tab, copy the address). A row's "⋯" button is `RowMenu`, which fills the slot.
+ * A popup list of actions, destructive ones last and separated: shadcn-vue's DropdownMenu (Reka UI), opening with the
+ * menu-dropdown recipe. The `trigger` slot draws the opener and gets `open` (aria-expanded); the opener is wired as the menu's
+ * trigger (click, Enter, Space and the arrow keys open it; Escape and a pick return focus to it), so `toggle` is only kept
+ * for old call sites and does nothing. `label` names the list. An item with `to` is a real link (`href`: open in a
+ * new tab, copy the address). A row's "⋯" button is `RowMenu`, which fills the slot.
  */
 const props = defineProps<{ items: MenuEntry[]; label: string }>();
 const router = useRouter();
-const menu = ref<InstanceType<typeof PrimeMenu>>();
-let opener: HTMLElement | null = null;
 const isOpen = ref(false);
+const trigger = useTemplateRef<{ $el: HTMLElement }>('trigger');
+let opener: HTMLElement | null = null;
 
 /**
  * Focus goes back to the opener before the item runs. A mouse pick otherwise leaves focus on the closing menu list, so a
- * confirm dialog the item opens would return focus to nothing (PrimeVue does this itself only for a keyboard pick).
+ * confirm dialog the item opens would return focus to nothing.
  */
 function runItem(item: MenuEntry) {
-  opener?.focus();
+  (opener ?? trigger.value?.$el)?.focus();
   if (item.to) void router.push(item.to);
   else item.run?.();
-}
-
-/** PrimeVue aligns the popup to the opener but never clamps it, so a button near or beyond the right edge (a table that scrolls sideways) pushed the menu off-screen. */
-const EDGE_PX = 8;
-function keepOnScreen() {
-  const popup = (menu.value as unknown as { container?: HTMLElement } | undefined)?.container;
-  if (!popup) return;
-  const { left, right } = popup.getBoundingClientRect();
-  const maxRight = document.documentElement.clientWidth - EDGE_PX;
-  const shifted = Math.min(left, left - (right - maxRight));
-  const clamped = Math.max(EDGE_PX, shifted);
-  if (clamped !== left) popup.style.insetInlineStart = `${clamped + window.scrollX}px`;
-}
-
-function setOpener(element: HTMLElement | null) {
-  opener = element;
-}
-function toggle(event: Event) {
-  menu.value?.toggle(event);
-}
-
-function onShow() {
-  keepOnScreen();
-  isOpen.value = true;
 }
 
 /** A ctrl, cmd or shift click on a link item is the browser's (a new tab or window); the menu does not also navigate. */
@@ -71,59 +56,67 @@ const isModified = (event?: Event) => {
   return Boolean(click && (click.ctrlKey || click.metaKey || click.shiftKey));
 };
 
-const toMenuItem = (item: MenuEntry): MenuItem => ({
-  label: item.label,
-  href: item.to ? router.resolve(item.to).href : undefined,
-  disabled: item.disabled,
-  rowIcon: item.icon,
-  danger: item.danger,
-  hint: item.hint,
-  command: ({ originalEvent }) => {
-    if (!(item.to && isModified(originalEvent))) runItem(item);
-  },
+function onSelect(item: MenuEntry, event: Event) {
+  const original = (event as CustomEvent<{ originalEvent?: Event }>).detail?.originalEvent;
+  if (item.to && isModified(original)) return;
+  runItem(item);
+}
+
+/** Real links navigate through the router, so a plain click must not also reload the page. */
+function onLinkClick(item: MenuEntry, event: MouseEvent) {
+  if (item.to && !isModified(event)) event.preventDefault();
+}
+
+const entries = computed(() => {
+  const plain = props.items.filter((item) => !item.danger);
+  const danger = props.items.filter((item) => item.danger);
+  return [...plain, ...danger].map((item, index, list) => ({
+    item,
+    href: item.to ? router.resolve(item.to).href : undefined,
+    separatorBefore:
+      index > 0 && (Boolean(item.separated) || (Boolean(item.danger) && !list[index - 1]?.danger)),
+  }));
 });
-const model = computed<MenuItem[]>(() => {
-  const plain = props.items.filter((item) => !item.danger).map(toMenuItem);
-  const danger = props.items.filter((item) => item.danger).map(toMenuItem);
-  return plain.length && danger.length
-    ? [...plain, { separator: true }, ...danger]
-    : [...plain, ...danger];
-});
+
+/** The opener is wired by the trigger itself: `toggle` stays for call sites that still pass it a click, `setOpener` names the element focus returns to. */
+const toggle: (event?: Event) => void = () => undefined;
+const setOpener = (element: HTMLElement | null) => {
+  opener = element;
+};
 </script>
 
 <template>
-  <slot name="trigger" :toggle="toggle" :open="isOpen" :set-opener="setOpener" />
-  <PrimeMenu
-    ref="menu"
-    :model="model"
-    popup
-    :pt="{ list: { 'aria-label': label } }"
-    @show="onShow"
-    @hide="isOpen = false"
-  >
-    <template #item="{ item, props: itemProps }">
-      <a
-        v-bind="itemProps.action"
-        :href="item.href"
-        class="flex min-h-10 cursor-pointer items-center gap-3 px-3 text-sm no-underline touch:min-h-11"
-        :class="item.danger ? 'text-destructive' : 'text-foreground'"
-        @click="(event: MouseEvent) => item.href && !isModified(event) && event.preventDefault()"
-      >
-        <component
-          :is="item.rowIcon"
-          v-if="item.rowIcon"
-          aria-hidden="true"
-          class="size-4 shrink-0"
-          :class="item.danger ? 'text-destructive' : 'text-muted-foreground'"
-          :stroke-width="1.75"
-        />
-        <span class="flex flex-col" :class="item.hint && 'py-1.5'">
-          <span>{{ item.label }}</span>
-          <span v-if="item.hint" class="text-caption leading-4 text-muted-foreground">{{
-            item.hint
-          }}</span>
-        </span>
-      </a>
-    </template>
-  </PrimeMenu>
+  <DropdownMenu v-model:open="isOpen" :modal="false">
+    <DropdownMenuTrigger ref="trigger" as-child>
+      <slot name="trigger" :toggle="toggle" :open="isOpen" :set-opener="setOpener" />
+    </DropdownMenuTrigger>
+    <DropdownMenuContent :aria-label="label" align="start" class="w-auto min-w-48">
+      <template v-for="{ item, href, separatorBefore } in entries" :key="item.label">
+        <DropdownMenuSeparator v-if="separatorBefore" />
+        <DropdownMenuItem
+          as-child
+          :variant="item.danger ? 'destructive' : 'default'"
+          :disabled="item.disabled"
+          class="min-h-10 touch:min-h-11"
+          @select="onSelect(item, $event)"
+        >
+          <a :href="href" @click="onLinkClick(item, $event)">
+            <component
+              :is="item.icon"
+              v-if="item.icon"
+              aria-hidden="true"
+              :class="item.danger ? 'text-destructive' : 'text-muted-foreground'"
+              :stroke-width="1.75"
+            />
+            <span class="flex flex-col" :class="item.hint && 'py-1.5'">
+              <span>{{ item.label }}</span>
+              <span v-if="item.hint" class="text-caption leading-4 text-muted-foreground">{{
+                item.hint
+              }}</span>
+            </span>
+          </a>
+        </DropdownMenuItem>
+      </template>
+    </DropdownMenuContent>
+  </DropdownMenu>
 </template>

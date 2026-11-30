@@ -1,17 +1,24 @@
 <!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
 <script setup lang="ts">
-import PrimeDrawer from 'primevue/drawer';
 import { X } from 'lucide-vue-next';
-import { computed, nextTick, onBeforeUnmount, useId, useSlots, useTemplateRef } from 'vue';
+import { computed, useSlots, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from '@/components/shadcn/sheet';
 import IconButton from './IconButton.vue';
 
 /**
- * The one side panel (edit a record, a menu sheet, a notification list). `side` right (default) / left / bottom; `size` sm
- * 400, md 560 or lg 720 px from 768 px up; below 768 px it fills the screen (a bottom sheet fills the width and caps its height).
- * `role="dialog"` and `aria-modal` (PrimeVue Drawer), named by its title; focus is trapped, Escape and a scrim click close it
- * (Escape only while the drawer is the topmost modal: a confirm dialog opened over it takes the key alone),
- * and focus returns to the opener. On open, focus goes to the first `[autofocus]` element, else to the title.
+ * The one side panel (edit a record, a menu sheet, a notification list): shadcn-vue's Sheet (Reka UI). `side` right (default) /
+ * left / bottom; `size` sm 400, md 560 or lg 720 px from 768 px up; below 768 px it fills the screen (a bottom sheet fills the
+ * width and caps its height). It slides in with the motion tokens (the panel-reveal recipe is for panels inside a card, not for a
+ * sheet on the page edge). `role="dialog"` and `aria-modal`, named by its title; focus is trapped; Escape (only while the drawer
+ * is the topmost modal: a confirm dialog opened over it takes the key alone) and a scrim click close it, and focus returns to the
+ * opener. On open, focus goes to the first `[autofocus]` element, else to the title.
  * Slots: `meta` (chips under the title), `tabs` (fixed under the header), default (the scrolling body), `footer` (fixed,
  * e.g. a `SaveBar variant="footer"`).
  */
@@ -25,107 +32,72 @@ const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ hide: [] }>();
 const slots = useSlots();
 const { t } = useI18n();
-const titleId = useId();
 const body = useTemplateRef<HTMLElement>('body');
-const heading = useTemplateRef<HTMLElement>('heading');
-let opener: HTMLElement | null = null;
+const heading = useTemplateRef<{ $el: HTMLElement }>('heading');
 
-const WIDTHS: Record<DrawerSize, string> = {
-  sm: 'md:w-[25rem]',
-  md: 'md:w-[35rem]',
-  lg: 'md:w-[45rem]',
-};
-/** Per side: the panel's shape, where the mask pushes it, and the slide it enters and leaves by. */
-const SIDES: Record<DrawerSide, { root: string; mask: string; slide: string }> = {
-  right: { root: 'h-full border-l', mask: 'justify-end', slide: 'translate-x-6' },
-  left: { root: 'h-full border-r', mask: 'justify-start', slide: '-translate-x-6' },
-  bottom: {
-    root: 'max-h-[85dvh] rounded-t-card border-t max-md:!w-full',
-    mask: 'items-end',
-    slide: 'translate-y-6',
+/** Written out in full (Tailwind reads class names from the source). shadcn caps a side sheet at 3/4 of the screen and 384 px; both are replaced. */
+const WIDTHS: Record<'right' | 'left', Record<DrawerSize, string>> = {
+  right: {
+    sm: 'data-[side=right]:md:w-[25rem]',
+    md: 'data-[side=right]:md:w-[35rem]',
+    lg: 'data-[side=right]:md:w-[45rem]',
+  },
+  left: {
+    sm: 'data-[side=left]:md:w-[25rem]',
+    md: 'data-[side=left]:md:w-[35rem]',
+    lg: 'data-[side=left]:md:w-[45rem]',
   },
 };
+const FILL: Record<'right' | 'left', string> = {
+  right: 'data-[side=right]:w-full data-[side=right]:sm:max-w-none max-md:h-dvh',
+  left: 'data-[side=left]:w-full data-[side=left]:sm:max-w-none max-md:h-dvh',
+};
+const BOTTOM = 'data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:rounded-t-card';
+const sideClass = computed(() =>
+  props.side === 'bottom' ? BOTTOM : `${FILL[props.side]} ${WIDTHS[props.side][props.size]}`,
+);
+/** The slide uses the motion tokens (open 250 ms, close 150 ms, smooth-out) in place of shadcn's 200 ms ease-in-out. */
+const MOTION =
+  'gap-0 duration-(--duration-fast) ease-(--ease-smooth-out) data-closed:duration-(--duration-quick)';
 
-const pt = computed(() => {
-  const side = SIDES[props.side];
-  const width = props.side === 'bottom' ? '' : `${WIDTHS[props.size]} max-md:h-dvh`;
-  return {
-    root: {
-      class: `flex w-full flex-col border-border-strong bg-card text-foreground ${side.root} ${width}`,
-      'aria-labelledby': titleId,
-    },
-    mask: { class: `fixed inset-0 flex bg-background/70 ${side.mask}` },
-    transition: {
-      enterFromClass: `${side.slide} opacity-0`,
-      enterActiveClass: 'transition-[transform,opacity] duration-(--qh-duration) ease-standard',
-      leaveActiveClass:
-        'transition-[transform,opacity] duration-[calc(var(--qh-duration)*0.7)] ease-standard',
-      leaveToClass: `${side.slide} opacity-0`,
-    },
-  };
-});
-
-/**
- * PrimeVue listens for Escape on the whole document, so it would close this drawer under a dialog opened over it. Its own
- * listener is off; this one closes only when no later modal (teleported after the drawer) is open.
- */
-function isTopmostModal() {
-  const dialogs = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
-  const self = heading.value?.closest('[role="dialog"]');
-  return !!self && dialogs[dialogs.length - 1] === self;
-}
-function onEscape(event: KeyboardEvent) {
-  if (event.code === 'Escape' && isTopmostModal()) visible.value = false;
-}
-function onShow() {
-  document.addEventListener('keydown', onEscape);
-  opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  void nextTick(() => {
-    const field = body.value?.querySelector<HTMLElement>('[autofocus]');
-    (field ?? heading.value)?.focus();
-  });
-}
-function stopEscape() {
-  document.removeEventListener('keydown', onEscape);
-}
-onBeforeUnmount(stopEscape);
-function onAfterHide() {
-  stopEscape();
-  if (opener?.isConnected) opener.focus();
-  opener = null;
-  emit('hide');
+function focusFirst(event: Event) {
+  event.preventDefault();
+  const field = body.value?.querySelector<HTMLElement>('[autofocus]');
+  (field ?? heading.value?.$el)?.focus({ preventScroll: true });
 }
 </script>
 
 <template>
-  <PrimeDrawer
-    v-model:visible="visible"
-    :position="side"
-    block-scroll
-    :close-on-escape="false"
-    :pt="pt"
-    @show="onShow"
-    @after-hide="onAfterHide"
-  >
-    <template #container="{ closeCallback }">
+  <Sheet v-model:open="visible">
+    <SheetContent
+      :side="side"
+      :show-close-button="false"
+      v-bind="subtitle ? {} : { 'aria-describedby': undefined }"
+      :class="`${MOTION} ${sideClass} border-border-strong bg-card text-foreground`"
+      @open-auto-focus="focusFirst"
+      @close-auto-focus="emit('hide')"
+    >
       <header class="flex shrink-0 items-start gap-3 border-b border-border px-5 pt-4 pb-3">
         <div class="min-w-0 flex-1">
-          <h2
-            :id="titleId"
+          <SheetTitle
             ref="heading"
             tabindex="-1"
             class="m-0 truncate section-title focus-visible:outline-none"
           >
             {{ title }}
-          </h2>
-          <p v-if="subtitle" class="m-0 truncate text-sm text-muted-foreground">{{ subtitle }}</p>
+          </SheetTitle>
+          <SheetDescription v-if="subtitle" class="m-0 truncate text-sm text-muted-foreground">{{
+            subtitle
+          }}</SheetDescription>
           <div v-if="slots.meta" class="mt-2 flex flex-wrap items-center gap-1.5">
             <slot name="meta" />
           </div>
         </div>
-        <IconButton :label="t('common.close')" @click="closeCallback">
-          <X aria-hidden="true" />
-        </IconButton>
+        <SheetClose as-child>
+          <IconButton :label="t('common.close')">
+            <X aria-hidden="true" />
+          </IconButton>
+        </SheetClose>
       </header>
       <div v-if="slots.tabs" class="shrink-0 border-b border-border px-5">
         <slot name="tabs" />
@@ -139,6 +111,6 @@ function onAfterHide() {
       >
         <slot name="footer" />
       </footer>
-    </template>
-  </PrimeDrawer>
+    </SheetContent>
+  </Sheet>
 </template>

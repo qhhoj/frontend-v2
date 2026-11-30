@@ -7,6 +7,8 @@
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/600.css';
 @import './motion.css';
+@import './transitions/modal.css';
+@import './transitions/menu-dropdown.css';
 @import './tokens.css';
 @import './shadcn.css';
 @import './themes/clay-light.css';
@@ -41,8 +43,8 @@
   --text-stat: 26px;
   --text-hero: 40px;
   --text-score: 56px;
-  /* Z scale: z-sticky, z-savebar, z-header, z-bit, z-overlay, z-toast. PrimeVue stacks its own overlays at
-     1000 and modals at 1100, so a toast sits above them. */
+  /* Z scale: z-sticky, z-savebar, z-header, z-bit, z-overlay, z-toast. shadcn's overlays (Dialog, Sheet,
+     Popover, Menu) sit at z-overlay, so a toast sits above them. */
   --z-index-sticky: 10;
   --z-index-savebar: 20;
   --z-index-header: 30;

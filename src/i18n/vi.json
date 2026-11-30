@@ -992,6 +992,7 @@
   },
   "common": {
     "clearSearch": "Xóa từ khóa",
+    "clearChoice": "Bỏ lựa chọn",
     "scrollHint": "Vuốt ngang để xem thêm cột →",
     "retry": "Thử lại",
     "loading": "Đang tải…",

@@ -992,6 +992,7 @@
   },
   "common": {
     "clearSearch": "Clear search",
+    "clearChoice": "Clear selection",
     "scrollHint": "Swipe sideways to see more columns →",
     "retry": "Retry",
     "loading": "Loading…",
