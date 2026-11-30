@@ -1,4 +1,24 @@
-# UI rework: shadcn-vue + transitions.dev
+# Current: polish, then a page-by-page redesign
+
+## Polish (branch `feat/shadcn-polish`, from staging) — merged, checked
+
+Owner asked 2026-11-30: more colour cues, a broken accent chooser, more kinds of motion.
+
+- Accent chooser: every swatch showed the page's accent. Fixed in `src/theme/shadcn.css` (aliases re-declared on `[data-accent]`).
+- Colour cues on the main pages (agent branch `polish/colour-cues`); the colour vocabulary is in the web-style skill (Colour cues).
+- Kit motion (agent branch `polish/kit-motion`): page enter, tooltips, text swap, error shake, input clear, underline slide,
+  drawer stagger, AnimatedNumber, SuccessCheck, ShimmerText, `t-stagger`, Card `interactive`, like pop, skeleton pulse.
+- `npm run check` and `vite build` pass on the merge (214 tests). Owner choice: ship the polish to staging first, in its own PR.
+
+## Next: redesign each page (owner choice 2026-11-30)
+
+- Scope: layout and hierarchy inside the current shadcn look and accent (no new visual direction). Use the new colour cues and
+  motion parts on every page.
+- Avoid what the owner disliked in the Workbench redesign (#512): too dense or busy, hard to navigate, a dated look.
+- Plan: one design spec first (page archetypes, every route mapped to one), a pilot page per archetype, screenshots, then
+  page-group agents with before/after sheets. Branch from the polish branch once it is on staging.
+
+# Earlier: UI rework (shadcn-vue + transitions.dev), merged to staging in #555
 
 Branch `feat/shadcn-rework` (from `main`), pushed; verified at `ddafd694`; no PR opened. Owner choices (2026-11-30):
 shadcn-vue (the Vue port; shadcn/ui is React-only), start from main, shadcn look with the QHHOJ accent as primary,

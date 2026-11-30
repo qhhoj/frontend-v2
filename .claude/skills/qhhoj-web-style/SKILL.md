@@ -20,6 +20,16 @@ Follow this for every change that affects what the site looks like. Decisions: t
 
 **Colour.** Classes use shadcn's names: `background`, `foreground`, `card`, `popover`, `primary` (+ `-foreground`), `secondary`, `muted`, `muted-foreground`, `accent`, `destructive`, `border`, `input`, `ring`. QHHOJ extras: `primary-text` (brand-coloured text, 4.5:1), `primary-soft` + `primary-soft-foreground` (active or selected tint), `border-strong` (menus, popovers), `positive`/`positive-bg`, `destructive-bg`, `warning`/`warning-bg`, `info`/`info-bg`, `tag-1..8`, `verdict-*` (verdicts only), `tier-*`. `accent` and `muted` now mean shadcn's hover fill and grey fill (not the brand colour or muted text): brand is `primary`, muted text is `text-muted-foreground`. The old names (`text-content`, `bg-surface`, `border-line`, `bg-accent-soft`, `ring-focus`, `text-negative` ...) are a lint error (`scripts/retired-utilities.mjs`). No colour literals outside `src/theme/themes/`.
 
+**Colour cues.** A page shows state with colour, not only words. One meaning, one tone:
+- live, running, online, solved, accepted, a gain → `positive` (green);
+- upcoming, scheduled, informational, pinned → `info` (blue);
+- partial, attempted, pending, needs attention, near a limit → `warning` (amber);
+- failed, wrong, banned, over a limit, a loss → `destructive` (red);
+- ended, archived, off, none → muted, no tint;
+- yours, current, selected → brand (`bg-primary-soft text-primary-soft-foreground`, or a `primary` edge);
+- a kind with no order (problem type, tag, contest format, organisation) → one stable tag tone per name, `tagToneOf(name)` in `src/lib/tag-tone.ts` (it hashes the canonical name, never the translated label).
+Rows and cards take a cue as a 3 px start edge plus a light tint (`src/lib/row-cue.ts`; a submission row uses `VERDICT_EDGE_CLASSES` in `src/lib/verdicts.ts`). A countdown turns amber under 15 min and red under 5 (`countdownUrgency`, `ToneCountdown`). Keep the cue small: an edge, a chip or a figure, never a whole page washed in colour.
+
 **Where values live.** Colours: `src/theme/themes/*.css` (`--qh-*`), aliased to shadcn's variables in `src/theme/shadcn.css`. Sizes: `src/theme/tokens.css`. Class names: `@theme` in `src/theme/styles.css`.
 
 **Radius** (shadcn `--radius` 10 px): `rounded-control` 8 (buttons, inputs) · `rounded-cell` 8 (code, small cells) · `rounded-row` 10 (inset tiles, notices, menus) · `rounded-card` 14 (cards, dialogs) · `rounded-pill` (chips, tabs, segmented) · `rounded-skeleton` 8. Stock `rounded-md|lg|xl` belong to generated components only; lint rejects them in app code.

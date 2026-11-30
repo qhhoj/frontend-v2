@@ -36,8 +36,7 @@
   },
   "features/admin/shell/overview/OverviewTile.vue": {
     "AdminChip": 1,
-    "controls": 1,
-    "verdict-tone": 1
+    "controls": 1
   },
   "features/admin/shell/search/AdminCommandPalette.vue": {
     "controls": 2,
