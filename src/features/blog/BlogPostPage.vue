@@ -24,7 +24,7 @@ usePageTitle(() => post.value?.title);
 </script>
 
 <template>
-  <div class="page-column">
+  <div class="page-column [--page-width:var(--qh-page-reading)]">
     <StatePanel
       v-if="isNotFound"
       kind="notFound"
@@ -36,15 +36,14 @@ usePageTitle(() => post.value?.title);
     </StatePanel>
     <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton><PostArticleSkeleton /></template>
-      <div v-if="post" class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]">
-        <div class="flex min-w-0 flex-col gap-6">
-          <PostArticle :post="post" />
-          <CommentsSection :key="post.id" type="blog" :page-key="post.id" class="mt-8" />
-        </div>
-        <aside v-if="author" class="flex flex-col gap-6">
+      <div v-if="post" class="flex min-w-0 flex-col gap-6">
+        <PostArticle :post="post" />
+        <CommentsSection :key="post.id" type="blog" :page-key="post.id" />
+        <!-- A reading page has no rail: the author's other posts come after the comments. -->
+        <template v-if="author">
           <AuthorCard v-if="showsAuthorCard" :username="author.username" />
           <MorePostsCard :username="author.username" :exclude-id="post.id" />
-        </aside>
+        </template>
       </div>
     </QueryState>
   </div>

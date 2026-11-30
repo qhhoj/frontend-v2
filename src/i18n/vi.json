@@ -1102,6 +1102,7 @@
     "ratingDelta": "{delta} sau kỳ thi gần nhất",
     "ratingTier": "Rating · {tier}",
     "ratingChart": "Rating qua {count} kỳ thi, từ {first} đến {last}",
+    "rating": "Rating",
     "solved": "Đã giải",
     "solvedUnrated": "Bài đã giải · chưa có rating",
     "points": "Điểm",

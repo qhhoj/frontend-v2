@@ -97,6 +97,12 @@ async function submit() {
 
 <template>
   <SettingsLayout>
+    <template v-if="session.user" #actions>
+      <AppButton :to="{ name: 'user', params: { username: session.user.username } }">
+        <template #icon><UserRound class="size-4" aria-hidden="true" /></template>
+        {{ $t('settings.profile.viewPublic') }}
+      </AppButton>
+    </template>
     <QueryState :loading="isPending" :error="loadError" @retry="refetch()">
       <template #skeleton>
         <Card as="div" padding="lg" class="flex flex-col gap-5">
@@ -105,7 +111,7 @@ async function submit() {
           <SkeletonBlock class="h-57.5 w-full" />
         </Card>
       </template>
-      <form v-if="draft && profile" class="flex flex-col gap-5" novalidate @submit.prevent="submit">
+      <form v-if="draft && profile" class="flex flex-col gap-6" novalidate @submit.prevent="submit">
         <SaveErrorSummary
           v-if="fieldSummary"
           ref="summaryNotice"
@@ -118,15 +124,6 @@ async function submit() {
           :title="$t('settings.nav.profile')"
           :lead="$t('settings.profile.lead')"
         >
-          <template v-if="session.user" #actions>
-            <AppButton
-              size="sm"
-              :to="{ name: 'user', params: { username: session.user.username } }"
-            >
-              <template #icon><UserRound class="size-4" aria-hidden="true" /></template>
-              {{ $t('settings.profile.viewPublic') }}
-            </AppButton>
-          </template>
           <Notice v-if="saveErrorSentence" tone="danger" bit="sweat">
             {{ saveErrorSentence }}
             <template v-if="offline" #action>
