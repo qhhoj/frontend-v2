@@ -147,7 +147,7 @@ watch(isOpen, (open) => {
                 v-for="(option, index) in options"
                 :key="String(valueOf(option))"
                 :value="valueOf(option)"
-                class="min-h-10 touch:min-h-11"
+                class="min-h-8 touch:min-h-11"
                 @select="pick(option)"
               >
                 <slot name="option" :option="option" :index="index">{{ labelOf(option) }}</slot>

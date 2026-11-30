@@ -186,7 +186,7 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
       <div ref="scroller" :class="tabsScroller(variant, hasMenu)" @scroll.passive="measure">
         <span v-if="slides" ref="pill" aria-hidden="true" class="t-tabs-pill" :class="PILL_CLASS" />
         <ul
-          :class="tabsList(variant, hasMenu)"
+          :class="tabsList(variant, hasMenu && moreItems.length > 0)"
           :data-variant="TABS_LIST_VARIANT[variant]"
           :role="isTablist ? 'tablist' : undefined"
           :aria-label="isTablist ? label : undefined"

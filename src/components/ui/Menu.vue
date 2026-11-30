@@ -97,7 +97,7 @@ const setOpener = (element: HTMLElement | null) => {
           as-child
           :variant="item.danger ? 'destructive' : 'default'"
           :disabled="item.disabled"
-          class="min-h-10 touch:min-h-11"
+          class="min-h-8 touch:min-h-11"
           @select="onSelect(item, $event)"
         >
           <a :href="href" @click="onLinkClick(item, $event)">
