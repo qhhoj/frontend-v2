@@ -40,7 +40,7 @@ const removing = useAdminMutation({
   <section data-testid="ghost-current" :class="[CARD, 'flex min-w-0 flex-col gap-4 p-5']">
     <header class="flex flex-wrap items-center justify-between gap-3">
       <h2 class="text-base font-semibold">{{ $t('admin.ghosts.current.title') }}</h2>
-      <span v-if="ghosts.length" class="text-sm text-muted">
+      <span v-if="ghosts.length" class="text-sm text-muted-foreground">
         {{ $t('admin.ghosts.current.count', { count: ghosts.length }) }}
       </span>
     </header>
@@ -65,8 +65,13 @@ const removing = useAdminMutation({
       :body="$t('admin.ghosts.current.deleteBody')"
       tone="danger"
       :busy="removing.isPending.value"
-      :error-text="removing.failure.value ? failureTextOf(removing.failure.value) : null"
       @confirm="removing.run(undefined)"
-    />
+    >
+      <template #error>
+        <p v-if="removing.failure.value" role="alert" class="text-sm text-destructive">
+          {{ failureTextOf(removing.failure.value) }}
+        </p>
+      </template>
+    </ConfirmDialog>
   </section>
 </template>

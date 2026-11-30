@@ -45,14 +45,18 @@ function open() {
         : t('admin.settings.clear.confirm', { name })
     "
     :busy="clearing.isPending.value"
-    :error-text="clearing.failure.value ? failureTextOf(clearing.failure.value) : null"
     @confirm="clearing.run()"
   >
     <p>{{ t('admin.settings.clear.lead', { key: setting.key }) }}</p>
-    <ul class="list-disc pl-5 text-sm text-muted">
+    <ul class="list-disc pl-5 text-sm text-muted-foreground">
       <li v-for="id in clearConsequences(setting)" :key="id">
         {{ t(`admin.settings.clear.consequences.${id}`) }}
       </li>
     </ul>
+    <template #error>
+      <p v-if="clearing.failure.value" role="alert" class="text-sm text-destructive">
+        {{ failureTextOf(clearing.failure.value) }}
+      </p>
+    </template>
   </ConfirmDialog>
 </template>

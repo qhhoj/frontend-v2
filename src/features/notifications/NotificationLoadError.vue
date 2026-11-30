@@ -16,7 +16,7 @@ defineEmits<{ retry: [] }>();
   >
     <InlineBit :kind="NOTIFICATION_BITS.loadFailed" />
     <strong>{{ $t('notifications.loadFailed') }}</strong>
-    <span class="text-muted">{{ $t(errorMessageKey(error)) }}</span>
+    <span class="text-muted-foreground">{{ $t(errorMessageKey(error)) }}</span>
     <AppButton @click="$emit('retry')">{{ $t('common.retry') }}</AppButton>
   </div>
 </template>

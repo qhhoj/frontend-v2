@@ -26,17 +26,19 @@ const isTakenElsewhere = (remoteId: string, siteLanguageId: string) =>
         $t('admin.externalJudge.languages.caption')
       }}
     </caption>
-    <thead class="text-muted">
+    <thead class="text-muted-foreground">
       <tr>
         <th scope="col" class="py-2 pr-3">{{ $t('admin.externalJudge.languages.remote') }}</th>
         <th scope="col" class="py-2">{{ $t('admin.externalJudge.languages.site') }}</th>
       </tr>
     </thead>
     <tbody>
-      <tr v-for="remote in remoteLanguages" :key="remote.remoteId" class="border-t border-line">
+      <tr v-for="remote in remoteLanguages" :key="remote.remoteId" class="border-t border-border">
         <th scope="row" class="py-2 pr-3 font-normal">
           {{ remote.remoteName }}
-          <span class="font-mono text-caption leading-4 text-muted">{{ remote.remoteId }}</span>
+          <span class="font-mono text-caption leading-4 text-muted-foreground">{{
+            remote.remoteId
+          }}</span>
         </th>
         <td class="py-2">
           <select

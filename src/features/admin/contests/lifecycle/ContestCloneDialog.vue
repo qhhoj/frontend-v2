@@ -85,10 +85,9 @@ function confirm() {
     :title="$t(`${KEY}.confirmTitle`)"
     :confirm-label="$t(`${KEY}.confirm`)"
     :busy="mutation.isPending.value"
-    :error-text="pageFailure"
     @confirm="confirm"
   >
-    <p class="text-muted">{{ $t(`${KEY}.description`) }}</p>
+    <p class="text-muted-foreground">{{ $t(`${KEY}.description`) }}</p>
     <AdminField input-id="clone-key" :label="$t(`${KEY}.keyLabel`)" :error="keyError">
       <template #default="{ id, describedBy, invalid }">
         <input
@@ -110,5 +109,8 @@ function confirm() {
       required
       :hint="endText ? $t(`${KEY}.endLine`, { time: endText }) : undefined"
     />
+    <template #error>
+      <p v-if="pageFailure" role="alert" class="text-sm text-destructive">{{ pageFailure }}</p>
+    </template>
   </ConfirmDialog>
 </template>

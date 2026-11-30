@@ -55,11 +55,11 @@ function open() {
 <template>
   <article :data-testid="`action-${id}`" :class="[CARD, 'flex flex-col gap-3 p-5']">
     <h3 class="m-0 text-base font-semibold">{{ title }}</h3>
-    <p class="text-sm text-muted">{{ description }}</p>
-    <p v-if="isLocked" class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">{{ description }}</p>
+    <p v-if="isLocked" class="text-sm text-muted-foreground">
       {{ needsPermissionText(permission!) }}
     </p>
-    <p v-else-if="unavailable" class="text-sm text-muted">{{ unavailable }}</p>
+    <p v-else-if="unavailable" class="text-sm text-muted-foreground">{{ unavailable }}</p>
     <button
       v-else
       type="button"
@@ -78,10 +78,14 @@ function open() {
       :confirm-label="confirmLabel"
       tone="neutral"
       :busy="mutation.isPending.value"
-      :error-text="mutation.failure.value ? failureTextOf(mutation.failure.value) : null"
       @confirm="mutation.run(undefined)"
     >
       <slot name="confirm-body" />
+      <template #error>
+        <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
+          {{ failureTextOf(mutation.failure.value) }}
+        </p>
+      </template>
     </ConfirmDialog>
   </article>
 </template>

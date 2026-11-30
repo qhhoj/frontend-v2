@@ -12,13 +12,18 @@
     "pending": "{count} pending submissions left to judge."
   },
   "problemOps": {
-    "title": "Rescore one problem",
-    "description": "Recomputes the points of this problem’s contest submissions and of the participations that sent one, without judging again; faster than rescoring the whole contest.",
+    "title": "Rejudge or rescore one problem",
+    "description": "Rejudge resets this problem's submissions in this contest and judges them again. Rescore recomputes their points and the affected participations without judging, which is faster than rescoring the whole contest.",
     "noProblems": "Save at least one problem first.",
     "problemLabel": "Problem",
     "rescore": "Rescore problem",
+    "rejudge": "Rejudge problem…",
     "rescoreQueued": "Rescore of {code} queued.",
-    "toRejudge": "Rejudge a problem: section “While the contest runs”"
+    "rejudged": "{count} submissions of {code} queued for judging.",
+    "rejudgeTitle": "Rejudge problem {label}?",
+    "counting": "Counting submissions…",
+    "willRejudge": "{count} submissions of {code} in this contest will be judged again. Results change as they finish.",
+    "includeLocked": "Also rejudge locked submissions"
   },
   "freezeLock": {
     "title": "Ranking freeze and submission lock",
@@ -119,5 +124,13 @@
       "user": "Only {value}"
     },
     "tiebreakerOf": "Tiebreaker: {value}"
+  },
+  "announcements": {
+    "editNote": "Edits keep the original post time and are not sent again. Use resend to notify.",
+    "previewLabel": "Preview",
+    "previewEmpty": "Nothing to preview yet.",
+    "more": "More actions for “{title}”",
+    "deleted": "Deleted “{title}”.",
+    "saved": "Announcement saved."
   }
 }

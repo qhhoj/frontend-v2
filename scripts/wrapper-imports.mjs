@@ -1,5 +1,4 @@
-// Imports that bypass the src/components/ui/ kit (docs/wrapper-migration.md): the thin wrappers kept for old call sites.
-// Each is a rule of the raw-element ratchet (scripts/raw-elements.mjs): a file may keep the
+// Imports that bypass the src/components/ui/ kit (docs/wrapper-migration.md): the thin wrappers kept for old call sites. Each is a rule of the raw-element ratchet (scripts/raw-elements.mjs): a file may keep the
 // imports its area baseline (scripts/raw-element-baseline/<area>.json) counts, and gains none. eslint.config.js turns the
 // same rules into `no-restricted-imports` so the editor flags a new import as it is typed; a file listed for one wrapper
 // is still refused the others. Specs are not checked; the kit may import no wrapper.
@@ -19,6 +18,7 @@ export const WRAPPERS = [
   wrapper('AdminDataTable', 'features/admin/ui/table/AdminDataTable.vue', 'DataTable'),
   wrapper('AdminPageHeader', 'features/admin/ui/AdminPageHeader.vue', 'PageHeader'),
   wrapper('AdminNotice', 'features/admin/ui/feedback/AdminNotice.vue', 'Notice'),
+  wrapper('GlassCard', 'components/GlassCard.vue', 'Card'),
   wrapper('AdminDrawer', 'features/admin/ui/AdminDrawer.vue', 'Drawer'),
   wrapper('AdminRowMenu', 'features/admin/ui/table/AdminRowMenu.vue', 'RowMenu'),
   wrapper(
@@ -34,13 +34,12 @@ export const WRAPPERS = [
   ),
   wrapper('AdminUserLabel', 'features/admin/ui/AdminUserLabel.vue', 'UserLink'),
   wrapper('SettingsNotice', 'features/account/settings/SettingsNotice.vue', 'Notice'),
-  wrapper('AuthNotice', 'features/auth/AuthNotice.vue', 'Notice'),
   wrapper(
     'use-admin-toast',
     'features/admin/ui/feedback/use-admin-toast.ts',
     'useToast (components/ui/use-toast)',
   ),
-  wrapper('admin-toasts', 'features/admin/ui/feedback/admin-toasts.ts', 'components/ui/toasts'),
+  wrapper('PillTabs', 'components/PillTabs.vue', 'Tabs'),
   wrapper('SubmissionPager', 'features/submissions/SubmissionPager.vue', 'NumberedPager'),
   wrapper('AuthField', 'features/auth/AuthField.vue', 'FormField with TextInput or PasswordInput'),
   wrapper('SettingsCard', 'features/account/settings/SettingsCard.vue', 'Card'),

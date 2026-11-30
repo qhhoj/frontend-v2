@@ -3,7 +3,7 @@ import { computed, useId, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { Lock } from 'lucide-vue-next';
 import OrganizationLogo from '@/features/organizations/OrganizationLogo.vue';
-import SelectField from '@/components/ui/SelectField.vue';
+import { INPUT } from '../ui/controls';
 import CreationOwnerNotice from './CreationOwnerNotice.vue';
 import { useCreationOwnersQuery, initialOwner } from './creation-owners';
 import type { CreationOwner } from './creation-owners';
@@ -42,7 +42,7 @@ const notice = computed<'failed' | 'none' | null>(() => {
 const SITE = '';
 const MAX_CARDS = 6;
 const OWNER_CARD =
-  'flex min-h-10 min-w-0 cursor-pointer items-center gap-2 rounded-row border border-line-control bg-surface-solid px-3 py-1.5 has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:ring-1 has-[:checked]:ring-accent';
+  'flex min-h-10 min-w-0 cursor-pointer items-center gap-2 rounded-row border border-input bg-card px-3 py-1.5 has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:ring-1 has-[:checked]:ring-primary';
 const groupId = useId();
 
 const requestedSlug = computed(() =>
@@ -95,7 +95,7 @@ const ownerHint = computed(() => {
       :class="layout === 'field' && 'w-full'"
       >{{ $t('admin.creation.owner.label') }}</span
     >
-    <span v-if="isLoading" class="text-sm text-muted">{{
+    <span v-if="isLoading" class="text-sm text-muted-foreground">{{
       $t('admin.creation.owner.loading')
     }}</span>
     <template v-else-if="choiceCount === 1">
@@ -103,22 +103,25 @@ const ownerHint = computed(() => {
         <template v-if="owner">
           <OrganizationLogo :organization="owner" />
           <b class="truncate">{{ owner.name }}</b>
-          <span class="text-muted">· {{ $t('admin.creation.owner.orgPrivate') }}</span>
+          <span class="text-muted-foreground">· {{ $t('admin.creation.owner.orgPrivate') }}</span>
         </template>
         <b v-else>{{ $t('admin.creation.owner.site') }}</b>
       </span>
-      <span class="inline-flex items-center gap-1 text-sm text-muted">
+      <span class="inline-flex items-center gap-1 text-sm text-muted-foreground">
         <Lock class="size-3.5" aria-hidden="true" />{{ $t('admin.creation.owner.fixed') }}
       </span>
     </template>
-    <div v-else-if="isSelect" class="min-w-0" :class="layout === 'field' && 'w-full'">
-      <SelectField v-model="selectedSlug" :aria-label="$t('admin.creation.owner.label')">
-        <option v-if="scope.site" :value="SITE">{{ $t('admin.creation.owner.site') }}</option>
-        <option v-for="option in options" :key="option.slug" :value="option.slug">
-          {{ option.name }} ({{ option.problemCodePrefix }}…)
-        </option>
-      </SelectField>
-    </div>
+    <select
+      v-else-if="isSelect"
+      v-model="selectedSlug"
+      :class="[INPUT, layout === 'field' ? 'w-full lg:w-1/2' : 'w-auto max-w-full']"
+      :aria-label="$t('admin.creation.owner.label')"
+    >
+      <option v-if="scope.site" :value="SITE">{{ $t('admin.creation.owner.site') }}</option>
+      <option v-for="option in options" :key="option.slug" :value="option.slug">
+        {{ option.name }} ({{ option.problemCodePrefix }}…)
+      </option>
+    </select>
     <template v-else-if="choiceCount > 1">
       <label v-for="option in options" :key="option.slug" :class="OWNER_CARD">
         <input
@@ -126,11 +129,11 @@ const ownerHint = computed(() => {
           type="radio"
           :name="groupId"
           :value="option.slug"
-          class="size-4 shrink-0 accent-accent"
+          class="size-4 shrink-0 accent-primary"
         />
         <OrganizationLogo :organization="option" />
         <b class="truncate">{{ option.name }}</b>
-        <span class="font-mono text-sm text-muted">{{ option.problemCodePrefix }}…</span>
+        <span class="font-mono text-sm text-muted-foreground">{{ option.problemCodePrefix }}…</span>
       </label>
       <label v-if="scope.site" :class="OWNER_CARD">
         <input
@@ -138,7 +141,7 @@ const ownerHint = computed(() => {
           type="radio"
           :name="groupId"
           :value="SITE"
-          class="size-4 shrink-0 accent-accent"
+          class="size-4 shrink-0 accent-primary"
         />
         <b>{{ $t('admin.creation.owner.site') }}</b>
       </label>
@@ -152,7 +155,7 @@ const ownerHint = computed(() => {
     />
     <span
       v-if="isReady"
-      class="min-w-0 text-caption leading-4 text-muted"
+      class="min-w-0 text-caption leading-4 text-muted-foreground"
       :class="layout === 'field' && 'w-full'"
       >{{ $t(ownerHint) }}</span
     >

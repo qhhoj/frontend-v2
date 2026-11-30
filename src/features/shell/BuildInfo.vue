@@ -8,7 +8,11 @@ const commitUrl = /^[0-9a-f]{7}$/.test(APP_COMMIT)
 </script>
 
 <template>
-  <p data-testid="app-version" class="text-meta text-muted" :title="$t('footer.versionTitle')">
+  <p
+    data-testid="app-version"
+    class="text-meta text-muted-foreground"
+    :title="$t('footer.versionTitle')"
+  >
     {{ $t('footer.version') }}
     <span class="font-mono"
       ><a v-if="commitUrl" :href="commitUrl" class="underline" rel="noopener">{{ APP_COMMIT }}</a

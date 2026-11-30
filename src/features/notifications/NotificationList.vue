@@ -16,9 +16,12 @@ const groups = computed(() => groupByDay(props.items, new Date()));
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
+  <div class="flex flex-col gap-4">
     <section v-for="group in groups" :key="group.key" :aria-labelledby="`${baseId}-${group.key}`">
-      <h2 :id="`${baseId}-${group.key}`" class="text-caption leading-4 font-semibold text-muted">
+      <h2
+        :id="`${baseId}-${group.key}`"
+        class="text-caption leading-4 font-semibold text-muted-foreground"
+      >
         {{ $t(`notifications.${group.key}`) }}
       </h2>
       <ul class="m-0 list-none p-0">

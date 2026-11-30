@@ -43,18 +43,18 @@ const search = useAdminMutation({
       kind="refused"
       :text="failureTextOf(search.failure.value)"
     />
-    <p v-else-if="items?.length === 0" class="text-sm text-muted">
+    <p v-else-if="items?.length === 0" class="text-sm text-muted-foreground">
       {{ $t('admin.externalJudge.search.empty') }}
     </p>
     <template v-else-if="items">
-      <p class="text-caption leading-4 text-muted">
+      <p class="text-caption leading-4 text-muted-foreground">
         {{ $t('admin.externalJudge.search.total', { shown: items.length, total }) }}
       </p>
       <ul class="flex flex-col gap-1" data-testid="external-search-results">
         <li v-for="item in items" :key="`${item.oj}/${item.problemId}`">
           <button
             type="button"
-            class="flex min-h-11 w-full flex-wrap items-baseline gap-x-3 rounded-row border border-line px-3 py-2 text-left hover:bg-surface-hover"
+            class="flex min-h-10 touch:min-h-11 w-full flex-wrap items-baseline gap-x-3 rounded-row border border-border px-3 py-2 text-left hover:bg-accent"
             @click="emit('pick', item)"
           >
             <span class="font-mono text-sm">{{ item.oj }} · {{ item.problemId }}</span>

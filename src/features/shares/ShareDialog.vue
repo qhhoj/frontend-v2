@@ -106,7 +106,7 @@ async function removeLink() {
       <template #skeleton><SkeletonBlock class="h-40 w-full" /></template>
     </QueryState>
     <div v-else-if="state === 'form'" class="flex flex-col gap-5" data-testid="share-form">
-      <p class="m-0 text-sm text-muted">
+      <p class="m-0 text-sm text-muted-foreground">
         {{ $t('share.dialog.snapshot', { time: takenAt }) }}
       </p>
       <ul class="m-0 flex list-none flex-col gap-2 p-0 text-sm">
@@ -118,7 +118,7 @@ async function removeLink() {
           >
         </li>
         <li class="flex items-start gap-2">
-          <X aria-hidden="true" class="mt-0.5 size-4 shrink-0 text-negative" />
+          <X aria-hidden="true" class="mt-0.5 size-4 shrink-0 text-destructive" />
           <span
             ><strong>{{ $t('share.dialog.excludes') }}</strong>
             {{ $t('share.dialog.excludesList') }}</span

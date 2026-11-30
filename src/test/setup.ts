@@ -26,6 +26,7 @@ beforeEach(() => {
   // A strong device by default: low-power `auto` must stay off unless a spec passes weak hints (src/theme/low-power.ts).
   Object.defineProperty(navigator, 'hardwareConcurrency', { value: 8, configurable: true });
   Object.defineProperty(navigator, 'deviceMemory', { value: 8, configurable: true });
+  Element.prototype.scrollIntoView = vi.fn(); // jsdom has none; Reka lists scroll the highlighted item into view
   vi.stubGlobal('scrollTo', vi.fn()); // jsdom does not implement it; the router scrolls on every navigation
   vi.stubGlobal(
     'ResizeObserver',
@@ -34,7 +35,7 @@ beforeEach(() => {
       unobserve() {}
       disconnect() {}
     },
-  ); // popup.ts watches the size of a panel and its opener
+  ); // Reka UI poppers watch their content size
 });
 
 afterEach(() => {
@@ -45,8 +46,6 @@ afterEach(() => {
   delete document.documentElement.dataset.theme;
   delete document.documentElement.dataset.accent;
   delete document.documentElement.dataset.lowPower;
-  delete document.documentElement.dataset.contrast;
-  delete document.documentElement.dataset.background;
   document.documentElement.style.colorScheme = '';
   document.documentElement.lang = '';
   i18n.global.locale.value = DEFAULT_LOCALE;

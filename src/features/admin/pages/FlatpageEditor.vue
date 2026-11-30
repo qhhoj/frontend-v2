@@ -156,7 +156,7 @@ defineExpose({ loadOldValues, focusTitle });
               rows="16"
               :class="[INPUT, 'py-2 font-mono text-sm']"
             />
-            <p class="text-caption leading-4 text-muted">
+            <p class="text-caption leading-4 text-muted-foreground">
               {{ t('admin.pages.field.contentCount', { length: form.content.length }) }}
             </p>
           </AdminField>
@@ -170,7 +170,7 @@ defineExpose({ loadOldValues, focusTitle });
           <input
             v-model="registrationRequired"
             type="checkbox"
-            class="mt-0.5 size-4 accent-accent"
+            class="mt-0.5 size-4 accent-primary"
           />
           <span>{{ t('admin.pages.field.registrationRequired') }}</span>
         </label>
@@ -201,7 +201,7 @@ defineExpose({ loadOldValues, focusTitle });
 
     <section
       v-if="canDelete"
-      :class="[CARD, 'mt-4 border-negative']"
+      :class="[CARD, 'mt-4 border-destructive']"
       :aria-label="t('admin.pages.delete.zone')"
     >
       <AdminFormSection
@@ -226,8 +226,13 @@ defineExpose({ loadOldValues, focusTitle });
       :body="t('admin.pages.delete.body')"
       :confirm-label="t('admin.pages.delete.confirm')"
       :busy="remover.isPending.value"
-      :error-text="remover.failure.value ? failureTextOf(remover.failure.value) : null"
       @confirm="removePage"
-    />
+    >
+      <template #error>
+        <p v-if="remover.failure.value" role="alert" class="text-sm text-destructive">
+          {{ failureTextOf(remover.failure.value) }}
+        </p>
+      </template>
+    </ConfirmDialog>
   </QueryState>
 </template>

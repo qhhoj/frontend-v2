@@ -10,7 +10,6 @@ import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import AdminRefusal from '../../ui/AdminRefusal.vue';
 import AdminSwitch from '../../ui/AdminSwitch.vue';
 import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, buttonClass } from '../../ui/controls';
@@ -88,7 +87,7 @@ const summaryText = computed(() =>
   <section data-testid="publish-card" :class="[CARD, 'flex flex-col gap-4 p-5']">
     <header class="flex flex-col gap-1">
       <h3 class="m-0 text-base font-semibold">{{ $t('admin.contestPublish.title') }}</h3>
-      <p class="text-sm text-muted">{{ $t('admin.contestPublish.description') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.contestPublish.description') }}</p>
     </header>
     <AdminSwitch
       v-model="isAutoOn"
@@ -105,11 +104,17 @@ const summaryText = computed(() =>
       :kind="autoOutcome?.status === 'published' ? 'done' : 'refused'"
       :text="autoText"
     />
-    <AdminRefusal :failure="autoSwitch.failure.value" />
-    <p v-if="!hasEnded" class="text-sm text-muted">{{ $t('admin.contestPublish.notEnded') }}</p>
+    <AdminStatus
+      v-if="autoSwitch.failure.value"
+      kind="refused"
+      :text="failureTextOf(autoSwitch.failure.value)"
+    />
+    <p v-if="!hasEnded" class="text-sm text-muted-foreground">
+      {{ $t('admin.contestPublish.notEnded') }}
+    </p>
     <template v-else>
-      <label class="flex min-h-11 items-center gap-3 font-semibold">
-        <input v-model="withEditorials" type="checkbox" class="size-4 accent-accent" />
+      <label class="flex min-h-(--qh-control) items-center gap-3 font-semibold">
+        <input v-model="withEditorials" type="checkbox" class="size-4 accent-primary" />
         {{ $t('admin.contestPublish.withEditorials') }}
       </label>
       <div class="flex flex-wrap gap-3">
@@ -123,14 +128,14 @@ const summaryText = computed(() =>
         </button>
         <button
           type="button"
-          :class="buttonClass('secondary')"
+          :class="buttonClass('primary')"
           :aria-disabled="!mayPublish || undefined"
           @click="openConfirm"
         >
           {{ $t('admin.contestPublish.publish') }}
         </button>
       </div>
-      <p v-if="!mayPublish" class="text-sm text-muted">
+      <p v-if="!mayPublish" class="text-sm text-muted-foreground">
         {{ $t('admin.contestPublish.dryRunFirst') }}
       </p>
       <AdminStatus
@@ -145,7 +150,7 @@ const summaryText = computed(() =>
       />
       <div v-if="shown" class="flex flex-col gap-2">
         <AdminStatus kind="done" :text="summaryText" />
-        <p v-if="shown.items.length === 0" class="text-sm text-muted">
+        <p v-if="shown.items.length === 0" class="text-sm text-muted-foreground">
           {{ $t('admin.contestPublish.noProblems') }}
         </p>
         <PublishResultTable v-else :items="shown.items" />
@@ -158,8 +163,13 @@ const summaryText = computed(() =>
       :confirm-label="$t('admin.contestPublish.publish')"
       tone="neutral"
       :busy="run.isPending.value"
-      :error-text="run.failure.value ? failureTextOf(run.failure.value) : null"
       @confirm="runReal"
-    />
+    >
+      <template #error>
+        <p v-if="run.failure.value" role="alert" class="text-sm text-destructive">
+          {{ failureTextOf(run.failure.value) }}
+        </p>
+      </template>
+    </ConfirmDialog>
   </section>
 </template>

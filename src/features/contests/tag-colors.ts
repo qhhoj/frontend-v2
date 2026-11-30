@@ -12,7 +12,7 @@ export const TAG_COLOR_CLASSES: Record<TagColor, string> = {
   'tag-8': 'border-transparent bg-tag-8-bg text-tag-8',
 };
 /** A slug without a catalogue entry (legacy, or a deleted tag): the plain chip. */
-export const NEUTRAL_TAG_CLASS = 'border-line text-muted';
+export const NEUTRAL_TAG_CLASS = 'border-border text-muted-foreground';
 export const TAG_COLORS = Object.keys(TAG_COLOR_CLASSES) as TagColor[];
 
 /** The colour of the `index`-th item of a sequence (balloon problem swatches): the eight tag colours, cycling. */

@@ -33,21 +33,27 @@ const save = () =>
     :confirm-label="$t('common.save')"
     :busy="busy"
     :can-confirm="isWithinLimit"
-    :error-text="failureText"
     @confirm="save"
   >
-    <p v-if="tags.length === 0" class="text-muted">{{ $t('orgProblems.tagsDialog.none') }}</p>
+    <p v-if="tags.length === 0" class="text-muted-foreground">
+      {{ $t('orgProblems.tagsDialog.none') }}
+    </p>
     <fieldset v-else class="flex flex-col gap-1">
       <legend class="mb-2 text-sm font-semibold">{{ $t('orgProblems.tagsDialog.legend') }}</legend>
       <label
         v-for="tag in tags"
         :key="tag.id"
-        class="flex min-h-11 cursor-pointer items-center gap-3 rounded-row px-2 hover:bg-surface-hover"
+        class="flex min-h-10 touch:min-h-11 cursor-pointer items-center gap-3 rounded-row px-2 hover:bg-accent"
       >
         <input v-model="checked" type="checkbox" class="size-5" :value="tag.id" />
         <OrgTagChip :tag="tag" />
       </label>
-      <p class="text-caption leading-4 text-muted">{{ $t('orgProblems.tagsDialog.limit') }}</p>
+      <p class="text-caption leading-4 text-muted-foreground">
+        {{ $t('orgProblems.tagsDialog.limit') }}
+      </p>
     </fieldset>
+    <template #error>
+      <p v-if="failureText" role="alert" class="text-sm text-destructive">{{ failureText }}</p>
+    </template>
   </ConfirmDialog>
 </template>

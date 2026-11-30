@@ -16,9 +16,7 @@ const props = defineProps<{ contest: EditableContest }>();
 const route = useRoute();
 const router = useRouter();
 const viewer = useViewerId();
-/** Its own page key: the participants list on the same page pages by `?page=`. */
-const PAGE_KEY = 'announcementsPage';
-const page = computed(() => Math.max(1, Number(route.query[PAGE_KEY]) || 1));
+const page = computed(() => Math.max(1, Number(route.query.page) || 1));
 const justPostedId = ref<string | null>(null);
 const isPushedLive = computed(() => props.contest.settings?.pushAnnouncements ?? false);
 
@@ -37,7 +35,7 @@ const pageCount = computed(() => Math.max(1, Math.ceil(total.value / ANNOUNCEMEN
 const items = computed<Announcement[]>(() => data.value?.items ?? []);
 
 const goToPage = (target: number) =>
-  router.push({ query: { ...route.query, [PAGE_KEY]: String(target) } });
+  router.push({ query: { ...route.query, page: String(target) } });
 
 /** A delete that empties a later page sends the list back one page: an empty page never shows without its pager. */
 watch(data, (answer) => {
@@ -54,7 +52,10 @@ watch(data, (answer) => {
       :is-pushed-live="isPushedLive"
       @posted="(created) => (justPostedId = created.id)"
     />
-    <section class="flex min-w-0 flex-col gap-3" :aria-label="$t('admin.announcements.listLabel')">
+    <section
+      class="flex min-w-0 flex-col gap-3"
+      :aria-label="$t('admin.contests.announcements.listLabel')"
+    >
       <QueryState :loading="isPending" :error="error" @retry="refetch()">
         <template #skeleton>
           <div class="flex flex-col gap-3">
@@ -63,7 +64,9 @@ watch(data, (answer) => {
             <SkeletonBlock class="h-28 w-full" />
           </div>
         </template>
-        <EmptyState v-if="items.length === 0">{{ $t('admin.announcements.empty') }}</EmptyState>
+        <EmptyState v-if="items.length === 0">{{
+          $t('admin.contests.announcements.empty')
+        }}</EmptyState>
         <template v-else>
           <AnnouncementItem
             v-for="item in items"
@@ -73,13 +76,16 @@ watch(data, (answer) => {
             :is-just-posted="item.id === justPostedId"
             :is-pushed-live="isPushedLive"
           />
-          <footer class="flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
-            <span>{{ $t('admin.announcements.pager', { total, page, pages: pageCount }) }}</span>
+          <footer
+            class="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground"
+          >
+            <span>{{
+              $t('admin.contests.announcements.pager', { total, page, pages: pageCount })
+            }}</span>
             <NumberedPager
               v-if="data && pageCount > 1"
               :meta="data.meta"
-              :label="$t('admin.announcements.pagerLabel')"
-              :query-key="PAGE_KEY"
+              :label="$t('admin.contests.announcements.pagerLabel')"
               compact
             />
           </footer>

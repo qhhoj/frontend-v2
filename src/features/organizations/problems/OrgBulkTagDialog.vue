@@ -22,7 +22,7 @@ const confirm = () => {
     emit('confirm', { action: action.value, tagId: tagId.value });
 };
 const OPTION =
-  'flex min-h-11 cursor-pointer items-center gap-3 rounded-row px-2 hover:bg-surface-hover';
+  'flex min-h-10 touch:min-h-11 cursor-pointer items-center gap-3 rounded-row px-2 hover:bg-accent';
 </script>
 
 <template>

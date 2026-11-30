@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query';
 import { computed, nextTick, ref } from 'vue';
 import { ApiError } from '@/api/client';
 import { postTicketMessage } from '@/api/tickets.api';
-import Card from '@/components/ui/Card.vue';
+import GlassCard from '@/components/GlassCard.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { translate } from '@/i18n';
 import { errorMessageKey } from '@/i18n/error-message';
@@ -78,7 +78,7 @@ async function insertCanned(filled: string, title: string) {
 </script>
 
 <template>
-  <Card as="section" :class="isFolded ? 'p-1.5' : 'p-4'">
+  <GlassCard as="section" :class="isFolded ? 'p-1.5' : 'p-5'">
     <form
       data-testid="ticket-reply"
       :data-folded="isFolded || undefined"
@@ -99,11 +99,11 @@ async function insertCanned(filled: string, title: string) {
           name="reply"
           :rows="isFolded ? 1 : 4"
           :placeholder="isFolded ? $t('ticket.replyFolded') : $t('ticket.replyPlaceholder')"
-          class="rounded-cell border border-line-control bg-surface px-3.5 py-2.5 text-base font-normal text-content placeholder:text-muted"
-          :class="isFolded ? 'min-h-11 resize-none' : 'min-h-28'"
+          class="rounded-cell border border-input bg-card px-3.5 py-2.5 text-base font-normal text-foreground placeholder:text-muted-foreground"
+          :class="isFolded ? 'min-h-(--qh-control) resize-none' : 'min-h-28'"
         />
       </label>
-      <p v-if="failureKey" role="alert" class="text-meta text-negative">
+      <p v-if="failureKey" role="alert" class="text-meta text-destructive">
         {{ $t(failureKey) }}
       </p>
       <p class="sr-only" aria-live="polite" data-testid="canned-inserted">{{ insertedText }}</p>
@@ -124,5 +124,5 @@ async function insertCanned(filled: string, title: string) {
         </AppButton>
       </div>
     </form>
-  </Card>
+  </GlassCard>
 </template>

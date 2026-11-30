@@ -48,7 +48,7 @@ const secret = computed<SecretDraft>({
         :class="INPUT"
       />
     </AdminField>
-    <p v-if="enabled && clientId.trim() === ''" class="text-sm text-negative">
+    <p v-if="enabled && clientId.trim() === ''" class="text-sm text-destructive">
       {{ t('admin.settings.oauth.needsClientId') }}
     </p>
     <SecretField

@@ -6,7 +6,6 @@ import type { MaybeRefOrGetter } from 'vue';
 import {
   deleteComment,
   editComment,
-  fetchComment,
   fetchCommentPage,
   fetchCommentVotes,
   fetchRevisions,
@@ -17,7 +16,6 @@ import {
 } from '@/api/comments.api';
 import type { CommentDraft } from '@/api/comments.api';
 import type { CommentPageType } from '@/api/types/comments';
-import { useViewerId } from '@/stores/use-viewer-id';
 
 /** Every cached page number (and viewer) of one comment page. */
 export const commentPageKey = (type: CommentPageType, key: string) =>
@@ -47,16 +45,6 @@ export const useCommentPageQuery = (
   return useQuery({
     ...useViewerKeyed(() => [...commentPageKey(toValue(type), toValue(key)), toValue(page)]),
     queryFn: () => fetchCommentPage(toValue(type), toValue(key), toValue(page)),
-  });
-};
-
-/** One comment (a deep link); idle for an empty id. */
-export const useCommentQuery = (id: MaybeRefOrGetter<string>) => {
-  const viewer = useViewerId();
-  return useQuery({
-    queryKey: computed(() => ['comments', 'detail', toValue(id), viewer.value]),
-    queryFn: () => fetchComment(toValue(id)),
-    enabled: computed(() => Boolean(toValue(id))),
   });
 };
 

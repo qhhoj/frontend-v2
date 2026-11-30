@@ -99,12 +99,12 @@ const resultRows = computed(() =>
         </button>
       </div>
     </form>
-    <p v-if="isTooMany" role="alert" class="text-sm text-negative">
+    <p v-if="isTooMany" role="alert" class="text-sm text-destructive">
       {{
         $t('admin.contestTags.contests.tooMany', { count: typedKeys.length, max: MAX_BULK_ROWS })
       }}
     </p>
-    <p v-if="mutation.failure.value" role="alert" class="text-sm text-negative">
+    <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
       {{ failureTextOf(mutation.failure.value) }}
     </p>
     <ContestBulkResult
@@ -116,14 +116,14 @@ const resultRows = computed(() =>
       <template #skeleton>
         <SkeletonBlock data-skeleton-region="tag-contests" class="h-24 w-full rounded-row" />
       </template>
-      <p v-if="tagged.length === 0" class="text-sm text-muted">
+      <p v-if="tagged.length === 0" class="text-sm text-muted-foreground">
         {{ $t('admin.contestTags.contests.none') }}
       </p>
       <div v-else class="flex flex-col gap-2">
         <label class="flex min-h-10 items-center gap-3 text-sm font-semibold">
           <input
             type="checkbox"
-            class="size-4 accent-accent"
+            class="size-4 accent-primary"
             :checked="selection.isAllSelected.value"
             :indeterminate="selection.isSomeSelected.value"
             @change="selection.toggleAll(checked($event))"
@@ -131,20 +131,18 @@ const resultRows = computed(() =>
           {{ $t('admin.contestTags.contests.listed', { count: data?.meta.total ?? 0 }) }}
         </label>
         <ul
-          class="m-0 flex list-none flex-col divide-y divide-line rounded-row border border-line p-0"
+          class="m-0 flex list-none flex-col divide-y divide-border rounded-row border border-border p-0"
         >
           <li v-for="contest in tagged" :key="contest.key">
-            <label
-              class="flex min-h-10 items-center gap-3 px-3 py-2 text-sm hover:bg-surface-hover"
-            >
+            <label class="flex min-h-10 items-center gap-3 px-3 py-2 text-sm hover:bg-accent">
               <input
                 type="checkbox"
-                class="size-4 shrink-0 accent-accent"
+                class="size-4 shrink-0 accent-primary"
                 :checked="selection.isSelected(contest.key)"
                 @change="selection.toggle(contest.key, checked($event))"
               />
               <span class="shrink-0 font-mono font-semibold">{{ contest.key }}</span>
-              <span class="min-w-0 truncate text-muted">{{ contest.name }}</span>
+              <span class="min-w-0 truncate text-muted-foreground">{{ contest.name }}</span>
             </label>
           </li>
         </ul>

@@ -62,7 +62,7 @@ function open() {
       danger
     >
       <div class="flex flex-wrap items-start justify-between gap-3">
-        <ul class="m-0 min-w-0 flex-1 basis-64 list-disc pl-5 text-sm text-muted">
+        <ul class="m-0 min-w-0 flex-1 basis-64 list-disc pl-5 text-sm text-muted-foreground">
           <li>{{ $t('admin.organizations.delete.keepsContent') }}</li>
           <li>{{ $t('admin.organizations.delete.hidesPosts') }}</li>
           <li>{{ $t('admin.organizations.delete.releasesMembers') }}</li>

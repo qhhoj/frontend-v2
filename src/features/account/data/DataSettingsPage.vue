@@ -43,7 +43,7 @@ const unavailable = computed(
           <Card as="div" padding="lg" class="flex flex-col gap-5">
             <SkeletonBlock class="h-6 w-56" />
             <SkeletonBlock class="h-23 w-full" />
-            <SkeletonBlock class="h-11 w-44" pill />
+            <SkeletonBlock class="h-(--qh-control) w-44" pill />
           </Card>
         </template>
         <DataExportCard v-if="status" :status="status" :username="session.user?.username ?? ''" />

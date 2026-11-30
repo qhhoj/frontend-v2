@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppButton from '@/components/ui/AppButton.vue';
-import FormFieldError from '@/components/ui/FormFieldError.vue';
 import { computed, nextTick, ref, useId } from 'vue';
 import { useRouter } from 'vue-router';
 import { diffRoute, parseSubmissionRef } from './diff-picks';
@@ -38,11 +37,11 @@ function submit() {
 </script>
 
 <template>
-  <div class="border-t border-line px-4 py-3 sm:px-6">
+  <div class="border-t border-border px-4 py-3 sm:px-6">
     <button
       type="button"
       data-testid="compare-open"
-      class="min-h-11 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+      class="min-h-10 touch:min-h-11 text-sm font-semibold text-primary underline-offset-4 hover:underline"
       :aria-expanded="isOpen"
       :aria-controls="formId"
       @click="toggle"
@@ -70,14 +69,16 @@ function submit() {
           spellcheck="false"
           :aria-invalid="errorKey ? 'true' : undefined"
           :aria-describedby="errorKey ? errorId : undefined"
-          class="min-h-11 min-w-0 flex-1 rounded-cell border border-line-control bg-surface-solid px-3 font-mono text-base"
+          class="min-h-(--qh-control) min-w-0 flex-1 rounded-control border border-input bg-card px-3 font-mono text-base"
         />
         <AppButton type="submit">
           {{ $t('sourceDiff.compare.submit') }}
         </AppButton>
       </div>
-      <FormFieldError v-if="errorKey" :id="errorId" role="alert" :message="$t(errorKey)" />
-      <p v-else class="text-meta text-muted">{{ $t('sourceDiff.compare.hint') }}</p>
+      <p v-if="errorKey" :id="errorId" role="alert" class="text-meta text-destructive">
+        {{ $t(errorKey) }}
+      </p>
+      <p v-else class="text-meta text-muted-foreground">{{ $t('sourceDiff.compare.hint') }}</p>
     </form>
   </div>
 </template>

@@ -65,30 +65,30 @@ const restoreShare = () => run(() => restore.mutateAsync(props.share.code));
     <h2 class="section-title">{{ $t('share.details.title') }}</h2>
     <dl class="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
       <template v-if="share.author">
-        <dt class="text-muted">{{ $t('share.details.author') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('share.details.author') }}</dt>
         <dd class="m-0 min-w-0">
           <UserLink :username="share.author.username" :rating="share.author.rating" />
         </dd>
       </template>
       <template v-if="share.problem">
-        <dt class="text-muted">{{ $t('share.details.problem') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('share.details.problem') }}</dt>
         <dd class="m-0 min-w-0">
           <RouterLink
             :to="{ name: 'problem', params: { code: share.problem.code } }"
-            class="text-accent-text hover:underline"
+            class="text-primary-text hover:underline"
             >{{ share.problem.name }}</RouterLink
           >
         </dd>
       </template>
-      <dt class="text-muted">{{ $t('share.details.createdAt') }}</dt>
+      <dt class="text-muted-foreground">{{ $t('share.details.createdAt') }}</dt>
       <dd class="m-0">{{ formatDate(share.createdAt, 'datetime', locale.locale) }}</dd>
       <template v-if="isPaste">
-        <dt class="text-muted">{{ $t('share.details.language') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('share.details.language') }}</dt>
         <dd class="m-0">{{ share.language.name }}</dd>
-        <dt class="text-muted">{{ $t('share.details.size') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('share.details.size') }}</dt>
         <dd class="m-0">{{ sizeText(bytes) }}</dd>
       </template>
-      <dt class="text-muted">{{ $t('share.details.expiry') }}</dt>
+      <dt class="text-muted-foreground">{{ $t('share.details.expiry') }}</dt>
       <dd class="m-0" data-testid="share-expiry">
         {{ expiryMessage(share.expiresAt, Date.now()) }}
       </dd>
@@ -105,7 +105,7 @@ const restoreShare = () => run(() => restore.mutateAsync(props.share.code));
     </Notice>
     <ShareLinkBox v-if="share.viewer.isOwner" :code="share.code" />
     <Notice v-if="failureKey" tone="danger" inline>{{ $t(failureKey) }}</Notice>
-    <p v-if="!share.hiddenReason && !isTakenDown" class="m-0 text-meta text-muted">
+    <p v-if="!share.hiddenReason && !isTakenDown" class="m-0 text-meta text-muted-foreground">
       {{ $t('share.details.public') }}
     </p>
     <div class="flex flex-wrap gap-2">

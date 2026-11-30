@@ -47,7 +47,7 @@ onBeforeUnmount(() => observer?.disconnect());
       v-if="hasMoreRight && !noHint"
       data-testid="scroll-hint"
       aria-hidden="true"
-      class="px-5 pt-3 text-meta text-muted lg:hidden"
+      class="px-5 pt-3 text-meta text-muted-foreground lg:hidden"
     >
       <SkeletonBlock v-if="placeholder" text class="w-48" />
       <template v-else>{{ hint ?? $t('common.scrollHint') }}</template>
@@ -67,13 +67,13 @@ onBeforeUnmount(() => observer?.disconnect());
         v-if="hasMoreLeft"
         data-testid="scroll-shade-left"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 left-0 w-6 bg-linear-to-r from-content/15 to-transparent"
+        class="pointer-events-none absolute inset-y-0 left-0 w-6 bg-linear-to-r from-foreground/15 to-transparent"
       />
       <span
         v-if="hasMoreRight"
         data-testid="scroll-shade-right"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l from-content/15 to-transparent"
+        class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l from-foreground/15 to-transparent"
       />
     </div>
   </div>

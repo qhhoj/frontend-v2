@@ -3,41 +3,29 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SIMILARITY_PAIRS_PAGE_SIZE } from '@/api/similarity.api';
 import type { SimilarityPair } from '@/api/types/similarity';
-import EmptyState from '@/components/EmptyState.vue';
-import UserLink from '@/components/UserLink.vue';
-import AppButton from '@/components/ui/AppButton.vue';
-import DataTable from '@/components/ui/DataTable.vue';
-import type { DataTableColumn } from '@/components/ui/DataTableColumns';
-import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
-import { percentText, percentValue } from './similarity-pairs';
+import AdminUserLabel from '../ui/AdminUserLabel.vue';
+import { buttonClass } from '../ui/controls';
+import AdminDataTable from '../ui/table/AdminDataTable.vue';
+import type { AdminColumn } from '../ui/table/table-columns';
+import { percentText } from './similarity-pairs';
 import type { PairFilter } from './similarity-pairs';
 
 /**
  * A run's pairs, most similar first: the similarity as a right-aligned number with a meter that repeats it, the two
  * authors, problem, language and the overlap figures. Cards below 768 px.
  */
-const props = defineProps<{
-  pairs: SimilarityPair[];
-  total: number;
-  filter: PairFilter;
-  /** The first pairs only, shown inside another page: no pager (the host links to the full list). */
-  preview?: boolean;
-}>();
+const props = defineProps<{ pairs: SimilarityPair[]; total: number; filter: PairFilter }>();
 defineEmits<{ reset: [] }>();
 const { t } = useI18n();
 const locale = useLocaleStore();
 const count = (value: number) => formatNumber(value, locale.locale);
 
-const columns = computed<DataTableColumn[]>(() => [
+const columns = computed<AdminColumn[]>(() => [
   { key: 'similarity', label: t('admin.similarity.pairs.columns.similarity'), align: 'end' },
   { key: 'authors', label: t('admin.similarity.pairs.columns.authors'), priority: 'primary' },
-  {
-    key: 'problemCode',
-    label: t('admin.similarity.pairs.columns.problem'),
-    cellClass: 'whitespace-nowrap',
-  },
+  { key: 'problemCode', label: t('admin.similarity.pairs.columns.problem') },
   { key: 'language', label: t('admin.similarity.pairs.columns.language') },
   { key: 'longest', label: t('admin.similarity.pairs.columns.longest'), align: 'end' },
   {
@@ -66,9 +54,8 @@ const emptyTitle = computed(() =>
 </script>
 
 <template>
-  <DataTable
-    :variant="preview ? 'ledger' : 'surface'"
-    :pager="preview ? undefined : { meta, label: $t('admin.similarity.pairs.pager') }"
+  <AdminDataTable
+    :pager="meta ? { meta, label: $t('admin.similarity.pairs.pager') } : undefined"
     :columns="columns"
     :rows="pairs"
     :row-key="(pair) => pair.id"
@@ -77,47 +64,49 @@ const emptyTitle = computed(() =>
   >
     <template #cell-similarity="{ row }">
       <span class="inline-flex items-center justify-end gap-2">
-        <ProgressBar
-          aria-hidden="true"
-          size="sm"
-          tone="neutral"
-          class="w-12"
-          :value="percentValue(row.similarity)"
-          :label="percentText(row.similarity)"
-        />
+        <span aria-hidden="true" class="h-1.5 w-12 rounded-pill bg-muted">
+          <span
+            class="block h-full rounded-pill bg-primary"
+            :style="{ width: percentText(row.similarity) }"
+          />
+        </span>
         <span class="font-semibold">{{ percentText(row.similarity) }}</span>
       </span>
     </template>
     <template #cell-authors="{ row }">
       <span class="flex min-w-0 flex-wrap items-center gap-2">
-        <UserLink :username="row.left.username" />
+        <AdminUserLabel :username="row.left.username" />
         <span aria-hidden="true">↔</span>
-        <UserLink :username="row.right.username" />
+        <AdminUserLabel :username="row.right.username" />
       </span>
     </template>
     <template #cell-problemCode="{ row }">
       <span class="font-mono">{{ row.problemCode }}</span>
     </template>
     <template #cell-language="{ row }">
-      <span class="font-mono">{{ row.language }}</span>
+      <span>{{ row.language }}</span>
     </template>
     <template #cell-longest="{ row }">{{ count(row.longestFragment) }}</template>
     <template #cell-overlap="{ row }">{{ count(row.totalOverlap) }}</template>
     <template #cell-fragments="{ row }">{{ count(row.fragmentCount) }}</template>
     <template #actions="{ row }">
-      <AppButton size="sm" :to="{ name: 'admin-similarityPair', params: { pairId: row.id } }">
+      <RouterLink
+        :to="{ name: 'admin-similarityPair', params: { pairId: row.id } }"
+        :class="buttonClass('secondary', 'sm')"
+      >
         {{ $t('admin.similarity.pairs.open') }}
-      </AppButton>
+      </RouterLink>
     </template>
     <template #empty>
-      <EmptyState compact>
-        {{ emptyTitle }} {{ $t('admin.similarity.pairs.emptyHint') }}
-        <template #action>
-          <AppButton size="sm" @click="$emit('reset')">
-            {{ $t('admin.similarity.pairs.resetFilters') }}
-          </AppButton>
-        </template>
-      </EmptyState>
+      <div class="flex flex-col items-center gap-2 px-4 py-8 text-center">
+        <p class="m-0 font-semibold">{{ emptyTitle }}</p>
+        <p class="m-0 text-sm text-muted-foreground">
+          {{ $t('admin.similarity.pairs.emptyHint') }}
+        </p>
+        <button type="button" :class="buttonClass('secondary', 'sm')" @click="$emit('reset')">
+          {{ $t('admin.similarity.pairs.resetFilters') }}
+        </button>
+      </div>
     </template>
-  </DataTable>
+  </AdminDataTable>
 </template>

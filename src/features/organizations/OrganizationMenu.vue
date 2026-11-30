@@ -59,7 +59,6 @@ const joinButton = () =>
   document.querySelector<HTMLElement>(
     '[data-testid="membership-panel"] button, [data-testid="membership-panel"] a',
   );
-/** The menu puts focus back on ⋯ before the item runs, so Cancel and Escape return there; after a confirm the dialog's `returnFocusTo` decides. */
 const items = computed<MenuEntry[]>(() => [{ label: t('orgMembership.leave'), run: openLeave }]);
 const errorCopy = computed(() =>
   membership.error.value ? membershipErrorCopy('leave', membership.error.value) : null,
@@ -75,15 +74,8 @@ const body = computed(() => {
 <template>
   <div data-testid="organization-menu">
     <Menu :items="items" :label="$t('orgMembership.menu')">
-      <template #trigger="{ toggle, open, setOpener }">
-        <IconButton
-          :ref="(el) => setOpener((el as { $el?: HTMLElement } | null)?.$el ?? null)"
-          tone="secondary"
-          :label="$t('orgMembership.menu')"
-          aria-haspopup="menu"
-          :aria-expanded="open"
-          @click="toggle"
-        >
+      <template #trigger>
+        <IconButton tone="secondary" :label="$t('orgMembership.menu')">
           <Ellipsis aria-hidden="true" class="size-4" />
         </IconButton>
       </template>

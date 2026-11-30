@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Link2, Pencil, Plus, Trash2 } from 'lucide-vue-next';
-import { openWhileSet } from '@/lib/open-while-set';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CONTEST_TAG_PAGE_SIZE, deleteContestTag } from '@/api/contest-tags.api';
@@ -43,7 +42,12 @@ function openAssign(tag: ContestTag) {
 }
 
 const removing = ref<ContestTag | null>(null);
-const isRemoveOpen = openWhileSet(removing);
+const isRemoveOpen = computed({
+  get: () => removing.value !== null,
+  set: (isOpen: boolean) => {
+    if (!isOpen) removing.value = null;
+  },
+});
 const removal = useAdminMutation({
   mutate: (tag: ContestTag) => deleteContestTag(tag.slug),
   invalidates: () => [CONTEST_TAGS_KEY],
@@ -71,7 +75,7 @@ const columns = computed<AdminColumn[]>(() => [
     key: 'description',
     label: t('admin.contestTags.columns.description'),
     priority: 'meta',
-    cellClass: 'max-w-96 truncate text-muted',
+    cellClass: 'max-w-96 truncate text-muted-foreground',
   },
 ]);
 const menuOf = (tag: ContestTag): RowMenuItem[] => [
@@ -87,7 +91,7 @@ const menuOf = (tag: ContestTag): RowMenuItem[] => [
         <button
           type="button"
           data-testid="tag-create"
-          :class="buttonClass('secondary')"
+          :class="buttonClass('primary')"
           :aria-disabled="isFull || undefined"
           :title="isFull ? $t('admin.contestTags.full') : undefined"
           @click="openEditor(null)"
@@ -155,8 +159,13 @@ const menuOf = (tag: ContestTag): RowMenuItem[] => [
       :confirm-label="$t('admin.contestTags.removeConfirm', { name: removing?.name ?? '' })"
       tone="danger"
       :busy="removal.isPending.value"
-      :error-text="removal.failure.value ? failureTextOf(removal.failure.value) : null"
       @confirm="removing && removal.run(removing)"
-    />
+    >
+      <template #error>
+        <p v-if="removal.failure.value" role="alert" class="text-sm text-destructive">
+          {{ failureTextOf(removal.failure.value) }}
+        </p>
+      </template>
+    </ConfirmDialog>
   </div>
 </template>

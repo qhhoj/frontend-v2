@@ -7,9 +7,7 @@ import { abortSubmission, rejectSubmission, rejudgeSubmission } from '@/api/subm
 import type { SubmissionDetail } from '@/api/types/submissions';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import SubmissionLockControl from './SubmissionLockControl.vue';
-import SubmissionScoreOverride from './SubmissionScoreOverride.vue';
 import AppButton from '@/components/ui/AppButton.vue';
-import Card from '@/components/ui/Card.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { failureTextOf, hasIssueCode } from '@/features/admin/ui/admin-errors';
 import { useAdminMutation } from '@/features/admin/ui/use-admin-mutation';
@@ -42,10 +40,6 @@ const CALLS = {
   abort: abortSubmission,
 } as const;
 
-/**
- * The one quiet panel for staff on a submission page, under the source: rejudge, reject, abort, the lock and the score
- * override, with the reason next to any action that cannot run now. It never sits above the verdict.
- */
 const props = defineProps<{ submission: SubmissionDetail }>();
 const session = useSessionStore();
 const locale = useLocaleStore();
@@ -56,9 +50,7 @@ const actions = computed(() => staffActionsFor(props.submission, can, now.value)
 const isVisible = computed(
   () =>
     holdsAnyStaffPermission(can) &&
-    (hasAnyStaffAction(actions.value) ||
-      props.submission.viewer.canLock ||
-      props.submission.viewer.canOverrideScore),
+    (hasAnyStaffAction(actions.value) || props.submission.viewer.canLock),
 );
 /** The board's order: a judging submission offers abort first, a finished one rejudge first. */
 const order = computed<StaffAction[]>(() =>
@@ -163,18 +155,17 @@ async function confirmAction() {
 </script>
 
 <template>
-  <Card
+  <section
     v-if="isVisible"
     data-testid="staff-panel"
-    padding="sm"
-    class="flex flex-col gap-3"
+    class="flex flex-col gap-3 border-t border-border bg-accent p-6 sm:p-8"
     aria-labelledby="staff-panel-title"
   >
-    <h2 id="staff-panel-title" class="eyebrow">
+    <h2 id="staff-panel-title" class="text-meta font-semibold text-muted-foreground">
       {{ $t('admin.staff.title') }}
     </h2>
-    <p class="text-sm text-muted">{{ $t(stateLineKey) }}</p>
-    <p v-if="lockLine" class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">{{ $t(stateLineKey) }}</p>
+    <p v-if="lockLine" class="text-sm text-muted-foreground">
       {{
         $t(`admin.staff.lock.${lockLine.key}`, {
           time: formatDate(lockLine.time, 'datetime', locale.locale),
@@ -182,7 +173,7 @@ async function confirmAction() {
       }}
     </p>
 
-    <p v-if="submission.judgedOn" class="text-sm text-muted">
+    <p v-if="submission.judgedOn" class="text-sm text-muted-foreground">
       {{ $t('admin.staff.judgedOn', { judge: submission.judgedOn }) }}
     </p>
 
@@ -191,7 +182,6 @@ async function confirmAction() {
         <AppButton
           v-if="actions[action] !== 'hidden'"
           tone="danger"
-          size="sm"
           :disabled="!isReady(action)"
           :aria-describedby="!isReady(action) ? reasonIdOf(action) : undefined"
           @click="openAction(action)"
@@ -203,14 +193,13 @@ async function confirmAction() {
         </AppButton>
       </template>
     </div>
-    <ul class="flex flex-col gap-1 text-sm text-muted">
+    <ul class="flex flex-col gap-1 text-sm text-muted-foreground">
       <li v-for="blocked in blockedReasons" :id="reasonIdOf(blocked.action)" :key="blocked.action">
         {{ blocked.reason }}
       </li>
     </ul>
 
     <SubmissionLockControl v-if="submission.viewer.canLock" :submission="submission" />
-    <SubmissionScoreOverride v-if="submission.viewer.canOverrideScore" :submission="submission" />
 
     <Notice v-if="outcome" :tone="outcome.kind === 'done' ? 'success' : 'danger'">{{
       outcome.text
@@ -226,5 +215,5 @@ async function confirmAction() {
       :busy="mutation.isPending.value"
       @confirm="confirmAction"
     />
-  </Card>
+  </section>
 </template>

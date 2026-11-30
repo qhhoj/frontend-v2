@@ -139,7 +139,7 @@ function submit() {
 
 <template>
   <section :class="[CARD, 'flex flex-col gap-4 p-4 md:p-5']">
-    <h2 class="font-display text-base font-semibold">
+    <h2 class="text-base font-semibold">
       {{ title ?? $t('admin.polygon.form.board') }}
     </h2>
 
@@ -147,12 +147,12 @@ function submit() {
       <div
         v-if="withFile"
         data-testid="polygon-file"
-        class="flex flex-col items-center gap-2 rounded-row border-2 border-dashed border-line-strong bg-surface-strong px-4 py-6 text-center"
-        :class="errorOf('file') && 'border-negative'"
+        class="flex flex-col items-center gap-2 rounded-row border-2 border-dashed border-border-strong bg-muted px-4 py-6 text-center"
+        :class="errorOf('file') && 'border-destructive'"
         @dragover.prevent
         @drop.prevent="onDrop"
       >
-        <FileArchive aria-hidden="true" class="size-6 text-muted" :stroke-width="1.75" />
+        <FileArchive aria-hidden="true" class="size-6 text-muted-foreground" :stroke-width="1.75" />
         <p class="font-semibold">{{ $t('admin.polygon.form.drop') }}</p>
         <p v-if="form.file" class="font-mono text-sm">
           {{
@@ -169,7 +169,7 @@ function submit() {
           :is-pending="isPending"
           @picked="chooseFile"
         />
-        <p v-if="errorOf('file')" role="alert" class="text-sm text-negative">
+        <p v-if="errorOf('file')" role="alert" class="text-sm text-destructive">
           {{ errorOf('file') }}
         </p>
       </div>
@@ -196,16 +196,16 @@ function submit() {
               v-model="form.mode"
               type="radio"
               name="import-mode"
-              class="size-4 accent-accent"
+              class="size-4 accent-primary"
               :value="mode"
               :disabled="!canUseMode(mode)"
             />
             {{ $t(`admin.polygon.form.mode.${mode}`) }}
-            <span v-if="!canUseMode(mode)" class="basis-full pl-6 text-sm text-muted">
+            <span v-if="!canUseMode(mode)" class="basis-full pl-6 text-sm text-muted-foreground">
               {{ needsPermissionText(missingFor(mode) ?? '') }}
             </span>
           </label>
-          <p v-if="errorOf('mode')" class="text-sm text-negative">{{ errorOf('mode') }}</p>
+          <p v-if="errorOf('mode')" class="text-sm text-destructive">{{ errorOf('mode') }}</p>
         </fieldset>
 
         <ProblemCodeField
@@ -267,8 +267,8 @@ function submit() {
         </div>
       </slot>
 
-      <div class="flex flex-col gap-3 border-t border-line pt-4">
-        <h3 v-if="linksPolygon" class="font-display font-semibold">
+      <div class="flex flex-col gap-3 border-t border-border pt-4">
+        <h3 v-if="linksPolygon" class="font-semibold">
           {{ $t('admin.polygonLink.configure.judging') }}
         </h3>
         <div class="grid gap-3 @lg:grid-cols-2">
@@ -298,19 +298,19 @@ function submit() {
 
       <details
         v-if="linksPolygon"
-        class="group border-t border-line pt-2"
+        class="group border-t border-border pt-2"
         data-testid="import-catalog-fold"
       >
         <summary
-          class="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-2 font-display font-semibold"
+          class="flex min-h-(--qh-control) cursor-pointer flex-wrap items-center gap-x-2 font-semibold"
         >
           <ChevronRight
             aria-hidden="true"
-            class="size-4 text-muted transition-transform group-open:rotate-90"
+            class="size-4 text-muted-foreground transition-transform group-open:rotate-90"
             :stroke-width="1.75"
           />
           {{ $t('admin.polygon.form.catalog') }}
-          <span class="font-sans text-meta font-normal text-muted">{{
+          <span class="font-sans text-meta font-normal text-muted-foreground">{{
             isCreate
               ? $t('admin.polygon.form.catalogCreate', { points: POINTS_MIN })
               : $t('admin.polygon.form.catalogUpdate')
@@ -321,12 +321,12 @@ function submit() {
 
       <slot name="before-actions" />
 
-      <div class="flex flex-wrap items-center gap-2 border-t border-line pt-4">
+      <div class="flex flex-wrap items-center gap-2 border-t border-border pt-4">
         <slot name="actions" />
         <p
           v-if="submitReason"
           id="import-submit-reason"
-          class="min-w-0 flex-1 basis-56 text-sm text-muted @lg:text-right"
+          class="min-w-0 flex-1 basis-56 text-sm text-muted-foreground @lg:text-right"
         >
           {{ $t(submitReason) }}
         </p>

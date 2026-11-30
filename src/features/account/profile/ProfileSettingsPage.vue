@@ -165,7 +165,7 @@ async function submit() {
           @discard="undo"
         >
           <template v-if="fixText" #status>
-            <span class="font-semibold text-negative">{{ fixText }}</span>
+            <span class="font-semibold text-destructive">{{ fixText }}</span>
           </template>
         </SaveBar>
       </form>

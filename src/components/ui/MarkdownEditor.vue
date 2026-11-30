@@ -4,12 +4,13 @@ import { useI18n } from 'vue-i18n';
 import UserContent from '@/components/UserContent.vue';
 import { errorMessageKey } from '@/i18n/error-message';
 import { useDebouncedPreview } from '@/lib/use-debounced-preview';
+import { InputGroup, InputGroupAddon, InputGroupTextarea } from '@/components/shadcn/input-group';
+import { TEXTAREA_CLASSES } from './FormField.control';
 import Tabs from './Tabs.vue';
-import TextArea from './TextArea.vue';
 
 /**
- * The one Markdown box: Viết / Xem trước tabs, a textarea as tall as its text (never scrolls inside), a live preview through
- * `preview` (the caller's sanitising render call), the character count and an optional cap. `split` shows both panes side by side
+ * The one Markdown box: Viết / Xem trước tabs, a textarea (shadcn `InputGroupTextarea`) as tall as its text (never scrolls inside), a live preview through
+ * `preview` (the caller's sanitising render call), the hint and character count in the frame's footer, an optional cap. `split` shows both panes side by side
  * from 1024 px (long statements); below that, and without `split`, one pane shows at a time. `#toolbar` sits above the textarea.
  */
 const text = defineModel<string>({ required: true });
@@ -127,51 +128,57 @@ onBeforeUnmount(() => observer.disconnect());
         :id="`${id}-write`"
         role="tabpanel"
         :aria-labelledby="`${id}-write-tab`"
-        class="min-w-0 flex-col gap-2"
+        class="min-w-0 flex-col gap-1.5"
         :class="writeClass"
       >
         <slot name="toolbar" />
-        <TextArea
-          :id="id"
-          ref="area"
-          v-model="text"
-          :rows="rows"
-          :maxlength="maxLength"
-          :aria-label="label"
-          class="resize-none overflow-hidden font-mono"
-          :aria-invalid="error ? 'true' : undefined"
-          :aria-describedby="describedBy"
-        />
-        <p v-if="error" :id="`${id}-error`" role="alert" class="text-sm text-negative">
+        <InputGroup class="h-auto">
+          <InputGroupTextarea
+            :id="id"
+            ref="area"
+            v-model="text"
+            :rows="rows"
+            :maxlength="maxLength"
+            :aria-label="label"
+            :class="[TEXTAREA_CLASSES, 'resize-none overflow-hidden font-mono']"
+            :aria-invalid="error ? 'true' : undefined"
+            :aria-describedby="describedBy"
+          />
+          <InputGroupAddon align="block-end" class="justify-between gap-3 font-normal">
+            <span :id="`${id}-hint`" class="text-caption leading-4">{{
+              hint ?? $t('common.markdown.supported')
+            }}</span>
+            <span class="text-caption leading-4">{{
+              maxLength === undefined
+                ? $t('common.markdown.count', { count: text.length })
+                : $t('common.markdown.countOf', { count: text.length, max: maxLength })
+            }}</span>
+          </InputGroupAddon>
+        </InputGroup>
+        <p v-if="error" :id="`${id}-error`" role="alert" class="text-sm text-destructive">
           {{ error }}
         </p>
-        <div class="flex justify-between gap-3 text-caption leading-4 text-muted">
-          <span :id="`${id}-hint`">{{ hint ?? $t('common.markdown.supported') }}</span>
-          <span>{{
-            maxLength === undefined
-              ? $t('common.markdown.count', { count: text.length })
-              : $t('common.markdown.countOf', { count: text.length, max: maxLength })
-          }}</span>
-        </div>
       </div>
       <div
         :id="`${id}-preview`"
         role="tabpanel"
         :aria-labelledby="`${id}-preview-tab`"
-        class="min-w-0 flex-col gap-2"
+        class="min-w-0 flex-col gap-1.5"
         :class="previewClass"
       >
-        <div class="min-h-40 rounded-row border border-line bg-surface-strong p-4">
+        <div class="min-h-40 rounded-row border border-border bg-muted p-4">
           <UserContent :html="rendered.html.value" />
         </div>
-        <p v-if="rendered.isRateLimited.value" class="text-caption leading-4 text-negative">
+        <p v-if="rendered.isRateLimited.value" class="text-caption leading-4 text-destructive">
           {{ $t('common.markdown.rateLimited') }}
           <template v-if="rendered.retryAfterSeconds.value">
             {{ $t('common.markdown.retryIn', { seconds: rendered.retryAfterSeconds.value }) }}
           </template>
         </p>
-        <p v-if="failureLine" class="text-sm text-negative">{{ failureLine }}</p>
-        <p class="text-caption leading-4 text-muted">{{ $t('common.markdown.previewHint') }}</p>
+        <p v-if="failureLine" class="text-sm text-destructive">{{ failureLine }}</p>
+        <p class="text-caption leading-4 text-muted-foreground">
+          {{ $t('common.markdown.previewHint') }}
+        </p>
       </div>
     </div>
   </div>

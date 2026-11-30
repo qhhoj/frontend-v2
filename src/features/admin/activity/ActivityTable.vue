@@ -8,8 +8,8 @@ import type { ActivityLog } from '@/api/types/activity-admin';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
-import Chip from '@/components/ui/Chip.vue';
-import type { ChipTone } from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
+import type { ChipTone } from '../ui/AdminChip.vue';
 import AdminUserLabel from '../ui/AdminUserLabel.vue';
 import { buttonClass } from '../ui/controls';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
@@ -66,7 +66,7 @@ function openSummary(username: string) {
 
 /** Server errors and refusals stand out; the text (the code) carries the meaning. */
 const toneOf = (statusCode: number): ChipTone =>
-  statusCode >= 500 ? 'danger' : statusCode >= 400 ? 'warning' : 'neutral';
+  statusCode >= 500 ? 'negative' : statusCode >= 400 ? 'caution' : 'neutral';
 const goTo = (next: number) => (page.value = next);
 </script>
 
@@ -96,10 +96,10 @@ const goTo = (next: number) => (page.value = next);
         >
           <AdminUserLabel :username="row.username" :link="false" class="max-w-full" />
         </button>
-        <span v-else class="text-muted">{{ $t('admin.activity.table.guest') }}</span>
+        <span v-else class="text-muted-foreground">{{ $t('admin.activity.table.guest') }}</span>
         <time
           :datetime="row.at"
-          class="font-mono text-caption leading-4 whitespace-nowrap text-muted tabular-nums"
+          class="font-mono text-caption leading-4 whitespace-nowrap text-muted-foreground tabular-nums"
         >
           {{ formatDate(row.at, 'datetimeSeconds', locale.locale) }}
         </time>
@@ -108,13 +108,13 @@ const goTo = (next: number) => (page.value = next);
     <template #cell-request="{ row }">
       <div class="flex min-w-0 flex-col gap-0.5 py-1 font-mono">
         <span class="break-all md:truncate" :title="`${row.method} ${row.path}`">
-          <span class="text-muted">{{ row.method }}</span> {{ row.path }}
+          <span class="text-muted-foreground">{{ row.method }}</span> {{ row.path }}
         </span>
-        <ActivityIp :ip="row.ip" class="text-caption leading-4 text-muted" />
+        <ActivityIp :ip="row.ip" class="text-caption leading-4 text-muted-foreground" />
       </div>
     </template>
     <template #cell-status="{ row }">
-      <Chip :tone="toneOf(row.statusCode)" class="font-mono">{{ row.statusCode }}</Chip>
+      <AdminChip :tone="toneOf(row.statusCode)" class="font-mono">{{ row.statusCode }}</AdminChip>
     </template>
     <template #footer>
       <span>{{ $t('admin.activity.table.page', { page }) }}</span>

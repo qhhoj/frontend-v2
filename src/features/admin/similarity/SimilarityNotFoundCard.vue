@@ -14,7 +14,9 @@ const backToList = () => router.push({ name: 'admin-similarity' });
     <h2 class="section-title">
       {{ $t('admin.similarity.notFound.title') }}
     </h2>
-    <p class="max-w-prose text-sm text-muted">{{ $t('admin.similarity.notFound.body') }}</p>
+    <p class="max-w-prose text-sm text-muted-foreground">
+      {{ $t('admin.similarity.notFound.body') }}
+    </p>
     <button type="button" :class="buttonClass()" @click="backToList">
       {{ $t('admin.similarity.notFound.back') }}
     </button>

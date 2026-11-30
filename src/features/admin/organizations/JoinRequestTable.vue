@@ -156,12 +156,12 @@ const bulkFailure = computed(() => {
           <p v-if="row.reason" class="m-0 text-sm break-words whitespace-pre-line">
             {{ row.reason }}
           </p>
-          <p v-else class="m-0 text-sm text-muted">
+          <p v-else class="m-0 text-sm text-muted-foreground">
             {{ $t('admin.organizations.queue.noReason') }}
           </p>
           <time
             :datetime="row.createdAt"
-            class="font-mono text-caption leading-4 text-muted tabular-nums"
+            class="font-mono text-caption leading-4 text-muted-foreground tabular-nums"
             >{{ timeOf(row.createdAt) }}</time
           >
           <AdminStatus
@@ -175,7 +175,7 @@ const bulkFailure = computed(() => {
         <RouterLink
           data-testid="queue-org"
           :to="{ name: 'admin-organizations', query: { org: row.organizationSlug } }"
-          class="font-mono text-accent-text hover:underline"
+          class="font-mono text-primary-text hover:underline"
           >{{ row.organizationSlug }}</RouterLink
         >
       </template>
@@ -184,7 +184,7 @@ const bulkFailure = computed(() => {
           <AdminChip :tone="row.state === 'A' ? 'positive' : 'negative'">{{
             $t(`admin.organizations.queue.states.${row.state}`)
           }}</AdminChip>
-          <p class="m-0 text-sm text-muted">
+          <p class="m-0 text-sm text-muted-foreground">
             {{ $t('admin.organizations.queue.decidedAt') }}
             <span class="whitespace-nowrap tabular-nums">{{
               row.decidedAt ? timeOf(row.decidedAt) : '—'

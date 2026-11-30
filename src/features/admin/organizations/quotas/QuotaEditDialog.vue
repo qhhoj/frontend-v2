@@ -125,7 +125,7 @@ function submit() {
       />
       <span>
         <span class="font-semibold">{{ $t('admin.quota.unlimitedToggle') }}</span>
-        <span class="block text-muted">{{ $t('admin.quota.unlimitedHint') }}</span>
+        <span class="block text-muted-foreground">{{ $t('admin.quota.unlimitedHint') }}</span>
       </span>
     </label>
     <template #error>

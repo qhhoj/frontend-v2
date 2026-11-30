@@ -57,10 +57,8 @@ export function toPairsRequest(filter: PairFilter): PairsRequest {
   return request;
 }
 
-/** A similarity (0 to 1) as a whole percent. */
-export const percentValue = (similarity: number): number => Math.round(similarity * MAX_PERCENT);
-
-export const percentText = (similarity: number): string => `${percentValue(similarity)}%`;
+export const percentText = (similarity: number): string =>
+  `${Math.round(similarity * MAX_PERCENT)}%`;
 
 type Side = 'left' | 'right';
 

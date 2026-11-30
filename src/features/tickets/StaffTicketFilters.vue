@@ -31,7 +31,7 @@ const apply = () =>
 
 <template>
   <form v-if="canFilterByPeople" class="grid gap-3 sm:grid-cols-2" @submit.prevent="apply">
-    <p class="text-meta text-muted sm:col-span-2">{{ $t('tickets.staffFilters') }}</p>
+    <p class="text-meta text-muted-foreground sm:col-span-2">{{ $t('tickets.staffFilters') }}</p>
     <FormField :label="$t('tickets.creator')">
       <TextInput v-model="creatorText" name="user" type="text" @blur="apply" />
     </FormField>

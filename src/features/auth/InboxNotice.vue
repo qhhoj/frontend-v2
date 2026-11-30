@@ -24,9 +24,12 @@ async function resendMail() {
 
 <template>
   <div class="flex flex-col gap-4">
-    <div role="status" class="flex flex-col gap-2 text-center text-sm leading-relaxed text-muted">
+    <div
+      role="status"
+      class="flex flex-col gap-2 text-center text-sm leading-relaxed text-muted-foreground"
+    >
       <slot />
-      <p v-if="resent" class="font-semibold text-content">{{ $t('auth.inbox.resent') }}</p>
+      <p v-if="resent" class="font-semibold text-foreground">{{ $t('auth.inbox.resent') }}</p>
     </div>
     <AuthError :text="summary" />
     <AppButton block :disabled="coolingDown || pending" @click="resendMail">

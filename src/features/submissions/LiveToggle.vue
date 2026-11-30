@@ -9,9 +9,8 @@ const emit = defineEmits<{ 'update:live': [live: boolean] }>();
 <template>
   <AppButton
     tone="ghost"
-    size="sm"
     data-testid="live-toggle"
-    class="shrink-0 aria-pressed:!border-transparent aria-pressed:!bg-transparent aria-pressed:!text-cue-live"
+    class="shrink-0 aria-pressed:!border-transparent aria-pressed:!bg-transparent aria-pressed:!text-positive"
     :pressed="live"
     :title="$t('submissions.rail.live')"
     @click="emit('update:live', !live)"
@@ -20,7 +19,7 @@ const emit = defineEmits<{ 'update:live': [live: boolean] }>();
       <span
         aria-hidden="true"
         class="size-2 rounded-pill"
-        :class="live ? 'bg-cue-live motion-safe:animate-pulse' : 'bg-line-strong'"
+        :class="live ? 'bg-positive motion-safe:animate-pulse' : 'bg-border-strong'"
       />
     </template>
     {{ $t('submissions.live') }}

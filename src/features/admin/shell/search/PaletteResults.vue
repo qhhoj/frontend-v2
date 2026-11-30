@@ -31,7 +31,7 @@ const groups = computed(() =>
     >
       <span
         :id="`${listboxId}-${group.id}`"
-        class="px-3 pb-1 text-caption leading-4 font-bold tracking-wide text-muted uppercase"
+        class="px-3 pb-1 text-caption leading-4 font-semibold tracking-wide text-muted-foreground uppercase"
       >
         {{ $t(`admin.shell.search.groups.${group.id}`) }}
       </span>
@@ -41,13 +41,13 @@ const groups = computed(() =>
         :key="entry.key"
         role="option"
         :aria-selected="entry.key === activeKey"
-        class="flex min-h-11 cursor-pointer flex-col justify-center rounded-row px-3 py-1.5 aria-selected:bg-accent-soft aria-selected:text-accent-soft-text"
+        class="flex min-h-10 cursor-pointer flex-col touch:min-h-11 justify-center rounded-row px-3 py-1.5 aria-selected:bg-primary-soft aria-selected:text-primary-soft-foreground"
         @mousedown.prevent
         @mousemove="emit('hover', entry.key)"
         @click="emit('choose', entry)"
       >
         <HighlightedText :text="entry.label" :query="term" class="font-semibold" />
-        <span v-if="entry.detail" class="font-mono text-caption leading-4 text-muted">{{
+        <span v-if="entry.detail" class="font-mono text-caption leading-4 text-muted-foreground">{{
           entry.detail
         }}</span>
       </div>

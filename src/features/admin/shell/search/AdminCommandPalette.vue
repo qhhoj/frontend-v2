@@ -68,11 +68,11 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 /** Each opening starts from an empty box; the Modal focuses it (`autofocus`) and later returns focus to the opener. */
-watch(visible, (isOpen) => {
-  if (!isOpen) return;
+function onShow() {
   text.commitNow('');
   activeKey.value = entries.value[0]?.key ?? null;
-});
+}
+watch(visible, (isOpen) => isOpen && onShow());
 /** Between a key and the debounced lookup the records are about to be asked for, not missing. */
 const isWaiting = computed(
   () => records.isSearching.value || text.value.trim() !== searchTerm.value,
@@ -92,16 +92,17 @@ const status = computed(() => {
 <template>
   <Modal
     v-model:visible="visible"
-    :title="$t('admin.shell.search.title')"
-    size="md"
     dismissable
+    size="md"
+    :title="$t('admin.shell.search.title')"
+    class="top-[12vh] translate-y-0"
     data-testid="admin-palette"
   >
     <div class="flex flex-col gap-3">
       <div class="relative">
         <Search
           aria-hidden="true"
-          class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+          class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
         />
         <input
           v-model="text"
@@ -120,7 +121,7 @@ const status = computed(() => {
           @keydown="onKeydown"
         />
       </div>
-      <p role="status" class="text-caption leading-4 text-muted">{{ status }}</p>
+      <p role="status" class="text-caption leading-4 text-muted-foreground">{{ status }}</p>
       <!-- Focusable so a keyboard user can scroll it; the combobox keeps the selection. -->
       <div
         role="region"
@@ -141,7 +142,7 @@ const status = computed(() => {
           {{ $t('admin.shell.search.emptyAdvice') }}
         </EmptyState>
       </div>
-      <p class="hidden text-caption leading-4 text-muted sm:block">
+      <p class="hidden text-caption leading-4 text-muted-foreground sm:block">
         {{ $t('admin.shell.search.keys') }}
       </p>
     </div>

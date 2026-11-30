@@ -1,66 +1,91 @@
 <script setup lang="ts">
 import type { ProblemData } from '@/api/types/problem-data';
-import Checkbox from '@/components/ui/Checkbox.vue';
-import FormField from '@/components/ui/FormField.vue';
-import TextInput from '@/components/ui/TextInput.vue';
+import AdminField from '../../ui/AdminField.vue';
+import AdminCheckbox from '../../ui/form/AdminCheckbox.vue';
+import AdminFormSection from '../../ui/form/AdminFormSection.vue';
 import type { FieldErrors } from '../../ui/admin-errors';
-import { numberBoxValue } from '../../ui/form/number-box';
+import { INPUT } from '../../ui/controls';
+import type { EditorView } from '../../ui/form/editor-view';
 import CheckerPicker from './CheckerPicker.vue';
 import CheckerRuleOptions from './CheckerRuleOptions.vue';
 import GraderPicker from './GraderPicker.vue';
 import IoMethodPicker from './IoMethodPicker.vue';
+import { numberBoxValue } from '../../ui/form/number-box';
 import type { DataForm } from './test-cases';
 
 /**
- * The judging settings of the workbench, without headings of their own (the panel names them). `main`: how a result is
- * compared, with the checker or interactor file, and the input/output method. `more`: what the student hands in, the
- * built-in rule's options and the rarely used output options.
+ * The judging settings above the test list. Basic: the checker type and the input/output method. Advanced: the checker's
+ * rule and options, how the program runs, then the rarely used output options.
  */
 const form = defineModel<DataForm>({ required: true });
-defineProps<{
-  code: string;
-  data: ProblemData;
-  errors: FieldErrors;
-  part: 'main' | 'more';
-}>();
+defineProps<{ code: string; data: ProblemData; errors: FieldErrors; view: EditorView }>();
 const key = 'admin.problems.data.config';
+
+function setOutputNumber(field: 'outputLimit' | 'outputPrefix', event: Event) {
+  form.value[field] = numberBoxValue(event);
+}
 </script>
 
 <template>
-  <template v-if="part === 'main'">
+  <template v-if="view === 'basic'">
     <CheckerPicker v-model="form" :code="code" :data="data" />
     <IoMethodPicker v-model="form" :errors="errors" />
   </template>
-  <div v-else class="flex flex-col gap-4 pb-3">
-    <GraderPicker v-model="form" :code="code" :data="data" />
+  <template v-else>
     <CheckerRuleOptions v-model="form" :errors="errors" />
-    <FormField
-      v-for="field in ['outputLimit', 'outputPrefix'] as const"
-      :key="field"
-      :input-id="`data-${field}`"
-      :label="$t(`admin.problems.data.checker.${field}`)"
-      :hint="$t(`${key}.${field}Hint`)"
-      :error="errors[field]"
+    <GraderPicker v-model="form" :code="code" :data="data" />
+    <AdminFormSection
+      :title="$t(`${key}.advancedTitle`)"
+      :description="$t(`${key}.advancedDescription`)"
     >
-      <TextInput
-        :model-value="form[field] ?? ''"
-        type="number"
-        inputmode="numeric"
-        min="0"
-        @input="form[field] = numberBoxValue($event)"
+      <AdminField
+        v-slot="{ id, describedBy }"
+        input-id="data-outputLimit"
+        :label="$t('admin.problems.data.checker.outputLimit')"
+        :hint="$t(`${key}.outputLimitHint`)"
+        :error="errors.outputLimit"
+      >
+        <input
+          :id="id"
+          :value="form.outputLimit ?? ''"
+          type="number"
+          inputmode="numeric"
+          min="0"
+          :class="INPUT"
+          :aria-describedby="describedBy"
+          @input="setOutputNumber('outputLimit', $event)"
+        />
+      </AdminField>
+      <AdminField
+        v-slot="{ id, describedBy }"
+        input-id="data-outputPrefix"
+        :label="$t('admin.problems.data.checker.outputPrefix')"
+        :hint="$t(`${key}.outputPrefixHint`)"
+        :error="errors.outputPrefix"
+      >
+        <input
+          :id="id"
+          :value="form.outputPrefix ?? ''"
+          type="number"
+          inputmode="numeric"
+          min="0"
+          :class="INPUT"
+          :aria-describedby="describedBy"
+          @input="setOutputNumber('outputPrefix', $event)"
+        />
+      </AdminField>
+      <AdminCheckbox
+        v-model="form.unicode"
+        input-id="data-unicode"
+        :label="$t('admin.problems.data.checker.unicode')"
+        :description="$t(`${key}.unicodeHint`)"
       />
-    </FormField>
-    <Checkbox
-      v-model="form.unicode"
-      input-id="data-unicode"
-      :label="$t('admin.problems.data.checker.unicode')"
-      :description="$t(`${key}.unicodeHint`)"
-    />
-    <Checkbox
-      v-model="form.nobigmath"
-      input-id="data-nobigmath"
-      :label="$t('admin.problems.data.checker.nobigmath')"
-      :description="$t(`${key}.nobigmathHint`)"
-    />
-  </div>
+      <AdminCheckbox
+        v-model="form.nobigmath"
+        input-id="data-nobigmath"
+        :label="$t('admin.problems.data.checker.nobigmath')"
+        :description="$t(`${key}.nobigmathHint`)"
+      />
+    </AdminFormSection>
+  </template>
 </template>

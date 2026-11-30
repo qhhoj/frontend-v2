@@ -32,7 +32,7 @@ const { canUpload, hasFailed, upload } = useLogoUpload(logo, isUploading);
     <template #default="{ id, describedBy, invalid }">
       <div class="flex flex-wrap items-center gap-3">
         <span
-          class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-cell border border-line bg-surface-strong"
+          class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-cell border border-border bg-muted"
         >
           <img
             v-if="logo && !hasFailed"
@@ -43,7 +43,9 @@ const { canUpload, hasFailed, upload } = useLogoUpload(logo, isUploading);
             class="size-full object-cover"
             @error="hasFailed = true"
           />
-          <span v-else aria-hidden="true" class="text-caption leading-4 text-muted">—</span>
+          <span v-else aria-hidden="true" class="text-caption leading-4 text-muted-foreground"
+            >—</span
+          >
         </span>
         <input
           :id="id"

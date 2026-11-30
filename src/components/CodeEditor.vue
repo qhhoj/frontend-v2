@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="code-editor rounded-cell border border-line-control bg-surface-strong"
+    class="code-editor rounded-cell border border-input bg-muted"
     :style="{ '--min-lines': minLines }"
   >
     <div v-show="isEditorReady" ref="host" class="code-editor-host"></div>
@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
       v-if="isLowPower && !isEditorReady"
       :id="hintId"
       data-testid="editor-tab-hint"
-      class="border-t border-line px-3 py-2 font-body text-caption leading-4 text-muted"
+      class="border-t border-border px-3 py-2 font-body text-caption leading-4 text-muted-foreground"
     >
       {{ $t('lowPower.editorHint') }}
     </p>

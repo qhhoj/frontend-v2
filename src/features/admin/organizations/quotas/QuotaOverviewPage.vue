@@ -81,10 +81,12 @@ const { tabs: viewTabs } = useOrganizationViewTabs();
         <RouterLink
           data-testid="quota-org-link"
           :to="{ name: 'admin-organizations', query: { org: row.slug } }"
-          class="font-semibold text-accent-text hover:underline"
+          class="font-semibold text-primary-text hover:underline"
           >{{ row.name }}</RouterLink
         >
-        <span class="block font-mono text-caption leading-4 text-muted">{{ row.slug }}</span>
+        <span class="block font-mono text-caption leading-4 text-muted-foreground">{{
+          row.slug
+        }}</span>
       </template>
       <template #cell-credits="{ row }">
         <QuotaMeter

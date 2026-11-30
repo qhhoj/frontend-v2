@@ -1,8 +1,7 @@
 import type { ContestDetail, ContestProblem, RankingProblem } from '@/api/types/contests';
-import type { CueTone } from '@/components/ui/cue-tones';
 import type { Locale } from '@/i18n';
 import { rankingCell, showsCellTime } from '@/lib/ranking-cells';
-import type { CellKind, RankingCellView, RankingContext } from '@/lib/ranking-cells';
+import type { RankingCellView, RankingContext } from '@/lib/ranking-cells';
 
 export type OwnResultView =
   | { kind: 'cell'; cell: RankingCellView }
@@ -30,19 +29,6 @@ export function ownResultView(problem: ContestProblem, context: RankingContext):
   return result.attempts > 0
     ? { kind: 'attempted', attempts: result.attempts }
     : { kind: 'untouched' };
-}
-
-const CELL_TONES: Partial<Record<CellKind, CueTone>> = {
-  'first-solve': 'full',
-  solved: 'full',
-  partial: 'partial',
-};
-
-/** The row cue of the viewer's own result: full or partial; a try with no points, untouched and pending carry none (icon only). */
-export function ownResultTone(problem: ContestProblem, context: RankingContext): CueTone | null {
-  const view = ownResultView(problem, context);
-  if (view.kind === 'cell') return CELL_TONES[view.cell.kind] ?? null;
-  return null;
 }
 
 /** Attempts left under a cap, never below zero. */

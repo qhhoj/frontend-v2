@@ -37,7 +37,6 @@ function submit() {
     "
     :confirm-label="$t('common.save')"
     :busy="busy"
-    :error-text="failureText"
     @confirm="submit"
   >
     <FormField
@@ -49,7 +48,7 @@ function submit() {
     >
       <TextInput v-model="form.slug" class="font-mono" maxlength="20" autocomplete="off" />
     </FormField>
-    <p v-else class="text-sm text-muted">
+    <p v-else class="text-sm text-muted-foreground">
       {{ $t('orgProblems.tags.slugFixed', { slug: tag.slug }) }}
     </p>
     <FormField
@@ -65,7 +64,7 @@ function submit() {
         <label
           v-for="(color, index) in ORGANIZATION_TAG_COLORS"
           :key="color"
-          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-line-control px-2 has-checked:border-accent"
+          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-input px-2 has-checked:border-primary"
         >
           <input
             v-model="form.color"
@@ -85,5 +84,8 @@ function submit() {
         </label>
       </div>
     </fieldset>
+    <template #error>
+      <p v-if="failureText" role="alert" class="text-sm text-destructive">{{ failureText }}</p>
+    </template>
   </ConfirmDialog>
 </template>

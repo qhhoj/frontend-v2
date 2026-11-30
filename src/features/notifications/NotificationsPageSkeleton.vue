@@ -7,9 +7,9 @@ const PAGE_SKELETON_ROWS = 6;
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
+  <div class="flex flex-col gap-4">
     <section data-skeleton-region="notification-day">
-      <h2 class="text-caption leading-4 font-semibold text-muted">
+      <h2 class="text-caption leading-4 font-semibold text-muted-foreground">
         <SkeletonBlock text class="w-16" />
       </h2>
       <ul class="m-0 list-none p-0">

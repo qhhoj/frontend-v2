@@ -34,7 +34,7 @@ const count = (value: number) => formatNumber(value, locale.locale);
     >
       <table data-testid="language-stats" class="w-full min-w-[480px] border-collapse">
         <thead>
-          <tr class="text-left text-meta text-muted">
+          <tr class="text-left text-meta text-muted-foreground">
             <th scope="col" class="px-4 py-3 font-medium">
               {{ $t('contests.stats.columns.language') }}
             </th>
@@ -53,7 +53,7 @@ const count = (value: number) => formatNumber(value, locale.locale);
           <tr
             v-for="{ language, share } in rows"
             :key="language.languageId"
-            class="border-t border-line"
+            class="border-t border-border"
           >
             <th scope="row" class="px-4 py-3 text-left font-semibold">
               <LanguageLabel :language="{ key: language.languageKey, name: language.name }" />

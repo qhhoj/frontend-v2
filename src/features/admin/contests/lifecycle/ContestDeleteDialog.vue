@@ -51,10 +51,9 @@ watch(visible, (isOpen) => {
     tone="danger"
     :busy="mutation.isPending.value"
     :can-confirm="typedKey.trim() === contestKey"
-    :error-text="mutation.failure.value ? failureTextOf(mutation.failure.value) : null"
     @confirm="mutation.run(undefined)"
   >
-    <p class="text-muted">{{ $t(`${KEY}.confirmBody`) }}</p>
+    <p class="text-muted-foreground">{{ $t(`${KEY}.confirmBody`) }}</p>
     <AdminField input-id="delete-contest-key" :label="$t(`${KEY}.keyLabel`, { key: contestKey })">
       <template #default="{ id, describedBy }">
         <input
@@ -67,5 +66,10 @@ watch(visible, (isOpen) => {
         />
       </template>
     </AdminField>
+    <template #error>
+      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
+        {{ failureTextOf(mutation.failure.value) }}
+      </p>
+    </template>
   </ConfirmDialog>
 </template>

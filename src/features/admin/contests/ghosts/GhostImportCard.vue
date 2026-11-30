@@ -89,7 +89,7 @@ function startReplace() {
   <section data-testid="ghost-import" :class="[CARD, 'flex min-w-0 flex-col gap-5 p-5']">
     <header class="flex flex-col gap-1">
       <h2 class="text-base font-semibold">{{ $t('admin.ghosts.import.title') }}</h2>
-      <p class="text-sm text-muted">{{ $t('admin.ghosts.import.lead') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.ghosts.import.lead') }}</p>
     </header>
     <UploadButton
       data-testid="ghost-csv"
@@ -99,7 +99,7 @@ function startReplace() {
       :label="$t('admin.ghosts.import.chooseFile')"
       @picked="onPicked"
     />
-    <p v-if="pickedFile" class="text-sm text-muted">
+    <p v-if="pickedFile" class="text-sm text-muted-foreground">
       {{ pickedFile.name }} · {{ formatFileSize(pickedFile.size) }}
     </p>
     <AdminSwitch
@@ -118,7 +118,7 @@ function startReplace() {
       </button>
       <button
         type="button"
-        :class="buttonClass('secondary')"
+        :class="buttonClass('primary')"
         :disabled="isBusy"
         :aria-disabled="!preview"
         :aria-describedby="preview ? undefined : needsPreviewId"
@@ -127,27 +127,27 @@ function startReplace() {
         {{ $t('admin.ghosts.import.replace') }}
       </button>
     </div>
-    <p v-if="!preview" :id="needsPreviewId" class="text-sm text-muted">
+    <p v-if="!preview" :id="needsPreviewId" class="text-sm text-muted-foreground">
       {{ $t('admin.ghosts.import.needsPreview') }}
     </p>
     <div
       v-if="refusedRows"
       role="alert"
-      class="flex flex-col gap-3 rounded-cell border border-negative bg-surface-solid p-4"
+      class="flex flex-col gap-3 rounded-cell border border-destructive bg-card p-4"
     >
       <p class="flex flex-wrap items-center gap-3 font-semibold">
         <AdminBit placement="refused" />
         {{ $t('admin.ghosts.import.refusedTitle') }}
       </p>
       <p class="text-sm">{{ $t('admin.ghosts.import.refusedRows') }}</p>
-      <ul class="list-disc pl-5 font-mono text-sm text-negative">
+      <ul class="list-disc pl-5 font-mono text-sm text-destructive">
         <li v-for="(line, index) in refusedRows" :key="index">{{ line }}</li>
       </ul>
-      <p v-if="refusedRows.length >= MAX_REPORTED_ISSUES" class="text-sm text-muted">
+      <p v-if="refusedRows.length >= MAX_REPORTED_ISSUES" class="text-sm text-muted-foreground">
         {{ $t('admin.ghosts.import.refusedTruncated', { count: MAX_REPORTED_ISSUES }) }}
       </p>
     </div>
-    <p v-else-if="failureText" role="alert" class="text-sm text-negative">{{ failureText }}</p>
+    <p v-else-if="failureText" role="alert" class="text-sm text-destructive">{{ failureText }}</p>
     <AdminStatus
       v-if="storedCount !== null"
       kind="done"
@@ -157,7 +157,7 @@ function startReplace() {
       <h3 class="font-semibold">
         {{ $t('admin.ghosts.preview.title', { count: preview.ghosts.length }) }}
       </h3>
-      <div v-if="unranked.length" class="flex flex-col gap-2 rounded-cell border border-line p-4">
+      <div v-if="unranked.length" class="flex flex-col gap-2 rounded-cell border border-border p-4">
         <p class="flex flex-wrap items-center gap-3 text-sm font-semibold">
           <AdminBit placement="refused" />
           {{ $t('admin.ghosts.preview.unranked', { count: unranked.length }) }}
@@ -180,18 +180,22 @@ function startReplace() {
       :confirm-label="$t('admin.ghosts.import.confirm')"
       tone="danger"
       :busy="replacing.isPending.value"
-      :error-text="replacing.failure.value ? failureTextOf(replacing.failure.value) : null"
       @confirm="replacing.run(undefined)"
     >
-      <p class="text-muted">
+      <p class="text-muted-foreground">
         {{ $t('admin.ghosts.import.confirmBody', { next: preview?.ghosts.length ?? 0 }) }}
       </p>
       <a
         :href="csvUrl"
         download
-        class="inline-flex min-h-11 items-center font-semibold text-accent-text underline"
+        class="inline-flex min-h-(--qh-control) items-center font-semibold text-primary-text underline"
         >{{ $t('admin.ghosts.import.download') }}</a
       >
+      <template #error>
+        <p v-if="replacing.failure.value" role="alert" class="text-sm text-destructive">
+          {{ failureTextOf(replacing.failure.value) }}
+        </p>
+      </template>
     </ConfirmDialog>
   </section>
 </template>

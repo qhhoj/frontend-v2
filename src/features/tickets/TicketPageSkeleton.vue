@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Card from '@/components/ui/Card.vue';
+import GlassCard from '@/components/GlassCard.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 
 /** The ticket page's shape while it loads: the header card, three message cards, the side card. Each block mirrors the loaded markup's size. */
@@ -7,9 +7,13 @@ const MESSAGE_ROWS = [0, 1, 2];
 </script>
 
 <template>
-  <div class="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]">
+  <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]">
     <div class="flex min-w-0 flex-col gap-5">
-      <Card as="div" data-skeleton-region="ticket-header" class="flex flex-col gap-3 p-4 sm:p-5">
+      <GlassCard
+        as="div"
+        data-skeleton-region="ticket-header"
+        class="flex flex-col gap-3 p-5 sm:p-6"
+      >
         <p class="text-meta"><SkeletonBlock text class="w-32" /></p>
         <div class="flex flex-wrap items-center gap-2">
           <SkeletonBlock pill class="h-6 w-24" />
@@ -23,7 +27,7 @@ const MESSAGE_ROWS = [0, 1, 2];
           <SkeletonBlock text class="w-full" />
           <span class="sm:hidden"> <SkeletonBlock text class="w-1/2" /></span>
         </div>
-      </Card>
+      </GlassCard>
       <section class="flex flex-col gap-4">
         <p data-skeleton-region="thread-counts" class="text-meta">
           <SkeletonBlock text class="w-40" />
@@ -32,7 +36,7 @@ const MESSAGE_ROWS = [0, 1, 2];
           v-for="row in MESSAGE_ROWS"
           :key="row"
           data-skeleton-region="message"
-          class="flex gap-3 rounded-card border border-line bg-surface p-4"
+          class="flex gap-3 rounded-card border border-border bg-card p-4"
         >
           <SkeletonBlock round class="size-8" />
           <div class="flex min-w-0 flex-1 flex-col gap-2">
@@ -46,8 +50,8 @@ const MESSAGE_ROWS = [0, 1, 2];
         </div>
       </section>
     </div>
-    <Card as="aside" data-skeleton-region="ticket-side" class="p-5">
+    <GlassCard as="aside" data-skeleton-region="ticket-side" class="p-5">
       <SkeletonBlock class="h-40 w-full" />
-    </Card>
+    </GlassCard>
   </div>
 </template>

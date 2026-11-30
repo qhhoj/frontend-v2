@@ -163,10 +163,10 @@ const showUser = (username: string) => change({ user: username, search: '', kind
 <template>
   <div class="flex min-w-0 flex-col gap-3">
     <div class="flex flex-wrap items-start justify-between gap-3">
-      <p class="m-0 max-w-prose text-sm text-muted">
+      <p class="m-0 max-w-prose text-sm text-muted-foreground">
         {{ $t('admin.contests.participants.footnote') }}
       </p>
-      <button type="button" :class="buttonClass('secondary')" @click="isAddOpen = true">
+      <button type="button" :class="buttonClass('primary')" @click="isAddOpen = true">
         <UserPlus aria-hidden="true" class="size-4" :stroke-width="1.75" />
         {{ $t('admin.contestOps.participants.add') }}
       </button>
@@ -247,7 +247,7 @@ const showUser = (username: string) => change({ user: username, search: '', kind
         formatPenalty(row.cumtime, contest.formatName, locale.locale)
       }}</template>
       <template #cell-start="{ row }">
-        <span class="font-mono text-meta tabular-nums">{{ formatInZone(row.realStart) }}</span>
+        <span class="text-meta tabular-nums">{{ formatInZone(row.realStart) }}</span>
       </template>
       <template #cell-rules="{ row }">{{ rulesAcceptanceText(row, locale.locale) }}</template>
       <template #actions="{ row }">

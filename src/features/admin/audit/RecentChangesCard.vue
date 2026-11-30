@@ -47,12 +47,12 @@ const rows = computed(() =>
     data-testid="admin-recent-changes"
   >
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="admin-recent-changes-title" class="font-display text-base font-semibold">
+      <h2 id="admin-recent-changes-title" class="text-base font-semibold">
         {{ $t('admin.audit.recent.title') }}
       </h2>
       <RouterLink
         :to="{ name: adminRouteName('log') }"
-        class="inline-flex min-h-11 items-center text-sm font-semibold text-accent-text hover:underline"
+        class="inline-flex min-h-(--qh-control) items-center text-sm font-semibold text-primary-text hover:underline"
       >
         {{ $t('admin.audit.recent.all') }}
       </RouterLink>
@@ -67,7 +67,7 @@ const rows = computed(() =>
         v-if="rows.length > 0"
         as="ol"
         variant="flat"
-        class="m-0 list-none divide-y divide-line overflow-hidden p-0"
+        class="m-0 list-none divide-y divide-border overflow-hidden p-0"
       >
         <li
           v-for="{ entry, sentence, link } in rows"
@@ -75,7 +75,12 @@ const rows = computed(() =>
           data-testid="audit-entry"
           class="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 py-2.5 text-sm"
         >
-          <i18n-t keypath="admin.audit.sentence" tag="span" class="min-w-0 break-words">
+          <i18n-t
+            scope="global"
+            keypath="admin.audit.sentence"
+            tag="span"
+            class="min-w-0 break-words"
+          >
             <template #actor>
               <span class="font-semibold">{{ sentence.actor ?? $t('admin.audit.system') }}</span>
             </template>
@@ -85,13 +90,13 @@ const rows = computed(() =>
               <RouterLink
                 v-if="link"
                 :to="link"
-                class="relative -my-2.5 inline-block py-2.5 font-mono font-semibold text-accent-text hover:underline touch:after:absolute touch:after:-inset-y-0.5 touch:after:inset-x-0"
+                class="relative -my-2.5 inline-block py-2.5 font-mono font-semibold text-primary-text hover:underline touch:after:absolute touch:after:-inset-y-0.5 touch:after:inset-x-0"
                 >{{ sentence.object }}</RouterLink
               >
               <span v-else class="font-mono" :class="entry.object.deleted && 'line-through'">{{
                 sentence.object
               }}</span>
-              <span v-if="entry.object.deleted" class="text-meta text-muted">
+              <span v-if="entry.object.deleted" class="text-meta text-muted-foreground">
                 ({{ $t('admin.audit.deleted') }})</span
               >
             </template>
@@ -99,13 +104,18 @@ const rows = computed(() =>
           <time
             :datetime="entry.at"
             :title="formatDate(entry.at, 'datetime', locale.locale)"
-            class="shrink-0 text-meta text-muted tabular-nums"
+            class="shrink-0 text-meta text-muted-foreground tabular-nums"
           >
             {{ formatAgo(entry.at, now, locale.locale) }}
           </time>
         </li>
       </Card>
-      <Card v-else as="p" variant="flat" class="px-4 py-6 text-center text-sm text-muted">
+      <Card
+        v-else
+        as="p"
+        variant="flat"
+        class="px-4 py-6 text-center text-sm text-muted-foreground"
+      >
         {{ $t('admin.audit.recent.empty') }}
       </Card>
     </QueryState>

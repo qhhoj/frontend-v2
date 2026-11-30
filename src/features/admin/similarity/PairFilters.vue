@@ -83,7 +83,7 @@ const onMinPercentChange = (event: Event) => {
           :aria-describedby="`${minPercentInputId}-hint`"
           @change="onMinPercentChange"
         />
-        <p :id="`${minPercentInputId}-hint`" class="text-caption leading-4 text-muted">
+        <p :id="`${minPercentInputId}-hint`" class="text-caption leading-4 text-muted-foreground">
           {{
             $t('admin.similarity.pairs.filters.minPercentHint', {
               fraction: filter.minPercent === null ? '' : filter.minPercent / 100,
@@ -96,7 +96,9 @@ const onMinPercentChange = (event: Event) => {
         <button type="button" :class="buttonClass()" @click="emit('reset')">
           {{ $t('admin.similarity.pairs.filters.reset') }}
         </button>
-        <p class="text-sm text-muted">{{ $t('admin.similarity.pairs.filters.hiddenNote') }}</p>
+        <p class="text-sm text-muted-foreground">
+          {{ $t('admin.similarity.pairs.filters.hiddenNote') }}
+        </p>
       </div>
     </form>
   </SettingsCard>

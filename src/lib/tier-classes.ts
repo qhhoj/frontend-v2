@@ -37,4 +37,4 @@ export const TIER_STROKE_CLASSES: Record<TierColor, string> = {
 };
 /** Colour class of a username: undefined rating (not known) keeps the body colour, null (unrated) the unrated tier colour. */
 export const ratingTextClass = (rating: number | null | undefined): string =>
-  rating === undefined ? 'text-content' : TIER_TEXT_CLASSES[tierColor(ratingTier(rating))];
+  rating === undefined ? 'text-foreground' : TIER_TEXT_CLASSES[tierColor(ratingTier(rating))];

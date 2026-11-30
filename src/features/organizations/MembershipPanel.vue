@@ -104,7 +104,7 @@ const retry = () => {
         {{ $t(state === 'canJoin' ? 'orgMembership.join' : 'orgMembership.requestTitle') }}
       </AppButton>
       <OfficialLockNote v-if="lock.isLocked.value" :id="lock.noteId" />
-      <p v-else-if="state === 'canJoin'" :id="openLineId" class="text-meta text-muted">
+      <p v-else-if="state === 'canJoin'" :id="openLineId" class="text-meta text-muted-foreground">
         {{ $t('orgMembership.openLine', { max: MAX_OPEN_ORGANIZATIONS }) }}
       </p>
     </template>

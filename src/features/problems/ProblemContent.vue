@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import type { ContestDetail } from '@/api/types/contests';
 import type { ProblemDetail } from '@/api/types/problems';
+import Card from '@/components/ui/Card.vue';
 import Tabs from '@/components/ui/Tabs.vue';
 import UserName from '@/components/UserName.vue';
 import CommentsSection from '@/features/comments/CommentsSection.vue';
@@ -13,60 +14,49 @@ import { useSessionStore } from '@/stores/session.store';
 import EditorialTab from './EditorialTab.vue';
 import NoStatement from './NoStatement.vue';
 import PdfStatement from './PdfStatement.vue';
+import ProblemFactsCard from './ProblemFactsCard.vue';
 import ProblemHeader from './ProblemHeader.vue';
+import ProblemLimitStrip from './ProblemLimitStrip.vue';
+import ProblemLinksCard from './ProblemLinksCard.vue';
+import ProblemMySubmissions from './ProblemMySubmissions.vue';
+import ProblemSubmitCard from './ProblemSubmitCard.vue';
 import StatementBody from './StatementBody.vue';
 import StatementNote from './StatementNote.vue';
-import SubmitOpenButton from './SubmitOpenButton.vue';
-import ProblemSidePanel from './ProblemSidePanel.vue';
-import SubmitPane from './SubmitPane.vue';
-import SubmitSignInButton from './SubmitSignInButton.vue';
-import { useVerdictToastTracking } from '@/features/submissions/verdict-toast/use-toast-tracking';
+import SubmitDock from './SubmitDock.vue';
 import { hasNoStatement } from './statement-presence';
-import type { ProblemLayout } from './problem-layout';
-import type { ProblemTab } from './problem-tab';
+import type { PROBLEM_LAYOUT } from './problem-layout';
 import { useScoreScale } from './use-contest-problem';
 import { useSubmitForm } from './use-submit-form';
 
 const DEFAULT_TAB = 'statement';
 /**
- * A loaded problem (redesign "Sơn mài"): the header on the page background (eyebrow, title, tabs), then two columns: the
- * statement capped at the reading measure with the in-place editor and the folded comments under it, and the sticky side
- * panel (the primary "Nộp bài", limits, my submissions, links). The editor opens only when the viewer asks. A submission
- * tab has no panel (its table takes the width): its "Nộp bài" is in the header and the editor opens above the table.
- * The page keys this by code, so another problem never inherits the typed code, pick or file.
+ * A loaded problem: header with tabs, the panels, the rail and the submit dock. The page keys it by code, so another problem
+ * never inherits the typed code, pick or file.
  */
 const props = defineProps<{
   problem: ProblemDetail;
-  /** The open tab's id. */
-  tab: string;
-  tabs: ProblemTab[];
-  layout: ProblemLayout;
+  tabs: { id: string; labelKey: string }[];
+  layout: (typeof PROBLEM_LAYOUT)[keyof typeof PROBLEM_LAYOUT];
   /** The viewer's contest holding this problem (its points and the viewer's cell replace the site-wide facts). */
   contest?: ContestDetail | null;
   /** False for an ended contest shown for context: submissions are practice ones, so they score on the site's scale. */
   contestIsLive?: boolean;
 }>();
-const emit = defineEmits<{ gone: []; panel: [open: boolean] }>();
+const tab = defineModel<string>('tab', { required: true });
+defineEmits<{ gone: [] }>();
 const route = useRoute();
-// The submit form is this component's: beside the statement the pane shows it; where the statement takes the whole column
-// (phones, tablets) the sheet does.
+// The submit form is this component's: beside the statement the rail's card opens the dock; where the rail stacks
+// under the statement (phones, tablets) the sheet's bar is the only way in.
 const session = useSessionStore();
 const isSignedIn = computed(() => session.status === 'authenticated');
 const usesSheet = useMediaQuery(() => props.layout.stacked);
-/** The editor and the sheet start closed, so the statement is what the viewer sees first; the panel's button opens them. */
+/** Dock and sheet start closed, so the statement is what the viewer sees first. */
 const submitOpen = ref(false);
-/** The side panel sticks under whatever bar stays at the top: the impersonation banner, else the contest bar. */
-const IMPERSONATION_BANNER_HEIGHT = '3.5rem';
-const stickyTop = computed(() => ({
-  '--pane-top': session.impersonatorId
-    ? IMPERSONATION_BANNER_HEIGHT
-    : 'var(--contest-bar-height, 0px)',
-}));
 // An anonymous viewer would only get a 401 for the fetch, so it is not started.
 const resubmitId = computed(() =>
   isSignedIn.value && typeof route.query.resubmit === 'string' ? route.query.resubmit : null,
 );
-// `?resubmit=`: the prefilled code is the point of the visit, so the pane or the sheet opens for it. Every time the id
+// `?resubmit=`: the prefilled code is the point of the visit, so the dock or sheet opens for it. Every time the id
 // appears, not only on load: an anonymous viewer arrives with it after signing in.
 watch(
   resubmitId,
@@ -78,115 +68,117 @@ watch(
 const scaleContest = () => (props.contestIsLive === false ? null : props.contest);
 const submitForm = useSubmitForm(toRef(props, 'problem'), resubmitId, scaleContest);
 const scoreScale = useScoreScale(() => props.problem, scaleContest);
-// A submission sent here is followed to its verdict by the shell, which toasts it only once the viewer left this page: here the
-// result is always shown (the open pane, the header line beside the closed pane's button, or the phone sheet's bar).
-useVerdictToastTracking({
-  submissionId: submitForm.lastSubmissionId,
-  scale: () => scoreScale.value,
-  wasSolvedBefore: () => props.problem.viewerStatus === 'solved',
-  isResultVisible: () => isSignedIn.value,
-});
 const hasEditorial = computed(() => props.tabs.some((candidate) => candidate.id === 'editorial'));
 const { t } = useI18n();
 const tabItems = computed(() =>
-  props.tabs.map(({ id, labelKey, to }) => ({
-    key: id,
-    label: t(labelKey),
-    to,
-    isCurrent: id === props.tab,
-  })),
+  props.tabs.map(({ id, labelKey }) => ({ key: id, label: t(labelKey), panelId: panelIdOf(id) })),
 );
-/** The statement and the editorial are the frame's own panels; the submission tabs hand the space to the child route. */
-const isFramePanel = computed(() => props.tab === DEFAULT_TAB || props.tab === 'editorial');
-/** The side panel stands beside the statement: the contest's problem list folds to leave the statement its width. */
-const hasPanelBeside = computed(() => isFramePanel.value && !usesSheet.value);
-watch(hasPanelBeside, (isBeside) => emit('panel', isBeside), { immediate: true });
+function panelIdOf(tabId: string) {
+  return `problem-panel-${tabId}`;
+}
 </script>
 
 <template>
   <ProblemArchivedNotice :code="problem.code" :organization-ids="problem.organizations" />
-  <ProblemHeader :problem="problem" :contest="contest">
-    <!-- A submission tab has no side panel: the submit entry sits in its header (the sheet's bar where there is one). -->
-    <template v-if="!isFramePanel && !usesSheet" #actions>
-      <SubmitOpenButton
-        v-if="isSignedIn"
-        :form="submitForm"
-        :open="submitOpen"
-        :show-result="false"
-        @open="submitOpen = true"
-      />
-      <div v-else data-testid="submit-sign-in"><SubmitSignInButton /></div>
-    </template>
-    <Tabs :items="tabItems" :label="$t('problem.tabsLabel')" overflow="scroll" />
-  </ProblemHeader>
-  <!-- The submission tabs: the editor (once opened) above the child route's list or ranking, under the same header. -->
-  <div v-if="!isFramePanel" class="flex min-w-0 flex-col gap-6">
-    <SubmitPane
-      v-model:open="submitOpen"
-      :problem="problem"
-      :form="submitForm"
-      :uses-sheet="usesSheet"
-      :is-signed-in="isSignedIn"
-    />
-    <RouterView />
-  </div>
-  <div v-else :class="layout.grid" :style="stickyTop">
-    <div class="flex min-w-0 flex-col gap-6">
+  <div :class="layout.grid">
+    <!-- The statement tab's card carries the problem header; on the editorial tab the card is header and tabs only. -->
+    <Card as="div" data-testid="statement-card" :class="['min-w-0 p-6 sm:p-8', layout.left]">
+      <ProblemHeader :problem="problem" :section="tab === 'editorial' ? 'editorial' : 'statement'">
+        <template #strip>
+          <ProblemLimitStrip
+            :problem="problem"
+            :is-signed-in="isSignedIn"
+            :has-editorial="hasEditorial"
+            :contest="contest"
+            :class="layout.strip"
+          />
+        </template>
+        <Tabs
+          v-if="tabs.length > 1"
+          v-model="tab"
+          :items="tabItems"
+          :label="$t('problem.tabsLabel')"
+          overflow="scroll"
+        />
+      </ProblemHeader>
       <div
-        v-if="tab === DEFAULT_TAB"
-        data-testid="statement-card"
-        class="flex min-w-0 flex-col gap-4"
+        :id="panelIdOf(DEFAULT_TAB)"
+        :role="tabs.length > 1 ? 'tabpanel' : undefined"
+        :aria-labelledby="tabs.length > 1 ? `${panelIdOf(DEFAULT_TAB)}-tab` : undefined"
+        :hidden="tab !== DEFAULT_TAB"
+        :tabindex="tab === DEFAULT_TAB ? 0 : undefined"
       >
-        <StatementNote v-if="!problem.translated && !problem.pdfStatementUrl" />
-        <PdfStatement
-          v-if="problem.pdfStatementUrl"
-          :problem="problem"
-          :url="problem.pdfStatementUrl"
-          :untranslated="!problem.translated"
-        />
-        <NoStatement
-          v-if="hasNoStatement(problem)"
-          :code="problem.code"
-          :can-edit="problem.canEdit"
-        />
-        <StatementBody v-else :html="problem.descriptionHtml" />
-        <p v-if="problem.authors.length" class="text-meta text-muted">
-          {{ $t('problem.authors') }}
-          <template v-for="(author, index) in problem.authors" :key="author.id"
-            ><template v-if="index">, </template
-            ><UserName :username="author.username" :rating="author.rating"
-          /></template>
-        </p>
+        <template v-if="tab === DEFAULT_TAB">
+          <StatementNote v-if="!problem.translated && !problem.pdfStatementUrl" class="mt-4" />
+          <PdfStatement
+            v-if="problem.pdfStatementUrl"
+            :problem="problem"
+            :url="problem.pdfStatementUrl"
+            :untranslated="!problem.translated"
+            class="mt-4 mb-6 last:mb-0"
+          />
+          <NoStatement
+            v-if="hasNoStatement(problem)"
+            :code="problem.code"
+            :can-edit="problem.canEdit"
+            class="mt-4"
+          />
+          <StatementBody v-else :html="problem.descriptionHtml" class="mt-4" />
+          <p v-if="problem.authors.length" class="mt-6 text-sm text-muted-foreground">
+            {{ $t('problem.authors') }}
+            <template v-for="(author, index) in problem.authors" :key="author.id"
+              ><template v-if="index">, </template
+              ><UserName :username="author.username" :rating="author.rating"
+            /></template>
+          </p>
+        </template>
       </div>
-      <!-- Mounted only while selected, so the editorial request is lazy. -->
-      <EditorialTab v-else-if="hasEditorial" :code="problem.code" @gone="$emit('gone')" />
-      <!-- The editor opens in place, under what the viewer was reading. -->
-      <SubmitPane
-        v-model:open="submitOpen"
+    </Card>
+    <aside
+      data-testid="problem-rail"
+      :aria-label="$t('problem.rail.railLabel')"
+      :class="['-m-1 flex min-w-0 flex-col gap-3.5 p-1', layout.rail]"
+    >
+      <ProblemSubmitCard v-if="!usesSheet" v-model:open="submitOpen" :is-signed-in="isSignedIn" />
+      <ProblemFactsCard
         :problem="problem"
-        :form="submitForm"
-        :uses-sheet="usesSheet"
         :is-signed-in="isSignedIn"
+        :contest="contest"
+        :narrow="layout.facts"
       />
+      <ProblemMySubmissions v-if="isSignedIn" :code="problem.code" :scale="scoreScale" />
+      <ProblemLinksCard :problem="problem" :has-editorial="hasEditorial" :show-pdf="!usesSheet" />
+    </aside>
+    <div :class="['min-w-0', layout.left]">
       <CommentsSection
         v-if="tab === DEFAULT_TAB"
         type="problem"
         :page-key="problem.code"
         :contest-key="problem.contest?.contestKey ?? null"
         placeholder-key="comments.composer.problemPlaceholder"
+        fold-when-empty
+        class="mt-3"
       />
+      <div
+        v-if="hasEditorial"
+        :id="panelIdOf('editorial')"
+        role="tabpanel"
+        :aria-labelledby="`${panelIdOf('editorial')}-tab`"
+        :hidden="tab !== 'editorial'"
+        :tabindex="tab === 'editorial' ? 0 : undefined"
+      >
+        <!-- Mounted only while selected, so the editorial request is lazy. -->
+        <EditorialTab v-if="tab === 'editorial'" :code="problem.code" @gone="$emit('gone')" />
+      </div>
     </div>
-    <ProblemSidePanel
-      :problem="problem"
-      :section="tab === 'editorial' ? 'editorial' : 'statement'"
-      :layout="layout"
-      :is-signed-in="isSignedIn"
-      :contest="contest"
-      :form="submitForm"
-      :submit-open="submitOpen"
-      :uses-sheet="usesSheet"
-      :scale="scoreScale"
-      @open="submitOpen = true"
-    />
   </div>
+  <!-- Keyed by code: another problem never inherits the typed code, pick or file. -->
+  <SubmitDock
+    :key="problem.code"
+    v-model:open="submitOpen"
+    :problem="problem"
+    :form="submitForm"
+    :uses-sheet="usesSheet"
+    :is-signed-in="isSignedIn"
+  />
 </template>

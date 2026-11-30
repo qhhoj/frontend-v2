@@ -38,7 +38,6 @@ function submit() {
     :title="$t('admin.contests.actions.data.prepareTitle')"
     :confirm-label="$t('admin.contests.actions.data.prepareConfirm')"
     :busy="mutation.isPending.value"
-    :error-text="mutation.failure.value ? failureTextOf(mutation.failure.value) : null"
     @confirm="submit"
   >
     <div class="flex flex-col gap-2">
@@ -52,7 +51,7 @@ function submit() {
         aria-describedby="prepare-glob-hint"
         autocomplete="off"
       />
-      <p id="prepare-glob-hint" class="text-caption leading-4 text-muted">
+      <p id="prepare-glob-hint" class="text-caption leading-4 text-muted-foreground">
         {{ $t('admin.contests.actions.data.globHint') }}
       </p>
     </div>
@@ -60,18 +59,23 @@ function submit() {
       <legend class="text-sm font-semibold">
         {{ $t('admin.contests.actions.data.resultsLegend') }}
       </legend>
-      <p class="text-caption leading-4 text-muted">
+      <p class="text-caption leading-4 text-muted-foreground">
         {{ $t('admin.contests.actions.data.resultsHint') }}
       </p>
       <div class="grid grid-cols-3 gap-2 sm:grid-cols-4">
         <label
           v-for="code in SUBMISSION_RESULT_CODES"
           :key="code"
-          class="flex min-h-11 items-center gap-2 text-sm"
+          class="flex min-h-(--qh-control) items-center gap-2 text-sm"
         >
           <input v-model="results" type="checkbox" :value="code" />{{ code }}
         </label>
       </div>
     </fieldset>
+    <template #error>
+      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
+        {{ failureTextOf(mutation.failure.value) }}
+      </p>
+    </template>
   </ConfirmDialog>
 </template>

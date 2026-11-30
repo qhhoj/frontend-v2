@@ -209,7 +209,11 @@ async function confirmUnhide() {
         </form>
       </template>
     </AdminFilterBar>
-    <p v-if="search && isQueueFeed(feed)" class="text-sm text-muted" data-testid="search-summary">
+    <p
+      v-if="search && isQueueFeed(feed)"
+      class="text-sm text-muted-foreground"
+      data-testid="search-summary"
+    >
       {{ $t('admin.posts.search.summary', { text: search }) }}
     </p>
 

@@ -37,7 +37,7 @@ const isHintShown = ref(false);
     >
       <CircleHelp class="size-4" :stroke-width="1.75" />
     </IconButton>
-    <span v-show="isHintShown" :id="hintId" class="basis-full text-meta text-muted">
+    <span v-show="isHintShown" :id="hintId" class="basis-full text-meta text-muted-foreground">
       {{ $t('admin.tickets.detail.markGoodHint') }}
     </span>
   </span>

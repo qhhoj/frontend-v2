@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { ContestTag } from '@/api/types/contest-tags';
 import InlineBit from '@/components/InlineBit.vue';
-import Chip from '@/components/ui/Chip.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { EXTRAS_BITS } from './contest-extras-bits';
 import type { TagFilterState } from './tag-chips';
+import { TAG_COLOR_CLASSES } from './tag-colors';
 
 defineProps<{
   tags: ContestTag[];
@@ -14,6 +14,10 @@ defineProps<{
   hasFailed: boolean;
 }>();
 const emit = defineEmits<{ select: [tag: string | null] }>();
+/** 44 px: these chips are buttons (26 px chips are only for display). */
+const CHIP =
+  'inline-flex min-h-(--qh-control) items-center rounded-control border px-4 text-sm font-semibold whitespace-nowrap hover:bg-accent';
+const PRESSED = 'border-current ring-1 ring-current ring-inset';
 const SKELETON_CHIPS = 5;
 </script>
 
@@ -27,11 +31,11 @@ const SKELETON_CHIPS = 5;
     <p
       v-if="hasFailed"
       data-testid="tag-failed"
-      class="flex items-center gap-2.5 text-sm text-muted"
+      class="flex items-center gap-2.5 text-sm text-muted-foreground"
     >
       <InlineBit :kind="EXTRAS_BITS.tagNotice" />
       <span
-        ><strong class="text-content">{{ $t('contestTags.failedTitle') }}</strong>
+        ><strong class="text-foreground">{{ $t('contestTags.failedTitle') }}</strong>
         {{ $t('contestTags.failedBody') }}</span
       >
     </p>
@@ -45,7 +49,8 @@ const SKELETON_CHIPS = 5;
         v-for="index in SKELETON_CHIPS"
         :key="index"
         data-skeleton-region="tag-chip"
-        class="h-8 w-24 shrink-0"
+        pill
+        class="h-(--qh-control) w-24 shrink-0"
       />
     </div>
     <nav
@@ -55,18 +60,29 @@ const SKELETON_CHIPS = 5;
     >
       <ul class="m-0 flex w-max list-none gap-2 p-0 sm:w-auto sm:flex-wrap">
         <li>
-          <Chip :pressed="selected === null || state === 'unknown'" @click="emit('select', null)">
+          <button
+            type="button"
+            :aria-pressed="selected === null || state === 'unknown'"
+            :class="[
+              CHIP,
+              'border-border bg-muted text-foreground',
+              (selected === null || state === 'unknown') && PRESSED,
+            ]"
+            @click="emit('select', null)"
+          >
             {{ $t('contestTags.all') }}
-          </Chip>
+          </button>
         </li>
         <li v-for="tag in tags" :key="tag.slug">
-          <Chip
-            :pressed="selected === tag.slug"
+          <button
+            type="button"
+            :aria-pressed="selected === tag.slug"
             :title="tag.description || undefined"
+            :class="[CHIP, TAG_COLOR_CLASSES[tag.color], selected === tag.slug && PRESSED]"
             @click="emit('select', tag.slug)"
           >
             {{ tag.name }}
-          </Chip>
+          </button>
         </li>
       </ul>
     </nav>

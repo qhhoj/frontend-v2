@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
-import { openWhileSet } from '@/lib/open-while-set';
 import { computed, ref, toRef } from 'vue';
 import type { ProblemTag } from '@/api/types/organization-problems';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import Card from '@/components/ui/Card.vue';
+import GlassCard from '@/components/GlassCard.vue';
 import InlineBit from '@/components/InlineBit.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
@@ -30,7 +29,12 @@ const { save, remove } = useOrgTagActions(toRef(props, 'slug'));
 const editing = ref<ProblemTag | null>(null);
 const isFormOpen = ref(false);
 const deleting = ref<ProblemTag | null>(null);
-const isDeleteOpen = openWhileSet(deleting);
+const isDeleteOpen = computed({
+  get: () => deleting.value !== null,
+  set: (isOpen: boolean) => {
+    if (!isOpen) deleting.value = null;
+  },
+});
 const isFull = computed(() => props.tags.length >= MAX_TAGS);
 const saveFailure = computed(() => (save.error.value ? orgFailureText(save.error.value) : ''));
 const removeFailure = computed(() =>
@@ -60,35 +64,39 @@ function confirmDelete() {
 </script>
 
 <template>
-  <Card
+  <GlassCard
     as="section"
     data-testid="org-tag-catalogue"
     aria-labelledby="org-tags-title"
     class="flex flex-col gap-3 p-5"
   >
     <header class="flex items-center justify-between gap-2">
-      <h2 id="org-tags-title" class="font-display text-base font-bold">
+      <h2 id="org-tags-title" class="text-base font-semibold tracking-tight">
         {{ $t('orgProblems.tags.title') }}
       </h2>
-      <span class="text-sm text-muted">{{
+      <span class="text-sm text-muted-foreground">{{
         $t('orgProblems.tags.count', { count: tags.length, max: MAX_TAGS })
       }}</span>
     </header>
     <QueryState :loading="isLoading" :error="error" @retry="$emit('retry')">
       <template #skeleton>
         <ul data-skeleton-region="org-tag-list" class="flex flex-col gap-1">
-          <li v-for="index in 3" :key="index" class="flex min-h-11 items-center gap-2">
+          <li
+            v-for="index in 3"
+            :key="index"
+            class="flex min-h-10 touch:min-h-11 items-center gap-2"
+          >
             <SkeletonBlock pill class="h-6 w-28" />
           </li>
         </ul>
       </template>
-      <p v-if="tags.length === 0" class="flex items-center gap-2 text-sm text-muted">
+      <p v-if="tags.length === 0" class="flex items-center gap-2 text-sm text-muted-foreground">
         <InlineBit :kind="ORG_BITS.tagsEmpty" />{{ $t('orgProblems.tags.empty') }}
       </p>
       <ul v-else class="flex flex-col gap-1">
         <li v-for="tag in tags" :key="tag.id" class="flex items-center gap-2">
           <OrgTagChip :tag="tag" />
-          <span class="min-w-0 truncate font-mono text-caption leading-4 text-muted">{{
+          <span class="min-w-0 truncate font-mono text-caption leading-4 text-muted-foreground">{{
             tag.slug
           }}</span>
           <IconButton
@@ -126,8 +134,13 @@ function confirmDelete() {
       :body="$t('orgProblems.tags.deleteBody')"
       :confirm-label="$t('orgProblems.tags.deleteConfirm')"
       :busy="remove.isPending.value"
-      :error-text="removeFailure"
       @confirm="confirmDelete"
-    />
-  </Card>
+    >
+      <template #error>
+        <p v-if="removeFailure" role="alert" class="text-sm text-destructive">
+          {{ removeFailure }}
+        </p>
+      </template>
+    </ConfirmDialog>
+  </GlassCard>
 </template>

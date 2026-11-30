@@ -36,7 +36,11 @@ const rateLimitText = computed(() => {
 <template>
   <AdminStatus v-if="isDone" kind="queued" :text="$t('admin.similarity.start.queued')" />
   <AdminStatus v-else-if="isRefused" kind="refused" :text="$t('admin.similarity.start.conflict')">
-    <RouterLink v-if="runningTo" :to="runningTo" class="min-h-11 font-semibold underline">
+    <RouterLink
+      v-if="runningTo"
+      :to="runningTo"
+      class="min-h-(--qh-control) font-semibold underline"
+    >
       {{ $t('admin.similarity.start.openRunning') }}
     </RouterLink>
   </AdminStatus>

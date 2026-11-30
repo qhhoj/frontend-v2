@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import Chip from '@/components/ui/Chip.vue';
 import { problemTypeLabel } from '@/features/problems/problem-type-label';
 import { computed, ref, useId } from 'vue';
 import { Plus } from 'lucide-vue-next';
+import Chip from '@/components/ui/Chip.vue';
 import type { ProblemEditingMeta } from '@/api/types/problem-editing';
 import LanguageLabel from '@/components/language/LanguageLabel.vue';
 import { usePermissions } from '@/stores/use-permissions';
@@ -14,16 +14,7 @@ import { EDIT_ALL_PROBLEM, lockNotice } from './field-lock';
 import type { ProblemForm } from './problem-form';
 
 const form = defineModel<ProblemForm>({ required: true });
-/** `part`: the licence is rarely changed and sits apart from the rest (group, types, languages) on the workbench. */
-const props = withDefaults(
-  defineProps<{
-    meta: ProblemEditingMeta;
-    errors: FieldErrors;
-    sectionId?: string;
-    part?: 'classes' | 'license';
-  }>(),
-  { sectionId: undefined, part: 'classes' },
-);
+const props = defineProps<{ meta: ProblemEditingMeta; errors: FieldErrors; sectionId?: string }>();
 const { can } = usePermissions();
 const isStaffLocked = computed(() => !can(EDIT_ALL_PROBLEM));
 const allowedLanguagesLockId = useId();
@@ -76,19 +67,10 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
 <template>
   <AdminFormSection
     :id="sectionId"
-    :title="
-      $t(
-        part === 'license'
-          ? 'admin.problems.general.classes.license'
-          : 'admin.problems.general.sections.classes',
-      )
-    "
-    :description="
-      part === 'license' ? undefined : $t('admin.problems.general.descriptions.classes')
-    "
+    :title="$t('admin.problems.general.sections.classes')"
+    :description="$t('admin.problems.general.descriptions.classes')"
   >
     <AdminField
-      v-if="part === 'classes'"
       v-slot="{ id, describedBy }"
       input-id="problem-group"
       :label="$t('admin.problems.general.classes.group')"
@@ -100,7 +82,6 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
       </select>
     </AdminField>
     <AdminField
-      v-if="part === 'license'"
       v-slot="{ id, describedBy }"
       input-id="problem-license"
       :label="$t('admin.problems.general.classes.license')"
@@ -120,22 +101,24 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
       </select>
     </AdminField>
 
-    <div v-if="part === 'classes'" class="flex flex-col gap-2 lg:col-span-2">
+    <div class="flex flex-col gap-2 lg:col-span-2">
       <h3 class="text-sm font-semibold">
         {{ $t('admin.problems.general.classes.types')
-        }}<span aria-hidden="true" class="ml-0.5 text-negative">*</span>
+        }}<span aria-hidden="true" class="ml-0.5 text-destructive">*</span>
       </h3>
       <ul v-if="form.typeIds.length > 0" class="flex flex-wrap gap-2">
         <li v-for="typeId in form.typeIds" :key="typeId">
           <Chip
+            size="md"
             removable
             :remove-label="$t('admin.ui.removeChip', { name: typeNameOf(typeId) })"
             @remove="removeType(typeId)"
-            >{{ typeNameOf(typeId) }}</Chip
           >
+            {{ typeNameOf(typeId) }}
+          </Chip>
         </li>
       </ul>
-      <p v-if="errors.typeIds" class="text-sm text-negative">{{ errors.typeIds }}</p>
+      <p v-if="errors.typeIds" class="text-sm text-destructive">{{ errors.typeIds }}</p>
       <div v-if="unpickedTypes.length > 0" class="flex flex-wrap items-center gap-2">
         <select
           id="problem-type-pick"
@@ -156,13 +139,12 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
     </div>
 
     <fieldset
-      v-if="part === 'classes'"
       class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0 lg:col-span-2"
       :aria-describedby="isStaffLocked ? allowedLanguagesLockId : undefined"
     >
       <legend class="text-sm font-semibold">
         {{ $t('admin.problems.general.classes.allowedLanguages') }}
-        <span class="font-normal text-muted tabular-nums">{{
+        <span class="font-normal text-muted-foreground tabular-nums">{{
           $t('admin.problems.general.classes.allowedCount', {
             count: form.allowedLanguages.length,
             total: meta.languages.length,
@@ -184,7 +166,7 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
         <label v-for="language in meta.languages" :key="language.id" :class="CHECK_CHIP">
           <input
             type="checkbox"
-            class="size-4 accent-accent"
+            class="size-4 accent-primary"
             :checked="form.allowedLanguages.includes(language.id)"
             :disabled="isStaffLocked"
             @change="setLanguageAllowed(language.id, ($event.target as HTMLInputElement).checked)"
@@ -192,13 +174,13 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
           <LanguageLabel :language="language" />
         </label>
       </div>
-      <p v-if="errors.allowedLanguages" class="text-sm text-negative" role="alert">
+      <p v-if="errors.allowedLanguages" class="text-sm text-destructive" role="alert">
         {{ errors.allowedLanguages }}
       </p>
       <p
         v-if="isStaffLocked"
         :id="allowedLanguagesLockId"
-        class="text-caption leading-4 text-muted"
+        class="text-caption leading-4 text-muted-foreground"
       >
         {{ lockNotice(isStaffLocked) }}
       </p>

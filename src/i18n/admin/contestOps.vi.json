@@ -12,13 +12,18 @@
     "pending": "Còn {count} bài nộp đang chờ chấm."
   },
   "problemOps": {
-    "title": "Tính lại điểm một bài",
-    "description": "Tính lại điểm các bài nộp của bài này trong kỳ thi và các lượt tham gia liên quan, không chấm lại; nhanh hơn tính lại cả kỳ thi.",
+    "title": "Chấm lại hoặc tính lại điểm một bài",
+    "description": "Chấm lại sẽ đặt lại các bài nộp của bài này trong kỳ thi và chấm lại từ đầu. Tính lại điểm chỉ tính lại điểm của các bài nộp và các lượt tham gia liên quan, không chấm lại, nhanh hơn tính lại cả kỳ thi.",
     "noProblems": "Hãy lưu ít nhất một bài trước.",
     "problemLabel": "Bài",
     "rescore": "Tính lại điểm bài",
+    "rejudge": "Chấm lại bài…",
     "rescoreQueued": "Đã xếp hàng tính lại điểm bài {code}.",
-    "toRejudge": "Chấm lại bài: mục “Khi kỳ thi diễn ra”"
+    "rejudged": "Đã xếp hàng chấm lại {count} bài nộp của {code}.",
+    "rejudgeTitle": "Chấm lại bài {label}?",
+    "counting": "Đang đếm bài nộp…",
+    "willRejudge": "{count} bài nộp của {code} trong kỳ thi sẽ được chấm lại. Kết quả thay đổi dần khi chấm xong.",
+    "includeLocked": "Chấm lại cả bài nộp đã khóa"
   },
   "freezeLock": {
     "title": "Đóng băng bảng xếp hạng và khóa bài nộp",
@@ -45,7 +50,7 @@
     "refreeze": {
       "button": "Đóng băng",
       "title": "Đóng băng bảng xếp hạng?",
-      "body": "Bảng xếp hạng học sinh thấy ngừng cập nhật trong những phút cuối kỳ thi. Kỳ thi được tính lại điểm.",
+      "body": "Bảng xếp hạng công khai ngừng cập nhật trong những phút cuối kỳ thi. Kỳ thi được tính lại điểm.",
       "confirm": "Đóng băng"
     },
     "lock": {
@@ -119,5 +124,13 @@
       "user": "Chỉ {value}"
     },
     "tiebreakerOf": "Phân định hòa: {value}"
+  },
+  "announcements": {
+    "editNote": "Bản sửa giữ nguyên thời gian đăng và không được gửi lại. Dùng gửi lại để thông báo.",
+    "previewLabel": "Xem trước",
+    "previewEmpty": "Chưa có gì để xem trước.",
+    "more": "Thao tác khác với thông báo “{title}”",
+    "deleted": "Đã xóa thông báo “{title}”.",
+    "saved": "Đã lưu thông báo."
   }
 }

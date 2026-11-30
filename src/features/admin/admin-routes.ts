@@ -1,5 +1,5 @@
 import type { RouteComponent, RouteRecordRaw } from 'vue-router';
-import { ADMIN_SCREENS, adminRouteName, isSiteScreen } from './admin-screens';
+import { ADMIN_SCREENS, adminRouteName } from './admin-screens';
 import type { AdminScreen, AdminScreenId } from './admin-screens';
 
 type Loader = () => Promise<RouteComponent | { default: RouteComponent }>;
@@ -11,24 +11,24 @@ const SCREEN_COMPONENTS: Record<AdminScreenId, Loader> = {
   problemNew: () => import('./problems/general/ProblemCreatePage.vue'),
   polygonImport: () => import('./problems/polygon/PolygonWizardPage.vue'),
   problemImport: () => import('./problems/import/ZipImportPage.vue'),
-  problemGeneral: () => import('./problems/workbench/ProblemWorkbenchPage.vue'),
-  problemStatements: () => import('./problems/workbench/ProblemWorkbenchPage.vue'),
-  problemEditorial: () => import('./problems/workbench/ProblemWorkbenchPage.vue'),
-  problemData: () => import('./problems/workbench/ProblemWorkbenchPage.vue'),
-  problemFiles: () => import('./problems/workbench/ProblemWorkbenchPage.vue'),
-  problemExternal: () => import('./problems/workbench/ProblemWorkbenchPage.vue'),
+  problemGeneral: () => import('./problems/ProblemEditorPage.vue'),
+  problemStatements: () => import('./problems/ProblemEditorPage.vue'),
+  problemEditorial: () => import('./problems/ProblemEditorPage.vue'),
+  problemData: () => import('./problems/ProblemEditorPage.vue'),
+  problemFiles: () => import('./problems/ProblemEditorPage.vue'),
+  problemExternal: () => import('./problems/ProblemEditorPage.vue'),
   types: () => import('./catalogs/ProblemCatalogsPage.vue'),
   contests: () => import('./contests/ContestsIndexPage.vue'),
   contestNew: () => import('./contests/general/ContestCreatePage.vue'),
   contestTags: () => import('./contest-tags/ContestTagsPage.vue'),
-  contestGeneral: () => import('./contests/workbench/ContestWorkbenchPage.vue'),
-  contestProblems: () => import('./contests/workbench/ContestWorkbenchPage.vue'),
-  contestAnnouncements: () => import('./contests/workbench/ContestWorkbenchPage.vue'),
-  contestRanking: () => import('./contests/workbench/ContestWorkbenchPage.vue'),
-  contestActions: () => import('./contests/workbench/ContestWorkbenchPage.vue'),
-  contestParticipants: () => import('./contests/workbench/ContestWorkbenchPage.vue'),
-  contestGhosts: () => import('./contests/workbench/ContestWorkbenchPage.vue'),
-  contestData: () => import('./contests/workbench/ContestWorkbenchPage.vue'),
+  contestGeneral: () => import('./contests/ContestEditorPage.vue'),
+  contestProblems: () => import('./contests/ContestEditorPage.vue'),
+  contestAnnouncements: () => import('./contests/ContestEditorPage.vue'),
+  contestRanking: () => import('./contests/ContestEditorPage.vue'),
+  contestActions: () => import('./contests/ContestEditorPage.vue'),
+  contestParticipants: () => import('./contests/ContestEditorPage.vue'),
+  contestGhosts: () => import('./contests/ContestEditorPage.vue'),
+  contestData: () => import('./contests/ContestEditorPage.vue'),
   similarity: () => import('./similarity/SimilarityRunsPage.vue'),
   similarityPairs: () => import('./similarity/SimilarityPairsPage.vue'),
   similarityPair: () => import('./similarity/SimilarityPairPage.vue'),
@@ -58,12 +58,7 @@ const SCREEN_COMPONENTS: Record<AdminScreenId, Loader> = {
   organizationQuotas: () => import('./organizations/quotas/QuotaOverviewPage.vue'),
 };
 
-/** Every `/admin` route: signed-in, the admin-area rules of the guard, and the admin texts loaded before it renders. */
-const AREA_META = { requiresAuth: true, adminArea: true } as const;
-/** The admin shell draws the route. */
-const ADMIN_META = { ...AREA_META, layout: 'admin' } as const;
-/** A teacher's screen (`shell: 'site'` in `ADMIN_SCREENS`): the site shell draws the route, behind `SiteScreenGate`. */
-const SITE_META = { ...AREA_META, siteScreen: true } as const;
+const ADMIN_META = { requiresAuth: true, adminArea: true, layout: 'admin' } as const;
 
 const screenRoute = (id: AdminScreenId): RouteRecordRaw => {
   const screen: AdminScreen = ADMIN_SCREENS[id];
@@ -72,7 +67,7 @@ const screenRoute = (id: AdminScreenId): RouteRecordRaw => {
     name: adminRouteName(id),
     component: SCREEN_COMPONENTS[id],
     meta: {
-      ...(isSiteScreen(id) ? SITE_META : ADMIN_META),
+      ...ADMIN_META,
       titleKey: `admin.shell.screens.${id}`,
       permission: screen.permission ?? undefined,
       capability: screen.capability,

@@ -28,13 +28,9 @@ export const rankingPollMs = (isLowPower: boolean) =>
   isLowPower ? LOW_POWER_RANKING_POLL_MS : RANKING_POLL_MS;
 
 /** A page of contests per viewer: after backend 4c every row carries the viewer's own state. */
-export const useContestListQuery = (
-  query: Ref<ContestListQuery>,
-  isEnabled: MaybeRefOrGetter<boolean> = true,
-) => {
+export const useContestListQuery = (query: Ref<ContestListQuery>) => {
   const viewerId = useViewerId();
   return useQuery({
-    enabled: () => toValue(isEnabled),
     queryKey: computed(() => ['contests', 'list', viewerId.value, query.value]),
     queryFn: () => fetchContests(query.value),
     placeholderData: computed(() => keepPreviousForSameViewer(VIEWER_KEY_INDEX, viewerId.value)),
@@ -54,17 +50,13 @@ export const useContestQuery = (
   });
 };
 
-/** Re-read while the viewer is in a contest, so the standing in the shell (rank, score) stays current; a viewer in none is not polled. */
-const CURRENT_POLL_MS = 120_000;
-
-/** The viewer's current participation (virtual run number, end and standing); asked only while in a contest. */
+/** The viewer's current participation (virtual run number and end); asked only while in a contest. */
 export const useCurrentParticipationQuery = (isEnabled: Ref<boolean>) => {
   const viewerId = useViewerId();
   return useQuery({
     enabled: isEnabled,
     queryKey: computed(() => ['contests', 'current', viewerId.value]),
     queryFn: fetchCurrentParticipation,
-    refetchInterval: (query) => (query.state.data ? CURRENT_POLL_MS : false),
   });
 };
 

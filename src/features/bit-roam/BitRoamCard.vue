@@ -26,7 +26,7 @@ const saveNoteKey = computed(() =>
           <span id="bit-roam-label" class="font-semibold">{{ $t('bitRoam.title') }}</span>
           <Chip tone="accent">{{ $t('bitRoam.new') }}</Chip>
         </p>
-        <p class="mt-1 text-meta text-muted">{{ $t('bitRoam.help') }}</p>
+        <p class="mt-1 text-meta text-muted-foreground">{{ $t('bitRoam.help') }}</p>
       </div>
       <Switch
         :model-value="store.choice.on"
@@ -49,15 +49,15 @@ const saveNoteKey = computed(() =>
       @input="(count) => apply({ count })"
       @commit="save()"
     >
-      <div class="flex justify-between text-caption text-muted" aria-hidden="true">
+      <div class="flex justify-between text-caption text-muted-foreground" aria-hidden="true">
         <span v-for="stop in COUNT_STOPS" :key="stop">{{ stop }}</span>
       </div>
-      <p id="bit-roam-count-hint" class="mt-2 text-meta text-muted">
+      <p id="bit-roam-count-hint" class="mt-2 text-meta text-muted-foreground">
         {{ $t('bitRoam.countHint') }}
       </p>
     </LevelSlider>
 
-    <div class="text-meta text-muted">
+    <div class="text-meta text-muted-foreground">
       <p>{{ $t('bitRoam.stillNote') }}</p>
       <p role="status">{{ $t(saveNoteKey) }}</p>
     </div>

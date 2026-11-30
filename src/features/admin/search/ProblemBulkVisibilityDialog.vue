@@ -50,13 +50,14 @@ const verb = computed(() => (props.isPublic ? 'publish' : 'unpublish'));
     tone="neutral"
     :busy="mutation.isPending.value"
     size="sm"
-    :error-text="mutation.failure.value ? failureTextOf(mutation.failure.value) : null"
     @confirm="mutation.run(undefined)"
   >
     <div class="flex flex-col gap-4 text-sm">
       <p>{{ $t(`admin.problemList.bulk.${verb}Body`) }}</p>
-      <p class="font-mono text-caption leading-4 break-words text-muted">{{ codes.join(', ') }}</p>
-      <label v-if="canSetDate" class="flex min-h-11 items-center gap-3">
+      <p class="font-mono text-caption leading-4 break-words text-muted-foreground">
+        {{ codes.join(', ') }}
+      </p>
+      <label v-if="canSetDate" class="flex min-h-10 touch:min-h-11 items-center gap-3">
         <input v-model="setDateToNow" type="checkbox" class="size-5" />
         {{ $t('admin.problemList.bulk.setDateToNow') }}
       </label>
@@ -71,5 +72,10 @@ const verb = computed(() => (props.isPublic ? 'publish' : 'unpublish'));
         />
       </label>
     </div>
+    <template #error>
+      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
+        {{ failureTextOf(mutation.failure.value) }}
+      </p>
+    </template>
   </ConfirmDialog>
 </template>

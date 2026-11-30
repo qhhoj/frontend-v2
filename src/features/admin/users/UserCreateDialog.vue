@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { TOGGLE_CHECKABLE } from '@/components/ui/button-classes';
-import Modal from '@/components/ui/Modal.vue';
-import { computed, ref, useId } from 'vue';
+import { computed, ref } from 'vue';
 import type { OrganizationChip } from '@/api/types/admin-common';
 import type { CreatedUser, NewUserRow } from '@/api/types/users-admin';
 import { createUsers, USER_CREATE_BATCH } from '@/api/users-admin.api';
@@ -9,6 +7,7 @@ import { failureTextOf } from '../ui/admin-errors';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import AdminStatus from '../ui/AdminStatus.vue';
 import OrganizationChips from '../ui/OrganizationChips.vue';
+import Modal from '@/components/ui/Modal.vue';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import { BUTTON } from '../ui/controls';
 import CreatedUsersTable from './CreatedUsersTable.vue';
@@ -62,32 +61,25 @@ function download() {
   // Revoked on the next tick: Safari aborts a download whose URL dies in the same tick.
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
-/** The custom header slot has no title of the Modal's own, so the dialog is named by its heading here. */
-const titleId = useId();
 </script>
 
 <template>
-  <Modal
-    v-model:visible="visible"
-    :style="{ width: '760px', maxWidth: 'calc(100vw - 2rem)' }"
-    :aria-labelledby="titleId"
-  >
-    <template #header>
-      <h2 :id="titleId" class="font-display text-subtitle leading-7 font-semibold">
-        {{ $t('admin.users.create.title') }}
-      </h2>
-    </template>
+  <Modal v-model:visible="visible" size="lg" :title="$t('admin.users.create.title')">
     <form class="flex flex-col gap-5" @submit.prevent="canSubmit && create.run(rows)">
       <fieldset class="flex flex-wrap gap-2">
         <legend class="sr-only">{{ $t('admin.users.create.mode') }}</legend>
-        <label v-for="option in ['single', 'csv'] as const" :key="option" :class="TOGGLE_CHECKABLE">
+        <label
+          v-for="option in ['single', 'csv'] as const"
+          :key="option"
+          class="inline-flex min-h-(--qh-control) cursor-pointer items-center gap-2 rounded-control border border-input px-4 text-sm font-medium has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+        >
           <input v-model="mode" type="radio" :value="option" class="sr-only" />
           {{ $t(`admin.users.create.modes.${option}`) }}
         </label>
       </fieldset>
       <NewUserFields v-if="mode === 'single'" v-model="single" />
       <div v-else class="flex flex-col gap-3">
-        <p class="text-sm text-muted">{{ $t('admin.users.create.csvHint') }}</p>
+        <p class="text-sm text-muted-foreground">{{ $t('admin.users.create.csvHint') }}</p>
         <UploadButton
           :label="$t('admin.users.create.pickFile')"
           accept=".csv,text/csv"
@@ -101,10 +93,10 @@ const titleId = useId();
           v-model="csvText"
           rows="6"
           spellcheck="false"
-          class="w-full rounded-row border border-line-control bg-surface-solid px-3 py-2 font-mono text-base text-content"
+          class="w-full rounded-row border border-input bg-card px-3 py-2 font-mono text-base text-foreground"
           placeholder="username,fullname,email,password,invite"
         />
-        <p class="text-sm" :class="parsed.problem ? 'text-negative' : 'text-muted'">
+        <p class="text-sm" :class="parsed.problem ? 'text-destructive' : 'text-muted-foreground'">
           {{
             parsed.problem
               ? $t('admin.users.create.missingUsername')

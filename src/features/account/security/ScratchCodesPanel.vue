@@ -61,7 +61,7 @@ function clearPrintScope() {
 function finish() {
   if (acknowledged.value) return emit('done');
   reminded.value = true;
-  checkbox.value?.$el.querySelector('input')?.focus();
+  checkbox.value?.$el.querySelector<HTMLElement>('[role="checkbox"]')?.focus();
 }
 /** Leaving is held back until the viewer answers the dialog. Leave repeats the navigation once: a Back goes back, anything else pushes. */
 function leaveAnyway() {
@@ -103,7 +103,7 @@ onBeforeRouteLeave((to) => {
 <template>
   <div class="flex flex-col gap-4">
     <Notice tone="success" bit="crown">{{ notice }}</Notice>
-    <p class="text-sm text-muted">{{ $t('settings.codes.warning') }}</p>
+    <p class="text-sm text-muted-foreground">{{ $t('settings.codes.warning') }}</p>
     <ul
       data-print-target
       :aria-label="$t('settings.codes.list')"
@@ -112,7 +112,7 @@ onBeforeRouteLeave((to) => {
       <li
         v-for="code in codes"
         :key="code"
-        class="rounded-cell border border-line bg-surface-strong px-3.5 py-3 font-mono text-sm font-semibold tracking-wide"
+        class="rounded-cell border border-border bg-muted px-3.5 py-3 font-mono text-sm font-semibold tracking-wide"
       >
         {{ formatScratchCode(code) }}
       </li>
@@ -127,7 +127,7 @@ onBeforeRouteLeave((to) => {
       </AppButton>
     </div>
     <Checkbox ref="checkbox" v-model="acknowledged" :label="$t('settings.codes.acknowledge')" />
-    <p v-if="reminded && !acknowledged" class="text-meta text-negative">
+    <p v-if="reminded && !acknowledged" class="text-meta text-destructive">
       {{ $t('settings.codes.acknowledgeFirst') }}
     </p>
     <button

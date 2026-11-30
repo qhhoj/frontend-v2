@@ -14,7 +14,7 @@ const isShortLinkVisit = computed(
   <p
     v-if="isShortLinkVisit"
     data-testid="short-link-hint"
-    class="max-w-md font-semibold text-content"
+    class="max-w-md font-semibold text-foreground"
   >
     {{ $t('shortLink.notFoundHint') }}
   </p>

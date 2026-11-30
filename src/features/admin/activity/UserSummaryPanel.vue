@@ -113,7 +113,9 @@ const tops = computed(() =>
                   class="flex justify-between gap-2"
                 >
                   <span class="min-w-0 font-mono break-all">{{ entry.value }}</span>
-                  <span class="font-mono text-muted tabular-nums">{{ numberOf(entry.count) }}</span>
+                  <span class="font-mono text-muted-foreground tabular-nums">{{
+                    numberOf(entry.count)
+                  }}</span>
                 </li>
               </ul>
             </div>
@@ -124,15 +126,15 @@ const tops = computed(() =>
     <AdminFormSection v-if="data" :title="$t('admin.activity.summary.sessions')" :columns="1">
       <ul
         v-if="data.sessions.length > 0"
-        class="m-0 flex list-none flex-col divide-y divide-line p-0 text-sm"
+        class="m-0 flex list-none flex-col divide-y divide-border p-0 text-sm"
       >
         <li v-for="session in data.sessions" :key="session.id" class="flex flex-col gap-0.5 py-2">
           <span class="flex flex-wrap items-baseline justify-between gap-x-2">
             <span class="font-mono font-semibold">{{ session.ip }}</span>
-            <span class="text-muted">{{ deviceText(session.deviceType) }}</span>
+            <span class="text-muted-foreground">{{ deviceText(session.deviceType) }}</span>
           </span>
           <span>{{ session.browser }} · {{ session.os }}</span>
-          <span class="font-mono text-caption leading-4 text-muted tabular-nums">
+          <span class="font-mono text-caption leading-4 text-muted-foreground tabular-nums">
             {{
               $t('admin.activity.summary.sessionSpan', {
                 created: timeOf(session.createdAt),
@@ -142,7 +144,9 @@ const tops = computed(() =>
           </span>
         </li>
       </ul>
-      <p v-else class="m-0 text-sm text-muted">{{ $t('admin.activity.summary.noSessions') }}</p>
+      <p v-else class="m-0 text-sm text-muted-foreground">
+        {{ $t('admin.activity.summary.noSessions') }}
+      </p>
     </AdminFormSection>
     <AdminFormSection
       v-if="data"

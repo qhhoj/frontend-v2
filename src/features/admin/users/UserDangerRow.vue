@@ -8,7 +8,7 @@ defineProps<{ title: string; text: string }>();
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0 flex-1 basis-56">
         <h4 class="text-sm font-semibold">{{ title }}</h4>
-        <p class="text-sm text-muted">{{ text }}</p>
+        <p class="text-sm text-muted-foreground">{{ text }}</p>
       </div>
       <div class="flex shrink-0 flex-wrap gap-2"><slot /></div>
     </div>

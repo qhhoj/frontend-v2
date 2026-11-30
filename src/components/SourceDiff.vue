@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import Card from '@/components/ui/Card.vue';
+import GlassCard from '@/components/GlassCard.vue';
 import SummaryPill from '@/components/SourceDiffSummaryPill.vue';
 import { diffSummary, foldSameRuns, wordSegments } from '@/lib/line-diff';
 import type { DiffRow, Segment } from '@/lib/line-diff';
@@ -35,7 +35,8 @@ const WORD = {
   left: 'rounded-cell bg-verdict-wa-bg font-bold text-verdict-wa',
   right: 'rounded-cell bg-verdict-ac-bg font-bold text-verdict-ac',
 };
-const toneOf = (row: DiffRow, side: Side) => (isChangedOn(row, side) ? TONE[side] : 'text-muted');
+const toneOf = (row: DiffRow, side: Side) =>
+  isChangedOn(row, side) ? TONE[side] : 'text-muted-foreground';
 const signOf = (row: DiffRow, side: Side) =>
   isChangedOn(row, side) ? (side === 'left' ? '−' : '+') : '';
 const signLabelKey = (row: DiffRow, side: Side) =>
@@ -95,11 +96,12 @@ function phoneLinesOf(row: DiffRow): PhoneLine[] {
   if (row.right) lines.push(phoneLine(row, 'right', 'added'));
   return lines;
 }
-const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : TONE[line.side]);
+const phoneToneOf = (line: PhoneLine) =>
+  line.kind === 'same' ? 'text-muted-foreground' : TONE[line.side];
 </script>
 
 <template>
-  <Card as="div" data-testid="source-diff" class="overflow-hidden">
+  <GlassCard as="div" data-testid="source-diff" class="overflow-hidden">
     <ul data-testid="diff-summary" class="flex flex-wrap gap-2 px-5 py-4 text-sm sm:px-6">
       <li class="rounded-pill bg-verdict-ac-bg px-3 py-1 font-semibold text-verdict-ac">
         <SummaryPill
@@ -113,7 +115,7 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
           :short="$t('sourceDiff.summary.removedShort', { count: summary.removed })"
         />
       </li>
-      <li class="rounded-pill bg-surface-strong px-3 py-1 text-muted">
+      <li class="rounded-pill bg-muted px-3 py-1 text-muted-foreground">
         <SummaryPill
           :full="$t('sourceDiff.summary.same', { count: summary.same }, summary.same)"
           :short="$t('sourceDiff.summary.sameShort', { count: summary.same })"
@@ -125,7 +127,7 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
       tabindex="0"
       role="region"
       :aria-label="$t('sourceDiff.regionLabel')"
-      class="overflow-x-auto bg-surface-strong focus-visible:-outline-offset-2"
+      class="overflow-x-auto bg-muted focus-visible:-outline-offset-2"
     >
       <table
         data-testid="diff-table-wide"
@@ -156,11 +158,11 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
         </thead>
         <tbody v-for="(block, index) in blocks" :key="index">
           <tr v-if="!isShown(index)">
-            <td colspan="6" class="border-y border-line p-0">
+            <td colspan="6" class="border-y border-border p-0">
               <button
                 type="button"
                 data-testid="diff-fold"
-                class="min-h-11 w-full px-4 text-left font-body text-sm text-muted hover:bg-surface-hover hover:text-content"
+                class="min-h-11 w-full px-4 text-left font-body text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
                 @click="openFold(index)"
               >
                 {{ $t('sourceDiff.foldShow', { count: block.rows.length }, block.rows.length) }}
@@ -189,8 +191,8 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
                   }}</span>
                 </td>
                 <td
-                  class="px-2 align-top break-all whitespace-pre-wrap text-content"
-                  :class="side === 'right' ? 'border-l border-line' : ''"
+                  class="px-2 align-top break-all whitespace-pre-wrap text-foreground"
+                  :class="side === 'right' ? 'border-l border-border' : ''"
                 >
                   <span
                     v-for="(part, partIndex) in segmentsOf(row, side)"
@@ -200,11 +202,11 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
                     >{{ part.text }}</span
                   ><span
                     v-if="row.isMoved && row[side]"
-                    class="ml-2 rounded-pill border border-line px-2 font-body text-caption leading-4 text-muted"
+                    class="ml-2 rounded-pill border border-border px-2 font-body text-caption leading-4 text-muted-foreground"
                     >{{ $t('sourceDiff.moved') }}</span
                   ><span
                     v-if="row.isWhitespaceOnly && side === 'right'"
-                    class="ml-2 rounded-pill border border-line px-2 font-body text-caption leading-4 text-muted"
+                    class="ml-2 rounded-pill border border-border px-2 font-body text-caption leading-4 text-muted-foreground"
                     >{{ $t('sourceDiff.whitespaceOnly') }}</span
                   >
                 </td>
@@ -238,11 +240,11 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
         </thead>
         <tbody v-for="(block, index) in blocks" :key="index">
           <tr v-if="!isShown(index)">
-            <td colspan="4" class="border-y border-line p-0">
+            <td colspan="4" class="border-y border-border p-0">
               <button
                 type="button"
                 data-testid="diff-fold"
-                class="min-h-11 w-full px-3 text-left font-body text-sm text-muted hover:bg-surface-hover hover:text-content"
+                class="min-h-11 w-full px-3 text-left font-body text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
                 @click="openFold(index)"
               >
                 {{ $t('sourceDiff.foldShow', { count: block.rows.length }, block.rows.length) }}
@@ -268,7 +270,7 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
                   <span class="sr-only">{{ $t(`sourceDiff.sign.${line.kind}`) }}</span>
                 </template>
               </td>
-              <td class="px-2 align-top break-all whitespace-pre-wrap text-content">
+              <td class="px-2 align-top break-all whitespace-pre-wrap text-foreground">
                 <span
                   v-for="(part, partIndex) in line.segments"
                   :key="partIndex"
@@ -277,11 +279,11 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
                   >{{ part.text }}</span
                 ><span
                   v-if="line.isMoved"
-                  class="ml-2 rounded-pill border border-line px-2 font-body text-caption leading-4 text-muted"
+                  class="ml-2 rounded-pill border border-border px-2 font-body text-caption leading-4 text-muted-foreground"
                   >{{ $t('sourceDiff.moved') }}</span
                 ><span
                   v-if="line.isWhitespaceOnly"
-                  class="ml-2 rounded-pill border border-line px-2 font-body text-caption leading-4 text-muted"
+                  class="ml-2 rounded-pill border border-border px-2 font-body text-caption leading-4 text-muted-foreground"
                   >{{ $t('sourceDiff.whitespaceOnly') }}</span
                 >
               </td>
@@ -290,5 +292,5 @@ const phoneToneOf = (line: PhoneLine) => (line.kind === 'same' ? 'text-muted' : 
         </tbody>
       </table>
     </div>
-  </Card>
+  </GlassCard>
 </template>

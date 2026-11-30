@@ -61,10 +61,10 @@ const isUpdate = computed(() => form.value.mode === 'update');
 
     <fieldset class="flex flex-col gap-2 @lg:col-span-2">
       <legend class="mb-1.5 text-sm font-semibold">{{ $t('admin.polygon.form.types') }}</legend>
-      <p class="text-sm text-muted">
+      <p class="text-sm text-muted-foreground">
         {{ $t(isUpdate ? 'admin.polygon.form.keepHint' : 'admin.polygon.form.typesHint') }}
       </p>
-      <p v-if="errorOf('typeIds')" class="text-sm text-negative">{{ errorOf('typeIds') }}</p>
+      <p v-if="errorOf('typeIds')" class="text-sm text-destructive">{{ errorOf('typeIds') }}</p>
       <AdminCheckChips v-model="form.typeIds" :options="typeOptions" name="import-types" />
     </fieldset>
 

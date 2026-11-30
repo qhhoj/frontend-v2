@@ -1,17 +1,17 @@
 import { defineStore } from 'pinia';
 import { computed, onScopeDispose, ref, watch } from 'vue';
 import { readStorage, writeStorage } from '@/lib/storage';
-import { AUTO_THEME, canonicalPreference, resolveTheme, THEMES } from './registry';
+import { AUTO_THEME, resolveTheme, THEMES } from './registry';
 import type { ColorScheme } from './registry';
 
-export const PREFERENCE_KEY = 'qhhoj.theme';
+const PREFERENCE_KEY = 'qhhoj.theme';
 /** The theme last painted, whatever chose it. Read by the pre-paint script in index.html to avoid a flash. */
-export const RESOLVED_KEY = 'qhhoj.resolvedTheme';
+const RESOLVED_KEY = 'qhhoj.resolvedTheme';
 /** Who painted it: `account` (an adopted `siteTheme`) or `local` (the browser preference and the OS). Only account paints are held at start-up. */
-export const RESOLVED_BY_KEY = 'qhhoj.resolvedBy';
+const RESOLVED_BY_KEY = 'qhhoj.resolvedBy';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-/** No preference counts as light: Paper is light-first. */
+/** No preference counts as light: Clay & ivory is light-first. */
 const schemeOf = (prefersDark: boolean): ColorScheme => (prefersDark ? 'dark' : 'light');
 
 export const useThemeStore = defineStore('theme', () => {
@@ -22,9 +22,7 @@ export const useThemeStore = defineStore('theme', () => {
 
   // A theme painted from the account stays until the account, a choice or the OS says otherwise: the local
   // preference cannot know the account's theme, while `auto` resolves afresh by today's OS scheme.
-  const cachedTheme = THEMES.find(
-    (theme) => theme.id === canonicalPreference(readStorage(RESOLVED_KEY) ?? ''),
-  );
+  const cachedTheme = THEMES.find((theme) => theme.id === readStorage(RESOLVED_KEY));
   const holdingCache = ref(cachedTheme !== undefined && readStorage(RESOLVED_BY_KEY) === 'account');
 
   const media = typeof matchMedia === 'function' ? matchMedia(DARK_QUERY) : undefined;

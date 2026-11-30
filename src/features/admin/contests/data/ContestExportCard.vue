@@ -16,11 +16,9 @@ import { failureTextOf, hasIssueCode } from '../../ui/admin-errors';
 import { CARD, buttonClass } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { canPrepareAgain } from '../actions/contest-actions';
-import { useCardPrimaryTone } from '../workbench/card-primary';
 import { contestActionsKey, contestExportKey, useContestExportQuery } from '../contest-ops.queries';
 
 const props = defineProps<{ contest: EditableContest }>();
-const primaryTone = useCardPrimaryTone();
 const viewer = useViewerId();
 const locale = useLocaleStore();
 const now = useNow();
@@ -58,10 +56,12 @@ const isReady = computed(() => status.value?.state === 'ready');
   <section data-testid="export-card" :class="[CARD, 'flex flex-col gap-4 p-5']">
     <header class="flex flex-col gap-1">
       <h3 class="m-0 text-base font-semibold">{{ $t('admin.contestData.export.title') }}</h3>
-      <p class="text-sm text-muted">{{ $t('admin.contestData.export.description') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.contestData.export.description') }}</p>
     </header>
-    <p v-if="!isEnded" class="text-sm text-muted">{{ $t('admin.contestData.export.notEnded') }}</p>
-    <p v-else-if="isNotConfigured" class="text-sm text-muted">
+    <p v-if="!isEnded" class="text-sm text-muted-foreground">
+      {{ $t('admin.contestData.export.notEnded') }}
+    </p>
+    <p v-else-if="isNotConfigured" class="text-sm text-muted-foreground">
       {{ $t('admin.contestData.export.notConfigured') }}
     </p>
     <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
@@ -82,11 +82,13 @@ const isReady = computed(() => status.value?.state === 'ready');
             })
           }}
         </p>
-        <p v-else class="text-sm text-muted">{{ $t('admin.contestData.export.none') }}</p>
+        <p v-else class="text-sm text-muted-foreground">
+          {{ $t('admin.contestData.export.none') }}
+        </p>
         <div class="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            :class="buttonClass(primaryTone)"
+            :class="buttonClass('primary')"
             :aria-disabled="!mayPrepare || prepare.isPending.value || undefined"
             @click="mayPrepare && prepare.run(undefined)"
           >
@@ -102,7 +104,7 @@ const isReady = computed(() => status.value?.state === 'ready');
         </div>
         <p
           v-if="!mayPrepare && status.state !== 'preparing' && status.nextPrepareAt"
-          class="text-sm text-muted"
+          class="text-sm text-muted-foreground"
         >
           {{
             $t('admin.contestData.export.waitUntil', {

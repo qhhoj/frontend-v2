@@ -36,8 +36,8 @@ const digitCells = (digit: keyof typeof DIGIT_ROWS) =>
           <span
             v-for="(filled, cell) in digitCells(digit)"
             :key="cell"
-            class="rounded-cell"
-            :class="filled ? 'bg-line-strong' : ''"
+            class="rounded-[4px]"
+            :class="filled ? 'bg-border-strong' : ''"
           />
         </div>
       </div>
@@ -46,7 +46,9 @@ const digitCells = (digit: keyof typeof DIGIT_ROWS) =>
     <h1 class="page-title">
       {{ $t('notFound.title') }}
     </h1>
-    <p class="max-w-md text-base leading-relaxed text-muted">{{ $t('notFound.body') }}</p>
+    <p class="max-w-md text-base leading-relaxed text-muted-foreground">
+      {{ $t('notFound.body') }}
+    </p>
     <ShortLinkNotFoundHint />
     <div class="flex flex-wrap justify-center gap-2">
       <AppButton v-if="canGoBack" data-testid="not-found-back" @click="router.back()">{{
@@ -55,7 +57,10 @@ const digitCells = (digit: keyof typeof DIGIT_ROWS) =>
       <AppButton to="/problems">{{ $t('notFound.problems') }}</AppButton>
       <AppButton tone="primary" to="/">{{ $t('notFound.home') }}</AppButton>
     </div>
-    <p data-testid="requested-path" class="max-w-full font-mono text-meta break-all text-muted">
+    <p
+      data-testid="requested-path"
+      class="max-w-full font-mono text-meta break-all text-muted-foreground"
+    >
       {{ route.path }}
     </p>
   </section>

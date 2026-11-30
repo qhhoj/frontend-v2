@@ -7,8 +7,8 @@ import type { WizardStep } from './polygon-wizard';
 defineProps<{ current: WizardStep }>();
 const MARK_CLASS = {
   done: 'bg-verdict-ac-bg text-verdict-ac',
-  current: 'bg-accent text-on-accent',
-  upcoming: 'bg-surface-strong text-muted',
+  current: 'bg-primary text-primary-foreground',
+  upcoming: 'bg-muted text-muted-foreground',
 } as const;
 </script>
 
@@ -21,13 +21,13 @@ const MARK_CLASS = {
       class="flex min-h-9 items-center gap-2 rounded-pill border px-3 text-sm font-semibold touch:min-h-11"
       :class="
         stepStatusOf(step, current) === 'current'
-          ? 'border-accent text-accent-text'
-          : 'border-line text-muted'
+          ? 'border-primary text-primary-text'
+          : 'border-border text-muted-foreground'
       "
     >
       <span
         aria-hidden="true"
-        class="inline-flex size-6 items-center justify-center rounded-full text-caption leading-4 font-bold"
+        class="inline-flex size-6 items-center justify-center rounded-full text-caption leading-4 font-semibold"
         :class="MARK_CLASS[stepStatusOf(step, current)]"
       >
         <Check v-if="stepStatusOf(step, current) === 'done'" class="size-3.5" />
