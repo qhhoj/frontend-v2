@@ -5,12 +5,16 @@ import { useRoute, useRouter } from 'vue-router';
 import { ANNOUNCEMENTS_PAGE_SIZE, fetchAnnouncements } from '@/api/contest-editing.api';
 import type { Announcement, EditableContest } from '@/api/types/contest-editing';
 import EmptyState from '@/components/EmptyState.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import Modal from '@/components/ui/Modal.vue';
+import { Plus } from 'lucide-vue-next';
 import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AnnouncementComposer from './AnnouncementComposer.vue';
 import AnnouncementItem from './AnnouncementItem.vue';
+import { COMPOSE_HEADING_ID } from './composer-heading';
 
 const props = defineProps<{ contest: EditableContest }>();
 const route = useRoute();
@@ -18,6 +22,7 @@ const router = useRouter();
 const viewer = useViewerId();
 const page = computed(() => Math.max(1, Number(route.query.page) || 1));
 const justPostedId = ref<string | null>(null);
+const isComposerOpen = ref(false);
 const isPushedLive = computed(() => props.contest.settings?.pushAnnouncements ?? false);
 
 const { data, error, isPending, refetch } = useQuery({
@@ -46,12 +51,29 @@ watch(data, (answer) => {
 </script>
 
 <template>
-  <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-    <AnnouncementComposer
-      :contest-key="contest.key"
-      :is-pushed-live="isPushedLive"
-      @posted="(created) => (justPostedId = created.id)"
-    />
+  <div class="flex max-w-(--qa-form) flex-col gap-4">
+    <div class="flex items-center justify-end gap-3">
+      <AppButton :id="COMPOSE_HEADING_ID" tone="primary" @click="isComposerOpen = true">
+        <template #icon><Plus aria-hidden="true" class="size-4" /></template>
+        {{ $t('admin.contests.announcements.composeTitle') }}
+      </AppButton>
+    </div>
+    <Modal
+      v-model:visible="isComposerOpen"
+      :title="$t('admin.contests.announcements.composeTitle')"
+      size="md"
+    >
+      <AnnouncementComposer
+        :contest-key="contest.key"
+        :is-pushed-live="isPushedLive"
+        @posted="
+          (created) => {
+            justPostedId = created.id;
+            isComposerOpen = false;
+          }
+        "
+      />
+    </Modal>
     <section
       class="flex min-w-0 flex-col gap-3"
       :aria-label="$t('admin.contests.announcements.listLabel')"

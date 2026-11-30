@@ -28,13 +28,17 @@ const ghosts = computed(() => data.value?.ghosts ?? []);
   </p>
   <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
     <template #skeleton>
-      <div data-ghost-part="grid" class="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+      <div data-ghost-part="grid" class="flex flex-col gap-6">
         <SkeletonBlock data-skeleton-region="ghost-import" class="h-80 w-full" />
         <SkeletonBlock data-skeleton-region="ghost-current" class="h-80 w-full" />
       </div>
     </template>
-    <div data-ghost-part="grid" class="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
-      <GhostImportCard :contest-key="contest.key" :current-count="ghosts.length" />
+    <div data-ghost-part="grid" class="flex flex-col gap-6">
+      <GhostImportCard
+        class="max-w-(--qa-form)"
+        :contest-key="contest.key"
+        :current-count="ghosts.length"
+      />
       <GhostCurrentCard :contest-key="contest.key" :ghosts="ghosts" />
     </div>
   </QueryState>

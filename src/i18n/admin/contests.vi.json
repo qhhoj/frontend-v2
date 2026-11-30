@@ -328,7 +328,11 @@
     "empty": "Chưa có bài nào. Thêm bài ở ô phía trên.",
     "tools": "Thêm bài",
     "rejudgeLine": "Chấm lại hoặc tính lại điểm một bài:",
-    "rejudgeLink": "tab Thao tác."
+    "rejudgeLink": "tab Thao tác.",
+    "options": "Tùy chọn",
+    "optionsFor": "Tùy chọn của bài {code}",
+    "partialHint": "Cho điểm từng phần theo số test đúng.",
+    "pretestHint": "Chỉ chấm bằng pretest trong lúc kỳ thi diễn ra."
   },
   "announcements": {
     "composeTitle": "Đăng thông báo",
