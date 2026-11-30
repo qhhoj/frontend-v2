@@ -1,0 +1,38 @@
+/* transitions.dev 16 tabs sliding (.claude/skills/transitions-dev/16-tabs-sliding.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* JS writes the active tab's offset and size onto the pill (use-sliding-pill.ts); CSS owns the tween. The pill sits at z-index 0
+   and the tabs above it at 1, so labels read over the pill. The pill's colour and shape are classes on the element. */
+:root {
+  --tabs-dur: var(--duration-fast);
+  --tabs-ease: var(--ease-smooth-out);
+}
+.t-tab {
+  position: relative;
+  z-index: 1;
+}
+.t-tabs-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transform: translate(0, 0);
+  transition:
+    transform var(--tabs-dur) var(--tabs-ease),
+    width var(--tabs-dur) var(--tabs-ease),
+    height var(--tabs-dur) var(--tabs-ease);
+  will-change: transform, width;
+  z-index: 0;
+  pointer-events: none;
+}
+/* Shown once the first position is written (no tween from 0,0). */
+.t-tabs-pill[data-ready] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-tabs-pill,
+  .t-tab {
+    transition: none !important;
+  }
+}

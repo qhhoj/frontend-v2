@@ -4,6 +4,7 @@ import { X } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
+import { BADGE_CLASSES } from './badge-classes';
 import { VERDICT_TONE_CLASSES, VERDICT_TONES } from '@/lib/verdicts';
 import type { VerdictCode } from '@/lib/verdicts';
 
@@ -53,7 +54,7 @@ const emit = defineEmits<{ remove: [] }>();
 defineOptions({ name: 'UiChip' });
 
 const STATUS_TONES: Record<StatusTone | TagTone, string> = {
-  neutral: 'border-border bg-muted text-muted-foreground',
+  neutral: 'border-transparent bg-secondary text-secondary-foreground',
   accent: 'border-transparent bg-primary-soft text-primary-soft-foreground',
   solid: 'border-transparent bg-primary text-primary-foreground',
   success: 'border-transparent bg-positive-bg text-positive',
@@ -121,8 +122,13 @@ const toneClass = computed(() => {
   <component
     :is="outerTag"
     v-bind="outerAttrs"
-    class="inline-flex max-w-full shrink-0 items-center gap-1 rounded-pill border font-semibold whitespace-nowrap"
-    :class="[SIZES[size].box, toneClass, isInteractive && !removable && INTERACTIVE]"
+    :class="[
+      BADGE_CLASSES,
+      'max-w-full rounded-pill font-semibold',
+      SIZES[size].box,
+      toneClass,
+      isInteractive && !removable && INTERACTIVE,
+    ]"
   >
     <component :is="innerTag" v-bind="innerAttrs" :class="innerClass">
       <span v-if="dot" aria-hidden="true" class="size-1.5 shrink-0 rounded-pill bg-current" />

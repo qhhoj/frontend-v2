@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { Progress } from '@/components/shadcn/progress';
 
 /** `positive`/`negative` are the old names of `success`/`danger`. */
 export type ProgressTone = 'accent' | 'success' | 'warning' | 'danger' | 'positive' | 'negative';
@@ -15,13 +16,15 @@ const props = withDefaults(
   { max: 100, tone: 'accent' },
 );
 
+/** shadcn's indicator is `bg-primary`; a tone recolours it through its `data-slot` (a deeper selector than the utility). */
+/** Progress reads its value as a percentage, so the fill is passed as one; the readout keeps the caller's own value and max. */
 const FILLS: Record<ProgressTone, string> = {
-  accent: 'bg-primary',
-  success: 'bg-positive',
-  warning: 'bg-warning',
-  danger: 'bg-destructive',
-  positive: 'bg-positive',
-  negative: 'bg-destructive',
+  accent: '',
+  success: '[&>[data-slot=progress-indicator]]:bg-positive',
+  warning: '[&>[data-slot=progress-indicator]]:bg-warning',
+  danger: '[&>[data-slot=progress-indicator]]:bg-destructive',
+  positive: '[&>[data-slot=progress-indicator]]:bg-positive',
+  negative: '[&>[data-slot=progress-indicator]]:bg-destructive',
 };
 
 const clampedValue = computed(() => Math.min(Math.max(props.value, 0), Math.max(props.max, 0)));
@@ -29,14 +32,13 @@ const fillPercent = computed(() => (props.max > 0 ? (clampedValue.value / props.
 </script>
 
 <template>
-  <div
-    role="progressbar"
-    aria-valuemin="0"
-    :aria-valuemax="max"
+  <Progress
+    :model-value="fillPercent"
+    :max="100"
     :aria-valuenow="clampedValue"
+    :aria-valuemax="max"
     :aria-label="label"
-    class="h-2 overflow-hidden rounded-pill bg-muted"
-  >
-    <div class="h-full rounded-pill" :class="FILLS[tone]" :style="{ width: `${fillPercent}%` }" />
-  </div>
+    class="h-2"
+    :class="FILLS[tone]"
+  />
 </template>

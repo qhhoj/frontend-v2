@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { cn } from 'cn';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import type { NumberedPageMeta } from '@/api/client';
+import { buttonVariants } from '@/components/shadcn/button';
+import { PaginationLink } from '@/components/shadcn/pagination';
 import { lastPageOf, pageWindow, queryWithPage } from '@/lib/paging';
 
 /**
@@ -42,15 +45,20 @@ const position = computed(() =>
     : t('pager.positionOpen', { page: props.meta.page }),
 );
 const linkTo = (page: number) => ({ query: queryWithPage(route.query, props.queryKey, page) });
+/**
+ * shadcn's Pagination look: ghost cells, the current page outlined (`PaginationLink`, button recipe). Cells are `size-auto` at the
+ * control height instead of its fixed 36 px square.
+ */
 const CELL = computed(() =>
   props.compact
-    ? 'inline-flex min-h-(--qh-control-sm) min-w-(--qh-control-sm) items-center justify-center rounded-cell px-2 font-mono text-sm font-semibold tabular-nums'
-    : 'inline-flex min-h-(--qh-control) min-w-(--qh-control) items-center justify-center rounded-pill px-3 font-semibold',
+    ? 'size-auto min-h-(--qh-control-sm) min-w-(--qh-control-sm) px-2 font-mono tabular-nums'
+    : 'size-auto min-h-(--qh-control) min-w-(--qh-control) px-3',
 );
 // A disabled arrow keeps its shape but reads as muted text with no hover fill (token colours only, no opacity).
-const ARROW = computed(
-  () =>
-    `${CELL.value} border border-border text-foreground hover:bg-accent aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-muted-foreground aria-disabled:hover:bg-transparent`,
+const DISABLED =
+  'aria-disabled:cursor-not-allowed aria-disabled:text-muted-foreground aria-disabled:hover:bg-transparent aria-disabled:hover:text-muted-foreground';
+const ARROW = computed(() =>
+  cn(buttonVariants({ variant: 'ghost', size: 'icon' }), CELL.value, DISABLED),
 );
 </script>
 
@@ -62,9 +70,14 @@ const ARROW = computed(
     :class="align === 'end' ? 'justify-end' : 'justify-center'"
   >
     <RouterLink v-if="hasPrevious" v-slot="{ href, navigate }" custom :to="linkTo(meta.page - 1)">
-      <a :href="href" :aria-label="$t('pager.previous')" :class="ARROW" @click="navigate">
-        <ChevronLeft aria-hidden="true" class="size-4" />
-      </a>
+      <PaginationLink
+        :href="href"
+        :aria-label="$t('pager.previous')"
+        :class="CELL"
+        @click="navigate"
+      >
+        <ChevronLeft aria-hidden="true" />
+      </PaginationLink>
     </RouterLink>
     <span v-else role="link" :aria-label="$t('pager.previous')" aria-disabled="true" :class="ARROW">
       <ChevronLeft aria-hidden="true" class="size-4" />
@@ -75,23 +88,20 @@ const ARROW = computed(
     <template v-for="(slot, index) in slots" v-else :key="index">
       <span v-if="slot === 'gap'" aria-hidden="true" class="px-1 text-muted-foreground">…</span>
       <RouterLink v-else v-slot="{ href, navigate }" custom :to="linkTo(slot)">
-        <a
+        <PaginationLink
           :href="href"
-          :aria-current="slot === meta.page ? 'page' : undefined"
-          :class="[
-            CELL,
-            slot === meta.page ? 'bg-primary-soft text-primary-soft-foreground' : 'hover:bg-accent',
-          ]"
+          :is-active="slot === meta.page"
+          :class="CELL"
           @click="navigate"
         >
           {{ slot }}
-        </a>
+        </PaginationLink>
       </RouterLink>
     </template>
     <RouterLink v-if="hasNext" v-slot="{ href, navigate }" custom :to="linkTo(meta.page + 1)">
-      <a :href="href" :aria-label="$t('pager.next')" :class="ARROW" @click="navigate">
-        <ChevronRight aria-hidden="true" class="size-4" />
-      </a>
+      <PaginationLink :href="href" :aria-label="$t('pager.next')" :class="CELL" @click="navigate">
+        <ChevronRight aria-hidden="true" />
+      </PaginationLink>
     </RouterLink>
     <span v-else role="link" :aria-label="$t('pager.next')" aria-disabled="true" :class="ARROW">
       <ChevronRight aria-hidden="true" class="size-4" />

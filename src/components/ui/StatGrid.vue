@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { TIER_TEXT_CLASSES } from '@/lib/tier-classes';
+import { CARD_VARIANTS } from './Card.variants';
 import type { TierColor } from '@/lib/rating-tiers';
 
 /**
@@ -52,7 +53,7 @@ const MODES = {
     value: 'mt-1 text-title leading-5.5 font-semibold',
   },
   stat: {
-    item: 'min-w-0 rounded-row bg-muted p-4',
+    item: `min-w-0 ${CARD_VARIANTS.inset} p-4`,
     value: 'mt-1 font-mono text-stat leading-none font-semibold tabular-nums',
   },
 } as const;

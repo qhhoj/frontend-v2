@@ -4,6 +4,7 @@ import { onBeforeUnmount, ref, useId, watch } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
 import { useRouter } from 'vue-router';
 import AppButton from './AppButton.vue';
+import Chip from './Chip.vue';
 import SearchInput from './SearchInput.vue';
 
 export interface ActiveFilter {
@@ -139,15 +140,14 @@ const removeChip = (key: string) => emit('remove', key);
     </div>
     <ul v-if="chips.length" class="m-0 flex list-none flex-wrap items-center gap-2 p-0">
       <li v-for="chip in chips" :key="chip.key">
-        <button
-          type="button"
-          class="inline-flex h-(--qa-chip) items-center gap-1 rounded-pill border border-border-strong bg-card pr-1.5 pl-2.5 text-caption leading-4 font-semibold hover:bg-accent"
+        <Chip
+          interactive
           :aria-label="$t('common.table.removeFilter', { label: chip.label })"
           @click="removeChip(chip.key)"
         >
           {{ chip.label }}
-          <X aria-hidden="true" class="size-3.5 text-muted-foreground" :stroke-width="1.75" />
-        </button>
+          <X aria-hidden="true" class="text-muted-foreground" :stroke-width="1.75" />
+        </Chip>
       </li>
       <li>
         <AppButton tone="ghost" size="sm" @click="$emit('clear-all')">

@@ -1,9 +1,12 @@
 <script setup lang="ts" generic="Value extends string | number">
+import { cn } from 'cn';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
 import { RouterLink } from 'vue-router';
+import { toggleVariants } from '@/components/shadcn/toggle';
 import Chip from './Chip.vue';
 import StatusMark from './StatusMark.vue';
+import { useSlidingPill } from './use-sliding-pill';
 
 export interface SegmentOption<V extends string | number = string> {
   value: V;
@@ -49,6 +52,15 @@ const props = withDefaults(
 const emit = defineEmits<{ 'update:modelValue': [value: Value] }>();
 const isNav = computed(() => props.options.some((option) => option.to));
 const frame = ref<HTMLElement | null>(null);
+const pill = ref<HTMLElement | null>(null);
+useSlidingPill(frame, pill, '[aria-current="page"], [aria-pressed="true"]', [
+  () => props.modelValue,
+  () =>
+    props.options
+      .map((option) => `${option.value}${option.label}${option.count ?? ''}${option.badge ?? ''}`)
+      .join('|'),
+  () => props.size,
+]);
 
 function revealCurrent() {
   const box = frame.value;
@@ -68,19 +80,29 @@ function stateOf(option: SegmentOption<Value>) {
   return { type: 'button', disabled: props.disabled, 'aria-pressed': isCurrent };
 }
 
+/**
+ * The ToggleGroup look (src/components/shadcn/toggle-group): one hairline frame, segments on `toggleVariants`. The chosen segment's
+ * muted fill is the sliding pill (transitions.dev 16), so a segment itself stays clear while it is on. `group-data` selectors of
+ * shadcn's items need Reka's context and a segment can be a link, so the item classes come from `toggleVariants`.
+ */
 const FRAME = {
-  md: 'flex gap-1 rounded-pill bg-muted p-1',
-  sm: 'flex max-w-full flex-wrap gap-0.5 self-start overflow-x-auto rounded-row border border-border-strong bg-card p-0.5',
+  md: 'relative flex rounded-control border border-input',
+  sm: 'relative inline-flex max-w-full flex-wrap self-start overflow-x-auto rounded-control border border-input',
 };
 const SEGMENT = {
-  md: 'min-h-11 flex-1 px-2 leading-tight',
-  sm: 'inline-flex min-h-7 shrink-0 items-center gap-1.5 px-3 font-semibold whitespace-nowrap touch:min-h-11',
+  md: 'h-auto min-h-(--qh-control) flex-1 px-2 leading-tight',
+  sm: 'h-auto min-h-(--qh-control-sm) shrink-0 gap-1.5 px-3 font-semibold whitespace-nowrap',
 };
-/** One active look for every tab set: accent-soft fill, accent border. Disabled keeps full-contrast text, no opacity. */
-const ACTIVE =
-  'border-primary bg-primary-soft font-semibold text-primary-soft-foreground disabled:border-border-strong disabled:bg-accent disabled:text-foreground';
-const IDLE =
-  'border-transparent text-muted-foreground hover:text-foreground disabled:border-border disabled:bg-muted';
+/** Never opacity for a disabled segment: muted text, the chosen one keeps full contrast. */
+const BASE = cn(
+  toggleVariants({ variant: 'default', size: 'default' })
+    .split(' ')
+    .filter((token) => !token.startsWith('disabled:opacity'))
+    .join(' '),
+  't-tab text-muted-foreground aria-pressed:bg-transparent aria-pressed:text-foreground aria-[current=page]:text-foreground disabled:cursor-not-allowed disabled:text-muted-foreground disabled:hover:bg-transparent disabled:aria-pressed:text-foreground',
+);
+const segmentClass = (isCurrent: boolean) =>
+  cn(BASE, SEGMENT[props.size], isCurrent && 'font-semibold');
 
 /** The option's dot: its own, else the red one `alertLabel` names. */
 function dotOf(option: SegmentOption<Value>): SegmentDot | undefined {
@@ -98,14 +120,14 @@ const segments = computed(() => props.options.map((option) => ({ option, dot: do
     :aria-label="label"
     :class="FRAME[size]"
   >
+    <span aria-hidden="true" class="t-tabs-pill rounded-control bg-muted" ref="pill" />
     <component
       :is="option.to ? RouterLink : 'button'"
       v-for="{ option, dot } in segments"
       :key="option.value"
       v-bind="stateOf(option)"
       :data-testid="option.testid"
-      class="rounded-pill border text-sm disabled:cursor-not-allowed"
-      :class="[SEGMENT[size], option.value === modelValue ? ACTIVE : IDLE]"
+      :class="segmentClass(option.value === modelValue)"
       @click="option.to ? undefined : emit('update:modelValue', option.value)"
     >
       {{ option.label }}

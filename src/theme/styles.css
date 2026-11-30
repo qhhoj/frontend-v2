@@ -9,6 +9,12 @@
 @import './motion.css';
 @import './transitions/checkbox-check.css';
 @import './transitions/toggle.css';
+@import './transitions/tabs-sliding.css' layer(components);
+@import './transitions/accordion.css' layer(components);
+@import './transitions/toast.css' layer(components);
+@import './transitions/skeleton-reveal.css' layer(components);
+@import './transitions/icon-swap.css' layer(components);
+@import './transitions/learn-more-hover.css' layer(components);
 @import './tokens.css';
 @import './shadcn.css';
 @import './themes/clay-light.css';
