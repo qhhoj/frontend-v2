@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { uploadDataArchive } from '@/api/problem-data.api';
 import type { ProblemData } from '@/api/types/problem-data';
 import type { EditableProblem, ProblemEditingMeta } from '@/api/types/problem-editing';
 import QueryState from '@/components/QueryState.vue';
+import Card from '@/components/ui/Card.vue';
+import Chip from '@/components/ui/Chip.vue';
+import Disclosure from '@/components/ui/Disclosure.vue';
+import StatusMark from '@/components/ui/StatusMark.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import { CARD } from '../../ui/controls';
 import AdminLeaveGuard from '../../ui/form/AdminLeaveGuard.vue';
 import AdminSaveBar from '../../ui/form/AdminSaveBar.vue';
-import EditorViewTabs from '../../ui/form/EditorViewTabs.vue';
 import { useEditorView } from '../../ui/form/use-editor-view';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import { UPLOAD_LIMITS } from '../../ui/upload-limits';
@@ -95,7 +98,22 @@ const FORM_ID = 'problem-data-form';
 const viewErrors = computed(() =>
   blockedReason.value ? { ...errors.value, cases: blockedReason.value } : errors.value,
 );
-const { view, errorViews, revealErrors } = useEditorView(() => viewErrors.value, DATA_BASIC_FIELDS);
+const { t } = useI18n();
+const { view, errorViews, showView, revealErrors } = useEditorView(
+  () => viewErrors.value,
+  DATA_BASIC_FIELDS,
+);
+const isAdvanced = computed(() => view.value === 'advanced');
+/** The disclosure's open state is the URL's view, so a link or a reload opens the same state. */
+const isAdvancedOpen = computed({
+  get: () => isAdvanced.value,
+  set: (open: boolean) => void showView(open ? 'advanced' : 'basic'),
+});
+/** The advanced blocks mount on the first open (the Polygon panel and the package card read from the server). */
+const hasOpenedAdvanced = ref(isAdvanced.value);
+watch(isAdvanced, (open) => {
+  if (open) hasOpenedAdvanced.value = true;
+});
 const advancedCount = computed(() =>
   form.value && saved.value ? dataAdvancedCount(form.value, toDataForm(saved.value)) : 0,
 );
@@ -116,7 +134,11 @@ async function submit() {
       <SkeletonBlock data-skeleton-region="problem-data-card" class="h-40 w-full rounded-row" />
       <SkeletonBlock data-skeleton-region="problem-data-cases" class="h-96 w-full rounded-row" />
     </template>
-    <div v-if="query.data.value && form" class="flex flex-col gap-4">
+    <div
+      v-if="query.data.value && form"
+      class="flex flex-col gap-4"
+      :class="!isAdvanced && 'max-w-(--qa-form)'"
+    >
       <AdminStatus
         v-if="problem.externalJudge"
         kind="queued"
@@ -124,8 +146,7 @@ async function submit() {
         :text="$t('admin.externalJudge.dataNote', { oj: problem.externalJudge.oj })"
       />
       <DataFeedback :feedback="query.data.value.feedback" />
-      <EditorViewTabs :view="view" :advanced-count="advancedCount" :error-views="errorViews" />
-      <div v-if="view === 'basic'" :class="CARD">
+      <Card as="div" variant="flat">
         <DataArchiveCard :code="problem.code" :data="query.data.value">
           <template #upload>
             <UploadButton
@@ -165,35 +186,76 @@ async function submit() {
         <div v-if="archiveFailure" class="px-4 pb-4 sm:px-5">
           <AdminStatus kind="refused" :text="failureReasonOf(archiveFailure)" />
         </div>
-      </div>
-      <template v-else>
-        <PolygonLinkPanel :code="problem.code" />
-        <div class="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:items-start">
-          <div :class="CARD"><ProblemPackageCard :code="problem.code" /></div>
-          <DataSourceFiles :code="problem.code" :data="query.data.value" />
-        </div>
-      </template>
+      </Card>
       <form :id="FORM_ID" data-testid="data-form" novalidate @submit.prevent="submit">
-        <fieldset
-          :disabled="mutation.isPending.value"
-          :class="[CARD, 'm-0 flex min-w-0 flex-col p-0']"
-        >
-          <CheckerSection
-            v-model="form"
-            :view="view"
-            :code="problem.code"
-            :data="query.data.value"
-            :errors="errors"
-          />
-          <CasesEditor
-            v-if="view === 'advanced'"
-            v-model="form.cases"
-            :data="query.data.value"
-            :errors="errors"
-            :problem-points="problem.points"
-            @invalid="markInvalid"
-          />
-        </fieldset>
+        <div class="flex min-w-0 flex-col gap-4">
+          <Card
+            as="fieldset"
+            variant="flat"
+            :disabled="mutation.isPending.value"
+            class="m-0 flex min-w-0 flex-col p-0"
+          >
+            <CheckerSection
+              v-model="form"
+              view="basic"
+              :code="problem.code"
+              :data="query.data.value"
+              :errors="errors"
+            />
+          </Card>
+          <Disclosure
+            v-model:open="isAdvancedOpen"
+            :label="t('admin.form.view.advanced')"
+            data-testid="editor-view-advanced"
+          >
+            <template #summary>
+              <Chip
+                v-if="advancedCount > 0"
+                size="sm"
+                class="font-mono tabular-nums"
+                data-testid="editor-view-advanced-count"
+                :aria-label="
+                  t('admin.form.view.changedCount', { count: advancedCount }, advancedCount)
+                "
+              >
+                {{ advancedCount }}
+              </Chip>
+              <StatusMark
+                v-if="errorViews.includes('advanced')"
+                tone="danger"
+                :label="t('admin.form.view.hasErrors')"
+              />
+            </template>
+            <div v-if="hasOpenedAdvanced" class="flex min-w-0 flex-col gap-4">
+              <PolygonLinkPanel :code="problem.code" />
+              <div class="grid gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:items-start">
+                <Card as="div" variant="flat"><ProblemPackageCard :code="problem.code" /></Card>
+                <DataSourceFiles :code="problem.code" :data="query.data.value" />
+              </div>
+              <Card
+                as="fieldset"
+                variant="flat"
+                :disabled="mutation.isPending.value"
+                class="m-0 flex min-w-0 flex-col p-0"
+              >
+                <CheckerSection
+                  v-model="form"
+                  view="advanced"
+                  :code="problem.code"
+                  :data="query.data.value"
+                  :errors="errors"
+                />
+                <CasesEditor
+                  v-model="form.cases"
+                  :data="query.data.value"
+                  :errors="errors"
+                  :problem-points="problem.points"
+                  @invalid="markInvalid"
+                />
+              </Card>
+            </div>
+          </Disclosure>
+        </div>
       </form>
       <AdminStatus
         v-if="mutation.failure.value"

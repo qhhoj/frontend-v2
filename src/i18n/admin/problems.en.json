@@ -29,6 +29,7 @@
       "lead": "Pick where the problem lives, then give its code, name and limits. The rest is set on the problem's tabs.",
       "leadSuggest": "Without the right to add problems, the problem is sent as a suggestion for staff to review.",
       "createButton": "Create problem",
+      "optional": "Limits, points and group",
       "suggestButton": "Send suggestion",
       "suggested": "Suggestion for {code} sent.",
       "required": "Fields marked * are required.",
@@ -360,7 +361,7 @@
         "stock": {
           "label": "Built-in",
           "description": "Right for most problems; no file to upload.",
-          "otherRule": "A built-in rule. Change the rule on the Advanced tab."
+          "otherRule": "A built-in rule. Change the rule under Advanced."
         },
         "testlib": {
           "label": "Testlib",
@@ -504,12 +505,12 @@
       "checkerOptionsTitle": "Checker details",
       "checkerOptionsDescription": "The comparison rule and its options; the checker type is picked on the Basic tab.",
       "checkerNoOptions": "This checker type has no further options.",
-      "ioOtherGrader": "A “{grader}” problem does not read input this way. Change the problem kind on the Advanced tab."
+      "ioOtherGrader": "A “{grader}” problem does not read input this way. Change the problem kind under Advanced."
     },
     "basic": {
       "summary": "{count} tests · {points} points in total",
       "summaryEmpty": "No tests yet. Upload a zip, then press “Create tests from the zip”.",
-      "summaryMore": "Edit single tests, batches and pretests on the Advanced tab."
+      "summaryMore": "Edit single tests, batches and pretests under Advanced."
     },
     "chunked": {
       "hashing": "Checking the file",

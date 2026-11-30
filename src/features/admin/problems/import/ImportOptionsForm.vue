@@ -30,7 +30,7 @@ import {
 import type { ImportForm, ImportMode } from './import-form';
 
 /**
- * The import options of both imports. The zip import (`withFile`) adds the package drop zone and types the statement
+ * The import options of both imports. The zip import (`withFile`) adds the package drop zone first and shows the fields only once a file is chosen; it types the statement
  * languages. An import from Polygon (`linksPolygon`, configure option A) has no file, starts from `initial` (the code from
  * the Polygon name), puts its own language selects (`languages` slot) and options (`extra` slot) before the QHHOJ catalog
  * fields, which it folds ("sửa được sau"), and adds the update target (`target` slot), its source card on phones
@@ -174,150 +174,152 @@ function submit() {
         </p>
       </div>
 
-      <CreationOwnerPicker
-        v-if="isCreate && canUseMode('create')"
-        v-model="form.owner"
-        v-model:ready="isOwnerReady"
-        v-model:blocked="isOwnerBlocked"
-        kind="problem"
-      />
-
-      <div class="grid gap-5 @lg:grid-cols-2">
-        <fieldset class="flex flex-col gap-2">
-          <legend class="mb-1.5 text-sm font-semibold">
-            {{ $t('admin.polygon.form.mode.label') }}
-          </legend>
-          <label
-            v-for="mode in IMPORT_MODES"
-            :key="mode"
-            class="flex min-h-9 flex-wrap items-center gap-2 touch:min-h-11"
-          >
-            <input
-              v-model="form.mode"
-              type="radio"
-              name="import-mode"
-              class="size-4 accent-primary"
-              :value="mode"
-              :disabled="!canUseMode(mode)"
-            />
-            {{ $t(`admin.polygon.form.mode.${mode}`) }}
-            <span v-if="!canUseMode(mode)" class="basis-full pl-6 text-sm text-muted-foreground">
-              {{ needsPermissionText(missingFor(mode) ?? '') }}
-            </span>
-          </label>
-          <p v-if="errorOf('mode')" class="text-sm text-destructive">{{ errorOf('mode') }}</p>
-        </fieldset>
-
-        <ProblemCodeField
-          v-model="form.code"
-          input-id="import-code"
-          :label="linksPolygon && !isCreate ? $t('admin.polygon.form.codeUpdate') : undefined"
-          :hint="$t('admin.polygon.form.codeInvalid')"
-          :prefix="codePrefix"
-          :error="errorOf('code')"
+      <div v-if="!withFile || form.file" class="flex flex-col gap-5" data-testid="import-fields">
+        <CreationOwnerPicker
+          v-if="isCreate && canUseMode('create')"
+          v-model="form.owner"
+          v-model:ready="isOwnerReady"
+          v-model:blocked="isOwnerBlocked"
+          kind="problem"
         />
-      </div>
 
-      <slot name="target" :mode="form.mode" :code="form.code" />
-
-      <ImportCatalogFields v-if="!linksPolygon" v-model:form="form" :error-of="errorOf" />
-
-      <slot name="languages" :import-tutorial="form.importTutorial">
         <div class="grid gap-5 @lg:grid-cols-2">
-          <AdminField
-            v-slot="{ id, describedBy }"
-            :label="$t('admin.polygon.form.mainLanguage')"
-            :hint="$t('admin.polygon.form.mainLanguageHint')"
-            :error="errorOf('mainStatementLanguage')"
-          >
-            <input
-              :id="id"
-              v-model="form.mainStatementLanguage"
-              :class="INPUT"
-              autocomplete="off"
-              :aria-describedby="describedBy"
-            />
-          </AdminField>
+          <fieldset class="flex flex-col gap-2">
+            <legend class="mb-1.5 text-sm font-semibold">
+              {{ $t('admin.polygon.form.mode.label') }}
+            </legend>
+            <label
+              v-for="mode in IMPORT_MODES"
+              :key="mode"
+              class="flex min-h-9 flex-wrap items-center gap-2 touch:min-h-11"
+            >
+              <input
+                v-model="form.mode"
+                type="radio"
+                name="import-mode"
+                class="size-4 accent-primary"
+                :value="mode"
+                :disabled="!canUseMode(mode)"
+              />
+              {{ $t(`admin.polygon.form.mode.${mode}`) }}
+              <span v-if="!canUseMode(mode)" class="basis-full pl-6 text-sm text-muted-foreground">
+                {{ needsPermissionText(missingFor(mode) ?? '') }}
+              </span>
+            </label>
+            <p v-if="errorOf('mode')" class="text-sm text-destructive">{{ errorOf('mode') }}</p>
+          </fieldset>
 
-          <AdminField
-            v-if="form.importTutorial !== false"
-            v-slot="{ id }"
-            :label="$t('admin.polygon.form.solutionLanguage')"
-            :error="errorOf('tutorialLanguage')"
-          >
-            <input :id="id" v-model="form.tutorialLanguage" :class="INPUT" autocomplete="off" />
-          </AdminField>
-
-          <AdminField
-            v-slot="{ id, describedBy, invalid }"
-            class="@lg:col-span-2"
-            :label="$t('admin.polygon.form.languageMap')"
-            :hint="$t('admin.polygon.form.languageMapHint')"
-            :error="errorOf('statementLanguages')"
-          >
-            <textarea
-              :id="id"
-              v-model="form.languageMapText"
-              rows="3"
-              :class="[INPUT, 'py-2']"
-              :aria-describedby="describedBy"
-              :aria-invalid="invalid ? 'true' : undefined"
-            />
-          </AdminField>
+          <ProblemCodeField
+            v-model="form.code"
+            input-id="import-code"
+            :label="linksPolygon && !isCreate ? $t('admin.polygon.form.codeUpdate') : undefined"
+            :hint="$t('admin.polygon.form.codeInvalid')"
+            :prefix="codePrefix"
+            :error="errorOf('code')"
+          />
         </div>
-      </slot>
 
-      <div class="flex flex-col gap-3 border-t border-border pt-4">
-        <h3 v-if="linksPolygon" class="font-semibold">
-          {{ $t('admin.polygonLink.configure.judging') }}
-        </h3>
-        <div class="grid gap-3 @lg:grid-cols-2">
-          <ImportCheckbox
-            v-model="form.ignoreZeroPointBatches"
-            :label="$t('admin.polygon.form.ignoreBatches')"
-            :description="$t('admin.polygon.form.ignoreBatchesHint')"
-          />
-          <ImportCheckbox
-            v-model="form.ignoreZeroPointCases"
-            :label="$t('admin.polygon.form.ignoreCases')"
-            :description="$t('admin.polygon.form.ignoreCasesHint')"
-          />
-          <ImportCheckbox
-            v-model="form.importTutorial"
-            :label="$t('admin.polygon.form.importTutorial')"
-            :description="$t('admin.polygon.form.importTutorialHint')"
-          />
-          <ImportCheckbox
-            v-model="form.appendMainSolution"
-            :label="$t('admin.polygon.form.appendSolution')"
-            :description="$t('admin.polygon.form.appendSolutionHint')"
-          />
-          <slot name="extra" />
+        <slot name="target" :mode="form.mode" :code="form.code" />
+
+        <ImportCatalogFields v-if="!linksPolygon" v-model:form="form" :error-of="errorOf" />
+
+        <slot name="languages" :import-tutorial="form.importTutorial">
+          <div class="grid gap-5 @lg:grid-cols-2">
+            <AdminField
+              v-slot="{ id, describedBy }"
+              :label="$t('admin.polygon.form.mainLanguage')"
+              :hint="$t('admin.polygon.form.mainLanguageHint')"
+              :error="errorOf('mainStatementLanguage')"
+            >
+              <input
+                :id="id"
+                v-model="form.mainStatementLanguage"
+                :class="INPUT"
+                autocomplete="off"
+                :aria-describedby="describedBy"
+              />
+            </AdminField>
+
+            <AdminField
+              v-if="form.importTutorial !== false"
+              v-slot="{ id }"
+              :label="$t('admin.polygon.form.solutionLanguage')"
+              :error="errorOf('tutorialLanguage')"
+            >
+              <input :id="id" v-model="form.tutorialLanguage" :class="INPUT" autocomplete="off" />
+            </AdminField>
+
+            <AdminField
+              v-slot="{ id, describedBy, invalid }"
+              class="@lg:col-span-2"
+              :label="$t('admin.polygon.form.languageMap')"
+              :hint="$t('admin.polygon.form.languageMapHint')"
+              :error="errorOf('statementLanguages')"
+            >
+              <textarea
+                :id="id"
+                v-model="form.languageMapText"
+                rows="3"
+                :class="[INPUT, 'py-2']"
+                :aria-describedby="describedBy"
+                :aria-invalid="invalid ? 'true' : undefined"
+              />
+            </AdminField>
+          </div>
+        </slot>
+
+        <div class="flex flex-col gap-3 border-t border-border pt-4">
+          <h3 v-if="linksPolygon" class="font-semibold">
+            {{ $t('admin.polygonLink.configure.judging') }}
+          </h3>
+          <div class="grid gap-3 @lg:grid-cols-2">
+            <ImportCheckbox
+              v-model="form.ignoreZeroPointBatches"
+              :label="$t('admin.polygon.form.ignoreBatches')"
+              :description="$t('admin.polygon.form.ignoreBatchesHint')"
+            />
+            <ImportCheckbox
+              v-model="form.ignoreZeroPointCases"
+              :label="$t('admin.polygon.form.ignoreCases')"
+              :description="$t('admin.polygon.form.ignoreCasesHint')"
+            />
+            <ImportCheckbox
+              v-model="form.importTutorial"
+              :label="$t('admin.polygon.form.importTutorial')"
+              :description="$t('admin.polygon.form.importTutorialHint')"
+            />
+            <ImportCheckbox
+              v-model="form.appendMainSolution"
+              :label="$t('admin.polygon.form.appendSolution')"
+              :description="$t('admin.polygon.form.appendSolutionHint')"
+            />
+            <slot name="extra" />
+          </div>
         </div>
-      </div>
 
-      <details
-        v-if="linksPolygon"
-        class="group border-t border-border pt-2"
-        data-testid="import-catalog-fold"
-      >
-        <summary
-          class="flex min-h-(--qh-control) cursor-pointer flex-wrap items-center gap-x-2 font-semibold"
+        <details
+          v-if="linksPolygon"
+          class="group border-t border-border pt-2"
+          data-testid="import-catalog-fold"
         >
-          <ChevronRight
-            aria-hidden="true"
-            class="size-4 text-muted-foreground transition-transform group-open:rotate-90"
-            :stroke-width="1.75"
-          />
-          {{ $t('admin.polygon.form.catalog') }}
-          <span class="font-sans text-meta font-normal text-muted-foreground">{{
-            isCreate
-              ? $t('admin.polygon.form.catalogCreate', { points: POINTS_MIN })
-              : $t('admin.polygon.form.catalogUpdate')
-          }}</span>
-        </summary>
-        <ImportCatalogFields v-model:form="form" :error-of="errorOf" class="pt-3 pb-1" />
-      </details>
+          <summary
+            class="flex min-h-(--qh-control) cursor-pointer flex-wrap items-center gap-x-2 font-semibold"
+          >
+            <ChevronRight
+              aria-hidden="true"
+              class="size-4 text-muted-foreground transition-transform group-open:rotate-90"
+              :stroke-width="1.75"
+            />
+            {{ $t('admin.polygon.form.catalog') }}
+            <span class="font-sans text-meta font-normal text-muted-foreground">{{
+              isCreate
+                ? $t('admin.polygon.form.catalogCreate', { points: POINTS_MIN })
+                : $t('admin.polygon.form.catalogUpdate')
+            }}</span>
+          </summary>
+          <ImportCatalogFields v-model:form="form" :error-of="errorOf" class="pt-3 pb-1" />
+        </details>
+      </div>
 
       <slot name="before-actions" />
 

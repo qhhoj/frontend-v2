@@ -59,7 +59,8 @@
   "chips": {
     "group": "Group: {name}",
     "type": "Type: {name}",
-    "author": "Author: {name}"
+    "author": "Author: {name}",
+    "status": "Status: {name}"
   },
   "menu": {
     "label": "More actions for {code}",
