@@ -654,8 +654,6 @@
     "title": "Giao diện",
     "customLook": "Dùng giao diện riêng",
     "customLookHelp": "Tắt: bạn thấy giao diện của trang. Bật: dùng các lựa chọn bên dưới.",
-    "styleAndMode": "Kiểu và chế độ",
-    "style": "Kiểu",
     "mode": "Chế độ",
     "modeOption": {
       "light": "Sáng",
@@ -674,15 +672,6 @@
       "mono": "Mono",
       "red": "Đỏ"
     },
-    "glass": "Kính",
-    "glassOnly": "Glass và quầng sáng chỉ áp dụng cho giao diện Glass.",
-    "glassHelp": "Độ trong của các thẻ. Đặc là dễ đọc nhất và nhẹ nhất cho máy cũ.",
-    "glassStop": {
-      "clear": "Trong",
-      "frosted": "Mờ",
-      "solid": "Đặc"
-    },
-    "glow": "Quầng sáng nền",
     "reset": "Về mặc định của trang",
     "useSite": "Dùng mặc định của trang",
     "moreSettings": "Thêm trong Cài đặt",
@@ -694,8 +683,7 @@
     "previewTag": "quy hoạch động",
     "showingSite": "Đang dùng giao diện của trang",
     "savedAccount": "Đã lưu vào tài khoản · áp dụng trên mọi thiết bị",
-    "savedBrowser": "Đã lưu trong trình duyệt này · đăng nhập để dùng trên mọi thiết bị",
-    "solidByDevice": "Thiết bị của bạn yêu cầu giảm độ trong suốt, nên các thẻ luôn đặc."
+    "savedBrowser": "Đã lưu trong trình duyệt này · đăng nhập để dùng trên mọi thiết bị"
   },
   "bitRoam": {
     "title": "Bit chạy quanh trang",
@@ -708,12 +696,8 @@
     "callBack": "Gọi lại"
   },
   "theme": {
-    "styleClay": "Clay",
-    "styleGlass": "Glass",
-    "clayLight": "Clay sáng",
-    "clayDark": "Clay tối",
-    "glassDark": "Glass tối",
-    "glassLight": "Glass sáng"
+    "light": "Sáng",
+    "dark": "Tối"
   },
   "locale": {
     "switchTo": "Switch to English",
@@ -2334,20 +2318,18 @@
       "on": {
         "title": "Luôn bật",
         "body": "Ít hiệu ứng, chữ và màu giữ nguyên.",
-        "preview": "Bit tĩnh · không làm mờ"
+        "preview": "Bit tĩnh"
       },
       "off": {
         "title": "Luôn tắt",
         "body": "Đủ hiệu ứng, kể cả khi máy yếu.",
-        "preview": "Bit chuyển động · kính mờ"
+        "preview": "Bit chuyển động"
       }
     },
     "machineOn": "Máy này: đang bật",
     "machineOff": "Máy này: đang tắt",
     "effectsTitle": "Khi bật",
     "effects": {
-      "blur": "Tắt làm mờ nền (kính mờ)",
-      "blobs": "Ẩn các vệt màu nền",
       "motion": "Bỏ hiệu ứng chuyển động",
       "bit": "Bit hiển thị hình tĩnh",
       "replay": "Phát lại bảng điểm không chuyển hàng",

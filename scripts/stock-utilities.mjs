@@ -1,7 +1,7 @@
 // Tailwind's stock utilities that bypass the named scales (docs/design-language.md).
 // Radius and shadow: `@theme` resets `--radius-*` and `--shadow-*`, so these generate no CSS and the element renders square or flat.
 // Type size: `text-xs` and `text-lg` ... `text-9xl` still render, but the scale is text-tiny|caption|meta|sm|base|title|subtitle|section|display|page|stat|hero|score.
-// The project's role names (rounded-cell, rounded-pill, shadow-glow, text-section, ...) are not matched.
+// The project's role names (rounded-cell, rounded-pill, text-section, ...) are not matched.
 import { classTokens, utilityOf } from './class-tokens.mjs';
 
 const STOCK =

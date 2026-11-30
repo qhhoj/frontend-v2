@@ -5,7 +5,7 @@
   --radius: 0.625rem;
   --background: var(--qh-ground);
   --foreground: var(--qh-text);
-  --card: var(--qh-surface-live);
+  --card: var(--qh-surface);
   --card-foreground: var(--qh-text);
   --popover: var(--qh-surface-solid);
   --popover-foreground: var(--qh-text);

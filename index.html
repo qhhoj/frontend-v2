@@ -18,10 +18,13 @@
       var grounds = {
         'clay-light': '#ffffff',
         'clay-dark': '#0a0a0a',
-        'glass-light': '#f6f2ff',
-        'glass-dark': '#0d0a1a',
       };
-      var legacy = { light: 'clay-light', dark: 'clay-dark' };
+      var legacy = {
+        light: 'clay-light',
+        dark: 'clay-dark',
+        'glass-light': 'clay-light',
+        'glass-dark': 'clay-dark',
+      };
       var known = Object.keys(grounds);
       var stored = null;
       var resolvedBy = null;
@@ -43,7 +46,7 @@
             ? preference
             : Object.prototype.hasOwnProperty.call(legacy, preference)
               ? legacy[preference]
-              : (preference === 'glass-auto' ? 'glass-' : 'clay-') + scheme;
+              : 'clay-' + scheme;
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').setAttribute('content', grounds[theme]);
       // `accents` must match ACCENTS in src/theme/appearance.ts; prepaint.spec.ts enforces it.
@@ -54,13 +57,8 @@
       } catch {
         // Blocked or malformed storage: paint the site look.
       }
-      var isPercent = function (value) {
-        return Number.isInteger(value) && value >= 0 && value <= 100;
-      };
-      if (look && accents.includes(look.accent) && isPercent(look.glass) && isPercent(look.glow)) {
+      if (look && accents.includes(look.accent)) {
         document.documentElement.dataset.accent = look.accent;
-        document.documentElement.style.setProperty('--qh-glass-level', String(look.glass));
-        document.documentElement.style.setProperty('--qh-blob-strength', String(look.glow / 100));
       }
       // Low-power mode: `auto` turns on for <= 2 GB memory, <= 2 cores or Save-Data. The key, the values and the thresholds
       // must match src/theme/low-power.ts (prepaint.spec.ts enforces it). `data-low-power` is the contract every reader uses.
