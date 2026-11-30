@@ -101,11 +101,11 @@ const fileSizeHint = computed(() => {
         />
       </AdminField>
       <div class="flex flex-col gap-3 md:col-span-2">
-        <label class="flex min-h-11 items-center gap-2">
+        <label class="flex min-h-10 touch:min-h-11 items-center gap-2">
           <input id="language-fileOnly" v-model="form.fileOnly" type="checkbox" class="size-5" />
           {{ $t('admin.languages.form.labels.fileOnly') }}
         </label>
-        <label class="flex min-h-11 items-center gap-2">
+        <label class="flex min-h-10 touch:min-h-11 items-center gap-2">
           <input
             id="language-includeInProblem"
             v-model="form.includeInProblem"

@@ -36,7 +36,7 @@ function filterText(entry: SubmissionBatchLog): string {
 
 <template>
   <section class="flex flex-col gap-3" aria-labelledby="recent-batches">
-    <h2 id="recent-batches" class="font-display text-base font-semibold">
+    <h2 id="recent-batches" class="text-base font-semibold">
       {{ $t('admin.rejudge.history.title') }}
     </h2>
     <AdminDataTable
@@ -56,12 +56,12 @@ function filterText(entry: SubmissionBatchLog): string {
       <template #cell-count="{ row }">{{ formatNumber(row.count, locale.locale) }}</template>
       <template #cell-user="{ row }">{{ row.user?.username ?? '—' }}</template>
       <template #cell-filter="{ row }">
-        <span class="font-mono text-caption leading-4 break-all text-muted">{{
+        <span class="font-mono text-caption leading-4 break-all text-muted-foreground">{{
           filterText(row)
         }}</span>
       </template>
       <template #cell-createdAt="{ row }">
-        <span class="whitespace-nowrap text-muted">{{
+        <span class="whitespace-nowrap text-muted-foreground">{{
           formatDate(row.createdAt, 'datetime', locale.locale)
         }}</span>
       </template>

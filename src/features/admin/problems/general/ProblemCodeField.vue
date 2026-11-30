@@ -48,19 +48,19 @@ watch(
     required
   >
     <div
-      class="flex min-w-0 overflow-hidden rounded-cell border border-line-control bg-surface-solid focus-within:outline-2 focus-within:outline-focus"
-      :class="error ? 'border-negative' : ''"
+      class="flex min-w-0 overflow-hidden rounded-cell border border-input bg-card focus-within:outline-2 focus-within:outline-ring"
+      :class="error ? 'border-destructive' : ''"
     >
       <span
         v-if="prefix"
         data-testid="problem-code-prefix"
-        class="flex shrink-0 items-center border-r border-line-strong bg-surface-strong px-3 font-mono font-semibold text-muted"
+        class="flex shrink-0 items-center border-r border-border-strong bg-muted px-3 font-mono font-semibold text-muted-foreground"
         >{{ prefix }}</span
       >
       <input
         :id="id"
         v-model="suffix"
-        class="min-h-(--qa-control) w-full min-w-0 bg-transparent px-3 font-mono text-content outline-none"
+        class="min-h-(--qa-control) w-full min-w-0 bg-transparent px-3 font-mono text-foreground outline-none"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"

@@ -42,8 +42,8 @@ const hint = computed(() =>
         :is="canUpload ? 'label' : 'span'"
         :for="canUpload ? fileId : undefined"
         data-testid="logo-tile"
-        class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-pill border border-line font-display text-section-legacy leading-7 font-bold"
-        :class="[tileClass(slug), canUpload && 'cursor-pointer hover:border-accent']"
+        class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-pill border border-border text-section leading-7 font-semibold"
+        :class="[tileClass(slug), canUpload && 'cursor-pointer hover:border-primary']"
       >
         <img
           v-if="logo && !hasFailed"
@@ -78,7 +78,7 @@ const hint = computed(() =>
             {{ $t('orgAdmin.info.avatarUseUrl') }}
           </AppButton>
         </div>
-        <p class="text-caption leading-4 text-muted">{{ $t(hint) }}</p>
+        <p class="text-caption leading-4 text-muted-foreground">{{ $t(hint) }}</p>
       </div>
     </div>
     <FormField

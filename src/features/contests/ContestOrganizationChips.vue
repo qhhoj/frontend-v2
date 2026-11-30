@@ -1,19 +1,20 @@
 <script setup lang="ts">
 import { Building2 } from 'lucide-vue-next';
 import type { ContestSummary } from '@/api/types/contests';
-import Chip from '@/components/ui/Chip.vue';
 
 defineProps<{ contest: ContestSummary }>();
 </script>
 
 <template>
-  <Chip
+  <RouterLink
     v-for="organization in contest.organizations"
     :key="organization.slug"
     :to="{ name: 'organization', params: { slug: organization.slug } }"
     :title="organization.name"
-    :icon="Building2"
     data-testid="contest-organization-chip"
-    >{{ organization.name }}</Chip
+    class="inline-flex min-h-6.5 max-w-full items-center gap-1 rounded-pill border border-border bg-muted px-2.5 text-caption font-medium whitespace-nowrap text-foreground hover:border-primary hover:text-primary-text"
+    ><Building2 class="size-3 shrink-0" aria-hidden="true" /><span class="truncate">{{
+      organization.name
+    }}</span></RouterLink
   >
 </template>

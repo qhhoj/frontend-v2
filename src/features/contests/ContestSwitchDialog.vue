@@ -29,7 +29,7 @@ const timeLeft = computed(() =>
     tone="danger"
     @confirm="emit('confirm')"
   >
-    <i18n-t keypath="contests.switchRun.body" tag="p">
+    <i18n-t scope="global" keypath="contests.switchRun.body" tag="p">
       <template #other
         ><strong>{{ replaced.contest.name }}</strong></template
       >

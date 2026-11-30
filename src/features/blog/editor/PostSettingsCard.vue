@@ -64,7 +64,7 @@ const postAsOptions = computed(() =>
     label: t(`postEditor.settings.${value}`),
   })),
 );
-const LABEL = 'text-meta font-semibold text-muted';
+const LABEL = 'text-meta font-semibold text-muted-foreground';
 </script>
 
 <template>

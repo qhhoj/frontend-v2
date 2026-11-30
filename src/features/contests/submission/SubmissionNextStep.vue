@@ -1,22 +1,18 @@
 <script setup lang="ts">
 import { ChevronRight } from 'lucide-vue-next';
 import type { ContestProblem } from '@/api/types/contests';
-import AppButton from '@/components/ui/AppButton.vue';
 
 /** Under the result in the viewer's running contest: the next problem one click away. */
 defineProps<{ next: ContestProblem }>();
 </script>
 
 <template>
-  <AppButton
-    size="sm"
+  <RouterLink
     data-testid="submission-next"
     :to="{ name: 'problem', params: { code: next.code } }"
-    class="max-w-full self-start"
+    class="inline-flex min-h-(--qh-control) items-center gap-1 self-start rounded-control border border-border-strong bg-card px-3.5 text-sm font-semibold hover:bg-accent touch:min-h-11"
   >
-    <span class="truncate">{{
-      $t('submission.contest.next', { label: next.label, name: next.name })
-    }}</span>
-    <ChevronRight aria-hidden="true" />
-  </AppButton>
+    {{ $t('submission.contest.next', { label: next.label, name: next.name }) }}
+    <ChevronRight class="size-4" aria-hidden="true" />
+  </RouterLink>
 </template>

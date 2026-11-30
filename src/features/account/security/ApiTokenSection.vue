@@ -51,13 +51,13 @@ async function regenerate() {
       <Notice tone="warning">{{ $t('settings.token.copyNow') }}</Notice>
       <div class="flex flex-wrap items-center gap-3">
         <code
-          class="min-w-0 flex-1 rounded-cell border border-line bg-surface-strong px-3.5 py-3 font-mono text-sm font-semibold break-all"
+          class="min-w-0 flex-1 rounded-cell border border-border bg-muted px-3.5 py-3 font-mono text-sm font-semibold break-all"
           >{{ token }}</code
         >
         <CopyButton :text="token" :label="$t('settings.token.copy')" />
       </div>
     </template>
-    <p class="text-meta leading-normal text-muted">{{ $t('settings.token.risk') }}</p>
+    <p class="text-meta leading-normal text-muted-foreground">{{ $t('settings.token.risk') }}</p>
     <ConfirmDialog
       v-model:visible="confirming"
       :title="$t('settings.token.confirmTitle')"

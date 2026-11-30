@@ -62,7 +62,7 @@ async function unlockPage(link: CommentPageLink) {
         <RouterLink
           v-if="commentPageRoute(row)"
           :to="commentPageRoute(row)!"
-          class="font-semibold text-accent-text hover:underline"
+          class="font-semibold text-primary-text hover:underline"
         >
           {{ row.title }}
         </RouterLink>

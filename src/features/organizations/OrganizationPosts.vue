@@ -37,7 +37,7 @@ const writeTo = computed(() => ({ name: 'post-new', query: { organization: slug.
     </div>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton><SkeletonBlock class="h-40 w-full" /></template>
-      <div v-if="!posts.length" class="rounded-card border border-line bg-surface">
+      <div v-if="!posts.length" class="rounded-card border border-border bg-card">
         <StatePanel
           kind="communityEmpty"
           :title="$t('orgMembership.noPosts')"
@@ -51,7 +51,7 @@ const writeTo = computed(() => ({ name: 'post-new', query: { organization: slug.
       </div>
       <div
         v-else
-        class="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface"
+        class="divide-y divide-border overflow-hidden rounded-card border border-border bg-card"
       >
         <PostRow v-for="post in posts" :key="post.id" :post="post" />
       </div>

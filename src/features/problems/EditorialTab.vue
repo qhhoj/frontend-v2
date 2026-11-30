@@ -39,7 +39,7 @@ watch(
     <Card v-if="editorial" as="div" class="p-6 text-base sm:p-8">
       <p
         data-testid="editorial-meta"
-        class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted"
+        class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground"
       >
         <span v-if="editorial.authors.length > 0">
           {{ $t('problem.authors') }}
@@ -49,7 +49,7 @@ watch(
           /></template>
         </span>
         <span>{{ formatDate(editorial.publishOn, 'date', locale.locale) }}</span>
-        <Chip v-if="!editorial.isPublic" tone="attention" size="md">{{
+        <Chip v-if="!editorial.isPublic" tone="accent" size="md">{{
           $t('problem.editorial.editorsOnly')
         }}</Chip>
       </p>

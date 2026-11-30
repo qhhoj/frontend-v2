@@ -30,7 +30,7 @@ const reasonText = (reason: string | undefined) => {
     <ul v-if="failures.length > 0" class="flex flex-col gap-1 text-sm">
       <li v-for="failure in failures" :key="failure.code" class="flex flex-wrap gap-2">
         <span class="font-mono font-semibold">{{ failure.code }}</span>
-        <span class="text-muted">{{ reasonText(failure.reason) }}</span>
+        <span class="text-muted-foreground">{{ reasonText(failure.reason) }}</span>
       </li>
     </ul>
   </div>

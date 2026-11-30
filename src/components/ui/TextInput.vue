@@ -1,58 +1,45 @@
 <script setup lang="ts">
-import { CONTROL_FRAME, FIELD_FRAME, FIELD_INPUT, useFieldControl } from './FormField.control';
+import { cn } from 'cn';
+import { computed, useAttrs } from 'vue';
+import { Input } from '@/components/shadcn/input';
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/shadcn/input-group';
+import {
+  CONTROL_CLASSES,
+  GROUP_CLASSES,
+  GROUP_INPUT_CLASSES,
+  useControlWiring,
+} from './FormField.control';
 import { useSplitAttrs } from './split-attrs';
 
 /**
- * A text input: 40 px (44 on touch), the control border and radius of a button, 15 px text on the surface (`FormField.control.ts`). Inside a `FormField` it takes the field's id and
- * description. `#prefix` and `#suffix` sit inside the frame (a unit like "MB", a slug start like "qhhoj.com/", an icon); a tap
- * on them focuses the input. Extra attributes (`type`, `min`, `inputmode`) go to the input; `class` too, or to the frame when there is a prefix or suffix.
+ * A text input (shadcn `Input`), a control tall (36 px, 32 in admin, 44 on touch), 16 px text on touch. Inside a `FormField` it
+ * takes the field's id and description. `#prefix` and `#suffix` sit inside the frame (a `InputGroup`: a unit like "MB", a slug start
+ * like "qhhoj.com/", an icon, a button); a tap on them focuses the input. Extra attributes (`type`, `min`, `inputmode`) go to the
+ * input; `class` too, or to the frame when there is a prefix or suffix.
  */
 defineOptions({ inheritAttrs: false });
 const model = defineModel<string | number>();
-const field = useFieldControl();
+const attrs = useAttrs();
+const wiring = useControlWiring();
 const { frame, input } = useSplitAttrs();
-/** A tap on the frame (a prefix, the padding) focuses the input; the frame is a `div`, so a button in `#suffix` does not join the input's accessible name. */
-function focusInput(event: MouseEvent) {
-  const frameEl = event.currentTarget as HTMLElement;
-  if (event.target === frameEl || !(event.target as HTMLElement).closest('button'))
-    frameEl.querySelector('input')?.focus();
-}
+const bare = computed(() => ({
+  ...attrs,
+  class: cn(CONTROL_CLASSES, attrs.class),
+  ...wiring.value,
+}));
+const grouped = computed(() => ({ ...input.value, ...wiring.value }));
 </script>
 
 <template>
-  <input
-    v-if="!$slots.prefix && !$slots.suffix"
-    v-bind="$attrs"
-    :id="field?.id ?? ($attrs.id as string | undefined)"
-    v-model="model"
-    :aria-describedby="
-      field?.describedBy ??
-      ($attrs['aria-describedby' as keyof typeof $attrs] as string | undefined)
-    "
-    :aria-invalid="
-      field?.invalid ?? ($attrs['aria-invalid' as keyof typeof $attrs] as 'true' | undefined)
-    "
-    :class="`${CONTROL_FRAME} h-(--qh-control)`"
-  />
-  <div v-else v-bind="frame" :class="FIELD_FRAME" @click="focusInput">
-    <span v-if="$slots.prefix" class="flex shrink-0 items-center text-muted"
+  <Input v-if="!$slots.prefix && !$slots.suffix" v-bind="bare" v-model="model" />
+  <InputGroup v-else v-bind="frame" :class="GROUP_CLASSES">
+    <!-- py-0: the addon's own padding plus a 32 px button would make the frame 44 px tall, taller than every other control. -->
+    <InputGroupAddon v-if="$slots.prefix" align="inline-start" class="py-0"
       ><slot name="prefix"
-    /></span>
-    <input
-      v-bind="input"
-      :id="field?.id ?? ($attrs.id as string | undefined)"
-      v-model="model"
-      :aria-describedby="
-        field?.describedBy ??
-        ($attrs['aria-describedby' as keyof typeof $attrs] as string | undefined)
-      "
-      :aria-invalid="
-        field?.invalid ?? ($attrs['aria-invalid' as keyof typeof $attrs] as 'true' | undefined)
-      "
-      :class="FIELD_INPUT"
-    />
-    <span v-if="$slots.suffix" class="flex shrink-0 items-center text-muted"
+    /></InputGroupAddon>
+    <InputGroupInput v-bind="grouped" v-model="model" :class="GROUP_INPUT_CLASSES" />
+    <InputGroupAddon v-if="$slots.suffix" align="inline-end" class="py-0"
       ><slot name="suffix"
-    /></span>
-  </div>
+    /></InputGroupAddon>
+  </InputGroup>
 </template>

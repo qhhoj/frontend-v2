@@ -42,7 +42,7 @@ const announcement = computed(() => {
     <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
       <span>
         {{ phaseText }}
-        <span v-if="phase !== 'completing'" class="font-mono tabular-nums text-muted">
+        <span v-if="phase !== 'completing'" class="font-mono tabular-nums text-muted-foreground">
           {{ percent }}% · {{ formatFileSize(doneBytes) }} / {{ formatFileSize(totalBytes) }}
           <template v-if="phase === 'uploading' && chunkCount > 1">
             ·

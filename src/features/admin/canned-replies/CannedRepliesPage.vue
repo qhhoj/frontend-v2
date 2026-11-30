@@ -111,7 +111,7 @@ const tableRegion = () => document.getElementById('canned-replies-table');
       @retry="query.refetch()"
     >
       <template #empty>
-        <div class="flex flex-col items-center gap-3 p-6 text-center text-muted">
+        <div class="flex flex-col items-center gap-3 p-6 text-center text-muted-foreground">
           <AdminBit placement="empty" />
           <p class="m-0">{{ $t('admin.cannedReplies.empty') }}</p>
         </div>
@@ -120,7 +120,7 @@ const tableRegion = () => document.getElementById('canned-replies-table');
         <span class="font-semibold break-words">{{ row.title }}</span>
       </template>
       <template #cell-body="{ row }">
-        <span class="line-clamp-2 max-w-2xl py-2 whitespace-pre-line text-muted">{{
+        <span class="line-clamp-2 max-w-2xl py-2 whitespace-pre-line text-muted-foreground">{{
           row.body
         }}</span>
       </template>

@@ -70,7 +70,7 @@ defineExpose({ focusRow });
         }}
       </caption>
       <thead>
-        <tr class="text-center text-meta text-muted">
+        <tr class="text-center text-meta text-muted-foreground">
           <th scope="col" class="w-14 px-3 py-3.5 text-right font-medium">
             <RankColumnHeader :label="$t('ranking.columns.rank')" />
           </th>
@@ -85,7 +85,7 @@ defineExpose({ focusRow });
             v-for="problem in board.problems"
             :key="problem.problemId"
             scope="col"
-            class="px-1.5 py-3.5 font-bold text-content"
+            class="px-1.5 py-3.5 font-semibold text-foreground"
           >
             <RankingProblemHeader :problem="problem" />
           </th>
@@ -103,14 +103,14 @@ defineExpose({ focusRow });
           v-memo="[row.rank, rowCells.get(row.id), isViewerRow(row), viewerLabel]"
           :data-row-id="row.id"
           :data-kind="row.kind"
-          class="border-t border-line text-center"
-          :class="{ 'bg-surface-hover': isViewerRow(row) }"
+          class="border-t border-border text-center"
+          :class="{ 'bg-accent': isViewerRow(row) }"
         >
           <td class="w-14 px-3 py-2.5 text-right">{{ row.rank ?? '—' }}</td>
           <th scope="row" tabindex="-1" class="px-2.5 py-2.5 text-left font-body">
             <span
               v-if="row.kind === 'ghost'"
-              class="inline-flex flex-wrap items-center gap-2 align-middle text-muted"
+              class="inline-flex flex-wrap items-center gap-2 align-middle text-muted-foreground"
             >
               <Ghost class="size-4 shrink-0" aria-hidden="true" />
               <span>{{ row.name }}</span>
@@ -132,7 +132,7 @@ defineExpose({ focusRow });
             {{ row.isUnranked ? '—' : rowCells.get(row.id)!.score }}
             <small
               v-if="hasCombinedScore && !row.isUnranked"
-              class="block text-tiny font-medium text-muted"
+              class="block text-tiny font-medium text-muted-foreground"
               >{{ rowCells.get(row.id)!.cumtime }}</small
             >
           </td>

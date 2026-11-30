@@ -5,7 +5,7 @@ import AdminField from '../ui/AdminField.vue';
 import type { FieldErrors } from '../ui/admin-errors';
 import { INPUT } from '../ui/controls';
 import type { LanguageForm } from './language-form';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 
 defineProps<{ mode: 'create' | 'edit'; errors: FieldErrors }>();
 const form = defineModel<LanguageForm>('form', { required: true });
@@ -36,12 +36,12 @@ const form = defineModel<LanguageForm>('form', { required: true });
       </AdminField>
       <div v-else data-testid="language-key-sealed" class="flex flex-col gap-1.5">
         <span class="text-sm font-semibold">{{ $t('admin.languages.form.labels.key') }}</span>
-        <div class="flex min-h-11 flex-wrap items-center gap-2">
-          <Lock aria-hidden="true" class="size-4 text-muted" />
+        <div class="flex min-h-10 flex-wrap items-center gap-2 touch:min-h-11">
+          <Lock aria-hidden="true" class="size-4 text-muted-foreground" />
           <span class="font-mono">{{ form.key }}</span>
-          <Chip>{{ $t('admin.languages.form.sealed') }}</Chip>
+          <AdminChip>{{ $t('admin.languages.form.sealed') }}</AdminChip>
         </div>
-        <p class="text-caption leading-4 text-muted">
+        <p class="text-caption leading-4 text-muted-foreground">
           {{ $t('admin.languages.form.hints.sealed') }}
         </p>
       </div>

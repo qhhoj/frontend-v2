@@ -32,11 +32,11 @@ const fileBase = computed(
 <template>
   <div
     data-testid="source-file-bar"
-    class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line bg-surface px-4 py-2 sm:px-6"
+    class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border bg-card px-4 py-2 sm:px-6"
   >
     <span class="min-w-36 flex-1 font-mono text-caption">
       <b v-if="filename">{{ filename }}</b>
-      <span class="text-muted">
+      <span class="text-muted-foreground">
         <template v-if="filename"> · </template
         ><template v-if="languageName"
           ><LanguageLabel :language="{ key: languageKey, name: languageName }" /> · </template

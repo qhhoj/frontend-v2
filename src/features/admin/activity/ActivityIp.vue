@@ -25,7 +25,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer));
     <button
       v-if="isCut && clipboardAvailable()"
       type="button"
-      class="inline-flex size-6 shrink-0 items-center justify-center rounded-cell text-muted hover:text-content"
+      class="inline-flex size-6 shrink-0 items-center justify-center rounded-cell text-muted-foreground hover:text-foreground"
       :aria-label="$t('admin.activity.table.copyIp', { ip })"
       :title="ip"
       @click="copy"

@@ -91,18 +91,18 @@ async function submit() {
 </script>
 
 <template>
-  <AuthLayout v-if="phase === 'sent'" :title="$t('auth.inbox.title')" centered>
+  <AuthLayout v-if="phase === 'sent'" :title="$t('auth.inbox.title')" centered brand>
     <template #badge>
       <InlineBit kind="envelope" class="self-center" />
     </template>
     <InboxNotice :resend="() => resendActivation(form.email)">
       <p>{{ $t('auth.registeredSentTo') }}</p>
-      <p class="font-mono text-subtitle leading-7 font-semibold text-content">
+      <p class="font-mono text-subtitle leading-7 font-semibold text-foreground">
         {{ maskEmail(form.email) }}
       </p>
       <p>{{ $t('auth.registeredOpenMail') }}</p>
     </InboxNotice>
-    <div class="flex flex-col gap-3 text-center text-sm text-muted">
+    <div class="flex flex-col gap-3 text-center text-sm text-muted-foreground">
       <p>{{ $t('auth.heldUsername', { username: form.username }) }}</p>
       <AppButton tone="link" class="self-center font-semibold" @click="registerAgain">
         {{ $t('auth.registerAgain') }}
@@ -115,6 +115,7 @@ async function submit() {
     :lead="$t('auth.mailUnavailable.lead')"
     lead-role="alert"
     centered
+    brand
   >
     <template #badge>
       <InlineBit kind="sweat" class="self-center" />
@@ -128,6 +129,7 @@ async function submit() {
     :title="$t('auth.registerTitle')"
     :lead="$t('auth.registerLead')"
     width="double"
+    brand
   >
     <form ref="formElement" class="flex flex-col gap-5" @submit.prevent="submit">
       <div class="grid gap-4 sm:grid-cols-2">
@@ -173,13 +175,13 @@ async function submit() {
           :aria-describedby="rulesMissing ? 'register-rules-error' : undefined"
           @change="rulesMissing = false"
         />
-        <p v-if="rulesMissing" id="register-rules-error" class="text-meta text-negative">
+        <p v-if="rulesMissing" id="register-rules-error" class="text-meta text-destructive">
           {{ $t('auth.rulesRequired') }}
         </p>
       </div>
       <AuthError :text="summary" />
       <AuthSubmit :pending="pending">{{ $t('auth.submitRegister') }}</AuthSubmit>
-      <p class="text-center text-sm text-muted">
+      <p class="text-center text-sm text-muted-foreground">
         {{ $t('auth.haveAccountPrompt') }}
         <RouterLink :to="{ name: 'login', query: returnQuery }" :class="AUTH_LINK">{{
           $t('auth.submitLogin')

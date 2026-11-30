@@ -73,7 +73,7 @@ async function submit() {
     :aria-label="$t('admin.users.edit.password.title')"
     @submit.prevent="submit"
   >
-    <h3 class="font-display text-base font-semibold">
+    <h3 class="text-base font-semibold">
       {{ $t('admin.users.edit.password.title') }}
     </h3>
     <AdminNotice tone="caution" :title="$t('admin.users.edit.password.warning')" />

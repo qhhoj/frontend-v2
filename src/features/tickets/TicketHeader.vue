@@ -2,7 +2,7 @@
 import PageHeader from '@/components/ui/PageHeader.vue';
 import { computed } from 'vue';
 import type { TicketDetail } from '@/api/types/tickets';
-import Card from '@/components/ui/Card.vue';
+import GlassCard from '@/components/GlassCard.vue';
 import { translate } from '@/i18n';
 import StateBit from '@/components/StateBit.vue';
 import { formatNumber } from '@/lib/format';
@@ -41,7 +41,7 @@ const LINK_CLASS = 'inline-flex flex-wrap items-center gap-2 text-sm hover:under
 </script>
 
 <template>
-  <Card data-testid="ticket-header" class="flex flex-col gap-3 p-4 sm:p-5">
+  <GlassCard data-testid="ticket-header" class="flex flex-col gap-3 p-5 sm:p-6">
     <PageHeader
       :title="ticket.title"
       :crumbs="[
@@ -80,15 +80,15 @@ const LINK_CLASS = 'inline-flex flex-wrap items-center gap-2 text-sm hover:under
         </div>
       </template>
       <template #lead>
-        <p v-if="isCreator" class="mt-1 text-sm font-semibold text-accent-soft-text">
+        <p v-if="isCreator" class="mt-1 text-sm font-semibold text-primary-soft-foreground">
           {{ $t('ticket.yours') }}
         </p>
         <p v-else-if="isStaffView" class="mt-1 flex items-center gap-2 text-sm font-semibold">
           <StateBit variant="staff" size="inline" />
           <span>{{ $t('ticket.staffView') }}</span>
         </p>
-        <p class="text-meta text-muted">{{ $t('ticket.meta', meta) }}</p>
+        <p class="text-meta text-muted-foreground">{{ $t('ticket.meta', meta) }}</p>
       </template>
     </PageHeader>
-  </Card>
+  </GlassCard>
 </template>

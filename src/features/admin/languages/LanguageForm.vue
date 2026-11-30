@@ -38,7 +38,7 @@ const pageFailure = computed(() =>
       @discard="discard"
     >
       <template v-if="mode === 'create'" #status>
-        <span class="text-muted">{{ $t('admin.languages.form.required') }}</span>
+        <span class="text-muted-foreground">{{ $t('admin.languages.form.required') }}</span>
       </template>
       <template v-if="mode === 'create'" #actions>
         <RouterLink :to="{ name: 'admin-languages' }" :class="buttonClass('ghost')">

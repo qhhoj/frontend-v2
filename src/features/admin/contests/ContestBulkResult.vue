@@ -29,8 +29,8 @@ const reasonText = (reason: string | undefined) => {
     <AdminStatus :kind="failures.length > 0 ? 'refused' : 'done'" :text="summary" />
     <ul v-if="failures.length > 0" class="flex flex-col gap-1 text-sm">
       <li v-for="(failure, index) in failures" :key="index" class="flex flex-wrap gap-2">
-        <span class="font-mono font-semibold">{{ failure.name }}</span>
-        <span class="text-muted">{{ reasonText(failure.reason) }}</span>
+        <span class="font-semibold">{{ failure.name }}</span>
+        <span class="text-muted-foreground">{{ reasonText(failure.reason) }}</span>
       </li>
     </ul>
   </div>

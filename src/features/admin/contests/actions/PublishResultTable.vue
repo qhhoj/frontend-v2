@@ -33,7 +33,9 @@ const columns = computed<AdminColumn[]>(() => [
     </template>
     <template #cell-outcome="{ row }">
       {{ $t(outcomeKey(row)) }}
-      <span v-if="reasonKey(row)" class="block text-muted">{{ $t(reasonKey(row)!) }}</span>
+      <span v-if="reasonKey(row)" class="block text-muted-foreground">{{
+        $t(reasonKey(row)!)
+      }}</span>
     </template>
     <template #cell-editorial="{ row }">
       {{ editorialKey(row) ? $t(editorialKey(row)!) : '—' }}

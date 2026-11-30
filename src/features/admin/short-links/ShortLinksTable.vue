@@ -7,7 +7,7 @@ import type { ShortLink } from '@/api/types/short-links';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
@@ -68,25 +68,25 @@ const menuItems = (link: ShortLink) => [
       <span class="font-mono font-semibold">/s/{{ row.code }}</span>
     </template>
     <template #cell-path="{ row }">
-      <RouterLink :to="row.path" class="font-mono text-accent-text hover:underline">{{
+      <RouterLink :to="row.path" class="font-mono text-primary-text hover:underline">{{
         row.path
       }}</RouterLink>
     </template>
     <template #cell-expires="{ row }">
-      <Chip v-if="isExpired(row)" tone="danger" data-testid="expired-chip">
+      <AdminChip v-if="isExpired(row)" tone="negative" data-testid="expired-chip">
         {{ $t('admin.shortlinks.table.expired') }}
-      </Chip>
+      </AdminChip>
       <span v-else-if="row.expiresAt" class="whitespace-nowrap">{{
         dateOrDash(row.expiresAt)
       }}</span>
-      <span v-else class="text-muted">{{ $t('admin.shortlinks.table.never') }}</span>
+      <span v-else class="text-muted-foreground">{{ $t('admin.shortlinks.table.never') }}</span>
     </template>
     <template #cell-hits="{ row }">{{ formatNumber(row.hits, locale.locale) }}</template>
     <template #cell-kind="{ row }">
       {{ $t(row.isAuto ? 'admin.shortlinks.table.auto' : 'admin.shortlinks.table.chosen') }}
     </template>
     <template #cell-lastHit="{ row }">
-      <span class="whitespace-nowrap text-muted">{{ dateOrDash(row.lastHitAt) }}</span>
+      <span class="whitespace-nowrap text-muted-foreground">{{ dateOrDash(row.lastHitAt) }}</span>
     </template>
     <template #actions="{ row }">
       <AdminRowMenu

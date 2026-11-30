@@ -99,7 +99,7 @@ const toggleGood = () => {
             <TicketLinkChip :link="ticket.link" />
           </div>
           <h2 class="section-title">{{ ticket.title }}</h2>
-          <p class="text-meta text-muted">
+          <p class="text-meta text-muted-foreground">
             {{
               $t('admin.tickets.detail.byline', {
                 creator: ticket.creator.username,
@@ -128,7 +128,7 @@ const toggleGood = () => {
             />
           </div>
         </header>
-        <p v-if="failureKey" role="alert" class="text-meta text-negative">
+        <p v-if="failureKey" role="alert" class="text-meta text-destructive">
           {{ $t(failureKey) }}
         </p>
         <TicketHandlingSection :ticket="ticket" />
@@ -136,7 +136,7 @@ const toggleGood = () => {
         <div
           ref="replyBox"
           data-testid="queue-reply"
-          class="-mx-1 bg-surface-solid px-1 pb-1 md:sticky md:bottom-0 md:z-sticky"
+          class="-mx-1 bg-card px-1 pb-1 md:sticky md:bottom-0 md:z-sticky"
         >
           <TicketReply
             :ticket-id="ticket.id"
@@ -145,7 +145,7 @@ const toggleGood = () => {
             @sent="onSent"
           >
             <template #options>
-              <label class="flex min-h-11 items-center gap-2 text-sm font-medium">
+              <label class="flex min-h-10 touch:min-h-11 items-center gap-2 text-sm font-medium">
                 <input
                   id="close-after-reply"
                   v-model="closeAfterReply"

@@ -40,7 +40,7 @@ async function submit() {
 <template>
   <Modal v-model:visible="visible" size="sm" :title="$t('share.takedown.title')">
     <form :id="`${id}-form`" class="flex flex-col gap-5" @submit.prevent="submit">
-      <p class="m-0 text-sm text-muted">{{ $t('share.takedown.body') }}</p>
+      <p class="m-0 text-sm text-muted-foreground">{{ $t('share.takedown.body') }}</p>
       <FormField :label="$t('share.takedown.reasonLabel')" required :input-id="`${id}-reason`">
         <TextArea v-model="reason" rows="3" :maxlength="REASON_MAX" />
       </FormField>

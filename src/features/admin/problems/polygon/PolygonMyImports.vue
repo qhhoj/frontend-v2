@@ -38,20 +38,22 @@ const LOOKS: Record<MyImportStatus, { tone: ChipTone; icon: Component }> = {
     aria-labelledby="polygon-my-imports-title"
   >
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="polygon-my-imports-title" class="font-display text-title font-semibold">
+      <h2 id="polygon-my-imports-title" class="text-title font-semibold">
         {{ $t('admin.polygonLink.myImports.title') }}
       </h2>
-      <span class="text-meta text-muted">{{ $t('admin.polygonLink.myImports.window') }}</span>
+      <span class="text-meta text-muted-foreground">{{
+        $t('admin.polygonLink.myImports.window')
+      }}</span>
     </div>
     <ul class="flex flex-col">
       <li
         v-for="{ job, status } in rows"
         :key="job.id"
-        class="flex min-h-11 items-center gap-3 border-t border-line py-2 first:border-t-0"
+        class="flex min-h-10 touch:min-h-11 items-center gap-3 border-t border-border py-2 first:border-t-0"
       >
         <span class="min-w-0 flex-1 truncate font-mono text-sm" :title="job.code">
           {{ job.code }}
-          <span v-if="job.purpose === 'sync'" class="font-sans text-meta text-muted">
+          <span v-if="job.purpose === 'sync'" class="font-sans text-meta text-muted-foreground">
             · {{ $t('admin.polygonLink.myImports.sync') }}</span
           >
         </span>
@@ -61,12 +63,12 @@ const LOOKS: Record<MyImportStatus, { tone: ChipTone; icon: Component }> = {
           }}</Chip>
           <time
             :datetime="job.createdAt"
-            class="font-mono text-meta whitespace-nowrap text-muted tabular-nums"
+            class="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
             >{{ formatAgoCompact(job.createdAt, now, locale.locale) }}</time
           >
           <RouterLink
             :to="{ name: 'admin-polygonImport', query: { job: job.id } }"
-            class="inline-flex min-h-6 items-center text-sm font-semibold text-accent-text underline underline-offset-2 touch:min-h-11"
+            class="inline-flex min-h-6 items-center text-sm font-semibold text-primary-text underline underline-offset-2 touch:min-h-11"
             :aria-label="$t('admin.polygonLink.myImports.viewLabel', { code: job.code })"
             >{{ $t('admin.polygonLink.myImports.view') }}</RouterLink
           >

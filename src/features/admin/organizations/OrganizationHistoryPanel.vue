@@ -36,10 +36,10 @@ const ACTION_TONE: Record<string, ChipTone> = {
     class="flex min-w-0 flex-col gap-3"
   >
     <header>
-      <h3 :id="`org-history-${slug}`" class="font-display text-base font-semibold">
+      <h3 :id="`org-history-${slug}`" class="text-base font-semibold">
         {{ $t('admin.organizations.history.title') }}
       </h3>
-      <p class="m-0 text-sm text-muted">{{ $t('admin.organizations.history.lead') }}</p>
+      <p class="m-0 text-sm text-muted-foreground">{{ $t('admin.organizations.history.lead') }}</p>
     </header>
     <div :class="[CARD, 'px-4']">
       <QueryState
@@ -48,7 +48,7 @@ const ACTION_TONE: Record<string, ChipTone> = {
         @retry="history.refetch()"
       >
         <template #skeleton><SkeletonBlock class="my-4 h-32 w-full rounded-row" /></template>
-        <ol v-if="rows.length > 0" class="flex flex-col divide-y divide-line">
+        <ol v-if="rows.length > 0" class="flex flex-col divide-y divide-border">
           <li v-for="revision in rows" :key="revision.id" class="flex flex-col gap-2 py-3">
             <div class="flex flex-wrap items-center gap-2 text-sm">
               <AdminChip :tone="ACTION_TONE[revision.action]">{{
@@ -59,12 +59,12 @@ const ACTION_TONE: Record<string, ChipTone> = {
                 :username="revision.editor.username"
                 :rating="revision.editor.rating"
               />
-              <span v-else class="text-muted">{{
+              <span v-else class="text-muted-foreground">{{
                 $t('admin.organizations.history.goneEditor')
               }}</span>
               <time
                 :datetime="revision.at"
-                class="ml-auto font-mono text-caption leading-4 text-muted"
+                class="ml-auto font-mono text-caption leading-4 text-muted-foreground"
                 >{{ formatDate(revision.at, 'datetime', locale.locale) }}</time
               >
             </div>
@@ -88,20 +88,22 @@ const ACTION_TONE: Record<string, ChipTone> = {
                     class="rounded-row bg-verdict-ac-bg px-2 py-0.5 font-mono text-caption leading-4 break-words whitespace-pre-wrap text-verdict-ac"
                     >+ {{ text }}</span
                   >
-                  <span v-if="change.hidden > 0" class="text-caption leading-4 text-muted">{{
-                    $t('admin.organizations.history.moreLines', { n: change.hidden })
-                  }}</span>
+                  <span
+                    v-if="change.hidden > 0"
+                    class="text-caption leading-4 text-muted-foreground"
+                    >{{ $t('admin.organizations.history.moreLines', { n: change.hidden }) }}</span
+                  >
                 </dd>
               </div>
             </dl>
           </li>
         </ol>
-        <p v-else class="py-4 text-sm text-muted">
+        <p v-else class="py-4 text-sm text-muted-foreground">
           {{ $t('admin.organizations.history.empty') }}
         </p>
         <NumberedPager
           v-if="history.data.value"
-          class="border-t border-line py-2"
+          class="border-t border-border py-2"
           compact
           :meta="history.data.value.meta"
           :label="$t('admin.organizations.history.pager')"

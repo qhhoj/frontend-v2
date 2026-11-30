@@ -1,22 +1,7 @@
-import {
-  Building2,
-  CalendarCog,
-  ChartColumn,
-  FileText,
-  House,
-  ListChecks,
-  Newspaper,
-  Send,
-  Trophy,
-} from 'lucide-vue-next';
+import { BookOpen, Building2, House, ListChecks, Medal, Newspaper, Trophy } from 'lucide-vue-next';
 import type { Component } from 'vue';
-import { computed, provide, ref } from 'vue';
+import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { CURRENT_SECTION_KEY } from '@/components/ui/page-section';
-import { canUseAdmin } from '@/features/admin/admin-access';
-import type { AdminAccess } from '@/features/admin/admin-access';
-import { ADMIN_SCREENS } from '@/features/admin/admin-screens';
-import { useSessionStore } from '@/stores/session.store';
 import type { RouteLocationNormalized } from 'vue-router';
 import { preloadRoute } from '@/router/preload';
 import { useIsFirstNavigationPending } from '@/router/first-navigation';
@@ -28,46 +13,16 @@ export interface NavItem {
   icon: Component;
 }
 
-/** The seven public sections, in the order of the rail and of the phone sheet (the tab bar keeps the first four). */
+/** The seven public sections, in the order of the desktop bar and of the phone sheet. */
 export const NAV_ITEMS: readonly NavItem[] = [
   { path: '/', labelKey: 'nav.home', icon: House },
-  { path: '/problems', labelKey: 'nav.problems', icon: ListChecks },
+  { path: '/problems', labelKey: 'nav.problems', icon: BookOpen },
   { path: '/contests', labelKey: 'nav.contests', icon: Trophy },
-  { path: '/submissions', labelKey: 'nav.submissions', icon: Send },
-  { path: '/users', labelKey: 'nav.users', icon: ChartColumn },
+  { path: '/submissions', labelKey: 'nav.submissions', icon: ListChecks },
+  { path: '/users', labelKey: 'nav.users', icon: Medal },
   { path: '/blog', labelKey: 'nav.blog', icon: Newspaper },
   { path: '/organizations', labelKey: 'nav.organizations', icon: Building2 },
 ];
-
-/** What the rail and the phone menu list: the global ranking (`/users`) stays a section and a search result, but left the menu (owner, 2026-11-20). */
-export const MENU_ITEMS: readonly NavItem[] = NAV_ITEMS.filter((item) => item.path !== '/users');
-
-/**
- * The menu's "Quản lý" group: the viewer's own work as a setter and organiser, drawn in this shell like any section.
- * Each item opens the list of its admin-area screen and is listed only for whoever may open that screen (the same
- * check the admin menu runs, `canUseAdmin`); a viewer with neither right gets no group.
- */
-const MANAGE_ITEMS: ReadonlyArray<NavItem & { access: AdminAccess }> = [
-  {
-    path: ADMIN_SCREENS.problems.path,
-    labelKey: 'nav.myProblems',
-    icon: FileText,
-    access: ADMIN_SCREENS.problems,
-  },
-  {
-    path: ADMIN_SCREENS.contests.path,
-    labelKey: 'nav.myContests',
-    icon: CalendarCog,
-    access: ADMIN_SCREENS.contests,
-  },
-];
-
-export function useManageItems() {
-  const session = useSessionStore();
-  return computed<NavItem[]>(() =>
-    MANAGE_ITEMS.filter((item) => canUseAdmin(session.user, item.access)),
-  );
-}
 
 /** The section the viewer just asked for; it is lit at once while the page behind it loads. Null when none is pending. */
 const pendingPath = ref<string | null>(null);
@@ -113,27 +68,4 @@ export function useNavLinkEvents() {
       if (opensHere && !isSameLocation(route, path)) pendingPath.value = path;
     },
   });
-}
-
-/**
- * The section of the page on screen (its claim through `useNavSection`, else its path): one of the public sections or of
- * the viewer's "Quản lý" lists (their pages sit under `/admin/...`), or null outside them. Unlike `useIsNavCurrent` it
- * ignores a pending click: the top bar's crumbs name the page that is shown.
- */
-export function useCurrentSection() {
-  const route = useRoute();
-  const manageItems = useManageItems();
-  return computed(() => {
-    const claimed = navSectionOverride.value;
-    return (
-      [...NAV_ITEMS, ...manageItems.value].find((item) =>
-        claimed === null ? isInSection(item.path, route.path) : item.path === claimed,
-      ) ?? null
-    );
-  });
-}
-
-/** Gives the pages below the shell their section, for the kit's `PageHeader` (the kit cannot import the shell). */
-export function providePageSection() {
-  provide(CURRENT_SECTION_KEY, useCurrentSection());
 }

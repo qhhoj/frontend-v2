@@ -67,26 +67,26 @@ function reset() {
 
 <template>
   <section :aria-labelledby="headingId" class="flex flex-col gap-3">
-    <h3 :id="headingId" class="font-display text-base font-semibold">
+    <h3 :id="headingId" class="text-base font-semibold tracking-tight">
       {{ $t('orgAdmin.info.title') }}
     </h3>
     <Card as="details" data-testid="org-info" class="group" :open="isOpen">
       <summary
-        class="flex min-h-11 cursor-pointer list-none items-center gap-3 px-5 py-3 text-sm md:px-7 [&::-webkit-details-marker]:hidden"
+        class="flex min-h-(--qh-control) cursor-pointer list-none items-center gap-3 px-5 py-3 text-sm md:px-7 [&::-webkit-details-marker]:hidden"
         @click.prevent="toggleFold"
       >
         <ChevronDown
           aria-hidden="true"
-          class="size-4 shrink-0 -rotate-90 text-muted transition-transform group-open:rotate-0"
+          class="size-4 shrink-0 -rotate-90 text-muted-foreground transition-transform group-open:rotate-0"
         />
-        <span class="text-muted">{{ $t('orgAdmin.info.foldLead') }}</span>
+        <span class="text-muted-foreground">{{ $t('orgAdmin.info.foldLead') }}</span>
       </summary>
       <form
         class="flex flex-col gap-6 px-5 pb-5 md:px-7 md:pb-7"
         novalidate
         @submit.prevent="submit"
       >
-        <div class="flex flex-col divide-y divide-line">
+        <div class="flex flex-col divide-y divide-border">
           <OrganizationSettingsSection
             :title="$t('orgAdmin.info.avatar')"
             :description="$t('orgAdmin.info.avatarLead')"
@@ -150,7 +150,7 @@ function reset() {
         <RouterLink
           v-if="canEditAll"
           :to="{ name: 'admin-organizations', query: { org: slug } }"
-          class="w-fit text-sm font-semibold text-accent-text hover:underline"
+          class="w-fit text-sm font-semibold text-primary-text hover:underline"
         >
           {{ $t('orgAdmin.info.staffLink') }}
         </RouterLink>

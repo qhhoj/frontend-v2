@@ -45,9 +45,7 @@
     "notStarted": "chưa bắt đầu",
     "detail": "Chi tiết",
     "label": "Các lượt chạy",
-    "seconds": "{seconds} giây",
-    "showPairs": "Xem cặp",
-    "hidePairs": "Ẩn cặp"
+    "seconds": "{seconds} giây"
   },
   "status": {
     "queued": "Đang chờ",

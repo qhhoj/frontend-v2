@@ -120,15 +120,15 @@ function submit() {
         <input
           v-model="scopes"
           type="checkbox"
-          class="mt-0.5 size-4 accent-accent"
+          class="mt-0.5 size-4 accent-primary"
           :value="scope"
         />
         <span class="flex flex-col">
           <span>{{ $t(`admin.integrations.form.scope.${SCOPE_KEYS[scope]}`) }}</span>
-          <code class="font-mono text-caption leading-4 text-muted">{{ scope }}</code>
+          <code class="font-mono text-caption leading-4 text-muted-foreground">{{ scope }}</code>
         </span>
       </label>
-      <p v-if="create.fieldErrors.value.scopes" class="text-sm text-negative">
+      <p v-if="create.fieldErrors.value.scopes" class="text-sm text-destructive">
         {{ create.fieldErrors.value.scopes }}
       </p>
     </fieldset>
@@ -157,7 +157,7 @@ function submit() {
       :error="refusedText('expiresAt', 'admin.integrations.form.expiresRefused')"
     />
     <AdminStatus v-if="pageFailure" kind="refused" :text="pageFailure" />
-    <div class="flex border-t border-line pt-4">
+    <div class="flex border-t border-border pt-4">
       <AdminSaveBar
         variant="footer"
         allow-clean

@@ -1,0 +1,28 @@
+/* transitions.dev 14 skeleton loader and reveal (.claude/skills/transitions-dev/14-skeleton-reveal.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* The skeleton and the content never share a box in QueryState (a wrapper would change every caller's layout), so the reveal is
+   the content side of the recipe as a keyframe: QueryState puts `t-skel-reveal` on the loaded content's elements once, and they
+   fade in and un-blur over the reveal clock. The skeleton pulse is the `skeleton-pulse` utility (theme/styles.css). */
+:root {
+  --reveal-dur: var(--duration-slow);
+  --reveal-blur: var(--blur-small);
+  --reveal-ease: var(--ease-in-out);
+}
+@keyframes t-skel-reveal {
+  from {
+    opacity: 0;
+    filter: blur(var(--reveal-blur));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.t-skel-reveal {
+  animation: t-skel-reveal var(--reveal-dur) var(--reveal-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-skel-reveal {
+    animation: none !important;
+  }
+}

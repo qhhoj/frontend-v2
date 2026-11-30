@@ -25,7 +25,7 @@ const items = computed(() => query.data.value?.items ?? []);
   <section class="flex min-w-0 flex-col gap-3" data-testid="deleted-pages">
     <button
       type="button"
-      class="w-fit text-sm font-semibold text-accent-soft-text underline"
+      class="w-fit text-sm font-semibold text-primary-soft-foreground underline"
       :aria-expanded="isShown"
       @click="isShown = !isShown"
     >
@@ -37,7 +37,7 @@ const items = computed(() => query.data.value?.items ?? []);
       :error="query.error.value"
       @retry="query.refetch()"
     >
-      <p v-if="items.length === 0" class="text-sm text-muted">
+      <p v-if="items.length === 0" class="text-sm text-muted-foreground">
         {{ $t('admin.pages.deleted.empty') }}
       </p>
       <ul v-else class="flex flex-col gap-2">
@@ -45,11 +45,11 @@ const items = computed(() => query.data.value?.items ?? []);
           <button
             type="button"
             :aria-pressed="item.id === openedId"
-            class="flex w-full min-w-0 flex-col gap-1 rounded-row border border-line bg-surface-solid px-4 py-2.5 text-left hover:bg-surface-hover aria-pressed:border-accent aria-pressed:bg-accent-soft"
+            class="flex w-full min-w-0 flex-col gap-1 rounded-row border border-border bg-card px-4 py-2.5 text-left hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary-soft"
             @click="emit('open', item.id)"
           >
             <span class="truncate font-mono text-sm">{{ item.url }}</span>
-            <span class="text-caption leading-4 text-muted">
+            <span class="text-caption leading-4 text-muted-foreground">
               {{
                 $t('admin.pages.deleted.at', {
                   time: formatDate(item.deletedAt, 'datetime', locale.locale),

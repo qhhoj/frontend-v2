@@ -30,7 +30,7 @@ const columns = computed<AdminColumn[]>(() => [
     key: 'link',
     label: t('admin.catalogs.fields.link'),
     priority: 'meta',
-    cellClass: 'max-w-80 truncate text-muted',
+    cellClass: 'max-w-80 truncate text-muted-foreground',
   },
 ]);
 </script>

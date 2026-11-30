@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import IconButton from '@/components/ui/IconButton.vue';
 import { ChevronDown, ChevronRight } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -23,7 +22,7 @@ const lines = computed(() => changeLinesOf(props.revision.changes));
 
 <template>
   <tbody data-testid="revision" class="contents">
-    <tr class="border-t border-line align-top">
+    <tr class="border-t border-border align-top">
       <td class="px-3 py-2 font-mono text-caption leading-4 whitespace-nowrap">
         {{ formatDate(revision.at, 'datetime', localeStore.locale) }}
       </td>
@@ -38,7 +37,9 @@ const lines = computed(() => changeLinesOf(props.revision.changes));
           :username="revision.editor.username"
           :rating="revision.editor.rating"
         />
-        <span v-else class="text-muted">{{ t('admin.pages.history.deletedEditor') }}</span>
+        <span v-else class="text-muted-foreground">{{
+          t('admin.pages.history.deletedEditor')
+        }}</span>
       </td>
       <td class="px-3 py-2">
         <ul class="flex flex-wrap gap-1">
@@ -49,15 +50,19 @@ const lines = computed(() => changeLinesOf(props.revision.changes));
       </td>
       <td class="px-3 py-2">
         <div class="flex flex-wrap justify-end gap-2">
-          <IconButton
-            tone="secondary"
-            size="sm"
-            :label="t('admin.pages.history.showChanges')"
+          <button
+            type="button"
+            class="min-h-(--qh-control) rounded-control border border-input px-3 text-sm font-semibold hover:bg-accent"
             :aria-expanded="isOpen"
+            :aria-label="t('admin.pages.history.showChanges')"
             @click="emit('toggle')"
           >
-            <component :is="isOpen ? ChevronDown : ChevronRight" aria-hidden="true" />
-          </IconButton>
+            <component
+              :is="isOpen ? ChevronDown : ChevronRight"
+              aria-hidden="true"
+              class="size-4"
+            />
+          </button>
           <button
             v-if="!readonly && canLoadOldValues(revision)"
             type="button"

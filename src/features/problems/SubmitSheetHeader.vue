@@ -22,20 +22,18 @@ defineExpose({
 </script>
 
 <template>
-  <header v-if="!isExpanded" class="flex flex-col gap-2 px-4 pt-2 pb-2">
-    <!-- The collapsed bar is the phone's primary "Nộp bài": the whole width opens the sheet; the last result (slot `result`) is a line over it. -->
-    <div v-if="$slots.result" class="flex min-w-0 items-center gap-2"><slot name="result" /></div>
+  <header v-if="!isExpanded">
+    <!-- The whole collapsed bar opens the sheet: label left, chevron right, 56 px tall (M-06). -->
     <AppButton
       ref="barButton"
-      tone="primary"
-      size="lg"
-      block
+      tone="row"
       :aria-expanded="false"
       :aria-controls="controlsId"
+      class="min-h-14 justify-between rounded-none px-4"
       @click="emit('toggle')"
     >
-      <template #icon><ChevronUp aria-hidden="true" /></template>
-      {{ $t('submit.title') }}
+      <span class="text-base font-semibold text-foreground">{{ $t('submit.title') }}</span>
+      <ChevronUp class="size-5 text-muted-foreground" aria-hidden="true" />
     </AppButton>
   </header>
   <header v-else>
@@ -48,10 +46,10 @@ defineExpose({
       @pointerup="drag.onPointerup"
       @pointercancel="drag.onPointercancel"
     >
-      <span aria-hidden="true" class="h-1 w-10 rounded-pill bg-line-strong"></span>
+      <span aria-hidden="true" class="h-1 w-10 rounded-pill bg-border-strong"></span>
     </div>
     <div class="flex items-center justify-between gap-3 px-4 pb-1">
-      <h2 ref="title" tabindex="-1" class="font-display text-base font-bold outline-none">
+      <h2 ref="title" tabindex="-1" class="text-base font-semibold outline-none">
         {{ $t('submit.title') }}
       </h2>
       <div class="flex items-center gap-2">

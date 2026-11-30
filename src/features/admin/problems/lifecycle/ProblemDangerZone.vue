@@ -21,7 +21,7 @@ const showDeleted = () => void router.push({ name: 'admin-problemsDeleted' });
       danger
     >
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p class="min-w-0 text-sm text-muted sm:max-w-xl">
+        <p class="min-w-0 text-sm text-muted-foreground sm:max-w-xl">
           {{ $t('admin.lifecycle.danger.body') }}
         </p>
         <button

@@ -67,11 +67,11 @@ function accept() {
     :can-confirm="canAccept"
     @confirm="accept"
   >
-    <p class="flex items-center gap-2.5 text-sm text-muted">
+    <p class="flex items-center gap-2.5 text-sm text-muted-foreground">
       <InlineBit :kind="EXTRAS_BITS.rulesHeading" />
       <span>{{ $t('joinRules.dialogLead', { name: contestName, revision }) }}</span>
     </p>
-    <p v-if="isVirtual" class="rounded-row bg-accent-soft px-3 py-2 text-sm text-accent-soft-text">
+    <p v-if="isVirtual" class="rounded-row bg-muted px-3 py-2 text-sm text-foreground">
       <strong>{{ $t('joinRules.virtualAgain') }}</strong>
       <template v-if="previousAcceptance">
         {{
@@ -85,7 +85,7 @@ function accept() {
     <div
       v-if="isLoading"
       aria-hidden="true"
-      class="flex flex-col gap-2 rounded-row border border-line p-3"
+      class="flex flex-col gap-2 rounded-row border border-border p-3"
     >
       <SkeletonBlock
         v-for="index in SKELETON_LINES"
@@ -99,15 +99,20 @@ function accept() {
       v-else
       tabindex="0"
       :aria-label="$t('joinRules.textLabel')"
-      class="max-h-[45vh] overflow-y-auto rounded-row border border-line p-3"
+      class="max-h-[45vh] overflow-y-auto rounded-row border border-border p-3"
     >
       <UserContent :html="rulesHtml" />
     </div>
     <label :for="boxId" class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
-      <input :id="boxId" v-model="isTicked" type="checkbox" class="size-5 shrink-0 accent-accent" />
+      <input
+        :id="boxId"
+        v-model="isTicked"
+        type="checkbox"
+        class="size-5 shrink-0 accent-primary"
+      />
       {{ $t('joinRules.agree') }}
     </label>
-    <p v-if="!isTicked" class="text-sm text-muted">{{ $t('joinRules.tickHint') }}</p>
+    <p v-if="!isTicked" class="text-sm text-muted-foreground">{{ $t('joinRules.tickHint') }}</p>
     <template #error>
       <Notice v-if="isChanged" tone="warning">{{ $t('joinRules.changed') }}</Notice>
       <p v-else-if="error" role="alert" class="flex items-center gap-2.5 text-verdict-wa">

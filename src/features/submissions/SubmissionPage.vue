@@ -4,10 +4,8 @@ import { useRoute } from 'vue-router';
 import { ApiError } from '@/api/client';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
-import PageLayout from '@/components/ui/PageLayout.vue';
 import PageHeader from '@/components/ui/PageHeader.vue';
 import type { PageCrumb } from '@/components/ui/PageHeader.vue';
-import ShareButton from '@/features/shares/ShareButton.vue';
 import InlineBit from '@/components/InlineBit.vue';
 import QueryState from '@/components/QueryState.vue';
 import NotFoundPage from '@/features/not-found/NotFoundPage.vue';
@@ -16,27 +14,44 @@ import { useContestScore } from '@/features/contests/submission/use-contest-scor
 import { useSubmissionContest } from '@/features/contests/submission/use-submission-contest';
 import { useNavSection } from '@/features/shell/nav-section';
 import { useProblemQuery } from '@/features/problems/problems.queries';
-import { followedVerdictOf } from '@/lib/verdicts';
+import { IN_PROGRESS_STATUSES } from '@/api/types/submissions';
+import { submissionVerdictOf, verdictOf } from '@/lib/verdicts';
 import { usePageTitle } from '@/router/page-title';
 import { translate } from '@/i18n';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 import CasesTable from './CasesTable.vue';
 import CasesTableSkeleton from './CasesTableSkeleton.vue';
+import ResultSummaryCard from './ResultSummaryCard.vue';
 import SourceView from './SourceView.vue';
 import SourceViewSkeleton from './SourceViewSkeleton.vue';
 import TestOverview from './TestOverview.vue';
-import SubmissionPlate from './SubmissionPlate.vue';
-import SubmissionPlateSkeleton from './SubmissionPlateSkeleton.vue';
-import SubmissionMeta from './SubmissionMeta.vue';
+import SubmissionFacts from './SubmissionFacts.vue';
+import SubmissionFactsSkeleton from './SubmissionFactsSkeleton.vue';
+import SubmissionHero from './SubmissionHero.vue';
+import SubmissionHeroSkeleton from './SubmissionHeroSkeleton.vue';
 import SubmissionExternalRun from './SubmissionExternalRun.vue';
 import SubmissionStaffPanel from './SubmissionStaffPanel.vue';
 import { forbiddenMessageKey } from './forbidden-reason';
 import { useLiveSubmission } from './use-live-submission';
 import DeletedProblemNotice from './DeletedProblemNotice.vue';
+import InternalErrorNotice from './InternalErrorNotice.vue';
 import { isProblemDeleted } from './deleted-problem';
 import CompareWithForm from './CompareWithForm.vue';
 import { submissionShortId } from './submission-short-id';
+
+/**
+ * The score card (staff actions inside) beside the facts card from xl, three parts to two: the score is the page's main
+ * information and the facts are short rows, and an equal split left "100 / 100 điểm kỳ thi" too little room to stay on one
+ * line. The body below keeps the same columns (owner pick B): from xl the source in the wide one and the test results in
+ * the rail, so a failing test's feedback sits beside the code; below xl one column, the result summary, the source, then
+ * the full table. One DOM for both: the summary card hides from xl and the grid places the other two.
+ */
+const SUMMARY =
+  'grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:items-start';
+const STACK = 'flex min-w-0 flex-col gap-5';
+const SOURCE_PLACE = 'xl:col-start-1 xl:row-start-1';
+const RESULTS_PLACE = 'xl:col-start-2 xl:row-start-1';
 
 const route = useRoute();
 const locale = useLocaleStore();
@@ -80,40 +95,13 @@ const heading = computed(() => {
   const nearest = parent[parent.length - 1]!;
   return {
     title: `${label}${problemName.value ?? shortId.value}`,
-    crumbs: [...parent, { label: shortId.value, mono: true }],
+    crumbs: parent,
     back: { to: nearest.to!, label: nearest.label },
   };
 });
 const canResubmit = computed(
   () => isOwn.value && problemCode.value !== null && !isDeletedProblem.value,
 );
-
-/** A contest submission opens the problem inside its contest (`?contest=`); a practice one opens the plain problem. */
-const problemRoute = computed(() => {
-  const problem = row.value?.problem;
-  if (!problem || problem.isDeleted) return null;
-  const query = row.value?.contest ? { contest: row.value.contest.key } : {};
-  return { name: 'problem', params: { code: problem.code }, query };
-});
-/** The author's way back to the editor with this code in it: the page's one primary. Nobody else gets a primary here. */
-const resubmit = computed(() => {
-  const target = problemRoute.value;
-  if (!canResubmit.value || !target || !row.value) return null;
-  return {
-    to: { ...target, query: { ...target.query, resubmit: row.value.id } },
-    labelKey:
-      verdict.value?.code === 'AC'
-        ? 'submission.actions.resubmit'
-        : 'submission.actions.resubmitFix',
-  };
-});
-/** A compile error has no tests to list, and a system error often none: then the plate says it all. */
-const hasNoTests = computed(() => {
-  const submission = row.value;
-  if (!submission) return false;
-  const hasRows = Boolean(submission.cases?.length || submission.batches?.length);
-  return submission.status === 'CE' || (submission.status === 'IE' && !hasRows);
-});
 
 const isNotFound = computed(
   () => query.error.value instanceof ApiError && query.error.value.code === 'not_found',
@@ -126,40 +114,31 @@ usePageTitle(() =>
 const forbiddenKey = computed(() => forbiddenMessageKey(query.error.value));
 
 /** The stream's status leads only while the grading goes on; a final status shows the stored row, which carries the result (PC when partial). */
-const verdict = computed(() => (row.value ? followedVerdictOf(live.status, row.value) : null));
-/** After the author's full-score AC the way on is the problem list without the solved ones; contests have their own next step. */
-const nextTo = computed(() =>
-  canResubmit.value && verdict.value?.code === 'AC' && !inContest.value
-    ? { name: 'problems', query: { unsolved: '1' } }
-    : null,
-);
+const verdict = computed(() => {
+  if (!row.value) return null;
+  const streamStatus = live.status;
+  const isStreamLeading = streamStatus !== null && IN_PROGRESS_STATUSES.includes(streamStatus);
+  return isStreamLeading
+    ? verdictOf({ status: streamStatus, result: null })
+    : submissionVerdictOf(row.value);
+});
+/** Tests to sum up above the source (graded, or waiting while the grading goes on); without them (compile error, hidden
+ * results) the result card is short and itself comes before the source. */
+const hasResultSummary = computed(() => {
+  const cases = row.value?.cases;
+  return !!cases && (cases.length > 0 || (isLive.value && !!row.value?.totalCases));
+});
 </script>
 
 <template>
   <NotFoundPage v-if="isNotFound" />
-  <PageLayout v-else>
-    <template #header>
-      <PageHeader
-        :title="heading.title"
-        :title-to="problemRoute ?? undefined"
-        :crumbs="heading.crumbs"
-        :back="heading.back"
-      >
-        <template v-if="row" #meta
-          ><SubmissionMeta :submission="row" :in-contest="inContest"
-        /></template>
-        <template v-if="row && (problemRoute || nextTo || row.viewer.canShare)" #actions>
-          <AppButton v-if="nextTo" :to="nextTo">{{ $t('submission.actions.next') }}</AppButton>
-          <ShareButton v-if="row.viewer.canShare" :submission-id="row.id" />
-          <AppButton v-if="problemRoute" :to="problemRoute">{{
-            $t('submission.actions.problem')
-          }}</AppButton>
-          <AppButton v-if="resubmit" tone="primary" data-testid="resubmit" :to="resubmit.to">{{
-            $t(resubmit.labelKey)
-          }}</AppButton>
-        </template>
-      </PageHeader>
-    </template>
+  <div v-else class="page-column">
+    <PageHeader
+      :title="heading.title"
+      :crumbs="heading.crumbs"
+      :back="heading.back"
+      :meta="problemName ? [shortId] : []"
+    />
     <p role="status" aria-live="polite" class="sr-only">
       {{ verdict ? $t(verdict.labelKey) : '' }}
     </p>
@@ -176,27 +155,37 @@ const nextTo = computed(() =>
       @retry="query.refetch()"
     >
       <template #skeleton>
-        <div class="flex min-w-0 flex-col gap-(--space-section)">
-          <SubmissionPlateSkeleton />
-          <CasesTableSkeleton />
-          <SourceViewSkeleton />
+        <div :class="SUMMARY">
+          <SubmissionHeroSkeleton />
+          <SubmissionFactsSkeleton />
+        </div>
+        <!-- Results first, as the page puts its result summary above the source below xl; from xl the grid places both. -->
+        <div :class="SUMMARY">
+          <CasesTableSkeleton :class="RESULTS_PLACE" />
+          <SourceViewSkeleton :class="SOURCE_PLACE" />
         </div>
       </template>
-      <div v-if="row && verdict" class="flex min-w-0 flex-col gap-(--space-section)">
-        <SubmissionPlate
-          :submission="row"
-          :verdict="verdict"
-          :problem="problemQuery.data.value"
-          :is-problem-loading="problemQuery.isLoading.value"
-          :is-live="isLive"
-          :current-testcase="live.currentTestcase || (row.currentTestcase ?? 0)"
-          :contest-score="contestScore"
-        />
+      <div v-if="row && verdict" :class="STACK">
+        <div :class="SUMMARY">
+          <SubmissionHero
+            :submission="row"
+            :verdict="verdict"
+            :problem-points="problemQuery.data.value?.points ?? null"
+            :is-problem-loading="problemQuery.isLoading.value"
+            :is-live="isLive"
+            :can-resubmit="canResubmit"
+            :contest-score="contestScore"
+            :share-id="row.viewer.canShare ? row.id : null"
+          >
+            <SubmissionStaffPanel :key="row.id" :submission="row" />
+          </SubmissionHero>
+          <SubmissionFacts :submission="row" :problem-name="problemName" :in-contest="inContest" />
+        </div>
         <SubmissionNextStep v-if="inContest?.next" :next="inContest.next" />
         <p
           v-if="live.stale"
           data-testid="stale-reload"
-          class="flex flex-wrap items-center gap-3 text-sm text-muted"
+          class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground"
         >
           <InlineBit kind="sweat" />
           {{ $t('submission.staleReload') }}
@@ -204,37 +193,54 @@ const nextTo = computed(() =>
             {{ $t('submission.reload') }}
           </AppButton>
         </p>
+        <InternalErrorNotice v-if="row.status === 'IE'" :message="row.error" />
         <SubmissionExternalRun v-if="row.externalRun" :run="row.externalRun" />
         <DeletedProblemNotice v-if="isDeletedProblem" :name="row.problem?.name ?? ''" />
-        <CasesTable
-          v-if="!isDeletedProblem && !hasNoTests"
-          :cases="row.cases"
-          :batches="row.batches"
-          :running="isLive"
-        >
-          <template #footer>
-            <TestOverview
-              :cases="row.cases"
-              :batches="row.batches"
-              :points="row.points"
-              :problem-points="row.problem?.points ?? null"
-              :case-points="row.casePoints"
-              :case-total="row.caseTotal"
-              :running="isLive"
-              :in-contest="contestScore !== null"
-            />
-          </template>
-        </CasesTable>
-        <SourceView
-          :id="row.id"
-          :access="row.sourceAccess"
-          :language-key="row.language?.key ?? null"
-          :language-name="row.language?.name ?? null"
-        >
-          <CompareWithForm :current-id="row.id" />
-        </SourceView>
-        <SubmissionStaffPanel :key="row.id" :submission="row" />
+        <div :class="SUMMARY">
+          <ResultSummaryCard
+            v-if="!isDeletedProblem && hasResultSummary"
+            :key="row.id"
+            class="xl:hidden"
+            :cases="row.cases ?? []"
+            :batches="row.batches"
+            :total-cases="row.totalCases"
+            :running="isLive"
+          />
+          <SourceView
+            :id="row.id"
+            :class="isDeletedProblem ? 'xl:col-span-2' : SOURCE_PLACE"
+            :access="row.sourceAccess"
+            :language-key="row.language?.key ?? null"
+            :language-name="row.language?.name ?? null"
+          >
+            <CompareWithForm :current-id="row.id" />
+          </SourceView>
+          <CasesTable
+            v-if="!isDeletedProblem"
+            :class="[RESULTS_PLACE, !hasResultSummary && 'max-xl:order-first']"
+            :summarized="hasResultSummary"
+            :cases="row.cases"
+            :batches="row.batches"
+            :total-cases="row.totalCases"
+            :running="isLive"
+            :compile-error="row.status === 'CE' ? row.error : null"
+            :compile-log-hidden="row.status === 'CE' && !row.error"
+          >
+            <template #footer>
+              <TestOverview
+                :cases="row.cases"
+                :batches="row.batches"
+                :points="row.points"
+                :problem-points="row.problem?.points ?? null"
+                :case-points="row.casePoints"
+                :case-total="row.caseTotal"
+                :running="isLive"
+                :in-contest="contestScore !== null"
+              />
+            </template>
+          </CasesTable>
+        </div>
       </div>
     </QueryState>
-  </PageLayout>
+  </div>
 </template>

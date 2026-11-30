@@ -7,7 +7,7 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { BUTTON } from '../ui/controls';
 import { shortId } from '../ui/short-id';
 import { diffLines, hasSealedPart } from './revisions';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 
 const props = defineProps<{
   revision: SettingRevision;
@@ -28,19 +28,19 @@ const lineText = (field: string, text: string) => (field === 'value' ? text : `$
 </script>
 
 <template>
-  <article data-testid="revision" class="flex flex-col gap-2 rounded-row border border-line p-3">
-    <header class="flex flex-wrap items-center gap-2 text-sm text-muted">
+  <article data-testid="revision" class="flex flex-col gap-2 rounded-row border border-border p-3">
+    <header class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
       <time :datetime="revision.createdAt">{{
         formatDate(revision.createdAt, 'datetime', locale.locale)
       }}</time>
       <span>· {{ revision.actor ? shortId(revision.actor) : '—' }}</span>
-      <Chip v-for="field in revision.changedFields" :key="field" class="font-mono">
+      <AdminChip v-for="field in revision.changedFields" :key="field" class="font-mono">
         {{ field }}
-      </Chip>
+      </AdminChip>
     </header>
     <div class="flex flex-col gap-1 font-mono text-sm">
       <p v-for="line in lines" :key="line.field" class="m-0">
-        <span aria-hidden="true" class="text-negative">−</span>
+        <span aria-hidden="true" class="text-destructive">−</span>
         {{ lineText(line.field, line.before) }}
       </p>
       <p v-for="line in lines" :key="`${line.field}-after`" class="m-0">
@@ -48,7 +48,7 @@ const lineText = (field: string, text: string) => (field === 'value' ? text : `$
         {{ lineText(line.field, line.after) }}
       </p>
     </div>
-    <p v-if="hasSealedSide" class="text-caption leading-4 text-muted">
+    <p v-if="hasSealedSide" class="text-caption leading-4 text-muted-foreground">
       {{ t('admin.settings.revisions.secretNote') }}
     </p>
     <button
@@ -60,7 +60,7 @@ const lineText = (field: string, text: string) => (field === 'value' ? text : `$
     >
       {{ restoreLabel }}
     </button>
-    <p v-else-if="isWholeSecret" class="text-caption leading-4 text-muted">
+    <p v-else-if="isWholeSecret" class="text-caption leading-4 text-muted-foreground">
       {{ t('admin.settings.revisions.notRestorable') }}
     </p>
   </article>

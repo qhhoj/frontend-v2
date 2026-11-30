@@ -18,19 +18,14 @@ import type { ProblemPickerSource } from './problem-picker-options';
  * "Bộ lọc nâng cao": the filters the chips above the list do not set. The problem box is a typed code for the whole
  * site and a picker of the scope's problems otherwise; `showUser` is off when the scope pins the user.
  */
-const props = withDefaults(
-  defineProps<{
-    filters: SubmissionFilters;
-    problemSource: ProblemPickerSource;
-    showUser: boolean;
-    /** Off when the scope pins the problem (a problem's own tabs). */
-    showProblem?: boolean;
-    showStatusGroups: boolean;
-    /** The language choice, shown here only on a phone (the chip row holds it from sm). */
-    languages: Language[];
-  }>(),
-  { showProblem: true },
-);
+const props = defineProps<{
+  filters: SubmissionFilters;
+  problemSource: ProblemPickerSource;
+  showUser: boolean;
+  showStatusGroups: boolean;
+  /** The language choice, shown here only on a phone (the chip row holds it from sm). */
+  languages: Language[];
+}>();
 const emit = defineEmits<{ update: [patch: Partial<SubmissionFilters>]; reset: [] }>();
 
 /** The mock-up's six; a URL may carry any other valid result, the table's empty state then names it. */
@@ -66,7 +61,9 @@ const resultLabel = (code: SubmissionResult) => `${code} ${translate(`verdicts.$
     </div>
     <div class="flex min-w-0 flex-col gap-4" :class="{ 'md:row-span-2': showUser }">
       <fieldset class="m-0 min-w-0 border-0 p-0">
-        <legend class="mb-1 text-sm text-muted">{{ $t('submissions.rail.results') }}</legend>
+        <legend class="mb-1 text-sm text-muted-foreground">
+          {{ $t('submissions.rail.results') }}
+        </legend>
         <div class="grid grid-cols-2 gap-x-3 sm:grid-cols-3">
           <Checkbox
             v-for="code in RESULT_CHOICES"
@@ -81,7 +78,7 @@ const resultLabel = (code: SubmissionResult) => `${code} ${translate(`verdicts.$
         </div>
       </fieldset>
       <fieldset v-if="showStatusGroups" class="m-0 min-w-0 border-0 p-0">
-        <legend class="mb-1 text-sm text-muted">
+        <legend class="mb-1 text-sm text-muted-foreground">
           {{ $t('contests.submissions.statusTitle') }}
         </legend>
         <div class="grid gap-x-3 sm:grid-cols-2">
@@ -104,10 +101,7 @@ const resultLabel = (code: SubmissionResult) => `${code} ${translate(`verdicts.$
       :languages="languages"
       @update="emit('update', $event)"
     />
-    <FormField
-      v-if="showProblem && problemSource.kind === 'code'"
-      :label="$t('submissions.rail.problemLabel')"
-    >
+    <FormField v-if="problemSource.kind === 'code'" :label="$t('submissions.rail.problemLabel')">
       <TextInput
         v-model="problemText"
         name="problem"
@@ -117,7 +111,7 @@ const resultLabel = (code: SubmissionResult) => `${code} ${translate(`verdicts.$
       />
     </FormField>
     <SubmissionProblemPicker
-      v-else-if="showProblem"
+      v-else
       :source="problemSource"
       :code="filters.problem"
       @pick="emit('update', { problem: $event })"

@@ -1,10 +1,12 @@
 <script setup lang="ts" generic="Value extends string | number">
-import { computed } from 'vue';
+import { cn } from 'cn';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
 import { RouterLink } from 'vue-router';
+import { toggleVariants } from '@/components/shadcn/toggle';
 import Chip from './Chip.vue';
 import StatusMark from './StatusMark.vue';
-import { TOGGLE_BASE, TOGGLE_OFF, TOGGLE_ON } from './button-classes';
+import { useSlidingPill } from './use-sliding-pill';
 
 export interface SegmentOption<V extends string | number = string> {
   value: V;
@@ -33,10 +35,9 @@ export interface SegmentDot {
 }
 
 /**
- * One choice out of two to four views or filters ("Sơn mài" controls): a row of filter toggles, 32 px rounded rectangles 8 px apart;
- * the chosen one takes the "on" look (soft brand ground, brand border, brand text). There is no track and no sliding thumb.
- * `md` fills its width with equal toggles (settings); `sm` keeps each toggle as wide as its label and wraps on a narrow phone.
- * Links make it a `nav`; buttons a `group` of `aria-pressed` toggles. A toggle is 44 px tall on touch.
+ * One choice out of a few, as pills inside one pill frame. `md` fills its width with equal segments (settings);
+ * `sm` is the admin chip density (a 44 px segment on a coarse pointer) and wraps on a narrow phone instead of being clipped, the
+ * current segment scrolled into view when the row still overflows. Links make it a `nav`; buttons a `group` of `aria-pressed` toggles.
  */
 const props = withDefaults(
   defineProps<{
@@ -50,15 +51,59 @@ const props = withDefaults(
 );
 const emit = defineEmits<{ 'update:modelValue': [value: Value] }>();
 const isNav = computed(() => props.options.some((option) => option.to));
+const frame = ref<HTMLElement | null>(null);
+const pill = ref<HTMLElement | null>(null);
+useSlidingPill(frame, pill, '[aria-current="page"], [aria-pressed="true"]', [
+  () => props.modelValue,
+  () =>
+    props.options
+      .map((option) => `${option.value}${option.label}${option.count ?? ''}${option.badge ?? ''}`)
+      .join('|'),
+  () => props.size,
+]);
+
+function revealCurrent() {
+  const box = frame.value;
+  const segment = box?.querySelector<HTMLElement>('[aria-current="page"], [aria-pressed="true"]');
+  if (!box || !segment || box.scrollWidth <= box.clientWidth) return;
+  box.scrollLeft = segment.offsetLeft - (box.clientWidth - segment.offsetWidth) / 2;
+}
+onMounted(revealCurrent);
+watch(
+  () => props.modelValue,
+  () => void nextTick(revealCurrent),
+);
+
 function stateOf(option: SegmentOption<Value>) {
   const isCurrent = option.value === props.modelValue;
   if (option.to) return { to: option.to, 'aria-current': isCurrent ? 'page' : undefined };
   return { type: 'button', disabled: props.disabled, 'aria-pressed': isCurrent };
 }
 
-const FRAME = { md: 'flex max-w-full gap-2', sm: 'flex max-w-full flex-wrap gap-2 self-start' };
-const SEGMENT = { md: 'flex-1 justify-center', sm: '' };
-const DISABLED = 'disabled:cursor-not-allowed disabled:opacity-(--qh-opacity-disabled)';
+/**
+ * The ToggleGroup look (src/components/shadcn/toggle-group): one hairline frame, segments on `toggleVariants`. The chosen segment's
+ * muted fill is the sliding pill (transitions.dev 16), so a segment itself stays clear while it is on. `group-data` selectors of
+ * shadcn's items need Reka's context and a segment can be a link, so the item classes come from `toggleVariants`.
+ */
+const FRAME = {
+  md: 'relative flex rounded-control border border-input',
+  sm: 'relative inline-flex max-w-full flex-wrap self-start overflow-x-auto rounded-control border border-input',
+};
+const SEGMENT = {
+  md: 'h-auto min-h-(--qh-control) flex-1 px-2 leading-tight',
+  sm: 'h-auto min-h-(--qh-control-sm) shrink-0 gap-1.5 px-3 font-semibold whitespace-nowrap',
+};
+/** Never opacity for a disabled segment: muted text, the chosen one keeps full contrast. */
+const BASE = cn(
+  toggleVariants({ variant: 'default', size: 'default' })
+    .split(' ')
+    .filter((token) => !token.startsWith('disabled:opacity'))
+    .join(' '),
+  't-tab text-muted-foreground aria-pressed:bg-transparent aria-pressed:text-foreground aria-[current=page]:text-foreground disabled:cursor-not-allowed disabled:text-muted-foreground disabled:hover:bg-transparent disabled:aria-pressed:text-foreground',
+);
+const segmentClass = (isCurrent: boolean) =>
+  cn(BASE, SEGMENT[props.size], isCurrent && 'font-semibold');
+
 /** The option's dot: its own, else the red one `alertLabel` names. */
 function dotOf(option: SegmentOption<Value>): SegmentDot | undefined {
   if (option.dot) return option.dot;
@@ -70,36 +115,31 @@ const segments = computed(() => props.options.map((option) => ({ option, dot: do
 <template>
   <component
     :is="isNav ? 'nav' : 'div'"
+    ref="frame"
     :role="isNav ? undefined : 'group'"
     :aria-label="label"
     :class="FRAME[size]"
   >
+    <span aria-hidden="true" class="t-tabs-pill rounded-control bg-muted" ref="pill" />
     <component
       :is="option.to ? RouterLink : 'button'"
       v-for="{ option, dot } in segments"
       :key="option.value"
       v-bind="stateOf(option)"
       :data-testid="option.testid"
-      data-segment
-      :class="[
-        TOGGLE_BASE,
-        SEGMENT[size],
-        DISABLED,
-        option.value === modelValue ? TOGGLE_ON : TOGGLE_OFF,
-        !disabled && 'cursor-pointer',
-      ]"
+      :class="segmentClass(option.value === modelValue)"
       @click="option.to ? undefined : emit('update:modelValue', option.value)"
     >
       {{ option.label }}
-      <span v-if="option.count" class="font-mono text-kbd tabular-nums">
+      <Chip v-if="option.count" size="sm" class="font-mono tabular-nums">
         <span
           :data-testid="option.countTestid"
           :aria-hidden="option.countLabel ? 'true' : undefined"
           >{{ option.count }}</span
         >
         <span v-if="option.countLabel" class="sr-only">{{ option.countLabel }}</span>
-      </span>
-      <Chip v-if="option.badge">{{ option.badge }}</Chip>
+      </Chip>
+      <Chip v-if="option.badge" size="sm">{{ option.badge }}</Chip>
       <StatusMark
         v-if="dot"
         :data-testid="`${option.testid}-${dot.tone === 'danger' ? 'alert' : 'dot'}`"

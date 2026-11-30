@@ -211,7 +211,7 @@ const SAVE_FORM_ID = 'site-settings-save';
     <p
       role="status"
       data-testid="settings-search-status"
-      class="m-0 text-meta text-muted empty:sr-only"
+      class="m-0 text-meta text-muted-foreground empty:sr-only"
     >
       {{ searchStatus }}
     </p>
@@ -244,7 +244,7 @@ const SAVE_FORM_ID = 'site-settings-save';
           :aria-label="t(`admin.settings.tabs.${tab}`)"
           class="flex min-w-0 flex-col gap-3"
         >
-          <h2 v-if="hits" class="font-display text-sm font-semibold text-muted">
+          <h2 v-if="hits" class="text-sm font-semibold text-muted-foreground">
             {{ t(`admin.settings.tabs.${tab}`) }}
           </h2>
           <div

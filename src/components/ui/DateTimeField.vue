@@ -4,7 +4,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppButton from './AppButton.vue';
 import FormField from './FormField.vue';
-import IconButton from './IconButton.vue';
+import { InputGroupButton } from '@/components/shadcn/input-group';
 import type { DateTimeFieldProps } from './DateTimeField.props';
 import TextInput from './TextInput.vue';
 import { reportUnreadableDate } from './date-validity';
@@ -18,7 +18,7 @@ import {
 } from '@/lib/site-time';
 
 /**
- * A date and time typed and shown in the site's time zone as `dd/mm/yyyy hh:mm`, a calendar button that opens the browser's picker
+ * A date and time (a `TextInput` with the calendar button inside its `InputGroup` frame) typed and shown in the site's time zone as `dd/mm/yyyy hh:mm`, a calendar button that opens the browser's picker
  * (set to the site's wall clock, not the viewer's) and a "Bây giờ" shortcut. The zone ("GMT+7") is the hint under the box, so the
  * box needs only its text. The box fills its container; the box and calendar button stay together and "Bây giờ" wraps under
  * them first. The model is an ISO instant (UTC) or null, the value the API sends and takes.
@@ -149,27 +149,30 @@ function setNow() {
           @blur="onBlur"
           @keydown.enter="onBlur"
         >
+          <template #suffix>
+            <InputGroupButton
+              size="icon-sm"
+              class="touch:size-11"
+              :aria-label="
+                $t(dateOnly ? 'admin.form.dateTime.pickDate' : 'admin.form.dateTime.pick')
+              "
+              :disabled="disabled"
+              @click="openPicker"
+            >
+              <CalendarDays aria-hidden="true" />
+            </InputGroupButton>
+            <!-- The browser's picker, set to the site's wall clock and read back through the same parser as the typed box. -->
+            <input
+              ref="picker"
+              :type="dateOnly ? 'date' : 'datetime-local'"
+              :value="pickerValue"
+              tabindex="-1"
+              aria-hidden="true"
+              class="pointer-events-none absolute right-0 bottom-0 size-px opacity-0"
+              @change="onPick"
+            />
+          </template>
         </TextInput>
-        <span class="relative shrink-0">
-          <IconButton
-            :label="$t(dateOnly ? 'admin.form.dateTime.pickDate' : 'admin.form.dateTime.pick')"
-            tone="secondary"
-            :disabled="disabled"
-            @click="openPicker"
-          >
-            <CalendarDays aria-hidden="true" />
-          </IconButton>
-          <!-- The browser's picker, set to the site's wall clock and read back through the same parser as the typed box. -->
-          <input
-            ref="picker"
-            :type="dateOnly ? 'date' : 'datetime-local'"
-            :value="pickerValue"
-            tabindex="-1"
-            aria-hidden="true"
-            class="pointer-events-none absolute right-0 bottom-0 size-px opacity-0"
-            @change="onPick"
-          />
-        </span>
       </div>
       <AppButton
         v-if="hasNowButton"

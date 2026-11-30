@@ -24,15 +24,8 @@ const items = computed<MenuEntry[]>(() => [
 
 <template>
   <Menu :items="items" :label="$t('admin.problemList.import.label')">
-    <template #trigger="{ toggle, open, setOpener }">
-      <button
-        :ref="(el) => setOpener(el as HTMLElement | null)"
-        type="button"
-        :class="buttonClass('secondary')"
-        aria-haspopup="menu"
-        :aria-expanded="open"
-        @click="toggle"
-      >
+    <template #trigger>
+      <button type="button" :class="buttonClass('secondary')">
         <Upload aria-hidden="true" class="size-4" :stroke-width="1.75" />
         {{ $t('admin.problemList.import.button') }}
         <ChevronDown aria-hidden="true" class="size-4" :stroke-width="1.75" />

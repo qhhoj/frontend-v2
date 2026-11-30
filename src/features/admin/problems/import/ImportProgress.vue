@@ -41,10 +41,10 @@ const isFinished = computed(() => props.phase === 'done' || props.phase === 'fai
     :class="[CARD, 'flex flex-col gap-4 p-4 md:p-5']"
     aria-labelledby="import-progress-title"
   >
-    <h2 id="import-progress-title" class="font-display text-base font-semibold">
+    <h2 id="import-progress-title" class="text-base font-semibold">
       {{ reading.title }}
     </h2>
-    <p v-if="job && !isFinished" class="text-sm text-muted">
+    <p v-if="job && !isFinished" class="text-sm text-muted-foreground">
       {{ $t('admin.polygon.progress.runningHint') }}
     </p>
 
@@ -57,19 +57,19 @@ const isFinished = computed(() => props.phase === 'done' || props.phase === 'fai
     />
     <div v-if="reading.kind === 'failed'" class="flex flex-col gap-1" data-testid="import-failure">
       <AdminStatus kind="refused" :text="`${reading.cause}. ${reading.fix}`" />
-      <p v-if="reading.detail" class="font-mono text-meta break-words text-muted">
+      <p v-if="reading.detail" class="text-meta break-words text-muted-foreground">
         {{ $t('admin.polygonLink.progress.serverSays', { text: reading.detail }) }}
       </p>
     </div>
     <p
       v-if="reading.kind === 'failed' && reading.line"
-      class="text-sm text-muted"
+      class="text-sm text-muted-foreground"
       data-testid="failed-step"
     >
       {{ reading.line }}
     </p>
     <AdminStatus v-if="stop" kind="refused" :text="reading.line" />
-    <p v-else-if="pollFailure" class="text-sm text-negative">
+    <p v-else-if="pollFailure" class="text-sm text-destructive">
       {{ $t('admin.polygon.progress.pollFailed') }} {{ failureTextOf(pollFailure) }}
     </p>
     <div class="flex flex-wrap gap-2 empty:hidden">

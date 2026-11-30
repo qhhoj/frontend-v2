@@ -70,7 +70,7 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
   <section data-testid="feed-key-card" :class="[CARD, 'flex flex-col gap-4 p-5']">
     <header class="flex flex-col gap-1">
       <h3 class="m-0 text-base font-semibold">{{ $t('admin.contestData.feed.title') }}</h3>
-      <p class="text-sm text-muted">{{ $t('admin.contestData.feed.description') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.contestData.feed.description') }}</p>
     </header>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton>
@@ -81,16 +81,16 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
         data-testid="feed-status"
         class="grid grid-cols-[8rem_minmax(0,1fr)] gap-2 text-sm"
       >
-        <dt class="text-muted">{{ $t('admin.contestData.feed.status.mode') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.contestData.feed.status.mode') }}</dt>
         <dd>{{ $t(`admin.contestData.feed.modes.${status.mode}`) }}</dd>
-        <dt class="text-muted">{{ $t('admin.contestData.feed.status.expiresAt') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.contestData.feed.status.expiresAt') }}</dt>
         <dd>{{ at(status.expiresAt) }}</dd>
-        <dt class="text-muted">{{ $t('admin.contestData.feed.status.createdBy') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.contestData.feed.status.createdBy') }}</dt>
         <dd>{{ status.createdBy ?? '—' }}</dd>
-        <dt class="text-muted">{{ $t('admin.contestData.feed.status.releasedAt') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.contestData.feed.status.releasedAt') }}</dt>
         <dd>{{ at(status.releasedAt) }}</dd>
       </dl>
-      <p v-else data-testid="feed-status" class="text-sm text-muted">
+      <p v-else data-testid="feed-status" class="text-sm text-muted-foreground">
         {{ $t('admin.contestData.feed.none') }}
       </p>
     </QueryState>
@@ -102,7 +102,11 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
         <legend class="mb-1 text-sm font-semibold">
           {{ $t('admin.contestData.feed.modeLabel') }}
         </legend>
-        <label v-for="option in MODES" :key="option" class="flex min-h-11 items-start gap-3">
+        <label
+          v-for="option in MODES"
+          :key="option"
+          class="flex min-h-(--qh-control) items-start gap-3"
+        >
           <input
             v-model="mode"
             type="radio"
@@ -114,7 +118,7 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
             <span class="block font-semibold">{{
               $t(`admin.contestData.feed.modes.${option}`)
             }}</span>
-            <span class="block text-sm text-muted">{{
+            <span class="block text-sm text-muted-foreground">{{
               $t(`admin.contestData.feed.modeHints.${option}`)
             }}</span>
           </span>
@@ -137,7 +141,7 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
       <div class="flex flex-wrap gap-3">
         <button
           type="button"
-          :class="buttonClass('secondary')"
+          :class="buttonClass('primary')"
           :aria-disabled="!isValidKeyDays(days) || undefined"
           @click="ask('mint')"
         >
@@ -180,7 +184,7 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
       @confirm="confirm"
     >
       <template #error>
-        <p v-if="failure" role="alert" class="text-sm text-negative">
+        <p v-if="failure" role="alert" class="text-sm text-destructive">
           {{ failureTextOf(failure) }}
         </p>
       </template>

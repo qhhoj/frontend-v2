@@ -58,7 +58,7 @@ async function send() {
 <template>
   <Modal v-model:visible="visible" size="sm" :title="$t('comments.report.title', { author })">
     <form :id="`${id}-form`" class="flex flex-col gap-5" @submit.prevent="send">
-      <p class="text-sm text-muted">{{ $t('comments.report.body') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('comments.report.body') }}</p>
       <RadioGroup
         v-model="reason"
         :name="`${id}-reason`"
@@ -70,7 +70,7 @@ async function send() {
         <template #after>
           <span
             class="block text-right tabular-nums"
-            :class="isNoteTooLong ? 'text-negative' : 'text-muted'"
+            :class="isNoteTooLong ? 'text-destructive' : 'text-muted-foreground'"
           >
             {{ note.length }} / {{ COMMENT_REPORT_NOTE_MAX_LENGTH }}
           </span>

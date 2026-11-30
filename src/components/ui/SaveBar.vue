@@ -12,8 +12,7 @@ import type { SaveBarProps } from './SaveBar.props';
 /**
  * The one save bar of a form: sticky to the bottom of the content column (z-savebar).
  * Left: "3 thay đổi chưa lưu", "Đã lưu lúc 14:02" for 3 s after a save, or why saving is not possible, in a polite live region
- * (the `status` slot replaces it), then `note` (changes elsewhere on the page that the leave guard also counts), `changedParts`
- * (the parts of a page with several sections that hold the changes: "Thông tin 2 · Đề bài 1") and `immediateNote`
+ * (the `status` slot replaces it), then `note` (changes elsewhere on the page that the leave guard also counts) and `immediateNote`
  * (what applies at once, without Save). "Hủy thay đổi" asks first when more than one change is pending. A page bar with nothing to say (no change, no save running,
  * no error, no note) is not rendered at any width: it slides in on the first change and keeps the focused field above itself.
  * `allowClean` forms always show it.
@@ -31,7 +30,6 @@ const props = withDefaults(defineProps<SaveBarProps>(), {
   allowClean: false,
   blockedReason: undefined,
   note: undefined,
-  changedParts: undefined,
   immediateNote: undefined,
   saveLabel: undefined,
   form: undefined,
@@ -42,8 +40,6 @@ const emit = defineEmits<{ discard: [] }>();
 const { t } = useI18n();
 
 const isDirty = computed(() => props.dirtyCount > 0);
-/** The page bar is a floating row of small buttons; a dialog footer keeps the full-height ones. */
-const buttonSize = computed(() => (props.variant === 'footer' ? 'md' : 'sm'));
 const cannotSave = computed(
   () => props.pending || !!props.blockedReason || (!props.allowClean && !isDirty.value),
 );
@@ -70,14 +66,6 @@ const statusText = computed(() => {
   if (savedTime.value) return t('form.saveBar.savedAt', { time: savedTime.value });
   return props.allowClean || props.note ? '' : t('form.saveBar.clean');
 });
-
-/** "Thông tin 2 · Đề bài 1": only the parts that hold a change. */
-const changedPartsText = computed(() =>
-  (props.changedParts ?? [])
-    .filter((part) => part.count > 0)
-    .map((part) => `${part.label} ${part.count}`)
-    .join(' · '),
-);
 
 const isShown = computed(() => props.variant === 'footer' || props.allowClean || !isIdle.value);
 
@@ -156,8 +144,8 @@ function keepFocusAbove() {
 
 <template>
   <Transition
-    enter-active-class="motion-safe:transition-transform motion-safe:duration-(--qh-duration) motion-safe:ease-standard"
-    leave-active-class="motion-safe:transition-transform motion-safe:duration-(--qh-duration-fast) motion-safe:ease-exit"
+    enter-active-class="motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out"
+    leave-active-class="motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-in"
     enter-from-class="motion-safe:translate-y-full"
     leave-to-class="motion-safe:translate-y-full"
   >
@@ -170,59 +158,50 @@ function keepFocusAbove() {
       :class="[
         variant === 'footer'
           ? 'flex-auto'
-          : 'sticky bottom-[calc(var(--tab-bar-height,0px)+max(0.75rem,var(--shell-inset-bottom,env(safe-area-inset-bottom))))] z-savebar rounded-card border border-accent bg-surface py-2 pr-2 pl-4 shadow-float',
+          : 'sticky bottom-0 z-savebar -mx-[var(--qa-gutter,1rem)] border-t border-border bg-card px-[var(--qa-gutter,1rem)] py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]',
       ]"
     >
       <p role="status" class="flex min-w-0 flex-1 basis-48 items-center gap-2 text-sm">
         <span
           v-if="isDirty || note"
           aria-hidden="true"
-          class="size-2 shrink-0 rounded-full bg-accent"
+          class="size-2 shrink-0 rounded-full bg-primary"
         />
         <slot name="status">
           <span
             v-if="!isDirty && !blockedReason && savedTime"
-            class="inline-flex items-center gap-2 font-semibold text-positive"
+            class="inline-flex items-center gap-1.5 font-semibold text-positive"
             ><Check class="size-4 shrink-0" aria-hidden="true" />{{ statusText }}</span
           >
-          <span v-else-if="statusText" :class="isDirty ? 'font-semibold' : 'text-muted'">{{
-            statusText
-          }}</span>
+          <span
+            v-else-if="statusText"
+            :class="isDirty ? 'font-semibold' : 'text-muted-foreground'"
+            >{{ statusText }}</span
+          >
         </slot>
         <template v-if="note">
-          <span v-if="statusText || slots.status" aria-hidden="true" class="text-muted">·</span>
-          <span class="font-semibold">{{ note }}</span>
-        </template>
-        <template v-if="changedPartsText">
-          <span v-if="statusText || slots.status || note" aria-hidden="true" class="text-muted"
+          <span v-if="statusText || slots.status" aria-hidden="true" class="text-muted-foreground"
             >·</span
           >
-          <span data-save-changed-parts class="font-semibold">{{ changedPartsText }}</span>
+          <span class="font-semibold">{{ note }}</span>
         </template>
         <template v-if="immediateNote">
           <span
-            v-if="statusText || slots.status || note || changedPartsText"
+            v-if="statusText || slots.status || note"
             aria-hidden="true"
-            class="text-muted"
+            class="text-muted-foreground"
             >·</span
           >
-          <span class="text-muted">{{ immediateNote }}</span>
+          <span class="text-muted-foreground">{{ immediateNote }}</span>
         </template>
       </p>
       <div class="ml-auto flex flex-wrap items-center gap-2">
         <slot name="actions" />
-        <AppButton
-          v-if="!allowClean"
-          tone="secondary"
-          :size="buttonSize"
-          :disabled="cannotDiscard"
-          @click="discard"
-        >
+        <AppButton v-if="!allowClean" tone="ghost" :disabled="cannotDiscard" @click="discard">
           {{ $t('form.saveBar.discard') }}
         </AppButton>
         <AppButton
           tone="primary"
-          :size="buttonSize"
           type="submit"
           :form="form"
           :disabled="cannotSave"

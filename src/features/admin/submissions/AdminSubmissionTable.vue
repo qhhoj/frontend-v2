@@ -6,7 +6,7 @@ import type { NumberedPageMeta } from '@/api/client';
 import LanguageLabel from '@/components/language/LanguageLabel.vue';
 import type { SubmissionListItem } from '@/api/types/submissions';
 import UserLink from '@/components/UserLink.vue';
-import VerdictChip from '@/components/ui/VerdictChip.vue';
+import VerdictBadge from '@/components/VerdictBadge.vue';
 import SubmissionProblemName from '@/features/submissions/SubmissionProblemName.vue';
 import { formatCaseMemory, formatCaseTime } from '@/lib/format';
 import { copyText } from '@/lib/clipboard';
@@ -121,25 +121,25 @@ const menuItems = (row: SubmissionListItem): RowMenuItem[] => [
     <template #cell-verdict="{ row }">
       <RouterLink
         :to="{ name: 'submission', params: { id: row.id } }"
-        class="inline-flex rounded-control transition-opacity hover:opacity-90"
+        class="inline-flex rounded-full transition-opacity hover:opacity-90"
       >
-        <VerdictChip :verdict="submissionVerdictOf(row)" />
+        <VerdictBadge :verdict="submissionVerdictOf(row)" size="sm" class="min-w-12" />
       </RouterLink>
     </template>
     <template #cell-user="{ row }">
       <UserLink v-if="row.user" :username="row.user.username" :rating="row.user.rating" />
-      <span v-else class="text-muted">—</span>
+      <span v-else class="text-muted-foreground">—</span>
     </template>
     <template #cell-problem="{ row }">
       <div v-if="row.problem" class="flex min-w-0 items-baseline gap-2">
         <div class="max-w-[65%] min-w-0 shrink-0">
           <SubmissionProblemName :problem="row.problem" />
         </div>
-        <span class="min-w-0 truncate font-mono text-caption leading-4 text-muted">{{
+        <span class="min-w-0 truncate font-mono text-caption leading-4 text-muted-foreground">{{
           row.problem.code
         }}</span>
       </div>
-      <span v-else class="text-muted">—</span>
+      <span v-else class="text-muted-foreground">—</span>
     </template>
     <template #cell-points="{ row }">{{ pointsText(row) }}</template>
     <template #cell-time="{ row }">{{
@@ -154,7 +154,7 @@ const menuItems = (row: SubmissionListItem): RowMenuItem[] => [
     </template>
     <template #cell-date="{ row }">
       <!-- The day and the clock wrap apart in a tight table, never in the middle of the date. -->
-      <time class="text-muted" :datetime="row.date" :title="SITE_TIME_ZONE"
+      <time class="text-muted-foreground" :datetime="row.date" :title="SITE_TIME_ZONE"
         ><span class="whitespace-nowrap">{{
           formatDate(row.date, 'date', locale.locale, { timeZone: SITE_TIME_ZONE })
         }}</span>

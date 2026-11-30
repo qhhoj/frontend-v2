@@ -26,11 +26,11 @@ const toggle = (key: string) => (openKey.value = openKey.value === key ? null : 
 <template>
   <Card class="overflow-hidden">
     <header
-      class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-6"
+      class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-4 sm:px-6"
     >
       <h2 class="section-title">
         {{ $t('runtimes.languages') }}
-        <span class="text-sm font-normal text-muted">({{ languages.length }})</span>
+        <span class="text-sm font-normal text-muted-foreground">({{ languages.length }})</span>
       </h2>
       <SearchInput
         v-model="search"
@@ -55,7 +55,7 @@ const toggle = (key: string) => (openKey.value = openKey.value === key ? null : 
         <AppButton @click="search = ''">{{ $t('common.clearSearch') }}</AppButton>
       </template>
     </EmptyState>
-    <p class="border-t border-line px-4 py-3 text-meta text-muted sm:px-6">
+    <p class="border-t border-border px-4 py-3 text-meta text-muted-foreground sm:px-6">
       {{ $t('runtimes.logoCredit') }}
       <a
         :href="LANGUAGE_LOGO_LICENCES_URL"

@@ -3,4 +3,4 @@
  * for a 44 px hit area, so the line does not grow (a link in running text cannot take a `min-height`).
  */
 export const AUTH_LINK =
-  'relative font-semibold text-accent-text underline touch:after:absolute touch:after:inset-x-0 touch:after:-inset-y-3';
+  'relative font-semibold text-primary-text underline touch:after:absolute touch:after:inset-x-0 touch:after:-inset-y-3';

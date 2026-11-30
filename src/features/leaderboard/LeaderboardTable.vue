@@ -6,14 +6,13 @@ import type { NumberedPageMeta } from '@/api/client';
 import type { LeaderboardEntry, LeaderboardSort, RankField } from '@/api/types/users';
 import StatePanel from '@/components/StatePanel.vue';
 import StateBit from '@/components/StateBit.vue';
-import SelectField from '@/components/ui/SelectField.vue';
+import ToolbarSelect from '@/components/ToolbarSelect.vue';
 import UserName from '@/components/UserName.vue';
 import Chip from '@/components/ui/Chip.vue';
 import DataTable from '@/components/ui/DataTable.vue';
 import type { DataTableColumn } from '@/components/ui/DataTableColumns';
 import { formatNumber } from '@/lib/format';
 import { medalClass } from '@/lib/medal';
-import { ratingTextClass } from '@/lib/tier-classes';
 import { WIDE_QUERY, useMediaQuery } from '@/lib/use-media-query';
 import UserAvatar from '@/mascot/avatar/UserAvatar.vue';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -21,7 +20,7 @@ import { boardColumns, rowAnchor, sortLocation } from './leaderboard-columns';
 import { revealRow } from './reveal-row';
 
 /**
- * The board: the kit `DataTable` (40 px rows). From `lg` up all five number columns show and any heading sorts; below it
+ * The board: the kit `DataTable` (48 px rows). From `lg` up all five number columns show and any heading sorts; below it
  * only the sorted number shows, and a select above the table sorts. A heading sorts one way, highest first.
  */
 const props = defineProps<{
@@ -51,7 +50,7 @@ const columns = computed<DataTableColumn[]>(() => [
         {
           key: 'organization',
           label: t('leaderboard.columns.organization'),
-          cellClass: 'max-w-32 truncate text-muted',
+          cellClass: 'max-w-32 truncate text-muted-foreground',
         },
       ]
     : []),
@@ -60,7 +59,7 @@ const columns = computed<DataTableColumn[]>(() => [
     label: t(column.labelKey),
     align: 'end' as const,
     sort: { desc: column.key },
-    cellClass: column.isActive ? 'font-bold' : undefined,
+    cellClass: column.isActive ? 'font-bold text-positive' : undefined,
   })),
 ]);
 const sortOptions = computed(() =>
@@ -72,17 +71,11 @@ const changeSort = (key: string | undefined) => {
 const rowAttrs = (entry: LeaderboardEntry) => ({
   id: rowAnchor(entry.username),
   tabindex: '-1',
-  class: entry.username === props.viewerName ? 'bg-accent-soft' : 'target:bg-accent-soft',
+  class: entry.username === props.viewerName ? 'bg-primary-soft' : 'target:bg-primary-soft',
 });
 const valueOf = (entry: LeaderboardEntry, key: string) => {
   const value = entry[key as RankField];
   return value === null ? '—' : formatNumber(value, locale.locale);
-};
-
-/** The rating figure wears its tier colour (as the user's name does); the sorted number of another column stays green. */
-const valueClass = (entry: LeaderboardEntry, key: string) => {
-  if (key === 'rating') return ratingTextClass(entry.rating);
-  return key === props.sort ? 'text-positive' : undefined;
 };
 
 /** A hash on the URL (find my rank) brings its row into view once the rows are there. */
@@ -101,7 +94,6 @@ watch(() => [props.entries, route.hash], scrollToTarget, { immediate: true });
     :row-attrs="rowAttrs"
     :row-to="(entry) => ({ name: 'user', params: { username: entry.username } })"
     :label="$t('leaderboard.title')"
-    density="compact"
     stack="scroll"
     :sticky-columns="0"
     :skeleton-rows="12"
@@ -113,8 +105,8 @@ watch(() => [props.entries, route.hash], scrollToTarget, { immediate: true });
     @retry="$emit('retry')"
   >
     <template v-if="!isWide" #toolbar>
-      <SelectField
-        :prefix="$t('leaderboard.sortBy')"
+      <ToolbarSelect
+        :label="$t('leaderboard.sortBy')"
         :model-value="sort"
         :options="sortOptions"
         :active="false"
@@ -145,7 +137,7 @@ watch(() => [props.entries, route.hash], scrollToTarget, { immediate: true });
           </span>
           <span
             v-if="row.displayName !== row.username"
-            class="truncate text-caption leading-4 text-muted"
+            class="truncate text-caption leading-4 text-muted-foreground"
           >
             {{ row.displayName }}
           </span>
@@ -154,7 +146,7 @@ watch(() => [props.entries, route.hash], scrollToTarget, { immediate: true });
     </template>
     <template #cell-organization="{ row }">{{ row.organization?.shortName ?? '—' }}</template>
     <template v-for="column in valueColumns" :key="column.key" #[`cell-${column.key}`]="{ row }">
-      <span :class="valueClass(row, column.key)">{{ valueOf(row, column.key) }}</span>
+      {{ valueOf(row, column.key) }}
     </template>
   </DataTable>
 </template>

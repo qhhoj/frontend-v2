@@ -159,7 +159,7 @@ const loginTo = computed(() => ({
       <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p
           class="m-0 text-meta tabular-nums"
-          :class="size.isTooLarge ? 'text-negative' : 'text-muted'"
+          :class="size.isTooLarge ? 'text-destructive' : 'text-muted-foreground'"
           data-testid="paste-size"
         >
           {{

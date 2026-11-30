@@ -1,0 +1,39 @@
+/* Recipe 05-menu-dropdown (.claude/skills/transitions-dev/05-menu-dropdown.md): a menu, popover or list grows from its opener.
+   Differences from the recipe: Reka UI unmounts a popper once its CSS *animation* ends, so open and close are keyframes on
+   `data-state` instead of the `.is-open` / `.is-closing` transitions; the durations, easing and scales come from the motion
+   tokens (--duration-fast 250 ms open, --duration-quick 150 ms close, --scale-medium 0.97, --scale-tiny 0.99). The origin is not
+   set here: each content component names it from Reka's `--reka-*-content-transform-origin`, which follows the side and
+   alignment the popper settled on (the recipe's `data-origin`). */
+.t-dropdown[data-state='open'] {
+  animation: t-dropdown-in var(--duration-fast) var(--ease-smooth-out) both;
+}
+.t-dropdown[data-state='closed'] {
+  animation: t-dropdown-out var(--duration-quick) var(--ease-smooth-out) both;
+}
+
+@keyframes t-dropdown-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--scale-medium));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes t-dropdown-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(var(--scale-tiny));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-dropdown {
+    animation: none !important;
+  }
+}

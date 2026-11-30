@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Chip from '@/components/ui/Chip.vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { permissionLabels } from '../ui/permission-label';
@@ -19,7 +20,7 @@ const needed = computed(() => {
   >
     <AdminBit placement="forbidden" />
     <h1 class="page-title">{{ $t('admin.shell.forbidden.title') }}</h1>
-    <p class="text-muted">
+    <p class="text-muted-foreground">
       {{
         needed.length > 0
           ? $t('admin.shell.forbidden.body', needed.length)
@@ -27,17 +28,13 @@ const needed = computed(() => {
       }}
     </p>
     <ul v-if="needed.length > 0" class="flex flex-wrap justify-center gap-2">
-      <li
-        v-for="permission in needed"
-        :key="permission"
-        class="rounded-pill border border-line px-3 py-1 text-sm"
-      >
-        {{ permission }}
+      <li v-for="permission in needed" :key="permission">
+        <Chip size="md">{{ permission }}</Chip>
       </li>
     </ul>
     <RouterLink
       :to="{ name: 'admin-dashboard' }"
-      class="min-h-11 content-center font-semibold text-accent-text underline"
+      class="min-h-(--qh-control) content-center font-semibold text-primary-text underline"
     >
       {{ $t('admin.shell.forbidden.back') }}
     </RouterLink>

@@ -1,14 +1,20 @@
 <script setup lang="ts">
 import { Search, X } from 'lucide-vue-next';
 import { onBeforeUnmount, ref, useTemplateRef, watch } from 'vue';
-import { FIELD_FRAME, FIELD_INPUT } from './FormField.control';
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/shadcn/input-group';
+import { GROUP_CLASSES, GROUP_INPUT_CLASSES } from './FormField.control';
 import { useSplitAttrs } from './split-attrs';
 
 /**
- * The search box of a list: the field frame (40 px, 44 on touch; `FormField.control.ts`) with a magnifier at the left and a clear button
- * once there is text (`clearable`, on by default). `debounce` (ms) delays `v-model` after typing stops; without it every
- * keystroke updates it. Clearing applies at once. `label` is the accessible name; `class` goes to the frame, other
- * attributes (`maxlength`, `@keydown`) to the input.
+ * The search box of a list (shadcn `InputGroup`): magnifier at the left, 16 px text on touch, a control tall (44 px on touch;
+ * 36 px, 32 in admin), and a clear button once there is text (`clearable`, on by default). `debounce` (ms) delays `v-model`
+ * after typing stops; without it every keystroke updates it. Clearing applies at once. `label` is the accessible name; `class`
+ * goes to the frame, other attributes (`maxlength`, `@keydown`) to the input.
  */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
@@ -34,36 +40,37 @@ function commit(text: string) {
   timer = undefined;
   if (text !== model.value) model.value = text;
 }
-const field = useTemplateRef<HTMLInputElement>('field');
-/** A click on the frame (the magnifier, the padding) focuses the input. */
-const focusInput = () => field.value?.focus();
+const field = useTemplateRef<{ $el: HTMLElement }>('field');
+/** The clear button goes away with the text, so focus moves back to the box (it would otherwise fall to the page). */
 function clear() {
   typed.value = '';
-  focusInput();
+  field.value?.$el.focus();
 }
 </script>
 
 <template>
-  <div v-bind="frame" :class="FIELD_FRAME" @click="focusInput">
-    <Search aria-hidden="true" class="size-4 shrink-0 text-muted" />
-    <input
-      v-bind="input"
+  <InputGroup v-bind="frame" :class="GROUP_CLASSES">
+    <InputGroupAddon align="inline-start" class="py-0">
+      <Search aria-hidden="true" />
+    </InputGroupAddon>
+    <InputGroupInput
       ref="field"
+      v-bind="input"
       v-model="typed"
       type="search"
       :aria-label="label"
       :placeholder="placeholder ?? label"
-      :class="`${FIELD_INPUT} [&::-webkit-search-cancel-button]:hidden`"
+      :class="[GROUP_INPUT_CLASSES, 'appearance-none [&::-webkit-search-cancel-button]:hidden']"
     />
-    <button
-      v-if="clearable && typed"
-      type="button"
-      class="-mr-2 flex size-(--qh-control-sm) shrink-0 cursor-pointer items-center justify-center rounded-control text-muted hover:text-content"
-      :aria-label="$t('common.clearSearch')"
-      :title="$t('common.clearSearch')"
-      @click.stop="clear"
-    >
-      <X aria-hidden="true" class="size-4" />
-    </button>
-  </div>
+    <InputGroupAddon v-if="clearable && typed" align="inline-end" class="py-0">
+      <InputGroupButton
+        size="icon-sm"
+        class="touch:size-11"
+        :aria-label="$t('common.clearSearch')"
+        @click="clear"
+      >
+        <X aria-hidden="true" />
+      </InputGroupButton>
+    </InputGroupAddon>
+  </InputGroup>
 </template>

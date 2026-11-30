@@ -102,18 +102,20 @@ const failure = computed(() => writer.failure.value ?? tester.failure.value);
       @retry="query.refetch()"
     >
       <template #skeleton><SkeletonBlock class="h-40 w-full" /></template>
-      <ul class="divide-y divide-line rounded-row border border-line">
+      <ul class="divide-y divide-border rounded-row border border-border">
         <li v-for="row in rows" :key="row.event" class="flex flex-col gap-2 p-3">
           <div class="grid items-center gap-x-4 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto]">
             <div class="min-w-0">
               <p class="font-semibold">{{ $t(`admin.settings.webhooks.events.${row.event}`) }}</p>
-              <p class="font-mono text-caption leading-4 text-muted">{{ row.event }}</p>
+              <p class="font-mono text-caption leading-4 text-muted-foreground">{{ row.event }}</p>
               <p class="mt-1 text-sm break-all" data-testid="webhook-target">
                 <span v-if="row.target" class="font-mono">{{ row.target }}</span>
-                <span v-else-if="row.usesDefault" class="text-muted">{{
+                <span v-else-if="row.usesDefault" class="text-muted-foreground">{{
                   $t('admin.settings.webhooks.usesDefault')
                 }}</span>
-                <span v-else class="text-muted">{{ $t('admin.settings.webhooks.off') }}</span>
+                <span v-else class="text-muted-foreground">{{
+                  $t('admin.settings.webhooks.off')
+                }}</span>
               </p>
             </div>
             <div class="flex flex-wrap gap-2 sm:justify-end">
@@ -175,7 +177,7 @@ const failure = computed(() => writer.failure.value ?? tester.failure.value);
             <p
               v-if="urlError || writer.failure.value"
               role="alert"
-              class="w-full text-sm text-negative"
+              class="w-full text-sm text-destructive"
             >
               {{ urlError ?? writer.fieldErrors.value.url ?? failureTextOf(writer.failure.value) }}
             </p>

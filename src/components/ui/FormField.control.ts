@@ -1,5 +1,6 @@
-import { inject } from 'vue';
+import { inject, useAttrs } from 'vue';
 import type { ComputedRef, InjectionKey } from 'vue';
+import { computed } from 'vue';
 
 /** What a `FormField` hands its control: the input id, the ids that describe it, and `'true'` while it shows an error. */
 export interface FieldControl {
@@ -14,15 +15,39 @@ export const FIELD_CONTROL: InjectionKey<ComputedRef<FieldControl>> = Symbol('fi
 export const useFieldControl = () => inject(FIELD_CONTROL, undefined);
 
 /**
- * The frame every field shares ("Sơn mài" controls): 40 px (`--qh-control`, 44 on touch), the same 1 px control border and 4 px radius
- * as a button, the surface ground, 15 px text (16 on touch, styles.css, so iOS does not zoom), a muted placeholder. Focus is the
- * brand border with a soft brand ring; invalid a red border on the red tint; disabled 45 % opacity. `CONTROL_FRAME` goes on the
- * input, select or textarea itself (add the height); `FIELD_FRAME` on a wrapper that holds an icon or a unit beside a bare input.
+ * The id and ARIA wiring of a control: the enclosing `FormField`'s, else what the caller passed as attributes. For a part with
+ * `inheritAttrs: false`, to bind after its other attributes.
  */
-const FRAME =
-  'min-w-0 rounded-control border border-line-control bg-surface px-(--qh-control-px-sm) text-body text-content';
-export const CONTROL_FRAME = `${FRAME} w-full placeholder:text-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-soft aria-invalid:border-negative aria-invalid:bg-negative-bg disabled:cursor-not-allowed disabled:opacity-(--qh-opacity-disabled)`;
-export const FIELD_FRAME = `${FRAME} flex h-(--qh-control) items-center gap-2 has-[:focus-visible]:border-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-0 has-[:focus-visible]:outline-accent-soft has-aria-invalid:border-negative has-aria-invalid:bg-negative-bg has-disabled:cursor-not-allowed has-disabled:opacity-(--qh-opacity-disabled)`;
-/** The bare input inside a `FIELD_FRAME`. */
-export const FIELD_INPUT =
-  'h-full min-w-0 flex-1 appearance-none bg-transparent text-body text-content outline-none placeholder:text-muted';
+export function useControlWiring() {
+  const field = useFieldControl();
+  const attrs = useAttrs();
+  return computed(() => ({
+    id: field?.value.id ?? (attrs.id as string | undefined),
+    'aria-describedby':
+      field?.value.describedBy ?? (attrs['aria-describedby'] as string | undefined),
+    'aria-invalid': field?.value.invalid ?? (attrs['aria-invalid'] as 'true' | undefined),
+  }));
+}
+
+/** A disabled control wears the muted pair (shadcn's 50 % opacity is switched off) and shows the not-allowed cursor. */
+const DISABLED_PAIR =
+  'disabled:pointer-events-auto disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground disabled:[opacity:1]!';
+
+/** What the kit adds to shadcn's `Input`: a control tall (36 px, 32 in admin, 44 on touch) and the disabled pair. */
+export const CONTROL_CLASSES = `h-auto min-h-(--qh-control) ${DISABLED_PAIR}`;
+
+/** The same for shadcn's `Textarea`: at least a control tall, and `rows` still counts (shadcn's auto-sizing is off). */
+export const TEXTAREA_CLASSES = `min-h-(--qh-control) field-sizing-fixed ${DISABLED_PAIR}`;
+
+/** The frame of an `InputGroup` (a text box with a prefix, a suffix or a button): a control tall, muted while its input is disabled. */
+export const GROUP_CLASSES =
+  'h-auto min-h-(--qh-control) has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:border-border has-[[data-slot=input-group-control]:disabled]:bg-muted has-[[data-slot=input-group-control]:disabled]:text-muted-foreground';
+
+/** The input inside an `InputGroup`: fills the frame's height, so the whole frame is the click target; the disabled pair as above. */
+export const GROUP_INPUT_CLASSES = `h-auto self-stretch disabled:pointer-events-auto disabled:cursor-not-allowed disabled:text-muted-foreground disabled:[opacity:1]!`;
+
+/**
+ * shadcn's `Input` look as one class string, for the raw `<input>`, `<select>` and `<textarea>` of old call sites
+ * (`INPUT` in `features/admin/ui/controls.ts`): border, shadow, focus and invalid ring, as in `components/shadcn/input`.
+ */
+export const INPUT_LOOK = `min-h-(--qh-control) w-full min-w-0 rounded-cell border border-input bg-transparent px-2.5 text-foreground shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 ${DISABLED_PAIR}`;

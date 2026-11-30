@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import type { TicketDetail } from '@/api/types/tickets';
-import Card from '@/components/ui/Card.vue';
+import GlassCard from '@/components/GlassCard.vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { useTicketPatch } from './use-ticket-patch';
 
 /** The backend's `TICKET_ASSIGNEES_MAX`. */
@@ -31,7 +32,7 @@ const markGood = () => patch({ isContributive: !props.ticket.isContributive });
 </script>
 
 <template>
-  <Card as="section" class="flex flex-col gap-4 p-5">
+  <GlassCard as="section" class="flex flex-col gap-4 p-5">
     <h2 class="text-sm font-semibold">{{ $t('ticket.handle') }}</h2>
     <AppButton
       v-if="ticket.can.markGood"
@@ -52,16 +53,15 @@ const markGood = () => patch({ isContributive: !props.ticket.isContributive });
     >
       <label class="flex flex-col gap-1.5 text-sm font-medium">
         {{ $t('ticket.assigneesInput') }}
-        <input
+        <TextInput
           v-model="assigneesText"
           name="assignees"
           type="text"
           autocomplete="off"
-          class="min-h-11 rounded-cell border border-line-control bg-surface px-3.5 text-base text-content"
           @input="isEdited = true"
         />
       </label>
-      <p v-if="isOverLimit" role="alert" class="text-meta text-negative">
+      <p v-if="isOverLimit" role="alert" class="text-meta text-destructive">
         {{ $t('ticket.assigneesMax') }}
       </p>
       <div class="flex justify-end">
@@ -70,8 +70,8 @@ const markGood = () => patch({ isContributive: !props.ticket.isContributive });
         </AppButton>
       </div>
     </form>
-    <p v-if="failureKey" role="alert" class="text-meta text-negative">
+    <p v-if="failureKey" role="alert" class="text-meta text-destructive">
       {{ $t(failureKey) }}
     </p>
-  </Card>
+  </GlassCard>
 </template>
