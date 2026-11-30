@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './vendor/shadcn-tailwind.css';
@@ -19,7 +17,6 @@
 @import './shadcn.css';
 @import './themes/clay-light.css';
 @import './themes/clay-dark.css';
-@import 'tw-animate-css';
 
 /* Dark mode is the theme attribute (html[data-theme], set before first paint), not shadcn's .dark class. */
 @custom-variant dark (&:where([data-theme$='dark'], [data-theme$='dark'] *));
@@ -196,7 +193,6 @@
   --ease-standard: var(--qh-ease);
   --default-transition-duration: var(--qh-duration-fast);
   --default-transition-timing-function: var(--qh-ease);
-  --font-heading: var(--font-sans);
 }
 
 /* Page width: the header, every page's column and the footer share one left and right edge. */
@@ -801,14 +797,5 @@
     position: absolute;
     top: 0;
     left: 0;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
   }
 }
