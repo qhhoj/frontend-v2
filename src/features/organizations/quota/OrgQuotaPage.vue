@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import StatePanel from '@/components/StatePanel.vue';
+import Card from '@/components/ui/Card.vue';
 import { formatNumber } from '@/lib/format';
 import { formatMebibytes, monthLabel } from '@/lib/quota';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -31,7 +32,7 @@ const number = (value: number) => formatNumber(value, locale.locale);
     :title="$t('orgQuota.forbiddenTitle')"
     :body="$t('orgQuota.forbiddenBody', { name: organization.name })"
   />
-  <section v-else-if="organization" data-testid="org-quota" class="flex flex-col gap-5">
+  <section v-else-if="organization" data-testid="org-quota" class="flex flex-col gap-6">
     <QueryState
       :loading="usage.isLoading.value"
       :error="usage.error.value"
@@ -42,10 +43,10 @@ const number = (value: number) => formatNumber(value, locale.locale);
           data-skeleton-region="quota-notice"
           class="h-[129px] w-full rounded-row md:h-[4.5rem]"
         />
-        <div data-skeleton-region="quota-meters" class="grid gap-5 md:grid-cols-2">
-          <SkeletonBlock class="h-[177px] w-full rounded-card md:h-32" />
-          <SkeletonBlock class="h-[149px] w-full rounded-card md:h-32" />
-        </div>
+        <SkeletonBlock
+          data-skeleton-region="quota-meters"
+          class="h-[250px] w-full rounded-card md:h-32"
+        />
         <SkeletonBlock
           data-skeleton-region="credit-ledger"
           class="h-[606px] w-full rounded-card md:h-64"
@@ -53,7 +54,7 @@ const number = (value: number) => formatNumber(value, locale.locale);
       </template>
       <template v-if="data">
         <QuotaNotice :usage="data" />
-        <div class="grid gap-5 md:grid-cols-2">
+        <Card padding="md" class="grid gap-6 md:grid-cols-2">
           <QuotaMeterCard
             :label="$t('orgQuota.credits', { month: monthText })"
             :meter="data.credits"
@@ -89,7 +90,7 @@ const number = (value: number) => formatNumber(value, locale.locale);
                   })
             "
           />
-        </div>
+        </Card>
         <CreditLedger :entries="data.recent" :month-text="monthText" />
       </template>
     </QueryState>

@@ -1880,6 +1880,14 @@
       "contests": "Kỳ thi của tổ chức",
       "requests": "Yêu cầu tham gia",
       "pending": "{count} chờ"
+    },
+    "searchLabel": "Tìm tổ chức",
+    "manageTabs": {
+      "label": "Mục quản lý",
+      "requests": "Yêu cầu",
+      "members": "Thành viên",
+      "info": "Thông tin",
+      "history": "Lịch sử"
     }
   },
   "orgMembership": {

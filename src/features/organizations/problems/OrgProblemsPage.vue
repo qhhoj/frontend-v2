@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Plus } from 'lucide-vue-next';
+import { Plus, Tags } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { OrganizationProblem } from '@/api/types/organization-problems';
@@ -9,6 +9,7 @@ import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import Drawer from '@/components/ui/Drawer.vue';
 import Chip from '@/components/ui/Chip.vue';
 import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
 import { useFocusFallback } from '@/lib/use-focus-fallback';
@@ -65,6 +66,7 @@ const listElement = () => listCard.value?.$el;
 useFocusFallback(() => selected.value.length, listElement);
 useFocusFallback(() => problems.data.value?.items.length, listElement);
 const isBulkTagOpen = ref(false);
+const isCatalogueOpen = ref(false);
 function runTagBulk(command: BulkCommand) {
   isBulkTagOpen.value = false;
   bulk.run(command);
@@ -110,7 +112,7 @@ function saveTags(tagIds: string[]) {
       }}</Chip>
       {{ $t('orgProblems.memberReadOnly') }}
     </SettingsNotice>
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)] lg:items-start">
+    <div class="flex flex-col gap-6">
       <GlassCard
         ref="listCard"
         as="div"
@@ -125,11 +127,22 @@ function saveTags(tagIds: string[]) {
           :is-loading="problems.isLoading.value"
           @change="applyFilters"
         >
-          <template v-if="canCreate && listState !== 'empty'" #actions>
-            <AppButton tone="primary" data-testid="org-tab-create-problem" :to="createTarget">
-              <template #icon><Plus class="size-4" aria-hidden="true" /></template>
-              {{ $t('create.problem') }}
-            </AppButton>
+          <template v-if="isAdmin || (canCreate && listState !== 'empty')" #actions>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <AppButton v-if="isAdmin" data-testid="org-tags-open" @click="isCatalogueOpen = true">
+                <template #icon><Tags class="size-4" aria-hidden="true" /></template>
+                {{ $t('orgProblems.tags.title') }}
+              </AppButton>
+              <AppButton
+                v-if="canCreate && listState !== 'empty'"
+                tone="primary"
+                data-testid="org-tab-create-problem"
+                :to="createTarget"
+              >
+                <template #icon><Plus class="size-4" aria-hidden="true" /></template>
+                {{ $t('create.problem') }}
+              </AppButton>
+            </div>
           </template>
         </OrgProblemFiltersBar>
         <QueryState
@@ -195,15 +208,21 @@ function saveTags(tagIds: string[]) {
           {{ actions.failureText.value }}
         </p>
       </GlassCard>
+    </div>
+    <Drawer
+      v-if="isAdmin"
+      v-model:visible="isCatalogueOpen"
+      :title="$t('orgProblems.tags.title')"
+      size="sm"
+    >
       <OrgTagCatalogue
-        v-if="isAdmin"
         :slug="slug"
         :tags="tagList"
         :is-loading="tags.isLoading.value"
         :error="tags.error.value"
         @retry="tags.refetch()"
       />
-    </div>
+    </Drawer>
     <OrgBulkResult
       v-if="bulk.result.value && bulk.action.value"
       :result="bulk.result.value"

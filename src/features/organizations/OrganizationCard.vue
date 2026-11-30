@@ -50,8 +50,9 @@ const actionTone = computed(() =>
     as="article"
     data-testid="organization-card"
     padding="md"
+    interactive
     class="flex flex-col gap-3.5"
-    :class="isMember && 'border-l-4! border-l-primary!'"
+    :class="isMember && 'bg-primary-soft/40'"
   >
     <div class="flex min-w-0 items-center gap-3">
       <OrganizationLogo :organization="organization" />
@@ -87,6 +88,7 @@ const actionTone = computed(() =>
       class="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3"
     >
       <div class="flex flex-wrap items-center gap-2">
+        <Chip v-if="isMember" tone="accent" size="md">{{ $t('orgs.act.joined') }}</Chip>
         <OrganizationJoinChip :is-open="organization.isOpen" />
         <Chip v-if="organization.isUnlisted" size="md">{{ $t('orgs.unlisted') }}</Chip>
       </div>

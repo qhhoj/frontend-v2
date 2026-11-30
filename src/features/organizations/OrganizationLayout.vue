@@ -6,7 +6,6 @@ import AppButton from '@/components/ui/AppButton.vue';
 import { usePageTitle } from '@/router/page-title';
 import OrganizationHeader from './OrganizationHeader.vue';
 import OrganizationHeaderSkeleton from './OrganizationHeaderSkeleton.vue';
-import OrganizationTabsNav from './OrganizationTabsNav.vue';
 import { isNotFoundError, useOrganization, useOrganizationRank } from './use-organization';
 
 const { slug, query } = useOrganization();
@@ -27,30 +26,15 @@ usePageTitle(() => organization.value?.name);
       <AppButton :to="{ name: 'organizations' }">{{ $t('orgs.backToList') }}</AppButton>
     </StatePanel>
   </div>
-  <div v-else class="flex flex-col">
-    <div class="min-w-0 border-b border-border bg-card">
-      <div class="page-gutter flex min-w-0 flex-col gap-2 py-3">
-        <RouterLink
-          :to="{ name: 'organizations' }"
-          class="w-fit text-caption leading-4 text-primary-text hover:underline"
-        >
-          {{ $t('orgs.back') }}
-        </RouterLink>
-        <QueryState
-          :loading="query.isPending.value"
-          :error="query.error.value"
-          @retry="query.refetch()"
-        >
-          <template #skeleton><OrganizationHeaderSkeleton /></template>
-          <template v-if="organization">
-            <OrganizationHeader :organization="organization" :rank="rank" />
-            <OrganizationTabsNav :organization="organization" />
-          </template>
-        </QueryState>
-      </div>
-    </div>
-    <div class="page-column">
-      <RouterView />
-    </div>
+  <div v-else class="page-column">
+    <QueryState
+      :loading="query.isPending.value"
+      :error="query.error.value"
+      @retry="query.refetch()"
+    >
+      <template #skeleton><OrganizationHeaderSkeleton /></template>
+      <OrganizationHeader v-if="organization" :organization="organization" :rank="rank" />
+    </QueryState>
+    <RouterView />
   </div>
 </template>

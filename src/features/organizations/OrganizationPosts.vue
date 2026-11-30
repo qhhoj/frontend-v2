@@ -7,6 +7,7 @@ import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import PageSection from '@/components/ui/PageSection.vue';
 import PostRow from '@/features/blog/PostRow.vue';
 import { useComposeOptionsQuery } from '@/features/blog/blog.queries';
 import { pageFromQuery } from '@/lib/paging';
@@ -27,14 +28,13 @@ const writeTo = computed(() => ({ name: 'post-new', query: { organization: slug.
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <h2 class="text-subtitle leading-7 font-semibold">{{ $t('orgMembership.postsTitle') }}</h2>
-      <AppButton v-if="canWrite" tone="primary" :to="writeTo">
+  <PageSection :title="$t('orgMembership.postsTitle')">
+    <template v-if="canWrite && posts.length" #actions>
+      <AppButton tone="primary" :to="writeTo">
         <template #icon><Pencil aria-hidden="true" class="size-4" /></template>
         {{ $t('orgMembership.writePost') }}
       </AppButton>
-    </div>
+    </template>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton><SkeletonBlock class="h-40 w-full" /></template>
       <div v-if="!posts.length" class="rounded-card border border-border bg-card">
@@ -62,5 +62,5 @@ const writeTo = computed(() => ({ name: 'post-new', query: { organization: slug.
         class="mt-2"
       />
     </QueryState>
-  </div>
+  </PageSection>
 </template>
