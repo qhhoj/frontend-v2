@@ -65,7 +65,7 @@ const currentLink = computed(() =>
 /** 44 px targets on a coarse pointer at every width (M-02, D-17): the link is as tall as the bar, at least as wide. */
 const COARSE_TARGET = 'touch:h-11 touch:min-w-11';
 const LINK = [
-  'inline-flex h-8 items-center justify-center gap-1.5 rounded-pill border border-transparent px-2.5 text-meta md:px-3 font-semibold whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-card aria-[current=page]:text-primary-soft-foreground',
+  'inline-flex h-8 items-center justify-center gap-1.5 rounded-control border border-transparent px-2.5 text-meta md:px-3 font-semibold whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-card aria-[current=page]:text-primary-soft-foreground',
   COARSE_TARGET,
 ];
 </script>
@@ -91,7 +91,7 @@ const LINK = [
         <!-- A phone shows the dot; the status stays the link's name (M-02). -->
         <span class="truncate max-md:sr-only">{{ statusText }} · {{ current.contest.name }}</span>
       </RouterLink>
-      <p class="shrink-0 font-bold text-foreground">
+      <p class="shrink-0 font-semibold text-foreground">
         <span class="sr-only">{{ $t('ranking.timeLeft') }}</span>
         <CountdownTimer
           :key="current.participation.endTime"

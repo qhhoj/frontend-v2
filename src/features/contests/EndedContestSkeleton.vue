@@ -47,7 +47,7 @@ const ROW_COUNT = 5;
               <SkeletonBlock text class="ml-auto w-10" />
             </td>
             <td :class="ENDED_CELL.action">
-              <SkeletonBlock pill class="ml-auto h-11 w-52" />
+              <SkeletonBlock pill class="ml-auto h-(--qh-control) w-52" />
             </td>
           </tr>
         </tbody>

@@ -86,7 +86,7 @@ const printSheet = () => window.print();
             <span class="w-8 text-right font-mono text-muted-foreground">{{ index + 1 }}</span>
             <span
               :class="[
-                'inline-flex size-11 items-center justify-center rounded-full border font-display font-bold',
+                'inline-flex size-11 items-center justify-center rounded-full border font-bold',
                 swatchClassOf(item.problemLabel),
               ]"
               >{{ item.problemLabel }}</span

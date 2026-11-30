@@ -10,7 +10,7 @@ defineProps<{ next: ContestProblem }>();
   <RouterLink
     data-testid="submission-next"
     :to="{ name: 'problem', params: { code: next.code } }"
-    class="inline-flex min-h-9 items-center gap-1 self-start rounded-pill border border-border-strong bg-card px-3.5 text-sm font-semibold hover:bg-accent touch:min-h-11"
+    class="inline-flex min-h-(--qh-control) items-center gap-1 self-start rounded-control border border-border-strong bg-card px-3.5 text-sm font-semibold hover:bg-accent touch:min-h-11"
   >
     {{ $t('submission.contest.next', { label: next.label, name: next.name }) }}
     <ChevronRight class="size-4" aria-hidden="true" />

@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import InlineBit from '@/components/InlineBit.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import { errorMessageKey } from '@/i18n/error-message';
 
 const props = defineProps<{
@@ -41,7 +42,7 @@ function submit() {
     >
       {{ $t('contests.actions.codeLabel') }}
     </label>
-    <input
+    <TextInput
       :id="INPUT_ID"
       v-model="code"
       autofocus
@@ -49,7 +50,6 @@ function submit() {
       autocomplete="new-password"
       maxlength="255"
       aria-describedby="contest-access-code-hint"
-      class="min-h-11 rounded-pill border border-input bg-muted px-4"
     />
     <p id="contest-access-code-hint" class="text-sm text-muted-foreground">
       {{ $t('contests.actions.codeHint') }}

@@ -90,7 +90,7 @@ const speedOptions = REPLAY_SPEEDS.map((option) => ({ value: option, label: `x${
         :value="thumbSecond"
         :aria-label="$t('replay.player.scrub')"
         :aria-valuetext="clock"
-        class="mt-2 h-11 w-full accent-primary"
+        class="mt-2 h-(--qh-control) w-full accent-primary"
         @pointerdown="hold"
         @change="release"
         @input="onScrub"

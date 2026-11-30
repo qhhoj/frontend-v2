@@ -85,7 +85,7 @@ defineExpose({ focusRow });
             v-for="problem in board.problems"
             :key="problem.problemId"
             scope="col"
-            class="px-1.5 py-3.5 font-bold text-foreground"
+            class="px-1.5 py-3.5 font-semibold text-foreground"
           >
             <RankingProblemHeader :problem="problem" />
           </th>

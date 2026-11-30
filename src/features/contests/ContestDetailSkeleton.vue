@@ -51,8 +51,8 @@ const hasActionRow = computed(() => session.status === 'authenticated');
         </div>
       </div>
       <!-- ContestActions, then the short-link row. -->
-      <SkeletonBlock pill class="h-11 w-full" />
-      <SkeletonBlock v-if="hasActionRow" pill class="h-11 w-full" />
+      <SkeletonBlock pill class="h-(--qh-control) w-full" />
+      <SkeletonBlock v-if="hasActionRow" pill class="h-(--qh-control) w-full" />
     </div>
   </Card>
   <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]">

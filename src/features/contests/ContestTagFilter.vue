@@ -16,7 +16,7 @@ defineProps<{
 const emit = defineEmits<{ select: [tag: string | null] }>();
 /** 44 px: these chips are buttons (26 px chips are only for display). */
 const CHIP =
-  'inline-flex min-h-11 items-center rounded-pill border px-4 text-sm font-semibold whitespace-nowrap hover:bg-accent';
+  'inline-flex min-h-(--qh-control) items-center rounded-control border px-4 text-sm font-semibold whitespace-nowrap hover:bg-accent';
 const PRESSED = 'border-current ring-1 ring-current ring-inset';
 const SKELETON_CHIPS = 5;
 </script>
@@ -50,7 +50,7 @@ const SKELETON_CHIPS = 5;
         :key="index"
         data-skeleton-region="tag-chip"
         pill
-        class="h-11 w-24 shrink-0"
+        class="h-(--qh-control) w-24 shrink-0"
       />
     </div>
     <nav

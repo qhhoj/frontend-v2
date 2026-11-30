@@ -25,7 +25,7 @@ defineProps<{ kind: ContestPhase }>();
       <p class="font-semibold"><SkeletonBlock text class="w-40" /></p>
       <div class="flex items-center justify-between gap-3">
         <p class="text-sm"><SkeletonBlock text class="w-28" /></p>
-        <SkeletonBlock pill class="h-11 w-28" />
+        <SkeletonBlock pill class="h-(--qh-control) w-28" />
       </div>
     </Card>
   </div>
@@ -38,7 +38,7 @@ defineProps<{ kind: ContestPhase }>();
     >
       <SkeletonBlock class="size-16 shrink-0 rounded-row" />
       <div class="flex min-w-0 flex-1 flex-col gap-1.5">
-        <div class="font-display text-subtitle leading-7 font-semibold">
+        <div class="text-subtitle leading-7 font-semibold tracking-tight">
           <SkeletonBlock text class="w-2/3" />
         </div>
         <p class="text-sm"><SkeletonBlock text class="w-1/2" /></p>
@@ -51,7 +51,7 @@ defineProps<{ kind: ContestPhase }>();
         <p class="font-mono"><SkeletonBlock text class="w-28" /></p>
         <p class="text-muted-foreground"><SkeletonBlock text class="w-40" /></p>
       </div>
-      <SkeletonBlock pill class="h-11 w-36" />
+      <SkeletonBlock pill class="h-(--qh-control) w-36" />
     </div>
   </Card>
   <EndedContestSkeleton v-else />

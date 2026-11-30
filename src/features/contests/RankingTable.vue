@@ -156,7 +156,7 @@ const scoreHeaderKey = computed(() =>
               v-for="problem in ranking.problems"
               :key="problem.problemId"
               scope="col"
-              class="px-1.5 py-4 font-bold text-foreground"
+              class="px-1.5 py-4 font-semibold text-foreground"
             >
               <RankingProblemHeader :problem="problem" :contest-key="contestKey" />
             </th>

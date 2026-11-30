@@ -57,7 +57,7 @@ const tiles = computed(() =>
         <p class="text-muted-foreground">{{ $t('contests.stats.closedBody') }}</p>
         <RouterLink
           :to="{ name: 'contest-ranking', params: { key } }"
-          class="mt-2 inline-flex min-h-11 items-center text-primary-text underline"
+          class="mt-2 inline-flex min-h-(--qh-control) items-center text-primary-text underline"
         >
           {{ $t('contests.stats.toRanking') }}
         </RouterLink>

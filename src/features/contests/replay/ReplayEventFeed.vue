@@ -41,7 +41,7 @@ const lines = computed(() =>
 
 <template>
   <Card :aria-labelledby="headingId" class="flex flex-col gap-3 p-5">
-    <h2 :id="headingId" class="font-display text-base font-bold">
+    <h2 :id="headingId" class="text-base font-semibold tracking-tight">
       {{ $t('replay.feed.title') }}
     </h2>
     <EmptyState v-if="!lines.length" compact>{{ $t('replay.feed.empty') }}</EmptyState>

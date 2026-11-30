@@ -51,7 +51,7 @@ const whenText = computed(() =>
 );
 const printSheet = () => window.print();
 const CHIP =
-  'inline-flex min-h-11 items-center gap-1.5 rounded-pill border px-3.5 text-sm font-medium aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground border-border-strong text-muted-foreground hover:bg-accent';
+  'inline-flex min-h-(--qh-control) items-center gap-1.5 rounded-control border px-3.5 text-sm font-medium aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground border-border-strong text-muted-foreground hover:bg-accent';
 </script>
 
 <template>
