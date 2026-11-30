@@ -38,7 +38,7 @@ const perParticipation = computed(() =>
     as="article"
     data-testid="running-contest"
     :class="[
-      'grid gap-3 border-l-4! border-l-positive! p-5',
+      'grid gap-3 bg-positive-bg/30 p-5',
       wide && 'md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-x-10',
     ]"
   >

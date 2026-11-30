@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import AppButton from '@/components/ui/AppButton.vue';
+import Checkbox from '@/components/ui/Checkbox.vue';
 import { useIsFetching } from '@tanstack/vue-query';
-import { ArrowLeft, Check, Printer } from 'lucide-vue-next';
+import { ArrowLeft, Printer } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -50,8 +51,6 @@ const whenText = computed(() =>
     : '',
 );
 const printSheet = () => window.print();
-const CHIP =
-  'inline-flex min-h-(--qh-control) items-center gap-1.5 rounded-control border px-3.5 text-sm font-medium aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground border-border-strong text-muted-foreground hover:bg-accent';
 </script>
 
 <template>
@@ -83,37 +82,12 @@ const CHIP =
               <template #icon><ArrowLeft class="size-4" aria-hidden="true" /></template>
               {{ $t('contests.print.back') }}
             </AppButton>
-            <div class="flex flex-1 flex-wrap gap-2">
-              <button
-                type="button"
-                :class="CHIP"
-                :aria-pressed="showSamples"
-                @click="showSamples = !showSamples"
-              >
-                <Check v-if="showSamples" class="size-3.5" aria-hidden="true" />{{
-                  $t('contests.print.samples')
-                }}
-              </button>
-              <button
-                type="button"
-                :class="CHIP"
-                :aria-pressed="showLimits"
-                @click="showLimits = !showLimits"
-              >
-                <Check v-if="showLimits" class="size-3.5" aria-hidden="true" />{{
-                  $t('contests.print.limits')
-                }}
-              </button>
-              <button
-                type="button"
-                :class="[CHIP, 'hidden md:inline-flex']"
-                :aria-pressed="onePerPage"
-                @click="onePerPage = !onePerPage"
-              >
-                <Check v-if="onePerPage" class="size-3.5" aria-hidden="true" />{{
-                  $t('contests.print.onePerPage')
-                }}
-              </button>
+            <div class="flex flex-1 flex-wrap items-center gap-x-5 gap-y-1">
+              <Checkbox v-model="showSamples" :label="$t('contests.print.samples')" />
+              <Checkbox v-model="showLimits" :label="$t('contests.print.limits')" />
+              <div class="max-md:hidden">
+                <Checkbox v-model="onePerPage" :label="$t('contests.print.onePerPage')" />
+              </div>
             </div>
             <AppButton tone="primary" :disabled="loadingStatements > 0" @click="printSheet">
               <template #icon><Printer class="size-4" aria-hidden="true" /></template>

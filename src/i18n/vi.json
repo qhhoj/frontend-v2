@@ -277,6 +277,7 @@
     "list": {
       "search": "Tìm kỳ thi",
       "ratedLabel": "Rating",
+      "allPhases": "Tất cả",
       "ratedAny": "Tất cả",
       "ratedOnly": "Chỉ tính rating",
       "allGroups": "Xem tất cả nhóm",

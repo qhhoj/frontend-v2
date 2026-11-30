@@ -10,8 +10,8 @@ import { REPLAY_SPEEDS } from './use-replay-player';
 import type { ReplaySpeed } from './use-replay-player';
 
 /**
- * Player: play/pause, clock, speeds, the scrub track with first-solve dots, the legend. The rows have fixed heights at
- * every width (row 1 wraps the speeds under play + clock at 375 px), so the skeleton can mirror them.
+ * Player as one strip: play/pause, clock, the scrub track with first-solve dots and the speeds on one row (the track wraps to
+ * its own line on a phone), then the legend.
  */
 const props = defineProps<{
   seconds: number;
@@ -52,9 +52,9 @@ const speedOptions = REPLAY_SPEEDS.map((option) => ({ value: option, label: `x${
   <Card
     :aria-label="$t('replay.player.label')"
     data-replay-part="player"
-    class="flex flex-col gap-3 p-4 sm:p-5"
+    class="flex flex-col gap-2 p-4"
   >
-    <div class="flex flex-wrap items-center gap-3">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
       <AppButton tone="primary" @click="togglePlay">
         <template #icon>
           <Pause v-if="isPlaying" class="size-4" aria-hidden="true" />
@@ -65,43 +65,35 @@ const speedOptions = REPLAY_SPEEDS.map((option) => ({ value: option, label: `x${
       <p class="font-mono tabular-nums">
         {{ clock }} <span class="text-muted-foreground">/ {{ total }}</span>
       </p>
-      <span class="hidden flex-1 sm:block" />
+      <div class="relative order-last min-w-0 basis-full sm:order-none sm:flex-1 sm:basis-48">
+        <span
+          v-for="mark in marks"
+          :key="mark.problemId"
+          aria-hidden="true"
+          data-testid="solve-mark"
+          class="pointer-events-none absolute top-0 size-2 -translate-x-1/2 rounded-full bg-verdict-ac"
+          :style="{ left: `${mark.percent}%` }"
+        />
+        <input
+          type="range"
+          min="0"
+          :max="durationSeconds"
+          step="1"
+          :value="thumbSecond"
+          :aria-label="$t('replay.player.scrub')"
+          :aria-valuetext="clock"
+          class="mt-2 h-(--qh-control) w-full accent-primary"
+          @pointerdown="hold"
+          @change="release"
+          @input="onScrub"
+        />
+      </div>
       <SegmentedControl
         :label="$t('replay.player.speed')"
         :options="speedOptions"
         :model-value="speed"
         @update:model-value="(option) => emit('speed', option)"
       />
-    </div>
-    <div class="relative">
-      <span
-        v-for="mark in marks"
-        :key="mark.problemId"
-        aria-hidden="true"
-        data-testid="solve-mark"
-        class="pointer-events-none absolute top-0 size-2 -translate-x-1/2 rounded-full bg-verdict-ac"
-        :style="{ left: `${mark.percent}%` }"
-      />
-      <input
-        type="range"
-        min="0"
-        :max="durationSeconds"
-        step="1"
-        :value="thumbSecond"
-        :aria-label="$t('replay.player.scrub')"
-        :aria-valuetext="clock"
-        class="mt-2 h-(--qh-control) w-full accent-primary"
-        @pointerdown="hold"
-        @change="release"
-        @input="onScrub"
-      />
-    </div>
-    <div
-      aria-hidden="true"
-      class="flex justify-between font-mono text-caption leading-4 text-muted-foreground tabular-nums"
-    >
-      <span>00:00</span>
-      <span>{{ total }}</span>
     </div>
     <p class="text-caption leading-4 text-muted-foreground">
       {{ $t('replay.player.marksLegend') }}
