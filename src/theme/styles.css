@@ -1,4 +1,7 @@
-@import 'tailwindcss';
+/* Classes are read from src/ and index.html only: the checkout also holds scratch copies of the app (.batch/, agent worktrees) that must not leak classes into the build. */
+@import 'tailwindcss' source(none);
+@source '../../src';
+@source '../../index.html';
 @import 'tw-animate-css';
 @import './vendor/shadcn-tailwind.css';
 @import '@fontsource-variable/inter/index.css';
