@@ -23,7 +23,12 @@ const PP_PAGE_SIZE = 10;
 const COLUMNS = computed<DataTableColumn[]>(() => [
   { key: 'rank', label: translate('profileTabs.columns.rank'), align: 'end' },
   { key: 'problem', label: translate('profileTabs.columns.problem'), priority: 'primary' },
-  { key: 'weight', label: translate('profileTabs.columns.weight'), align: 'end' },
+  {
+    key: 'weight',
+    label: translate('profileTabs.columns.weight'),
+    align: 'end',
+    cellClass: 'text-muted-foreground',
+  },
   { key: 'points', label: translate('profileTabs.columns.points'), align: 'end' },
   {
     key: 'scaled',
