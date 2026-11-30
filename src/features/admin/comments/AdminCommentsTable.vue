@@ -6,7 +6,7 @@ import type { NumberedPageMeta } from '@/api/client';
 import type { AdminCommentItem } from '@/api/types/comments';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
 import { buttonClass } from '../ui/controls';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
@@ -70,7 +70,7 @@ const menuItems = (item: AdminCommentItem) => [
     <template #bulk><slot name="bulk" /></template>
     <template #cell-comment="{ row }">
       <CommentExcerpt :comment="row.comment">
-        <p v-if="row.hiddenBy" class="m-0 text-caption leading-4 text-muted">
+        <p v-if="row.hiddenBy" class="m-0 text-caption leading-4 text-muted-foreground">
           {{ $t('admin.comments.all.hiddenBy', { name: row.hiddenBy.username }) }}
         </p>
         <AdminStatus
@@ -81,15 +81,15 @@ const menuItems = (item: AdminCommentItem) => [
       </CommentExcerpt>
     </template>
     <template #cell-state="{ row }">
-      <Chip v-if="row.comment.deleted" tone="neutral">
+      <AdminChip v-if="row.comment.deleted" tone="neutral">
         {{ $t('admin.comments.chips.deleted') }}
-      </Chip>
-      <Chip v-else-if="row.comment.hidden" tone="warning" :icon="EyeOff">
+      </AdminChip>
+      <AdminChip v-else-if="row.comment.hidden" tone="caution" :icon="EyeOff">
         {{ $t('admin.comments.chips.hidden') }}
-      </Chip>
-      <Chip v-else tone="success" :icon="Eye">
+      </AdminChip>
+      <AdminChip v-else tone="positive" :icon="Eye">
         {{ $t('admin.comments.chips.visible') }}
-      </Chip>
+      </AdminChip>
     </template>
     <template #cell-page="{ row }"><CommentPlace :item="row" /></template>
     <template #cell-createdAt="{ row }">

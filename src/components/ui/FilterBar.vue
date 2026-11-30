@@ -4,7 +4,7 @@ import { onBeforeUnmount, ref, useId, watch } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
 import { useRouter } from 'vue-router';
 import AppButton from './AppButton.vue';
-import { TOGGLE_BASE, TOGGLE_ON } from './button-classes';
+import Chip from './Chip.vue';
 import SearchInput from './SearchInput.vue';
 
 export interface ActiveFilter {
@@ -95,12 +95,12 @@ const removeChip = (key: string) => emit('remove', key);
         <RouterLink
           v-if="exact"
           :to="exact.to"
-          class="absolute inset-x-0 top-full z-20 mt-1 flex min-h-(--qh-control) items-center gap-2 rounded-cell border border-line-strong bg-surface-solid px-3 text-sm font-semibold text-accent-text hover:bg-surface-hover"
+          class="absolute inset-x-0 top-full z-20 mt-1 flex min-h-(--qh-control) items-center gap-2 rounded-cell border border-border-strong bg-card px-3 text-sm font-semibold text-primary-text hover:bg-accent"
         >
           {{ exact.label }}
           <CornerDownLeft
             aria-hidden="true"
-            class="ml-auto size-4 text-muted"
+            class="ml-auto size-4 text-muted-foreground"
             :stroke-width="1.75"
           />
         </RouterLink>
@@ -124,7 +124,7 @@ const removeChip = (key: string) => emit('remove', key);
       </AppButton>
       <span
         v-if="resultText"
-        class="ml-auto text-sm whitespace-nowrap text-muted"
+        class="ml-auto text-sm whitespace-nowrap text-muted-foreground"
         aria-live="polite"
       >
         {{ resultText }}
@@ -134,22 +134,20 @@ const removeChip = (key: string) => emit('remove', key);
       v-if="$slots.filters"
       v-show="isPanelOpen"
       :id="panelId"
-      class="grid gap-3 rounded-row border border-line bg-surface-solid p-3 sm:grid-cols-2 lg:grid-cols-4"
+      class="grid gap-3 rounded-row border border-border bg-card p-3 sm:grid-cols-2 lg:grid-cols-4"
     >
       <slot name="filters" />
     </div>
     <ul v-if="chips.length" class="m-0 flex list-none flex-wrap items-center gap-2 p-0">
       <li v-for="chip in chips" :key="chip.key">
-        <button
-          type="button"
-          :class="[TOGGLE_BASE, TOGGLE_ON, 'cursor-pointer']"
+        <Chip
+          interactive
           :aria-label="$t('common.table.removeFilter', { label: chip.label })"
-          :title="$t('common.table.removeFilter', { label: chip.label })"
           @click="removeChip(chip.key)"
         >
           {{ chip.label }}
-          <X aria-hidden="true" class="size-4" />
-        </button>
+          <X aria-hidden="true" class="text-muted-foreground" :stroke-width="1.75" />
+        </Chip>
       </li>
       <li>
         <AppButton tone="ghost" size="sm" @click="$emit('clear-all')">

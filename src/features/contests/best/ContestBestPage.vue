@@ -68,7 +68,7 @@ const isMissing = computed(
 const isPhone = useMediaQuery(PHONE_QUERY);
 const isRefused = computed(() => statusOf(error.value) === 403);
 const CHIP =
-  'inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill border border-line-strong px-4 font-display font-bold text-muted hover:bg-surface-hover aria-[current=page]:border-accent aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent-soft-text';
+  'inline-flex min-h-(--qh-control) min-w-(--qh-control) items-center justify-center rounded-control border border-border-strong px-4 font-semibold text-muted-foreground hover:bg-accent aria-[current=page]:border-primary aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-soft-foreground';
 </script>
 
 <template>
@@ -124,14 +124,13 @@ const CHIP =
             <SubmissionTable
               :submissions="rows"
               :show-problem="false"
-              variant="surface"
               :rank-start="rankStart"
               :own-username="session.user?.username"
             />
             <NumberedPager :meta="list.meta" :label="$t('submissions.best.pager')" />
           </template>
           <p
-            class="flex items-center gap-2.5 border-t border-line px-5 py-2.5 text-caption text-muted"
+            class="flex items-center gap-2.5 border-t border-border px-5 py-2.5 text-caption text-muted-foreground"
           >
             <Info class="size-4 shrink-0" aria-hidden="true" />{{ $t('contests.best.rule') }}
           </p>

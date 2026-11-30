@@ -68,7 +68,7 @@ function submit() {
     size="md"
     @confirm="submit"
   >
-    <p v-if="isLoading" class="text-sm text-muted" aria-live="polite">
+    <p v-if="isLoading" class="text-sm text-muted-foreground" aria-live="polite">
       {{ $t('admin.comments.edit.loading') }}
     </p>
     <AdminField

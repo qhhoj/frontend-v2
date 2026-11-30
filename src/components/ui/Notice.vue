@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ChevronDown, CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-vue-next';
 import { computed, ref, useId, useSlots } from 'vue';
+import { Alert } from '@/components/shadcn/alert';
 import InlineBit from '@/components/InlineBit.vue';
 import type { BitKind } from '@/mascot/bit-frames';
 import type { BitMood } from '@/mascot/bit-moods';
@@ -22,7 +23,8 @@ interface NoticeLook {
  * text would get less than 12rem beside it (a sign-in link on a phone); `compact` (admin) keeps content-coloured text on a
  * tinted box with a tinted icon and puts the action under the text; `inline` is one line with no box (icon and text in the
  * tone's ink, the field-error look) for a failure right under the control that caused it. `dismissible` adds a close button
- * that emits `dismiss`. Role: a failure always interrupts (`alert`, whatever `role` says), a success is announced politely
+ * that emits `dismiss`. The box is shadcn's `Alert` (its radius, hairline and padding) laid out as the kit's flex row, with the tone's
+ * role in place of its fixed `role="alert"`; the inline look has no box, so it is a plain row. Role: a failure always interrupts (`alert`, whatever `role` says), a success is announced politely
  * (`status`), standing advice has none; `role` overrides the last two (`null` = none).
  */
 const props = withDefaults(
@@ -65,13 +67,13 @@ const INKS: Record<NoticeTone, string> = {
   info: 'text-notice-info',
   success: 'text-positive',
   warning: 'text-warning',
-  danger: 'text-negative',
+  danger: 'text-destructive',
 };
 const TINTS: Record<NoticeTone, string> = {
   info: 'bg-notice-info-bg',
   success: 'bg-positive-bg',
   warning: 'bg-warning-bg',
-  danger: 'bg-negative-bg',
+  danger: 'bg-destructive-bg',
 };
 const toneMap = (box: (tone: NoticeTone) => string, icon: (tone: NoticeTone) => string) =>
   Object.fromEntries(
@@ -79,7 +81,7 @@ const toneMap = (box: (tone: NoticeTone) => string, icon: (tone: NoticeTone) => 
   ) as NoticeLook['tones'];
 const LOOKS: Record<NoticeLookName, NoticeLook> = {
   default: {
-    box: 'gap-2 rounded-row px-3 py-3 text-sm leading-normal',
+    box: 'gap-2.5 px-3.5 py-3 text-sm leading-normal',
     icon: 'mt-0.5 size-4.5',
     tones: toneMap(
       (tone) => `${TINTS[tone]} ${INKS[tone]}`,
@@ -87,7 +89,7 @@ const LOOKS: Record<NoticeLookName, NoticeLook> = {
     ),
   },
   compact: {
-    box: 'gap-2 rounded-cell px-3 py-2 text-sm text-content',
+    box: 'gap-2.5 px-3 py-2.5 text-sm text-foreground',
     icon: 'mt-0.5 size-4',
     tones: toneMap(
       (tone) => TINTS[tone],
@@ -95,8 +97,8 @@ const LOOKS: Record<NoticeLookName, NoticeLook> = {
     ),
   },
   inline: {
-    box: 'gap-2 text-meta',
-    icon: 'mt-0.5 size-4',
+    box: 'gap-1.5 text-meta',
+    icon: 'mt-0.5 size-3.5',
     tones: toneMap(
       (tone) => INKS[tone],
       () => '',
@@ -118,7 +120,8 @@ const isActionBelow = computed(() => lookName.value === 'compact');
 </script>
 
 <template>
-  <div
+  <component
+    :is="inline ? 'div' : Alert"
     :role="resolvedRole"
     class="flex flex-wrap items-start"
     :class="[look.box, look.tones[tone].box]"
@@ -158,11 +161,11 @@ const isActionBelow = computed(() => lookName.value === 'compact');
     <slot v-if="!isActionBelow" name="action" />
     <IconButton
       v-if="dismissible"
-      class="-my-3 -mr-2 shrink-0"
+      class="-my-3 -mr-2.5 shrink-0"
       :label="$t('common.notice.dismiss')"
       @click="$emit('dismiss')"
     >
       <X aria-hidden="true" />
     </IconButton>
-  </div>
+  </component>
 </template>

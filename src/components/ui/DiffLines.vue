@@ -14,8 +14,8 @@ defineOptions({ name: 'UiDiffLines' });
 
 const TONES = {
   '+': 'bg-positive-bg text-positive',
-  '-': 'bg-negative-bg text-negative',
-  ' ': 'text-muted',
+  '-': 'bg-destructive-bg text-destructive',
+  ' ': 'text-muted-foreground',
 } as const;
 const SIZES = { sm: 'text-sm', meta: 'text-meta leading-relaxed' } as const;
 const SIGNS = { '+': '+', '-': '−', ' ': '' } as const;

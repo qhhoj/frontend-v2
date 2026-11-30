@@ -48,11 +48,19 @@ export default defineConfig({
     __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
     __APP_COMMIT__: JSON.stringify(buildCommit()),
   },
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  resolve: {
+    alias: [
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      // The bare `cn` import (shadcn-vue's components) is this project's configured one; `cn/config` stays the package.
+      { find: /^cn$/, replacement: fileURLToPath(new URL('./src/lib/cn.ts', import.meta.url)) },
+    ],
+  },
   build: { rollupOptions: { output: { chunkFileNames: chunkFileName } } },
   server: { port: 5173, strictPort: true, proxy: { '/api': { target: apiOrigin } } },
   preview: { port: 4173, strictPort: true, proxy: { '/api': { target: apiOrigin } } },
   test: {
+    // Vitest returns '' for CSS ids by default; problem-tier.node.spec reads the theme files with `?raw`.
+    css: { include: /\.css\?raw$/ },
     // Greetings and relative dates depend on the local hour.
     env: { TZ: 'UTC' },
     restoreMocks: true,

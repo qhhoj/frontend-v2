@@ -7,27 +7,27 @@ import Card from '@/components/ui/Card.vue';
   <div aria-hidden="true" class="flex flex-col gap-3.5">
     <Card class="flex flex-col gap-3.5 p-6">
       <div class="flex items-center justify-between gap-3">
-        <h3 class="font-display text-[22px] font-bold">{{ $t('appearance.previewTitle') }}</h3>
+        <h3 class="text-title font-semibold tracking-tight">{{ $t('appearance.previewTitle') }}</h3>
         <span
-          class="rounded-pill bg-verdict-ac-solid px-3 py-1 font-mono text-caption leading-4 font-semibold text-verdict-ac-on"
+          class="rounded-pill bg-verdict-ac-bg px-3 py-1 text-caption leading-4 font-semibold text-verdict-ac"
         >
           AC
         </span>
       </div>
       <p class="leading-relaxed">
         {{ $t('appearance.previewBody') }}
-        <span class="text-accent-text underline">{{ $t('appearance.previewLink') }}</span>
+        <span class="text-primary-text underline">{{ $t('appearance.previewLink') }}</span>
       </p>
       <span
-        class="flex h-13 items-center justify-center rounded-control bg-accent font-display font-bold text-on-accent"
+        class="bg-primary flex min-h-(--qh-control) items-center justify-center rounded-control text-sm font-semibold text-primary-foreground"
       >
         {{ $t('appearance.previewSubmit') }}
       </span>
     </Card>
     <span
-      class="inline-flex h-10 w-fit items-center gap-2 rounded-pill border border-accent bg-accent-soft px-3.5 text-sm text-accent-soft-text"
+      class="inline-flex h-10 w-fit items-center gap-2 rounded-control border border-primary bg-primary-soft px-3.5 text-sm text-primary-soft-foreground"
     >
-      <span class="size-6 rounded-full bg-accent" />
+      <span class="bg-primary size-6 rounded-full" />
       {{ $t('appearance.previewTag') }}
     </span>
   </div>

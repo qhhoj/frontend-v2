@@ -4,35 +4,31 @@ import { X } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
-import { TOGGLE_BASE, TOGGLE_OFF, TOGGLE_ON } from './button-classes';
-import { CUE_TEXT } from './cue-tones';
-import type { CueTone } from './cue-tones';
+import { BADGE_CLASSES } from './badge-classes';
+import { VERDICT_TONE_CLASSES, VERDICT_TONES } from '@/lib/verdicts';
+import type { VerdictCode } from '@/lib/verdicts';
 
 type TagTone = `tag-${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`;
-/** Old tone names keep working; see `STRONG_TONES` and `MARK` for what each one draws now. */
+/** `solid` is the attention count ("something waits for you"): the one filled chip. */
 type StatusTone = 'neutral' | 'accent' | 'solid' | 'success' | 'danger' | 'warning' | 'info';
-/** A status, a cue (live, upcoming, ended, full, partial, zero, attention; cue-tones.ts) or a tag colour. A verdict is a `VerdictChip`. */
-export type ChipTone = StatusTone | CueTone | TagTone;
+/** A status, a tag colour, or a verdict code (AC, WA, ...) for the verdict's own pair. */
+export type ChipTone = StatusTone | TagTone | VerdictCode;
 export type ChipSize = 'sm' | 'md';
 
 /**
- * Two things share this name ("Sơn mài" controls); the shape tells them apart.
+ * A pill chip: optional dot or icon, then text on a tone's token pair, never wrapping. sm is 22 px with caption text and a 14 px
+ * icon, md 28 px with meta text and a 16 px icon; an icon in the `icon` slot without its own `size-*` class gets the same size.
+ * The text carries the meaning; colour only repeats it, so give a chip a tone only when the tone means a status.
  *
- * A **status tag** (the default): a pill on the raised ground, 24 px, 13 px text, no border, no hover, never clickable. `strong` is
- * ink semibold text ("Công khai" beside "Nháp"). One ground for every tone: a tone that says a state (accent, success, warning,
- * danger, info and the cues but `ended`) draws the strong text, and its colour stays only on the `dot` or the icon; `neutral`,
- * `ended` and the tag colours draw the plain tag. `size` is kept for old call sites; there is one size.
- *
- * A **filter toggle** (`pressed`, `interactive`, `to` or `removable`): anything you can click is a 32 px rounded rectangle, never a
- * pill. On (`pressed`) is the soft brand ground, brand border and brand text, the cue of the current menu item; it never looks like
- * the primary button. `to` makes it a link, `interactive` alone a plain button. `removable` (an active filter) adds an x button
- * (`removeLabel`, required, is its aria-label) and emits `remove`: the box is then a group of two sibling controls, never a button
- * inside a button. A toggle is 44 px tall on touch.
+ * One chip in a set: `pressed` (true/false) makes it a toggle button (`aria-pressed`) and a pressed chip takes the one active look
+ * (accent-soft fill, accent border) whatever its tone; `to` makes it a link; `interactive` alone is a plain button. `removable` adds
+ * an x button (`removeLabel`, required, is its aria-label) and emits `remove`: an active filter. The chip is then a group of two
+ * sibling controls (the chip's own action and the x), never a button inside a button. Interactive chips get a 44 px hit area on
+ * coarse pointers. The count badge of Tabs and SegmentedControl is `size="sm"` with `class="font-mono tabular-nums"`.
  */
 interface ChipBase {
   tone?: ChipTone;
   size?: ChipSize;
-  strong?: boolean;
   icon?: Component;
   dot?: boolean;
   interactive?: boolean;
@@ -45,7 +41,6 @@ type ChipProps = ChipBase &
 const props = withDefaults(defineProps<ChipProps>(), {
   tone: 'neutral',
   size: 'sm',
-  strong: false,
   icon: undefined,
   dot: false,
   interactive: false,
@@ -58,36 +53,42 @@ const emit = defineEmits<{ remove: [] }>();
 
 defineOptions({ name: 'UiChip' });
 
-/** The tones that are not a state: they draw the plain tag. Every other tone draws the strong one. */
-const PLAIN_TONES: ReadonlySet<ChipTone> = new Set<ChipTone>([
-  'neutral',
-  'ended',
-  'tag-1',
-  'tag-2',
-  'tag-3',
-  'tag-4',
-  'tag-5',
-  'tag-6',
-  'tag-7',
-  'tag-8',
-]);
-/** The colour of a tag's dot or icon; the text stays ink. */
-const MARK: Partial<Record<ChipTone, string>> = {
-  ...CUE_TEXT,
-  accent: 'text-accent-text',
-  solid: 'text-accent-text',
-  success: 'text-positive',
-  danger: 'text-negative',
-  warning: 'text-warning',
-  info: 'text-info',
+const STATUS_TONES: Record<StatusTone | TagTone, string> = {
+  neutral: 'border-transparent bg-secondary text-secondary-foreground',
+  accent: 'border-transparent bg-primary-soft text-primary-soft-foreground',
+  solid: 'border-transparent bg-primary text-primary-foreground',
+  success: 'border-transparent bg-positive-bg text-positive',
+  danger: 'border-transparent bg-destructive-bg text-destructive',
+  warning: 'border-transparent bg-warning-bg text-warning',
+  info: 'border-transparent bg-info-bg text-info',
+  'tag-1': 'border-transparent bg-tag-1-bg text-tag-1',
+  'tag-2': 'border-transparent bg-tag-2-bg text-tag-2',
+  'tag-3': 'border-transparent bg-tag-3-bg text-tag-3',
+  'tag-4': 'border-transparent bg-tag-4-bg text-tag-4',
+  'tag-5': 'border-transparent bg-tag-5-bg text-tag-5',
+  'tag-6': 'border-transparent bg-tag-6-bg text-tag-6',
+  'tag-7': 'border-transparent bg-tag-7-bg text-tag-7',
+  'tag-8': 'border-transparent bg-tag-8-bg text-tag-8',
 };
-const TAG =
-  'h-(--qh-chip) gap-1 rounded-pill bg-surface-strong px-(--qh-chip-px) text-small whitespace-nowrap';
-const TAG_PLAIN = 'text-secondary';
-const TAG_STRONG = 'font-semibold text-content';
+const SIZES: Record<ChipSize, { box: string; icon: string }> = {
+  sm: {
+    box: 'h-5.5 px-2 text-caption leading-4 [&_svg:not([class*=size-])]:size-3.5',
+    icon: 'size-3.5',
+  },
+  md: {
+    box: 'h-7 px-2.5 text-meta leading-4.5 [&_svg:not([class*=size-])]:size-4',
+    icon: 'size-4',
+  },
+};
+const INTERACTIVE =
+  'relative cursor-pointer transition-colors hover:border-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring touch:after:absolute touch:after:inset-x-0 touch:after:top-1/2 touch:after:h-11 touch:after:-translate-y-1/2';
+
+const PRESSED = 'border-primary bg-primary-soft text-primary-soft-foreground';
 const REMOVE =
-  '-mr-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control hover:bg-surface-strong touch:size-(--qh-touch)';
-const INNER_CONTROL = 'inline-flex min-w-0 cursor-pointer items-center gap-2 self-stretch';
+  'relative -mr-1 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-pill hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring touch:after:absolute touch:after:top-1/2 touch:after:left-1/2 touch:after:size-11 touch:after:-translate-1/2';
+
+const INTERACTIVE_INNER =
+  'relative cursor-pointer hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring touch:after:absolute touch:after:inset-x-0 touch:after:top-1/2 touch:after:h-11 touch:after:-translate-y-1/2';
 
 const tag = computed(() => {
   if (props.to) return RouterLink;
@@ -106,44 +107,39 @@ const innerTag = computed(() => (props.removable ? tag.value : 'span'));
 const innerAttrs = computed(() => (props.removable ? controlAttrs.value : {}));
 const innerClass = computed(() => {
   if (!props.removable) return 'contents';
-  return isInteractive.value ? INNER_CONTROL : 'inline-flex min-w-0 items-center gap-2';
+  const base = 'inline-flex min-w-0 items-center gap-1 rounded-pill';
+  return isInteractive.value ? `${base} ${INTERACTIVE_INNER}` : base;
 });
-/** A toggle is anything that can be clicked or removed; everything else is a status tag. */
-const isToggle = computed(() => isInteractive.value || props.removable);
-const isOn = computed(() => props.pressed ?? props.removable);
-const boxClass = computed(() => {
-  if (isToggle.value)
-    return [
-      TOGGLE_BASE,
-      isOn.value ? TOGGLE_ON : TOGGLE_OFF,
-      isInteractive.value && !props.removable && 'cursor-pointer',
-    ];
-  return [TAG, props.strong || !PLAIN_TONES.has(props.tone) ? TAG_STRONG : TAG_PLAIN];
+const toneClass = computed(() => {
+  if (props.pressed) return PRESSED;
+  return props.tone in VERDICT_TONES
+    ? `border-transparent ${VERDICT_TONE_CLASSES[VERDICT_TONES[props.tone as VerdictCode]]}`
+    : STATUS_TONES[props.tone as StatusTone | TagTone];
 });
-const markClass = computed(() => (isToggle.value ? undefined : MARK[props.tone]));
 </script>
 
 <template>
   <component
     :is="outerTag"
     v-bind="outerAttrs"
-    class="inline-flex max-w-full shrink-0 items-center"
-    :class="boxClass"
+    :class="[
+      BADGE_CLASSES,
+      'max-w-full rounded-pill font-semibold',
+      SIZES[size].box,
+      toneClass,
+      isInteractive && !removable && INTERACTIVE,
+    ]"
   >
     <component :is="innerTag" v-bind="innerAttrs" :class="innerClass">
-      <span
-        v-if="dot"
-        aria-hidden="true"
-        class="size-2 shrink-0 rounded-pill bg-current"
-        :class="markClass"
-      />
+      <span v-if="dot" aria-hidden="true" class="size-1.5 shrink-0 rounded-pill bg-current" />
       <slot name="icon">
         <component
           :is="icon"
           v-if="icon"
           aria-hidden="true"
-          class="size-4 shrink-0"
-          :class="markClass"
+          class="shrink-0"
+          :class="SIZES[size].icon"
+          :stroke-width="1.75"
         />
       </slot>
       <span class="truncate"><slot /></span>
@@ -152,11 +148,10 @@ const markClass = computed(() => (isToggle.value ? undefined : MARK[props.tone])
       v-if="removable"
       type="button"
       :aria-label="removeLabel"
-      :title="removeLabel"
       :class="REMOVE"
       @click.stop="emit('remove')"
     >
-      <X aria-hidden="true" class="size-4" />
+      <X aria-hidden="true" class="size-3.5" />
     </button>
   </component>
 </template>

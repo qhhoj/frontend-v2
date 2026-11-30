@@ -67,7 +67,7 @@ function confirm(isTrusted: boolean) {
     @confirm="confirm(true)"
   >
     <pre
-      class="max-h-80 overflow-auto rounded-row bg-surface-hover px-3.5 py-3 text-sm whitespace-pre-wrap"
+      class="max-h-80 overflow-auto rounded-row bg-accent px-3.5 py-3 text-sm whitespace-pre-wrap"
       data-testid="statement-trust-source"
       >{{ source }}</pre>
   </ConfirmDialog>

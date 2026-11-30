@@ -5,7 +5,7 @@ import { usePermissions } from '@/stores/use-permissions';
 import { INPUT } from '../ui/controls';
 import { checklistGroups } from './user-access';
 import { usePermissionLabel } from './use-permission-label';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 
 /** Grouped, searchable permissions. The model is the directly granted codenames; `inherited` marks the ones a role grants. Read-only lists only what is held. */
 const selected = defineModel<string[]>({ required: true });
@@ -47,25 +47,25 @@ const toggle = (code: string, on: boolean) => {
       :placeholder="$t('admin.users.access.search')"
       :class="INPUT"
     />
-    <p v-if="groups.length === 0" class="text-sm text-muted">
+    <p v-if="groups.length === 0" class="text-sm text-muted-foreground">
       {{ search ? $t('admin.users.access.noMatch') : $t('admin.users.access.noneHeld') }}
     </p>
     <div class="flex flex-col gap-4" data-testid="permission-checklist">
       <fieldset v-for="group in groups" :key="group.category" class="flex flex-col gap-1">
         <legend
-          class="mb-1 text-caption leading-4 font-semibold tracking-wide text-muted uppercase"
+          class="mb-1 text-caption leading-4 font-semibold tracking-wide text-muted-foreground uppercase"
         >
           {{ $t(`admin.users.access.categories.${group.category}`) }}
         </legend>
         <label
           v-for="item in group.items"
           :key="item.codename"
-          class="flex min-h-10 items-center gap-3 rounded-cell px-2 hover:bg-surface-hover touch:min-h-11"
+          class="flex min-h-10 items-center gap-3 rounded-cell px-2 hover:bg-accent touch:min-h-11"
         >
           <input
             v-if="!readonly && (item.category !== 'other' || selected.includes(item.codename))"
             type="checkbox"
-            class="size-4 shrink-0 accent-accent"
+            class="size-4 shrink-0 accent-primary"
             :checked="selected.includes(item.codename)"
             @change="toggle(item.codename, ($event.target as HTMLInputElement).checked)"
           />
@@ -73,12 +73,12 @@ const toggle = (code: string, on: boolean) => {
             item.label
           }}</span>
           <span class="flex shrink-0 flex-wrap justify-end gap-1">
-            <Chip v-if="readonly && selected.includes(item.codename)">
+            <AdminChip v-if="readonly && selected.includes(item.codename)">
               {{ $t('admin.users.access.direct') }}
-            </Chip>
-            <Chip v-for="role in inherited.get(item.codename) ?? []" :key="role" tone="accent">
+            </AdminChip>
+            <AdminChip v-for="role in inherited.get(item.codename) ?? []" :key="role" tone="accent">
               {{ $t('admin.users.access.via', { role }) }}
-            </Chip>
+            </AdminChip>
           </span>
         </label>
       </fieldset>

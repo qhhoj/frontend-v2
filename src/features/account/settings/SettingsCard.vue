@@ -23,7 +23,7 @@ defineExpose({ focusHeading });
         >
           {{ title }}
         </h2>
-        <p v-if="lead" class="mt-1 text-sm leading-relaxed text-muted">{{ lead }}</p>
+        <p v-if="lead" class="mt-1 text-sm leading-relaxed text-muted-foreground">{{ lead }}</p>
       </div>
       <slot name="header-end" />
     </header>

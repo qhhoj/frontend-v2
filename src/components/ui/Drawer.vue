@@ -1,17 +1,24 @@
 <!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
 <script setup lang="ts">
 import { X } from 'lucide-vue-next';
-import { computed, useId, useSlots, useTemplateRef, watch } from 'vue';
+import { computed, useSlots, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from '@/components/shadcn/sheet';
 import IconButton from './IconButton.vue';
-import { useModalDialog } from './modal-dialog';
 
 /**
- * The one side panel (edit a record, a menu sheet, a notification list). `side` right (default) / left / bottom; `size` sm
- * 400, md 560 or lg 720 px from 768 px up; below 768 px it fills the screen (a bottom sheet fills the width and caps its height).
- * A native modal `<dialog>` (`modal-dialog.ts`), named by its title: the page is inert and does not scroll, Escape (only the
- * topmost dialog's: a confirm opened over it takes the key alone) and a click on the scrim close it, and focus returns to the
- * opener; `hide` fires then. On open, focus goes to the first `[autofocus]` element, else to the title.
+ * The one side panel (edit a record, a menu sheet, a notification list): shadcn-vue's Sheet (Reka UI). `side` right (default) /
+ * left / bottom; `size` sm 400, md 560 or lg 720 px from 768 px up; below 768 px it fills the screen (a bottom sheet fills the
+ * width and caps its height). It slides in with the motion tokens (the panel-reveal recipe is for panels inside a card, not for a
+ * sheet on the page edge). `role="dialog"` and `aria-modal`, named by its title; focus is trapped; Escape (only while the drawer
+ * is the topmost modal: a confirm dialog opened over it takes the key alone) and a scrim click close it, and focus returns to the
+ * opener. On open, focus goes to the first `[autofocus]` element, else to the title.
  * Slots: `meta` (chips under the title), `tabs` (fixed under the header), default (the scrolling body), `footer` (fixed,
  * e.g. a `SaveBar variant="footer"`).
  */
@@ -25,86 +32,85 @@ const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ hide: [] }>();
 const slots = useSlots();
 const { t } = useI18n();
-const titleId = useId();
 const body = useTemplateRef<HTMLElement>('body');
-const heading = useTemplateRef<HTMLElement>('heading');
+const heading = useTemplateRef<{ $el: HTMLElement }>('heading');
 
-const WIDTHS: Record<DrawerSize, string> = {
-  sm: 'md:w-(--width-drawer-sm)',
-  md: 'md:w-(--width-drawer-md)',
-  lg: 'md:w-(--width-drawer-lg)',
+/** Written out in full (Tailwind reads class names from the source). shadcn caps a side sheet at 3/4 of the screen and 384 px; both are replaced. */
+const WIDTHS: Record<'right' | 'left', Record<DrawerSize, string>> = {
+  right: {
+    sm: 'data-[side=right]:md:w-[25rem]',
+    md: 'data-[side=right]:md:w-[35rem]',
+    lg: 'data-[side=right]:md:w-[45rem]',
+  },
+  left: {
+    sm: 'data-[side=left]:md:w-[25rem]',
+    md: 'data-[side=left]:md:w-[35rem]',
+    lg: 'data-[side=left]:md:w-[45rem]',
+  },
 };
-/** Per side: where the panel sits, its edge line, and the slide it enters by. */
-const SIDES: Record<DrawerSide, string> = {
-  right: 'my-0 mr-0 ml-auto h-dvh max-h-none rounded-l-card starting:open:translate-x-6',
-  left: 'my-0 mr-auto ml-0 h-dvh max-h-none rounded-r-card starting:open:-translate-x-6',
-  bottom: 'mx-0 mt-auto mb-0 max-h-[85dvh] rounded-t-card starting:open:translate-y-6',
+const FILL: Record<'right' | 'left', string> = {
+  right: 'data-[side=right]:w-full data-[side=right]:sm:max-w-none max-md:h-dvh',
+  left: 'data-[side=left]:w-full data-[side=left]:sm:max-w-none max-md:h-dvh',
 };
-const panelClass = computed(() => [
-  SIDES[props.side],
-  'w-full',
-  props.side !== 'bottom' && WIDTHS[props.size],
-]);
+const BOTTOM = 'data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:rounded-t-card';
+const sideClass = computed(() =>
+  props.side === 'bottom' ? BOTTOM : `${FILL[props.side]} ${WIDTHS[props.side][props.size]}`,
+);
+/** The slide uses the motion tokens (open 250 ms, close 150 ms, smooth-out) in place of shadcn's 200 ms ease-in-out. */
+const MOTION =
+  'gap-0 duration-(--duration-fast) ease-(--ease-smooth-out) data-closed:duration-(--duration-quick)';
 
-const handlers = useModalDialog(useTemplateRef<HTMLDialogElement>('dialog'), visible, {
-  isClosable: () => true,
-  isDismissable: () => true,
-  initialFocus: () => body.value?.querySelector<HTMLElement>('[autofocus]') ?? heading.value,
-});
-watch(visible, (isOpen, wasOpen) => wasOpen && !isOpen && emit('hide'), { flush: 'post' });
+function focusFirst(event: Event) {
+  event.preventDefault();
+  const field = body.value?.querySelector<HTMLElement>('[autofocus]');
+  (field ?? heading.value?.$el)?.focus({ preventScroll: true });
+}
 </script>
 
 <template>
-  <!-- Created on open, so the drawer comes last in <body>, after the overlays opened before it. -->
-  <Teleport v-if="visible" to="body">
-    <dialog
-      ref="dialog"
-      role="dialog"
-      aria-modal="true"
-      :aria-labelledby="titleId"
-      class="max-w-none flex-col overlay-surface p-0 text-content transition-[translate,opacity] duration-(--qh-duration) ease-standard backdrop:bg-ground/70 open:flex starting:open:opacity-0"
-      :class="panelClass"
-      @cancel="handlers.onCancel"
-      @close="handlers.onClose"
-      @pointerdown="handlers.onPointerdown"
-      @click="handlers.onClick"
+  <Sheet v-model:open="visible">
+    <SheetContent
+      :side="side"
+      :show-close-button="false"
+      v-bind="subtitle ? {} : { 'aria-describedby': undefined }"
+      :class="`${MOTION} ${sideClass} border-border-strong bg-card text-foreground`"
+      @open-auto-focus="focusFirst"
+      @close-auto-focus="emit('hide')"
     >
-      <header
-        class="flex shrink-0 items-start gap-3 px-(--qh-pad-dialog) pt-(--qh-pad-dialog) pb-3"
-      >
+      <header class="flex shrink-0 items-start gap-3 border-b border-border px-5 pt-4 pb-3">
         <div class="min-w-0 flex-1">
-          <h2
-            :id="titleId"
+          <SheetTitle
             ref="heading"
             tabindex="-1"
             class="m-0 truncate section-title focus-visible:outline-none"
           >
             {{ title }}
-          </h2>
-          <p v-if="subtitle" class="m-0 truncate text-meta text-muted">{{ subtitle }}</p>
-          <div v-if="slots.meta" class="mt-2 flex flex-wrap items-center gap-2">
+          </SheetTitle>
+          <SheetDescription v-if="subtitle" class="m-0 truncate text-sm text-muted-foreground">{{
+            subtitle
+          }}</SheetDescription>
+          <div v-if="slots.meta" class="mt-2 flex flex-wrap items-center gap-1.5">
             <slot name="meta" />
           </div>
         </div>
-        <IconButton :label="t('common.close')" @click="visible = false">
-          <X aria-hidden="true" />
-        </IconButton>
+        <SheetClose as-child>
+          <IconButton :label="t('common.close')">
+            <X aria-hidden="true" />
+          </IconButton>
+        </SheetClose>
       </header>
-      <div v-if="slots.tabs" class="shrink-0 px-(--qh-pad-dialog)">
+      <div v-if="slots.tabs" class="shrink-0 border-b border-border px-5">
         <slot name="tabs" />
       </div>
-      <div
-        ref="body"
-        class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-(--qh-pad-dialog) py-4"
-      >
+      <div ref="body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4">
         <slot />
       </div>
       <footer
         v-if="slots.footer"
-        class="flex shrink-0 flex-wrap items-center gap-2 px-(--qh-pad-dialog) pt-3 pb-[max(var(--qh-pad-dialog),env(safe-area-inset-bottom))]"
+        class="flex shrink-0 flex-wrap items-center gap-2 border-t border-border px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       >
         <slot name="footer" />
       </footer>
-    </dialog>
-  </Teleport>
+    </SheetContent>
+  </Sheet>
 </template>

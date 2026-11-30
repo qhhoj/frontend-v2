@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getCurrentInstance, nextTick, watch } from 'vue';
 import { errorMessageKey } from '@/i18n/error-message';
 import { useWaitingWhile } from '@/stores/use-waiting-while';
 import InlineBit from './InlineBit.vue';
@@ -15,6 +16,28 @@ defineEmits<{ retry: [] }>();
 // `loading` is the query's isPending: first data only. Background refetches and kept data never register.
 // `registersWait` is false for data beside a form the viewer can already use (the signup pickers): no Bit.
 useWaitingWhile(() => props.loading && props.registersWait);
+/**
+ * transitions.dev 14 (skeleton reveal): content that replaces the skeleton fades in and un-blurs once. The skeleton and the content
+ * never share a box (no wrapper: every caller's layout stays as it is), so the content's own elements get the recipe's
+ * `t-skel-reveal` class for the one animation. Content that was there at mount, or a refetch, does not animate.
+ */
+const instance = getCurrentInstance();
+watch(
+  () => props.loading,
+  async (loading, wasLoading) => {
+    if (loading || !wasLoading) return;
+    await nextTick();
+    const tree = instance?.subTree;
+    const end = tree?.anchor ?? null;
+    for (let node = tree?.el?.nextSibling ?? null; node && node !== end; node = node.nextSibling) {
+      if (!(node instanceof HTMLElement)) continue;
+      node.classList.add('t-skel-reveal');
+      node.addEventListener('animationend', () => node.classList.remove('t-skel-reveal'), {
+        once: true,
+      });
+    }
+  },
+);
 </script>
 
 <template>

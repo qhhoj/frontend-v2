@@ -108,13 +108,16 @@ async function loadRevision(revision: FlatpageRevision) {
           @retry="list.refetch()"
         >
           <ul
-            :class="[CARD, 'm-0 flex list-none flex-col divide-y divide-line overflow-hidden p-0']"
+            :class="[
+              CARD,
+              'm-0 flex list-none flex-col divide-y divide-border overflow-hidden p-0',
+            ]"
           >
             <li v-for="item in list.data.value?.items ?? []" :key="item.id">
               <button
                 type="button"
                 :aria-pressed="item.id === pageId"
-                class="flex w-full min-w-0 flex-col gap-1 px-4 py-2.5 text-left hover:bg-surface-hover aria-pressed:bg-accent-soft"
+                class="flex w-full min-w-0 flex-col gap-1 px-4 py-2.5 text-left hover:bg-accent aria-pressed:bg-primary-soft"
                 @click="goTo(item.id)"
               >
                 <span class="flex min-w-0 items-center gap-2">
@@ -123,7 +126,7 @@ async function loadRevision(revision: FlatpageRevision) {
                     {{ t('admin.pages.list.loginChip') }}
                   </AdminChip>
                 </span>
-                <span class="truncate font-mono text-caption leading-4 text-muted">{{
+                <span class="truncate font-mono text-caption leading-4 text-muted-foreground">{{
                   item.url
                 }}</span>
               </button>
@@ -165,7 +168,7 @@ async function loadRevision(revision: FlatpageRevision) {
         </template>
         <p
           v-else
-          class="rounded-row border border-dashed border-line-strong p-6 text-center text-muted"
+          class="rounded-row border border-dashed border-border-strong p-6 text-center text-muted-foreground"
         >
           {{ t('admin.pages.pick') }}
         </p>

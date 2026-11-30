@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Chip from '@/components/ui/Chip.vue';
 import { computed, ref, useId } from 'vue';
+import Chip from '@/components/ui/Chip.vue';
 import { INPUT } from '../../ui/controls';
 import { needsPermissionText } from '../../ui/permission-text';
 
@@ -37,9 +37,10 @@ const remove = (tag: string) => (tags.value = tags.value.filter((item) => item !
           removable
           :remove-label="$t('admin.ui.removeChip', { name: tag })"
           @remove="remove(tag)"
-          >{{ tag }}</Chip
         >
-        <Chip v-else strong>{{ tag }}</Chip>
+          {{ tag }}
+        </Chip>
+        <Chip v-else>{{ tag }}</Chip>
       </li>
     </ul>
     <input
@@ -53,8 +54,8 @@ const remove = (tag: string) => (tags.value = tags.value.filter((item) => item !
       autocomplete="off"
       @keydown.enter.prevent="add"
     />
-    <p v-if="error" :id="`${id}-error`" class="text-sm text-negative">{{ error }}</p>
-    <p v-if="lockedBy" class="text-caption leading-4 text-muted">
+    <p v-if="error" :id="`${id}-error`" class="text-sm text-destructive">{{ error }}</p>
+    <p v-if="lockedBy" class="text-caption leading-4 text-muted-foreground">
       {{ needsPermissionText(lockedBy) }}
     </p>
   </div>

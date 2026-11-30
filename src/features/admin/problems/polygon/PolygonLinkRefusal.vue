@@ -61,7 +61,7 @@ const title = computed(() => {
         {{ $t('admin.polygonLink.refusal.linked.withCode', { code: refusal.code }) }}
         <RouterLink
           :to="{ name: 'admin-problemGeneral', params: { code: refusal.code } }"
-          class="font-semibold text-accent-text underline"
+          class="font-semibold text-primary-text underline"
           >{{ $t('admin.polygonLink.refusal.linked.open', { code: refusal.code }) }}</RouterLink
         >
       </template>
@@ -77,7 +77,7 @@ const title = computed(() => {
     <div v-else-if="refusal.kind === 'notReady' && refusal.newest" class="flex flex-col gap-1">
       <p v-if="refusal.newest.comment" data-testid="polygon-package-comment">
         {{ $t('admin.polygonLink.refusal.notReady.comment') }}
-        <q class="font-mono">{{ refusal.newest.comment }}</q>
+        <q>{{ refusal.newest.comment }}</q>
       </p>
       <p v-if="refusal.newest.state === 'RUNNING'">
         {{ $t('admin.polygonLink.refusal.notReady.runningBody') }}

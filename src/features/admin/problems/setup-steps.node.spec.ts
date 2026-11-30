@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { editableProblem, problemEditor, testCase } from '@/test/admin-fixtures/problems';
-import {
-  nextStep,
-  publishBlockers,
-  publishWarnings,
-  setupSteps,
-  workbenchSteps,
-} from './setup-steps';
+import { isSetupOpen, nextStep, setupSteps } from './setup-steps';
 
 const fresh = editableProblem({
   editor: { ...problemEditor(), description: '', translations: [] },
@@ -72,39 +66,34 @@ describe('setupSteps', () => {
     expect(nextStep(setupSteps(editableProblem(), unscored))?.id).toBe('scoring');
   });
 
-  it('then an accepted trial run in the workbench, then publishing', () => {
+  it('then a trial submission on the problem page, then publishing', () => {
     const scored = [testCase({ type: 'C', points: 100 })];
     expect(nextStep(setupSteps(editableProblem(), scored))).toMatchObject({
       id: 'trial',
-      routeName: 'admin-problemGeneral',
+      routeName: 'problem',
     });
     const tried = editableProblem({ viewerStatus: 'attempted' });
-    expect(nextStep(setupSteps(tried, scored))?.id).toBe('trial');
-    const accepted = editableProblem({ viewerStatus: 'solved' });
-    expect(nextStep(setupSteps(accepted, scored))?.id).toBe('publish');
+    expect(nextStep(setupSteps(tried, scored))?.id).toBe('publish');
     const published = editableProblem({ viewerStatus: 'solved', isPublic: true });
     expect(nextStep(setupSteps(published, scored))).toBeNull();
   });
 });
 
-describe('the workbench plate', () => {
-  const scored = [testCase({ type: 'C', points: 10 })];
-  const unscored = [testCase({ type: 'C', points: 0 })];
+describe('isSetupOpen', () => {
+  const scored = [testCase({ type: 'C', points: 100 })];
 
-  it('shows tests and their points as one step and names what it still misses', () => {
-    const steps = workbenchSteps(setupSteps(editableProblem(), unscored));
-    expect(steps.map((step) => step.id)).toEqual(['info', 'statement', 'tests', 'trial']);
-    expect(steps.find((step) => step.id === 'tests')).toMatchObject({
-      isDone: false,
-      missing: ['scoring'],
-    });
+  it('stays open on a private problem while a step before publishing is open', () =>
+    expect(isSetupOpen(fresh, setupSteps(fresh, []))).toBe(true));
+
+  it('closes on a finished, tried site problem kept private, but not on an organization one', () => {
+    const tried = editableProblem({ viewerStatus: 'solved' });
+    expect(isSetupOpen(tried, setupSteps(tried, scored))).toBe(false);
+    const orgProblem = editableProblem({ viewerStatus: 'solved', isOrganizationPrivate: true });
+    expect(isSetupOpen(orgProblem, setupSteps(orgProblem, scored))).toBe(true);
   });
 
-  it('holds publishing for a missing statement or tests, and only warns about a missing trial', () => {
-    const untried = setupSteps(editableProblem(), scored);
-    expect(publishBlockers(untried)).toEqual([]);
-    expect(publishWarnings(untried).map((step) => step.id)).toEqual(['trial']);
-    const noTests = setupSteps(editableProblem(), []);
-    expect(publishBlockers(noTests).map((step) => step.id)).toEqual(['tests', 'scoring']);
+  it('never shows on a public problem', () => {
+    const published = editableProblem({ isPublic: true });
+    expect(isSetupOpen(published, setupSteps(published, []))).toBe(false);
   });
 });

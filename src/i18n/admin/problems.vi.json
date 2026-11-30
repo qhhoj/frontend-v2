@@ -1,4 +1,22 @@
 {
+  "view": "Xem bài",
+  "tabsLabel": "Các phần của bài",
+  "tabs": {
+    "general": "Thông tin chung",
+    "statements": "Đề bài",
+    "editorial": "Lời giải",
+    "data": "Dữ liệu chấm",
+    "files": "Tệp",
+    "external": "Chấm ngoài"
+  },
+  "leads": {
+    "general": "Mã, giới hạn, phân loại, người phụ trách và trạng thái.",
+    "statements": "Đề bài theo ngôn ngữ, xem trước trực tiếp.",
+    "editorial": "Lời giải, công khai và tác giả.",
+    "data": "Gói dữ liệu, cấu hình checker và danh sách test.",
+    "files": "Ảnh trong đề, đề PDF và tài liệu kèm.",
+    "external": "Chấm bài này trên một online judge khác thay vì chấm tại đây."
+  },
   "notFound": "Không tìm thấy bài {code}.",
   "cannotEdit": "Tài khoản này không sửa được bài {code}.",
   "indexLead": "Mở thẳng theo mã hoặc tìm trong danh sách bài.",
@@ -8,10 +26,14 @@
   "general": {
     "create": {
       "title": "Tạo bài tập",
-      "lead": "Chọn nơi đặt bài, nhập mã và tên. Phần còn lại soạn ở trang của bài.",
+      "lead": "Chọn nơi đặt bài, nhập mã, tên và giới hạn. Phần còn lại chỉnh sau ở các tab của bài.",
       "leadSuggest": "Không có quyền tạo bài thì bài được gửi dưới dạng đề xuất để nhân viên duyệt.",
+      "createButton": "Tạo bài",
       "suggestButton": "Gửi đề xuất bài",
-      "suggested": "Đã gửi đề xuất {code}."
+      "suggested": "Đã gửi đề xuất {code}.",
+      "required": "Các mục có * là bắt buộc.",
+      "createdToast": "Đã tạo bài {code}.",
+      "cancel": "Hủy"
     },
     "sections": {
       "basics": "Thông tin thêm",
@@ -26,7 +48,7 @@
       "code": "Mã bài",
       "codeHint": "Chữ thường, số, gạch dưới (1 đến 32 ký tự). Đổi mã làm đổi địa chỉ bài.",
       "name": "Tên bài",
-      "nameHint": "Tối đa 100 ký tự. Chỉ gửi khi bạn sửa; tên theo ngôn ngữ nằm ở mục Đề bài.",
+      "nameHint": "Tối đa 100 ký tự. Chỉ gửi khi bạn sửa; tên theo ngôn ngữ nằm ở tab Đề bài và bản dịch.",
       "source": "Nguồn",
       "date": "Ngày đăng",
       "summary": "Tóm tắt",
@@ -46,7 +68,7 @@
       "languageTitle": "Giới hạn riêng theo ngôn ngữ",
       "languageColumn": "Ngôn ngữ",
       "timeColumn": "Thời gian (giây)",
-      "memoryColumn": "Bộ nhớ (MB)",
+      "memoryColumn": "Bộ nhớ (KiB)",
       "pickLanguage": "Chọn ngôn ngữ",
       "addLimit": "Thêm giới hạn",
       "removeLimit": "Bỏ giới hạn {language}",
@@ -109,6 +131,7 @@
       "people": "Ai sửa, thử và được thấy bài.",
       "status": "Lưu cùng các mục trên."
     },
+    "savedToast": "Đã lưu bài {code}.",
     "basic": {
       "sections": {
         "info": "Mã, tên và giới hạn"
@@ -159,18 +182,35 @@
     },
     "missing": "chưa có",
     "unsaved": "chưa lưu",
+    "otherUnsaved": "{slot}: {count} thay đổi chưa lưu | {slot}: {count} thay đổi chưa lưu",
     "nameLabel": "Tên bài ({language})",
     "nameHint": "Tối đa 100 ký tự.",
     "contentLabel": "Nội dung (Markdown)",
     "imageButton": "Chèn ảnh",
     "imageHint": "Ảnh tải lên được chèn vào nội dung tại vị trí con trỏ.",
     "fullMarkupNote": "Bài này dùng markup đầy đủ: bản xem trước dùng kiểu thường vì bạn không có quyền “Dùng markup không lọc trong đề bài”.",
+    "save": {
+      "vi": "Lưu bản dịch tiếng Việt",
+      "en": "Lưu bản dịch tiếng Anh",
+      "original": "Lưu mô tả gốc"
+    },
     "errors": {
       "nameLength": "Tên từ 1 đến {max} ký tự.",
       "descriptionLength": "Nội dung tối đa {max} ký tự.",
       "character": "Không dùng ký tự {character}; hãy thay bằng ký tự thường."
     },
+    "savedToast": "Đã lưu {slot}.",
     "nameDefaultHint": "Mặc định theo tên bài; gõ để đổi riêng cho {language}.",
+    "written": {
+      "label": "Đề đã viết",
+      "short": {
+        "vi": "VI",
+        "en": "EN",
+        "original": "Gốc"
+      },
+      "yes": "{slot}: đã có",
+      "no": "{slot}: chưa có"
+    },
     "trust": {
       "trustedTitle": "Nội dung đã được tin cậy",
       "trustedSummary": "Bài dùng markup đầy đủ: HTML trong nội dung này hiển thị không lọc trên trang đề.",
@@ -195,18 +235,20 @@
     "publishOn": "Công khai từ",
     "publishOnHint": "Lời giải mở cho mọi người khi đến giờ này (nếu đã bật công khai).",
     "authors": "Tác giả lời giải",
-    "content": "Nội dung (Markdown)"
+    "content": "Nội dung (Markdown)",
+    "savedToast": "Đã lưu lời giải."
   },
   "data": {
     "badJson": "JSON chưa hợp lệ.",
     "archive": {
-      "none": "Chưa có gói test",
+      "title": "Gói dữ liệu",
+      "lead": "Gói zip, init.yml và các tệp trong gói.",
+      "none": "Chưa có gói dữ liệu",
       "initMade": "init.yml đã tạo",
       "initMissing": "Chưa có init.yml",
       "more": "còn {count} tệp",
       "viewInit": "Xem init.yml",
-      "current": "Gói hiện tại:",
-      "fileCount": "{count} tệp"
+      "note": "Tệp trong gói chỉ để chọn tên test; tải về qua liên kết riêng, không bao giờ hiển thị trực tiếp."
     },
     "init": {
       "title": "init.yml"
@@ -243,17 +285,24 @@
     },
     "cases": {
       "title": "Danh sách test",
+      "count": "{count} test",
       "countOver": "{count} test, vượt ngưỡng khuyến nghị {soft}.",
       "hardLimit": "Cần quyền “{permission}” để có tới {max} test; tài khoản này theo giới hạn thường.",
+      "legend": "C: test lẻ · S: mở nhóm có điểm · E: đóng nhóm. Điểm của nhóm là điểm cả nhóm.",
       "addCase": "Thêm test",
       "addBatch": "Thêm nhóm",
       "columns": {
+        "type": "Loại",
         "input": "Tệp input",
         "output": "Tệp output",
         "points": "Điểm",
-        "test": "Test",
-        "actions": "Thao tác",
-        "trial": "Lời giải mẫu"
+        "options": "Tùy chọn",
+        "order": "Thứ tự"
+      },
+      "types": {
+        "C": "C · test lẻ",
+        "S": "S · mở nhóm",
+        "E": "E · đóng nhóm"
       },
       "batchLabel": "Nhóm {n}",
       "pretest": "Pretest",
@@ -261,51 +310,18 @@
       "caseChecker": "Checker riêng",
       "caseCheckerInherit": "Theo bài",
       "caseArgs": "Tham số checker của test (JSON)",
+      "moveUp": "Chuyển test {row} lên",
+      "moveDown": "Chuyển test {row} xuống",
+      "remove": "Bỏ test {row}",
+      "rowLabel": "Test {row}",
       "warnings": {
         "missingFile": "thiếu tệp {file}",
         "unclosedBatch": "nhóm chưa đóng",
-        "strayEnd": "dấu đóng nhóm không có nhóm mở"
+        "strayEnd": "E không có S"
       },
-      "badJsonRows": "Sửa JSON chưa hợp lệ ở {rows} trước khi lưu.",
+      "badJsonRows": "Sửa JSON chưa hợp lệ ở test {rows} trước khi lưu.",
       "overMax": "Quá giới hạn {max} dòng; lưu sẽ bị từ chối. Bớt test hoặc nhóm.",
-      "autofill": "Tạo test từ gói",
-      "groupRule": "phải đúng cả nhóm mới có điểm",
-      "groupPoints": "Điểm của nhóm {n}",
-      "inputOf": "Tệp input của test {row}",
-      "outputOf": "Tệp output của test {row}",
-      "pointsOf": "Điểm của test {row}",
-      "scoredByGroup": "Tính theo điểm của nhóm",
-      "hasOptions": "Tùy chọn riêng",
-      "pretestHint": "Test chạy trước trong kỳ thi có pretest.",
-      "strayEnd": "Dấu đóng nhóm thừa (không có nhóm nào đang mở)",
-      "removeStrayEnd": "Gỡ dấu đóng nhóm thừa",
-      "empty": "Chưa có test nào. Kéo tệp vào ô phía trên, hoặc thêm test bằng tay.",
-      "menu": {
-        "test": "Thao tác với test {row}",
-        "group": "Thao tác với nhóm {n}",
-        "testOptions": "Tùy chọn của test",
-        "groupOptions": "Tùy chọn của nhóm",
-        "hideOptions": "Ẩn tùy chọn",
-        "testUp": "Chuyển test {row} lên",
-        "testDown": "Chuyển test {row} xuống",
-        "testRemove": "Gỡ test {row}",
-        "groupUp": "Chuyển nhóm {n} lên",
-        "groupDown": "Chuyển nhóm {n} xuống",
-        "groupRemove": "Gỡ nhóm {n}, giữ các test",
-        "groupAdd": "Thêm test vào nhóm {n}"
-      },
-      "rowName": {
-        "test": "test {n}",
-        "group": "nhóm {n}"
-      },
-      "trial": {
-        "none": "chưa chạy",
-        "waiting": "đang chờ",
-        "skipped": "không chấm",
-        "stale": "Kết quả của test cũ",
-        "of": "Lời giải mẫu",
-        "staleNote": "Cột “Lời giải mẫu” là kết quả trước khi test hoặc cách chấm đổi. Chạy lại ở mục 4."
-      }
+      "autofill": "Tạo test từ gói zip"
     },
     "errors": {
       "fileName": "Tên tệp tối đa 100 ký tự và không chứa ký tự NUL.",
@@ -313,27 +329,39 @@
       "count": "Phải là số nguyên không âm.",
       "argsTotal": "Tổng tham số của các test quá 1 MiB; hãy rút ngắn."
     },
+    "savedToast": "Đã lưu cấu hình chấm của {code}.",
     "autofill": {
+      "title": "Tạo test từ gói zip",
+      "found": "Tìm thấy {count} cặp input/output",
       "rules": "Đặt tên tệp theo một trong các dạng: 1.in + 1.out, test01/bai.inp + test01/bai.out, input1.txt + output1.txt. Input có đuôi .in, .inp hoặc bắt đầu bằng input; output có đuôi .out, .ans, .ok hoặc bắt đầu bằng output.",
-      "modeLegend": "Cách đưa test vào bảng",
+      "modeLegend": "Danh sách đang có test",
       "modes": {
-        "append": "Thêm sau {count} test đã có",
-        "replace": "Thay {count} test đã có"
+        "append": "Thêm vào sau {count} test hiện có",
+        "replace": "Thay {count} test hiện có"
       },
       "skipped": "Bỏ qua {count} cặp đã có trong danh sách.",
       "total": "Tổng điểm",
       "totalHint": "Chia đều cho các test, phần dư cộng vào các test cuối. Sửa điểm từng test sau khi tạo.",
+      "previewLabel": "Các test sẽ tạo",
       "unpaired": "{count} tệp chưa ghép được",
       "unpairedHint": "Các tệp này sẽ không thành test. Kiểm tra tên: input và output của một test phải cùng thư mục và cùng tên gốc.",
       "others": "{count} tệp khác (không phải input/output)",
-      "applied": "Đã thêm {count} test từ gói, chưa lưu.",
-      "appliedReplace": "Đã thay bằng {count} test từ gói, chưa lưu.",
-      "nothingNew": "Cả {count} cặp tệp của gói đã có trong bảng; không thêm test nào.",
-      "noPairs": "Gói chưa có cặp input/output nào ghép được."
+      "apply": "Thêm {count} test",
+      "applyReplace": "Thay bằng {count} test",
+      "applied": "Đã thêm {count} test. Bấm “Lưu cấu hình” để lưu.",
+      "appliedReplace": "Đã thay bằng {count} test. Bấm “Lưu cấu hình” để lưu.",
+      "skip": "Bỏ qua, tự thêm test"
     },
     "config": {
-      "familyLegend": "Loại checker",
+      "checkerTitle": "Trình chấm",
+      "checkerDescription": "Cách so output của bài nộp với đáp án của từng test.",
+      "familyLegend": "Loại trình chấm",
       "family": {
+        "stock": {
+          "label": "Có sẵn",
+          "description": "Đúng với hầu hết bài; không cần tải tệp.",
+          "otherRule": "Quy tắc có sẵn. Đổi quy tắc ở tab Nâng cao."
+        },
         "testlib": {
           "label": "Testlib",
           "description": "Checker C++ viết bằng testlib.h (registerTestlibCmd)."
@@ -411,7 +439,9 @@
       "percentage": "Điểm checker là phần trăm",
       "percentageHint": "Bật: “points 50” là 50% điểm test. Tắt: “points N” là N điểm của test.",
       "themisHint": "Checker tìm file theo tên trong mã nguồn của nó và theo tên file vào/ra bên dưới. Nếu checker dùng tên file của bài, chọn “Qua file”.",
-      "graderLegend": "Kiểu bài nộp",
+      "graderTitle": "Cách chạy bài",
+      "graderDescription": "Bài nộp đọc dữ liệu và trả kết quả như thế nào.",
+      "graderLegend": "Kiểu bài",
       "grader": {
         "standard": {
           "label": "Chuẩn",
@@ -430,17 +460,20 @@
           "description": "Thí sinh nộp file kết quả, không nộp mã nguồn."
         }
       },
+      "ioLegend": "Nhập/xuất",
       "io": {
         "standard": {
-          "label": "Bàn phím và màn hình"
+          "label": "stdin / stdout",
+          "description": "Đọc từ bàn phím, in ra màn hình."
         },
         "file": {
-          "label": "Tệp"
+          "label": "Qua file",
+          "description": "Đọc và ghi các file có tên cố định."
         }
       },
-      "io_input_file": "Tệp vào",
+      "io_input_file": "Tên file input",
       "io_input_fileHint": "Ví dụ: SUM.INP",
-      "io_output_file": "Tệp ra",
+      "io_output_file": "Tên file output",
       "io_output_fileHint": "Ví dụ: SUM.OUT",
       "interactorFile": "Interactor (.cpp, testlib)",
       "interactorMissing": "Chưa có interactor. Bài sẽ không chấm được cho tới khi tải lên.",
@@ -448,6 +481,8 @@
       "headerFile": "Header (.h)",
       "allowMain": "Cho phép thí sinh tự viết main",
       "allowMainHint": "Tắt: bài nộp có hàm main sẽ bị từ chối.",
+      "advancedTitle": "Tùy chọn nâng cao",
+      "advancedDescription": "Hiếm khi cần đổi.",
       "outputLimitHint": "Số byte output tối đa. Để trống: mặc định của máy chấm.",
       "outputPrefixHint": "Số byte đầu của output được lưu để xem lại.",
       "unicodeHint": "Coi khoảng trắng Unicode là khoảng trắng khi so sánh.",
@@ -466,14 +501,10 @@
         "log": "Nhật ký biên dịch",
         "reason": "Lý do"
       },
-      "ioOtherGrader": "Bài kiểu “{grader}” không đọc input theo cách này.",
-      "compare": {
-        "label": "So sánh kết quả",
-        "stock": "So khớp đáp án",
-        "custom": "Checker riêng",
-        "interactive": "Tương tác",
-        "otherRule": "Quy tắc đang dùng: {rule}. Đổi ở “Tùy chọn khác”."
-      }
+      "checkerOptionsTitle": "Trình chấm chi tiết",
+      "checkerOptionsDescription": "Quy tắc so sánh và các tùy chọn của nó; loại trình chấm chọn ở tab Cơ bản.",
+      "checkerNoOptions": "Loại trình chấm này không có tùy chọn thêm.",
+      "ioOtherGrader": "Bài kiểu “{grader}” không đọc input theo cách này. Đổi kiểu bài ở tab Nâng cao."
     },
     "basic": {
       "summary": "{count} test · tổng {points} điểm",
@@ -489,29 +520,12 @@
       "resume": "Tiếp tục tải lên",
       "chunk": "phần {number}/{count}",
       "finishing": "Đang hoàn tất trên máy chủ, không thể hủy nữa."
-    },
-    "drop": {
-      "title": "Kéo thả tệp .zip hoặc các tệp input, output vào đây",
-      "hint": "Tên cặp tệp được ghép tự động (1.inp và 1.out, test01/…). Tệp lớn được tải theo từng phần và tiếp tục được khi mất mạng.",
-      "pick": "Chọn tệp",
-      "packing": "Đang gói các tệp thành một tệp zip…",
-      "refused": {
-        "empty": "Chưa có tệp nào được chọn.",
-        "mixed": "Chọn một tệp .zip, hoặc các tệp input, output lẻ; không trộn cả hai.",
-        "duplicate": "Hai tệp trùng tên “{name}”. Mỗi tệp trong gói cần một tên riêng.",
-        "tooMany": "Quá nhiều tệp lẻ cho một gói. Hãy nén thành tệp .zip rồi tải lên.",
-        "tooLarge": "Quá giới hạn {max} của một gói test.",
-        "folder": "Chưa nhận được thư mục. Hãy chọn các tệp bên trong, hoặc nén thư mục thành tệp .zip.",
-        "unreadable": "Không đọc được một tệp đã chọn. Hãy chọn lại."
-      },
-      "replaceTitle": "Bài đã có gói test “{archive}”",
-      "replaceBody": "Máy chủ chỉ giữ một gói và không gộp thêm tệp lẻ vào gói đã có. Nếu tiếp tục, {count} tệp vừa chọn thay toàn bộ {stored} tệp của gói hiện tại.",
-      "replaceConfirm": "Thay gói test bằng {count} tệp này",
-      "replaceZipBody": "Máy chủ chỉ giữ một gói. Nếu tiếp tục, tệp “{name}” thay toàn bộ {stored} tệp của gói hiện tại.",
-      "replaceZipConfirm": "Thay gói test hiện tại bằng {name}"
     }
   },
   "uploads": {
+    "archive": {
+      "upload": "Tải gói test (.zip)"
+    },
     "sources": {
       "title": "Tệp nguồn kèm theo",
       "generator": "Bộ sinh test (generator)",
@@ -556,6 +570,17 @@
     "suggested": "Đề xuất"
   },
   "visibility": {
+    "title": {
+      "everyone": "Hiện cho thí sinh",
+      "members": "Hiện cho thành viên"
+    },
+    "lead": {
+      "private": "Đang tắt: chỉ người phụ trách bài thấy. Công khai khi bài đã sẵn sàng.",
+      "public": "Đang bật: thí sinh thấy bài trong danh sách và nộp được.",
+      "members": "Đang bật: chỉ thành viên tổ chức thấy bài trong danh sách và nộp được."
+    },
+    "missing": "Còn thiếu:",
+    "ready": "Đã đủ bước:",
     "checks": {
       "statement": {
         "done": "Có đề bài",
@@ -570,8 +595,8 @@
         "missing": "Test chưa có điểm"
       },
       "trial": {
-        "done": "Lời giải mẫu đã được chấp nhận",
-        "missing": "Chưa có lời giải mẫu được chấp nhận"
+        "done": "Đã nộp thử",
+        "missing": "Chưa nộp thử"
       }
     },
     "publish": {
@@ -596,128 +621,5 @@
     },
     "publishedToast": "Đã công khai bài {code}.",
     "hiddenToast": "Đã chuyển bài {code} về riêng tư."
-  },
-  "workbench": {
-    "back": "Bài tập của tôi",
-    "viewAsStudent": "Xem như học sinh",
-    "plate": {
-      "label": "Trạng thái bài tập",
-      "state": "Trạng thái",
-      "sentence": {
-        "draft": "Nháp · học sinh chưa thấy bài này",
-        "suggested": "Bài đề xuất · đang chờ duyệt, học sinh chưa thấy",
-        "public": "Đang công khai · học sinh thấy bài và nộp được",
-        "members": "Đang hiện cho thành viên tổ chức"
-      },
-      "note": {
-        "public": "Chuyển về riêng tư bất cứ lúc nào; bài nộp cũ vẫn giữ.",
-        "loading": "Đang đọc dữ liệu test…",
-        "ready": "Đã đủ các bước. Công khai khi bạn sẵn sàng.",
-        "trial": "Còn một bước: chạy thử lời giải mẫu để chắc test và cách chấm đúng.",
-        "todo": "Còn {count} bước. Trước hết: {missing}.",
-        "unread": "Không đọc được dữ liệu test. Mở mục 3 để thử lại."
-      },
-      "steps": {
-        "info": "Thông tin",
-        "statement": "Đề bài",
-        "tests": "Test và cách chấm",
-        "trial": "Chạy thử"
-      },
-      "stepDone": "Xong",
-      "next": {
-        "statement": "Viết đề bài",
-        "tests": "Thêm test và điểm",
-        "trial": "Chạy thử lời giải mẫu"
-      },
-      "publishBlocked": "Chưa công khai được: {missing}",
-      "saveFirst": "Lưu trước"
-    },
-    "sections": {
-      "info": "Thông tin",
-      "statement": "Đề bài",
-      "tests": "Test và cách chấm",
-      "trial": "Chạy thử",
-      "other": "Khác",
-      "edit": "Sửa",
-      "collapse": "Thu gọn"
-    },
-    "summary": {
-      "code": "Mã {code}",
-      "points": "{points} điểm",
-      "partial": "chấm từng phần",
-      "allOrNothing": "đúng hết mới có điểm",
-      "noStatement": "chưa có đề bài",
-      "hasPdf": "có đề PDF",
-      "noPdf": "chưa có đề PDF",
-      "hasEditorial": "có lời giải",
-      "noEditorial": "chưa có lời giải"
-    },
-    "info": {
-      "more": "Thiết lập ít dùng",
-      "memory": "Bộ nhớ (MB)",
-      "memoryHint": "Tối đa 1024."
-    },
-    "statement": {
-      "files": "Ảnh, đề PDF và tài liệu kèm",
-      "editorial": "Lời giải"
-    },
-    "tests": {
-      "judging": "Cách chấm",
-      "ioTitle": "Học sinh đọc và ghi bằng",
-      "advanced": "Tùy chọn khác",
-      "total": "{tests} test · {groups} nhóm · tổng {sum} / {points} điểm",
-      "totalOff": "Tổng điểm của test khác điểm của bài."
-    },
-    "trial": {
-      "todo": "Chưa có lời giải mẫu được chấp nhận",
-      "done": "Lời giải mẫu đã được chấp nhận",
-      "open": "Chạy thử",
-      "label": "Kết quả chạy thử",
-      "idle": {
-        "label": "Lời giải mẫu",
-        "word": "Chưa chạy",
-        "note": "Kết quả từng test sẽ hiện ở đây và trong bảng test ở mục 3.",
-        "tests": "Test",
-        "squares": "Các test đang chờ lần chạy đầu",
-        "waiting": "Test {number}: chưa chạy"
-      },
-      "panel": "Lời giải mẫu",
-      "run": "Chạy lời giải này",
-      "hint": "Chạy cả lời giải sai hoặc chậm để chắc test bắt được.",
-      "blocked": {
-        "unsaved": "Lưu trước: lần chạy chấm theo bản đã lưu.",
-        "noTests": "Chưa có test đã lưu. Thêm test ở mục 3 rồi lưu."
-      },
-      "source": {
-        "page": "Lần chạy vừa rồi trên trang này",
-        "earlier": "Bài nộp gần nhất của bạn cho bài này"
-      },
-      "stale": "Test hoặc cách chấm đã đổi sau lần chạy này. Chạy lại để có kết quả mới.",
-      "full": "Xem bài nộp đầy đủ",
-      "runs": {
-        "title": "Các lần chạy thử",
-        "empty": "Chưa có lần chạy nào."
-      }
-    },
-    "other": {
-      "summary": "Chấm ở trang ngoài, Polygon, gói bài, tệp nguồn, xóa bài"
-    },
-    "save": {
-      "partial": "Chưa lưu được hết. Phần chưa lưu vẫn còn trong trang: sửa rồi bấm Lưu lần nữa.",
-      "complaint": "Đã lưu, nhưng máy chấm báo cấu hình test chưa ổn.",
-      "parts": {
-        "problem": "Thông tin và mô tả gốc",
-        "translationVi": "Bản dịch tiếng Việt",
-        "translationEn": "Bản dịch tiếng Anh",
-        "editorial": "Lời giải",
-        "data": "Test và cách chấm"
-      },
-      "status": {
-        "saved": "đã lưu",
-        "savedWithNote": "đã lưu, máy chấm báo",
-        "failed": "chưa lưu được",
-        "skipped": "chưa gửi vì phần trước chưa lưu được"
-      }
-    }
   }
 }

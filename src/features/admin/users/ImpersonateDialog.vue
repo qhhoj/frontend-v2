@@ -46,7 +46,7 @@ async function confirmStart() {
     :busy="start.isPending.value"
     @confirm="confirmStart"
   >
-    <ul class="list-disc pl-5 text-sm text-muted">
+    <ul class="list-disc pl-5 text-sm text-muted-foreground">
       <li>{{ t('admin.users.impersonate.dialog.nested') }}</li>
       <li>{{ t('admin.users.impersonate.dialog.lastLogin') }}</li>
     </ul>

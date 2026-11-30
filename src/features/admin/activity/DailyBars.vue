@@ -34,12 +34,12 @@ const lastDay = computed(() => props.daily.at(-1)?.day ?? '');
         :y="HEIGHT - bar.height"
         :width="step - 2"
         :height="bar.height"
-        class="fill-accent"
+        class="fill-primary"
       >
         <title>{{ bar.label }}</title>
       </rect>
     </svg>
-    <figcaption class="flex justify-between font-mono text-caption leading-4 text-muted">
+    <figcaption class="flex justify-between font-mono text-caption leading-4 text-muted-foreground">
       <span>{{ firstDay }}</span>
       <span>{{ lastDay }}</span>
     </figcaption>

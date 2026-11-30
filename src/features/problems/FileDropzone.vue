@@ -41,7 +41,7 @@ function removeFile() {
     <p
       v-if="disabled"
       aria-disabled="true"
-      class="rounded-row border border-dashed border-line p-4 text-sm text-muted"
+      class="rounded-row border border-dashed border-border p-4 text-sm text-muted-foreground"
     >
       {{ $t('submit.file.uploadDisabled') }}
     </p>
@@ -57,8 +57,8 @@ function removeFile() {
       />
       <label
         :for="inputId"
-        class="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-row border border-dashed border-line-accent bg-accent-soft p-3 text-center text-sm text-accent-soft-text peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
-        :class="{ 'bg-surface-hover': isDraggingOver }"
+        class="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-row border border-dashed border-primary bg-primary-soft p-3 text-center text-sm text-primary-soft-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring"
+        :class="{ 'bg-accent': isDraggingOver }"
         @dragover.prevent="isDraggingOver = true"
         @dragleave.self="isDraggingOver = false"
         @drop.prevent="onDropped"
@@ -67,18 +67,18 @@ function removeFile() {
         <span class="font-semibold">{{
           $t('submit.file.choose', { extension: acceptedExtension(language) })
         }}</span>
-        <span class="text-caption leading-4 text-muted">{{
+        <span class="text-caption leading-4 text-muted-foreground">{{
           $t('submit.file.limit', { size: formatFileSize(uploadCapBytes(language)) })
         }}</span>
       </label>
     </template>
     <div
       v-if="file && !disabled"
-      class="flex items-center gap-2 rounded-row bg-surface-strong py-1 pr-1 pl-3 text-sm"
+      class="flex items-center gap-2 rounded-row bg-muted py-1 pr-1 pl-3 text-sm"
     >
-      <FileText class="size-5 shrink-0 text-muted" aria-hidden="true" />
+      <FileText class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
       <span class="min-w-0 flex-1 truncate" :title="file.name">{{ file.name }}</span>
-      <span class="shrink-0 font-mono text-caption leading-4 text-muted">{{
+      <span class="shrink-0 font-mono text-caption leading-4 text-muted-foreground">{{
         formatFileSize(file.size)
       }}</span>
       <IconButton :label="$t('submit.file.remove')" class="shrink-0" @click="removeFile">

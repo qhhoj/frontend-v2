@@ -193,7 +193,7 @@ async function confirmKick() {
     :aria-labelledby="sectionId"
     class="flex min-w-0 flex-col gap-3 focus-visible:outline-none"
   >
-    <h3 :id="sectionId" class="font-display text-base font-semibold">
+    <h3 :id="sectionId" class="text-base font-semibold">
       {{ $t('admin.organizations.members.title') }}
     </h3>
     <AdminFilterBar

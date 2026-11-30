@@ -29,27 +29,30 @@ const hasChips = computed(() => !props.isStale);
   <li
     data-testid="notification-row"
     :data-unread="item.unread"
-    class="flex items-start gap-3 border-t border-line py-2 first:border-t-0"
+    class="flex items-start gap-3 border-t border-border py-3 first:border-t-0"
   >
     <span
       aria-hidden="true"
-      class="flex size-8 shrink-0 items-center justify-center rounded-cell bg-accent-soft text-accent-soft-text"
+      class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-muted text-muted-foreground"
     >
-      <component :is="icon" class="size-4" />
+      <component :is="icon" class="size-5" />
     </span>
     <button
       type="button"
-      class="flex min-h-9 min-w-0 flex-1 flex-col gap-0.5 rounded-row px-1 touch:min-h-11 text-left hover:bg-surface-hover"
+      class="flex min-h-10 touch:min-h-11 min-w-0 flex-1 flex-col gap-1 rounded-row px-1 text-left hover:bg-accent"
       @click="emit('open', item)"
     >
       <span class="flex flex-wrap items-center gap-2">
         <span
           v-if="item.unread"
           aria-hidden="true"
-          class="inline-block size-2 shrink-0 rounded-full bg-accent"
+          class="inline-block size-2 shrink-0 rounded-full bg-primary"
         />
         <span v-if="item.unread" class="sr-only">{{ $t('notifications.unread') }}</span>
-        <span class="min-w-0 break-words text-content" :class="item.unread ? 'font-semibold' : ''">
+        <span
+          class="min-w-0 break-words text-foreground"
+          :class="item.unread ? 'font-semibold' : ''"
+        >
           {{ title }}
         </span>
         <Chip v-if="hasChips && item.count > 1">
@@ -59,20 +62,19 @@ const hasChips = computed(() => !props.isStale);
           {{ $t('notifications.important') }}
         </Chip>
       </span>
-      <span class="line-clamp-2 text-sm text-muted">{{ body }}</span>
-      <time :datetime="item.lastActivityAt" class="text-caption leading-4 text-muted">{{
+      <span class="line-clamp-2 text-sm text-muted-foreground">{{ body }}</span>
+      <time :datetime="item.lastActivityAt" class="text-caption leading-4 text-muted-foreground">{{
         when
       }}</time>
     </button>
     <IconButton
       v-if="canMarkRead && item.unread"
       tone="secondary"
-      size="sm"
       class="shrink-0"
       :label="$t('notifications.markRead', { title })"
       @click="emit('markRead', item)"
     >
-      <Check aria-hidden="true" />
+      <Check aria-hidden="true" class="size-5" />
     </IconButton>
   </li>
 </template>

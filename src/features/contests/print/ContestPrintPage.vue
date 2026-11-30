@@ -51,7 +51,7 @@ const whenText = computed(() =>
 );
 const printSheet = () => window.print();
 const CHIP =
-  'inline-flex min-h-11 items-center gap-1.5 rounded-pill border px-3.5 text-sm font-medium aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-soft-text border-line-strong text-muted hover:bg-surface-hover';
+  'inline-flex min-h-(--qh-control) items-center gap-1.5 rounded-control border px-3.5 text-sm font-medium aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground border-border-strong text-muted-foreground hover:bg-accent';
 </script>
 
 <template>
@@ -122,18 +122,18 @@ const CHIP =
             </AppButton>
           </div>
           <article
-            class="print-doc mx-auto w-full max-w-[900px] rounded-card border border-line bg-surface p-5 md:px-14 md:py-9"
+            class="print-doc mx-auto w-full max-w-[900px] rounded-card border border-border bg-card p-5 md:px-14 md:py-9"
             :class="{ 'hide-samples': !showSamples, 'one-per-page': onePerPage }"
             data-testid="print-doc"
           >
-            <header class="mb-2 border-b-2 border-line-strong pb-4 text-center">
-              <p class="text-caption leading-4 tracking-widest text-muted uppercase">
+            <header class="mb-2 border-b-2 border-border-strong pb-4 text-center">
+              <p class="text-caption leading-4 tracking-widest text-muted-foreground uppercase">
                 {{ $t('contests.print.kicker', { count: problems.length }, problems.length) }}
               </p>
               <h1 class="mt-1 page-title">
                 {{ contest.name }}
               </h1>
-              <p class="mt-1 text-meta text-muted">{{ whenText }}</p>
+              <p class="mt-1 text-meta text-muted-foreground">{{ whenText }}</p>
             </header>
             <template v-for="(problem, index) in problems" :key="problem.problemId">
               <p v-if="onePerPage && index > 0" aria-hidden="true" class="break-hint">

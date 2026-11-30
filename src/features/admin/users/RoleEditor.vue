@@ -79,7 +79,7 @@ const refusal = computed(() => {
       :text="$t('admin.users.roles.orgAdminNote')"
     />
     <PermissionChecklist v-model="permissions" :catalog="catalog" :inherited="NO_INHERITED" />
-    <p v-if="errors.permissions" class="text-sm text-negative">{{ errors.permissions }}</p>
+    <p v-if="errors.permissions" class="text-sm text-destructive">{{ errors.permissions }}</p>
     <AdminSaveBar
       variant="footer"
       :dirty-count="dirtyCount"

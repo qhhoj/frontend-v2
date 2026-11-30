@@ -8,9 +8,7 @@ defineProps<{ code: string; canEdit: boolean }>();
 
 <template>
   <EmptyState data-testid="no-statement">
-    <span class="block font-display font-semibold text-content">{{
-      $t('problem.noStatement.title')
-    }}</span>
+    <span class="block font-semibold text-foreground">{{ $t('problem.noStatement.title') }}</span>
     <span class="mt-1 block text-sm">{{ $t('problem.noStatement.body') }}</span>
     <AppButton
       v-if="canEdit"

@@ -6,7 +6,18 @@ import { eslintImportBlocks } from './scripts/wrapper-imports.mjs';
 
 export default defineConfigWithVueTs(
   {
-    ignores: ['dist/', 'coverage/', 'docs/', 'src/api/generated/', '.superpowers/'],
+    // src/components/shadcn/ is shadcn-vue's generated source: kept as the CLI writes it, so `shadcn-vue diff` stays readable.
+    ignores: [
+      'dist/',
+      'coverage/',
+      'docs/',
+      'src/api/generated/',
+      'src/components/shadcn/',
+      '.superpowers/',
+      '.batch/',
+      '.claude/',
+      '.agents/',
+    ],
   },
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommendedTypeChecked,

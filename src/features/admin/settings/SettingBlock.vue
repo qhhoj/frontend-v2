@@ -5,7 +5,7 @@ import { updateSetting } from '@/api/settings-admin.api';
 import type { Setting, SettingKey } from '@/api/types/settings-admin';
 import { CircleCheck } from 'lucide-vue-next';
 import { useLocaleStore } from '@/stores/locale.store';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import { CARD } from '../ui/controls';
 import { isSameValue } from '../ui/form/dirty-form';
@@ -151,10 +151,10 @@ defineExpose({ save, discard: discardEdits });
     :class="[CARD, 'flex min-w-0 flex-col']"
   >
     <header class="px-4 pt-4 sm:px-5">
-      <h2 :id="headingId" class="font-display text-base font-semibold">
+      <h2 :id="headingId" class="text-base font-semibold">
         {{ $t(`admin.settings.blocks.${block.id}.title`) }}
       </h2>
-      <p class="mt-0.5 max-w-prose text-sm text-muted">
+      <p class="mt-0.5 max-w-prose text-sm text-muted-foreground">
         {{ $t(`admin.settings.blocks.${block.id}.help`) }}
       </p>
     </header>
@@ -164,7 +164,7 @@ defineExpose({ save, discard: discardEdits });
         v-show="isShown(setting.key)"
         :key="setting.key"
         :data-key="setting.key"
-        class="flex items-start gap-2 border-t border-line pt-4 first:border-t-0 first:pt-0"
+        class="flex items-start gap-2 border-t border-border pt-4 first:border-t-0 first:pt-0"
       >
         <SettingField
           v-if="drafts[setting.key]"
@@ -175,9 +175,9 @@ defineExpose({ save, discard: discardEdits });
           @cleared="onCleared"
         />
         <div class="flex shrink-0 items-center gap-1">
-          <Chip v-if="!setting.isDefault" data-testid="changed-chip" tone="accent">
+          <AdminChip v-if="!setting.isDefault" data-testid="changed-chip" tone="accent">
             {{ t('admin.settings.reset.notDefault') }}
-          </Chip>
+          </AdminChip>
           <SettingInfo
             :setting-key="setting.key"
             :default-text="defaultTextOf(setting)"

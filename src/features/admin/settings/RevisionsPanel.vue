@@ -88,14 +88,10 @@ function restoreFailureText(failure: ApiError): string {
   <section ref="root" data-testid="revisions" :class="[CARD, 'flex flex-col gap-4 p-4']">
     <header class="flex flex-wrap items-start justify-between gap-2">
       <div class="flex flex-col gap-1">
-        <h2
-          ref="heading"
-          tabindex="-1"
-          class="font-display text-base font-semibold focus-visible:outline-none"
-        >
+        <h2 ref="heading" tabindex="-1" class="text-base font-semibold focus-visible:outline-none">
           {{ t('admin.settings.revisions.title', { key: settingKey }) }}
         </h2>
-        <p class="text-sm text-muted">{{ t('admin.settings.revisions.subtitle') }}</p>
+        <p class="text-sm text-muted-foreground">{{ t('admin.settings.revisions.subtitle') }}</p>
       </div>
       <button v-if="closable" type="button" :class="BUTTON.ghost" @click="emit('close')">
         {{ t('common.close') }}
@@ -106,7 +102,7 @@ function restoreFailureText(failure: ApiError): string {
       :error="revisions.error.value"
       @retry="revisions.refetch()"
     >
-      <p v-if="items.length === 0" class="text-sm text-muted">
+      <p v-if="items.length === 0" class="text-sm text-muted-foreground">
         {{ t('admin.settings.revisions.empty') }}
       </p>
       <ol v-else class="flex flex-col gap-3">
@@ -123,7 +119,7 @@ function restoreFailureText(failure: ApiError): string {
     </QueryState>
     <nav
       v-if="page > 1 || !isLastPage"
-      class="flex flex-wrap items-center justify-between gap-2 text-sm text-muted"
+      class="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground"
     >
       <span>{{ t('admin.settings.revisions.total', { total }) }}</span>
       <span class="flex gap-2">
@@ -145,7 +141,9 @@ function restoreFailureText(failure: ApiError): string {
         </button>
       </span>
     </nav>
-    <p class="text-caption leading-4 text-muted">{{ t('admin.settings.revisions.footnote') }}</p>
+    <p class="text-caption leading-4 text-muted-foreground">
+      {{ t('admin.settings.revisions.footnote') }}
+    </p>
     <ConfirmDialog
       v-model:visible="isConfirmOpen"
       :title="t('admin.settings.revisions.confirmTitle')"
@@ -155,7 +153,7 @@ function restoreFailureText(failure: ApiError): string {
       @confirm="restoreTarget && restore.run(restoreTarget)"
     >
       <template #error>
-        <p v-if="restore.failure.value" role="alert" class="text-sm text-negative">
+        <p v-if="restore.failure.value" role="alert" class="text-sm text-destructive">
           {{ restoreFailureText(restore.failure.value) }}
         </p>
       </template>

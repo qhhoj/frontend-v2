@@ -163,10 +163,10 @@ const number = (value: number) => formatNumber(value, locale.locale);
         <RouterLink
           :to="linkTo(row.slug)"
           class="flex min-w-0 flex-col py-1"
-          :class="row.slug === selected ? 'text-accent-text' : 'hover:text-accent-text'"
+          :class="row.slug === selected ? 'text-primary-text' : 'hover:text-primary-text'"
         >
           <span class="font-semibold"><HighlightedText :text="row.name" :query="search" /></span>
-          <span class="font-mono text-caption leading-4 text-muted"
+          <span class="font-mono text-caption leading-4 text-muted-foreground"
             ><HighlightedText :text="`${row.slug} · ${row.shortName}`" :query="search"
           /></span>
         </RouterLink>

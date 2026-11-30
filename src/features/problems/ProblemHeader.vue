@@ -1,50 +1,45 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { useI18n } from 'vue-i18n';
 import PageHeader from '@/components/ui/PageHeader.vue';
-import type { PageCrumb } from '@/components/ui/PageHeader.vue';
-import type { ContestDetail } from '@/api/types/contests';
+import AdminEditLink from '@/features/admin/edit-link/AdminEditLink.vue';
+import { problemEditTarget } from '@/features/admin/edit-link/admin-edit-targets';
+import type { ProblemSection } from '@/features/admin/edit-link/admin-edit-targets';
 import type { ProblemDetail } from '@/api/types/problems';
-import { useContestProblem } from './use-contest-problem';
+import Chip from '@/components/ui/Chip.vue';
+import { useSessionStore } from '@/stores/session.store';
+import { problemTypeLabel } from './problem-type-label';
 
 /**
- * The top of the problem page, on the page background: the eyebrow (inside the viewer's contest the contest's name and the
- * problem's label, "SQRT Cup 2025 / Bài B"; else the section, which `PageHeader` writes itself), the title, and the tabs in
- * the default slot. No facts: limits, points and the viewer's status are in the side panel (`ProblemLimits`). The `actions`
- * slot is for a tab without the panel. Keep `ProblemHeaderSkeleton.vue` in step.
+ * The top of the statement card: code, group chip, title and edit link, the `strip` slot (the phone's limit strip), a
+ * hairline, then the tabs in the default slot.
+ * Keep `ProblemHeaderSkeleton.vue` in step.
  */
-const props = defineProps<{ problem: ProblemDetail; contest?: ContestDetail | null }>();
-const { t } = useI18n();
-const { contestProblem } = useContestProblem(
-  () => props.problem,
-  () => props.contest,
-);
-const crumbs = computed<PageCrumb[]>(() => {
-  const contest = props.contest;
-  if (!contest || !contestProblem.value) return [];
-  return [
-    { label: contest.name, to: { name: 'contest', params: { key: contest.key } } },
-    { label: t('problem.contestLabel', { label: contestProblem.value.label }) },
-  ];
-});
+/** `section`: the tab being read; the edit link opens its editor tab. */
+const props = defineProps<{ problem: ProblemDetail; section?: ProblemSection }>();
+const session = useSessionStore();
 </script>
 
 <template>
-  <div data-testid="problem-header" class="contents">
-    <PageHeader :title="problem.name" :crumbs="crumbs">
-      <!-- A phone has no crumb trail: the contest and the label stay over the title there. -->
-      <template v-if="contest && contestProblem" #above>
-        <p class="text-small text-muted md:hidden">
-          <RouterLink
-            :to="{ name: 'contest', params: { key: contest.key } }"
-            class="hover:text-content hover:underline"
-            >{{ contest.name }}</RouterLink
-          >
-          / {{ $t('problem.contestLabel', { label: contestProblem.label }) }}
+  <div data-testid="problem-header">
+    <PageHeader :title="problem.name">
+      <template #above>
+        <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm">
+          <span class="font-mono text-muted-foreground [overflow-wrap:anywhere]">{{
+            problem.code
+          }}</span>
+          <Chip v-if="problem.group" data-testid="problem-group-chip" tone="accent">{{
+            problemTypeLabel(problem.group)
+          }}</Chip>
+          <Chip v-if="problem.externalJudge" data-testid="external-judge-badge">{{
+            $t('problem.externalJudge', { oj: problem.externalJudge.oj })
+          }}</Chip>
         </p>
       </template>
-      <template v-if="$slots.actions" #actions><slot name="actions" /></template>
-      <template v-if="$slots.default" #tabs><slot /></template>
+      <template #actions>
+        <AdminEditLink :to="problemEditTarget(session.user, props.problem, props.section)" />
+      </template>
     </PageHeader>
+    <slot name="strip" />
+    <hr class="-mx-6 mt-4 border-border sm:-mx-8" />
+    <div v-if="$slots.default" class="mt-4"><slot /></div>
   </div>
 </template>

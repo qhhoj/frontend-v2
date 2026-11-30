@@ -2,6 +2,8 @@ import { computed } from 'vue';
 import type { Ref } from 'vue';
 import type { ContestForm } from '../contest-form';
 
+export const textOf = (event: Event): string => (event.target as HTMLInputElement).value;
+
 export type ContestTimeField =
   'startTime' | 'endTime' | 'registrationStart' | 'registrationEnd' | 'lockedAfter';
 

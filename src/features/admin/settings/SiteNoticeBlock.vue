@@ -5,7 +5,7 @@ import { deleteConfig, putConfig } from '@/api/site-admin.api';
 import Notice from '@/components/ui/Notice.vue';
 import { SITE_NOTICE_KEY } from '@/features/site-notice/site-notice';
 import AdminField from '../ui/AdminField.vue';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 import { failureTextOf } from '../ui/admin-errors';
 import { CARD, INPUT, buttonClass } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
@@ -71,10 +71,12 @@ defineExpose({ save, discard });
     :class="[CARD, 'flex min-w-0 flex-col gap-4 p-4 sm:p-5']"
   >
     <header>
-      <h2 :id="headingId" class="font-display text-base font-semibold">
+      <h2 :id="headingId" class="text-base font-semibold">
         {{ $t('admin.site.notice.title') }}
       </h2>
-      <p class="mt-0.5 max-w-prose text-sm text-muted">{{ $t('admin.site.notice.lead') }}</p>
+      <p class="mt-0.5 max-w-prose text-sm text-muted-foreground">
+        {{ $t('admin.site.notice.lead') }}
+      </p>
     </header>
     <div class="flex items-start gap-2" :data-key="SITE_NOTICE_KEY">
       <AdminField
@@ -93,7 +95,7 @@ defineExpose({ save, discard });
         />
       </AdminField>
       <div class="flex shrink-0 items-center gap-1">
-        <Chip v-if="stored" tone="accent">{{ $t('admin.site.notice.live') }}</Chip>
+        <AdminChip v-if="stored" tone="accent">{{ $t('admin.site.notice.live') }}</AdminChip>
         <SettingInfo
           :setting-key="SITE_NOTICE_KEY"
           :default-text="null"
@@ -103,7 +105,7 @@ defineExpose({ save, discard });
       </div>
     </div>
     <div v-if="trimmed" class="flex flex-col gap-1.5">
-      <span class="text-caption leading-4 font-semibold text-muted">{{
+      <span class="text-caption leading-4 font-semibold text-muted-foreground">{{
         $t('admin.site.notice.preview')
       }}</span>
       <Notice tone="info">
@@ -119,7 +121,7 @@ defineExpose({ save, discard });
       >
         {{ $t('admin.site.notice.takeDown') }}
       </button>
-      <p v-else-if="stored" class="m-0 text-meta text-muted">
+      <p v-else-if="stored" class="m-0 text-meta text-muted-foreground">
         {{ $t('admin.site.notice.takeDownHint') }}
       </p>
     </div>

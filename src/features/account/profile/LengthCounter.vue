@@ -11,8 +11,8 @@ const over = computed(() => props.used > props.max);
 
 <template>
   <span
-    class="font-mono text-caption leading-4 tabular-nums"
-    :class="over ? 'font-semibold text-negative' : 'text-muted'"
+    class="text-caption leading-4 tabular-nums"
+    :class="over ? 'font-semibold text-destructive' : 'text-muted-foreground'"
   >
     {{ formatNumber(used, locale.locale) }} / {{ formatNumber(max, locale.locale) }}
   </span>

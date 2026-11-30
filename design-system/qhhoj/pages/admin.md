@@ -180,7 +180,7 @@ Colour and opacity transitions use `--qh-duration-fast` (150 ms). Drawers and sh
 | 34 hand-made tables, ~28 pagers | **Replace** per screen PR with `ui/table/AdminDataTable.vue` + `components/NumberedPager.vue` + `components/ScrollRegion.vue` |
 | `users/UserLookupCard.vue`, problem/contest "Mã bài → Mở" cards | **Remove**, folded into `AdminFilterBar` search |
 | New | `ui/table/{AdminDataTable,AdminBulkBar,AdminRowMenu,AdminFilterBar}.vue`, `ui/form/{AdminFormSection,AdminSaveBar,AdminDateTimeField,use-dirty-guard}`, `ui/feedback/{AdminToast,AdminNotice}.vue`, `ui/AdminDrawer.vue`, `ui/AdminChip.vue`, `ui/admin-density.css` |
-| Reuse, do not rebuild | `components/{QueryState,StatePanel,EmptyState,SkeletonBlock,ConfirmDialog,NumberedPager,ScrollRegion,ToolbarSearch,CopyButton}.vue` |
+| Reuse, do not rebuild | `components/{QueryState,StatePanel,EmptyState,SkeletonBlock,ConfirmDialog,NumberedPager,ScrollRegion,ToolbarSearch,ToolbarSelect,CopyButton}.vue` |
 
 ## Per-screen redesign notes
 
@@ -203,7 +203,7 @@ Colour and opacity transitions use `--qh-duration-fast` (150 ms). Drawers and sh
   - Remove the 3 Bits, the lookup card and the footnote.
 - **Submissions**:
   - Filter bar: search for problem/user. A "Trạng thái" popover holds two check-chip groups (QU…PD, AC…RJ) with presets (Mọi IE, Mọi CE, Chưa AC). Language goes in the popover.
-  - Table: ID mono, Người nộp, Bài, Kết quả (VerdictChip), Điểm, Thời gian, Bộ nhớ, Ngôn ngữ, Lúc nộp.
+  - Table: ID mono, Người nộp, Bài, Kết quả (VerdictBadge), Điểm, Thời gian, Bộ nhớ, Ngôn ngữ, Lúc nộp.
   - Bulk: Chấm lại, Tính lại điểm, Từ chối.
   - The "Chấm lại theo bộ lọc nâng cao" link becomes a header secondary action.
 - **Rejudge**: a single form card with the filter summary on the right as a sticky "Sẽ áp dụng cho ~N bài nộp" panel. "Chấm lại các bài nộp này" is primary with a confirm, not a red outline. Recent runs become a table under it.

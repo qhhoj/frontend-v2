@@ -63,21 +63,21 @@ const recalculation = useOrganizationWrite<string, void>({
       <div
         v-for="stat in stats"
         :key="stat.key"
-        class="rounded-cell border border-line bg-surface-solid px-3 py-2"
+        class="rounded-cell border border-border bg-card px-3 py-2"
       >
-        <dt class="text-caption leading-4 text-muted">
+        <dt class="text-caption leading-4 text-muted-foreground">
           {{ $t(`admin.organizations.context.${stat.key}`) }}
         </dt>
         <dd
           class="m-0 text-base font-semibold whitespace-nowrap tabular-nums"
-          :class="[stat.isAlert && 'text-negative', !stat.datetime && 'font-mono']"
+          :class="[stat.isAlert && 'text-destructive', !stat.datetime && 'font-mono']"
         >
           <time v-if="stat.datetime" :datetime="stat.datetime">{{ stat.text }}</time>
           <template v-else>{{ stat.text }}</template>
         </dd>
       </div>
     </dl>
-    <p v-if="organization.isUnlisted" class="m-0 text-sm text-muted">
+    <p v-if="organization.isUnlisted" class="m-0 text-sm text-muted-foreground">
       {{ $t('admin.organizations.context.unlistedNote') }}
     </p>
     <div class="flex flex-wrap items-center gap-x-1 gap-y-1">

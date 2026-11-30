@@ -43,11 +43,13 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
     >
       <template v-if="post.organization || post.sticky" #above>
         <div class="flex flex-wrap items-center gap-2">
-          <Chip
+          <RouterLink
             v-if="post.organization"
             :to="{ name: 'organization', params: { slug: post.organization.slug } }"
-            >{{ post.organization.shortName }}</Chip
+            class="rounded-pill hover:underline"
           >
+            <Chip>{{ post.organization.shortName }}</Chip>
+          </RouterLink>
           <Chip v-if="post.sticky" tone="accent">{{ $t('blogPost.pinned') }}</Chip>
         </div>
       </template>
@@ -67,13 +69,10 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
         ><PostActions :post="post"
       /></template>
     </PageHeader>
-    <UserContent
-      class="post-body text-base leading-7 [&_pre]:text-sm [&_pre]:leading-6"
-      :html="post.contentHtml"
-    />
+    <UserContent class="post-body" :html="post.contentHtml" />
     <footer
       data-testid="post-actions"
-      class="flex flex-wrap items-center gap-4 border-t border-line pt-4"
+      class="flex flex-wrap items-center gap-4 border-t border-border pt-4"
     >
       <VoteControl
         orientation="row"
@@ -84,13 +83,13 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
         :send="send"
         @voted="refreshPosts"
       />
-      <span v-if="!canVote" class="text-meta text-muted">
+      <span v-if="!canVote" class="text-meta text-muted-foreground">
         {{ $t(voteDisabledKey(session.user !== null)) }}
       </span>
       <RouterLink
         v-if="post.commentCount > 0"
         :to="{ name: 'post', params: { id: post.id }, hash: '#comments' }"
-        class="font-semibold text-accent-text hover:underline touch:-my-3.5 touch:py-3.5"
+        class="font-semibold text-primary-text hover:underline touch:-my-3.5 touch:py-3.5"
       >
         {{ $t('blogPost.comments', { count: post.commentCount }) }}
       </RouterLink>

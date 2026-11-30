@@ -10,6 +10,7 @@ const emit = defineEmits<{ 'edit-tags': []; 'toggle-archive': [] }>();
 <template>
   <AppButton
     size="sm"
+    class="whitespace-nowrap"
     :aria-label="$t('orgProblems.editTagsLabel', { code: row.code })"
     @click="emit('edit-tags')"
   >
@@ -17,7 +18,8 @@ const emit = defineEmits<{ 'edit-tags': []; 'toggle-archive': [] }>();
   </AppButton>
   <AppButton
     size="sm"
-    :loading="isBusy"
+    class="whitespace-nowrap"
+    :disabled="isBusy"
     :aria-label="
       $t(row.isArchived ? 'orgProblems.unarchiveRowLabel' : 'orgProblems.archiveRowLabel', {
         code: row.code,

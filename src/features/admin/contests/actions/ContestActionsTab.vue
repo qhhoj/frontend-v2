@@ -18,6 +18,9 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 import { contestActionsKey } from '../contest-ops.queries';
 import ContestActionCard from './ContestActionCard.vue';
+import ContestCloneCard from './ContestCloneCard.vue';
+import ContestDataCard from './ContestDataCard.vue';
+import ContestDeleteCard from './ContestDeleteCard.vue';
 import ContestFreezeLockCard from './ContestFreezeLockCard.vue';
 import ContestProblemOpsCard from './ContestProblemOpsCard.vue';
 import ContestPublishCard from './ContestPublishCard.vue';
@@ -32,7 +35,8 @@ const SKELETON_HEIGHTS = [
   'h-[198px] lg:h-[178px]',
 ];
 /** A group heading: the cards are the sections' content, so the heading stays small. */
-const GROUP = 'm-0 text-caption leading-4 font-semibold tracking-wide text-muted uppercase';
+const GROUP =
+  'm-0 text-caption leading-4 font-semibold tracking-wide text-muted-foreground uppercase';
 const queryClient = useQueryClient();
 const viewer = useViewerId();
 const locale = useLocaleStore();
@@ -136,7 +140,7 @@ const runReplayRebuild = () => runAction(rebuildReplay);
             :run="runRescore"
           >
             <template #confirm-body>
-              <p class="text-muted">{{ rescoreBody }}</p>
+              <p class="text-muted-foreground">{{ rescoreBody }}</p>
             </template>
           </ContestActionCard>
           <ContestActionCard
@@ -151,8 +155,10 @@ const runReplayRebuild = () => runAction(rebuildReplay);
             :run="runJudgeFinal"
           >
             <template #confirm-body>
-              <p class="text-muted">{{ $t('admin.contests.actions.judgeFinal.confirmBody') }}</p>
-              <p v-if="isJudgingEarly" class="font-semibold text-negative">
+              <p class="text-muted-foreground">
+                {{ $t('admin.contests.actions.judgeFinal.confirmBody') }}
+              </p>
+              <p v-if="isJudgingEarly" class="font-semibold text-destructive">
                 {{ $t('admin.contests.actions.judgeFinal.earlyWarning') }}
               </p>
             </template>
@@ -170,7 +176,9 @@ const runReplayRebuild = () => runAction(rebuildReplay);
             :run="runRate"
           >
             <template #confirm-body>
-              <p class="text-muted">{{ $t('admin.contests.actions.rate.confirmBody') }}</p>
+              <p class="text-muted-foreground">
+                {{ $t('admin.contests.actions.rate.confirmBody') }}
+              </p>
             </template>
           </ContestActionCard>
           <ContestActionCard
@@ -185,7 +193,7 @@ const runReplayRebuild = () => runAction(rebuildReplay);
             :run="runReplayRebuild"
           >
             <template #confirm-body>
-              <p class="text-muted">{{ $t('admin.replay.rebuild.confirmBody') }}</p>
+              <p class="text-muted-foreground">{{ $t('admin.replay.rebuild.confirmBody') }}</p>
             </template>
           </ContestActionCard>
         </div>
@@ -209,6 +217,21 @@ const runReplayRebuild = () => runAction(rebuildReplay);
         <ContestFreezeLockCard :contest="contest" />
         <ContestPublishCard :contest="contest" :actions="actions" />
       </div>
+    </section>
+    <section class="flex flex-col gap-3" aria-labelledby="contest-actions-copy">
+      <h2 id="contest-actions-copy" :class="GROUP">
+        {{ $t('admin.contests.actions.groups.copy') }}
+      </h2>
+      <div class="grid items-start gap-4 xl:grid-cols-2">
+        <ContestDataCard :contest-key="contest.key" :is-ended="hasEnded" />
+        <ContestCloneCard :contest="contest" />
+      </div>
+    </section>
+    <section class="flex flex-col gap-3" aria-labelledby="contest-actions-danger">
+      <h2 id="contest-actions-danger" :class="GROUP">
+        {{ $t('admin.contests.actions.groups.danger') }}
+      </h2>
+      <ContestDeleteCard :contest="contest" />
     </section>
   </div>
 </template>

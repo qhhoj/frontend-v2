@@ -8,8 +8,7 @@ import { formatClock } from '@/lib/format-date';
 import type { ParticipationKind } from './bar/current-contest';
 
 /**
- * The header's line while the viewer takes part: who they are here and since when, then leaving as a secondary button
- * (the plate says the phase; leaving is never the page's primary).
+ * The hero's line while the viewer takes part: who they are here and since when, then leaving as a text link.
  * The note that used to stand under a red button is in the confirm dialog, worded per participation (live, virtual,
  * spectating). A virtual run also points at its board ("Gồm thi ảo").
  */
@@ -32,12 +31,14 @@ watch(
     if (was && !isNow) isConfirmOpen.value = false;
   },
 );
+const LINK =
+  'inline-flex min-h-8 items-center font-semibold text-primary-text underline underline-offset-2 hover:no-underline touch:min-h-11';
 </script>
 
 <template>
   <div class="flex flex-col gap-3">
     <template v-if="kind === 'virtual'">
-      <p class="text-sm text-muted">{{ $t('contests.virtualRun.note') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('contests.virtualRun.note') }}</p>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <AppButton
           :to="{ name: 'contest-ranking', params: { key: contest.key }, query: { virtual: '1' } }"
@@ -45,21 +46,23 @@ watch(
           <template #icon><Trophy class="size-4" aria-hidden="true" /></template>
           {{ $t('contests.tabs.ranking') }}
         </AppButton>
-        <AppButton tone="secondary" @click="isConfirmOpen = true">
+        <button type="button" :class="LINK" @click="isConfirmOpen = true">
           {{ $t(`${keys}.link`) }}
-        </AppButton>
+        </button>
       </div>
     </template>
-    <p v-else class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-      <span class="text-muted">
-        {{ $t(kind === 'spectate' ? 'contests.actions.spectating' : 'contests.actions.inContest') }}
-        <template v-if="since && kind === 'live'">
-          {{ $t('contests.actions.since', { time: formatClock(since) }) }}
-        </template>
+    <p v-else class="flex flex-wrap items-center gap-x-1.5 text-sm">
+      <span aria-hidden="true" class="size-2 rounded-full bg-verdict-ac" />
+      <strong>{{
+        $t(kind === 'spectate' ? 'contests.actions.spectating' : 'contests.actions.inContest')
+      }}</strong>
+      <span v-if="since && kind === 'live'" class="text-muted-foreground">
+        {{ $t('contests.actions.since', { time: formatClock(since) }) }}
       </span>
-      <AppButton tone="secondary" @click="isConfirmOpen = true">
+      <span aria-hidden="true" class="text-muted-foreground">·</span>
+      <button type="button" :class="LINK" @click="isConfirmOpen = true">
         {{ $t(`${keys}.link`) }}
-      </AppButton>
+      </button>
     </p>
     <ConfirmDialog
       v-model:visible="isConfirmOpen"

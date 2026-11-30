@@ -9,3 +9,10 @@ docs/superpowers/
 
 # per-checkout TypeScript build info (worktrees share node_modules)
 .tsbuild/
+
+# Third-party agent skills: restored from skills-lock.json (npx skills experimental_install -a claude-code -y), never committed.
+# transitions.dev's licence forbids republishing its collection; this repo is public.
+.agents/
+.claude/skills/transitions-dev/
+.claude/skills/transitions-polish/
+.claude/skills/shadcn-vue/

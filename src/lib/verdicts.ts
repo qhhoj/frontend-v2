@@ -1,4 +1,4 @@
-import { FINISHED_STATUSES, IN_PROGRESS_STATUSES } from '@/api/types/submissions';
+import { FINISHED_STATUSES } from '@/api/types/submissions';
 import type { CaseStatus, SubmissionResult, SubmissionStatus } from '@/api/types/submissions';
 
 export type VerdictTone = 'ac' | 'pc' | 'wa' | 'tle' | 'rte' | 'ce' | 'pending';
@@ -33,45 +33,15 @@ export const VERDICT_TONES: Record<VerdictCode, VerdictTone> = {
   D: 'pending',
   PD: 'pending',
 };
-/** Tone classes of `VerdictChip`: tokens only (lint:tokens). */
+/** Tone classes shared by VerdictBadge and VerdictLabel: tokens only (lint:tokens). */
 export const VERDICT_TONE_CLASSES: Record<VerdictTone, string> = {
   ac: 'bg-verdict-ac-bg text-verdict-ac',
-  pc: 'bg-verdict-part-bg text-verdict-partial',
+  pc: 'bg-partial-bg-2 text-verdict-partial',
   wa: 'bg-verdict-wa-bg text-verdict-wa',
   tle: 'bg-verdict-tle-bg text-verdict-tle',
   rte: 'bg-verdict-rte-bg text-verdict-rte',
   ce: 'bg-verdict-ce-bg text-verdict-ce',
   pending: 'bg-verdict-pending-bg text-verdict-pending',
-};
-/** The text colour alone: the verdict code beside its lamp, a score, a verdict word on the plate (kit `Lamp`, `VerdictChip`, `ReadoutCell`). */
-export const VERDICT_TEXT_CLASSES: Record<VerdictTone, string> = {
-  ac: 'text-verdict-ac',
-  pc: 'text-verdict-partial',
-  wa: 'text-verdict-wa',
-  tle: 'text-verdict-tle',
-  rte: 'text-verdict-rte',
-  ce: 'text-verdict-ce',
-  pending: 'text-verdict-pending',
-};
-/** The lamp's colour (kit `Lamp`): the verdict's solid, a little brighter than its text. */
-export const VERDICT_LAMP_CLASSES: Record<VerdictTone, string> = {
-  ac: 'text-verdict-ac-solid',
-  pc: 'text-verdict-part-solid',
-  wa: 'text-verdict-wa-solid',
-  tle: 'text-verdict-tle-solid',
-  rte: 'text-verdict-rte-solid',
-  ce: 'text-verdict-ce-solid',
-  pending: 'text-verdict-pending-solid',
-};
-/** A solid mark in the verdict's colour with its label colour (kit `TestSquares`). */
-export const VERDICT_MARK_CLASSES: Record<VerdictTone, string> = {
-  ac: 'bg-verdict-ac-solid text-verdict-ac-on',
-  pc: 'bg-verdict-part-solid text-verdict-part-on',
-  wa: 'bg-verdict-wa-solid text-verdict-wa-on',
-  tle: 'bg-verdict-tle-solid text-verdict-tle-on',
-  rte: 'bg-verdict-rte-solid text-verdict-rte-on',
-  ce: 'bg-verdict-ce-solid text-verdict-ce-on',
-  pending: 'bg-verdict-pending-solid text-verdict-pending-on',
 };
 /** Custom properties of the verdict tones (tokens), for drawings that need a colour value (rings, strips). */
 export const VERDICT_TONE_VARS: Record<VerdictTone, string> = {
@@ -83,19 +53,22 @@ export const VERDICT_TONE_VARS: Record<VerdictTone, string> = {
   ce: '--qh-verdict-ce',
   pending: '--qh-verdict-pending',
 };
-/** The solid verdict block of a submission row (each lane's label colour on its fill); pending keeps the soft tint. System outcomes (IE, AB) are the `sys` block. */
+/** The solid verdict block of a submission row (white text on a saturated fill); pending keeps the soft tint. System outcomes (IE, AB) are the dark `sys` block. */
 export type BlockTone = VerdictTone | 'sys';
+const SYSTEM_CODES: readonly VerdictCode[] = ['IE', 'AB'];
 export const BLOCK_TONE_CLASSES: Record<BlockTone, string> = {
-  ac: 'bg-verdict-ac-solid text-verdict-ac-on',
+  ac: 'bg-verdict-ac-solid text-on-verdict-solid',
   /** The partial ink is dark on light themes and pale on dark ones, so the text takes the card colour to stay readable on both. */
-  pc: 'bg-verdict-partial text-surface-solid',
-  wa: 'bg-verdict-wa-solid text-verdict-wa-on',
-  tle: 'bg-verdict-tle-solid text-verdict-tle-on',
-  rte: 'bg-verdict-rte-solid text-verdict-rte-on',
-  ce: 'bg-verdict-ce-solid text-verdict-ce-on',
-  sys: 'bg-verdict-sys-solid text-verdict-sys-on',
+  pc: 'bg-verdict-partial text-card',
+  wa: 'bg-verdict-wa-solid text-on-verdict-solid',
+  tle: 'bg-verdict-tle-solid text-on-verdict-solid',
+  rte: 'bg-verdict-rte-solid text-on-verdict-solid',
+  ce: 'bg-verdict-ce-solid text-on-verdict-solid',
+  sys: 'bg-verdict-sys-solid text-on-verdict-solid',
   pending: VERDICT_TONE_CLASSES.pending,
 };
+export const blockToneOf = ({ code, tone }: Verdict): BlockTone =>
+  SYSTEM_CODES.includes(code) ? 'sys' : tone;
 export const VERDICT_CODES = Object.keys(VERDICT_TONES) as VerdictCode[];
 
 export const verdictOfCode = (code: VerdictCode): Verdict => ({
@@ -145,18 +118,6 @@ export function submissionVerdictOf(row: {
     ? verdictOfCode(PARTIAL_CODE)
     : verdict;
 }
-
-/**
- * The verdict of a submission followed over its stream: the stream's status leads only while the grading goes on; a
- * final status shows the stored row, which carries the result (PC when partial).
- */
-export const followedVerdictOf = (
-  streamStatus: SubmissionStatus | null,
-  row: Parameters<typeof submissionVerdictOf>[0],
-): Verdict =>
-  streamStatus !== null && IN_PROGRESS_STATUSES.includes(streamStatus)
-    ? verdictOf({ status: streamStatus, result: null })
-    : submissionVerdictOf(row);
 
 /** The verdict of one test (or subtask summary): its status, with a partial AC shown as PC. */
 export function caseVerdictOf(testCase: {

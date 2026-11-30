@@ -14,8 +14,7 @@ defineEmits<{ toggle: [] }>();
 <template>
   <AppButton
     data-testid="advanced-filters"
-    size="sm"
-    class="shrink-0"
+    class="shrink-0 max-sm:px-3.5"
     :aria-expanded="open"
     :aria-controls="panelId"
     @click="$emit('toggle')"

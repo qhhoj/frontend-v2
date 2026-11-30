@@ -19,11 +19,11 @@ const KIND = { pending: 'queued', ok: 'done', error: 'refused', unavailable: 'qu
   <div v-if="shown" class="flex flex-col gap-2" :data-testid="`compile-${shown.status}`">
     <AdminStatus :kind="KIND[shown.status]" :text="t(`${key}.${shown.status}`)" />
     <details v-if="shown.log" :open="shown.status === 'error'">
-      <summary class="cursor-pointer text-sm text-muted">
+      <summary class="cursor-pointer text-sm text-muted-foreground">
         {{ t(`${key}.${shown.status === 'error' ? 'log' : 'reason'}`) }}
       </summary>
       <pre
-        class="mt-2 max-h-64 overflow-auto rounded-cell border border-line bg-surface-strong p-3 font-mono text-caption leading-4 whitespace-pre-wrap"
+        class="mt-2 max-h-64 overflow-auto rounded-cell border border-border bg-muted p-3 font-mono text-caption leading-4 whitespace-pre-wrap"
         >{{ shown.log }}</pre>
     </details>
   </div>

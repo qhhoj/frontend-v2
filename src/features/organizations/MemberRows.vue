@@ -30,7 +30,7 @@ const formattedValue = (member: OrganizationMember, column: MemberColumn) =>
       />
     </colgroup>
     <thead>
-      <tr class="text-left text-muted">
+      <tr class="text-left text-muted-foreground">
         <th scope="col" class="py-2 pr-3 text-right font-semibold">
           <RankColumnHeader :label="$t('orgs.columns.rank')" />
         </th>
@@ -47,8 +47,8 @@ const formattedValue = (member: OrganizationMember, column: MemberColumn) =>
       </tr>
     </thead>
     <tbody>
-      <tr v-for="member in members" :key="member.id" class="border-t border-line">
-        <td class="py-2 pr-3 text-right font-mono">{{ member.rank }}</td>
+      <tr v-for="member in members" :key="member.id" class="border-t border-border">
+        <td class="py-2 pr-3 text-right font-mono tabular-nums">{{ member.rank }}</td>
         <td class="py-2">
           <div class="flex min-w-0 items-center gap-2">
             <UserAvatar :username="member.username" :size="24" class="shrink-0" />
@@ -61,7 +61,7 @@ const formattedValue = (member: OrganizationMember, column: MemberColumn) =>
               />
               <span
                 v-if="member.displayName !== member.username"
-                class="truncate text-sm text-muted"
+                class="truncate text-sm text-muted-foreground"
               >
                 {{ member.displayName }}
               </span>
@@ -71,7 +71,7 @@ const formattedValue = (member: OrganizationMember, column: MemberColumn) =>
         <td
           v-for="(column, index) in columns"
           :key="column"
-          class="py-2 pl-3 text-right font-mono"
+          class="py-2 pl-3 text-right font-mono tabular-nums"
           :class="narrowClass(index)"
         >
           {{ formattedValue(member, column) }}

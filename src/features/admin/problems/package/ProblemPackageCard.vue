@@ -34,7 +34,7 @@ const isBusy = computed(() => phase.value === 'requesting' || phase.value === 'b
         <a
           :href="downloadUrl"
           :download="`${code}.zip`"
-          class="inline-flex min-h-8 items-center font-semibold text-accent-text underline"
+          class="inline-flex min-h-8 items-center font-semibold text-primary-text underline"
           >{{ $t('admin.package.download', { code }) }}</a
         >
       </AdminStatus>

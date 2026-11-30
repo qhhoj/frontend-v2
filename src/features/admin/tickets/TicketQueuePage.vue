@@ -51,8 +51,8 @@ const resultText = computed(() => {
       </template>
     </AdminPageHeader>
     <TicketAlertsStrip />
-    <p v-if="isLive" class="m-0 flex items-center gap-2 text-meta text-muted">
-      <span aria-hidden="true" class="inline-block size-2 rounded-full bg-accent"></span>
+    <p v-if="isLive" class="m-0 flex items-center gap-2 text-meta text-muted-foreground">
+      <span aria-hidden="true" class="inline-block size-2 rounded-full bg-primary"></span>
       {{ $t('admin.tickets.live') }}
     </p>
     <p class="sr-only" aria-live="polite" data-testid="queue-live">{{ announcement }}</p>

@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import BitMascot from '@/components/BitMascot.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
+import Switch from '@/components/ui/Switch.vue';
 import SettingsLayout from '@/features/account/settings/SettingsLayout.vue';
 import { PLACEMENT_LOOKS } from '@/mascot/bit-sprite';
 import { useSessionStore } from '@/stores/session.store';
@@ -11,24 +12,22 @@ import BitRoamCard from '@/features/bit-roam/BitRoamCard.vue';
 import BuildInfo from '@/features/shell/BuildInfo.vue';
 import AccentChoice from './AccentChoice.vue';
 import AppearancePreview from './AppearancePreview.vue';
-import BackgroundChoice from './BackgroundChoice.vue';
-import ContrastChoice from './ContrastChoice.vue';
 import LowPowerChoice from './LowPowerChoice.vue';
-import PaletteChoice from './PaletteChoice.vue';
 import ModeChoice from './ModeChoice.vue';
 import { useAppearanceChoice } from './use-appearance-choice';
 
 const appearance = useAppearanceStore();
 const session = useSessionStore();
-const { reset } = useAppearanceChoice();
-
+const { update, turnOff, reset } = useAppearanceChoice();
+const isOn = computed(() => appearance.look !== null);
 const saveNoteKey = computed(() =>
-  appearance.look === null
+  !isOn.value
     ? 'appearance.showingSite'
     : session.status === 'authenticated'
       ? 'appearance.savedAccount'
       : 'appearance.savedBrowser',
 );
+const toggle = () => (isOn.value ? turnOff() : update({}));
 </script>
 
 <template>
@@ -44,10 +43,19 @@ const saveNoteKey = computed(() =>
     </div>
     <div class="flex flex-wrap items-start gap-5">
       <Card class="flex min-w-0 flex-[1_1_420px] flex-col gap-6 p-6">
-        <div>
-          <p class="font-semibold">{{ $t('appearance.paletteTitle') }}</p>
-          <p class="mt-1 text-meta text-muted">{{ $t('appearance.paletteHelp') }}</p>
-          <div class="mt-3"><PaletteChoice /></div>
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p id="own-look-label" class="font-semibold">{{ $t('appearance.customLook') }}</p>
+            <p class="mt-1 text-meta text-muted-foreground">
+              {{ $t('appearance.customLookHelp') }}
+            </p>
+          </div>
+          <Switch
+            :model-value="isOn"
+            size="lg"
+            labelledby="own-look-label"
+            @update:model-value="toggle"
+          />
         </div>
 
         <div>
@@ -56,21 +64,9 @@ const saveNoteKey = computed(() =>
         </div>
 
         <div>
-          <p class="font-semibold">{{ $t('appearance.contrast') }}</p>
-          <p class="mt-1 text-meta text-muted">{{ $t('appearance.contrastHelp') }}</p>
-          <div class="mt-2.5"><ContrastChoice /></div>
-        </div>
-
-        <div>
           <p class="font-semibold">{{ $t('appearance.accentTitle') }}</p>
-          <p class="mt-1 text-meta text-muted">{{ $t('appearance.accentHelp') }}</p>
-          <div class="mt-3"><AccentChoice /></div>
-        </div>
-
-        <div>
-          <p class="font-semibold">{{ $t('appearance.backgroundTitle') }}</p>
-          <p class="mt-1 text-meta text-muted">{{ $t('appearance.backgroundHelp') }}</p>
-          <div class="mt-3"><BackgroundChoice /></div>
+          <p class="mt-1 text-meta text-muted-foreground">{{ $t('appearance.accentHelp') }}</p>
+          <div class="mt-3"><AccentChoice :disabled="!isOn" /></div>
         </div>
 
         <div>
@@ -83,7 +79,7 @@ const saveNoteKey = computed(() =>
           {{ $t('appearance.preview') }}
         </h2>
         <AppearancePreview />
-        <p role="status" class="text-meta text-muted">{{ $t(saveNoteKey) }}</p>
+        <p role="status" class="text-meta text-muted-foreground">{{ $t(saveNoteKey) }}</p>
       </section>
     </div>
     <BitRoamCard />

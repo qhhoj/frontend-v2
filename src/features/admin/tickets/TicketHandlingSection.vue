@@ -56,20 +56,18 @@ const hasFieldErrors = computed(() => Object.keys(save.fieldErrors.value).length
 <template>
   <details
     data-testid="ticket-handling"
-    class="group rounded-row border border-line bg-surface-solid open:pb-4"
+    class="group rounded-row border border-border bg-card open:pb-4"
   >
     <summary
-      class="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 [&::-webkit-details-marker]:hidden"
+      class="flex min-h-10 cursor-pointer list-none touch:min-h-11 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 [&::-webkit-details-marker]:hidden"
     >
       <ChevronDown
         aria-hidden="true"
-        class="size-4 shrink-0 -rotate-90 text-muted transition-transform group-open:rotate-0"
+        class="size-4 shrink-0 -rotate-90 text-muted-foreground transition-transform group-open:rotate-0"
         :stroke-width="1.75"
       />
-      <span class="font-display text-base font-semibold">{{
-        $t('admin.tickets.handling.heading')
-      }}</span>
-      <span class="min-w-0 truncate text-meta text-muted">
+      <span class="text-base font-semibold">{{ $t('admin.tickets.handling.heading') }}</span>
+      <span class="min-w-0 truncate text-meta text-muted-foreground">
         {{ handlerNames || $t('admin.tickets.table.unassigned') }}
       </span>
     </summary>

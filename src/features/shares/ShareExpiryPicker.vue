@@ -26,6 +26,6 @@ const options = computed(() =>
       :options="options"
       :aria-describedby="hint ? hintId : undefined"
     />
-    <p v-if="hint" :id="hintId" class="m-0 text-meta text-muted">{{ hint }}</p>
+    <p v-if="hint" :id="hintId" class="m-0 text-meta text-muted-foreground">{{ hint }}</p>
   </div>
 </template>

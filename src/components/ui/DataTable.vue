@@ -10,10 +10,10 @@ import { fallbackPageOf } from '@/lib/paging';
 import QueryState from '@/components/QueryState.vue';
 import ScrollRegion from '@/components/ScrollRegion.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
+import { TableBody, TableHead, TableHeader, TableRow } from '@/components/shadcn/table';
 import { useMediaQuery } from '@/lib/use-media-query';
 import AppButton from './AppButton.vue';
 import { CARD_VARIANTS } from './Card.variants';
-import { TABLE_VARIANT } from './table-classes';
 import { useRowOpen } from './use-row-open';
 import BulkBar from './BulkBar.vue';
 import DataTableCheckbox from './DataTableCheckbox.vue';
@@ -30,9 +30,9 @@ import { NO_VALUE } from '@/lib/format';
  * row of your own: an `<li>`); only one of the two is rendered, so row hooks such as `data-code` (`rowAttrs`) exist once.
  * `stack="scroll"`: always the table, scrolling sideways inside its card with the first `stickyColumns` columns pinned and a
  * shade beside them once scrolled.
- * Kit 2 rows (spec §4): the head and every row are 44 px (`density="compact"`: 40, admin and ranking; both 44 on touch), head 13 px
- * muted, the same surface tone as the rows (no fill), a hairline between rows and none around the 12 px surface. A row is at
- * least that tall: cells carry no vertical padding, so a two-line cell (a name over its code) grows its row. Body text is 15 px.
+ * `density="compact"` is the admin look (40 px rows, flat card, small pager); `comfortable` the public one (48 px rows, the
+ * page card, the regular pager). A row is at least that tall: cells carry no vertical padding, so a two-line cell (a name
+ * over its code) fits the 48 px. Both draw the header the same way: `text-meta text-muted-foreground`, sentence case.
  * `rowTo` makes a row open a page on click (Ctrl/Cmd or middle click: a new tab; never at the end of a text selection);
  * the primary cell is the link, so keyboard and screen readers use that.
  *
@@ -61,8 +61,6 @@ const props = withDefaults(
     /** Caps the card's height so the header sticks while the rows scroll (a CSS length). */
     maxHeight?: string;
     density?: 'compact' | 'comfortable';
-    /** `surface` (default): a card. `ledger`: no frame, rows told apart by hairlines; for a list that is not a destination of its own. */
-    variant?: 'surface' | 'ledger';
     stack?: 'card' | 'scroll';
     /** `stack="card"`: the viewport width (px) below which rows become cards. */
     stackBelow?: number;
@@ -83,7 +81,6 @@ const props = withDefaults(
     emptyText: undefined,
     maxHeight: undefined,
     density: 'comfortable',
-    variant: 'surface',
     stack: 'card',
     stackBelow: 640,
     stickyColumns: 1,
@@ -108,7 +105,6 @@ defineSlots<
 const isNarrow = useMediaQuery(`(max-width: ${props.stackBelow - 0.02}px)`);
 const isCards = computed(() => props.stack === 'card' && isNarrow.value);
 const isCompact = computed(() => props.density === 'compact');
-const VARIANT = computed(() => TABLE_VARIANT[props.variant]);
 const labelOf = (row: Row) => props.rowLabel?.(row) ?? props.rowKey(row);
 const byPriority = (priority: DataTableColumn['priority']) =>
   props.columns.filter((column) => (column.priority ?? 'secondary') === priority);
@@ -172,25 +168,19 @@ const alignClass = (column: DataTableColumn) => {
 const growsOf = (column: DataTableColumn) =>
   column.grow ?? (!props.columns.some((other) => other.grow) && column === primary.value);
 const growClass = (column: DataTableColumn) => growsOf(column) && 'w-full max-w-0';
-const CELL_BASE = 'border-b px-4 align-middle [overflow-wrap:anywhere] [:where(&)]:max-w-64';
-/** A body cell and a header cell are one row height: 44 px, or 40 px dense (admin, ranking); 44 on touch. */
-const CELL_SIZE = computed(
-  () =>
-    `${isCompact.value ? 'h-(--qh-row-dense)' : 'h-(--qh-row)'} touch:h-(--qh-touch) ${CELL_BASE}`,
-);
-const CELL = computed(() => `${CELL_SIZE.value} border-line ${VARIANT.value.edge}`);
-const HEAD_CELL = computed(
-  () => `${CELL_SIZE.value} ${VARIANT.value.headRule} ${VARIANT.value.edge}`,
-);
-const HEAD_TEXT = 'text-tiny font-semibold whitespace-nowrap text-muted';
+const CELL_BASE =
+  'border-b border-border px-3 align-middle [overflow-wrap:anywhere] [:where(&)]:max-w-64';
+/** A body cell is the row's minimum height (admin 40 px, public 48 px); a header cell is as tall as an admin row, or 40 px. */
+const CELL = computed(() => `${isCompact.value ? 'h-(--qa-row)' : 'h-12'} ${CELL_BASE}`);
+const HEAD_CELL = computed(() => `${isCompact.value ? 'h-(--qa-row)' : 'h-10'} ${CELL_BASE}`);
+/** The head's 13 px comes from the `TableHeader` (`text-meta` on a cell would be merged away with its text colour). */
+const HEAD_TEXT = 'font-semibold whitespace-nowrap text-muted-foreground';
+/** shadcn's Table recipe (`w-full caption-bottom text-sm`); not its `Table` component, whose own scroll box would be the sticky ancestor. */
+const TABLE =
+  'w-full caption-bottom border-collapse text-sm [&_tbody_tr:last-child]:border-b-0 [&_tbody_tr:last-child_td]:border-b-0';
 const SORT_BUTTON =
-  'inline-flex min-h-6 items-center gap-1 rounded-cell hover:text-content touch:min-h-11';
-/** A `rowTo` row is one box: a pointer, and a ring around the row (not the link text) while its link has keyboard focus. */
-const ROW_LINK =
-  'cursor-pointer has-[.row-link:focus-visible]:outline-2 has-[.row-link:focus-visible]:-outline-offset-2 has-[.row-link:focus-visible]:outline-focus';
-const FRAME = computed(() =>
-  props.variant === 'ledger' ? '' : CARD_VARIANTS[isCompact.value ? 'flat' : 'glass'],
-);
+  'inline-flex min-h-6 items-center gap-1 rounded-cell hover:text-foreground touch:min-h-11';
+const FRAME = computed(() => CARD_VARIANTS[isCompact.value ? 'flat' : 'glass']);
 const frameStyle = computed(() => (props.maxHeight ? { maxHeight: props.maxHeight } : undefined));
 
 const range = computed(() => {
@@ -221,11 +211,11 @@ const openRowInTab = (row: Row, event: MouseEvent) =>
 const pinnedCount = computed(() =>
   props.stack === 'scroll' ? props.stickyColumns + (props.selectable ? 1 : 0) : 0,
 );
-const headRow = ref<HTMLTableRowElement | null>(null);
+const headRow = ref<{ $el: HTMLTableRowElement } | null>(null);
 const pinnedLefts = ref<number[]>([]);
 const isScrolledSideways = ref(false);
 function measurePinned() {
-  const cells = Array.from(headRow.value?.cells ?? []).slice(0, pinnedCount.value);
+  const cells = Array.from(headRow.value?.$el.cells ?? []).slice(0, pinnedCount.value);
   pinnedLefts.value = stickyOffsets(cells.map((cell) => cell.offsetWidth));
 }
 const onScroll = (event: Event) =>
@@ -236,19 +226,19 @@ function observePinned() {
   measurePinned();
   if (!pinnedCount.value || !headRow.value || typeof ResizeObserver === 'undefined') return;
   observer = new ResizeObserver(measurePinned);
-  observer.observe(headRow.value);
+  observer.observe(headRow.value.$el);
 }
 onMounted(observePinned);
 watch(headRow, observePinned, { flush: 'post' });
 onBeforeUnmount(() => observer?.disconnect());
 
 const SHADE =
-  'after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-6 after:bg-linear-to-r after:from-content/15 after:to-transparent';
+  'after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-6 after:bg-linear-to-r after:from-foreground/15 after:to-transparent';
 /** Header cells stick to the top; pinned ones (`stack="scroll"`) also to the left, above the rest. */
 const headPin = (index: number) => {
   const pin = pinOf(index);
   return {
-    class: ['sticky top-0', VARIANT.value.pinTone, pin ? ['z-20', pin.class] : 'z-10'],
+    class: ['sticky top-0 bg-card', pin ? ['z-20', pin.class] : 'z-10'],
     style: pin?.style,
   };
 };
@@ -257,7 +247,7 @@ function pinOf(index: number) {
   if (index >= pinnedCount.value) return undefined;
   const isEdge = index === pinnedCount.value - 1 && isScrolledSideways.value;
   return {
-    class: ['sticky', VARIANT.value.pinTone, isEdge && SHADE],
+    class: ['sticky bg-card', isEdge && SHADE],
     style: { left: `${pinnedLefts.value[index] ?? 0}px` },
   };
 }
@@ -275,8 +265,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
     </BulkBar>
     <div
       v-else-if="$slots.toolbar"
-      class="flex flex-wrap items-center gap-2 border-b border-line py-2"
-      :class="VARIANT.bar"
+      class="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2"
     >
       <slot name="toolbar" />
     </div>
@@ -287,18 +276,17 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           <li
             v-for="index in skeletonRows"
             :key="index"
-            class="flex flex-col gap-2 border-b border-line py-3 text-sm"
-            :class="VARIANT.stackedRow"
+            class="flex flex-col gap-1.5 border-b border-border px-4 py-3 text-sm last:border-b-0"
           >
             <span><SkeletonBlock text class="w-48" /></span>
             <span v-if="secondary.length"><SkeletonBlock text class="w-32" /></span>
           </li>
         </ul>
-        <table v-else class="w-full border-collapse text-meta" :class="VARIANT.lastRowRule">
-          <thead>
-            <tr>
-              <th v-if="selectable" scope="col" :class="[HEAD_CELL, 'w-10']" />
-              <th
+        <table :class="TABLE">
+          <TableHeader class="text-meta">
+            <TableRow>
+              <TableHead v-if="selectable" scope="col" :class="[HEAD_CELL, 'w-10']" />
+              <TableHead
                 v-for="column in columns"
                 :key="column.key"
                 scope="col"
@@ -311,25 +299,28 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                 ]"
               >
                 <SkeletonBlock v-if="!column.hideLabel" text class="w-12 max-w-full" />
-              </th>
-              <th v-if="$slots.actions" scope="col" :class="[HEAD_CELL, 'w-px']" />
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="index in skeletonRows" :key="index">
-              <td v-if="selectable" :class="[CELL, 'w-10']"><SkeletonBlock class="size-4" /></td>
+              </TableHead>
+              <TableHead v-if="$slots.actions" scope="col" :class="[HEAD_CELL, 'w-px']" />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow v-for="index in skeletonRows" :key="index">
+              <td data-slot="table-cell" v-if="selectable" :class="[CELL, 'w-10']">
+                <SkeletonBlock class="size-4" />
+              </td>
               <td
+                data-slot="table-cell"
                 v-for="column in columns"
                 :key="column.key"
                 :class="[CELL, alignClass(column), growClass(column), hiddenClass(column)]"
               >
                 <SkeletonBlock text :class="skeletonWidth(column)" />
               </td>
-              <td v-if="$slots.actions" :class="[CELL, 'w-px']">
+              <td data-slot="table-cell" v-if="$slots.actions" :class="[CELL, 'w-px']">
                 <SkeletonBlock text class="w-6" />
               </td>
-            </tr>
-          </tbody>
+            </TableRow>
+          </TableBody>
         </table>
       </template>
 
@@ -365,12 +356,8 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           v-for="(row, index) in rows"
           :key="rowKey(row)"
           v-bind="rowAttrs?.(row)"
-          class="flex flex-col gap-2 border-b border-line py-3"
-          :class="[
-            VARIANT.stackedRow,
-            selected.has(rowKey(row)) && 'bg-accent-soft',
-            rowTo && ROW_LINK,
-          ]"
+          class="flex flex-col gap-1.5 border-b border-border px-4 py-3 last:border-b-0"
+          :class="[selected.has(rowKey(row)) && 'bg-primary-soft', rowTo && 'cursor-pointer']"
           @click="openRow(row, $event)"
           @auxclick="openRowInTab(row, $event)"
         >
@@ -385,11 +372,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
             <div class="flex min-w-0 flex-1 flex-wrap items-start gap-x-3 gap-y-1">
               <div class="min-w-0 flex-1 basis-28">
                 <slot :name="`cell-${primary!.key}`" :row="row">
-                  <RouterLink
-                    v-if="rowTo"
-                    :to="rowTo(row)"
-                    class="row-link font-semibold outline-none hover:underline"
-                  >
+                  <RouterLink v-if="rowTo" :to="rowTo(row)" class="font-semibold hover:underline">
                     {{ cellText(row, primary!.key) }}
                   </RouterLink>
                   <template v-else>{{ cellText(row, primary!.key) }}</template>
@@ -409,7 +392,8 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           </div>
           <p
             v-if="secondary.length"
-            class="m-0 flex flex-wrap gap-x-4 gap-y-1 text-meta text-muted"
+            class="m-0 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground"
+            :class="isCompact ? 'text-meta' : 'text-sm'"
           >
             <span
               v-for="column in secondary"
@@ -421,7 +405,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
               <span
                 class="min-w-0 [overflow-wrap:anywhere]"
                 :class="[
-                  column.stacked ? 'w-full' : 'text-content',
+                  column.stacked ? 'w-full' : 'text-foreground',
                   column.align === 'end' && 'font-mono tabular-nums whitespace-nowrap',
                   column.mono && 'font-mono',
                 ]"
@@ -435,7 +419,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
               v-if="meta.length"
               tone="ghost"
               size="sm"
-              :class="isCompact && '-ml-2'"
+              :class="isCompact && '-ml-2.5'"
               :aria-expanded="openDetails.has(rowKey(row))"
               :aria-controls="`${detailsId}-${index}`"
               @click="toggleDetails(rowKey(row))"
@@ -461,7 +445,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
             class="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm"
           >
             <template v-for="column in meta" :key="column.key">
-              <dt class="text-muted">{{ column.label }}</dt>
+              <dt class="text-muted-foreground">{{ column.label }}</dt>
               <dd class="m-0 min-w-0 break-words">
                 <slot :name="`cell-${column.key}`" :row="row">{{ cellText(row, column.key) }}</slot>
               </dd>
@@ -473,15 +457,15 @@ const offset = computed(() => (props.selectable ? 1 : 0));
       <!-- The table. -->
       <ScrollRegion v-else :label="label" no-hint @scroll.capture.passive="onScroll">
         <div :class="maxHeight && 'overflow-y-auto'" :style="frameStyle">
-          <table class="w-full border-collapse text-meta" :class="VARIANT.lastRowRule">
+          <table :class="TABLE">
             <caption class="sr-only">
               {{
                 label
               }}
             </caption>
-            <thead>
-              <tr ref="headRow">
-                <th
+            <TableHeader class="text-meta">
+              <TableRow ref="headRow">
+                <TableHead
                   v-if="selectable"
                   scope="col"
                   :class="[HEAD_CELL, 'w-10', headPin(0).class]"
@@ -493,8 +477,8 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                     :label="$t('common.table.selectPage')"
                     @change="toggleAll"
                   />
-                </th>
-                <th
+                </TableHead>
+                <TableHead
                   v-for="(column, index) in columns"
                   :key="column.key"
                   scope="col"
@@ -512,47 +496,51 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                   <button
                     v-else-if="column.sort"
                     type="button"
-                    :class="[SORT_BUTTON, ariaSortOf(column.sort, sort) && 'text-content']"
+                    :class="[SORT_BUTTON, ariaSortOf(column.sort, sort) && 'text-foreground']"
                     @click="sort = nextSort(column.sort, sort)"
                   >
                     {{ column.label }}
                     <ArrowUp
                       v-if="ariaSortOf(column.sort, sort) === 'ascending'"
                       aria-hidden="true"
-                      class="size-4"
+                      class="size-3.5"
                     />
                     <ArrowDown
                       v-else-if="ariaSortOf(column.sort, sort) === 'descending'"
                       aria-hidden="true"
-                      class="size-4"
+                      class="size-3.5"
                     />
-                    <ChevronsUpDown v-else aria-hidden="true" class="size-4" />
+                    <ChevronsUpDown v-else aria-hidden="true" class="size-3.5" />
                   </button>
                   <template v-else>{{ column.label }}</template>
-                </th>
-                <th
+                </TableHead>
+                <TableHead
                   v-if="$slots.actions"
                   scope="col"
-                  :class="[HEAD_CELL, 'sticky top-0 z-10', VARIANT.pinTone]"
+                  :class="[HEAD_CELL, 'sticky top-0 z-10 bg-card']"
                 >
                   <span class="sr-only">{{ $t('common.table.actions') }}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow
                 v-for="row in rows"
                 :key="rowKey(row)"
                 v-bind="rowAttrs?.(row)"
-                class="hover:bg-surface-hover"
                 :class="[
-                  selected.has(rowKey(row)) && 'bg-accent-soft hover:bg-accent-soft',
-                  rowTo && ROW_LINK,
+                  selected.has(rowKey(row)) && 'bg-primary-soft hover:bg-primary-soft',
+                  rowTo && 'cursor-pointer',
                 ]"
                 @click="openRow(row, $event)"
                 @auxclick="openRowInTab(row, $event)"
               >
-                <td v-if="selectable" :class="[CELL, bodyPin(0)?.class]" :style="bodyPin(0)?.style">
+                <td
+                  data-slot="table-cell"
+                  v-if="selectable"
+                  :class="[CELL, bodyPin(0)?.class]"
+                  :style="bodyPin(0)?.style"
+                >
                   <DataTableCheckbox
                     :checked="selected.has(rowKey(row))"
                     :label="$t('common.table.selectRow', { name: labelOf(row) })"
@@ -560,6 +548,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                   />
                 </td>
                 <td
+                  data-slot="table-cell"
                   v-for="(column, index) in columns"
                   :key="column.key"
                   :class="[
@@ -576,20 +565,24 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                     <RouterLink
                       v-if="rowTo && column === primary"
                       :to="rowTo(row)"
-                      class="row-link font-semibold outline-none hover:underline"
+                      class="font-semibold hover:underline"
                     >
                       {{ cellText(row, column.key) }}
                     </RouterLink>
                     <template v-else>{{ cellText(row, column.key) }}</template>
                   </slot>
                 </td>
-                <td v-if="$slots.actions" :class="[CELL, 'w-px whitespace-nowrap']">
+                <td
+                  data-slot="table-cell"
+                  v-if="$slots.actions"
+                  :class="[CELL, 'w-px whitespace-nowrap']"
+                >
                   <div class="flex items-center justify-end gap-1">
                     <slot name="actions" :row="row" />
                   </div>
                 </td>
-              </tr>
-            </tbody>
+              </TableRow>
+            </TableBody>
           </table>
         </div>
       </ScrollRegion>
@@ -597,8 +590,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
 
     <div
       v-if="hasFooter && (pager || $slots.footer)"
-      class="flex flex-wrap items-center gap-3 py-2 text-meta text-muted"
-      :class="[VARIANT.bar, VARIANT.footerRule]"
+      class="flex flex-wrap items-center gap-3 border-t border-border px-3 py-2 text-sm text-muted-foreground"
     >
       <slot name="footer">
         <span v-if="range" class="font-mono tabular-nums">{{

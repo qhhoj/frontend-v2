@@ -7,7 +7,7 @@ import DiscordWebhooksTable from './DiscordWebhooksTable.vue';
 
 <template>
   <div class="flex flex-col gap-3">
-    <p class="flex items-start gap-2 text-sm text-muted">
+    <p class="flex items-start gap-2 text-sm text-muted-foreground">
       <Lock aria-hidden="true" class="mt-0.5 size-4 shrink-0" :stroke-width="1.75" />
       {{ $t('admin.settings.webhooks.note') }}
     </p>

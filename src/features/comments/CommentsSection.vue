@@ -23,7 +23,6 @@ import CommentGate from './CommentGate.vue';
 import CommentItem from './CommentItem.vue';
 import CommentReportDialog from './CommentReportDialog.vue';
 import CommentRevisionsDialog from './CommentRevisionsDialog.vue';
-import CommentVotesDialog from './CommentVotesDialog.vue';
 import { commentFailureOf } from './comment-failure';
 import type { CommentFailure } from './comment-failure';
 import { flattenInTimeOrder } from './comment-order';
@@ -31,14 +30,12 @@ import type { NumberedComment } from './comment-order';
 import { quoteOf } from './comment-quote';
 import { canReplyTo, composerStateOf } from './composer-state';
 import { useCommentPageQuery, useCommentWrites } from './comments.queries';
-import { useCommentModeration } from './use-comment-moderation';
 import { useCommentJump } from './use-comment-jump';
 
 /**
  * The comments of one page, layout C2 ("flat, with quotes"): one list in time order, a reply quoting the comment it answers,
  * the composer (or why there is none, from the backend's `postBlock`) below; delete, report, and moderators' lock, hide and unhide
  * (moderators also get the hidden comments). `contestKey` links the announcements of the viewer's running contest.
- * The thread stays folded to one "Bình luận (N)" row until clicked; a gate, a lock, a failed load, or a link to one comment opens it.
  */
 const props = withDefaults(
   defineProps<{
@@ -46,8 +43,10 @@ const props = withDefaults(
     pageKey: string;
     contestKey?: string | null;
     placeholderKey?: string;
+    /** A page without comments shows one "Bình luận (0)" row that opens the section (the problem page). */
+    foldWhenEmpty?: boolean;
   }>(),
-  { contestKey: null, placeholderKey: undefined },
+  { contestKey: null, placeholderKey: undefined, foldWhenEmpty: false },
 );
 const PAGE_QUERY = 'commentPage';
 const MODERATE_PERMISSION = 'judge.change_comment';
@@ -79,18 +78,16 @@ const composerState = computed(() => data.value && composerStateOf(isSignedIn.va
 
 const entries = computed(() => flattenInTimeOrder(data.value?.comments ?? []));
 const isUnfolded = ref(false);
-/** The row's count: comments on this page, or the number of threads when the list has several pages. */
-const foldedCount = computed(() =>
-  data.value && lastPage.value > 1 ? data.value.pagination.total : entries.value.length,
-);
 const isFolded = computed(
   () =>
+    props.foldWhenEmpty &&
     !isUnfolded.value &&
-    !error.value &&
-    !route.hash.startsWith('#comment-') &&
-    route.query[PAGE_QUERY] === undefined &&
+    data.value !== undefined &&
+    data.value.pagination.page === 1 &&
+    entries.value.length === 0 &&
     // A gate or a lock is news in itself: it stays in sight.
-    !(data.value && (isContestHidden.value || data.value.pageLocked)),
+    !isContestHidden.value &&
+    !data.value.pageLocked,
 );
 const heading = ref<HTMLElement | null>(null);
 /** Opening the folded row puts focus on the section's heading, where the row was. */
@@ -166,23 +163,63 @@ async function reloadAfterConflict() {
   editFailure.value = null;
 }
 
-// Moderation and delete: hide or unhide a comment, lock the page, delete behind a confirm.
-const {
-  hideTarget,
-  isHideOpen,
-  hideFailed,
-  askHide,
-  confirmHide,
-  lockFailed,
-  toggleLock,
-  unhideFailedId,
-  unhide,
-  deleteTarget,
-  isDeleteOpen,
-  deleteFailed,
-  askDelete,
-  confirmDelete,
-} = useCommentModeration(writes, () => data.value?.pageLocked ?? null);
+// Moderation: hide one comment (with its replies), lock or unlock the page.
+const hideTarget = ref<NumberedComment | null>(null);
+const isHideOpen = ref(false);
+const hideFailed = ref(false);
+function askHide(entry: NumberedComment) {
+  hideTarget.value = entry;
+  hideFailed.value = false;
+  isHideOpen.value = true;
+}
+async function confirmHide() {
+  if (!hideTarget.value) return;
+  try {
+    await writes.hide.mutateAsync(hideTarget.value.comment.id);
+    isHideOpen.value = false;
+  } catch {
+    hideFailed.value = true;
+  }
+}
+const lockFailed = ref(false);
+async function toggleLock() {
+  if (!data.value) return;
+  lockFailed.value = false;
+  try {
+    await writes.setLocked.mutateAsync(!data.value.pageLocked);
+  } catch {
+    lockFailed.value = true;
+  }
+}
+
+const unhideFailedId = ref<string | null>(null);
+async function unhide(entry: NumberedComment) {
+  unhideFailedId.value = null;
+  try {
+    await writes.unhide.mutateAsync(entry.comment.id);
+  } catch {
+    unhideFailedId.value = entry.comment.id;
+  }
+}
+
+// Delete (the author, or a moderator): a confirm, then the placeholder.
+const deleteTarget = ref<NumberedComment | null>(null);
+const isDeleteOpen = ref(false);
+const deleteFailed = ref(false);
+function askDelete(entry: NumberedComment) {
+  deleteTarget.value = entry;
+  deleteFailed.value = false;
+  isDeleteOpen.value = true;
+}
+async function confirmDelete() {
+  if (!deleteTarget.value) return;
+  try {
+    await writes.remove.mutateAsync(deleteTarget.value.comment.id);
+    isDeleteOpen.value = false;
+  } catch {
+    deleteFailed.value = true;
+  }
+}
 
 // Report: a dialog, then a thank-you line.
 const reportTarget = ref<NumberedComment | null>(null);
@@ -199,13 +236,6 @@ const isHistoryOpen = ref(false);
 function showHistory(entry: NumberedComment) {
   historyId.value = entry.comment.id;
   isHistoryOpen.value = true;
-}
-
-const votesId = ref<string | null>(null);
-const isVotesOpen = ref(false);
-function showVotes(entry: NumberedComment) {
-  votesId.value = entry.comment.id;
-  isVotesOpen.value = true;
 }
 
 // Another page (or another problem or post) starts clean.
@@ -237,9 +267,9 @@ useCommentJump({
   >
     <h2 v-if="isFolded" id="comments-heading">
       <AppButton tone="row" data-testid="comments-fold" aria-expanded="false" @click="unfold">
-        <span class="section-title text-content">{{ $t('comments.title') }}</span>
-        <span v-if="data" class="font-mono text-sm text-muted">({{ foldedCount }})</span>
-        <ChevronDown aria-hidden="true" class="ml-auto size-5 text-muted" />
+        <span class="section-title text-foreground">{{ $t('comments.title') }}</span>
+        <span class="text-sm text-muted-foreground tabular-nums">(0)</span>
+        <ChevronDown aria-hidden="true" class="ml-auto size-5 text-muted-foreground" />
       </AppButton>
     </h2>
     <template v-else>
@@ -247,7 +277,10 @@ useCommentJump({
         <h2 id="comments-heading" ref="heading" tabindex="-1" class="section-title outline-none">
           {{ $t('comments.title') }}
         </h2>
-        <span v-if="data && !isContestHidden && entries.length" class="text-sm text-muted">
+        <span
+          v-if="data && !isContestHidden && entries.length"
+          class="text-sm text-muted-foreground"
+        >
           {{
             lastPage > 1
               ? $t('comments.pageOf', { page: data.pagination.page, last: lastPage })
@@ -272,7 +305,7 @@ useCommentJump({
       <p
         v-if="data && moderates && data.pageLocked && !isContestHidden"
         role="status"
-        class="flex items-center gap-2.5 rounded-card border border-line bg-surface-strong px-4 py-3 text-sm"
+        class="flex items-center gap-2.5 rounded-card border border-border bg-muted px-4 py-3 text-sm"
       >
         <Lock aria-hidden="true" class="size-5 shrink-0" />
         <span>
@@ -286,7 +319,7 @@ useCommentJump({
           }}
         </span>
       </p>
-      <p v-if="reportSent" role="status" class="text-sm text-muted">
+      <p v-if="reportSent" role="status" class="text-sm text-muted-foreground">
         {{ $t('comments.report.sent') }}
       </p>
       <Notice v-if="lockFailed" tone="danger" inline>{{ $t('comments.lockFailed') }}</Notice>
@@ -319,7 +352,6 @@ useCommentJump({
                 @reply="startReply(entry)"
                 @edit="startEdit(entry)"
                 @history="showHistory(entry)"
-                @votes="showVotes(entry)"
                 @hide="askHide(entry)"
                 @unhide="unhide(entry)"
                 @delete="askDelete(entry)"
@@ -339,7 +371,7 @@ useCommentJump({
             <EmptyState v-else-if="composerState === 'ready'" compact data-testid="comments-empty">
               {{ $t('comments.empty') }}
             </EmptyState>
-            <p v-if="data.truncatedThreads.length" class="text-sm text-muted">
+            <p v-if="data.truncatedThreads.length" class="text-sm text-muted-foreground">
               {{ $t('comments.truncatedReplies') }}
             </p>
             <NumberedPager
@@ -416,6 +448,5 @@ useCommentJump({
       v-model:visible="isHistoryOpen"
       :comment-id="historyId"
     />
-    <CommentVotesDialog v-if="votesId" v-model:visible="isVotesOpen" :comment-id="votesId" />
   </section>
 </template>

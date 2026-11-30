@@ -74,7 +74,7 @@ const onFilter = (text: string) => {
 
 <template>
   <div class="flex flex-col gap-1">
-    <span :id="labelId" class="text-sm text-muted">{{ $t(labelKey) }}</span>
+    <span :id="labelId" class="text-sm text-muted-foreground">{{ $t(labelKey) }}</span>
     <ComboBox
       :model-value="code || ANY_PROBLEM"
       :placeholder="anyLabel"

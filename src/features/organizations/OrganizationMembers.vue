@@ -84,7 +84,7 @@ const footer = computed(() => {
       />
       <template v-else>
         <MemberTable :members="members" :columns="columns" />
-        <p class="text-sm text-muted">
+        <p class="text-sm text-muted-foreground">
           {{ $t('orgMembership.membersFooter', footer) }}
         </p>
       </template>

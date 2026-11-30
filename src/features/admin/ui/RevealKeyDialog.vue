@@ -17,7 +17,6 @@ interface RevealKeyTexts {
 /**
  * Shows a secret once. Nothing dismisses it (Escape, the mask, the close button) until "saved" is checked. The dialog stays
  * mounted so focus returns to the opener when it hides; the parent keeps the key only while `visible`.
- * Focus starts on the saved box (`autofocus`), so the key is read and acknowledged before the close button is reached.
  */
 const props = defineProps<{
   visible: boolean;
@@ -27,7 +26,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ close: [] }>();
 const isSaved = ref(false);
-/** Escape and the mask would also reach this setter; the Modal switches them off, so only the close button gets here. */
+/** Escape and the mask would also reach this setter; the Modal switches them off (`closable` false), so only `close()` gets here. */
 const isOpen = computed({
   get: () => props.visible,
   set: (open: boolean) => {
@@ -55,7 +54,7 @@ function close() {
         <span id="reveal-key-label" class="text-sm font-semibold">{{ texts.label }}</span>
         <code
           aria-labelledby="reveal-key-label"
-          class="rounded-row border border-line bg-surface-solid p-3 font-mono break-all"
+          class="rounded-row border border-border bg-card p-3 font-mono break-all"
           >{{ authKey }}</code
         >
         <div>
@@ -63,7 +62,8 @@ function close() {
         </div>
       </div>
       <label class="flex items-center gap-2">
-        <input id="key-saved" v-model="isSaved" type="checkbox" class="size-5" autofocus />
+        <!-- Focus starts here (the body's first field), so the key is read and acknowledged before the button is reached. -->
+        <input id="key-saved" v-model="isSaved" type="checkbox" autofocus class="size-5" />
         {{ texts.saved }}
       </label>
     </div>
