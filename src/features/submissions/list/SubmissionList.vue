@@ -10,6 +10,8 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import DiffSelectionBar from '../DiffSelectionBar.vue';
 import LiveToggle from '../LiveToggle.vue';
+import { GitCompareArrows } from 'lucide-vue-next';
+import AppButton from '@/components/ui/AppButton.vue';
 import SubmissionQuickFilters from '../SubmissionQuickFilters.vue';
 import SubmissionStatsStrip from '../SubmissionStatsStrip.vue';
 import { advancedFilterCount } from '../quick-filters';
@@ -27,7 +29,7 @@ import type { SubmissionScope } from './submission-scope';
 import { useSubmissionList } from './use-submission-list';
 
 /**
- * The one submission list: stats strip, quick filters, "Bộ lọc nâng cao", live notices, the list, its one pager at the foot, and its loading,
+ * The one submission list: status line (stats, live, compare), quick filters, "Bộ lọc", live notices, the list, its one pager at the foot, and its loading,
  * empty and error states. A page passes only its scope and what differs there: the problem box's choices, the
  * judging-state boxes, the columns and the unfiltered empty text. A contest's problem box also gives the rows their
  * letters and contest scores. The contest tab drops the site-wide stats (`showStats`); the live pill moves beside the chips.
@@ -100,7 +102,12 @@ const mineTotal = computed(() => {
   const meta = isPlaceholderData.value ? undefined : list.value?.meta;
   return isAllMine && meta && 'total' in meta ? meta.total : null;
 });
-const advancedCount = computed(() => advancedFilterCount(filters.value, chipUsername.value));
+/** The panel's filters, the language included (it no longer has a place on the bar). */
+const advancedCount = computed(
+  () =>
+    advancedFilterCount(filters.value, chipUsername.value) +
+    (filters.value.languageIds.length ? 1 : 0),
+);
 /** A link that carries a filter only the panel shows opens with the panel open, so the filter is visible. */
 const isAdvancedOpen = ref(advancedCount.value > 0);
 const toggleAdvanced = () => (isAdvancedOpen.value = !isAdvancedOpen.value);
@@ -122,37 +129,36 @@ watch(
 </script>
 
 <template>
-  <div class="flex min-w-0 flex-col gap-5">
+  <div class="flex min-w-0 flex-col gap-4">
     <p role="status" aria-live="polite" class="sr-only">{{ live.announcement.value }}</p>
-    <SubmissionStatsStrip
-      v-if="showStats"
-      :stats="stats"
-      :pending="isStatsPending"
-      :live="filters.live"
-      @update:live="update({ live: $event })"
-    />
-    <div class="flex flex-col gap-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <SubmissionQuickFilters
-          :filters="filters"
-          :languages="languages"
-          :username="chipUsername"
-          :grading-count="stats?.queueLength"
-          :advanced-open="isAdvancedOpen"
-          :advanced-count="advancedCount"
-          :panel-id="ADVANCED_PANEL_ID"
-          :comparing="isSignedIn ? isComparing : null"
-          @update="update"
-          @toggle-advanced="toggleAdvanced"
-          @toggle-compare="toggleCompare"
-        />
-        <!-- Without the stats strip its live pill moves here, so a list opened with live=0 can follow again. -->
-        <LiveToggle
-          v-if="!showStats"
-          :live="filters.live"
-          @update:live="update({ live: $event })"
-        />
+    <!-- One status line: today's figures and verdict bar, then the compare switch and the live pill. -->
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <SubmissionStatsStrip v-if="showStats" :stats="stats" :pending="isStatsPending" />
+      <div class="ml-auto flex items-center gap-2">
+        <AppButton
+          v-if="isSignedIn"
+          data-testid="compare-mode"
+          tone="ghost"
+          :pressed="isComparing"
+          @click="toggleCompare"
+        >
+          <template #icon><GitCompareArrows class="size-4" aria-hidden="true" /></template>
+          {{ $t('submissions.quick.compare') }}
+        </AppButton>
+        <LiveToggle :live="filters.live" @update:live="update({ live: $event })" />
       </div>
+    </div>
+    <div class="flex flex-col gap-3">
+      <SubmissionQuickFilters
+        :filters="filters"
+        :username="chipUsername"
+        :grading-count="stats?.queueLength"
+        :advanced-open="isAdvancedOpen"
+        :advanced-count="advancedCount"
+        :panel-id="ADVANCED_PANEL_ID"
+        @update="update"
+        @toggle-advanced="toggleAdvanced"
+      />
       <SubmissionFilterPanel
         v-if="isAdvancedOpen"
         :id="ADVANCED_PANEL_ID"

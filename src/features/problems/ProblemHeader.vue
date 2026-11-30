@@ -1,49 +1,64 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+import type { ContestDetail } from '@/api/types/contests';
+import type { ProblemDetail } from '@/api/types/problems';
 import PageHeader from '@/components/ui/PageHeader.vue';
 import AdminEditLink from '@/features/admin/edit-link/AdminEditLink.vue';
 import { problemEditTarget } from '@/features/admin/edit-link/admin-edit-targets';
 import type { ProblemSection } from '@/features/admin/edit-link/admin-edit-targets';
-import type { ProblemDetail } from '@/api/types/problems';
-import Chip from '@/components/ui/Chip.vue';
+import { translate } from '@/i18n';
+import { formatNumber } from '@/lib/format';
+import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
-import { tagToneOf } from '@/lib/tag-tone';
-import { problemTypeLabel } from './problem-type-label';
+import ProblemMetaChips from './ProblemMetaChips.vue';
+import { useContestProblem } from './use-contest-problem';
 
 /**
- * The top of the statement card: code, group chip, title and edit link, the `strip` slot (the phone's limit strip), a
- * hairline, then the tabs in the default slot.
- * Keep `ProblemHeaderSkeleton.vue` in step.
+ * The page header of a problem: crumbs (back on a phone), the title, the facts as chips (`ProblemMetaChips`), the solve
+ * counts as the lead and the edit link; the tabs of the page go in the default slot. Keep `ProblemHeaderSkeleton.vue` in step.
+ * `section`: the tab being read; the edit link opens its editor tab.
  */
-/** `section`: the tab being read; the edit link opens its editor tab. */
-const props = defineProps<{ problem: ProblemDetail; section?: ProblemSection }>();
+const props = defineProps<{
+  problem: ProblemDetail;
+  isSignedIn: boolean;
+  section?: ProblemSection;
+  contest?: ContestDetail | null;
+}>();
 const session = useSessionStore();
+const locale = useLocaleStore();
+const { contestPoints } = useContestProblem(
+  () => props.problem,
+  () => props.contest,
+);
+/** Site-wide solve counts mean nothing inside the viewer's contest. */
+const solves = computed(() =>
+  contestPoints.value === null
+    ? translate('problem.strip.solves', {
+        rate: formatNumber(props.problem.acRate, locale.locale, 1),
+        count: formatNumber(props.problem.userCount, locale.locale),
+      })
+    : null,
+);
+const crumbs = computed(() => [
+  { label: translate('problems.title'), to: { name: 'problems' } },
+  { label: props.problem.code, mono: true },
+]);
+const back = computed(() => ({
+  to: { name: 'problems' },
+  label: translate('problems.title'),
+}));
 </script>
 
 <template>
   <div data-testid="problem-header">
-    <PageHeader :title="problem.name">
-      <template #above>
-        <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm">
-          <span class="font-mono text-muted-foreground [overflow-wrap:anywhere]">{{
-            problem.code
-          }}</span>
-          <Chip
-            v-if="problem.group"
-            data-testid="problem-group-chip"
-            :tone="tagToneOf(problem.group.name)"
-            >{{ problemTypeLabel(problem.group) }}</Chip
-          >
-          <Chip v-if="problem.externalJudge" data-testid="external-judge-badge">{{
-            $t('problem.externalJudge', { oj: problem.externalJudge.oj })
-          }}</Chip>
-        </p>
+    <PageHeader :title="problem.name" :crumbs="crumbs" :back="back" :lead="solves ?? undefined">
+      <template #meta>
+        <ProblemMetaChips :problem="problem" :is-signed-in="isSignedIn" :contest="contest" />
       </template>
       <template #actions>
         <AdminEditLink :to="problemEditTarget(session.user, props.problem, props.section)" />
       </template>
+      <template v-if="$slots.default" #tabs><slot /></template>
     </PageHeader>
-    <slot name="strip" />
-    <hr class="-mx-6 mt-4 border-border sm:-mx-8" />
-    <div v-if="$slots.default" class="mt-4"><slot /></div>
   </div>
 </template>

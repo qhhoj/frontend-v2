@@ -38,7 +38,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 </script>
 
 <template>
-  <Card padding="sm" :title="$t('problem.rail.submit.title')" data-testid="rail-submit">
+  <Card padding="md" :title="$t('problem.rail.submit.title')" data-testid="rail-submit">
     <template #actions><InlineBit kind="writing" /></template>
     <div class="flex flex-col gap-3">
       <slot name="context" />

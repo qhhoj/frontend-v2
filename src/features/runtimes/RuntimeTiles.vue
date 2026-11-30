@@ -3,19 +3,17 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Card from '@/components/ui/Card.vue';
 import StatGrid from '@/components/ui/StatGrid.vue';
-import { NO_VALUE, formatNumber } from '@/lib/format';
-import { useLocaleStore } from '@/stores/locale.store';
+import { NO_VALUE } from '@/lib/format';
 import type { RuntimeTotals } from './runtimes-model';
 
 const props = defineProps<{ totals: RuntimeTotals; queueLength: number | null }>();
-const locale = useLocaleStore();
 const { t } = useI18n();
 const tiles = computed(() => [
   { label: t('runtimes.tiles.online'), value: `${props.totals.online}/${props.totals.total}` },
   { label: t('runtimes.tiles.busy'), value: `${props.totals.busy}/${props.totals.slots}` },
   {
     label: t('runtimes.tiles.queue'),
-    value: props.queueLength === null ? NO_VALUE : formatNumber(props.queueLength, locale.locale),
+    value: props.queueLength ?? NO_VALUE,
   },
   {
     label: t('runtimes.tiles.ping'),
@@ -25,7 +23,7 @@ const tiles = computed(() => [
 </script>
 
 <template>
-  <Card padding="sm">
-    <StatGrid :items="tiles" :cols="4" mode="stat" />
+  <Card padding="md">
+    <StatGrid :items="tiles" :cols="4" mode="stat" animated />
   </Card>
 </template>

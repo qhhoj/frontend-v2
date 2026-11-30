@@ -94,7 +94,7 @@ const namedTypes = (problem: ProblemListItem) =>
     .join(', ');
 /** The types column: a problem with no other type shows a dash. */
 const typesText = (problem: ProblemListItem) => namedTypes(problem) || '—';
-/** Solved and attempted rows carry a coloured edge and a faint tint; the status mark in the row says it in words. */
+/** Solved and attempted rows carry a faint tint; the status mark in the row says it in words. */
 const cueOf = (problem: ProblemListItem): string | undefined =>
   problem.viewerStatus === 'solved'
     ? ROW_CUE_CLASSES.positive
@@ -177,11 +177,7 @@ const pointsText = (problem: ProblemListItem) =>
 
     <!-- Below `sm` a row is a compact list row. -->
     <template #card="{ row }">
-      <CompactListRow
-        :to="target(row.code)"
-        :title="row.name"
-        :class="signedIn && (cueOf(row) ?? 'border-l-3 border-l-transparent')"
-      >
+      <CompactListRow :to="target(row.code)" :title="row.name" :class="signedIn && cueOf(row)">
         <template v-if="signedIn" #lead><ProblemStatusMark :status="row.viewerStatus" /></template>
         <template #meta>
           <FactLine

@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { SubmissionStats } from '@/api/types/submissions';
-import Card from '@/components/ui/Card.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { NO_VALUE, formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
-import LiveToggle from './LiveToggle.vue';
 import VerdictDistributionBar from './VerdictDistributionBar.vue';
 
 /**
@@ -13,12 +11,7 @@ import VerdictDistributionBar from './VerdictDistributionBar.vue';
  * the bar of today's verdicts. A phone keeps the queue and the judges only, without the bar. `pending` shows
  * placeholders while the first answer loads; the live pill never waits for it.
  */
-const props = defineProps<{
-  stats: SubmissionStats | undefined;
-  pending?: boolean;
-  live: boolean;
-}>();
-const emit = defineEmits<{ 'update:live': [live: boolean] }>();
+const props = defineProps<{ stats: SubmissionStats | undefined; pending?: boolean }>();
 const locale = useLocaleStore();
 const PERCENT = 100;
 
@@ -62,40 +55,37 @@ const figures = computed(() => {
 </script>
 
 <template>
-  <div data-testid="stats-strip" class="flex flex-col gap-3">
-    <Card
-      as="div"
-      class="flex flex-wrap items-center gap-x-5 gap-y-1 py-1 pr-1.5 pl-4 text-meta text-muted-foreground"
-    >
-      <p v-if="!stats && !pending" class="sr-only">{{ $t('submissions.stats.unavailable') }}</p>
-      <dl class="m-0 flex flex-wrap items-center gap-x-5 gap-y-1 py-1.5">
-        <div
-          v-for="figure in figures"
-          :key="figure.id"
-          class="flex items-baseline gap-1.5"
-          :class="{ 'max-sm:hidden': !PHONE_FIGURES.has(figure.id) }"
+  <div
+    data-testid="stats-strip"
+    class="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1 text-meta text-muted-foreground"
+  >
+    <p v-if="!stats && !pending" class="sr-only">{{ $t('submissions.stats.unavailable') }}</p>
+    <dl class="m-0 flex flex-wrap items-center gap-x-5 gap-y-1">
+      <div
+        v-for="figure in figures"
+        :key="figure.id"
+        class="flex items-baseline gap-1.5"
+        :class="{ 'max-sm:hidden': !PHONE_FIGURES.has(figure.id) }"
+      >
+        <dt class="order-2">{{ $t(figure.labelKey) }}</dt>
+        <dd class="order-1 m-0 font-mono text-sm font-semibold text-foreground tabular-nums">
+          <SkeletonBlock v-if="pending && !stats" data-skeleton-region="value" text class="w-10" />
+          <template v-else>{{ figure.value ?? NO_VALUE }}</template>
+        </dd>
+        <!-- Said in words as well: colour alone is not a message. -->
+        <dd
+          v-if="figure.id === 'judges' && hasNoJudge"
+          class="order-3 m-0 font-semibold text-destructive"
         >
-          <dt class="order-2">{{ $t(figure.labelKey) }}</dt>
-          <dd class="order-1 m-0 font-mono text-sm font-semibold text-foreground tabular-nums">
-            <SkeletonBlock
-              v-if="pending && !stats"
-              data-skeleton-region="value"
-              text
-              class="w-10"
-            />
-            <template v-else>{{ figure.value ?? NO_VALUE }}</template>
-          </dd>
-          <!-- Said in words as well: colour alone is not a message. -->
-          <dd
-            v-if="figure.id === 'judges' && hasNoJudge"
-            class="order-3 m-0 font-semibold text-destructive"
-          >
-            {{ $t('submissions.stats.noJudge') }}
-          </dd>
-        </div>
-      </dl>
-      <LiveToggle :live="live" class="ml-auto" @update:live="emit('update:live', $event)" />
-    </Card>
-    <VerdictDistributionBar v-if="verdicts.length" class="max-sm:hidden" :verdicts="verdicts" />
+          {{ $t('submissions.stats.noJudge') }}
+        </dd>
+      </div>
+    </dl>
+    <VerdictDistributionBar
+      v-if="verdicts.length"
+      compact
+      class="w-40 max-sm:hidden"
+      :verdicts="verdicts"
+    />
   </div>
 </template>
