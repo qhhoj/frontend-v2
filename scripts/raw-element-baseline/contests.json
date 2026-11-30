@@ -1,6 +1,5 @@
 {
   "features/contests/AccessCodeDialog.vue": {
-    "password": 1,
     "uppercase": 1,
     "verdict-tone": 1
   },

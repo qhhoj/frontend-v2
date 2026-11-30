@@ -2,9 +2,6 @@
   "features/account/profile/IdentityFields.vue": {
     "AuthField": 1
   },
-  "features/account/profile/OrganizationsEditor.vue": {
-    "verdict-tone": 2
-  },
   "features/account/profile/SaveErrorSummary.vue": {
     "verdict-tone": 2
   },
