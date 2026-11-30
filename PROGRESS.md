@@ -10,16 +10,15 @@ Owner asked 2026-11-30: more colour cues, a broken accent chooser, more kinds of
   drawer stagger, AnimatedNumber, SuccessCheck, ShimmerText, `t-stagger`, Card `interactive`, like pop, skeleton pulse.
 - `npm run check` and `vite build` pass on the merge (214 tests). Owner choice: ship the polish to staging first, in its own PR.
 
-## Status 2026-11-30 (later)
+## Status 2026-11-30 (evening)
 
-- Polish: PR #560 merged to staging and deployed (2026-11-30).
-- Redesign: step 0 and pilots P1–P3 (9 pages) merged into `feat/page-redesign`; check and build pass. Sheets in
-  `.batch/redesign/pilot-sheets/`. Waiting for the owner to approve or redirect the direction before the 15 groups.
-- Owner: admin-judgeNew becomes a drawer from the judges list (yes, 2026-11-30) — group K2.
-- Redesign: spec at `.batch/redesign/SPEC.md` (untracked; 119 states mapped, 11 archetypes, 15 groups), agent brief
-  `.batch/redesign/BRIEF.md`. Branch `feat/page-redesign` (from the polish branch). Step 0 (SplitLayout, PageSection,
-  width tokens, StatGrid animated) running → `redesign/step0`. Then pilot P1–P3 (9 pages), owner review, then groups.
-- Open for the owner: admin-judgeNew as a drawer from the judges list (spec proposal, behaviour change).
+- Polish: PR #560 merged to staging and deployed.
+- Redesign: step 0, the pilot (owner approved) and all 15 page groups are merged into `feat/page-redesign`; GitHub
+  Actions CI green at `82a447e8` (full checks run there, not locally — owner: local runs too heavy).
+- Owner rules added today: no coloured side-bar indicators (tint + chip/dot instead); admin new judge is a drawer.
+- Running: clean-up pass (`redesign/cleanup`): last side bars, retire VERDICT_EDGE_*, a lint rule against side bars,
+  FilterBar optional search, AdminDataTable rowTo, SettingsNotice bit prop, ticket thread first on phone, small leftovers.
+- Next: merge clean-up, raw-elements shrink, CI, 1440/390 sheets, then a staging PR (owner asked for staging viewing).
 
 ## Next: redesign each page (owner choice 2026-11-30)
 
