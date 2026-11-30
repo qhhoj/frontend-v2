@@ -5,7 +5,7 @@ import { useRoute } from 'vue-router';
 import Card from '@/components/ui/Card.vue';
 import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
-import SkeletonBlock from '@/components/SkeletonBlock.vue';
+import PostRowSkeleton from './PostRowSkeleton.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Chip from '@/components/ui/Chip.vue';
@@ -37,7 +37,11 @@ const posts = computed(() => data.value?.items ?? []);
     />
     <Card as="div" class="overflow-hidden">
       <QueryState :loading="isPending" :error="error" @retry="refetch()">
-        <template #skeleton><SkeletonBlock class="h-40 w-full" /></template>
+        <template #skeleton>
+          <div class="divide-y divide-border">
+            <PostRowSkeleton v-for="row in 3" :key="row" />
+          </div>
+        </template>
         <StatePanel v-if="!posts.length" kind="communityEmpty" :title="$t('blog.drafts.empty')">
           <AppButton tone="primary" :to="{ name: 'post-new' }">
             <template #icon><Pencil aria-hidden="true" class="size-4" /></template>

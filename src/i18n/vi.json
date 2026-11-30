@@ -2159,7 +2159,6 @@
       "messages": "Tin nhắn",
       "updated": "Cập nhật"
     },
-    "footer": "{total} phiếu · 50 phiếu mỗi trang",
     "pager": "Trang phiếu",
     "staffFilters": "Với quyền xử lý phiếu, lọc thêm theo người tạo và người xử lý (nhiều tên đăng nhập, cách nhau bởi dấu phẩy).",
     "creator": "Người tạo",
@@ -2201,7 +2200,15 @@
       "failedTitle": "Chưa gửi được phiếu",
       "rateLimitedWait": "Bạn thử quá nhiều lần. Thử lại sau {seconds} giây."
     },
-    "title": "Phiếu hỗ trợ"
+    "title": "Phiếu hỗ trợ",
+    "searchLabel": "Tìm phiếu theo tiêu đề hoặc người tạo",
+    "count": "{total} phiếu",
+    "chips": {
+      "creator": "Người tạo: {names}",
+      "assignee": "Người xử lý: {names}",
+      "awaiting": "Chờ quản trị viên trả lời",
+      "aboutMine": "Về bài của tôi"
+    }
   },
   "ticket": {
     "title": "Chi tiết phiếu",
@@ -2248,7 +2255,8 @@
       "closed": "Phiếu đã đóng",
       "reopened": "Phiếu đã mở lại"
     },
-    "liveFooter": " · tin nhắn mới tự hiện nhờ luồng trực tiếp"
+    "liveFooter": " · tin nhắn mới tự hiện nhờ luồng trực tiếp",
+    "metaShort": "{date} · {count} tin nhắn"
   },
   "sourceDiff": {
     "compare": {
