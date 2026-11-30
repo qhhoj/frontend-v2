@@ -43,7 +43,7 @@ const save = () =>
       <label
         v-for="tag in tags"
         :key="tag.id"
-        class="flex min-h-11 cursor-pointer items-center gap-3 rounded-row px-2 hover:bg-accent"
+        class="flex min-h-10 touch:min-h-11 cursor-pointer items-center gap-3 rounded-row px-2 hover:bg-accent"
       >
         <input v-model="checked" type="checkbox" class="size-5" :value="tag.id" />
         <OrgTagChip :tag="tag" />

@@ -14,7 +14,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
         <SkeletonBlock pill class="h-4 w-full" />
         <SkeletonBlock pill class="h-4 w-2/3" />
       </div>
-      <SkeletonBlock pill class="mt-1 h-11 w-full" />
+      <SkeletonBlock pill class="mt-1 h-(--qh-control) w-full" />
     </div>
   </Card>
 </template>

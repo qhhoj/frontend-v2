@@ -29,7 +29,7 @@ const initials = computed(() => initialsOf(props.organization.name, props.organi
   <span
     v-else
     aria-hidden="true"
-    class="flex shrink-0 items-center justify-center font-display font-bold"
+    class="flex shrink-0 items-center justify-center font-semibold"
     :class="[sizeClass, tileClass(organization.slug)]"
   >
     {{ initials }}

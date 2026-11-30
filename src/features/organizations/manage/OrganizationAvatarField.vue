@@ -42,7 +42,7 @@ const hint = computed(() =>
         :is="canUpload ? 'label' : 'span'"
         :for="canUpload ? fileId : undefined"
         data-testid="logo-tile"
-        class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-pill border border-border font-display text-section leading-7 font-bold"
+        class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-pill border border-border text-section leading-7 font-semibold"
         :class="[tileClass(slug), canUpload && 'cursor-pointer hover:border-primary']"
       >
         <img

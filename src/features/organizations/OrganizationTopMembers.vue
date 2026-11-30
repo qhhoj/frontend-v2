@@ -15,7 +15,7 @@ const members = computed(() => query.data.value?.items ?? []);
 
 <template>
   <Card data-testid="top-members" padding="md" class="flex flex-col gap-3">
-    <h2 class="font-display text-base font-bold text-primary-text">{{ $t('orgs.topMembers') }}</h2>
+    <h2 class="text-base font-semibold tracking-tight">{{ $t('orgs.topMembers') }}</h2>
     <QueryState
       :loading="query.isPending.value"
       :error="query.error.value"

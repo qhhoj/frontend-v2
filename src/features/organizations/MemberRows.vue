@@ -48,7 +48,7 @@ const formattedValue = (member: OrganizationMember, column: MemberColumn) =>
     </thead>
     <tbody>
       <tr v-for="member in members" :key="member.id" class="border-t border-border">
-        <td class="py-2 pr-3 text-right font-mono">{{ member.rank }}</td>
+        <td class="py-2 pr-3 text-right font-mono tabular-nums">{{ member.rank }}</td>
         <td class="py-2">
           <div class="flex min-w-0 items-center gap-2">
             <UserAvatar :username="member.username" :size="24" class="shrink-0" />
@@ -71,7 +71,7 @@ const formattedValue = (member: OrganizationMember, column: MemberColumn) =>
         <td
           v-for="(column, index) in columns"
           :key="column"
-          class="py-2 pl-3 text-right font-mono"
+          class="py-2 pl-3 text-right font-mono tabular-nums"
           :class="narrowClass(index)"
         >
           {{ formattedValue(member, column) }}

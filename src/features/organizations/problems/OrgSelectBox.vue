@@ -8,8 +8,8 @@ defineEmits<{ change: [] }>();
 </script>
 
 <template>
-  <label class="inline-flex min-h-11 shrink-0 items-center gap-1">
-    <span class="inline-flex size-11 items-center justify-center">
+  <label class="inline-flex min-h-10 touch:min-h-11 shrink-0 items-center gap-1">
+    <span class="inline-flex size-10 touch:size-11 items-center justify-center">
       <input
         type="checkbox"
         class="size-5"

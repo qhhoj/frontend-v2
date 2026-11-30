@@ -32,7 +32,7 @@ const tierLabelKey = computed(() => `tiers.${tier.value ?? 'unrated'}`);
               <SkeletonBlock pill class="h-3 w-16" />
             </div>
           </div>
-          <SkeletonBlock pill class="h-11 w-full" />
+          <SkeletonBlock pill class="h-(--qh-control) w-full" />
         </template>
         <div class="flex items-center gap-3">
           <UserAvatar :username="username" :size="32" />

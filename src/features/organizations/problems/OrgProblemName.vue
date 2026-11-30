@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Chip from '@/components/ui/Chip.vue';
 import EditLink from '@/components/EditLink.vue';
 import type { OrganizationProblem } from '@/api/types/organization-problems';
 import { adminRouteName } from '@/features/admin/admin-screens';
@@ -20,9 +21,5 @@ defineProps<{ row: OrganizationProblem }>();
     :label="$t('orgProblems.editProblem', { code: row.code })"
     :to="{ name: adminRouteName('problemGeneral'), params: { code: row.code } }"
   />
-  <span
-    v-if="row.isArchived"
-    class="ml-2 inline-block rounded-pill bg-accent px-2 py-0.5 text-caption leading-4 font-semibold whitespace-nowrap text-foreground"
-    >{{ $t('orgProblems.archivedChip') }}</span
-  >
+  <Chip v-if="row.isArchived" class="ml-2">{{ $t('orgProblems.archivedChip') }}</Chip>
 </template>

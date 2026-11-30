@@ -74,7 +74,7 @@ const phoneLines = computed(() => [
         <p class="truncate md:hidden">{{ phoneLines[0] }}</p>
         <p class="truncate md:hidden">{{ phoneLines[1] }}</p>
         <p class="flex flex-wrap gap-x-3 max-md:hidden">
-          <span class="font-mono">{{ organization.shortName }}</span>
+          <span>{{ organization.shortName }}</span>
           <span v-if="rank !== null">
             {{ $t('orgs.rankLabel') }} <b :class="medalClass(rank)">#{{ rank }}</b>
           </span>

@@ -41,7 +41,7 @@ function choose(reply: CannedReply) {
   </AppButton>
   <Popover ref="popover" :labelledby="titleId" @show="isOpen = true" @hide="isOpen = false">
     <div class="flex w-[min(24rem,calc(100vw-4rem))] flex-col gap-3">
-      <p :id="titleId" class="font-display text-subtitle leading-7 font-bold">
+      <p :id="titleId" class="text-subtitle leading-7 font-semibold tracking-tight">
         {{ $t('cannedPicker.title') }}
       </p>
       <p class="text-meta text-muted-foreground">{{ $t('cannedPicker.hint') }}</p>
@@ -57,7 +57,7 @@ function choose(reply: CannedReply) {
               v-for="index in SKELETON_ROWS"
               :key="index"
               data-skeleton-region="canned-row"
-              class="flex min-h-11 flex-col justify-center gap-0.5 px-3 py-2"
+              class="flex min-h-10 touch:min-h-11 flex-col justify-center gap-0.5 px-3 py-2"
             >
               <span class="text-sm"><SkeletonBlock text class="w-1/2" /></span>
               <span class="text-caption leading-4"><SkeletonBlock text class="w-full" /></span>
@@ -71,7 +71,7 @@ function choose(reply: CannedReply) {
           <li v-for="reply in replies" :key="reply.id">
             <button
               type="button"
-              class="flex min-h-11 w-full flex-col items-start gap-0.5 rounded-row px-3 py-2 text-left hover:bg-accent"
+              class="flex min-h-10 touch:min-h-11 w-full flex-col items-start gap-0.5 rounded-row px-3 py-2 text-left hover:bg-accent"
               @click="choose(reply)"
             >
               <span class="text-sm font-semibold">{{ reply.title }}</span>
@@ -84,7 +84,7 @@ function choose(reply: CannedReply) {
       </QueryState>
       <RouterLink
         :to="{ name: adminRouteName('cannedReplies') }"
-        class="inline-flex min-h-11 items-center self-start text-sm font-semibold text-primary-text"
+        class="inline-flex min-h-10 touch:min-h-11 items-center self-start text-sm font-semibold text-primary-text"
       >
         {{ $t('cannedPicker.manage') }}
       </RouterLink>

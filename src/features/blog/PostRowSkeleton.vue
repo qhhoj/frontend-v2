@@ -15,7 +15,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
       </div>
       <div data-part="meta" class="flex items-center justify-between gap-3">
         <SkeletonBlock pill class="h-3.5 w-1/2" />
-        <SkeletonBlock data-part="vote" pill class="h-11 w-28" />
+        <SkeletonBlock data-part="vote" pill class="h-(--qh-control) w-28" />
       </div>
     </div>
   </article>

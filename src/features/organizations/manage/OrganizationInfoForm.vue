@@ -67,12 +67,12 @@ function reset() {
 
 <template>
   <section :aria-labelledby="headingId" class="flex flex-col gap-3">
-    <h3 :id="headingId" class="font-display text-base font-semibold">
+    <h3 :id="headingId" class="text-base font-semibold tracking-tight">
       {{ $t('orgAdmin.info.title') }}
     </h3>
     <Card as="details" data-testid="org-info" class="group" :open="isOpen">
       <summary
-        class="flex min-h-11 cursor-pointer list-none items-center gap-3 px-5 py-3 text-sm md:px-7 [&::-webkit-details-marker]:hidden"
+        class="flex min-h-(--qh-control) cursor-pointer list-none items-center gap-3 px-5 py-3 text-sm md:px-7 [&::-webkit-details-marker]:hidden"
         @click.prevent="toggleFold"
       >
         <ChevronDown

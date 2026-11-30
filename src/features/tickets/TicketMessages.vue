@@ -67,7 +67,7 @@ const when = (at: string) => formatDate(at, 'datetime', locale.locale);
         class="rounded-row border border-border bg-muted"
       >
         <summary
-          class="flex min-h-11 cursor-pointer flex-wrap items-center gap-2 px-4 py-2 text-meta text-muted-foreground"
+          class="flex min-h-10 touch:min-h-11 cursor-pointer flex-wrap items-center gap-2 px-4 py-2 text-meta text-muted-foreground"
         >
           <span class="font-semibold text-foreground">
             {{ $t('ticketTimeline.group', { count: row.events.length }) }}
