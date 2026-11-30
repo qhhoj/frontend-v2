@@ -1,0 +1,70 @@
+/* transitions.dev 10 success check (.claude/skills/transitions-dev/10-success-check.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* The wrapper has no hidden resting state (the recipe's `opacity: 0` plus dash offset would stay hidden under low power, where animations are off): the keyframes start from hidden and end in the resting look. The stroke length is the Lucide `check` path (`M20 6 9 17l-5-5`, about 24 units), set as `--success-len`. */
+:root {
+  --check-opacity-dur: var(--duration-very-slow);
+  --check-rotate-dur: var(--duration-very-slow);
+  --check-rotate-from: 80deg;
+  --check-bob-dur: var(--duration-very-slow);
+  --check-y-amount: var(--distance-large);
+  --check-blur-dur: var(--duration-very-slow);
+  --check-blur-from: var(--blur-large);
+  --check-path-dur: var(--duration-very-slow);
+  --check-path-delay: var(--duration-micro);
+  --success-len: 24;
+  --check-ease-out: var(--ease-smooth-out);
+  --check-ease-bob: var(--ease-bounce);
+}
+.t-success-check {
+  display: inline-block;
+  transform-origin: center;
+}
+.t-success-check svg {
+  display: block;
+  overflow: visible;
+}
+.t-success-check svg path {
+  stroke-dasharray: var(--success-len);
+}
+.t-success-check {
+  animation:
+    t-check-fade var(--check-opacity-dur) var(--check-ease-out) backwards,
+    t-check-rotate var(--check-rotate-dur) var(--check-ease-out) backwards,
+    t-check-blur var(--check-blur-dur) var(--check-ease-out) backwards,
+    t-check-bob var(--check-bob-dur) var(--check-ease-bob) backwards;
+}
+.t-success-check svg path {
+  animation: t-check-draw var(--check-path-dur) var(--check-ease-out) var(--check-path-delay)
+    backwards;
+}
+@keyframes t-check-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes t-check-rotate {
+  from {
+    transform: rotate(var(--check-rotate-from));
+  }
+}
+@keyframes t-check-blur {
+  from {
+    filter: blur(var(--check-blur-from));
+  }
+}
+@keyframes t-check-bob {
+  from {
+    translate: 0 var(--check-y-amount);
+  }
+}
+@keyframes t-check-draw {
+  from {
+    stroke-dashoffset: var(--success-len);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-success-check,
+  .t-success-check svg path {
+    animation: none !important;
+  }
+}

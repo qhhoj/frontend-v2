@@ -24,7 +24,7 @@ interface NoticeLook {
  * tinted box with a tinted icon and puts the action under the text; `inline` is one line with no box (icon and text in the
  * tone's ink, the field-error look) for a failure right under the control that caused it. `dismissible` adds a close button
  * that emits `dismiss`. The box is shadcn's `Alert` (its radius, hairline and padding) laid out as the kit's flex row, with the tone's
- * role in place of its fixed `role="alert"`; the inline look has no box, so it is a plain row. Role: a failure always interrupts (`alert`, whatever `role` says), a success is announced politely
+ * role in place of its fixed `role="alert"` (a notice that mounts as an alert shakes once, transitions.dev 12, `t-shake-once`); the inline look has no box, so it is a plain row. Role: a failure always interrupts (`alert`, whatever `role` says), a success is announced politely
  * (`status`), standing advice has none; `role` overrides the last two (`null` = none).
  */
 const props = withDefaults(
@@ -124,7 +124,7 @@ const isActionBelow = computed(() => lookName.value === 'compact');
     :is="inline ? 'div' : Alert"
     :role="resolvedRole"
     class="flex flex-wrap items-start"
-    :class="[look.box, look.tones[tone].box]"
+    :class="[look.box, look.tones[tone].box, resolvedRole === 'alert' && 't-shake-once']"
   >
     <InlineBit v-if="bit && !inline" :kind="bit" />
     <component

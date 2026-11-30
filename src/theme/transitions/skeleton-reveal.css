@@ -1,8 +1,10 @@
 /* transitions.dev 14 skeleton loader and reveal (.claude/skills/transitions-dev/14-skeleton-reveal.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
 /* The skeleton and the content never share a box in QueryState (a wrapper would change every caller's layout), so the reveal is
    the content side of the recipe as a keyframe: QueryState puts `t-skel-reveal` on the loaded content's elements once, and they
-   fade in and un-blur over the reveal clock. The skeleton pulse is the `skeleton-pulse` utility (theme/styles.css). */
+   fade in and un-blur over the reveal clock. The skeleton pulse is `t-skel-pulse` below (SkeletonBlock). */
 :root {
+  --pulse-dur: 1000ms;
+  --pulse-min: 0.5;
   --reveal-dur: var(--duration-slow);
   --reveal-blur: var(--blur-small);
   --reveal-ease: var(--ease-in-out);
@@ -17,12 +19,26 @@
     filter: blur(0);
   }
 }
+/* The pulse half of the recipe (the placeholder's own breathing): `SkeletonBlock` carries `t-skel-pulse`. One cycle is `--pulse-dur`; a placeholder that stays on screen keeps breathing (the recipe's count of 1 is for a demo that reveals after one pulse). */
+@keyframes t-skel-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: var(--pulse-min);
+  }
+}
+.t-skel-pulse {
+  animation: t-skel-pulse var(--pulse-dur) var(--ease-in-out) infinite;
+}
 .t-skel-reveal {
   animation: t-skel-reveal var(--reveal-dur) var(--reveal-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .t-skel-reveal {
+  .t-skel-reveal,
+  .t-skel-pulse {
     animation: none !important;
   }
 }

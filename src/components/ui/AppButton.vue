@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, h, ref, useAttrs, useId, useSlots } from 'vue';
+import { Comment, Text, computed, h, ref, useAttrs, useId, useSlots } from 'vue';
 import type { VNode } from 'vue';
 import { RouterLink } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
 import { LoaderCircle } from 'lucide-vue-next';
 import { buttonClasses } from './button-classes';
 import type { ButtonSize, ButtonTone } from './button-classes';
+import TextSwap from './TextSwap.vue';
 
 /**
  * The site button (docs/design-language.md). `to` renders a RouterLink, `href` a plain link, otherwise a `<button>`. Disabled and
@@ -76,8 +77,19 @@ function press(event: MouseEvent, navigate?: (event: MouseEvent) => unknown) {
 
 const spinner = () =>
   h(LoaderCircle, { 'aria-hidden': 'true', class: 'size-4 motion-safe:animate-spin' });
+/**
+ * The label: a lone text node swaps in place when it changes ("Nộp bài" to "Đang nộp…", transitions.dev 04); a label with elements
+ * in it (a count, a mark) is rendered as it is.
+ */
+function label() {
+  const nodes = (slots.default?.() ?? []).filter((node) => node.type !== Comment);
+  const only = nodes.length === 1 ? nodes[0] : undefined;
+  if (only && only.type === Text && typeof only.children === 'string' && only.children.trim())
+    return h(TextSwap, { text: only.children });
+  return nodes;
+}
 /** Icon (or the spinner while loading), then the label. */
-const ButtonContent = () => [props.loading ? spinner() : slots.icon?.(), slots.default?.()];
+const ButtonContent = () => [props.loading ? spinner() : slots.icon?.(), label()];
 /**
  * A button that may get a reason is always wrapped (the reason only appears while disabled), so toggling `disabled` never
  * re-creates the `<button>` and focus stays. Button and reason are one inline unit, so a flex toolbar gives them one gap. Without

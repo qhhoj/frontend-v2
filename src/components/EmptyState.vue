@@ -8,6 +8,7 @@ import {
   EmptyHeader,
   EmptyMedia,
 } from '@/components/shadcn/empty';
+import { staggerOnMount } from '@/lib/use-stagger';
 import type { BitKind } from '@/mascot/bit-frames';
 import type { BitMood } from '@/mascot/bit-moods';
 import { PLACEMENT_LOOKS } from '@/mascot/bit-sprite';
@@ -23,10 +24,15 @@ withDefaults(defineProps<{ compact?: boolean; kind?: BitMood | BitKind }>(), {
   compact: false,
   kind: 'asleep',
 });
+/** transitions.dev 18: Bit, the message and the action rise in order on mount. */
+const stagger = staggerOnMount();
 </script>
 
 <template>
-  <Empty class="flex-none gap-2 text-muted-foreground" :class="compact ? 'p-3' : 'px-6 py-8'">
+  <Empty
+    class="flex-none gap-2 text-muted-foreground"
+    :class="[compact ? 'p-3' : 'px-6 py-8', stagger && 't-stagger']"
+  >
     <EmptyMedia>
       <InlineBit v-if="compact" :kind="kind" />
       <BitMascot

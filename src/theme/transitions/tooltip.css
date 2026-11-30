@@ -1,0 +1,39 @@
+/* transitions.dev 17 tooltip (.claude/skills/transitions-dev/17-tooltip.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* Not in a layer: it has to beat the shadcn bubble's own utilities (colours, enter animation). */
+/* Reduced form: Reka owns the bubble (one per trigger, placed by its popper); the recipe's shared bubble that travels between triggers is replaced by Reka's skip delay (a second tooltip opened soon after the first shows at once). The appear (delayed fade and scale) and the instant leave are the recipe's. Colours are the popover pair. The bubble keeps the `scale` property so Popper's own transform is untouched. */
+:root {
+  --tt-in-dur: var(--duration-quick);
+  --tt-delay: var(--duration-micro);
+  --tt-scale: var(--scale-small);
+  --tt-in-ease: var(--ease-out);
+  --tt-bg: var(--popover);
+  --tt-fg: var(--popover-foreground);
+}
+@keyframes t-tt-in {
+  from {
+    opacity: 0;
+    scale: var(--tt-scale);
+  }
+}
+.t-tt {
+  background: var(--tt-bg);
+  color: var(--tt-fg);
+  transform-origin: var(--reka-tooltip-content-transform-origin);
+  animation: t-tt-in var(--tt-in-dur) var(--tt-in-ease) var(--tt-delay) backwards;
+}
+/* A neighbour opened within the skip delay: no appear delay. */
+.t-tt[data-state='instant-open'] {
+  animation-delay: 0s;
+}
+/* A tooltip is a hover and focus hint: never on touch. */
+@media (hover: none) {
+  .t-tt {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-tt {
+    animation: none !important;
+  }
+}

@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, useSlots, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Check } from 'lucide-vue-next';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { SITE_TIME_ZONE, formatClock } from '@/lib/format-date';
 import { useBottomScrollPadding } from '@/lib/use-bottom-scroll-padding';
 import AppButton from './AppButton.vue';
 import { SAVED_NOTE_MS } from './SaveBar.props';
+import SuccessCheck from './SuccessCheck.vue';
+import TextSwap from './TextSwap.vue';
 import type { SaveBarProps } from './SaveBar.props';
 
 /**
@@ -67,6 +68,8 @@ const statusText = computed(() => {
   return props.allowClean || props.note ? '' : t('form.saveBar.clean');
 });
 
+/** The "saved at" note is showing: its tick draws (transitions.dev 10) and its text swaps in (04). */
+const isSaved = computed(() => !isDirty.value && !props.blockedReason && Boolean(savedTime.value));
 const isShown = computed(() => props.variant === 'footer' || props.allowClean || !isIdle.value);
 
 const isDiscardAsked = ref(false);
@@ -169,15 +172,19 @@ function keepFocusAbove() {
         />
         <slot name="status">
           <span
-            v-if="!isDirty && !blockedReason && savedTime"
-            class="inline-flex items-center gap-1.5 font-semibold text-positive"
-            ><Check class="size-4 shrink-0" aria-hidden="true" />{{ statusText }}</span
+            v-if="statusText"
+            class="inline-flex items-center gap-1.5"
+            :class="
+              isSaved
+                ? 'font-semibold text-positive'
+                : isDirty
+                  ? 'font-semibold'
+                  : 'text-muted-foreground'
+            "
           >
-          <span
-            v-else-if="statusText"
-            :class="isDirty ? 'font-semibold' : 'text-muted-foreground'"
-            >{{ statusText }}</span
-          >
+            <SuccessCheck v-if="isSaved" size="sm" />
+            <TextSwap :text="statusText" />
+          </span>
         </slot>
         <template v-if="note">
           <span v-if="statusText || slots.status" aria-hidden="true" class="text-muted-foreground"

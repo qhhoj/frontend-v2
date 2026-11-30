@@ -89,6 +89,16 @@ const SIZE = 'h-auto min-h-(--qh-control) flex-none px-3';
 export const SLIDING_ACTIVE =
   'data-active:bg-transparent dark:data-active:border-transparent dark:data-active:bg-transparent';
 
+/**
+ * The underline variant slides its own bar (`t-tabs-bar`), so the active trigger's `after` underline stays hidden: written out in
+ * full, and last in `tabClass` so it wins over the active look above it.
+ */
+export const SLIDING_BAR_ACTIVE =
+  'group-data-[variant=line]/tabs-list:data-active:after:opacity-0 group-data-[variant=line]/tabs-list:aria-[current=page]:after:opacity-0';
+
+/** The sliding bar: the primary colour, 2 px (its height is in the recipe CSS). */
+export const BAR_CLASS = 'bg-primary';
+
 /** The sliding pill: the active trigger's look (raised on the muted track), as its own element. */
 export const PILL_CLASS =
   'rounded-control border border-border bg-background dark:border-input dark:bg-input/30';
@@ -101,13 +111,19 @@ const VARIANT_EXTRA: Record<TabsVariant, string> = {
 };
 
 /** One tab's classes: shadcn's trigger look, `link` for a router link, `sliding` when a pill slides under the tabs instead. */
-export function tabClass(variant: TabsVariant, link: boolean, sliding: boolean): string {
+export function tabClass(
+  variant: TabsVariant,
+  link: boolean,
+  sliding: boolean,
+  bar = false,
+): string {
   return cn(
     TRIGGER_BASE,
     link ? ACTIVE_LINK : ACTIVE_BUTTON,
     SIZE,
     VARIANT_EXTRA[variant],
     sliding && SLIDING_ACTIVE,
+    bar && SLIDING_BAR_ACTIVE,
     't-tab',
   );
 }

@@ -1,0 +1,24 @@
+/* transitions.dev 13 input clear with dissolve (.claude/skills/transitions-dev/13-input-clear-dissolve.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* Reduced form: the recipe's mirror element, per-word glow streak and falling placeholder need a per-frame script and a mirror layer the InputGroup has no room for. This keeps its core: the typed text flies down, blurs and fades (`t-clear-out`, on the real input, whose box is borderless inside the group) while the list is already cleared; then the value is emptied. SearchInput (components/ui/SearchInput.vue) owns the sequence and waits `--clear-out-dur`. */
+:root {
+  --clear-out-dur: var(--duration-slow);
+  --clear-out-fly: var(--distance-medium);
+  --clear-blur: var(--blur-small);
+  --clear-out-ease: var(--ease-smooth-out);
+}
+@keyframes t-clear-out {
+  to {
+    transform: translateY(var(--clear-out-fly));
+    opacity: 0;
+    filter: blur(var(--clear-blur));
+  }
+}
+.t-clear-out {
+  animation: t-clear-out var(--clear-out-dur) var(--clear-out-ease) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-clear-out {
+    animation: none !important;
+  }
+}
