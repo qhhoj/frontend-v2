@@ -1,22 +1,14 @@
 {
   "features/admin/contests/ContestEditorPage.vue": {
-    "AdminChip": 1,
-    "AdminPageHeader": 1,
-    "button": 2,
-    "controls": 6,
+    "controls": 3,
     "fixed-size": 2
-  },
-  "features/admin/contests/ContestsIndexPage.vue": {
-    "AdminPageHeader": 1,
-    "controls": 1
   },
   "features/admin/contests/actions/ContestActionCard.vue": {
     "button": 1,
     "controls": 2
   },
   "features/admin/contests/actions/ContestActionsTab.vue": {
-    "fixed-size": 7,
-    "uppercase": 1
+    "fixed-size": 7
   },
   "features/admin/contests/actions/ContestCloneCard.vue": {
     "button": 1,
@@ -57,7 +49,7 @@
   "features/admin/contests/announcements/AnnouncementComposer.vue": {
     "AdminField": 2,
     "button": 1,
-    "controls": 5,
+    "controls": 4,
     "input": 1,
     "textarea": 1
   },
@@ -102,7 +94,6 @@
     "controls": 1
   },
   "features/admin/contests/general/ContestCreatePage.vue": {
-    "AdminPageHeader": 1,
     "controls": 2
   },
   "features/admin/contests/general/ContestFormatSection.vue": {
@@ -110,9 +101,6 @@
     "controls": 6,
     "input": 2,
     "select": 2
-  },
-  "features/admin/contests/general/ContestGeneralForm.vue": {
-    "controls": 1
   },
   "features/admin/contests/general/ContestGeneralTab.vue": {
     "AdminNotice": 1
@@ -230,7 +218,7 @@
     "input": 4
   },
   "features/admin/contests/problems/ContestProblemsTab.vue": {
-    "button": 3,
+    "button": 2,
     "checkbox": 1,
     "controls": 7,
     "input": 1,
@@ -352,16 +340,9 @@
     "button": 1,
     "controls": 2
   },
-  "features/admin/users/UsersPage.vue": {
-    "AdminPageHeader": 1,
-    "button": 2,
-    "controls": 4
-  },
   "features/admin/users/UsersTable.vue": {
     "AdminChip": 2,
     "AdminDataTable": 1,
-    "AdminUserLabel": 1,
-    "button": 1,
-    "controls": 1
+    "AdminUserLabel": 1
   }
 }

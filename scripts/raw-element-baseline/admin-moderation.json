@@ -36,25 +36,17 @@
     "AdminChip": 1,
     "AdminUserLabel": 1
   },
-  "features/admin/audit/AuditFeed.vue": {
-    "button": 1,
-    "controls": 2
-  },
   "features/admin/audit/AuditFilters.vue": {
     "AdminDateTimeField": 2,
-    "AdminField": 2,
-    "button": 1,
-    "controls": 5,
-    "input": 1,
-    "select": 1
+    "AdminField": 1
   },
   "features/admin/canned-replies/CannedRepliesPage.vue": {
     "AdminDataTable": 1,
     "AdminNotice": 1,
     "AdminPageHeader": 1,
     "AdminRowMenu": 1,
-    "button": 2,
-    "controls": 2,
+    "button": 1,
+    "controls": 1,
     "use-admin-toast": 1
   },
   "features/admin/canned-replies/CannedReplyDialog.vue": {
@@ -125,9 +117,7 @@
   },
   "features/admin/integrations/IntegrationClientsTable.vue": {
     "AdminChip": 3,
-    "AdminDataTable": 1,
-    "button": 1,
-    "controls": 1
+    "AdminDataTable": 1
   },
   "features/admin/posts/BlogModerationPage.vue": {
     "AdminField": 1,
@@ -148,8 +138,7 @@
   },
   "features/admin/short-links/ShortLinkCreateForm.vue": {
     "AdminField": 2,
-    "button": 1,
-    "controls": 7,
+    "controls": 4,
     "input": 2
   },
   "features/admin/short-links/ShortLinksPage.vue": {
@@ -188,8 +177,7 @@
     "input": 1
   },
   "features/admin/tickets/TicketQueuePage.vue": {
-    "AdminPageHeader": 1,
-    "controls": 1
+    "AdminPageHeader": 1
   },
   "features/admin/tickets/TicketQueueShortcuts.vue": {
     "checkbox": 2,

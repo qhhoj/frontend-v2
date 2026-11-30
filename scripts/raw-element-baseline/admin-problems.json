@@ -4,24 +4,12 @@
     "radio": 2,
     "select": 1
   },
-  "features/admin/problems/ProblemEditorPage.vue": {
-    "AdminChip": 4,
-    "AdminPageHeader": 1,
-    "button": 1,
-    "controls": 2,
-    "fixed-size": 2
-  },
   "features/admin/problems/ProblemImportMenu.vue": {
     "button": 1,
     "controls": 1
   },
-  "features/admin/problems/ProblemSetupChecklist.vue": {
-    "button": 1,
-    "controls": 3
-  },
   "features/admin/problems/ProblemsIndexPage.vue": {
-    "AdminPageHeader": 1,
-    "controls": 1
+    "AdminPageHeader": 1
   },
   "features/admin/problems/data/CaseRow.vue": {
     "button": 3,
@@ -78,9 +66,6 @@
     "controls": 2,
     "input": 1
   },
-  "features/admin/problems/data/ProblemDataTab.vue": {
-    "controls": 3
-  },
   "features/admin/problems/data/SourceCheckStatus.vue": {
     "details": 1
   },
@@ -96,8 +81,7 @@
     "verdict-tone": 1
   },
   "features/admin/problems/editorial/ProblemEditorialTab.vue": {
-    "AdminDateTimeField": 1,
-    "controls": 1
+    "AdminDateTimeField": 1
   },
   "features/admin/problems/external/ExternalJudgeNotConnected.vue": {
     "controls": 1
@@ -119,7 +103,7 @@
   },
   "features/admin/problems/files/ProblemUploadCard.vue": {
     "button": 1,
-    "controls": 2,
+    "controls": 1,
     "fixed-size": 1
   },
   "features/admin/problems/general/LanguageLimitsTable.vue": {
@@ -159,15 +143,12 @@
   "features/admin/problems/general/ProblemCreateForm.vue": {
     "AdminField": 6,
     "button": 2,
-    "controls": 15,
+    "controls": 14,
     "input": 4,
     "select": 2
   },
   "features/admin/problems/general/ProblemCreatePage.vue": {
     "AdminPageHeader": 1
-  },
-  "features/admin/problems/general/ProblemGeneralTab.vue": {
-    "controls": 1
   },
   "features/admin/problems/general/ProblemOrganizationsField.vue": {
     "controls": 1,
@@ -182,7 +163,6 @@
     "input": 1
   },
   "features/admin/problems/general/ProblemVisibilityCard.vue": {
-    "AdminChip": 4,
     "checkbox": 1
   },
   "features/admin/problems/general/ProblemVisibilitySection.vue": {
@@ -263,8 +243,7 @@
   "features/admin/problems/polygon/PolygonLinkStep.vue": {
     "AdminChip": 1,
     "button": 1,
-    "controls": 5,
-    "details": 1,
+    "controls": 4,
     "input": 1
   },
   "features/admin/problems/polygon/PolygonNotConnected.vue": {
@@ -284,8 +263,7 @@
   },
   "features/admin/problems/polygon/PolygonWizardPage.vue": {
     "AdminPageHeader": 1,
-    "controls": 2,
-    "details": 1
+    "controls": 1
   },
   "features/admin/problems/polygon/WizardStepper.vue": {
     "verdict-tone": 2
