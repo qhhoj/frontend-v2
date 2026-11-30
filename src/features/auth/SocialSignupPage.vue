@@ -3,6 +3,8 @@ import { UserRoundPlus } from 'lucide-vue-next';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
+import InlineBit from '@/components/InlineBit.vue';
+import AppButton from '@/components/ui/AppButton.vue';
 import { hasIssueCode } from '@/features/admin/ui/admin-errors';
 import { translate } from '@/i18n';
 import { usernameProblem } from '@/lib/username';
@@ -107,11 +109,14 @@ async function submit() {
 <template>
   <AuthLayout
     :title="$t('pages.socialSignup')"
-    :lead="endReason ? undefined : $t('auth.socialSignup.lead')"
-    width="wide"
+    :lead="endReason ? (endText ?? undefined) : $t('auth.socialSignup.lead')"
+    :lead-role="endReason ? 'alert' : undefined"
+    :width="endReason ? 'narrow' : 'wide'"
+    :centered="endReason !== null"
   >
     <template #badge>
-      <AuthBadge tone="accent"><UserRoundPlus /></AuthBadge>
+      <InlineBit v-if="endReason" kind="sweat" class="self-center" />
+      <AuthBadge v-else tone="accent"><UserRoundPlus /></AuthBadge>
     </template>
     <form v-if="!endReason" ref="formElement" class="flex flex-col gap-5" @submit.prevent="submit">
       <UsernameField
@@ -134,11 +139,10 @@ async function submit() {
       <AuthSubmit :pending="pending">{{ $t('auth.submitRegister') }}</AuthSubmit>
     </form>
     <template v-else>
-      <AuthError :text="endText" />
+      <AppButton tone="primary" block :to="{ name: 'login' }">{{
+        $t('auth.submitLogin')
+      }}</AppButton>
       <div class="flex flex-col items-center gap-2 text-center text-sm touch:gap-6">
-        <RouterLink :to="{ name: 'login' }" :class="AUTH_LINK">{{
-          $t('auth.submitLogin')
-        }}</RouterLink>
         <RouterLink :to="{ name: 'forgot-password' }" :class="AUTH_LINK">{{
           $t('auth.forgot')
         }}</RouterLink>
