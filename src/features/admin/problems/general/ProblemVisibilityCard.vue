@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useQueryClient } from '@tanstack/vue-query';
-import { CircleAlert, CircleCheck, Globe, Lightbulb, Lock } from 'lucide-vue-next';
+import { Globe, Lightbulb, Lock } from 'lucide-vue-next';
 import { updateProblem } from '@/api/problem-editing.api';
 import type { EditableProblem } from '@/api/types/problem-editing';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import Card from '@/components/ui/Card.vue';
+import Chip from '@/components/ui/Chip.vue';
 import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
-import AdminChip from '../../ui/AdminChip.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';
 import { failureTextOf } from '../../ui/admin-errors';
 import { needsPermissionText } from '../../ui/permission-text';
@@ -25,7 +26,7 @@ import { EDIT_ALL_PROBLEM } from './field-lock';
 
 /**
  * "Hiện cho thí sinh", the first card of the Basic view: the status, one button that publishes or hides the saved problem
- * on its own (the form's other edits stay unsaved), and while private the setup steps as done/missing chips. Publishing
+ * on its own (the form's other edits stay unsaved); the setup steps are the notice under the tabs. Publishing
  * with steps missing asks first (a warning, never a block — external judging and output-only problems are valid).
  */
 const props = defineProps<{ problem: EditableProblem }>();
@@ -52,9 +53,6 @@ const checks = computed(() =>
   ),
 );
 const missing = computed(() => checks.value.filter((step) => !step.isDone));
-/** Under "missing" only what is missing; once nothing is, the done chips sit under "ready". */
-const listedChecks = computed(() => (missing.value.length ? missing.value : checks.value));
-
 const isDialogOpen = ref(false);
 const isDateNow = ref(false);
 const canSetDate = computed(() => can(EDIT_ALL_PROBLEM));
@@ -80,15 +78,14 @@ function openDialog() {
 </script>
 
 <template>
-  <section
+  <Card
+    variant="flat"
+    padding="md"
     data-testid="problem-visibility"
     :aria-labelledby="`${KEY}-title`"
-    :class="[
-      'flex flex-col gap-3 rounded-row border bg-card p-4 sm:p-5',
-      isPublic ? 'border-border' : 'border-primary',
-    ]"
+    class="flex flex-col gap-3"
   >
-    <div class="flex flex-wrap items-start gap-3">
+    <div class="flex flex-wrap items-center gap-3">
       <div class="flex min-w-0 flex-1 basis-64 flex-col gap-1">
         <h2 :id="`${KEY}-title`" class="m-0 text-base font-semibold">
           {{ $t(`${KEY}.title.${audience}`) }}
@@ -98,13 +95,13 @@ function openDialog() {
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <AdminChip v-if="isPublic" tone="positive" :icon="Globe">
+        <Chip v-if="isPublic" tone="success" :icon="Globe">
           {{ $t(`admin.problems.header.${shownTo}`) }}
-        </AdminChip>
-        <AdminChip v-else-if="problem.editor?.suggester" tone="caution" :icon="Lightbulb">{{
+        </Chip>
+        <Chip v-else-if="problem.editor?.suggester" tone="warning" :icon="Lightbulb">{{
           $t('admin.problems.header.suggested')
-        }}</AdminChip>
-        <AdminChip v-else :icon="Lock">{{ $t('admin.problems.header.private') }}</AdminChip>
+        }}</Chip>
+        <Chip v-else :icon="Lock">{{ $t('admin.problems.header.private') }}</Chip>
         <AppButton
           v-if="canChange"
           :tone="isPublic ? 'secondary' : 'primary'"
@@ -118,20 +115,6 @@ function openDialog() {
     <p v-if="!canChange" class="m-0 text-meta text-muted-foreground">
       {{ needsPermissionText('judge.change_public_visibility') }}
     </p>
-    <div v-if="!isPublic && data.data.value" class="flex flex-wrap items-center gap-1.5">
-      <span class="text-meta text-muted-foreground">{{
-        $t(missing.length ? `${KEY}.missing` : `${KEY}.ready`)
-      }}</span>
-      <AdminChip
-        v-for="step in listedChecks"
-        :key="step.id"
-        :data-step="step.id"
-        :tone="step.isDone ? 'positive' : 'caution'"
-        :icon="step.isDone ? CircleCheck : CircleAlert"
-      >
-        {{ $t(`${KEY}.checks.${step.id}.${step.isDone ? 'done' : 'missing'}`) }}
-      </AdminChip>
-    </div>
 
     <ConfirmDialog
       v-model:visible="isDialogOpen"
@@ -179,5 +162,5 @@ function openDialog() {
         />
       </template>
     </ConfirmDialog>
-  </section>
+  </Card>
 </template>
