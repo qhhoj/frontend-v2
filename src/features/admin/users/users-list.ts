@@ -1,4 +1,5 @@
 import type { LocationQuery, LocationQueryRaw } from 'vue-router';
+import { BAN_REASON_MAX_LENGTH } from '@/api/types/users';
 import type { UserPage } from '@/api/types/users';
 import type { StaffUser, StaffUserQuery } from '@/api/types/users-admin';
 import { pageFromQuery } from '@/lib/paging';

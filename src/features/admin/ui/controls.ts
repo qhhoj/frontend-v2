@@ -1,4 +1,5 @@
 import { TOGGLE_CHECKABLE, buttonClasses } from '@/components/ui/button-classes';
+import type { ButtonTone } from '@/components/ui/button-classes';
 import { CARD_VARIANTS } from '@/components/ui/Card.variants';
 import { CONTROL_FRAME } from '@/components/ui/FormField.control';
 
