@@ -65,13 +65,13 @@ const INKS: Record<NoticeTone, string> = {
   info: 'text-notice-info',
   success: 'text-positive',
   warning: 'text-warning',
-  danger: 'text-negative',
+  danger: 'text-destructive',
 };
 const TINTS: Record<NoticeTone, string> = {
   info: 'bg-notice-info-bg',
   success: 'bg-positive-bg',
   warning: 'bg-warning-bg',
-  danger: 'bg-negative-bg',
+  danger: 'bg-destructive-bg',
 };
 const toneMap = (box: (tone: NoticeTone) => string, icon: (tone: NoticeTone) => string) =>
   Object.fromEntries(
@@ -87,7 +87,7 @@ const LOOKS: Record<NoticeLookName, NoticeLook> = {
     ),
   },
   compact: {
-    box: 'gap-2.5 rounded-cell px-3 py-2.5 text-sm text-content',
+    box: 'gap-2.5 rounded-cell px-3 py-2.5 text-sm text-foreground',
     icon: 'mt-0.5 size-4',
     tones: toneMap(
       (tone) => TINTS[tone],

@@ -86,7 +86,7 @@ const ask = () => {
     @confirm="publish.mutate()"
   >
     <template #error>
-      <p v-if="publish.error.value" role="alert" class="text-sm text-negative">
+      <p v-if="publish.error.value" role="alert" class="text-sm text-destructive">
         {{ $t(errorMessageKey(publish.error.value)) }}
       </p>
     </template>

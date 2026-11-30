@@ -20,7 +20,7 @@ withDefaults(defineProps<{ compact?: boolean; kind?: BitMood | BitKind }>(), {
 
 <template>
   <div
-    class="flex flex-col items-center gap-2 text-center text-muted"
+    class="flex flex-col items-center gap-2 text-center text-muted-foreground"
     :class="compact ? 'py-3' : 'px-6 py-8'"
   >
     <InlineBit v-if="compact" :kind="kind" />

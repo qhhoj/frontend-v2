@@ -13,7 +13,7 @@ const emit = defineEmits<{ toggle: [] }>();
 <template>
   <li
     data-testid="balloon-row"
-    class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-t border-line px-4 py-3 first:border-t-0 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto]"
+    class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-t border-border px-4 py-3 first:border-t-0 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto]"
   >
     <span
       :data-swatch="balloon.problemLabel"
@@ -27,7 +27,7 @@ const emit = defineEmits<{ toggle: [] }>();
       <p class="truncate font-semibold" :class="ratingTextClass(balloon.team.rating)">
         {{ balloon.team.username }}
       </p>
-      <p class="text-sm text-muted">
+      <p class="text-sm text-muted-foreground">
         {{ balloon.problemCode }} ·
         <span class="font-mono tabular-nums">{{ solvedAtText(balloon.solvedAt) }}</span>
         <template v-if="isDelivered(balloon) && balloon.deliveredAt">

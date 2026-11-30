@@ -50,7 +50,7 @@ const CELL = computed(() =>
 // A disabled arrow keeps its shape but reads as muted text with no hover fill (token colours only, no opacity).
 const ARROW = computed(
   () =>
-    `${CELL.value} border border-line text-content hover:bg-surface-hover aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-muted aria-disabled:hover:bg-transparent`,
+    `${CELL.value} border border-border text-foreground hover:bg-accent aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-muted-foreground aria-disabled:hover:bg-transparent`,
 );
 </script>
 
@@ -73,14 +73,14 @@ const ARROW = computed(
       position
     }}</span>
     <template v-for="(slot, index) in slots" v-else :key="index">
-      <span v-if="slot === 'gap'" aria-hidden="true" class="px-1 text-muted">…</span>
+      <span v-if="slot === 'gap'" aria-hidden="true" class="px-1 text-muted-foreground">…</span>
       <RouterLink v-else v-slot="{ href, navigate }" custom :to="linkTo(slot)">
         <a
           :href="href"
           :aria-current="slot === meta.page ? 'page' : undefined"
           :class="[
             CELL,
-            slot === meta.page ? 'bg-accent-soft text-accent-soft-text' : 'hover:bg-surface-hover',
+            slot === meta.page ? 'bg-primary-soft text-primary-soft-foreground' : 'hover:bg-accent',
           ]"
           @click="navigate"
         >

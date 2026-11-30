@@ -59,7 +59,7 @@ const columns = computed<DataTableColumn[]>(() => [
     key: 'types',
     label: t('problems.columns.types'),
     hideBelow: 'lg',
-    cellClass: 'w-64 max-w-64 truncate text-caption text-muted',
+    cellClass: 'w-64 max-w-64 truncate text-caption text-muted-foreground',
   },
   {
     key: 'points',
@@ -123,10 +123,10 @@ const pointsText = (problem: ProblemListItem) =>
     <template #cell-name="{ row }">
       <RouterLink
         :to="target(row.code)"
-        class="block truncate font-medium text-content hover:text-accent-text"
+        class="block truncate font-medium text-foreground hover:text-primary-text"
         >{{ row.name }}</RouterLink
       >
-      <span class="block truncate text-caption text-muted">
+      <span class="block truncate text-caption text-muted-foreground">
         <span class="font-mono">{{ row.code }}</span>
         <!-- Below `lg` the types column is hidden, so the name does not truncate: its types go on this line. -->
         <span v-if="namedTypes(row)" class="lg:hidden"> · {{ namedTypes(row) }}</span>
@@ -157,7 +157,7 @@ const pointsText = (problem: ProblemListItem) =>
             <ProblemTierMark :points="row.points" />
             {{ pointsText(row) }}
           </span>
-          <span class="text-caption text-muted tabular-nums">{{
+          <span class="text-caption text-muted-foreground tabular-nums">{{
             $t('problems.solverCount', { count: formatNumber(row.userCount, locale.locale) })
           }}</span>
         </template>

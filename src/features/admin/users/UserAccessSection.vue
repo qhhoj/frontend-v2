@@ -108,7 +108,7 @@ const retry = () =>
         data-testid="user-access"
         @submit.prevent="canEdit && hasChanges && save.run(undefined)"
       >
-        <p v-if="!canEdit" class="text-sm text-muted" data-testid="access-read-only">
+        <p v-if="!canEdit" class="text-sm text-muted-foreground" data-testid="access-read-only">
           {{ $t('admin.users.access.readOnly') }}
         </p>
         <AdminSwitch
@@ -141,7 +141,7 @@ const retry = () =>
         />
         <fieldset class="flex flex-col gap-2">
           <legend class="mb-1 text-sm font-semibold">{{ $t('admin.users.access.roles') }}</legend>
-          <p v-if="roles.length === 0" class="text-sm text-muted">
+          <p v-if="roles.length === 0" class="text-sm text-muted-foreground">
             {{ $t('admin.users.access.noRoles') }}
           </p>
           <div class="flex flex-wrap gap-2">
@@ -150,7 +150,7 @@ const retry = () =>
                 v-if="canEdit"
                 type="button"
                 :aria-pressed="form.groups.includes(role.id)"
-                class="inline-flex min-h-11 items-center rounded-pill border border-line-strong px-4 text-sm font-semibold aria-pressed:bg-accent-soft aria-pressed:text-accent-soft-text"
+                class="inline-flex min-h-11 items-center rounded-pill border border-border-strong px-4 text-sm font-semibold aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground"
                 data-testid="role-chip"
                 @click="toggleRole(role.id)"
               >
@@ -158,20 +158,20 @@ const retry = () =>
               </button>
               <span
                 v-else-if="form.groups.includes(role.id)"
-                class="inline-flex min-h-8 items-center rounded-pill bg-accent-soft px-3 text-sm text-accent-soft-text"
+                class="inline-flex min-h-8 items-center rounded-pill bg-primary-soft px-3 text-sm text-primary-soft-foreground"
                 data-testid="role-chip"
               >
                 {{ role.name }}
               </span>
             </template>
-            <span v-if="!canEdit && form.groups.length === 0" class="text-sm text-muted">
+            <span v-if="!canEdit && form.groups.length === 0" class="text-sm text-muted-foreground">
               {{ $t('admin.users.access.noRolesHeld') }}
             </span>
           </div>
         </fieldset>
         <div class="flex flex-col gap-2">
           <h4 class="text-sm font-semibold">{{ $t('admin.users.access.permissions') }}</h4>
-          <p class="text-caption leading-4 text-muted">
+          <p class="text-caption leading-4 text-muted-foreground">
             {{ $t('admin.users.access.permissionsHint') }}
           </p>
           <PermissionChecklist

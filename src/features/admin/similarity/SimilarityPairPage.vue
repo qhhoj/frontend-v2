@@ -81,29 +81,29 @@ function selectFragment(index: number) {
       </AdminPageHeader>
       <dl class="grid grid-cols-2 gap-3 text-sm md:grid-cols-6">
         <div>
-          <dt class="text-muted">{{ $t('admin.similarity.pair.stats.similarity') }}</dt>
+          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.similarity') }}</dt>
           <dd class="font-semibold">{{ percentText(detail.similarity) }}</dd>
         </div>
         <div>
-          <dt class="text-muted">{{ $t('admin.similarity.pair.stats.problem') }}</dt>
+          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.problem') }}</dt>
           <dd class="font-mono font-semibold">{{ detail.problemCode }}</dd>
         </div>
         <div>
-          <dt class="text-muted">{{ $t('admin.similarity.pair.stats.language') }}</dt>
+          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.language') }}</dt>
           <dd class="font-mono font-semibold">{{ detail.language }}</dd>
         </div>
         <div>
-          <dt class="text-muted">{{ $t('admin.similarity.pair.stats.longest') }}</dt>
+          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.longest') }}</dt>
           <dd class="font-semibold">
             {{ $t('admin.similarity.pairs.kgram', { count: count(detail.longestFragment) }) }}
           </dd>
         </div>
         <div>
-          <dt class="text-muted">{{ $t('admin.similarity.pair.stats.overlap') }}</dt>
+          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.overlap') }}</dt>
           <dd class="font-semibold">{{ count(detail.totalOverlap) }}</dd>
         </div>
         <div>
-          <dt class="text-muted">{{ $t('admin.similarity.pair.stats.fragments') }}</dt>
+          <dt class="text-muted-foreground">{{ $t('admin.similarity.pair.stats.fragments') }}</dt>
           <dd class="font-semibold">
             {{
               $t('admin.similarity.pair.stats.fragmentsLimit', {

@@ -20,7 +20,7 @@ defineProps<{ stripClass: string }>();
     <div data-skeleton-region="strip" :class="['mt-3 flex flex-wrap gap-1.5', stripClass]">
       <SkeletonBlock v-for="index in STRIP_CHIPS" :key="index" pill class="h-7 w-20" />
     </div>
-    <hr class="-mx-6 mt-4 border-line sm:-mx-8" />
+    <hr class="-mx-6 mt-4 border-border sm:-mx-8" />
     <div data-skeleton-region="tabs" class="mt-4 flex flex-wrap gap-2">
       <SkeletonBlock v-for="index in TAB_COUNT" :key="index" pill class="h-11 w-24" />
     </div>

@@ -47,7 +47,7 @@ const items = computed(() =>
           </li>
         </ul>
       </div>
-      <p class="text-muted">{{ $t('admin.polygonLink.configure.confirm.kept') }}</p>
+      <p class="text-muted-foreground">{{ $t('admin.polygonLink.configure.confirm.kept') }}</p>
       <p>{{ $t('admin.polygonLink.configure.confirm.lost') }}</p>
     </div>
     <template #error><slot name="error" /></template>

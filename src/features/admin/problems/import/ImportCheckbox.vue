@@ -25,7 +25,7 @@ const isHelpOpen = ref(false);
       v-model="model"
       type="checkbox"
       class="mt-0.5 size-5 shrink-0"
-      :class="tone === 'danger' ? 'accent-negative' : 'accent-accent'"
+      :class="tone === 'danger' ? 'accent-destructive' : 'accent-primary'"
       :aria-describedby="description ? `${id}-description` : undefined"
     />
     <div class="flex min-w-0 flex-col">
@@ -34,13 +34,13 @@ const isHelpOpen = ref(false);
         v-if="description"
         :id="`${id}-description`"
         class="text-sm"
-        :class="tone === 'danger' ? 'text-negative' : 'text-muted'"
+        :class="tone === 'danger' ? 'text-destructive' : 'text-muted-foreground'"
       >
         {{ description }}
         <button
           v-if="help"
           type="button"
-          class="relative ml-1 inline-flex size-5 items-center justify-center rounded-pill border border-line-control align-middle font-mono text-caption text-content after:absolute after:-inset-3 after:content-[''] hover:bg-surface-hover"
+          class="relative ml-1 inline-flex size-5 items-center justify-center rounded-pill border border-input align-middle font-mono text-caption text-foreground after:absolute after:-inset-3 after:content-[''] hover:bg-accent"
           :aria-label="helpLabel"
           :aria-expanded="isHelpOpen"
           :aria-controls="`${id}-help`"

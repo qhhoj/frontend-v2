@@ -117,7 +117,7 @@ async function saveLink() {
     </header>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <div v-if="!link" class="flex flex-col gap-3">
-        <p class="text-sm text-muted">{{ $t('admin.contests.ranking.link.none') }}</p>
+        <p class="text-sm text-muted-foreground">{{ $t('admin.contests.ranking.link.none') }}</p>
         <button
           type="button"
           :class="buttonClass('primary')"
@@ -144,7 +144,7 @@ async function saveLink() {
         <div class="flex flex-col gap-2">
           <code class="font-mono break-all text-sm">{{ url }}</code>
           <CopyButton :text="url" :label="$t('admin.contests.ranking.link.copy')" />
-          <p class="text-sm text-muted">
+          <p class="text-sm text-muted-foreground">
             {{
               $t('admin.contests.ranking.link.regeneratedAt', {
                 time: formatDate(link.regeneratedAt, 'datetime', locale.locale),
@@ -207,7 +207,7 @@ async function saveLink() {
               min="1"
               :class="INPUT"
             />
-            <p v-if="preview" class="text-sm text-muted">{{ preview }}</p>
+            <p v-if="preview" class="text-sm text-muted-foreground">{{ preview }}</p>
           </div>
           <AdminDateTimeField
             v-if="form.expiryMode === 'A'"
@@ -217,7 +217,7 @@ async function saveLink() {
           />
         </fieldset>
 
-        <p v-if="formError" role="alert" class="text-sm text-negative">{{ formError }}</p>
+        <p v-if="formError" role="alert" class="text-sm text-destructive">{{ formError }}</p>
         <div class="flex flex-wrap items-center gap-3">
           <button type="button" :class="buttonClass('primary')" @click="saveLink">
             {{ $t('common.save') }}
@@ -244,7 +244,7 @@ async function saveLink() {
       @confirm="regenerate.run(undefined)"
     >
       <template #error>
-        <p v-if="regenerate.failure.value" role="alert" class="text-sm text-negative">
+        <p v-if="regenerate.failure.value" role="alert" class="text-sm text-destructive">
           {{ failureTextOf(regenerate.failure.value) }}
         </p>
       </template>

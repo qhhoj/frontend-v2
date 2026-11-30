@@ -13,14 +13,19 @@ const points = computed(() => scoredCasePoints(props.cases));
 
 <template>
   <div class="flex items-start gap-2 text-sm" data-testid="data-cases-summary">
-    <ListChecks aria-hidden="true" class="mt-0.5 size-4 shrink-0 text-muted" :stroke-width="1.75" />
+    <ListChecks
+      aria-hidden="true"
+      class="mt-0.5 size-4 shrink-0 text-muted-foreground"
+      :stroke-width="1.75"
+    />
     <p class="m-0">
       <span class="font-semibold">{{
         count > 0
           ? $t('admin.problems.data.basic.summary', { count, points })
           : $t('admin.problems.data.basic.summaryEmpty')
       }}</span
-      >{{ ' ' }}<span class="text-muted">{{ $t('admin.problems.data.basic.summaryMore') }}</span>
+      >{{ ' '
+      }}<span class="text-muted-foreground">{{ $t('admin.problems.data.basic.summaryMore') }}</span>
     </p>
   </div>
 </template>

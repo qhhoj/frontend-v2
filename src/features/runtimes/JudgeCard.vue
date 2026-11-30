@@ -22,11 +22,14 @@ const uptime = computed(() =>
   >
     <header class="flex items-center justify-between gap-2">
       <h3 class="font-display text-subtitle leading-7 font-bold">{{ judge.name }}</h3>
-      <span class="flex items-center gap-1.5 text-sm" :class="{ 'text-muted': !judge.online }">
+      <span
+        class="flex items-center gap-1.5 text-sm"
+        :class="{ 'text-muted-foreground': !judge.online }"
+      >
         <span
           aria-hidden="true"
           class="size-2.5 rounded-full"
-          :class="judge.online ? 'bg-verdict-ac' : 'bg-line-strong'"
+          :class="judge.online ? 'bg-verdict-ac' : 'bg-border-strong'"
         />
         <b>{{ judge.online ? $t('runtimes.online') : $t('runtimes.offline') }}</b>
       </span>
@@ -39,25 +42,25 @@ const uptime = computed(() =>
             v-for="slot in judge.slots"
             :key="slot"
             class="size-2.5 rounded-[2px]"
-            :class="slot <= judge.busy ? 'bg-accent' : 'bg-line-strong'"
+            :class="slot <= judge.busy ? 'bg-primary' : 'bg-border-strong'"
           />
         </span>
       </div>
       <ProgressBar :value="judge.busy" :max="judge.slots" :label="$t('runtimes.loadLabel')" />
       <dl class="flex flex-col gap-1 text-sm">
         <div class="flex justify-between gap-3">
-          <dt class="text-muted">{{ $t('runtimes.ping') }}</dt>
+          <dt class="text-muted-foreground">{{ $t('runtimes.ping') }}</dt>
           <dd class="font-mono font-bold">
             {{ judge.pingMs === null ? '—' : `${judge.pingMs} ms` }}
           </dd>
         </div>
         <div v-if="uptime" class="flex justify-between gap-3">
-          <dt class="text-muted">{{ $t('runtimes.uptime') }}</dt>
+          <dt class="text-muted-foreground">{{ $t('runtimes.uptime') }}</dt>
           <dd class="font-bold">{{ $t(`runtimes.uptimeUnit.${uptime.unit}`, uptime.count) }}</dd>
         </div>
       </dl>
     </template>
-    <p v-else class="flex items-center gap-3 text-sm text-muted">
+    <p v-else class="flex items-center gap-3 text-sm text-muted-foreground">
       <InlineBit kind="asleep" />{{ $t('runtimes.asleep') }}
     </p>
   </Card>

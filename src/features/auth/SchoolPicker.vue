@@ -19,9 +19,9 @@ const errorId = `${labelId}-error`;
 
 <template>
   <div data-auth-select data-testid="school-picker" class="flex flex-col gap-1.5">
-    <span :id="labelId" class="text-sm font-semibold text-content"
+    <span :id="labelId" class="text-sm font-semibold text-foreground"
       >{{ $t('auth.signup.school') }}
-      <span v-if="optional" class="font-normal text-muted">{{
+      <span v-if="optional" class="font-normal text-muted-foreground">{{
         $t('auth.signup.optional')
       }}</span></span
     >

@@ -40,5 +40,5 @@ const flags = computed<Flag[]>(() => {
       }}
     </AdminChip>
   </span>
-  <span v-else class="text-muted">—</span>
+  <span v-else class="text-muted-foreground">—</span>
 </template>

@@ -16,7 +16,7 @@ const canResetTwoFactor = computed(() => can('judge.ban_user'));
 </script>
 
 <template>
-  <div class="flex flex-col divide-y divide-line [&>*]:py-5 [&>*:first-child]:pt-0">
+  <div class="flex flex-col divide-y divide-border [&>*]:py-5 [&>*:first-child]:pt-0">
     <template v-if="canCredentials">
       <UserPasswordForm :username="user.username" />
       <UserResetLink :username="user.username" :email="user.email" />

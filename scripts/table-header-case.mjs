@@ -1,4 +1,4 @@
-// A table header is sentence case, muted, 13 px: the DataTable recipe `text-meta font-semibold text-muted` (docs/design-language.md, Rules).
+// A table header is sentence case, muted, 13 px: the DataTable recipe `text-meta font-semibold text-muted-foreground` (docs/design-language.md, Rules).
 // So no `uppercase` on a `<th>`, `<thead>` or `<tr>` class, nor in a header recipe (a constant named *HEAD* or *HEADER*, e.g. `ENDED_HEAD_ROW_CLASS`).
 // Section labels outside a table may stay uppercase: this reads table headers only.
 import { classTokens } from './class-tokens.mjs';

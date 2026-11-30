@@ -111,7 +111,7 @@ async function confirmBan() {
       {{ $t('admin.users.moderation.banned.unban') }}
     </button>
     <template #status>
-      <p class="text-caption leading-4 text-muted">
+      <p class="text-caption leading-4 text-muted-foreground">
         {{ $t('admin.users.moderation.banned.unbanHint') }}
       </p>
     </template>

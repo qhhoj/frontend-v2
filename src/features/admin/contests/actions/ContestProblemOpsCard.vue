@@ -95,8 +95,8 @@ const count = (value: number) => formatNumber(value, locale.locale);
     <h3 class="m-0 text-base font-semibold">
       {{ $t('admin.contestOps.problemOps.title') }}
     </h3>
-    <p class="text-sm text-muted">{{ $t('admin.contestOps.problemOps.description') }}</p>
-    <p v-if="problems.length === 0" class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">{{ $t('admin.contestOps.problemOps.description') }}</p>
+    <p v-if="problems.length === 0" class="text-sm text-muted-foreground">
       {{ $t('admin.contestOps.problemOps.noProblems') }}
     </p>
     <div v-else class="flex flex-wrap items-end gap-3">
@@ -128,7 +128,7 @@ const count = (value: number) => formatNumber(value, locale.locale);
         {{ $t('admin.contestOps.problemOps.rejudge') }}
       </button>
     </div>
-    <p v-if="problems.length && !canRejudge" class="text-sm text-muted">
+    <p v-if="problems.length && !canRejudge" class="text-sm text-muted-foreground">
       {{ needsPermissionText('judge.rejudge_submission') }}
     </p>
     <AdminStatus
@@ -161,7 +161,7 @@ const count = (value: number) => formatNumber(value, locale.locale);
       :can-confirm="canConfirmRejudge"
       @confirm="rejudge.run(undefined)"
     >
-      <p class="text-muted" aria-live="polite">
+      <p class="text-muted-foreground" aria-live="polite">
         <template v-if="preview.isPending.value">
           {{ $t('admin.contestOps.problemOps.counting') }}
         </template>
@@ -174,7 +174,7 @@ const count = (value: number) => formatNumber(value, locale.locale);
           }}
         </template>
       </p>
-      <p v-if="lastPreview && !lastPreview.allowed" class="text-sm text-negative">
+      <p v-if="lastPreview && !lastPreview.allowed" class="text-sm text-destructive">
         {{ needsPermissionText('judge.rejudge_submission_lot') }}
       </p>
       <label class="flex min-h-11 items-center gap-2 text-sm">
@@ -185,7 +185,7 @@ const count = (value: number) => formatNumber(value, locale.locale);
         <p
           v-if="rejudge.failure.value || preview.failure.value"
           role="alert"
-          class="text-sm text-negative"
+          class="text-sm text-destructive"
         >
           {{ failureTextOf((rejudge.failure.value ?? preview.failure.value)!) }}
         </p>

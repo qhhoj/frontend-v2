@@ -29,9 +29,8 @@ const LANGUAGES: ReadonlyArray<{ value: Locale; label: string }> = [
   { value: 'vi', label: 'Tiếng Việt' },
   { value: 'en', label: 'English' },
 ];
-const ROW =
-  'flex min-h-11 items-center gap-3 rounded-pill px-3 font-semibold hover:bg-surface-hover';
-const HEADING = 'mb-2 text-sm font-semibold text-muted';
+const ROW = 'flex min-h-11 items-center gap-3 rounded-pill px-3 font-semibold hover:bg-accent';
+const HEADING = 'mb-2 text-sm font-semibold text-muted-foreground';
 
 const session = useSessionStore();
 const locale = useLocaleStore();
@@ -67,7 +66,7 @@ watch(
         :key="item.path"
         :to="item.path"
         :aria-current="isCurrent(item.path) ? 'page' : undefined"
-        :class="[ROW, isCurrent(item.path) ? 'bg-accent-soft text-accent-soft-text' : '']"
+        :class="[ROW, isCurrent(item.path) ? 'bg-primary-soft text-primary-soft-foreground' : '']"
         v-on="linkEvents(item.path)"
       >
         <component :is="item.icon" aria-hidden="true" class="size-5 shrink-0" />
@@ -89,7 +88,7 @@ watch(
         }}</span>
       </div>
       <RouterLink v-for="link in links" :key="link.labelKey" :to="link.to" :class="ROW">
-        <component :is="link.icon" aria-hidden="true" class="size-5 text-muted" />
+        <component :is="link.icon" aria-hidden="true" class="size-5 text-muted-foreground" />
         {{ $t(link.labelKey) }}
       </RouterLink>
     </section>
@@ -107,7 +106,7 @@ watch(
       <ModeChoice mode-only />
       <RouterLink
         :to="{ name: 'settings-appearance' }"
-        class="mt-1 inline-flex min-h-11 items-center text-meta text-accent-text underline"
+        class="mt-1 inline-flex min-h-11 items-center text-meta text-primary-text underline"
         >{{ $t('appearance.moreSettings') }}</RouterLink
       >
     </div>

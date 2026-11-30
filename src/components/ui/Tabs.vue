@@ -168,7 +168,7 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
   <component
     :is="isTablist ? 'div' : 'nav'"
     :aria-label="isTablist ? undefined : label"
-    :class="[TABS_FRAME[variant], sticky && 'sticky top-0 z-20 bg-ground']"
+    :class="[TABS_FRAME[variant], sticky && 'sticky top-0 z-20 bg-background']"
   >
     <div class="relative min-w-0 flex-1">
       <div ref="scroller" :class="tabsScroller(variant, hasMenu)" @scroll.passive="measure">
@@ -216,7 +216,7 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
               <span
                 v-if="item.dirty"
                 data-testid="tab-dirty"
-                class="inline-flex items-center gap-1 font-mono text-caption text-accent-text tabular-nums"
+                class="inline-flex items-center gap-1 font-mono text-caption text-primary-text tabular-nums"
               >
                 <StatusMark tone="accent" :label="t('form.saveBar.unsaved', item.dirty)" />
                 <span aria-hidden="true">{{ item.dirty }}</span>

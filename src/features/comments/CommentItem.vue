@@ -123,19 +123,19 @@ const hasActionRow = computed(
               })
         }}
       </span>
-      <span class="font-semibold text-accent-text">{{ $t('common.show') }}</span>
+      <span class="font-semibold text-primary-text">{{ $t('common.show') }}</span>
     </AppButton>
     <article
       v-else
       :aria-labelledby="`${anchor}-h`"
       :data-hidden="comment.hidden || undefined"
-      class="rounded-card border border-line px-4 pt-3 pb-1 sm:px-5 sm:pt-4"
-      :class="comment.hidden ? 'border-dashed bg-surface-strong' : 'bg-surface-solid'"
+      class="rounded-card border border-border px-4 pt-3 pb-1 sm:px-5 sm:pt-4"
+      :class="comment.hidden ? 'border-dashed bg-muted' : 'bg-card'"
     >
       <p
         v-if="comment.hidden"
         data-testid="comment-hidden-notice"
-        class="mb-2 flex items-center gap-2 text-sm text-muted"
+        class="mb-2 flex items-center gap-2 text-sm text-muted-foreground"
       >
         <EyeOff aria-hidden="true" class="size-4 shrink-0" />
         {{ $t('comments.hidden.notice') }}
@@ -148,37 +148,39 @@ const hasActionRow = computed(
             :rating="comment.author.rating"
             size="sm"
           />
-          <span v-else class="font-semibold text-muted">{{ $t('comments.deletedAccount') }}</span>
+          <span v-else class="font-semibold text-muted-foreground">{{
+            $t('comments.deletedAccount')
+          }}</span>
           <time
             :datetime="comment.createdAt"
             :title="formatDate(comment.createdAt, 'datetime', locale.locale)"
-            class="text-sm text-muted"
+            class="text-sm text-muted-foreground"
           >
             {{ formatAgo(comment.createdAt, now, locale.locale) }}
           </time>
           <AppButton
             v-if="comment.revisions && !comment.deleted"
             tone="link"
-            class="text-caption leading-4 text-muted"
+            class="text-caption leading-4 text-muted-foreground"
             :aria-label="$t('comments.editedLabel', { count: comment.revisions })"
             @click="emit('history')"
           >
             {{ $t('comments.edited') }}
           </AppButton>
-          <span v-if="isEditing" class="text-sm text-muted"
+          <span v-if="isEditing" class="text-sm text-muted-foreground"
             >· {{ $t('comments.composer.editing') }}</span
           >
           <template v-if="comment.hidden">
             <Chip data-testid="comment-hidden-badge" tone="warning">{{
               $t('comments.hidden.badge')
             }}</Chip>
-            <span v-if="hiderName" class="text-sm text-muted">{{
+            <span v-if="hiderName" class="text-sm text-muted-foreground">{{
               $t('comments.hidden.by', { name: hiderName })
             }}</span>
           </template>
           <a
             :href="`#${anchor}`"
-            class="relative font-mono text-caption leading-4 text-muted hover:underline touch:after:absolute touch:after:-inset-3.5 touch:after:content-['']"
+            class="relative font-mono text-caption leading-4 text-muted-foreground hover:underline touch:after:absolute touch:after:-inset-3.5 touch:after:content-['']"
             :aria-label="$t('comments.permalink', { number: entry.number })"
           >
             #{{ entry.number }}
@@ -198,7 +200,7 @@ const hasActionRow = computed(
         v-if="quote"
         :href="quote.href"
         data-testid="comment-quote"
-        class="mt-1.5 mb-2 block rounded-row bg-surface-strong px-3 py-2 text-sm text-muted hover:bg-surface-hover hover:text-content"
+        class="mt-1.5 mb-2 block rounded-row bg-muted px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
       >
         <span class="font-semibold">
           {{
@@ -217,7 +219,7 @@ const hasActionRow = computed(
       <p
         v-else-if="comment.deleted"
         data-testid="comment-deleted"
-        class="mt-1.5 mb-2 text-sm text-muted italic"
+        class="mt-1.5 mb-2 text-sm text-muted-foreground italic"
       >
         {{ $t('comments.deleted.placeholder') }}
       </p>
@@ -225,7 +227,7 @@ const hasActionRow = computed(
         v-else
         :html="comment.bodyHtml"
         class="mt-1.5 mb-2"
-        :class="comment.hidden && 'text-muted'"
+        :class="comment.hidden && 'text-muted-foreground'"
       />
       <div v-if="hasActionRow" class="-ml-2.5 flex flex-wrap items-center gap-0.5 py-1">
         <AppButton
@@ -238,7 +240,7 @@ const hasActionRow = computed(
         </AppButton>
         <span
           v-else-if="isPastReplyWindow && !comment.deleted"
-          class="px-2.5 text-caption leading-4 text-muted"
+          class="px-2.5 text-caption leading-4 text-muted-foreground"
         >
           {{ $t('comments.tooOld') }}
         </span>

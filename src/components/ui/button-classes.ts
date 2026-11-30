@@ -14,13 +14,13 @@ const CURSOR = 'aria-disabled:cursor-not-allowed disabled:cursor-not-allowed';
 /** Boxed tones: a pending or not-yet-allowed primary wears the accent-soft pair; danger is outlined. */
 const BOXED_TONES: Record<BoxedTone, string> = {
   primary:
-    'bg-gradient-accent font-bold text-on-accent aria-disabled:bg-none aria-disabled:bg-accent-soft aria-disabled:text-accent-soft-text',
+    'bg-gradient-accent font-bold text-primary-foreground aria-disabled:bg-none aria-disabled:bg-primary-soft aria-disabled:text-primary-soft-foreground',
   secondary:
-    'border border-line-control bg-surface-solid font-semibold text-content hover:bg-surface-hover aria-disabled:text-muted disabled:text-muted',
+    'border border-input bg-card font-semibold text-foreground hover:bg-accent aria-disabled:text-muted-foreground disabled:text-muted-foreground',
   ghost:
-    'border border-transparent bg-transparent font-semibold text-content hover:bg-surface-hover aria-disabled:text-muted disabled:text-muted',
+    'border border-transparent bg-transparent font-semibold text-foreground hover:bg-accent aria-disabled:text-muted-foreground disabled:text-muted-foreground',
   danger:
-    'border border-negative bg-surface-solid font-semibold text-negative hover:bg-surface-hover aria-disabled:text-muted',
+    'border border-destructive bg-card font-semibold text-destructive hover:bg-accent aria-disabled:text-muted-foreground',
 };
 
 /**
@@ -28,25 +28,24 @@ const BOXED_TONES: Record<BoxedTone, string> = {
  * width, left aligned, regular muted text that wraps, on a card-radius hairline row. `pressed` takes the accent-soft pair.
  */
 const ROW_CLASSES =
-  'inline-flex min-h-(--qh-control) w-full items-center justify-start gap-2 rounded-card border border-line bg-surface-solid px-4 py-2 text-left text-sm font-normal text-muted hover:bg-surface-hover aria-disabled:bg-surface-strong aria-disabled:text-muted aria-disabled:hover:bg-surface-strong';
+  'inline-flex min-h-(--qh-control) w-full items-center justify-start gap-2 rounded-card border border-border bg-card px-4 py-2 text-left text-sm font-normal text-muted-foreground hover:bg-accent aria-disabled:bg-muted aria-disabled:text-muted-foreground aria-disabled:hover:bg-muted';
 
 /** Inside `.qh-admin`, a boxed tone takes the admin look on top of the public one. */
 const ADMIN_SCOPE_TONES: Record<BoxedTone, string> = {
   primary:
-    'in-[.qh-admin]:border in-[.qh-admin]:border-accent in-[.qh-admin]:bg-none in-[.qh-admin]:bg-accent in-[.qh-admin]:font-semibold in-[.qh-admin]:hover:border-accent-2 in-[.qh-admin]:hover:bg-accent-2 in-[.qh-admin]:aria-disabled:border-line in-[.qh-admin]:aria-disabled:bg-surface-strong in-[.qh-admin]:aria-disabled:text-muted',
-  secondary:
-    'in-[.qh-admin]:aria-disabled:border-line in-[.qh-admin]:aria-disabled:bg-surface-strong',
+    'in-[.qh-admin]:border in-[.qh-admin]:border-primary in-[.qh-admin]:bg-none in-[.qh-admin]:bg-primary in-[.qh-admin]:font-semibold in-[.qh-admin]:hover:border-primary in-[.qh-admin]:hover:bg-primary in-[.qh-admin]:aria-disabled:border-border in-[.qh-admin]:aria-disabled:bg-muted in-[.qh-admin]:aria-disabled:text-muted-foreground',
+  secondary: 'in-[.qh-admin]:aria-disabled:border-border in-[.qh-admin]:aria-disabled:bg-muted',
   ghost: '',
-  danger: 'in-[.qh-admin]:aria-disabled:border-line in-[.qh-admin]:aria-disabled:bg-surface-strong',
+  danger: 'in-[.qh-admin]:aria-disabled:border-border in-[.qh-admin]:aria-disabled:bg-muted',
 };
 
 /** A toggle that is on (`aria-pressed`): the accent-soft pair, whatever the hover. */
 const PRESSED =
-  'aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-soft-text aria-pressed:hover:bg-accent-soft';
+  'aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground aria-pressed:hover:bg-primary-soft';
 
 /** A text action inside a sentence or a card: underlined accent text; `::after` stretches the hit area to 44 px. */
 const LINK_CLASSES =
-  "relative inline-flex items-center gap-1.5 text-accent-text underline after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] hover:text-accent-2 aria-disabled:text-muted";
+  "relative inline-flex items-center gap-1.5 text-primary-text underline after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] hover:text-primary aria-disabled:text-muted-foreground";
 
 const TOKEN_HEIGHTS: Record<ButtonSize, string> = {
   sm: 'min-h-(--qh-control-sm) gap-1.5',

@@ -21,8 +21,7 @@ const confirm = () => {
   if (props.tags.some((tag) => tag.id === tagId.value))
     emit('confirm', { action: action.value, tagId: tagId.value });
 };
-const OPTION =
-  'flex min-h-11 cursor-pointer items-center gap-3 rounded-row px-2 hover:bg-surface-hover';
+const OPTION = 'flex min-h-11 cursor-pointer items-center gap-3 rounded-row px-2 hover:bg-accent';
 </script>
 
 <template>

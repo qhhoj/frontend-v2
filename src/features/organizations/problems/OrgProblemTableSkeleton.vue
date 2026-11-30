@@ -15,7 +15,11 @@ const isCards = useMediaQuery(COMPACT_LIST_QUERY);
     data-skeleton-region="org-problem-table"
     class="m-0 flex list-none flex-col p-0"
   >
-    <li v-for="index in ROWS" :key="index" class="flex items-start gap-1 border-t border-line py-3">
+    <li
+      v-for="index in ROWS"
+      :key="index"
+      class="flex items-start gap-1 border-t border-border py-3"
+    >
       <SkeletonBlock v-if="isAdmin" class="size-11 shrink-0" />
       <div class="flex min-w-0 flex-1 flex-col gap-2">
         <p class="m-0 text-sm"><SkeletonBlock text class="w-48" /></p>
@@ -29,14 +33,14 @@ const isCards = useMediaQuery(COMPACT_LIST_QUERY);
   </ul>
   <div v-else class="@container">
     <table data-skeleton-region="org-problem-table" class="w-full text-left text-sm">
-      <thead class="text-muted">
+      <thead class="text-muted-foreground">
         <tr>
           <th v-if="isAdmin" class="w-11 py-2 pr-3"><SkeletonBlock class="size-11" /></th>
           <th v-for="index in 3" :key="index" :class="CELL"><SkeletonBlock text class="w-12" /></th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="index in ROWS" :key="index" class="border-t border-line">
+        <tr v-for="index in ROWS" :key="index" class="border-t border-border">
           <td v-if="isAdmin" class="py-2 pr-3"><SkeletonBlock class="size-11" /></td>
           <td :class="CELL"><SkeletonBlock text class="w-16" /></td>
           <td :class="CELL"><SkeletonBlock text class="w-40" /></td>

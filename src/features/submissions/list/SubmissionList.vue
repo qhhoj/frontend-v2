@@ -176,7 +176,11 @@ watch(
         @reconnect="live.reconnect()"
         @show-new="live.showNew()"
       />
-      <p v-if="mineTotal !== null" data-testid="mine-summary" class="text-meta text-muted">
+      <p
+        v-if="mineTotal !== null"
+        data-testid="mine-summary"
+        class="text-meta text-muted-foreground"
+      >
         {{ $t('submissions.mineSummary', { count: formatNumber(mineTotal, locale.locale) }) }}
       </p>
       <QueryState :loading="isPending" :error="error" @retry="refetch()">

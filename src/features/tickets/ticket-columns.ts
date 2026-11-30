@@ -15,7 +15,7 @@ export const TICKET_COLUMNS = {
   },
   assignees: {
     header: `${HIDDEN_ON_PHONE} px-2.5 py-4 font-medium`,
-    cell: `${HIDDEN_ON_PHONE} px-2.5 py-3.5 text-muted`,
+    cell: `${HIDDEN_ON_PHONE} px-2.5 py-3.5 text-muted-foreground`,
   },
   messages: {
     header: `${HIDDEN_ON_PHONE} px-2.5 py-4 text-right font-medium`,
@@ -23,6 +23,6 @@ export const TICKET_COLUMNS = {
   },
   updated: {
     header: 'px-4 py-4 text-right font-medium md:px-6',
-    cell: 'px-4 py-3.5 text-right text-muted md:px-6',
+    cell: 'px-4 py-3.5 text-right text-muted-foreground md:px-6',
   },
 } as const;

@@ -120,7 +120,7 @@ const go = (patch: Record<string, string | undefined>) =>
         <template #lead>
           <RouterLink
             :to="{ name: 'contest', params: { key } }"
-            class="text-accent-text underline"
+            class="text-primary-text underline"
             >{{ contest?.name ?? key }}</RouterLink
           >
         </template>
@@ -138,7 +138,7 @@ const go = (patch: Record<string, string | undefined>) =>
         class="self-start whitespace-nowrap"
         @update:model-value="go({ state: $event === 'pending' ? undefined : $event })"
       />
-      <p v-if="isHidden" data-testid="balloons-frozen" class="text-sm text-muted">
+      <p v-if="isHidden" data-testid="balloons-frozen" class="text-sm text-muted-foreground">
         {{ $t('balloons.frozenNote') }}
       </p>
       <p

@@ -8,7 +8,7 @@ defineProps<{ to: RouteLocationRaw }>();
 <template>
   <RouterLink
     :to="to"
-    class="-my-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent-text hover:underline"
+    class="-my-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary-text hover:underline"
   >
     <slot />
   </RouterLink>

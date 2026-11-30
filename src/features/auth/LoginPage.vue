@@ -122,7 +122,7 @@ const attempt = () =>
       </p>
       <AuthSubmit :pending="pending">{{ $t('auth.submitLogin') }}</AuthSubmit>
       <SocialButtons />
-      <p class="text-center text-sm text-muted">
+      <p class="text-center text-sm text-muted-foreground">
         {{ $t('auth.noAccountPrompt') }}
         <RouterLink :to="{ name: 'register', query: returnQuery }" :class="AUTH_LINK">{{
           $t('account.register')

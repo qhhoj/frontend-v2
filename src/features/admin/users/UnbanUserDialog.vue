@@ -45,7 +45,7 @@ const refusal = computed(() => {
     @confirm="unban.run(props.username)"
   >
     <template #error>
-      <p v-if="refusal" role="alert" class="text-sm text-negative">{{ refusal }}</p>
+      <p v-if="refusal" role="alert" class="text-sm text-destructive">{{ refusal }}</p>
     </template>
   </ConfirmDialog>
 </template>

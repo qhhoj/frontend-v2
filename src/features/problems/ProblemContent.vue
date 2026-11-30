@@ -124,7 +124,7 @@ function panelIdOf(tabId: string) {
             class="mt-4"
           />
           <StatementBody v-else :html="problem.descriptionHtml" class="mt-4" />
-          <p v-if="problem.authors.length" class="mt-6 text-sm text-muted">
+          <p v-if="problem.authors.length" class="mt-6 text-sm text-muted-foreground">
             {{ $t('problem.authors') }}
             <template v-for="(author, index) in problem.authors" :key="author.id"
               ><template v-if="index">, </template

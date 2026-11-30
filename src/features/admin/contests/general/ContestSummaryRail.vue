@@ -29,7 +29,7 @@ const stats = computed(() => [
   },
 ]);
 const LINK =
-  'flex min-h-8 items-center rounded-cell px-2 text-sm text-muted hover:bg-surface-hover hover:text-content';
+  'flex min-h-8 items-center rounded-cell px-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground';
 </script>
 
 <template>
@@ -41,13 +41,13 @@ const LINK =
     <div
       :class="[
         CARD,
-        'grid grid-cols-2 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:flex xl:flex-col xl:divide-y xl:divide-line',
+        'grid grid-cols-2 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:flex xl:flex-col xl:divide-y xl:divide-border',
       ]"
     >
       <div
         class="flex flex-col items-start justify-center gap-1 px-4 py-3 xl:flex-row xl:items-center xl:justify-between"
       >
-        <span class="text-caption leading-4 text-muted">{{
+        <span class="text-caption leading-4 text-muted-foreground">{{
           $t('admin.contests.general.rail.phase')
         }}</span>
         <ContestPhaseChip :phase="contest.phase" />
@@ -57,13 +57,13 @@ const LINK =
         class="px-4 py-3 max-sm:order-last max-sm:col-span-2"
       />
       <div v-for="stat in stats" :key="stat.key" class="flex flex-col px-4 py-3">
-        <span class="text-caption leading-4 text-muted">{{
+        <span class="text-caption leading-4 text-muted-foreground">{{
           $t(`admin.contests.general.rail.${stat.key}`)
         }}</span>
         <span class="font-display text-section leading-7 font-semibold tabular-nums">{{
           stat.value
         }}</span>
-        <span v-if="stat.note" class="text-caption leading-4 text-muted">
+        <span v-if="stat.note" class="text-caption leading-4 text-muted-foreground">
           {{ $t(`admin.contests.general.rail.${stat.note.key}`, { count: stat.note.count }) }}
         </span>
       </div>
@@ -74,7 +74,7 @@ const LINK =
       :aria-label="$t('admin.form.section.jumpTo')"
     >
       <p
-        class="m-0 px-2 pt-1 pb-1.5 text-caption leading-4 font-semibold tracking-wide text-muted uppercase"
+        class="m-0 px-2 pt-1 pb-1.5 text-caption leading-4 font-semibold tracking-wide text-muted-foreground uppercase"
       >
         {{ $t('admin.form.section.jumpTo') }}
       </p>

@@ -97,12 +97,12 @@ async function submit() {
     </template>
     <InboxNotice :resend="() => resendActivation(form.email)">
       <p>{{ $t('auth.registeredSentTo') }}</p>
-      <p class="font-mono text-subtitle leading-7 font-semibold text-content">
+      <p class="font-mono text-subtitle leading-7 font-semibold text-foreground">
         {{ maskEmail(form.email) }}
       </p>
       <p>{{ $t('auth.registeredOpenMail') }}</p>
     </InboxNotice>
-    <div class="flex flex-col gap-3 text-center text-sm text-muted">
+    <div class="flex flex-col gap-3 text-center text-sm text-muted-foreground">
       <p>{{ $t('auth.heldUsername', { username: form.username }) }}</p>
       <AppButton tone="link" class="self-center font-semibold" @click="registerAgain">
         {{ $t('auth.registerAgain') }}
@@ -175,13 +175,13 @@ async function submit() {
           :aria-describedby="rulesMissing ? 'register-rules-error' : undefined"
           @change="rulesMissing = false"
         />
-        <p v-if="rulesMissing" id="register-rules-error" class="text-meta text-negative">
+        <p v-if="rulesMissing" id="register-rules-error" class="text-meta text-destructive">
           {{ $t('auth.rulesRequired') }}
         </p>
       </div>
       <AuthError :text="summary" />
       <AuthSubmit :pending="pending">{{ $t('auth.submitRegister') }}</AuthSubmit>
-      <p class="text-center text-sm text-muted">
+      <p class="text-center text-sm text-muted-foreground">
         {{ $t('auth.haveAccountPrompt') }}
         <RouterLink :to="{ name: 'login', query: returnQuery }" :class="AUTH_LINK">{{
           $t('auth.submitLogin')

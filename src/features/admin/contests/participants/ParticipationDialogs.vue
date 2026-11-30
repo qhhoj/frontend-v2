@@ -62,7 +62,9 @@ const statusCell = () =>
     @confirm="row && start && !hasUnreadableDate && moveStart.run({ row, start })"
   >
     <div class="flex flex-col gap-4">
-      <p class="m-0 text-muted">{{ $t('admin.contestOps.participants.moveStartBody') }}</p>
+      <p class="m-0 text-muted-foreground">
+        {{ $t('admin.contestOps.participants.moveStartBody') }}
+      </p>
       <AdminDateTimeField
         v-if="row"
         v-model="start"
@@ -71,7 +73,7 @@ const statusCell = () =>
       />
     </div>
     <template #error>
-      <p v-if="moveStart.failure.value" role="alert" class="text-sm text-negative">
+      <p v-if="moveStart.failure.value" role="alert" class="text-sm text-destructive">
         {{ failureTextOf(moveStart.failure.value) }}
       </p>
     </template>
@@ -93,7 +95,7 @@ const statusCell = () =>
     @confirm="row && disqualify.run(row)"
   >
     <template #error>
-      <p v-if="disqualify.failure.value" role="alert" class="text-sm text-negative">
+      <p v-if="disqualify.failure.value" role="alert" class="text-sm text-destructive">
         {{ failureTextOf(disqualify.failure.value) }}
       </p>
     </template>
@@ -109,7 +111,7 @@ const statusCell = () =>
     @confirm="row && restore.run(row)"
   >
     <template #error>
-      <p v-if="restore.failure.value" role="alert" class="text-sm text-negative">
+      <p v-if="restore.failure.value" role="alert" class="text-sm text-destructive">
         {{ failureTextOf(restore.failure.value) }}
       </p>
     </template>
@@ -125,7 +127,7 @@ const statusCell = () =>
     @confirm="row && remove.run(row)"
   >
     <template #error>
-      <p v-if="remove.failure.value" role="alert" class="text-sm text-negative">
+      <p v-if="remove.failure.value" role="alert" class="text-sm text-destructive">
         {{ failureTextOf(remove.failure.value) }}
       </p>
     </template>

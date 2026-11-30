@@ -34,7 +34,7 @@ defineProps<{ kind: ContestPhase }>();
       v-for="row in 3"
       :key="row"
       data-skeleton-region="upcoming-row"
-      class="flex flex-wrap items-center gap-4 border-t border-line px-5 py-4 first:border-t-0"
+      class="flex flex-wrap items-center gap-4 border-t border-border px-5 py-4 first:border-t-0"
     >
       <SkeletonBlock class="size-16 shrink-0 rounded-row" />
       <div class="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -49,7 +49,7 @@ defineProps<{ kind: ContestPhase }>();
       </div>
       <div class="flex flex-col gap-1.5 text-sm">
         <p class="font-mono"><SkeletonBlock text class="w-28" /></p>
-        <p class="text-muted"><SkeletonBlock text class="w-40" /></p>
+        <p class="text-muted-foreground"><SkeletonBlock text class="w-40" /></p>
       </div>
       <SkeletonBlock pill class="h-11 w-36" />
     </div>

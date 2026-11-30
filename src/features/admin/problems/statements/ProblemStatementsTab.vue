@@ -79,7 +79,7 @@ const otherUnsavedText = computed(() => {
   return others.join(' · ') || undefined;
 });
 const SEGMENT =
-  'inline-flex min-h-8 items-center gap-1.5 rounded-pill px-3 text-sm font-semibold whitespace-nowrap text-muted hover:text-content touch:min-h-10 aria-checked:bg-accent-soft aria-checked:text-accent-soft-text';
+  'inline-flex min-h-8 items-center gap-1.5 rounded-pill px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground touch:min-h-10 aria-checked:bg-primary-soft aria-checked:text-primary-soft-foreground';
 </script>
 
 <template>
@@ -88,7 +88,7 @@ const SEGMENT =
       <div
         role="radiogroup"
         :aria-label="$t('admin.problems.statements.slotsLabel')"
-        class="flex max-w-full flex-wrap gap-1 self-start rounded-pill border border-line bg-surface-strong p-1"
+        class="flex max-w-full flex-wrap gap-1 self-start rounded-pill border border-border bg-muted p-1"
       >
         <button
           v-for="item in STATEMENT_SLOTS"
@@ -112,7 +112,7 @@ const SEGMENT =
             data-unsaved
             class="inline-flex items-center gap-1 text-caption leading-4 font-normal"
           >
-            <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-accent" />
+            <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-primary" />
             {{ $t('admin.problems.statements.unsaved') }}
           </span>
         </button>
@@ -177,7 +177,7 @@ const SEGMENT =
         kind="refused"
         :text="failureReasonOf(trustMutation.failure.value)"
       />
-      <p v-if="isFullMarkupHidden" class="text-sm text-muted">
+      <p v-if="isFullMarkupHidden" class="text-sm text-muted-foreground">
         {{ $t('admin.problems.statements.fullMarkupNote') }}
       </p>
     </div>

@@ -47,7 +47,7 @@ const ratedCount = computed(() => ratedHistory(history.value).length);
         <QueryState :loading="ratingsPending" :error="ratingsError" @retry="refetchRatings()">
           <template #skeleton><ProfileOverviewSkeleton part="chart" /></template>
           <template v-if="ratedCount > 0">
-            <p class="mb-3 text-sm text-muted">
+            <p class="mb-3 text-sm text-muted-foreground">
               {{ $t('profile.chartLead', { count: ratedCount }) }}
             </p>
             <RatingChart :history="history" class="w-full" />
@@ -87,12 +87,14 @@ const ratedCount = computed(() => ratedHistory(history.value).length);
           <li v-for="organization in user.organizations" :key="organization.id">
             <RouterLink
               :to="{ name: 'organization', params: { slug: organization.slug } }"
-              class="flex min-w-0 items-center gap-3 rounded-row p-1.5 hover:bg-surface-hover"
+              class="flex min-w-0 items-center gap-3 rounded-row p-1.5 hover:bg-accent"
             >
               <OrganizationLogo :organization="organization" />
               <span class="flex min-w-0 flex-col">
                 <span class="break-words font-semibold">{{ organization.name }}</span>
-                <span class="truncate text-sm text-muted">{{ organization.shortName }}</span>
+                <span class="truncate text-sm text-muted-foreground">{{
+                  organization.shortName
+                }}</span>
               </span>
             </RouterLink>
           </li>

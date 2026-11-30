@@ -148,7 +148,7 @@ const commit = () => setRange(draftMin.value, draftMax.value);
         />
       </div>
       <p
-        class="flex justify-between text-caption leading-4 text-muted tabular-nums"
+        class="flex justify-between text-caption leading-4 text-muted-foreground tabular-nums"
         aria-hidden="true"
       >
         <span>{{ SLIDER.min }}</span

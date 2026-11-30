@@ -25,7 +25,7 @@ const options = computed(() =>
       :model-value="mode"
       @update:model-value="(picked) => (isOpen = picked === 'open')"
     />
-    <p class="text-caption leading-4 text-muted" aria-live="polite">
+    <p class="text-caption leading-4 text-muted-foreground" aria-live="polite">
       {{ $t(`orgAdmin.joinMode.${mode}Hint`) }}
     </p>
   </div>

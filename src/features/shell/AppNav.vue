@@ -17,8 +17,8 @@ const linkEvents = useNavLinkEvents();
 const itemClass = (path: string) => [
   NAV_ITEM_CLASS,
   isCurrent(path)
-    ? 'relative font-bold text-accent-text after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:rounded-pill after:bg-accent'
-    : 'text-muted hover:text-content',
+    ? 'relative font-bold text-primary-text after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:rounded-pill after:bg-primary'
+    : 'text-muted-foreground hover:text-foreground',
 ];
 
 const wrapper = useTemplateRef<HTMLElement>('wrapper');

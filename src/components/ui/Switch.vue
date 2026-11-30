@@ -49,11 +49,11 @@ const SIZES: Record<SwitchSize, { track: string; thumb: string; on: string }> = 
 const colours = computed(() => {
   if (props.disabled)
     return model.value
-      ? { track: 'border-line bg-accent-soft', thumb: 'bg-line-strong' }
-      : { track: 'border-line bg-surface', thumb: 'bg-line-strong' };
+      ? { track: 'border-border bg-primary-soft', thumb: 'bg-border-strong' }
+      : { track: 'border-border bg-card', thumb: 'bg-border-strong' };
   return model.value
-    ? { track: 'border-accent bg-accent', thumb: 'bg-on-accent' }
-    : { track: 'border-line-strong bg-surface-strong', thumb: 'bg-muted' };
+    ? { track: 'border-primary bg-primary', thumb: 'bg-primary-foreground' }
+    : { track: 'border-border-strong bg-muted', thumb: 'bg-muted-foreground' };
 });
 const toggle = () => {
   if (!props.disabled) model.value = !model.value;
@@ -88,10 +88,12 @@ const toggle = () => {
         @click="toggle"
         >{{ label }}</span
       >
-      <span v-if="description" :id="descriptionId" class="text-sm text-muted">{{
+      <span v-if="description" :id="descriptionId" class="text-sm text-muted-foreground">{{
         description
       }}</span>
-      <span v-if="slots.note" :id="noteId" class="text-meta text-muted"><slot name="note" /></span>
+      <span v-if="slots.note" :id="noteId" class="text-meta text-muted-foreground"
+        ><slot name="note"
+      /></span>
     </div>
   </div>
 </template>

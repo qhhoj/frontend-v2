@@ -16,9 +16,9 @@ const locale = useLocaleStore();
 </script>
 
 <template>
-  <aside class="flex flex-col gap-4 rounded-row border border-line bg-surface p-4 md:p-5">
+  <aside class="flex flex-col gap-4 rounded-row border border-border bg-card p-4 md:p-5">
     <div>
-      <p class="text-caption leading-4 font-bold tracking-wide text-muted uppercase">
+      <p class="text-caption leading-4 font-bold tracking-wide text-muted-foreground uppercase">
         {{ $t('admin.polygonLink.source.label') }}
       </p>
       <h2 class="font-display text-base font-semibold break-words">
@@ -26,11 +26,11 @@ const locale = useLocaleStore();
       </h2>
     </div>
     <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
-      <dt class="text-muted">Polygon</dt>
+      <dt class="text-muted-foreground">Polygon</dt>
       <dd class="font-mono break-words">{{ problem.name }} · {{ problem.id }}</dd>
-      <dt class="text-muted">{{ $t('admin.polygonLink.source.owner') }}</dt>
+      <dt class="text-muted-foreground">{{ $t('admin.polygonLink.source.owner') }}</dt>
       <dd>{{ problem.owner }}</dd>
-      <dt class="text-muted">{{ $t('admin.polygonLink.source.package') }}</dt>
+      <dt class="text-muted-foreground">{{ $t('admin.polygonLink.source.package') }}</dt>
       <dd class="flex flex-wrap items-center gap-2">
         <span class="font-mono">{{
           $t('admin.polygonLink.source.packageValue', {
@@ -42,7 +42,7 @@ const locale = useLocaleStore();
         <PackageTypePill :type="problem.latestPackage.type" />
       </dd>
       <template v-if="problem.latestPackage.createdAt">
-        <dt class="text-muted">{{ $t('admin.polygonLink.source.built') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.polygonLink.source.built') }}</dt>
         <dd>
           <time :datetime="problem.latestPackage.createdAt">{{
             formatDate(problem.latestPackage.createdAt, 'datetime', locale.locale)
@@ -50,8 +50,8 @@ const locale = useLocaleStore();
         </dd>
       </template>
     </dl>
-    <div class="flex flex-col gap-2 border-t border-line pt-4">
-      <h3 class="text-caption leading-4 font-bold tracking-wide text-muted uppercase">
+    <div class="flex flex-col gap-2 border-t border-border pt-4">
+      <h3 class="text-caption leading-4 font-bold tracking-wide text-muted-foreground uppercase">
         {{ $t('admin.polygonLink.source.fromPolygon') }}
       </h3>
       <ul class="flex list-disc flex-col gap-1 pl-5 text-sm">
@@ -64,8 +64,8 @@ const locale = useLocaleStore();
         </li>
       </ul>
     </div>
-    <div class="flex flex-col gap-2 border-t border-line pt-4">
-      <h3 class="text-caption leading-4 font-bold tracking-wide text-muted uppercase">
+    <div class="flex flex-col gap-2 border-t border-border pt-4">
+      <h3 class="text-caption leading-4 font-bold tracking-wide text-muted-foreground uppercase">
         {{ $t('admin.polygonLink.source.keptByQhhoj') }}
       </h3>
       <p class="text-sm">{{ $t('admin.polygonLink.source.kept') }}</p>

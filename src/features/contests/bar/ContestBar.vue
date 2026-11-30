@@ -65,7 +65,7 @@ const currentLink = computed(() =>
 /** 44 px targets on a coarse pointer at every width (M-02, D-17): the link is as tall as the bar, at least as wide. */
 const COARSE_TARGET = 'touch:h-11 touch:min-w-11';
 const LINK = [
-  'inline-flex h-8 items-center justify-center gap-1.5 rounded-pill border border-transparent px-2.5 text-meta md:px-3 font-semibold whitespace-nowrap text-muted hover:bg-surface-hover hover:text-content aria-[current=page]:border-accent aria-[current=page]:bg-surface-solid aria-[current=page]:text-accent-soft-text',
+  'inline-flex h-8 items-center justify-center gap-1.5 rounded-pill border border-transparent px-2.5 text-meta md:px-3 font-semibold whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-card aria-[current=page]:text-primary-soft-foreground',
   COARSE_TARGET,
 ];
 </script>
@@ -75,7 +75,7 @@ const LINK = [
     ref="root"
     data-testid="contest-bar"
     :class="[
-      'z-header border-b border-line bg-accent-soft print:hidden',
+      'z-header border-b border-border bg-primary-soft print:hidden',
       !session.impersonatorId && 'sticky top-0',
     ]"
   >
@@ -83,15 +83,15 @@ const LINK = [
       <RouterLink
         :to="{ name: 'contest', params: { key: contestKey } }"
         :class="[
-          'flex min-w-0 items-center gap-1.5 text-sm font-semibold text-accent-soft-text hover:underline',
+          'flex min-w-0 items-center gap-1.5 text-sm font-semibold text-primary-soft-foreground hover:underline',
           COARSE_TARGET,
         ]"
       >
-        <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-accent" />
+        <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-primary" />
         <!-- A phone shows the dot; the status stays the link's name (M-02). -->
         <span class="truncate max-md:sr-only">{{ statusText }} · {{ current.contest.name }}</span>
       </RouterLink>
-      <p class="shrink-0 font-bold text-content">
+      <p class="shrink-0 font-bold text-foreground">
         <span class="sr-only">{{ $t('ranking.timeLeft') }}</span>
         <CountdownTimer
           :key="current.participation.endTime"
@@ -114,7 +114,7 @@ const LINK = [
               <span
                 v-if="link.name === 'contest-announcements' && unread > 0"
                 data-testid="contest-bar-unread"
-                class="inline-flex min-w-5 items-center justify-center rounded-pill bg-accent px-1.5 text-tiny font-semibold text-on-accent tabular-nums"
+                class="inline-flex min-w-5 items-center justify-center rounded-pill bg-primary px-1.5 text-tiny font-semibold text-primary-foreground tabular-nums"
               >
                 <span aria-hidden="true">{{ unread }}</span>
                 <span class="sr-only">{{

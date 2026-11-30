@@ -33,7 +33,7 @@ const compactName = computed(() => translate(labelKey.value));
 /** Notices stack under the full button; under the icon button they float, so the header row keeps its height. */
 const noticeClass = computed(() =>
   props.compact
-    ? 'absolute top-full right-0 z-10 mt-2 w-64 rounded-row border border-line bg-surface-solid p-3'
+    ? 'absolute top-full right-0 z-10 mt-2 w-64 rounded-row border border-border bg-card p-3'
     : '',
 );
 const announcement = computed(() =>
@@ -108,7 +108,7 @@ const selectAll = (event: FocusEvent) => (event.target as HTMLInputElement).sele
     <p
       v-else-if="state === 'failed'"
       role="alert"
-      class="flex items-center gap-2 text-sm text-negative"
+      class="flex items-center gap-2 text-sm text-destructive"
       :class="noticeClass"
     >
       <InlineBit :kind="SHORT_LINK_BITS.problem" />{{ $t(errorMessageKey(failure)) }}

@@ -28,7 +28,7 @@ const maskStyle = computed(() =>
     :aria-hidden="label ? undefined : 'true'"
     data-testid="language-icon"
     class="inline-flex shrink-0 items-center justify-center"
-    :class="isTile ? 'size-8 rounded-cell bg-surface-strong text-content' : 'size-4'"
+    :class="isTile ? 'size-8 rounded-cell bg-muted text-foreground' : 'size-4'"
   >
     <span
       v-if="icon.kind === 'logo'"

@@ -267,9 +267,9 @@ useCommentJump({
   >
     <h2 v-if="isFolded" id="comments-heading">
       <AppButton tone="row" data-testid="comments-fold" aria-expanded="false" @click="unfold">
-        <span class="section-title text-content">{{ $t('comments.title') }}</span>
-        <span class="font-mono text-sm text-muted">(0)</span>
-        <ChevronDown aria-hidden="true" class="ml-auto size-5 text-muted" />
+        <span class="section-title text-foreground">{{ $t('comments.title') }}</span>
+        <span class="font-mono text-sm text-muted-foreground">(0)</span>
+        <ChevronDown aria-hidden="true" class="ml-auto size-5 text-muted-foreground" />
       </AppButton>
     </h2>
     <template v-else>
@@ -277,7 +277,10 @@ useCommentJump({
         <h2 id="comments-heading" ref="heading" tabindex="-1" class="section-title outline-none">
           {{ $t('comments.title') }}
         </h2>
-        <span v-if="data && !isContestHidden && entries.length" class="text-sm text-muted">
+        <span
+          v-if="data && !isContestHidden && entries.length"
+          class="text-sm text-muted-foreground"
+        >
           {{
             lastPage > 1
               ? $t('comments.pageOf', { page: data.pagination.page, last: lastPage })
@@ -302,7 +305,7 @@ useCommentJump({
       <p
         v-if="data && moderates && data.pageLocked && !isContestHidden"
         role="status"
-        class="flex items-center gap-2.5 rounded-card border border-line bg-surface-strong px-4 py-3 text-sm"
+        class="flex items-center gap-2.5 rounded-card border border-border bg-muted px-4 py-3 text-sm"
       >
         <Lock aria-hidden="true" class="size-5 shrink-0" />
         <span>
@@ -316,7 +319,7 @@ useCommentJump({
           }}
         </span>
       </p>
-      <p v-if="reportSent" role="status" class="text-sm text-muted">
+      <p v-if="reportSent" role="status" class="text-sm text-muted-foreground">
         {{ $t('comments.report.sent') }}
       </p>
       <Notice v-if="lockFailed" tone="danger" inline>{{ $t('comments.lockFailed') }}</Notice>
@@ -368,7 +371,7 @@ useCommentJump({
             <EmptyState v-else-if="composerState === 'ready'" compact data-testid="comments-empty">
               {{ $t('comments.empty') }}
             </EmptyState>
-            <p v-if="data.truncatedThreads.length" class="text-sm text-muted">
+            <p v-if="data.truncatedThreads.length" class="text-sm text-muted-foreground">
               {{ $t('comments.truncatedReplies') }}
             </p>
             <NumberedPager

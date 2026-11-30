@@ -53,11 +53,11 @@ const emit = defineEmits<{ remove: [] }>();
 defineOptions({ name: 'UiChip' });
 
 const STATUS_TONES: Record<StatusTone | TagTone, string> = {
-  neutral: 'border-line bg-surface-strong text-muted',
-  accent: 'border-transparent bg-accent-soft text-accent-soft-text',
-  solid: 'border-transparent bg-accent text-on-accent',
+  neutral: 'border-border bg-muted text-muted-foreground',
+  accent: 'border-transparent bg-primary-soft text-primary-soft-foreground',
+  solid: 'border-transparent bg-primary text-primary-foreground',
   success: 'border-transparent bg-positive-bg text-positive',
-  danger: 'border-transparent bg-negative-bg text-negative',
+  danger: 'border-transparent bg-destructive-bg text-destructive',
   warning: 'border-transparent bg-warning-bg text-warning',
   info: 'border-transparent bg-info-bg text-info',
   'tag-1': 'border-transparent bg-tag-1-bg text-tag-1',
@@ -80,14 +80,14 @@ const SIZES: Record<ChipSize, { box: string; icon: string }> = {
   },
 };
 const INTERACTIVE =
-  'relative cursor-pointer transition-colors hover:border-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus touch:after:absolute touch:after:inset-x-0 touch:after:top-1/2 touch:after:h-11 touch:after:-translate-y-1/2';
+  'relative cursor-pointer transition-colors hover:border-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring touch:after:absolute touch:after:inset-x-0 touch:after:top-1/2 touch:after:h-11 touch:after:-translate-y-1/2';
 
-const PRESSED = 'border-accent bg-accent-soft text-accent-soft-text';
+const PRESSED = 'border-primary bg-primary-soft text-primary-soft-foreground';
 const REMOVE =
-  'relative -mr-1 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-pill hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus touch:after:absolute touch:after:top-1/2 touch:after:left-1/2 touch:after:size-11 touch:after:-translate-1/2';
+  'relative -mr-1 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-pill hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring touch:after:absolute touch:after:top-1/2 touch:after:left-1/2 touch:after:size-11 touch:after:-translate-1/2';
 
 const INTERACTIVE_INNER =
-  'relative cursor-pointer hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus touch:after:absolute touch:after:inset-x-0 touch:after:top-1/2 touch:after:h-11 touch:after:-translate-y-1/2';
+  'relative cursor-pointer hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring touch:after:absolute touch:after:inset-x-0 touch:after:top-1/2 touch:after:h-11 touch:after:-translate-y-1/2';
 
 const tag = computed(() => {
   if (props.to) return RouterLink;

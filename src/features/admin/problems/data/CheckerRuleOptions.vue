@@ -203,6 +203,6 @@ const weightsError = computed(() =>
       :label="t(`${key}.percentage`)"
       :description="t(`${key}.percentageHint`)"
     />
-    <p v-else class="text-sm text-muted">{{ t(`${key}.checkerNoOptions`) }}</p>
+    <p v-else class="text-sm text-muted-foreground">{{ t(`${key}.checkerNoOptions`) }}</p>
   </AdminFormSection>
 </template>

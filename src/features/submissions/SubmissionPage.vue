@@ -185,7 +185,7 @@ const hasResultSummary = computed(() => {
         <p
           v-if="live.stale"
           data-testid="stale-reload"
-          class="flex flex-wrap items-center gap-3 text-sm text-muted"
+          class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground"
         >
           <InlineBit kind="sweat" />
           {{ $t('submission.staleReload') }}

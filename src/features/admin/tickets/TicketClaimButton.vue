@@ -59,7 +59,11 @@ async function toggle(isClaim: boolean) {
     >
       {{ $t('admin.tickets.detail.claim') }}
     </button>
-    <span v-else-if="others" class="text-meta text-muted" data-testid="ticket-handled-by">
+    <span
+      v-else-if="others"
+      class="text-meta text-muted-foreground"
+      data-testid="ticket-handled-by"
+    >
       {{ $t('admin.tickets.detail.handledBy', { names: others }) }}
     </span>
   </template>

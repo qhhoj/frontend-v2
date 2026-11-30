@@ -78,8 +78,8 @@ const NUMBER_CELL = `${CELL} text-right font-mono tabular-nums`;
 const CELL_PLACES = {
   test: 'max-sm:col-start-1 max-sm:row-start-1',
   result: 'max-sm:col-start-2 max-sm:row-start-1',
-  time: 'max-sm:col-start-2 max-sm:row-start-2 max-sm:text-left max-sm:text-caption max-sm:text-muted',
-  memory: 'max-sm:col-start-3 max-sm:row-start-2 max-sm:text-caption max-sm:text-muted',
+  time: 'max-sm:col-start-2 max-sm:row-start-2 max-sm:text-left max-sm:text-caption max-sm:text-muted-foreground',
+  memory: 'max-sm:col-start-3 max-sm:row-start-2 max-sm:text-caption max-sm:text-muted-foreground',
   points: 'max-sm:col-start-3 max-sm:row-start-1',
 } as const;
 const pointsClass = (verdict: Verdict) =>
@@ -103,15 +103,19 @@ const isHidden = computed(
         <span class="max-xl:hidden">{{ $t('submission.cases.title') }}</span>
       </h2>
       <h2 v-else class="section-title">{{ $t('submission.cases.title') }}</h2>
-      <span v-if="running" class="text-meta text-muted">{{ $t('submission.liveUpdates') }}</span>
+      <span v-if="running" class="text-meta text-muted-foreground">{{
+        $t('submission.liveUpdates')
+      }}</span>
     </div>
     <div v-if="compileError" class="px-6 pb-4 sm:px-8">
-      <p class="text-meta text-muted">{{ $t('submission.cases.compileLog') }}</p>
+      <p class="text-meta text-muted-foreground">{{ $t('submission.cases.compileLog') }}</p>
       <pre
-        class="mt-1.5 max-h-96 overflow-auto rounded-cell bg-surface-strong p-4 font-mono text-meta leading-relaxed whitespace-pre"
+        class="mt-1.5 max-h-96 overflow-auto rounded-cell bg-muted p-4 font-mono text-meta leading-relaxed whitespace-pre"
         >{{ compileError }}</pre>
     </div>
-    <p v-if="isHidden" class="px-6 pb-6 text-muted sm:px-8">{{ $t('submission.casesHidden') }}</p>
+    <p v-if="isHidden" class="px-6 pb-6 text-muted-foreground sm:px-8">
+      {{ $t('submission.casesHidden') }}
+    </p>
     <div
       v-else-if="hasRows"
       tabindex="0"
@@ -126,7 +130,7 @@ const isHidden = computed(
           }}
         </caption>
         <thead class="max-sm:sr-only">
-          <tr class="text-left text-meta text-muted">
+          <tr class="text-left text-meta text-muted-foreground">
             <th
               v-for="column in COLUMN_KEYS"
               :key="column"
@@ -143,12 +147,12 @@ const isHidden = computed(
             <tr
               :id="row.key"
               data-testid="case-row"
-              class="scroll-mt-20 border-t border-line"
+              class="scroll-mt-20 border-t border-border"
               :class="ROW_CARD"
             >
               <th
                 scope="row"
-                class="text-left font-mono font-normal max-sm:text-meta max-sm:text-muted"
+                class="text-left font-mono font-normal max-sm:text-meta max-sm:text-muted-foreground"
                 :class="[CELL, CELL_PLACES.test]"
               >
                 {{ row.label }}
@@ -170,7 +174,7 @@ const isHidden = computed(
             v-for="number in pendingNumbers"
             :key="`pending-${number}`"
             data-testid="pending-row"
-            class="border-t border-line text-muted"
+            class="border-t border-border text-muted-foreground"
             :class="ROW_CARD"
           >
             <th
@@ -188,10 +192,10 @@ const isHidden = computed(
         </tbody>
       </table>
     </div>
-    <p v-else-if="compileLogHidden" class="px-6 pb-6 text-muted sm:px-8">
+    <p v-else-if="compileLogHidden" class="px-6 pb-6 text-muted-foreground sm:px-8">
       {{ $t('submission.cases.compileLogHidden') }}
     </p>
-    <p v-else-if="!compileError" class="px-6 pb-6 text-muted sm:px-8">
+    <p v-else-if="!compileError" class="px-6 pb-6 text-muted-foreground sm:px-8">
       {{ $t('submission.cases.none') }}
     </p>
     <slot name="footer" />

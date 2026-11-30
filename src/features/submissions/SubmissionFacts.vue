@@ -29,18 +29,18 @@ const now = useNow(CLOCK_REFRESH_MS);
   <Card as="aside" data-testid="submission-facts" class="rounded-card p-6 sm:p-8">
     <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
       <template v-if="inContest">
-        <dt data-fact="contest" class="text-meta text-muted">
+        <dt data-fact="contest" class="text-meta text-muted-foreground">
           {{ $t('submission.facts.contest') }}
         </dt>
         <dd class="min-w-0 [overflow-wrap:anywhere]">
           <RouterLink
             :to="{ name: 'contest', params: { key: inContest.contest.key } }"
-            class="font-semibold text-accent-text underline underline-offset-2 hover:no-underline"
+            class="font-semibold text-primary-text underline underline-offset-2 hover:no-underline"
             >{{ inContest.contest.name }}</RouterLink
           >
         </dd>
       </template>
-      <dt data-fact="problem" class="text-meta text-muted">
+      <dt data-fact="problem" class="text-meta text-muted-foreground">
         {{ $t('submission.facts.problem') }}
       </dt>
       <dd class="min-w-0 [overflow-wrap:anywhere]">
@@ -55,7 +55,9 @@ const now = useNow(CLOCK_REFRESH_MS);
           >{{ problemName ?? submission.problem.name }}</RouterLink
         ><template v-else>{{ NO_VALUE }}</template>
       </dd>
-      <dt data-fact="user" class="text-meta text-muted">{{ $t('submission.facts.user') }}</dt>
+      <dt data-fact="user" class="text-meta text-muted-foreground">
+        {{ $t('submission.facts.user') }}
+      </dt>
       <dd class="min-w-0 [overflow-wrap:anywhere]">
         <UserLink
           v-if="submission.user"
@@ -65,7 +67,7 @@ const now = useNow(CLOCK_REFRESH_MS);
         />
         <template v-else>{{ NO_VALUE }}</template>
       </dd>
-      <dt data-fact="submitted" class="text-meta text-muted">
+      <dt data-fact="submitted" class="text-meta text-muted-foreground">
         {{ $t('submission.facts.submitted') }}
       </dt>
       <dd class="min-w-0">
@@ -82,14 +84,16 @@ const now = useNow(CLOCK_REFRESH_MS);
           }}</time
         >
       </dd>
-      <dt data-fact="language" class="text-meta text-muted">
+      <dt data-fact="language" class="text-meta text-muted-foreground">
         {{ $t('submission.facts.language') }}
       </dt>
       <dd class="min-w-0 font-mono">
         <LanguageLabel v-if="submission.language" :language="submission.language" />
         <template v-else>{{ NO_VALUE }}</template>
       </dd>
-      <dt data-fact="judge" class="text-meta text-muted">{{ $t('submission.facts.judge') }}</dt>
+      <dt data-fact="judge" class="text-meta text-muted-foreground">
+        {{ $t('submission.facts.judge') }}
+      </dt>
       <dd class="min-w-0 font-mono [overflow-wrap:anywhere]">
         {{ submission.judgedOn ?? NO_VALUE }}
       </dd>

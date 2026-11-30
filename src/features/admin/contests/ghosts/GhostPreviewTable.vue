@@ -36,7 +36,7 @@ const columns = computed<AdminColumn[]>(() => [
     >
     <template #cell-cells="{ row }">{{ row.cells.length }}</template>
     <template #cell-status="{ row }">
-      <span :class="row.isUnranked && 'text-muted'">{{ $t(ghostStatusKey(row)) }}</span>
+      <span :class="row.isUnranked && 'text-muted-foreground'">{{ $t(ghostStatusKey(row)) }}</span>
     </template>
     <template v-if="ghosts.length > shown.length" #footer>
       <span>{{

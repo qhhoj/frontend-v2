@@ -69,14 +69,14 @@ const nameOf = (version: CommentVersion) =>
         <h2 class="font-display text-subtitle leading-7 font-semibold">
           {{ $t('comments.revisions.title') }}
         </h2>
-        <span v-if="versions.length" class="text-sm text-muted">
+        <span v-if="versions.length" class="text-sm text-muted-foreground">
           · {{ $t('comments.revisions.count', { count: versions.length - 1 }) }}
         </span>
       </div>
     </template>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton>
-        <p class="text-sm text-muted">{{ $t('comments.revisions.loading') }}</p>
+        <p class="text-sm text-muted-foreground">{{ $t('comments.revisions.loading') }}</p>
       </template>
       <div class="grid grid-cols-1 gap-4 md:grid-cols-[200px_minmax(0,1fr)]">
         <nav :aria-label="$t('comments.revisions.versions')">
@@ -93,7 +93,7 @@ const nameOf = (version: CommentVersion) =>
               >
                 <span class="flex min-w-0 max-w-full flex-col items-start">
                   <span class="font-semibold">{{ nameOf(version) }}</span>
-                  <span v-if="version.at" class="text-caption leading-4 text-muted">
+                  <span v-if="version.at" class="text-caption leading-4 text-muted-foreground">
                     {{ formatDate(version.at, 'datetime', locale.locale) }}
                   </span>
                   <UserLink
@@ -121,18 +121,20 @@ const nameOf = (version: CommentVersion) =>
             <h3 class="text-sm font-semibold">
               {{ $t('comments.revisions.compare', { version: nameOf(chosen) }) }}
             </h3>
-            <p class="text-caption leading-4 text-muted">{{ $t('comments.revisions.legend') }}</p>
+            <p class="text-caption leading-4 text-muted-foreground">
+              {{ $t('comments.revisions.legend') }}
+            </p>
             <div
               role="group"
               :aria-label="$t('comments.revisions.diffLabel')"
-              class="max-h-96 overflow-auto rounded-row border border-line p-1"
+              class="max-h-96 overflow-auto rounded-row border border-border p-1"
             >
               <DiffLines :lines="lines" size="meta" />
             </div>
           </template>
           <pre
             v-else
-            class="max-h-96 overflow-auto rounded-row border border-line p-3 font-mono text-meta leading-relaxed break-words whitespace-pre-wrap"
+            class="max-h-96 overflow-auto rounded-row border border-border p-3 font-mono text-meta leading-relaxed break-words whitespace-pre-wrap"
             >{{ chosen.text }}</pre>
         </section>
       </div>

@@ -20,11 +20,11 @@ const problemLink = (code: string) => ({
 const STATUS_CLASSES: Record<SwitcherStatus, string> = {
   solved: 'text-verdict-ac',
   tried: 'text-verdict-wa',
-  untried: 'text-muted',
-  unknown: 'text-muted',
+  untried: 'text-muted-foreground',
+  unknown: 'text-muted-foreground',
 };
 const LINK =
-  'flex min-h-11 items-center gap-3 rounded-row px-3 py-2 hover:bg-surface-hover aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent-soft-text';
+  'flex min-h-11 items-center gap-3 rounded-row px-3 py-2 hover:bg-accent aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-soft-foreground';
 </script>
 
 <template>
@@ -35,7 +35,7 @@ const LINK =
   >
     <RouterLink
       :to="{ name: 'contest', params: { key: contestKey } }"
-      class="hidden min-h-11 items-center px-3 font-display text-sm font-semibold hover:text-accent-text lg:flex"
+      class="hidden min-h-11 items-center px-3 font-display text-sm font-semibold hover:text-primary-text lg:flex"
       >{{ contestName }}</RouterLink
     >
     <ul class="m-0 flex list-none gap-1 overflow-x-auto p-0 lg:flex-col lg:overflow-visible">

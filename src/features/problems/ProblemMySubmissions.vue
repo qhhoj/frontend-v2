@@ -87,23 +87,26 @@ const rows = computed(() =>
       <template #skeleton>
         <SkeletonBlock v-for="row in SHOWN" :key="row" class="h-11" />
       </template>
-      <p v-if="!latest.length" class="flex items-center gap-2 text-sm text-muted">
+      <p v-if="!latest.length" class="flex items-center gap-2 text-sm text-muted-foreground">
         <InlineBit kind="asleep" />{{ $t('problem.noSubmissions') }}
       </p>
       <ol v-else class="flex flex-col">
         <li
           v-for="{ submission, score } in rows"
           :key="submission.id"
-          class="flex min-h-11 items-center gap-2.5 border-t border-line"
+          class="flex min-h-11 items-center gap-2.5 border-t border-border"
         >
           <RouterLink :to="{ name: 'submission', params: { id: submission.id } }">
             <VerdictBadge :verdict="submissionVerdictOf(submission)" size="sm" />
           </RouterLink>
           <p :data-scale="score.scale" :title="submission.contest?.name" class="min-w-0">
             <span class="font-mono font-bold tabular-nums">{{ score.value }}</span
-            >{{ ' ' }}<span class="text-meta whitespace-nowrap text-muted">{{ score.outOf }}</span>
+            >{{ ' '
+            }}<span class="text-meta whitespace-nowrap text-muted-foreground">{{
+              score.outOf
+            }}</span>
           </p>
-          <time :datetime="submission.date" class="ml-auto text-meta text-muted">{{
+          <time :datetime="submission.date" class="ml-auto text-meta text-muted-foreground">{{
             formatAgoCompact(submission.date, now, locale.locale)
           }}</time>
         </li>

@@ -30,7 +30,9 @@ const performers = computed(() => (home.value?.topPerformers ?? []).slice(0, PER
           <SkeletonBlock v-for="row in 3" :key="row" pill class="h-7 w-full" />
         </div>
       </template>
-      <p v-if="!performers.length" class="text-muted">{{ $t('home.anon.noPerformers') }}</p>
+      <p v-if="!performers.length" class="text-muted-foreground">
+        {{ $t('home.anon.noPerformers') }}
+      </p>
       <ol v-else class="flex flex-col gap-3">
         <li
           v-for="(entry, index) in performers"
@@ -39,14 +41,17 @@ const performers = computed(() => (home.value?.topPerformers ?? []).slice(0, PER
         >
           <span
             class="w-5 shrink-0 text-right font-mono text-sm tabular-nums"
-            :class="medalClass(index + 1) || 'text-muted'"
+            :class="medalClass(index + 1) || 'text-muted-foreground'"
           >
             {{ index + 1 }}
           </span>
           <UserAvatar :username="entry.username" :size="28" />
           <div class="flex min-w-0 flex-1 flex-col">
             <UserName :username="entry.username" :rating="entry.rating" class="truncate" />
-            <span v-if="entry.organization" class="truncate text-caption leading-4 text-muted">
+            <span
+              v-if="entry.organization"
+              class="truncate text-caption leading-4 text-muted-foreground"
+            >
               {{ entry.organization.shortName }}
             </span>
           </div>

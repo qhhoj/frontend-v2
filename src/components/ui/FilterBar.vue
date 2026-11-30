@@ -94,12 +94,12 @@ const removeChip = (key: string) => emit('remove', key);
         <RouterLink
           v-if="exact"
           :to="exact.to"
-          class="absolute inset-x-0 top-full z-20 mt-1 flex min-h-(--qh-control) items-center gap-2 rounded-cell border border-line-strong bg-surface-solid px-3 text-sm font-semibold text-accent-text hover:bg-surface-hover"
+          class="absolute inset-x-0 top-full z-20 mt-1 flex min-h-(--qh-control) items-center gap-2 rounded-cell border border-border-strong bg-card px-3 text-sm font-semibold text-primary-text hover:bg-accent"
         >
           {{ exact.label }}
           <CornerDownLeft
             aria-hidden="true"
-            class="ml-auto size-4 text-muted"
+            class="ml-auto size-4 text-muted-foreground"
             :stroke-width="1.75"
           />
         </RouterLink>
@@ -123,7 +123,7 @@ const removeChip = (key: string) => emit('remove', key);
       </AppButton>
       <span
         v-if="resultText"
-        class="ml-auto text-sm whitespace-nowrap text-muted"
+        class="ml-auto text-sm whitespace-nowrap text-muted-foreground"
         aria-live="polite"
       >
         {{ resultText }}
@@ -133,7 +133,7 @@ const removeChip = (key: string) => emit('remove', key);
       v-if="$slots.filters"
       v-show="isPanelOpen"
       :id="panelId"
-      class="grid gap-3 rounded-row border border-line bg-surface-solid p-3 sm:grid-cols-2 lg:grid-cols-4"
+      class="grid gap-3 rounded-row border border-border bg-card p-3 sm:grid-cols-2 lg:grid-cols-4"
     >
       <slot name="filters" />
     </div>
@@ -141,12 +141,12 @@ const removeChip = (key: string) => emit('remove', key);
       <li v-for="chip in chips" :key="chip.key">
         <button
           type="button"
-          class="inline-flex h-(--qa-chip) items-center gap-1 rounded-pill border border-line-strong bg-surface-solid pr-1.5 pl-2.5 text-caption leading-4 font-semibold hover:bg-surface-hover"
+          class="inline-flex h-(--qa-chip) items-center gap-1 rounded-pill border border-border-strong bg-card pr-1.5 pl-2.5 text-caption leading-4 font-semibold hover:bg-accent"
           :aria-label="$t('common.table.removeFilter', { label: chip.label })"
           @click="removeChip(chip.key)"
         >
           {{ chip.label }}
-          <X aria-hidden="true" class="size-3.5 text-muted" :stroke-width="1.75" />
+          <X aria-hidden="true" class="size-3.5 text-muted-foreground" :stroke-width="1.75" />
         </button>
       </li>
       <li>

@@ -88,9 +88,9 @@ const rows = computed<LinkRow[]>(() => [
     : []),
 ]);
 /** A hairline between rows, as on board C. */
-const DIVIDED = 'border-line not-first:border-t';
+const DIVIDED = 'border-border not-first:border-t';
 const ROW =
-  'flex min-h-11 cursor-pointer items-center gap-3 rounded-row px-3 text-sm hover:bg-surface-hover';
+  'flex min-h-11 cursor-pointer items-center gap-3 rounded-row px-3 text-sm hover:bg-accent';
 </script>
 
 <template>
@@ -105,7 +105,7 @@ const ROW =
       <PdfLink v-if="showPdf" :problem="problem" />
       <ShortLinkButton compact :path="shortLinkPath({ kind: 'problem', code: problem.code })" />
     </template>
-    <ul class="m-0 list-none border-t border-line p-0 pt-1">
+    <ul class="m-0 list-none border-t border-border p-0 pt-1">
       <li v-for="row in rows" :key="row.key" :class="DIVIDED">
         <RouterLink :to="row.to" :data-testid="`${row.key}-link`" :class="ROW">
           <UserAvatar v-if="row.avatarOf" :username="row.avatarOf" :size="32" />

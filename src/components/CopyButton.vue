@@ -22,7 +22,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer));
   <span v-if="clipboardAvailable()" class="inline-flex items-center gap-2">
     <button
       type="button"
-      class="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line-strong bg-surface-solid px-4 text-sm font-semibold text-content"
+      class="inline-flex min-h-11 items-center gap-2 rounded-pill border border-border-strong bg-card px-4 text-sm font-semibold text-foreground"
       :aria-label="label"
       @click="copy"
     >
@@ -34,7 +34,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer));
       />
       <span :class="{ 'max-sm:sr-only': iconOnlyOnPhone }">{{ $t('common.copy') }}</span>
     </button>
-    <span class="text-sm text-muted" aria-live="polite">{{
+    <span class="text-sm text-muted-foreground" aria-live="polite">{{
       copied ? $t('common.copied') : ''
     }}</span>
   </span>

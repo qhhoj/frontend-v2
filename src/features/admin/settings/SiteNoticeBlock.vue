@@ -74,7 +74,9 @@ defineExpose({ save, discard });
       <h2 :id="headingId" class="font-display text-base font-semibold">
         {{ $t('admin.site.notice.title') }}
       </h2>
-      <p class="mt-0.5 max-w-prose text-sm text-muted">{{ $t('admin.site.notice.lead') }}</p>
+      <p class="mt-0.5 max-w-prose text-sm text-muted-foreground">
+        {{ $t('admin.site.notice.lead') }}
+      </p>
     </header>
     <div class="flex items-start gap-2" :data-key="SITE_NOTICE_KEY">
       <AdminField
@@ -103,7 +105,7 @@ defineExpose({ save, discard });
       </div>
     </div>
     <div v-if="trimmed" class="flex flex-col gap-1.5">
-      <span class="text-caption leading-4 font-semibold text-muted">{{
+      <span class="text-caption leading-4 font-semibold text-muted-foreground">{{
         $t('admin.site.notice.preview')
       }}</span>
       <Notice tone="info">
@@ -119,7 +121,7 @@ defineExpose({ save, discard });
       >
         {{ $t('admin.site.notice.takeDown') }}
       </button>
-      <p v-else-if="stored" class="m-0 text-meta text-muted">
+      <p v-else-if="stored" class="m-0 text-meta text-muted-foreground">
         {{ $t('admin.site.notice.takeDownHint') }}
       </p>
     </div>

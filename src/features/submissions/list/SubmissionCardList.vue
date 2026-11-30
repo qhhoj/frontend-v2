@@ -65,20 +65,20 @@ const phoneMeta = (row: SubmissionListItem): PhoneMetaPart[] => [
 ];
 /** On md+ each chip fills a fixed slot with right-aligned tabular figures, so time, memory and language line up across cards. */
 const PILL =
-  'rounded-pill bg-surface-strong px-2.5 py-0.5 font-mono text-caption leading-4 font-semibold whitespace-nowrap text-muted tabular-nums md:text-right';
+  'rounded-pill bg-muted px-2.5 py-0.5 font-mono text-caption leading-4 font-semibold whitespace-nowrap text-muted-foreground tabular-nums md:text-right';
 </script>
 
 <template>
   <ul
     data-testid="submission-card-list"
-    class="m-0 flex list-none flex-col gap-2.5 p-0 max-md:gap-0 max-md:overflow-hidden max-md:rounded-row max-md:border max-md:border-line"
+    class="m-0 flex list-none flex-col gap-2.5 p-0 max-md:gap-0 max-md:overflow-hidden max-md:rounded-row max-md:border max-md:border-border"
     :aria-label="$t('submissions.listName')"
   >
     <li
       v-for="row in submissions"
       :key="row.id"
       :data-id="row.id"
-      class="@container grid min-h-14 cursor-pointer items-center gap-x-3 gap-y-2 bg-surface-solid px-3 py-2 hover:bg-surface-hover max-md:border-t max-md:border-line max-md:first:border-t-0 md:gap-x-4 md:rounded-row md:border md:border-line md:px-5 md:py-3.5"
+      class="@container grid min-h-14 cursor-pointer items-center gap-x-3 gap-y-2 bg-card px-3 py-2 hover:bg-accent max-md:border-t max-md:border-border max-md:first:border-t-0 md:gap-x-4 md:rounded-row md:border md:border-border md:px-5 md:py-3.5"
       :class="[
         pickedIds
           ? 'grid-cols-[auto_auto_minmax(0,1fr)_auto_auto] md:grid-cols-[auto_auto_minmax(0,1fr)_16.5rem_auto]'
@@ -104,7 +104,9 @@ const PILL =
           :label="contestProblemOf(row)?.label"
           show-code
         />
-        <p class="mt-0.5 flex min-w-0 items-center overflow-hidden text-meta text-muted md:hidden">
+        <p
+          class="mt-0.5 flex min-w-0 items-center overflow-hidden text-meta text-muted-foreground md:hidden"
+        >
           <template v-for="(part, index) in phoneMeta(row)" :key="part.kind">
             <span v-if="index > 0" aria-hidden="true" class="mx-0.5 shrink-0">·</span>
             <time
@@ -134,7 +136,7 @@ const PILL =
           </template>
         </p>
         <div
-          class="mt-1 hidden min-w-0 items-center gap-x-2 gap-y-1 text-sm text-muted md:flex md:flex-wrap"
+          class="mt-1 hidden min-w-0 items-center gap-x-2 gap-y-1 text-sm text-muted-foreground md:flex md:flex-wrap"
         >
           <UserLink
             v-if="isShown('user') && row.user"

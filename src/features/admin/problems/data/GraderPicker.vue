@@ -60,7 +60,7 @@ const allowMain = computed({
 
     <ul
       v-if="grader === 'interactive' || grader === 'signature'"
-      class="m-0 list-none divide-y divide-line rounded-cell border border-line p-0"
+      class="m-0 list-none divide-y divide-border rounded-cell border border-border p-0"
     >
       <DataSourceRow
         :code="code"

@@ -44,18 +44,18 @@ const cautionTitle = (caution: PreviewCaution) =>
 <template>
   <section
     data-testid="polygon-link-preview"
-    class="flex flex-col gap-3 rounded-row border border-line bg-surface-strong p-4"
+    class="flex flex-col gap-3 rounded-row border border-border bg-muted p-4"
   >
     <div class="flex flex-wrap items-start justify-between gap-2">
       <h2 class="font-display text-title leading-7 font-bold break-words">
         {{ problem.title ?? problem.name }}
-        <span class="font-mono text-sm font-normal text-muted"
+        <span class="font-mono text-sm font-normal text-muted-foreground"
           >{{ problem.name }} · #{{ problem.id }}</span
         >
       </h2>
       <PackageStatePill :state="problem.latestPackage.state" />
     </div>
-    <p class="text-sm text-muted [overflow-wrap:anywhere]">
+    <p class="text-sm text-muted-foreground [overflow-wrap:anywhere]">
       {{ meta }} · {{ $t('admin.polygonLink.link.notLinked') }}
     </p>
     <Notice

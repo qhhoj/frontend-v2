@@ -3,4 +3,4 @@ export const formatDelta = (delta: number): string => (delta > 0 ? `+${delta}` :
 
 /** Text colour of a rating change: gains positive, losses negative, none plain. */
 export const deltaToneClass = (delta: number | null): string =>
-  !delta ? 'text-content' : delta > 0 ? 'text-positive' : 'text-negative';
+  !delta ? 'text-foreground' : delta > 0 ? 'text-positive' : 'text-destructive';

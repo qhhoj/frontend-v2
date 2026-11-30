@@ -23,7 +23,9 @@ const session = useSessionStore();
     <PageHeader :title="problem.name">
       <template #above>
         <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm">
-          <span class="font-mono text-muted [overflow-wrap:anywhere]">{{ problem.code }}</span>
+          <span class="font-mono text-muted-foreground [overflow-wrap:anywhere]">{{
+            problem.code
+          }}</span>
           <Chip v-if="problem.group" data-testid="problem-group-chip" tone="accent">{{
             problemTypeLabel(problem.group)
           }}</Chip>
@@ -37,7 +39,7 @@ const session = useSessionStore();
       </template>
     </PageHeader>
     <slot name="strip" />
-    <hr class="-mx-6 mt-4 border-line sm:-mx-8" />
+    <hr class="-mx-6 mt-4 border-border sm:-mx-8" />
     <div v-if="$slots.default" class="mt-4"><slot /></div>
   </div>
 </template>

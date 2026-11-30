@@ -92,7 +92,7 @@ function menuOf(judge: Judge): RowMenuItem[] {
       <span class="block font-mono font-semibold break-all">{{ row.name }}</span>
       <span
         v-if="row.description"
-        class="block max-w-80 truncate text-caption leading-4 text-muted"
+        class="block max-w-80 truncate text-caption leading-4 text-muted-foreground"
         >{{ row.description }}</span
       >
     </template>

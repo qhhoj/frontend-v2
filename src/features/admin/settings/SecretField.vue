@@ -46,7 +46,7 @@ const cancelReplacing = () => (part.value = { ...part.value, isReplacing: false,
       </button>
       <slot name="actions" />
     </div>
-    <p v-if="part.isSet && !part.isReplacing" class="font-mono text-sm text-muted">
+    <p v-if="part.isSet && !part.isReplacing" class="font-mono text-sm text-muted-foreground">
       {{ t('admin.settings.secret.masked') }}
     </p>
     <AdminField
@@ -65,6 +65,6 @@ const cancelReplacing = () => (part.value = { ...part.value, isReplacing: false,
         :class="INPUT"
       />
     </AdminField>
-    <p v-else class="text-caption leading-4 text-muted">{{ hint }}</p>
+    <p v-else class="text-caption leading-4 text-muted-foreground">{{ hint }}</p>
   </div>
 </template>

@@ -57,12 +57,20 @@ const items = computed<MenuItem[]>(() => [
       <template #item="{ item, props: itemProps }">
         <RouterLink v-if="item.to" v-slot="{ href, navigate }" :to="item.to" custom>
           <a v-bind="itemProps.action" :href="href" @click="navigate">
-            <component :is="item.rowIcon" aria-hidden="true" class="size-4 shrink-0 text-muted" />
+            <component
+              :is="item.rowIcon"
+              aria-hidden="true"
+              class="size-4 shrink-0 text-muted-foreground"
+            />
             {{ item.label }}
           </a>
         </RouterLink>
         <a v-else v-bind="itemProps.action">
-          <component :is="item.rowIcon" aria-hidden="true" class="size-4 shrink-0 text-muted" />
+          <component
+            :is="item.rowIcon"
+            aria-hidden="true"
+            class="size-4 shrink-0 text-muted-foreground"
+          />
           {{ item.label }}
         </a>
       </template>

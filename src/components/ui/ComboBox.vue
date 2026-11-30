@@ -44,14 +44,14 @@ const isInvalid = computed(() => props.invalid || field?.value.invalid === 'true
 const passThrough = computed(() => ({
   root: {
     class: [
-      'relative flex h-(--qh-control) w-full min-w-0 cursor-pointer items-center rounded-cell border bg-surface-solid pl-3 text-base text-content has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus',
-      isInvalid.value ? 'border-negative' : 'border-line-control',
+      'relative flex h-(--qh-control) w-full min-w-0 cursor-pointer items-center rounded-cell border bg-card pl-3 text-base text-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring',
+      isInvalid.value ? 'border-destructive' : 'border-input',
     ],
   },
   // The empty state is the placeholder: muted, so it does not read as a chosen value.
   label: {
     class:
-      'min-h-11 flex-1 truncate py-2 focus-visible:outline-none data-[p~=placeholder]:text-muted',
+      'min-h-11 flex-1 truncate py-2 focus-visible:outline-none data-[p~=placeholder]:text-muted-foreground',
     id: field?.value.id,
     'aria-describedby': props.describedBy ?? field?.value.describedBy,
   },

@@ -24,7 +24,7 @@ const chosen = computed(
 
 <template>
   <label class="relative" :class="toolbarControlClass(active)">
-    <span class="text-muted">{{ label }}:</span>
+    <span class="text-muted-foreground">{{ label }}:</span>
     <span aria-hidden="true" class="grid max-w-44 pr-5 text-left">
       <span
         v-for="option in options"

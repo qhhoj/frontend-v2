@@ -50,7 +50,10 @@ const formattedValue = (member: OrganizationMember, column: MemberColumn) =>
             class="truncate"
             :title="row.username"
           />
-          <span v-if="row.displayName !== row.username" class="truncate text-sm text-muted">
+          <span
+            v-if="row.displayName !== row.username"
+            class="truncate text-sm text-muted-foreground"
+          >
             {{ row.displayName }}
           </span>
         </span>

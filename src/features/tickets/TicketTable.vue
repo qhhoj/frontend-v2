@@ -26,7 +26,7 @@ const now = useNow(60_000);
         }}
       </caption>
       <thead>
-        <tr class="text-left text-meta text-muted">
+        <tr class="text-left text-meta text-muted-foreground">
           <th scope="col" :class="TICKET_COLUMNS.title.header">
             {{ $t('tickets.columns.title') }}
           </th>
@@ -45,17 +45,17 @@ const now = useNow(60_000);
         </tr>
       </thead>
       <tbody>
-        <tr v-for="ticket in tickets" :key="ticket.id" class="border-t border-line">
+        <tr v-for="ticket in tickets" :key="ticket.id" class="border-t border-border">
           <td :class="TICKET_COLUMNS.title.cell">
             <RouterLink
               :to="{ name: 'ticket', params: { id: ticket.id } }"
-              class="block leading-6 font-semibold text-content hover:underline"
+              class="block leading-6 font-semibold text-foreground hover:underline"
             >
               {{ ticket.title }}
             </RouterLink>
             <div class="mt-1.5 flex min-h-[54px] flex-wrap items-center gap-2 md:min-h-[22px]">
               <TicketLinkChip :link="ticket.link" />
-              <span class="font-mono text-caption leading-4 text-muted">{{
+              <span class="font-mono text-caption leading-4 text-muted-foreground">{{
                 shortTicketId(ticket.id)
               }}</span>
               <span class="md:hidden">

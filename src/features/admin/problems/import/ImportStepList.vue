@@ -13,8 +13,8 @@ const downloadText = computed(() => downloadTextOf(props.job));
 
 const MARK_CLASS: Record<StepStatus, string> = {
   done: 'bg-verdict-ac-bg text-verdict-ac',
-  current: 'border-2 border-accent text-accent-text',
-  pending: 'bg-surface-strong text-muted',
+  current: 'border-2 border-primary text-primary-text',
+  pending: 'bg-muted text-muted-foreground',
   failed: 'bg-verdict-wa-bg text-verdict-wa',
 };
 const labelKey = (key: string, status: StepStatus) =>
@@ -45,14 +45,16 @@ const labelKey = (key: string, status: StepStatus) =>
       <span class="flex min-w-0 flex-1 flex-col gap-1 pt-1">
         <span
           :class="
-            step.status === 'current' || step.status === 'failed' ? 'font-semibold' : 'text-muted'
+            step.status === 'current' || step.status === 'failed'
+              ? 'font-semibold'
+              : 'text-muted-foreground'
           "
         >
           {{ $t(labelKey(step.key, step.status)) }}
           <span class="sr-only">({{ $t(`admin.polygon.progress.status.${step.status}`) }})</span>
         </span>
         <template v-if="step.key === 'downloading' && step.status === 'current' && download">
-          <span class="text-sm text-muted">{{ downloadText }}</span>
+          <span class="text-sm text-muted-foreground">{{ downloadText }}</span>
           <ProgressBar
             v-if="download.share !== null"
             :value="Math.round(download.share * 100)"

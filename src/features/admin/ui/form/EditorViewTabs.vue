@@ -37,6 +37,6 @@ const tabs = computed<AdminFilterTab[]>(() =>
 <template>
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
     <AdminFilterTabs :tabs="tabs" :current="view" :label="t(`${KEY}.label`)" />
-    <p class="m-0 text-sm text-muted">{{ t(`${KEY}.lead.${view}`) }}</p>
+    <p class="m-0 text-sm text-muted-foreground">{{ t(`${KEY}.lead.${view}`) }}</p>
   </div>
 </template>

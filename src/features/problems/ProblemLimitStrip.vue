@@ -34,7 +34,7 @@ const locale = useLocaleStore();
 const status = computed(() => viewerStatusOf(props.problem.viewerStatus));
 const points = computed(() => formatNumber(props.problem.points, locale.locale, 2, false));
 const io = computed(() => props.problem.io);
-const LINK = 'inline-flex min-h-11 items-center gap-1 font-semibold text-accent-text underline';
+const LINK = 'inline-flex min-h-11 items-center gap-1 font-semibold text-primary-text underline';
 </script>
 
 <template>
@@ -75,7 +75,7 @@ const LINK = 'inline-flex min-h-11 items-center gap-1 font-semibold text-accent-
         >
       </li>
     </ul>
-    <p class="flex flex-wrap items-center gap-x-3 text-meta text-muted">
+    <p class="flex flex-wrap items-center gap-x-3 text-meta text-muted-foreground">
       <!-- An uploaded PDF is shown inline right under the tabs; only the rendered one needs a button up here. -->
       <PdfLink v-if="!problem.pdfStatementUrl" :problem="problem" />
       <RouterLink

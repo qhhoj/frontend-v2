@@ -10,7 +10,7 @@ import { ownResultView } from './own-result';
 /** `inline` draws the result as coloured text on one line (the problem page's facts card), not as a chip. */
 const props = defineProps<{ problem: ContestProblem; context: RankingContext; inline?: boolean }>();
 const INLINE_TONES: Record<CellKind, string> = {
-  empty: 'text-muted',
+  empty: 'text-muted-foreground',
   'first-solve': 'text-verdict-ac',
   solved: 'text-verdict-ac',
   partial: 'text-verdict-partial',
@@ -56,7 +56,7 @@ const cellLabel = computed(() => {
     </span>
     <span
       aria-hidden="true"
-      class="mt-1 block text-caption leading-snug text-muted xl:whitespace-nowrap"
+      class="mt-1 block text-caption leading-snug text-muted-foreground xl:whitespace-nowrap"
     >
       {{ cellLabel }}
     </span>
@@ -69,8 +69,13 @@ const cellLabel = computed(() => {
     <BitLoop data-testid="judging-bit" kind="judging" class="[--bit-px:2px]" />
     {{ $t('contests.problems.pending') }}
   </span>
-  <span v-else-if="view.kind === 'attempted'" class="text-meta whitespace-nowrap text-muted">
+  <span
+    v-else-if="view.kind === 'attempted'"
+    class="text-meta whitespace-nowrap text-muted-foreground"
+  >
     {{ $t('contests.problems.attempted', { count: view.attempts }, view.attempts) }}
   </span>
-  <span v-else class="text-meta whitespace-nowrap text-muted">{{ $t('ranking.cell.empty') }}</span>
+  <span v-else class="text-meta whitespace-nowrap text-muted-foreground">{{
+    $t('ranking.cell.empty')
+  }}</span>
 </template>

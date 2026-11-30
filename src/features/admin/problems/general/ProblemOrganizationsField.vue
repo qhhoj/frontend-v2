@@ -76,14 +76,14 @@ function add() {
         v-for="organizationId in ids"
         :key="organizationId"
         data-testid="organization-chip"
-        class="inline-flex min-h-11 items-center gap-1 rounded-pill border border-line py-0.5 pl-3 text-sm"
+        class="inline-flex min-h-11 items-center gap-1 rounded-pill border border-border py-0.5 pl-3 text-sm"
         :class="lockReason(organizationId) && 'pr-3'"
       >
         <span>{{ nameOf(organizationId) }}</span>
         <button
           v-if="!lockReason(organizationId)"
           type="button"
-          class="inline-flex size-11 items-center justify-center rounded-full hover:bg-surface-hover"
+          class="inline-flex size-11 items-center justify-center rounded-full hover:bg-accent"
           :aria-label="$t('admin.ui.removeChip', { name: nameOf(organizationId) })"
           @click="remove(organizationId)"
         >
@@ -91,14 +91,14 @@ function add() {
         </button>
         <span
           v-else
-          class="inline-flex items-center text-muted"
+          class="inline-flex items-center text-muted-foreground"
           :title="lockReason(organizationId)!"
         >
           <Lock aria-hidden="true" class="size-3.5" />
           <span class="sr-only">{{ lockReason(organizationId) }}</span>
         </span>
       </li>
-      <li v-if="ids.length === 0" class="text-sm text-muted">
+      <li v-if="ids.length === 0" class="text-sm text-muted-foreground">
         {{ $t('admin.problems.people.orgSite') }}
       </li>
     </ul>
@@ -115,8 +115,8 @@ function add() {
       <option value="">{{ $t('admin.problems.people.orgAdd') }}</option>
       <option v-for="owner in addable" :key="owner.id" :value="owner.id">{{ owner.name }}</option>
     </select>
-    <p v-if="error" :id="`${id}-error`" class="text-sm text-negative">{{ error }}</p>
-    <p v-else :id="`${id}-hint`" class="text-caption leading-4 text-muted">
+    <p v-if="error" :id="`${id}-error`" class="text-sm text-destructive">{{ error }}</p>
+    <p v-else :id="`${id}-hint`" class="text-caption leading-4 text-muted-foreground">
       {{ $t('admin.problems.people.orgMoveHint') }}
     </p>
     <Notice v-if="isSiteMoveRefused" tone="warning" compact data-testid="organization-site-notice">

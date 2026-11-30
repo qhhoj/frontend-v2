@@ -51,7 +51,7 @@ const ACCESS_CODE = 'judge.contest_access_code';
       class="m-0 flex items-center gap-2 text-sm lg:col-span-2"
       data-testid="contest-owner-access"
     >
-      <Lock class="size-4 shrink-0 text-muted" aria-hidden="true" />
+      <Lock class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       {{ $t('admin.creation.contest.ownerAccess', { name: owner.name }) }}
     </p>
     <AdminCheckbox

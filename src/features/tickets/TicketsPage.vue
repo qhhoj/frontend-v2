@@ -90,7 +90,7 @@ const isDefaultList = computed(
           <template v-else>
             <TicketTable :tickets="tickets" />
             <footer
-              class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 text-meta text-muted md:px-6"
+              class="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 text-meta text-muted-foreground md:px-6"
             >
               <span>
                 {{ $t('tickets.footer', { total: formatNumber(total, locale.locale) })

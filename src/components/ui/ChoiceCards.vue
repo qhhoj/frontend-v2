@@ -27,10 +27,8 @@ defineProps<{
         v-for="option in options"
         :key="option.value"
         :data-testid="`${name}-${option.value}`"
-        class="flex min-h-11 cursor-pointer items-start gap-3 rounded-cell border px-3 py-2.5 transition-colors has-[:checked]:border-accent has-[:checked]:bg-surface-hover has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent"
-        :class="
-          model === option.value ? 'border-accent' : 'border-line-control hover:bg-surface-hover'
-        "
+        class="flex min-h-11 cursor-pointer items-start gap-3 rounded-cell border px-3 py-2.5 transition-colors has-[:checked]:border-primary has-[:checked]:bg-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary"
+        :class="model === option.value ? 'border-primary' : 'border-input hover:bg-accent'"
       >
         <input
           v-model="model"
@@ -41,7 +39,7 @@ defineProps<{
         />
         <span class="flex min-w-0 flex-col">
           <span class="text-sm font-semibold">{{ option.label }}</span>
-          <span class="text-sm text-muted">{{ option.description }}</span>
+          <span class="text-sm text-muted-foreground">{{ option.description }}</span>
           <slot name="extra" :option="option" />
         </span>
       </label>

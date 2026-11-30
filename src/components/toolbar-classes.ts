@@ -4,8 +4,8 @@
  * the control's focused child (`has-[:focus-visible]`), so a wrapper around a native input or select shows it too.
  */
 export const toolbarControlClass = (active: boolean) =>
-  `inline-flex h-(--qh-control) items-center gap-1.5 rounded-row border px-3.5 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
+  `inline-flex h-(--qh-control) items-center gap-1.5 rounded-row border px-3.5 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring ${
     active
-      ? 'border-accent bg-accent-soft font-medium text-accent-soft-text'
-      : 'border-line-strong bg-surface text-content hover:bg-surface-hover'
+      ? 'border-primary bg-primary-soft font-medium text-primary-soft-foreground'
+      : 'border-border-strong bg-card text-foreground hover:bg-accent'
   }`;

@@ -51,7 +51,7 @@ const timeLeftOf = (contest: ContestListItem) =>
           <div
             v-for="row in 2"
             :key="row"
-            class="flex flex-col gap-2.5 rounded-card border border-line p-4"
+            class="flex flex-col gap-2.5 rounded-card border border-border p-4"
           >
             <SkeletonBlock pill class="h-7 w-24" />
             <p class="font-display text-subtitle leading-7 font-semibold">
@@ -68,7 +68,7 @@ const timeLeftOf = (contest: ContestListItem) =>
         <article
           v-for="contest in contests"
           :key="contest.key"
-          class="flex flex-col gap-2.5 rounded-card border border-line p-4"
+          class="flex flex-col gap-2.5 rounded-card border border-border p-4"
         >
           <div class="flex flex-wrap items-center gap-1.5">
             <PhasePill phase="running" />
@@ -77,11 +77,11 @@ const timeLeftOf = (contest: ContestListItem) =>
           <h3 class="font-display text-subtitle leading-7 font-semibold">
             <RouterLink
               :to="{ name: 'contest', params: { key: contest.key } }"
-              class="hover:text-accent-text"
+              class="hover:text-primary-text"
               >{{ contest.name }}</RouterLink
             >
           </h3>
-          <p class="font-mono text-meta text-muted">
+          <p class="font-mono text-meta text-muted-foreground">
             {{
               $t('home.anon.contestants', {
                 key: contest.key,
@@ -103,7 +103,7 @@ const timeLeftOf = (contest: ContestListItem) =>
       </div>
       <div v-else class="flex flex-wrap items-center gap-3 py-2">
         <StateBit variant="contest" size="inline" />
-        <p class="text-muted">{{ $t('home.noLiveContest') }}</p>
+        <p class="text-muted-foreground">{{ $t('home.noLiveContest') }}</p>
         <SeeAllLink :to="{ name: 'contests' }">{{ $t('home.browseContests') }}</SeeAllLink>
       </div>
     </QueryState>

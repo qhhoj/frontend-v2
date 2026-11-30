@@ -28,11 +28,11 @@ usePageTitle(() => organization.value?.name);
     </StatePanel>
   </div>
   <div v-else class="flex flex-col">
-    <div class="min-w-0 border-b border-line bg-surface-solid">
+    <div class="min-w-0 border-b border-border bg-card">
       <div class="page-gutter flex min-w-0 flex-col gap-2 py-3">
         <RouterLink
           :to="{ name: 'organizations' }"
-          class="w-fit text-caption leading-4 text-accent-text hover:underline"
+          class="w-fit text-caption leading-4 text-primary-text hover:underline"
         >
           {{ $t('orgs.back') }}
         </RouterLink>

@@ -32,8 +32,8 @@ defineExpose({
       class="min-h-14 justify-between rounded-none px-4"
       @click="emit('toggle')"
     >
-      <span class="font-display text-base font-bold text-content">{{ $t('submit.title') }}</span>
-      <ChevronUp class="size-5 text-muted" aria-hidden="true" />
+      <span class="font-display text-base font-bold text-foreground">{{ $t('submit.title') }}</span>
+      <ChevronUp class="size-5 text-muted-foreground" aria-hidden="true" />
     </AppButton>
   </header>
   <header v-else>
@@ -46,7 +46,7 @@ defineExpose({
       @pointerup="drag.onPointerup"
       @pointercancel="drag.onPointercancel"
     >
-      <span aria-hidden="true" class="h-1 w-10 rounded-pill bg-line-strong"></span>
+      <span aria-hidden="true" class="h-1 w-10 rounded-pill bg-border-strong"></span>
     </div>
     <div class="flex items-center justify-between gap-3 px-4 pb-1">
       <h2 ref="title" tabindex="-1" class="font-display text-base font-bold outline-none">

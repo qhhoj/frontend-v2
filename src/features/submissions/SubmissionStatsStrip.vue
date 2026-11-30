@@ -65,7 +65,7 @@ const figures = computed(() => {
   <div data-testid="stats-strip" class="flex flex-col gap-3">
     <Card
       as="div"
-      class="flex flex-wrap items-center gap-x-5 gap-y-1 py-1 pr-1.5 pl-4 text-meta text-muted"
+      class="flex flex-wrap items-center gap-x-5 gap-y-1 py-1 pr-1.5 pl-4 text-meta text-muted-foreground"
     >
       <p v-if="!stats && !pending" class="sr-only">{{ $t('submissions.stats.unavailable') }}</p>
       <dl class="m-0 flex flex-wrap items-center gap-x-5 gap-y-1 py-1.5">
@@ -76,7 +76,7 @@ const figures = computed(() => {
           :class="{ 'max-sm:hidden': !PHONE_FIGURES.has(figure.id) }"
         >
           <dt class="order-2">{{ $t(figure.labelKey) }}</dt>
-          <dd class="order-1 m-0 font-mono text-sm font-bold text-content tabular-nums">
+          <dd class="order-1 m-0 font-mono text-sm font-bold text-foreground tabular-nums">
             <SkeletonBlock
               v-if="pending && !stats"
               data-skeleton-region="value"
@@ -88,7 +88,7 @@ const figures = computed(() => {
           <!-- Said in words as well: colour alone is not a message. -->
           <dd
             v-if="figure.id === 'judges' && hasNoJudge"
-            class="order-3 m-0 font-semibold text-negative"
+            class="order-3 m-0 font-semibold text-destructive"
           >
             {{ $t('submissions.stats.noJudge') }}
           </dd>

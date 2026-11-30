@@ -22,7 +22,7 @@ const model = computed<MenuEntry[]>(() =>
         :ref="(el) => setOpener(el as HTMLElement | null)"
         type="button"
         data-testid="nav-more"
-        :class="[NAV_ITEM_CLASS, 'gap-1 text-muted hover:text-content']"
+        :class="[NAV_ITEM_CLASS, 'gap-1 text-muted-foreground hover:text-foreground']"
         aria-haspopup="menu"
         :aria-expanded="open"
         @click="toggle"

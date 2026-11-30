@@ -54,7 +54,7 @@ const largest = computed(() =>
       <RouterLink
         v-if="canOpenList"
         :to="{ name: adminRouteName('submissions'), query: { status: 'QU' } }"
-        class="ml-auto text-sm font-semibold text-accent-text underline"
+        class="ml-auto text-sm font-semibold text-primary-text underline"
       >
         {{ $t('admin.judges.queue.openQueued') }}
       </RouterLink>
@@ -65,7 +65,7 @@ const largest = computed(() =>
       </template>
       <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div v-for="tile in tiles" :key="tile.key">
-          <dt class="text-sm text-muted">{{ $t(`admin.judges.queue.${tile.key}`) }}</dt>
+          <dt class="text-sm text-muted-foreground">{{ $t(`admin.judges.queue.${tile.key}`) }}</dt>
           <dd class="font-display text-display leading-8 font-semibold">{{ tile.value }}</dd>
         </div>
       </dl>
@@ -73,7 +73,7 @@ const largest = computed(() =>
         <li
           v-for="alert in alerts"
           :key="alert.kind + alert.subject"
-          class="rounded-row border border-negative p-3 text-sm text-negative"
+          class="rounded-row border border-destructive p-3 text-sm text-destructive"
         >
           {{
             $t(`admin.judges.queue.alerts.${alert.kind}`, {
@@ -88,7 +88,7 @@ const largest = computed(() =>
           <h3 id="queue-priority" class="mb-2 text-sm font-semibold">
             {{ $t('admin.judges.queue.byPriority') }}
           </h3>
-          <p v-if="!data.byPriority.length" class="text-sm text-muted">
+          <p v-if="!data.byPriority.length" class="text-sm text-muted-foreground">
             {{ $t('admin.judges.queue.empty') }}
           </p>
           <ul class="flex flex-col gap-2 text-sm">
@@ -97,9 +97,9 @@ const largest = computed(() =>
                 <span>{{ $t(`admin.judges.queue.priority.${priorityKey(row.priority)}`) }}</span>
                 <span class="font-mono">{{ formatNumber(row.count, locale.locale) }}</span>
               </span>
-              <span class="h-1.5 rounded-pill bg-surface-hover" aria-hidden="true">
+              <span class="h-1.5 rounded-pill bg-accent" aria-hidden="true">
                 <span
-                  class="block h-full rounded-pill bg-accent"
+                  class="block h-full rounded-pill bg-primary"
                   :style="{ width: `${(row.count / largest) * 100}%` }"
                 />
               </span>
@@ -110,10 +110,10 @@ const largest = computed(() =>
           <h3 id="queue-language" class="mb-2 text-sm font-semibold">
             {{ $t('admin.judges.queue.byLanguage') }}
           </h3>
-          <p v-if="!data.byLanguage.length" class="text-sm text-muted">
+          <p v-if="!data.byLanguage.length" class="text-sm text-muted-foreground">
             {{ $t('admin.judges.queue.empty') }}
           </p>
-          <ul class="flex flex-col divide-y divide-line text-sm">
+          <ul class="flex flex-col divide-y divide-border text-sm">
             <li
               v-for="row in data.byLanguage"
               :key="row.id"
@@ -123,7 +123,11 @@ const largest = computed(() =>
               <span class="flex gap-3">
                 <span class="font-mono">{{ formatNumber(row.count, locale.locale) }}</span>
                 <span
-                  :class="row.onlineJudges === 0 ? 'font-semibold text-negative' : 'text-muted'"
+                  :class="
+                    row.onlineJudges === 0
+                      ? 'font-semibold text-destructive'
+                      : 'text-muted-foreground'
+                  "
                 >
                   {{ $t('admin.judges.queue.judgesOnline', { count: row.onlineJudges }) }}
                 </span>

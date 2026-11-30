@@ -54,7 +54,9 @@ const seatsText = computed(() => {
       <h3 :id="`join-requests-${slug}`" class="font-display text-base font-semibold">
         {{ $t('admin.organizations.requests.title') }}
       </h3>
-      <span data-testid="seats-line" class="text-sm text-muted tabular-nums">{{ seatsText }}</span>
+      <span data-testid="seats-line" class="text-sm text-muted-foreground tabular-nums">{{
+        seatsText
+      }}</span>
     </header>
     <JoinRequestTable
       :rows="requests.data.value?.items ?? []"

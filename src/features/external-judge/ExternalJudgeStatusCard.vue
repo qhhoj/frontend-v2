@@ -34,7 +34,7 @@ const isHidden = computed(() => !session.isStaff && query.data.value?.enabled !=
         <SkeletonBlock text class="mt-2 w-64" />
       </template>
       <template v-if="query.data.value">
-        <p v-if="!query.data.value.enabled" class="text-muted">
+        <p v-if="!query.data.value.enabled" class="text-muted-foreground">
           {{ $t('externalJudge.status.disabled') }}
         </p>
         <template v-else>
@@ -50,7 +50,10 @@ const isHidden = computed(() => !session.isStaff && query.data.value?.enabled !=
               <Chip size="md">{{ oj }}</Chip>
             </li>
           </ul>
-          <p v-if="query.data.value.checkedAt" class="mt-3 text-caption leading-4 text-muted">
+          <p
+            v-if="query.data.value.checkedAt"
+            class="mt-3 text-caption leading-4 text-muted-foreground"
+          >
             {{
               $t('externalJudge.status.checkedAt', {
                 time: formatDate(query.data.value.checkedAt, 'datetime', locale.locale),

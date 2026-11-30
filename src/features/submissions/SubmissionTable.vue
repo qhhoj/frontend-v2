@@ -146,10 +146,10 @@ const widthOf = (key: ColumnSlot) => fullColumnClass(key, !props.columnKeys);
             v-for="(row, index) in submissions"
             :key="row.id"
             :data-id="row.id"
-            class="cursor-pointer border-t border-line hover:bg-surface-hover"
+            class="cursor-pointer border-t border-border hover:bg-accent"
             :class="{
               'row-added': highlightIds.has(row.id),
-              'bg-accent-soft hover:bg-accent-soft': isOwn(row),
+              'bg-primary-soft hover:bg-primary-soft': isOwn(row),
             }"
             @click="openRow($event, row.id)"
             @auxclick="openRowInTab($event, row.id)"
@@ -164,7 +164,7 @@ const widthOf = (key: ColumnSlot) => fullColumnClass(key, !props.columnKeys);
             </td>
             <td
               v-if="rankStart !== undefined"
-              :class="[bodyCell, 'text-right font-semibold text-muted tabular-nums']"
+              :class="[bodyCell, 'text-right font-semibold text-muted-foreground tabular-nums']"
             >
               {{ rankStart + index }}
             </td>
@@ -185,14 +185,14 @@ const widthOf = (key: ColumnSlot) => fullColumnClass(key, !props.columnKeys);
               :class="[
                 bodyCell,
                 tierOf('cost'),
-                'text-right font-mono text-meta whitespace-nowrap text-muted tabular-nums',
+                'text-right font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums',
               ]"
             >
               {{ costText(row) }}
             </td>
             <td
               v-if="isShown('language')"
-              :class="[bodyCell, tierOf('language'), 'truncate text-muted']"
+              :class="[bodyCell, tierOf('language'), 'truncate text-muted-foreground']"
               :title="row.language?.name"
             >
               <LanguageLabel v-if="row.language" :language="row.language" />
@@ -200,7 +200,7 @@ const widthOf = (key: ColumnSlot) => fullColumnClass(key, !props.columnKeys);
             </td>
             <td
               v-if="isShown('when')"
-              :class="[bodyCell, tierOf('when'), 'whitespace-nowrap text-muted']"
+              :class="[bodyCell, tierOf('when'), 'whitespace-nowrap text-muted-foreground']"
             >
               <time :datetime="row.date" :title="formatDate(row.date, 'datetime', locale.locale)">{{
                 formatAgoCompact(row.date, now, locale.locale)

@@ -112,7 +112,7 @@ async function removeShare() {
             <Chip tone="warning" size="sm" class="self-start">{{
               $t('share.list.takenDown')
             }}</Chip>
-            <span class="text-meta text-muted [overflow-wrap:anywhere]">{{
+            <span class="text-meta text-muted-foreground [overflow-wrap:anywhere]">{{
               $t('share.list.takenDownReason', { reason: row.takenDown.reason })
             }}</span>
           </span>

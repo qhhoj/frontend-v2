@@ -72,7 +72,7 @@ watch(
 );
 const copyPanelId = useId();
 const formId = useId();
-const HEAD = 'px-2 py-2 text-meta font-semibold text-muted';
+const HEAD = 'px-2 py-2 text-meta font-semibold text-muted-foreground';
 </script>
 
 <template>
@@ -139,13 +139,13 @@ const HEAD = 'px-2 py-2 text-meta font-semibold text-muted';
                 $t('admin.contests.problems.tableLabel')
               }}
             </caption>
-            <thead class="text-left text-muted max-md:sr-only">
+            <thead class="text-left text-muted-foreground max-md:sr-only">
               <tr>
                 <th scope="col" :class="HEAD">
                   <span class="flex items-center gap-3">
                     <input
                       type="checkbox"
-                      class="size-4 accent-accent"
+                      class="size-4 accent-primary"
                       :checked="selection.isAllSelected.value"
                       :indeterminate="selection.isSomeSelected.value"
                       :aria-label="$t('admin.contests.bulk.selectPage')"
@@ -195,18 +195,23 @@ const HEAD = 'px-2 py-2 text-meta font-semibold text-muted';
               />
             </tbody>
           </table>
-          <p v-if="rows.length === 0" class="m-0 px-2 py-6 text-center text-sm text-muted">
+          <p
+            v-if="rows.length === 0"
+            class="m-0 px-2 py-6 text-center text-sm text-muted-foreground"
+          >
             {{ $t('admin.contests.problems.empty') }}
           </p>
         </div>
-        <ul class="m-0 flex list-none flex-col gap-1 p-0 text-caption leading-4 text-muted">
+        <ul
+          class="m-0 flex list-none flex-col gap-1 p-0 text-caption leading-4 text-muted-foreground"
+        >
           <li>{{ $t('admin.contests.problems.orderLine') }}</li>
           <li v-if="showLimits">{{ $t('admin.contests.problems.prefixLine') }}</li>
           <li v-if="!hasLimits">
             {{ $t('admin.contests.problems.limitsLine') }}
             <button
               type="button"
-              class="font-semibold text-accent-text underline"
+              class="font-semibold text-primary-text underline"
               :aria-pressed="showLimits"
               data-testid="contest-limits-toggle"
               @click="showLimits = !showLimits"
@@ -224,7 +229,7 @@ const HEAD = 'px-2 py-2 text-meta font-semibold text-muted';
             {{ $t('admin.contests.problems.rescoreWarning') }}
             <RouterLink
               :to="{ name: 'admin-contestActions', params: { key: contest.key } }"
-              class="font-semibold text-accent-text underline"
+              class="font-semibold text-primary-text underline"
               >{{ $t('admin.contests.problems.rescoreLink') }}</RouterLink
             >
           </li>
@@ -236,7 +241,7 @@ const HEAD = 'px-2 py-2 text-meta font-semibold text-muted';
                 params: { key: contest.key },
                 hash: '#contest-actions-problem',
               }"
-              class="font-semibold text-accent-text underline"
+              class="font-semibold text-primary-text underline"
               data-testid="contest-rejudge-link"
               >{{ $t('admin.contests.problems.rejudgeLink') }}</RouterLink
             >

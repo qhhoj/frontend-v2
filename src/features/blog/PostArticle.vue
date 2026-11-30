@@ -72,7 +72,7 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
     <UserContent class="post-body" :html="post.contentHtml" />
     <footer
       data-testid="post-actions"
-      class="flex flex-wrap items-center gap-4 border-t border-line pt-4"
+      class="flex flex-wrap items-center gap-4 border-t border-border pt-4"
     >
       <VoteControl
         orientation="row"
@@ -83,13 +83,13 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
         :send="send"
         @voted="refreshPosts"
       />
-      <span v-if="!canVote" class="text-meta text-muted">
+      <span v-if="!canVote" class="text-meta text-muted-foreground">
         {{ $t(voteDisabledKey(session.user !== null)) }}
       </span>
       <RouterLink
         v-if="post.commentCount > 0"
         :to="{ name: 'post', params: { id: post.id }, hash: '#comments' }"
-        class="font-semibold text-accent-text hover:underline touch:-my-3.5 touch:py-3.5"
+        class="font-semibold text-primary-text hover:underline touch:-my-3.5 touch:py-3.5"
       >
         {{ $t('blogPost.comments', { count: post.commentCount }) }}
       </RouterLink>

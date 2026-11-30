@@ -23,7 +23,7 @@ const to = computed(() => ({
     <template #action>
       <RouterLink
         :to="to"
-        class="inline-flex min-h-11 items-center font-semibold text-accent-text underline"
+        class="inline-flex min-h-11 items-center font-semibold text-primary-text underline"
       >
         {{ $t(target === 1 ? 'pager.toFirst' : 'pager.toLast', { page: target }) }}
       </RouterLink>

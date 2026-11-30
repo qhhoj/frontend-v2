@@ -39,7 +39,7 @@ const state = computed(() => {
       :tone="TONE[state]"
       :label="$t('orgQuota.meterLabel', { label, percent: percent.percent })"
     />
-    <div class="flex flex-wrap justify-between gap-2 text-sm text-muted">
+    <div class="flex flex-wrap justify-between gap-2 text-sm text-muted-foreground">
       <span>{{ detail }}</span
       ><span v-if="!unlimited" class="tabular-nums">{{ percent.percent }}%</span>
     </div>

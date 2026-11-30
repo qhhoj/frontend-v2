@@ -128,7 +128,7 @@ const LEAD_KEYS = {
       <summary class="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
         <ChevronRight
           aria-hidden="true"
-          class="size-4 text-muted transition-transform group-open:rotate-90"
+          class="size-4 text-muted-foreground transition-transform group-open:rotate-90"
           :stroke-width="1.75"
         />
         {{ $t('admin.polygonLink.history.showAll') }}

@@ -29,8 +29,8 @@ const assignedLink = computed(() => ({
   query: { scope: 'all', open: '1', assignee: session.user?.username ?? '' },
 }));
 const STRIP =
-  'flex min-h-[68px] flex-wrap items-center gap-3 rounded-row bg-surface-strong px-4 py-3 text-sm';
-const LINK = 'inline-flex min-h-11 items-center font-semibold text-accent-text hover:underline';
+  'flex min-h-[68px] flex-wrap items-center gap-3 rounded-row bg-muted px-4 py-3 text-sm';
+const LINK = 'inline-flex min-h-11 items-center font-semibold text-primary-text hover:underline';
 </script>
 
 <template>

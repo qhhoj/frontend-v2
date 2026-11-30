@@ -32,7 +32,7 @@ const save = () => patch({ notes: draft.value }, () => (isEdited.value = false))
           v-model="draft"
           name="notes"
           rows="5"
-          class="rounded-cell border border-line-control bg-surface px-3.5 py-2.5 text-base text-content"
+          class="rounded-cell border border-input bg-card px-3.5 py-2.5 text-base text-foreground"
           @input="isEdited = true"
         />
       </label>
@@ -43,8 +43,8 @@ const save = () => patch({ notes: draft.value }, () => (isEdited.value = false))
       </div>
     </form>
     <p v-else class="whitespace-pre-wrap text-sm">{{ ticket.notes || $t('ticket.noNotes') }}</p>
-    <p class="text-meta text-muted">{{ $t('ticket.notesHint') }}</p>
-    <p v-if="failureKey" role="alert" class="text-meta text-negative">
+    <p class="text-meta text-muted-foreground">{{ $t('ticket.notesHint') }}</p>
+    <p v-if="failureKey" role="alert" class="text-meta text-destructive">
       {{ $t(failureKey) }}
     </p>
   </GlassCard>

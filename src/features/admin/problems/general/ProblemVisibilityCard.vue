@@ -84,8 +84,8 @@ function openDialog() {
     data-testid="problem-visibility"
     :aria-labelledby="`${KEY}-title`"
     :class="[
-      'flex flex-col gap-3 rounded-row border bg-surface p-4 sm:p-5',
-      isPublic ? 'border-line' : 'border-accent',
+      'flex flex-col gap-3 rounded-row border bg-card p-4 sm:p-5',
+      isPublic ? 'border-border' : 'border-primary',
     ]"
   >
     <div class="flex flex-wrap items-start gap-3">
@@ -93,7 +93,7 @@ function openDialog() {
         <h2 :id="`${KEY}-title`" class="m-0 text-base font-semibold">
           {{ $t(`${KEY}.title.${audience}`) }}
         </h2>
-        <p class="m-0 text-meta text-muted">
+        <p class="m-0 text-meta text-muted-foreground">
           {{ $t(`${KEY}.lead.${isPublic ? shownTo : 'private'}`) }}
         </p>
       </div>
@@ -115,11 +115,11 @@ function openDialog() {
         </AppButton>
       </div>
     </div>
-    <p v-if="!canChange" class="m-0 text-meta text-muted">
+    <p v-if="!canChange" class="m-0 text-meta text-muted-foreground">
       {{ needsPermissionText('judge.change_public_visibility') }}
     </p>
     <div v-if="!isPublic && data.data.value" class="flex flex-wrap items-center gap-1.5">
-      <span class="text-meta text-muted">{{
+      <span class="text-meta text-muted-foreground">{{
         $t(missing.length ? `${KEY}.missing` : `${KEY}.ready`)
       }}</span>
       <AdminChip
@@ -156,7 +156,7 @@ function openDialog() {
         <div
           v-if="missing.length"
           role="status"
-          class="mt-3 rounded-row border border-line bg-warning-bg px-3 py-2 text-sm text-warning"
+          class="mt-3 rounded-row border border-border bg-warning-bg px-3 py-2 text-sm text-warning"
           data-testid="problem-visibility-warning"
         >
           <p class="m-0 font-semibold">{{ $t(`${KEY}.publish.warning`) }}</p>
@@ -167,7 +167,7 @@ function openDialog() {
           </ul>
         </div>
         <label v-if="canSetDate" class="mt-3 flex min-h-11 items-center gap-2 text-sm">
-          <input v-model="isDateNow" type="checkbox" class="size-5 accent-accent" />
+          <input v-model="isDateNow" type="checkbox" class="size-5 accent-primary" />
           {{ $t(`${KEY}.publish.dateNow`) }}
         </label>
       </template>

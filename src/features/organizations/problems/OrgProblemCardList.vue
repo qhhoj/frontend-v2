@@ -28,7 +28,7 @@ const emit = defineEmits<{
   <div class="flex flex-col">
     <OrgSelectBox
       v-if="isAdmin"
-      class="self-start text-sm text-muted"
+      class="self-start text-sm text-muted-foreground"
       :checked="isAllSelected"
       :label="$t('orgProblems.selectAll')"
       @change="emit('toggle-all')"
@@ -39,7 +39,7 @@ const emit = defineEmits<{
       <li
         v-for="row in rows"
         :key="row.code"
-        class="flex items-start gap-1 border-t border-line py-3"
+        class="flex items-start gap-1 border-t border-border py-3"
       >
         <OrgSelectBox
           v-if="isAdmin"
@@ -51,7 +51,7 @@ const emit = defineEmits<{
           <p class="m-0 text-sm">
             <OrgProblemName :row="row" />
           </p>
-          <p class="m-0 font-mono text-meta text-muted">{{ row.code }}</p>
+          <p class="m-0 font-mono text-meta text-muted-foreground">{{ row.code }}</p>
           <OrgProblemTags v-if="row.tags.length" :tags="row.tags" />
           <div v-if="isAdmin" class="flex flex-wrap gap-2">
             <OrgProblemActions

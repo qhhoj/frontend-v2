@@ -11,7 +11,7 @@ const COLUMN_KEYS = ['title', 'status', 'assignees', 'messages', 'updated'] as c
   <div class="overflow-x-auto">
     <table aria-hidden="true" class="w-full border-collapse text-sm">
       <thead>
-        <tr class="text-left text-meta text-muted">
+        <tr class="text-left text-meta text-muted-foreground">
           <th
             v-for="column in COLUMN_KEYS"
             :key="column"
@@ -23,7 +23,7 @@ const COLUMN_KEYS = ['title', 'status', 'assignees', 'messages', 'updated'] as c
         </tr>
       </thead>
       <tbody>
-        <tr v-for="row in ROW_COUNT" :key="row" class="border-t border-line">
+        <tr v-for="row in ROW_COUNT" :key="row" class="border-t border-border">
           <td :class="TICKET_COLUMNS.title.cell">
             <div class="block leading-6"><SkeletonBlock text class="w-56" /></div>
             <div class="mt-1.5 flex min-h-[54px] flex-wrap items-center gap-2 md:min-h-[22px]">

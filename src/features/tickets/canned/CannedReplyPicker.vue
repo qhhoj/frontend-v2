@@ -44,7 +44,7 @@ function choose(reply: CannedReply) {
       <p :id="titleId" class="font-display text-subtitle leading-7 font-bold">
         {{ $t('cannedPicker.title') }}
       </p>
-      <p class="text-meta text-muted">{{ $t('cannedPicker.hint') }}</p>
+      <p class="text-meta text-muted-foreground">{{ $t('cannedPicker.hint') }}</p>
       <QueryState
         :loading="query.isLoading.value"
         :error="query.error.value"
@@ -71,18 +71,20 @@ function choose(reply: CannedReply) {
           <li v-for="reply in replies" :key="reply.id">
             <button
               type="button"
-              class="flex min-h-11 w-full flex-col items-start gap-0.5 rounded-row px-3 py-2 text-left hover:bg-surface-hover"
+              class="flex min-h-11 w-full flex-col items-start gap-0.5 rounded-row px-3 py-2 text-left hover:bg-accent"
               @click="choose(reply)"
             >
               <span class="text-sm font-semibold">{{ reply.title }}</span>
-              <span class="line-clamp-1 text-caption leading-4 text-muted">{{ reply.body }}</span>
+              <span class="line-clamp-1 text-caption leading-4 text-muted-foreground">{{
+                reply.body
+              }}</span>
             </button>
           </li>
         </ul>
       </QueryState>
       <RouterLink
         :to="{ name: adminRouteName('cannedReplies') }"
-        class="inline-flex min-h-11 items-center self-start text-sm font-semibold text-accent-text"
+        class="inline-flex min-h-11 items-center self-start text-sm font-semibold text-primary-text"
       >
         {{ $t('cannedPicker.manage') }}
       </RouterLink>

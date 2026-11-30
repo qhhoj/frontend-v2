@@ -45,13 +45,13 @@ const statementLabel = ({ language, title }: PolygonProblem['statements'][number
 <template>
   <section
     v-if="statements.length > 0"
-    class="flex flex-col gap-4 border-t border-line pt-4"
+    class="flex flex-col gap-4 border-t border-border pt-4"
     data-testid="polygon-languages"
   >
     <h3 class="font-display font-semibold">
       {{ $t('admin.polygonLink.configure.languages.title') }}
     </h3>
-    <p v-if="statements.length === 1" class="text-sm text-muted">
+    <p v-if="statements.length === 1" class="text-sm text-muted-foreground">
       {{ $t('admin.polygonLink.configure.languages.single', { language: languages[0] }) }}
     </p>
     <template v-else>
@@ -85,7 +85,7 @@ const statementLabel = ({ language, title }: PolygonProblem['statements'][number
         <legend class="mb-1.5 text-sm font-semibold">
           {{ $t('admin.polygonLink.configure.languages.others') }}
         </legend>
-        <p v-if="errors.others" class="text-sm text-negative">{{ errors.others }}</p>
+        <p v-if="errors.others" class="text-sm text-destructive">{{ errors.others }}</p>
         <div class="@container grid gap-4 @md:grid-cols-2">
           <FormField
             v-for="language in others"
@@ -129,7 +129,7 @@ const statementLabel = ({ language, title }: PolygonProblem['statements'][number
       </FormField>
       <p
         v-else-if="importTutorial !== false"
-        class="text-sm text-muted"
+        class="text-sm text-muted-foreground"
         data-testid="polygon-tutorial-line"
       >
         {{

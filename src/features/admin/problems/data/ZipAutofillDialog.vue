@@ -54,8 +54,8 @@ function apply() {
   visible.value = false;
 }
 const HEAD =
-  'border-b border-line px-2 py-1.5 text-left text-caption leading-4 font-semibold text-muted';
-const CELL = 'border-b border-line px-2 py-1.5';
+  'border-b border-border px-2 py-1.5 text-left text-caption leading-4 font-semibold text-muted-foreground';
+const CELL = 'border-b border-border px-2 py-1.5';
 </script>
 
 <template>
@@ -81,7 +81,7 @@ const CELL = 'border-b border-line px-2 py-1.5';
       <p class="text-base font-semibold" role="status">
         {{ $t('admin.problems.data.autofill.found', { count: pairing.pairs.length }) }}
       </p>
-      <p v-if="pairing.pairs.length === 0" class="text-sm text-muted">
+      <p v-if="pairing.pairs.length === 0" class="text-sm text-muted-foreground">
         {{ $t('admin.problems.data.autofill.rules') }}
       </p>
       <fieldset v-if="cases.length > 0 && pairing.pairs.length > 0" class="flex flex-wrap gap-2">
@@ -91,13 +91,13 @@ const CELL = 'border-b border-line px-2 py-1.5';
         <label
           v-for="option in ['append', 'replace'] as const"
           :key="option"
-          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-line-control px-4 text-sm font-semibold has-[:checked]:bg-accent-soft has-[:checked]:text-accent-soft-text has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus"
+          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-input px-4 text-sm font-semibold has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
         >
           <input v-model="mode" type="radio" :value="option" class="sr-only" />
           {{ $t(`admin.problems.data.autofill.modes.${option}`, { count: cases.length }) }}
         </label>
       </fieldset>
-      <p v-if="skippedCount > 0" class="text-sm text-muted">
+      <p v-if="skippedCount > 0" class="text-sm text-muted-foreground">
         {{ $t('admin.problems.data.autofill.skipped', { count: skippedCount }) }}
       </p>
       <AdminField
@@ -123,7 +123,7 @@ const CELL = 'border-b border-line px-2 py-1.5';
         v-if="pairs.length > 0"
         role="region"
         tabindex="0"
-        class="max-h-72 min-w-0 overflow-auto rounded-cell border border-line focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+        class="max-h-72 min-w-0 overflow-auto rounded-cell border border-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         :aria-label="$t('admin.problems.data.autofill.previewLabel')"
       >
         <table class="w-full border-separate border-spacing-0 text-sm">
@@ -132,7 +132,7 @@ const CELL = 'border-b border-line px-2 py-1.5';
               $t('admin.problems.data.autofill.previewLabel')
             }}
           </caption>
-          <thead class="sticky top-0 bg-surface-solid">
+          <thead class="sticky top-0 bg-card">
             <tr>
               <th scope="col" :class="HEAD">#</th>
               <th scope="col" :class="HEAD">{{ $t('admin.problems.data.cases.columns.input') }}</th>
@@ -146,7 +146,7 @@ const CELL = 'border-b border-line px-2 py-1.5';
           </thead>
           <tbody>
             <tr v-for="(pair, index) in pairs" :key="pair.key" data-testid="autofill-pair">
-              <td :class="[CELL, 'text-muted tabular-nums']">{{ index + 1 }}</td>
+              <td :class="[CELL, 'text-muted-foreground tabular-nums']">{{ index + 1 }}</td>
               <td :class="[CELL, 'font-mono break-all']">{{ pair.input }}</td>
               <td :class="[CELL, 'font-mono break-all']">{{ pair.output }}</td>
               <td :class="[CELL, 'text-right tabular-nums']">{{ shares[index] }}</td>
@@ -157,7 +157,7 @@ const CELL = 'border-b border-line px-2 py-1.5';
       <section
         v-if="pairing.unpaired.length > 0"
         data-testid="autofill-unpaired"
-        class="flex flex-col gap-2 rounded-cell border border-line bg-surface-strong p-3"
+        class="flex flex-col gap-2 rounded-cell border border-border bg-muted p-3"
       >
         <h3 class="flex items-center gap-1.5 text-sm font-semibold">
           <TriangleAlert
@@ -167,7 +167,7 @@ const CELL = 'border-b border-line px-2 py-1.5';
           />
           {{ $t('admin.problems.data.autofill.unpaired', { count: pairing.unpaired.length }) }}
         </h3>
-        <p class="text-caption leading-4 text-muted">
+        <p class="text-caption leading-4 text-muted-foreground">
           {{ $t('admin.problems.data.autofill.unpairedHint') }}
         </p>
         <ul class="flex flex-wrap gap-1.5">
@@ -179,7 +179,7 @@ const CELL = 'border-b border-line px-2 py-1.5';
         </ul>
       </section>
       <details v-if="pairing.others.length > 0" class="text-sm">
-        <summary class="inline-flex min-h-8 cursor-pointer items-center text-muted">
+        <summary class="inline-flex min-h-8 cursor-pointer items-center text-muted-foreground">
           {{ $t('admin.problems.data.autofill.others', { count: pairing.others.length }) }}
         </summary>
         <ul class="mt-2 flex flex-wrap gap-1.5">
@@ -190,7 +190,7 @@ const CELL = 'border-b border-line px-2 py-1.5';
           </li>
         </ul>
       </details>
-      <div class="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
+      <div class="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
         <button type="button" :class="BUTTON.ghost" @click="visible = false">
           {{ dismissLabel ?? $t('common.cancel') }}
         </button>

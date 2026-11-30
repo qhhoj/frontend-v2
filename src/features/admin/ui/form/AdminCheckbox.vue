@@ -33,7 +33,7 @@ const lockedText = computed(() => (props.lockedBy ? needsPermissionText(props.lo
     <span
       v-if="lockedBy"
       :id="lockedId"
-      class="pl-8 text-caption leading-4 text-muted"
+      class="pl-8 text-caption leading-4 text-muted-foreground"
       :title="isSuperuser ? lockedBy : undefined"
     >
       {{ lockedText }}

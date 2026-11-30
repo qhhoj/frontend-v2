@@ -59,7 +59,7 @@ const SYSTEM_CODES: readonly VerdictCode[] = ['IE', 'AB'];
 export const BLOCK_TONE_CLASSES: Record<BlockTone, string> = {
   ac: 'bg-verdict-ac-solid text-on-verdict-solid',
   /** The partial ink is dark on light themes and pale on dark ones, so the text takes the card colour to stay readable on both. */
-  pc: 'bg-verdict-partial text-surface-solid',
+  pc: 'bg-verdict-partial text-card',
   wa: 'bg-verdict-wa-solid text-on-verdict-solid',
   tle: 'bg-verdict-tle-solid text-on-verdict-solid',
   rte: 'bg-verdict-rte-solid text-on-verdict-solid',

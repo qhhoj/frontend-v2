@@ -40,7 +40,7 @@ const tierLabelKey = computed(() => `tiers.${tier.value ?? 'unrated'}`);
             <span :class="nameClass" class="font-semibold [overflow-wrap:anywhere]">
               {{ username }}
             </span>
-            <span class="text-sm text-muted">{{ $t(tierLabelKey) }}</span>
+            <span class="text-sm text-muted-foreground">{{ $t(tierLabelKey) }}</span>
           </div>
         </div>
         <AppButton :to="{ name: 'user', params: { username } }" block>

@@ -49,12 +49,14 @@ provide(FIELD_CONTROL, control);
 <template>
   <div class="flex flex-col gap-1.5">
     <div class="flex items-baseline justify-between gap-3">
-      <label :for="id" class="text-sm font-semibold text-content">
+      <label :for="id" class="text-sm font-semibold text-foreground">
         {{ label
         }}<template v-if="required"
-          ><span aria-hidden="true" class="ml-0.5 text-negative">*</span
+          ><span aria-hidden="true" class="ml-0.5 text-destructive">*</span
           ><span class="sr-only">{{ $t('form.required') }}</span></template
-        ><span v-if="optional" class="font-normal text-muted">{{ ` ${$t('form.optional')}` }}</span>
+        ><span v-if="optional" class="font-normal text-muted-foreground">{{
+          ` ${$t('form.optional')}`
+        }}</span>
       </label>
       <slot name="label-end" />
     </div>
@@ -64,7 +66,7 @@ provide(FIELD_CONTROL, control);
     <p
       v-else-if="hint"
       :id="hintId"
-      class="text-muted"
+      class="text-muted-foreground"
       :class="scale === 'admin' ? 'text-caption leading-4' : 'text-meta'"
     >
       {{ hint }}

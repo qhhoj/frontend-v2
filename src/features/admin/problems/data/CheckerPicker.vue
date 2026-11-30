@@ -55,7 +55,7 @@ const familyOptions = computed(() => [
       :options="familyOptions"
     />
     <div v-if="family !== 'stock'" class="flex flex-col gap-4">
-      <ul class="m-0 list-none rounded-cell border border-line p-0">
+      <ul class="m-0 list-none rounded-cell border border-border p-0">
         <DataSourceRow
           :code="code"
           kind="customChecker"
@@ -73,7 +73,7 @@ const familyOptions = computed(() => [
         data-testid="checker-file-missing"
         :text="t(`${key}.checkerFileMissing`)"
       />
-      <p v-if="family === 'themis'" class="text-sm text-muted" data-testid="themis-hint">
+      <p v-if="family === 'themis'" class="text-sm text-muted-foreground" data-testid="themis-hint">
         {{ t(`${key}.themisHint`) }}
       </p>
     </div>

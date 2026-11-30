@@ -90,12 +90,12 @@ const syncOptionsTo = computed(() => ({
     >
       <ImportOutcomeHeader :kind="kind" :title="reading.title" :line="reading.line" />
       <ImportStepBar :steps="steps" :attention="kind === 'attention'" />
-      <p v-if="reading.hint" class="text-meta text-muted">{{ reading.hint }}</p>
+      <p v-if="reading.hint" class="text-meta text-muted-foreground">{{ reading.hint }}</p>
 
       <div v-if="kind === 'failed'" class="flex flex-col gap-1" data-testid="import-failure">
         <p class="font-semibold">{{ reading.cause }}</p>
         <p class="text-sm">{{ reading.fix }}</p>
-        <p v-if="reading.detail" class="font-mono text-meta break-words text-muted">
+        <p v-if="reading.detail" class="font-mono text-meta break-words text-muted-foreground">
           {{ $t(`${KEY}.serverSays`, { text: reading.detail }) }}
         </p>
       </div>
@@ -112,7 +112,7 @@ const syncOptionsTo = computed(() => ({
         v-if="(kind === 'done' || kind === 'attention') && job?.result?.localEdits"
         :local-edits="job.result.localEdits"
       />
-      <p v-if="pollFailure && !stop" class="text-meta text-muted">
+      <p v-if="pollFailure && !stop" class="text-meta text-muted-foreground">
         {{ $t('admin.polygon.progress.pollFailed') }}
       </p>
 
@@ -161,11 +161,11 @@ const syncOptionsTo = computed(() => ({
         </AppButton>
       </div>
 
-      <details class="group border-t border-line pt-3">
+      <details class="group border-t border-border pt-3">
         <summary class="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold">
           <ChevronRight
             aria-hidden="true"
-            class="size-4 text-muted transition-transform group-open:rotate-90"
+            class="size-4 text-muted-foreground transition-transform group-open:rotate-90"
             :stroke-width="1.75"
           />
           {{ $t(`${KEY}.stepsFold`) }}

@@ -44,7 +44,7 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
       <Notice role="status" tone="warning" class="flex-1">
         <i18n-t keypath="auth.changePassword.breached" tag="span">
           <template #username>
-            <strong class="font-mono text-content">{{ session.user?.username }}</strong>
+            <strong class="font-mono text-foreground">{{ session.user?.username }}</strong>
           </template>
         </i18n-t>
       </Notice>

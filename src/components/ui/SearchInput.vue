@@ -40,7 +40,7 @@ const clear = () => (typed.value = '');
   <div v-bind="frame" class="relative min-w-0">
     <Search
       aria-hidden="true"
-      class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+      class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
     />
     <input
       v-bind="input"
@@ -48,12 +48,12 @@ const clear = () => (typed.value = '');
       type="search"
       :aria-label="label"
       :placeholder="placeholder ?? label"
-      class="h-(--qh-control) w-full min-w-0 appearance-none rounded-cell border border-line-control bg-surface-solid pr-11 pl-9 text-base text-content placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+      class="h-(--qh-control) w-full min-w-0 appearance-none rounded-cell border border-input bg-card pr-11 pl-9 text-base text-foreground placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
     />
     <button
       v-if="clearable && typed"
       type="button"
-      class="absolute top-1/2 right-0 flex size-(--qh-control) -translate-y-1/2 items-center justify-center rounded-cell text-muted hover:text-content"
+      class="absolute top-1/2 right-0 flex size-(--qh-control) -translate-y-1/2 items-center justify-center rounded-cell text-muted-foreground hover:text-foreground"
       :aria-label="$t('common.clearSearch')"
       @click="clear"
     >

@@ -20,7 +20,7 @@ const isFreezeNearEnd = computed(
 );
 /** Stripes in the theme's line and surface tokens, as the approved mock draws the frozen stretch. */
 const FREEZE_HATCH =
-  'repeating-linear-gradient(45deg, var(--color-line-strong) 0 4px, var(--color-surface-hover) 4px 8px)';
+  'repeating-linear-gradient(45deg, var(--color-border-strong) 0 4px, var(--color-accent) 4px 8px)';
 /** The contest's two ends, written once under the bar, with dates when they fall on different days. */
 const labels = computed(() => timelineLabels(props.contest, locale.locale));
 const freezeClock = computed(() => {
@@ -33,7 +33,7 @@ const freezeClock = computed(() => {
   <div class="flex flex-col gap-1.5">
     <div
       v-if="freezePercent !== null"
-      class="relative hidden h-5 font-mono text-caption text-muted tabular-nums md:block"
+      class="relative hidden h-5 font-mono text-caption text-muted-foreground tabular-nums md:block"
     >
       <!-- Under 10 % from the end the centred label would run off the bar: it sits flush right instead. -->
       <span
@@ -44,7 +44,7 @@ const freezeClock = computed(() => {
         >{{ $t('contests.detail.freezeAt', { time: freezeClock }) }}</span
       >
     </div>
-    <div aria-hidden="true" class="relative h-2 overflow-hidden rounded-pill bg-surface-hover">
+    <div aria-hidden="true" class="relative h-2 overflow-hidden rounded-pill bg-accent">
       <span
         v-if="freezePercent !== null"
         data-testid="freeze-hatch"
@@ -56,13 +56,13 @@ const freezeClock = computed(() => {
         }"
       />
       <span
-        class="absolute inset-y-0 left-0 rounded-pill bg-accent"
+        class="absolute inset-y-0 left-0 rounded-pill bg-primary"
         :style="{ width: `${filledPercent}%` }"
       />
     </div>
     <p
       data-testid="timeline-labels"
-      class="flex justify-between gap-3 font-mono text-caption text-muted tabular-nums"
+      class="flex justify-between gap-3 font-mono text-caption text-muted-foreground tabular-nums"
     >
       <time :datetime="contest.startTime">{{ labels.start }}</time>
       <time :datetime="contest.endTime">{{ labels.end }}</time>

@@ -118,10 +118,10 @@ const compactFacts = (contest: ContestListItem) => {
           <th scope="row" class="text-left font-normal" :class="ENDED_CELL.name">
             <RouterLink
               :to="{ name: 'contest', params: { key: contest.key } }"
-              class="font-semibold hover:text-accent-text"
+              class="font-semibold hover:text-primary-text"
               >{{ contest.name }}</RouterLink
             >
-            <span class="flex items-center gap-1 font-mono text-caption text-muted"
+            <span class="flex items-center gap-1 font-mono text-caption text-muted-foreground"
               >{{ contest.key }}<ContestEditLink v-if="isOrganizationScoped" :contest="contest"
             /></span>
             <span
@@ -139,7 +139,7 @@ const compactFacts = (contest: ContestListItem) => {
           </td>
           <td class="font-mono tabular-nums" :class="ENDED_CELL.participants">
             {{ formatNumber(contest.userCount, locale.locale) }}
-            <span v-if="contest.virtualCount" class="block text-caption text-muted">{{
+            <span v-if="contest.virtualCount" class="block text-caption text-muted-foreground">{{
               $t('contests.virtualExtra', {
                 count: formatNumber(contest.virtualCount, locale.locale),
               })

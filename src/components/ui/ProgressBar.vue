@@ -16,12 +16,12 @@ const props = withDefaults(
 );
 
 const FILLS: Record<ProgressTone, string> = {
-  accent: 'bg-accent',
+  accent: 'bg-primary',
   success: 'bg-positive',
   warning: 'bg-warning',
-  danger: 'bg-negative',
+  danger: 'bg-destructive',
   positive: 'bg-positive',
-  negative: 'bg-negative',
+  negative: 'bg-destructive',
 };
 
 const clampedValue = computed(() => Math.min(Math.max(props.value, 0), Math.max(props.max, 0)));
@@ -35,7 +35,7 @@ const fillPercent = computed(() => (props.max > 0 ? (clampedValue.value / props.
     :aria-valuemax="max"
     :aria-valuenow="clampedValue"
     :aria-label="label"
-    class="h-2 overflow-hidden rounded-pill bg-surface-strong"
+    class="h-2 overflow-hidden rounded-pill bg-muted"
   >
     <div class="h-full rounded-pill" :class="FILLS[tone]" :style="{ width: `${fillPercent}%` }" />
   </div>

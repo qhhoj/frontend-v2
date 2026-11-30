@@ -70,7 +70,7 @@ const set = (patch: Partial<NewUserRow>) => {
     <label class="flex min-h-11 items-center gap-3 text-sm md:col-span-2">
       <input
         type="checkbox"
-        class="size-5 accent-accent"
+        class="size-5 accent-primary"
         :checked="row.invite === true"
         @change="
           set({

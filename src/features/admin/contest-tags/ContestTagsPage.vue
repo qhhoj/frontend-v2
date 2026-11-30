@@ -75,7 +75,7 @@ const columns = computed<AdminColumn[]>(() => [
     key: 'description',
     label: t('admin.contestTags.columns.description'),
     priority: 'meta',
-    cellClass: 'max-w-96 truncate text-muted',
+    cellClass: 'max-w-96 truncate text-muted-foreground',
   },
 ]);
 const menuOf = (tag: ContestTag): RowMenuItem[] => [
@@ -162,7 +162,7 @@ const menuOf = (tag: ContestTag): RowMenuItem[] => [
       @confirm="removing && removal.run(removing)"
     >
       <template #error>
-        <p v-if="removal.failure.value" role="alert" class="text-sm text-negative">
+        <p v-if="removal.failure.value" role="alert" class="text-sm text-destructive">
           {{ failureTextOf(removal.failure.value) }}
         </p>
       </template>

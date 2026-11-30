@@ -26,15 +26,21 @@ const target = computed(() => commentRoute(props.comment.page, props.comment.id)
         :username="comment.author.username"
         :rating="comment.author.rating"
       />
-      <span v-else class="font-semibold text-muted">{{ $t('comments.deletedAccount') }}</span>
+      <span v-else class="font-semibold text-muted-foreground">{{
+        $t('comments.deletedAccount')
+      }}</span>
       {{ $t('comments.inPage') }}
-      <RouterLink v-if="target" :to="target" class="font-semibold text-accent-text hover:underline">
+      <RouterLink
+        v-if="target"
+        :to="target"
+        class="font-semibold text-primary-text hover:underline"
+      >
         {{ comment.page.title }}
       </RouterLink>
       <span v-else class="font-semibold">{{ comment.page.title }}</span>
     </p>
-    <p class="line-clamp-2 text-sm text-muted [overflow-wrap:anywhere]">{{ excerpt }}</p>
-    <p class="text-caption leading-4 text-muted">
+    <p class="line-clamp-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">{{ excerpt }}</p>
+    <p class="text-caption leading-4 text-muted-foreground">
       {{ formatAgo(comment.createdAt, now, locale.locale) }} · {{ signedScore(comment.score) }}
     </p>
   </article>

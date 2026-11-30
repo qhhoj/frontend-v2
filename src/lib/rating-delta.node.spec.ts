@@ -9,9 +9,9 @@ describe('rating delta', () => {
   it('colours gains and losses, and neither a zero nor a first rating', () => {
     expect([42, -7, 0, null].map(deltaToneClass)).toEqual([
       'text-positive',
-      'text-negative',
-      'text-content',
-      'text-content',
+      'text-destructive',
+      'text-foreground',
+      'text-foreground',
     ]);
   });
 });

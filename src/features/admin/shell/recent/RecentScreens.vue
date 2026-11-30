@@ -42,13 +42,19 @@ const openable = computed(() =>
       :key="entry.path"
       :to="entry.path"
       :title="entry.detail ?? undefined"
-      class="inline-flex min-h-(--qa-control) max-w-full min-w-0 items-center gap-1.5 rounded-pill border border-line bg-surface-solid px-3 text-sm hover:bg-surface-hover"
+      class="inline-flex min-h-(--qa-control) max-w-full min-w-0 items-center gap-1.5 rounded-pill border border-border bg-card px-3 text-sm hover:bg-accent"
     >
-      <History aria-hidden="true" class="size-3.5 shrink-0 text-muted" :stroke-width="1.75" />
+      <History
+        aria-hidden="true"
+        class="size-3.5 shrink-0 text-muted-foreground"
+        :stroke-width="1.75"
+      />
       <span class="truncate font-semibold">{{ $t(entry.titleKey) }}</span>
-      <span v-if="entry.detail" class="truncate font-mono text-caption leading-4 text-muted">{{
-        entry.detail
-      }}</span>
+      <span
+        v-if="entry.detail"
+        class="truncate font-mono text-caption leading-4 text-muted-foreground"
+        >{{ entry.detail }}</span
+      >
     </RouterLink>
   </nav>
 </template>

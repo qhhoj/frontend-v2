@@ -89,31 +89,31 @@ watch([feed, page], () => listTop.value?.scrollIntoView({ block: 'start' }));
       v-if="draftCount > 0"
       :to="{ name: 'post-drafts' }"
       data-testid="my-drafts"
-      class="glass flex min-h-14 items-center gap-3 rounded-card px-4 font-semibold hover:bg-surface-hover sm:px-5"
+      class="glass flex min-h-14 items-center gap-3 rounded-card px-4 font-semibold hover:bg-accent sm:px-5"
     >
-      <FilePen aria-hidden="true" class="size-5 text-accent-text" />
+      <FilePen aria-hidden="true" class="size-5 text-primary-text" />
       <span class="flex-1">{{ $t('blog.myDrafts') }}</span>
       <Chip size="md">{{ draftCount }}</Chip>
-      <ChevronRight aria-hidden="true" class="size-4 text-muted" />
+      <ChevronRight aria-hidden="true" class="size-4 text-muted-foreground" />
     </RouterLink>
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_var(--qh-sidebar-width)]">
       <div ref="listTop" class="scroll-mt-20">
         <Card as="div" data-testid="post-list" class="overflow-hidden">
           <QueryState :loading="isPending" :error="error" @retry="refetch()">
             <template #skeleton>
-              <div class="divide-y divide-line">
+              <div class="divide-y divide-border">
                 <PostRowSkeleton v-for="row in 6" :key="row" />
               </div>
             </template>
             <StatePanel v-if="!items.length" kind="communityEmpty" :title="$t('blog.empty')" />
-            <div v-else-if="posts.length" class="divide-y divide-line">
+            <div v-else-if="posts.length" class="divide-y divide-border">
               <PostRow v-for="post in posts" :key="post.id" :post="post" />
             </div>
             <NumberedPager v-if="meta" class="p-4" :meta="meta" :label="$t('blog.pager')" />
           </QueryState>
         </Card>
       </div>
-      <Card as="aside" class="relative divide-y divide-line [&>section]:p-4 sm:[&>section]:p-5">
+      <Card as="aside" class="relative divide-y divide-border [&>section]:p-4 sm:[&>section]:p-5">
         <StateBit
           variant="community"
           size="tiny"

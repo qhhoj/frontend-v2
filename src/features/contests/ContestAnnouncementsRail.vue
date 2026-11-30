@@ -52,7 +52,7 @@ const isLive = computed(
     />
     <RouterLink
       :to="{ name: 'contest-announcements', params: { key: contest.key } }"
-      class="inline-flex min-h-11 items-center text-accent-text underline"
+      class="inline-flex min-h-11 items-center text-primary-text underline"
       >{{ $t('common.viewAll') }}</RouterLink
     >
   </Card>

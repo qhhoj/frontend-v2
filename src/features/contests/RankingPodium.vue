@@ -54,7 +54,7 @@ const scoreOf = (row: RankingRow) => {
   <section :aria-label="$t('ranking.podium')">
     <Card
       as="ol"
-      class="grid divide-y divide-line overflow-hidden lg:divide-x lg:divide-y-0"
+      class="grid divide-y divide-border overflow-hidden lg:divide-x lg:divide-y-0"
       :class="COLUMNS[groups.length]"
     >
       <li
@@ -67,7 +67,7 @@ const scoreOf = (row: RankingRow) => {
           group.rank
         }}</span>
         <div class="min-w-0 flex-1">
-          <ul class="divide-y divide-line lg:flex lg:flex-col lg:gap-1.5 lg:divide-y-0">
+          <ul class="divide-y divide-border lg:flex lg:flex-col lg:gap-1.5 lg:divide-y-0">
             <li
               v-for="row in group.shown"
               :key="row.participationId"
@@ -84,12 +84,12 @@ const scoreOf = (row: RankingRow) => {
                   :rating="row.user.rating"
                   class="min-w-0 font-semibold break-words"
                 />
-                <span v-if="group.isTied" class="block text-meta text-muted lg:hidden">{{
+                <span v-if="group.isTied" class="block text-meta text-muted-foreground lg:hidden">{{
                   $t('ranking.tied')
                 }}</span>
               </span>
               <span
-                class="shrink-0 text-right font-mono text-sm whitespace-nowrap tabular-nums lg:text-muted"
+                class="shrink-0 text-right font-mono text-sm whitespace-nowrap tabular-nums lg:text-muted-foreground"
                 >{{ scoreOf(row) }}</span
               >
             </li>
@@ -101,12 +101,12 @@ const scoreOf = (row: RankingRow) => {
                 href="#ranking-board"
                 data-testid="podium-more"
                 :aria-label="$t('ranking.moreTiedLabel', { count: group.hiddenCount })"
-                class="text-meta font-semibold text-accent-text underline-offset-2 hover:underline touch:-mx-1 touch:-my-3 touch:px-1 touch:py-3"
+                class="text-meta font-semibold text-primary-text underline-offset-2 hover:underline touch:-mx-1 touch:-my-3 touch:px-1 touch:py-3"
                 >{{ $t('ranking.moreTied', { count: group.hiddenCount }) }}</a
               >
             </li>
           </ul>
-          <p v-if="group.isTied" class="mt-1 hidden text-caption text-muted lg:block">
+          <p v-if="group.isTied" class="mt-1 hidden text-caption text-muted-foreground lg:block">
             {{ $t('ranking.tiedAt', { rank: group.rank }) }}
           </p>
         </div>

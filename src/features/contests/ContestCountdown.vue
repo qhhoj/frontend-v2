@@ -54,14 +54,14 @@ const freezeClock = computed(() => {
 
 <template>
   <div v-if="virtualRun" data-testid="virtual-countdown" class="flex flex-col gap-1">
-    <p class="text-meta text-muted">
+    <p class="text-meta text-muted-foreground">
       {{ $t('contests.detail.endedAt', { time: instantLabel(contest.endTime) }) }}
     </p>
     <p class="mt-1 flex items-center gap-2">
       <Chip tone="accent" size="md">{{
         $t('contestBar.virtual', { run: virtualRun.virtual })
       }}</Chip>
-      <span class="text-caption font-semibold tracking-wider text-muted uppercase">{{
+      <span class="text-caption font-semibold tracking-wider text-muted-foreground uppercase">{{
         $t('contests.detail.timeLeft')
       }}</span>
     </p>
@@ -84,19 +84,19 @@ const freezeClock = computed(() => {
     />
     <InlineBit v-else-if="target?.kind === 'end'" kind="contest" />
     <div v-if="target" class="flex-1">
-      <p class="text-caption font-semibold tracking-wider text-muted uppercase">
+      <p class="text-caption font-semibold tracking-wider text-muted-foreground uppercase">
         {{ $t(LABELS[target.kind]) }}
       </p>
       <p :class="['leading-tight font-semibold whitespace-nowrap', sizeOf(target.at)]">
         <CountdownTimer :key="target.at" :until="target.at" />
       </p>
     </div>
-    <p v-else class="flex-1 text-muted">
+    <p v-else class="flex-1 text-muted-foreground">
       {{ $t('contests.detail.endedAt', { time: instantLabel(contest.endTime) }) }}
     </p>
     <p
       v-if="target?.kind === 'end' && freezeClock"
-      class="text-right text-caption text-muted md:hidden"
+      class="text-right text-caption text-muted-foreground md:hidden"
     >
       {{ $t('contests.detail.freeze')
       }}<b class="block font-mono text-warning">{{ freezeClock }}</b>

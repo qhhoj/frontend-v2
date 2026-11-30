@@ -80,14 +80,14 @@ const LINK_CLASS = 'inline-flex flex-wrap items-center gap-2 text-sm hover:under
         </div>
       </template>
       <template #lead>
-        <p v-if="isCreator" class="mt-1 text-sm font-semibold text-accent-soft-text">
+        <p v-if="isCreator" class="mt-1 text-sm font-semibold text-primary-soft-foreground">
           {{ $t('ticket.yours') }}
         </p>
         <p v-else-if="isStaffView" class="mt-1 flex items-center gap-2 text-sm font-semibold">
           <StateBit variant="staff" size="inline" />
           <span>{{ $t('ticket.staffView') }}</span>
         </p>
-        <p class="text-meta text-muted">{{ $t('ticket.meta', meta) }}</p>
+        <p class="text-meta text-muted-foreground">{{ $t('ticket.meta', meta) }}</p>
       </template>
     </PageHeader>
   </GlassCard>

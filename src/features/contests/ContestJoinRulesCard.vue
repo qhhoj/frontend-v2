@@ -31,7 +31,7 @@ const excerpt = computed(() => rulesExcerpt(props.contest.rules));
       <h2 class="section-title">{{ $t('joinRules.cardTitle') }}</h2>
       <Chip size="md">{{ $t('joinRules.revision', { revision: contest.rulesRevision }) }}</Chip>
     </div>
-    <p v-if="!isOpen" class="text-sm text-muted">{{ excerpt }}</p>
+    <p v-if="!isOpen" class="text-sm text-muted-foreground">{{ excerpt }}</p>
     <div v-else :id="bodyId" class="flex min-w-0">
       <UserContent :html="contest.rulesHtml" />
     </div>
@@ -51,6 +51,6 @@ const excerpt = computed(() => rulesExcerpt(props.contest.rules));
         })
       }}
     </p>
-    <p v-else class="text-sm text-muted">{{ $t('joinRules.cardNote') }}</p>
+    <p v-else class="text-sm text-muted-foreground">{{ $t('joinRules.cardNote') }}</p>
   </Card>
 </template>

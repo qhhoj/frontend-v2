@@ -94,7 +94,7 @@ const tiles = computed(() =>
         <template #skeleton>
           <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
-              <p data-skeleton-region="greeting" class="text-muted">
+              <p data-skeleton-region="greeting" class="text-muted-foreground">
                 <SkeletonBlock text class="w-40" />
               </p>
               <div data-skeleton-region="rating" class="mt-2 flex flex-wrap items-end gap-4">
@@ -102,7 +102,7 @@ const tiles = computed(() =>
                 <!-- The rank-up Bit's box (32 px, `--bit-px:2px`), so a rise does not move the row when it arrives. -->
                 <SkeletonBlock data-skeleton-region="rank-up" round class="mb-3 size-8 shrink-0" />
               </div>
-              <p data-skeleton-region="tier" class="text-muted">
+              <p data-skeleton-region="tier" class="text-muted-foreground">
                 <SkeletonBlock text class="w-32" />
               </p>
             </div>
@@ -117,7 +117,7 @@ const tiles = computed(() =>
               v-for="tile in 3"
               :key="tile"
               data-skeleton-region="tile"
-              class="min-w-0 rounded-row bg-surface-strong p-4"
+              class="min-w-0 rounded-row bg-muted p-4"
             >
               <p class="text-meta"><SkeletonBlock text class="w-14" /></p>
               <p class="font-mono text-stat"><SkeletonBlock text class="w-20" /></p>
@@ -127,7 +127,7 @@ const tiles = computed(() =>
         <template v-if="user">
           <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
-              <p class="text-muted">{{ $t(greeting, { username }) }}</p>
+              <p class="text-muted-foreground">{{ $t(greeting, { username }) }}</p>
               <div data-testid="rating-row" class="mt-2 flex flex-wrap items-end gap-4">
                 <span
                   data-testid="hero-figure"
@@ -155,7 +155,7 @@ const tiles = computed(() =>
                   />
                 </span>
               </div>
-              <p data-testid="hero-caption" class="text-muted">
+              <p data-testid="hero-caption" class="text-muted-foreground">
                 {{
                   isRated
                     ? $t('home.ratingTier', { tier: $t(`tiers.${tier}`) })

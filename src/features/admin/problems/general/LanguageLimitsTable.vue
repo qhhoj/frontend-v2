@@ -55,14 +55,14 @@ const ROW =
     <div
       v-if="limits.length > 0"
       aria-hidden="true"
-      :class="[ROW, 'hidden text-caption leading-4 font-semibold text-muted sm:grid']"
+      :class="[ROW, 'hidden text-caption leading-4 font-semibold text-muted-foreground sm:grid']"
     >
       <span>{{ $t('admin.problems.general.limits.languageColumn') }}</span>
       <span>{{ $t('admin.problems.general.limits.timeColumn') }}</span>
       <span>{{ $t('admin.problems.general.limits.memoryColumn') }}</span>
       <span class="w-9" />
     </div>
-    <ul v-if="limits.length > 0" class="flex flex-col divide-y divide-line">
+    <ul v-if="limits.length > 0" class="flex flex-col divide-y divide-border">
       <li v-for="(limit, index) in limits" :key="limit.languageId" :class="[ROW, 'py-2']">
         <span
           class="col-span-1 flex min-h-(--qa-control) items-center text-sm font-semibold sm:col-span-1"
@@ -93,7 +93,9 @@ const ROW =
             <X aria-hidden="true" class="size-4" :stroke-width="1.75" />
           </button>
         </span>
-        <label class="flex flex-col gap-1 text-caption leading-4 font-semibold text-muted">
+        <label
+          class="flex flex-col gap-1 text-caption leading-4 font-semibold text-muted-foreground"
+        >
           <span class="sm:sr-only">{{ $t('admin.problems.general.limits.timeColumn') }}</span>
           <input
             :id="`language-limit-time-${index}`"
@@ -101,7 +103,7 @@ const ROW =
             type="number"
             inputmode="decimal"
             step="0.01"
-            :class="[INPUT, 'font-mono font-normal text-content tabular-nums']"
+            :class="[INPUT, 'font-mono font-normal text-foreground tabular-nums']"
             :aria-label="
               $t('admin.problems.general.limits.timeFor', { language: nameOf(limit.languageId) })
             "
@@ -113,19 +115,21 @@ const ROW =
           <span
             v-if="timeErrorOf(index)"
             :id="`language-limit-time-${index}-error`"
-            class="text-sm font-normal text-negative"
+            class="text-sm font-normal text-destructive"
           >
             {{ timeErrorOf(index) }}
           </span>
         </label>
-        <label class="flex flex-col gap-1 text-caption leading-4 font-semibold text-muted">
+        <label
+          class="flex flex-col gap-1 text-caption leading-4 font-semibold text-muted-foreground"
+        >
           <span class="sm:sr-only">{{ $t('admin.problems.general.limits.memoryColumn') }}</span>
           <input
             v-model.number="limit.memoryLimit"
             type="number"
             inputmode="numeric"
             step="1"
-            :class="[INPUT, 'font-mono font-normal text-content tabular-nums']"
+            :class="[INPUT, 'font-mono font-normal text-foreground tabular-nums']"
             :aria-label="
               $t('admin.problems.general.limits.memoryFor', { language: nameOf(limit.languageId) })
             "
@@ -137,14 +141,16 @@ const ROW =
           <span
             v-if="memoryErrorOf(index)"
             :id="`language-limit-memory-${index}-error`"
-            class="text-sm font-normal text-negative"
+            class="text-sm font-normal text-destructive"
           >
             {{ memoryErrorOf(index) }}
           </span>
         </label>
       </li>
     </ul>
-    <p v-else class="text-sm text-muted">{{ $t('admin.problems.general.limits.noLimits') }}</p>
+    <p v-else class="text-sm text-muted-foreground">
+      {{ $t('admin.problems.general.limits.noLimits') }}
+    </p>
     <div v-if="unlistedLanguages.length > 0" class="flex flex-wrap items-center gap-2">
       <select
         v-model="pickedLanguageId"

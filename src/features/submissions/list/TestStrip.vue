@@ -81,7 +81,7 @@ function move(event: KeyboardEvent) {
       tabindex="0"
       :aria-label="caption"
       :aria-description="$t('submissions.strip.hint')"
-      class="flex h-4 rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      class="flex h-4 rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       :class="isLettered ? 'gap-px' : 'gap-0'"
       @keydown="move"
       @focus="isFocused = true"
@@ -97,15 +97,15 @@ function move(event: KeyboardEvent) {
         class="flex min-w-0 flex-1 items-center justify-center font-mono text-tiny leading-none font-bold text-on-verdict-solid"
         :class="[
           isLettered && 'rounded-[2px]',
-          cell.status === null && 'border border-line-strong',
-          active === index && 'outline-2 outline-offset-1 outline-content',
+          cell.status === null && 'border border-border-strong',
+          active === index && 'outline-2 outline-offset-1 outline-foreground',
         ]"
         @mouseenter="active = index"
         >{{ isLettered && cell.status && cell.status !== 'AC' ? cell.status[0] : '' }}</span
       >
     </div>
     <p
-      class="mt-1 line-clamp-2 font-mono text-caption leading-4 text-muted"
+      class="mt-1 line-clamp-2 font-mono text-caption leading-4 text-muted-foreground"
       :aria-live="isFocused ? 'polite' : 'off'"
       :aria-hidden="!isFocused"
     >

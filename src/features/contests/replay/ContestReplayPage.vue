@@ -87,7 +87,7 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
       <template #skeleton>
         <SkeletonBlock data-skeleton-region="nav" pill class="h-[52px] w-72 max-w-full" />
         <div data-skeleton-region="title">
-          <p class="text-muted"><SkeletonBlock text class="w-56" /></p>
+          <p class="text-muted-foreground"><SkeletonBlock text class="w-56" /></p>
           <div class="mt-1 page-title">
             <SkeletonBlock text class="w-80 max-w-full" />
           </div>
@@ -97,7 +97,7 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
         <ContestTabs :contest-key="key" :phase="contest.phase" />
         <PageHeader :title="contest.name">
           <template #above>
-            <p class="text-muted">{{ summary }}</p>
+            <p class="text-muted-foreground">{{ summary }}</p>
           </template>
         </PageHeader>
       </template>
@@ -138,7 +138,7 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
                   v-for="row in BOARD_SKELETON_ROWS"
                   :key="row"
                   data-skeleton-region="board-row"
-                  class="flex items-center gap-4 border-t border-line px-5 py-2.5 font-mono text-sm first:border-t-0"
+                  class="flex items-center gap-4 border-t border-border px-5 py-2.5 font-mono text-sm first:border-t-0"
                 >
                   <SkeletonBlock text class="w-8" />
                   <span class="flex min-w-0 flex-1 items-center gap-2">
@@ -175,7 +175,7 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
             @seek="seek"
             @speed="player.setSpeed($event)"
           />
-          <p v-if="isFinished" class="flex items-center gap-3 text-sm text-muted">
+          <p v-if="isFinished" class="flex items-center gap-3 text-sm text-muted-foreground">
             <InlineBit kind="crown" />
             {{ $t('replay.player.finished') }}
           </p>

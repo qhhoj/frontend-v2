@@ -114,7 +114,7 @@ watch(
     </AppButton>
     <span
       v-if="phase === 'failed'"
-      class="absolute top-full right-0 z-10 mt-2 w-56 rounded-row border border-line bg-surface-solid p-3 text-sm text-negative"
+      class="absolute top-full right-0 z-10 mt-2 w-56 rounded-row border border-border bg-card p-3 text-sm text-destructive"
       aria-hidden="true"
       >{{ $t(failureKey) }}</span
     >

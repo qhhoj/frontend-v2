@@ -54,7 +54,7 @@ const format = computed<ContestFormatName>({
       class="m-0 flex items-center gap-2 text-sm lg:col-span-2"
       data-testid="contest-owner-access"
     >
-      <Lock class="size-4 shrink-0 text-muted" aria-hidden="true" />
+      <Lock class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       {{ t('admin.creation.contest.ownerAccess', { name: owner.name }) }}
     </p>
     <AdminField
@@ -69,7 +69,7 @@ const format = computed<ContestFormatName>({
         :id="id"
         v-model="form.key"
         :readonly="!isCreate"
-        :class="[INPUT, 'font-mono', !isCreate && 'bg-surface-strong text-muted']"
+        :class="[INPUT, 'font-mono', !isCreate && 'bg-muted text-muted-foreground']"
         :aria-describedby="describedBy"
         :aria-invalid="invalid ? 'true' : undefined"
         autocomplete="off"
@@ -99,7 +99,7 @@ const format = computed<ContestFormatName>({
       name="contest-format"
       :options="formatOptions"
     />
-    <p class="m-0 text-sm text-muted" data-testid="contest-format-note">
+    <p class="m-0 text-sm text-muted-foreground" data-testid="contest-format-note">
       {{
         isCommonFormat
           ? t(`${KEY}.basic.moreFormats`)

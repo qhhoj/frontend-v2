@@ -20,9 +20,11 @@ defineOptions({ name: 'UiBulkBar' });
     v-if="count > 0"
     role="group"
     :aria-label="label ?? $t('common.table.bulkLabel')"
-    class="flex flex-wrap items-center gap-x-3 gap-y-2 bg-surface-strong px-3 py-2"
+    class="flex flex-wrap items-center gap-x-3 gap-y-2 bg-muted px-3 py-2"
     :class="
-      sticky ? 'sticky top-0 z-10 rounded-row border border-line-strong' : 'border-b border-line'
+      sticky
+        ? 'sticky top-0 z-10 rounded-row border border-border-strong'
+        : 'border-b border-border'
     "
   >
     <span class="text-sm font-semibold" aria-live="polite">

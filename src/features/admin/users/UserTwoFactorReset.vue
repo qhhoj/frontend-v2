@@ -31,7 +31,7 @@ const refusal = computed(() => (reset.failure.value ? failureTextOf(reset.failur
     <h3 class="font-display text-base font-semibold">
       {{ $t('admin.users.edit.account.twoFactor') }}
     </h3>
-    <p class="text-sm text-muted">{{ $t('admin.users.edit.account.twoFactorNote') }}</p>
+    <p class="text-sm text-muted-foreground">{{ $t('admin.users.edit.account.twoFactorNote') }}</p>
     <button
       v-if="hasTwoFactor"
       type="button"

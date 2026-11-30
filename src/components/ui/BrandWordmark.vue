@@ -27,7 +27,7 @@ const PIXEL = `${0.7 / ROWS}em`;
   <RouterLink
     :to="to"
     :aria-label="$t('app.name')"
-    class="inline-flex min-h-11 shrink-0 items-center font-display leading-none font-bold tracking-tight whitespace-nowrap text-content"
+    class="inline-flex min-h-11 shrink-0 items-center font-display leading-none font-bold tracking-tight whitespace-nowrap text-foreground"
     :class="SIZES[size]"
   >
     <span aria-hidden="true">

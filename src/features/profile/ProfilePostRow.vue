@@ -16,13 +16,13 @@ const locale = useLocaleStore();
     <h2 class="font-display text-base font-bold">
       <RouterLink
         :to="{ name: 'post', params: { id: post.id } }"
-        class="text-content hover:text-accent-text hover:underline"
+        class="text-foreground hover:text-primary-text hover:underline"
       >
         {{ post.title }}
       </RouterLink>
     </h2>
-    <UserContent :html="post.summaryHtml" class="line-clamp-2 text-sm text-muted" />
-    <p class="text-caption leading-4 text-muted">
+    <UserContent :html="post.summaryHtml" class="line-clamp-2 text-sm text-muted-foreground" />
+    <p class="text-caption leading-4 text-muted-foreground">
       {{
         $t('profileTabs.postLine', {
           date: formatDate(post.publishOn, 'date', locale.locale),

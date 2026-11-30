@@ -86,7 +86,7 @@ async function create() {
     <form class="flex max-w-4xl flex-col gap-6" novalidate @submit.prevent="create">
       <div :class="[CARD, 'flex min-w-0 flex-col']">
         <ContestBasicForm v-model="form" :errors="shownErrors" :is-create="true" :owner="owner" />
-        <div class="border-t border-line px-4 py-5 sm:px-5">
+        <div class="border-t border-border px-4 py-5 sm:px-5">
           <CreationOwnerPicker
             v-model="owner"
             v-model:ready="isOwnerReady"
@@ -109,7 +109,7 @@ async function create() {
         :blocked-reason="ownerBlockedText"
       >
         <template v-if="!ownerBlockedText" #status>
-          <span class="text-muted">{{ $t('admin.contests.create.required') }}</span>
+          <span class="text-muted-foreground">{{ $t('admin.contests.create.required') }}</span>
         </template>
         <template #actions>
           <RouterLink :to="{ name: 'admin-contests' }" :class="buttonClass('ghost')">

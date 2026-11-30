@@ -60,7 +60,7 @@ const pageFailure = computed(() =>
           }}
           <RouterLink
             :to="{ name: 'admin-contestProblems', params: { key: contest.key } }"
-            class="font-semibold text-accent-text hover:underline"
+            class="font-semibold text-primary-text hover:underline"
             >{{ $t('admin.contests.general.basic.problemsLink') }}</RouterLink
           >
         </p>

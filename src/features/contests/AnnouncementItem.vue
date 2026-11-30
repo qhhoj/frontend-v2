@@ -12,9 +12,9 @@ const locale = useLocaleStore();
 <template>
   <article
     data-testid="announcement"
-    class="flex flex-col gap-1.5 border-t border-line py-3.5 first:border-t-0"
+    class="flex flex-col gap-1.5 border-t border-border py-3.5 first:border-t-0"
   >
-    <p class="flex items-center gap-2 text-caption text-muted">
+    <p class="flex items-center gap-2 text-caption text-muted-foreground">
       <time :datetime="announcement.createdAt">{{
         formatDate(announcement.createdAt, 'datetime', locale.locale)
       }}</time>

@@ -28,8 +28,11 @@ const rows = computed(() => summaryRowsOf(props.summary, props.kept));
         </tr>
       </thead>
       <tbody>
-        <tr v-for="row in rows" :key="row.key" class="border-t border-line">
-          <th scope="row" class="w-24 py-2 pr-3 text-left align-top font-normal text-muted">
+        <tr v-for="row in rows" :key="row.key" class="border-t border-border">
+          <th
+            scope="row"
+            class="w-24 py-2 pr-3 text-left align-top font-normal text-muted-foreground"
+          >
             {{ $t(`admin.polygonLink.progress.summary.rows.${row.key}`) }}
           </th>
           <td class="py-2">

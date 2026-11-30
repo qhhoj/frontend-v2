@@ -36,11 +36,11 @@ const COLUMNS = {
 const AUTO_COLUMNS = 'grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))]';
 
 const TONES: Record<StatTone, string> = {
-  accent: 'text-accent-text',
+  accent: 'text-primary-text',
   success: 'text-positive',
-  danger: 'text-negative',
+  danger: 'text-destructive',
   positive: 'text-positive',
-  negative: 'text-negative',
+  negative: 'text-destructive',
   warning: 'text-warning',
   info: 'text-info',
   ...TIER_TEXT_CLASSES,
@@ -52,7 +52,7 @@ const MODES = {
     value: 'mt-1 text-title leading-5.5 font-semibold',
   },
   stat: {
-    item: 'min-w-0 rounded-row bg-surface-strong p-4',
+    item: 'min-w-0 rounded-row bg-muted p-4',
     value: 'mt-1 font-mono text-stat leading-none font-semibold tabular-nums',
   },
 } as const;
@@ -64,12 +64,14 @@ const look = computed(() => MODES[props.mode]);
 <template>
   <dl class="m-0 grid gap-3" :class="gridClass">
     <div v-for="item in items" :key="item.label" :class="look.item">
-      <dt class="text-meta leading-4.5 text-muted">{{ item.label }}</dt>
+      <dt class="text-meta leading-4.5 text-muted-foreground">{{ item.label }}</dt>
       <dd class="m-0" :class="[look.value, item.tone && TONES[item.tone]]">
         <!-- A rich value (a rating with its delta chip): the slot replaces the plain text, the tone still colours it. -->
         <slot name="value" :item="item">{{ item.value }}</slot>
       </dd>
-      <dd v-if="item.hint" class="m-0 mt-1 text-meta leading-4.5 text-muted">{{ item.hint }}</dd>
+      <dd v-if="item.hint" class="m-0 mt-1 text-meta leading-4.5 text-muted-foreground">
+        {{ item.hint }}
+      </dd>
     </div>
   </dl>
 </template>

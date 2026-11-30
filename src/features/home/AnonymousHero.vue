@@ -38,24 +38,24 @@ const formatCount = (value: number) => formatNumber(value, locale.locale);
           class="shrink-0 [--bit-px:3px] sm:hidden"
         />
       </div>
-      <p class="max-w-2xl text-muted">{{ $t('home.anon.body') }}</p>
+      <p class="max-w-2xl text-muted-foreground">{{ $t('home.anon.body') }}</p>
       <div class="flex flex-wrap gap-2.5">
         <AppButton tone="primary" to="/register">{{ $t('home.anon.register') }}</AppButton>
         <AppButton to="/login" class="max-sm:hidden">{{ $t('home.anon.signIn') }}</AppButton>
         <RouterLink
           to="/login"
-          class="inline-flex min-h-11 items-center px-3 font-semibold text-accent-text hover:underline sm:hidden"
+          class="inline-flex min-h-11 items-center px-3 font-semibold text-primary-text hover:underline sm:hidden"
           >{{ $t('home.anon.signIn') }}</RouterLink
         >
         <RouterLink
           to="/problems"
-          class="inline-flex min-h-11 items-center px-3 font-semibold text-accent-text hover:underline"
+          class="inline-flex min-h-11 items-center px-3 font-semibold text-primary-text hover:underline"
           >{{ $t('home.anon.problems') }}</RouterLink
         >
       </div>
       <dl v-if="!isError" data-testid="home-counts" class="grid gap-3 max-sm:hidden sm:grid-cols-4">
         <div v-for="key in COUNT_KEYS" :key="key" class="flex flex-col">
-          <dt class="text-sm text-muted">{{ $t(`home.anon.counts.${key}`) }}</dt>
+          <dt class="text-sm text-muted-foreground">{{ $t(`home.anon.counts.${key}`) }}</dt>
           <dd class="font-mono text-subtitle leading-7 font-semibold tabular-nums">
             <span v-if="counts">{{ formatCount(counts[key]) }}</span>
             <SkeletonBlock

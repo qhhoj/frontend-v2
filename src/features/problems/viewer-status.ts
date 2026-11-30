@@ -5,7 +5,7 @@ import type { ViewerStatus } from '@/api/types/problems';
 const VIEWER_STATUS = {
   solved: { key: 'problems.solved', text: 'text-verdict-ac', chip: 'success' },
   attempted: { key: 'problems.attempted', text: 'text-verdict-tle', chip: 'warning' },
-  untried: { key: 'problem.rail.facts.untried', text: 'text-muted', chip: 'neutral' },
+  untried: { key: 'problem.rail.facts.untried', text: 'text-muted-foreground', chip: 'neutral' },
 } as const satisfies Record<string, { key: string; text: string; chip: ChipTone }>;
 
 /** No status yet reads as "not tried". */

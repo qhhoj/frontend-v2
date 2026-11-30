@@ -158,14 +158,14 @@ async function confirmAction() {
   <section
     v-if="isVisible"
     data-testid="staff-panel"
-    class="flex flex-col gap-3 border-t border-line bg-surface-hover p-6 sm:p-8"
+    class="flex flex-col gap-3 border-t border-border bg-accent p-6 sm:p-8"
     aria-labelledby="staff-panel-title"
   >
-    <h2 id="staff-panel-title" class="text-meta font-semibold text-muted">
+    <h2 id="staff-panel-title" class="text-meta font-semibold text-muted-foreground">
       {{ $t('admin.staff.title') }}
     </h2>
-    <p class="text-sm text-muted">{{ $t(stateLineKey) }}</p>
-    <p v-if="lockLine" class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">{{ $t(stateLineKey) }}</p>
+    <p v-if="lockLine" class="text-sm text-muted-foreground">
       {{
         $t(`admin.staff.lock.${lockLine.key}`, {
           time: formatDate(lockLine.time, 'datetime', locale.locale),
@@ -173,7 +173,7 @@ async function confirmAction() {
       }}
     </p>
 
-    <p v-if="submission.judgedOn" class="text-sm text-muted">
+    <p v-if="submission.judgedOn" class="text-sm text-muted-foreground">
       {{ $t('admin.staff.judgedOn', { judge: submission.judgedOn }) }}
     </p>
 
@@ -193,7 +193,7 @@ async function confirmAction() {
         </AppButton>
       </template>
     </div>
-    <ul class="flex flex-col gap-1 text-sm text-muted">
+    <ul class="flex flex-col gap-1 text-sm text-muted-foreground">
       <li v-for="blocked in blockedReasons" :id="reasonIdOf(blocked.action)" :key="blocked.action">
         {{ blocked.reason }}
       </li>

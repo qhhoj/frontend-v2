@@ -34,7 +34,7 @@ const slots = useSlots();
 const hasHeader = computed(() => Boolean(props.title || props.lead || slots.actions));
 const headerClass = computed(() =>
   props.divided
-    ? ['mb-4 border-b border-line pb-3', props.padding && CARD_HEADER_BLEED[props.padding]]
+    ? ['mb-4 border-b border-border pb-3', props.padding && CARD_HEADER_BLEED[props.padding]]
     : props.variant === 'plain'
       ? 'mb-3'
       : 'mb-4',
@@ -54,7 +54,7 @@ const cardClass = computed(() => [
     >
       <div class="min-w-0">
         <h2 v-if="title" class="text-title leading-5.5 font-semibold">{{ title }}</h2>
-        <p v-if="lead" class="mt-1 text-meta leading-4.5 text-muted">{{ lead }}</p>
+        <p v-if="lead" class="mt-1 text-meta leading-4.5 text-muted-foreground">{{ lead }}</p>
       </div>
       <div v-if="$slots.actions" class="flex flex-wrap items-center gap-2">
         <slot name="actions" />

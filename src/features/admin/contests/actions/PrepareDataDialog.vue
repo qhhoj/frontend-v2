@@ -51,7 +51,7 @@ function submit() {
         aria-describedby="prepare-glob-hint"
         autocomplete="off"
       />
-      <p id="prepare-glob-hint" class="text-caption leading-4 text-muted">
+      <p id="prepare-glob-hint" class="text-caption leading-4 text-muted-foreground">
         {{ $t('admin.contests.actions.data.globHint') }}
       </p>
     </div>
@@ -59,7 +59,7 @@ function submit() {
       <legend class="text-sm font-semibold">
         {{ $t('admin.contests.actions.data.resultsLegend') }}
       </legend>
-      <p class="text-caption leading-4 text-muted">
+      <p class="text-caption leading-4 text-muted-foreground">
         {{ $t('admin.contests.actions.data.resultsHint') }}
       </p>
       <div class="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -73,7 +73,7 @@ function submit() {
       </div>
     </fieldset>
     <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-negative">
+      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
         {{ failureTextOf(mutation.failure.value) }}
       </p>
     </template>

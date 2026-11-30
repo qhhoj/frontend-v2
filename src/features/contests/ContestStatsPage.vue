@@ -53,11 +53,11 @@ const tiles = computed(() =>
       <ContestCompactHeader v-if="contest" :contest="contest" />
       <Card v-if="isClosed" as="div" class="flex flex-col items-center gap-2 px-6 py-8 text-center">
         <BitLoop kind="security" :label="$t('contests.stats.closedTitle')" class="[--bit-px:4px]" />
-        <strong class="block text-content">{{ $t('contests.stats.closedTitle') }}</strong>
-        <p class="text-muted">{{ $t('contests.stats.closedBody') }}</p>
+        <strong class="block text-foreground">{{ $t('contests.stats.closedTitle') }}</strong>
+        <p class="text-muted-foreground">{{ $t('contests.stats.closedBody') }}</p>
         <RouterLink
           :to="{ name: 'contest-ranking', params: { key } }"
-          class="mt-2 inline-flex min-h-11 items-center text-accent-text underline"
+          class="mt-2 inline-flex min-h-11 items-center text-primary-text underline"
         >
           {{ $t('contests.stats.toRanking') }}
         </RouterLink>

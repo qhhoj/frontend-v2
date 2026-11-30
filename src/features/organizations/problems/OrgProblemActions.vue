@@ -5,7 +5,7 @@ import type { OrganizationProblem } from '@/api/types/organization-problems';
 defineProps<{ row: OrganizationProblem; isBusy: boolean }>();
 const emit = defineEmits<{ 'edit-tags': []; 'toggle-archive': [] }>();
 const ACTION =
-  'inline-flex min-h-11 items-center rounded-pill border border-line px-3 text-sm font-semibold whitespace-nowrap hover:bg-surface-hover aria-disabled:cursor-progress aria-disabled:text-muted';
+  'inline-flex min-h-11 items-center rounded-pill border border-border px-3 text-sm font-semibold whitespace-nowrap hover:bg-accent aria-disabled:cursor-progress aria-disabled:text-muted-foreground';
 </script>
 
 <template>

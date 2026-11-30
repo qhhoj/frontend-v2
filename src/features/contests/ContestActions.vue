@@ -244,7 +244,7 @@ watch(isRulesOpen, (isOpen) => {
       <Chip v-if="chosen.kind === 'registered'" tone="accent" size="md" class="w-fit">
         {{ $t('contests.actions.registeredBadge') }}
       </Chip>
-      <p v-if="NOTICE_KEYS[chosen.kind]" class="text-muted">
+      <p v-if="NOTICE_KEYS[chosen.kind]" class="text-muted-foreground">
         {{ $t(NOTICE_KEYS[chosen.kind]!) }}
       </p>
       <AppButton
@@ -256,15 +256,15 @@ watch(isRulesOpen, (isOpen) => {
       >
         {{ actionLabel }}
       </AppButton>
-      <p v-else class="text-muted">{{ actionLabel }}</p>
-      <p v-if="chosen.kind === 'virtual'" class="text-sm text-muted">
+      <p v-else class="text-muted-foreground">{{ actionLabel }}</p>
+      <p v-if="chosen.kind === 'virtual'" class="text-sm text-muted-foreground">
         {{
           $t('contests.actions.virtualNote', {
             span: $t(virtualLength.key, virtualLength.params, virtualLength.count ?? 1),
           })
         }}
       </p>
-      <p v-if="chosen.kind === 'spectate'" class="text-sm text-muted">
+      <p v-if="chosen.kind === 'spectate'" class="text-sm text-muted-foreground">
         {{ $t('contests.actions.spectateNote') }}
       </p>
     </template>

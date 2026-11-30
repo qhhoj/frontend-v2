@@ -121,7 +121,7 @@ const reset = () =>
         <input
           type="checkbox"
           name="own"
-          class="size-4 accent-accent"
+          class="size-4 accent-primary"
           :checked="filters.own"
           @change="setOwn(($event.target as HTMLInputElement).checked)"
         />

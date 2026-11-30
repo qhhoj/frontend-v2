@@ -13,7 +13,7 @@ import type { Toast } from './toasts';
 const ICONS = { success: CircleCheck, danger: CircleAlert, info: Info } as const;
 const ICON_TONES = {
   success: 'text-positive',
-  danger: 'text-negative',
+  danger: 'text-destructive',
   info: 'text-info',
 } as const;
 
@@ -43,7 +43,7 @@ function undo(toast: Toast) {
         v-for="toast in toasts"
         :key="toast.id"
         :role="toast.tone === 'danger' ? 'alert' : undefined"
-        class="pointer-events-auto flex items-start gap-2.5 rounded-row border border-line-strong bg-surface-solid py-2 pr-2 pl-3 text-sm text-content shadow-float"
+        class="pointer-events-auto flex items-start gap-2.5 rounded-row border border-border-strong bg-card py-2 pr-2 pl-3 text-sm text-foreground shadow-float"
         @mouseenter="pauseToast(toast.id)"
         @mouseleave="resumeToast(toast.id)"
         @focusin="pauseToast(toast.id)"

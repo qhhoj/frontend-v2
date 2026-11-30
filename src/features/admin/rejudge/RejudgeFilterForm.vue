@@ -89,10 +89,10 @@ const applyPreset = (preset: ResultPreset) => {
 
     <fieldset class="flex flex-col gap-2">
       <legend class="text-sm font-semibold">{{ $t('admin.rejudge.filter.languages') }}</legend>
-      <p class="text-caption leading-4 text-muted">
+      <p class="text-caption leading-4 text-muted-foreground">
         {{ $t('admin.rejudge.filter.languagesHint') }}
       </p>
-      <p v-if="errors.languages" class="text-sm text-negative">{{ errors.languages }}</p>
+      <p v-if="errors.languages" class="text-sm text-destructive">{{ errors.languages }}</p>
       <AdminCheckChips
         v-model="filter.languageIds"
         :options="languageOptions"
@@ -106,9 +106,11 @@ const applyPreset = (preset: ResultPreset) => {
 
     <fieldset class="flex flex-col gap-2">
       <legend class="text-sm font-semibold">{{ $t('admin.rejudge.filter.results') }}</legend>
-      <p class="text-caption leading-4 text-muted">{{ $t('admin.rejudge.filter.resultsHint') }}</p>
+      <p class="text-caption leading-4 text-muted-foreground">
+        {{ $t('admin.rejudge.filter.resultsHint') }}
+      </p>
       <div class="flex flex-wrap items-center gap-2 text-sm">
-        <span class="text-muted">{{ $t('admin.rejudge.filter.presets') }}</span>
+        <span class="text-muted-foreground">{{ $t('admin.rejudge.filter.presets') }}</span>
         <button
           v-for="preset in PRESETS"
           :key="preset"
@@ -131,9 +133,9 @@ const applyPreset = (preset: ResultPreset) => {
       :label="$t('admin.rejudge.filter.force')"
       :description="$t('admin.rejudge.filter.forceHint')"
     />
-    <p class="text-sm text-muted">{{ $t('admin.rejudge.filter.lockedNote') }}</p>
+    <p class="text-sm text-muted-foreground">{{ $t('admin.rejudge.filter.lockedNote') }}</p>
 
-    <div class="flex flex-wrap justify-end gap-3 border-t border-line pt-4">
+    <div class="flex flex-wrap justify-end gap-3 border-t border-border pt-4">
       <button type="button" :class="buttonClass('ghost')" @click="$emit('reset')">
         {{ $t('admin.rejudge.filter.reset') }}
       </button>

@@ -64,9 +64,9 @@ const emptyTitle = computed(() =>
   >
     <template #cell-similarity="{ row }">
       <span class="inline-flex items-center justify-end gap-2">
-        <span aria-hidden="true" class="h-1.5 w-12 rounded-pill bg-surface-strong">
+        <span aria-hidden="true" class="h-1.5 w-12 rounded-pill bg-muted">
           <span
-            class="block h-full rounded-pill bg-accent"
+            class="block h-full rounded-pill bg-primary"
             :style="{ width: percentText(row.similarity) }"
           />
         </span>
@@ -100,7 +100,9 @@ const emptyTitle = computed(() =>
     <template #empty>
       <div class="flex flex-col items-center gap-2 px-4 py-8 text-center">
         <p class="m-0 font-semibold">{{ emptyTitle }}</p>
-        <p class="m-0 text-sm text-muted">{{ $t('admin.similarity.pairs.emptyHint') }}</p>
+        <p class="m-0 text-sm text-muted-foreground">
+          {{ $t('admin.similarity.pairs.emptyHint') }}
+        </p>
         <button type="button" :class="buttonClass('secondary', 'sm')" @click="$emit('reset')">
           {{ $t('admin.similarity.pairs.resetFilters') }}
         </button>

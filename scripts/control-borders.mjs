@@ -1,5 +1,5 @@
-// A form control's border must reach 3:1 against its ground (WCAG 1.4.11, docs/design-language.md, Control border): `border-line-control`.
-// The hairline tokens `border-line` and `border-line-strong` are 1.3-1.8:1 and belong to cards, dividers and menus, never to a field.
+// A form control's border must reach 3:1 against its ground (WCAG 1.4.11, docs/design-language.md, Control border): `border-input`.
+// The hairline tokens `border-border` and `border-border-strong` are 1.3-1.8:1 and belong to cards, dividers and menus, never to a field.
 // A control is an `<input>`, `<select>` or `<textarea>`, or an element or string that styles one: a placeholder, a wrapper that shows focus-within
 // or a focused or checked child. Such a variant is `placeholder:`, `focus-within:`, `has-checked:`, `has-focus-visible:`, `has-[...focus|checked...]:`,
 // an arbitrary `[&:focus-within]:` or `[&:has(:checked)]:`, or a `group-`/`peer-` form of those, with or without a breakpoint prefix.
@@ -14,7 +14,7 @@ const FIELD_STATE = String.raw`(?:placeholder|focus-within|has-checked|has-focus
 const FIELD_VARIANT = new RegExp(
   String.raw`^(?:(?:[a-z0-9-]+|\[[^\]]*\]):)*(?:(?:group|peer)(?:/[\w-]+)?-)?${FIELD_STATE}:`,
 );
-const HAIRLINE = /^(?:(?:sm|md|lg|xl|2xl):)*border-line(?:-strong)?$/;
+const HAIRLINE = /^(?:(?:sm|md|lg|xl|2xl):)*border-border(?:-strong)?$/;
 
 const lineOf = (source, index) => source.slice(0, index).split('\n').length;
 const hasFieldVariant = (tokens) => tokens.some((token) => FIELD_VARIANT.test(token));

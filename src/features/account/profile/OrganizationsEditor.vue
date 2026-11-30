@@ -72,21 +72,21 @@ function leave(organization: ProfileOrganization) {
       <li
         v-for="(organization, index) in rows"
         :key="organization.id"
-        class="flex flex-wrap items-center gap-3.5 border-t border-line py-3.5 first:border-t-0"
+        class="flex flex-wrap items-center gap-3.5 border-t border-border py-3.5 first:border-t-0"
       >
         <span
           aria-hidden="true"
-          class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-accent-soft text-accent-text"
+          class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-primary-soft text-primary-text"
         >
           <Building2 class="size-5" />
         </span>
         <span class="flex min-w-0 flex-1 flex-col gap-1">
           <strong class="font-semibold">{{ organization.name }}</strong>
           <span class="flex flex-wrap items-center gap-2 text-caption leading-4">
-            <span class="font-mono text-muted">{{ organization.shortName }}</span>
+            <span class="font-mono text-muted-foreground">{{ organization.shortName }}</span>
             <span
               v-if="index === 0"
-              class="rounded-pill bg-accent-soft px-2.5 py-0.5 font-semibold text-accent-soft-text"
+              class="rounded-pill bg-primary-soft px-2.5 py-0.5 font-semibold text-primary-soft-foreground"
             >
               {{ $t('settings.organizations.shownBesideName') }}
             </span>
@@ -131,21 +131,21 @@ function leave(organization: ProfileOrganization) {
             <X aria-hidden="true" class="size-5" />
           </IconButton>
         </span>
-        <p v-if="organization.isAdmin" class="w-full text-meta text-muted">
+        <p v-if="organization.isAdmin" class="w-full text-meta text-muted-foreground">
           {{ $t('settings.organizations.adminNote') }}
         </p>
       </li>
     </ul>
-    <p v-else class="text-sm text-muted">{{ $t('settings.organizations.empty') }}</p>
+    <p v-else class="text-sm text-muted-foreground">{{ $t('settings.organizations.empty') }}</p>
     <OfficialLockNote v-if="lock.isLocked.value && rows.length" :id="lock.noteId" />
-    <p v-if="error" class="text-meta text-negative" role="alert">{{ error }}</p>
+    <p v-if="error" class="text-meta text-destructive" role="alert">{{ error }}</p>
     <p class="sr-only" aria-live="polite">{{ announcement }}</p>
     <!-- With no row the anchor sits on this link, so the error summary's link to the organizations always has a target. -->
     <RouterLink
       :id="rows.length ? undefined : profileFieldId('organizations')"
       ref="browseLink"
       :to="{ name: 'organizations' }"
-      class="inline-flex min-h-11 items-center self-start font-semibold text-accent-text"
+      class="inline-flex min-h-11 items-center self-start font-semibold text-primary-text"
     >
       {{ $t('settings.organizations.browse') }}
     </RouterLink>

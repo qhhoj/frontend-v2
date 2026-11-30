@@ -19,7 +19,7 @@ const emit = defineEmits<{ 'update:live': [live: boolean] }>();
       <span
         aria-hidden="true"
         class="size-2 rounded-pill"
-        :class="live ? 'bg-positive motion-safe:animate-pulse' : 'bg-line-strong'"
+        :class="live ? 'bg-positive motion-safe:animate-pulse' : 'bg-border-strong'"
       />
     </template>
     {{ $t('submissions.live') }}

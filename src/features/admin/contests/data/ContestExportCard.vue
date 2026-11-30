@@ -56,10 +56,12 @@ const isReady = computed(() => status.value?.state === 'ready');
   <section data-testid="export-card" :class="[CARD, 'flex flex-col gap-4 p-5']">
     <header class="flex flex-col gap-1">
       <h3 class="m-0 text-base font-semibold">{{ $t('admin.contestData.export.title') }}</h3>
-      <p class="text-sm text-muted">{{ $t('admin.contestData.export.description') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.contestData.export.description') }}</p>
     </header>
-    <p v-if="!isEnded" class="text-sm text-muted">{{ $t('admin.contestData.export.notEnded') }}</p>
-    <p v-else-if="isNotConfigured" class="text-sm text-muted">
+    <p v-if="!isEnded" class="text-sm text-muted-foreground">
+      {{ $t('admin.contestData.export.notEnded') }}
+    </p>
+    <p v-else-if="isNotConfigured" class="text-sm text-muted-foreground">
       {{ $t('admin.contestData.export.notConfigured') }}
     </p>
     <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
@@ -80,7 +82,9 @@ const isReady = computed(() => status.value?.state === 'ready');
             })
           }}
         </p>
-        <p v-else class="text-sm text-muted">{{ $t('admin.contestData.export.none') }}</p>
+        <p v-else class="text-sm text-muted-foreground">
+          {{ $t('admin.contestData.export.none') }}
+        </p>
         <div class="flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -100,7 +104,7 @@ const isReady = computed(() => status.value?.state === 'ready');
         </div>
         <p
           v-if="!mayPrepare && status.state !== 'preparing' && status.nextPrepareAt"
-          class="text-sm text-muted"
+          class="text-sm text-muted-foreground"
         >
           {{
             $t('admin.contestData.export.waitUntil', {

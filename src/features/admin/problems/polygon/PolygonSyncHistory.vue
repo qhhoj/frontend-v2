@@ -64,7 +64,7 @@ const isFailed = (run: PolygonSyncRun) => run.result === 'failed';
       <time :datetime="row.finishedAt" class="font-semibold whitespace-nowrap">{{
         dateText(row.finishedAt)
       }}</time>
-      <span v-if="isFailed(row)" class="block max-w-96 text-sm text-negative">
+      <span v-if="isFailed(row)" class="block max-w-96 text-sm text-destructive">
         <template v-if="row.failedStep">
           {{
             $t('admin.polygon.progress.stoppedAt', {
@@ -85,7 +85,7 @@ const isFailed = (run: PolygonSyncRun) => run.result === 'failed';
     <template #cell-code="{ row }">
       <RouterLink
         :to="{ name: 'admin-problemGeneral', params: { code: row.code } }"
-        class="font-mono font-semibold text-accent-text hover:underline"
+        class="font-mono font-semibold text-primary-text hover:underline"
         >{{ row.code }}</RouterLink
       >
     </template>
@@ -93,10 +93,10 @@ const isFailed = (run: PolygonSyncRun) => run.result === 'failed';
       <span class="font-mono whitespace-nowrap">{{
         $t('admin.polygonLink.source.packageValue', { revision: row.revision, id: row.packageId })
       }}</span>
-      <span class="text-muted">
+      <span class="text-muted-foreground">
         · {{ $t(`admin.polygonLink.packageType.short.${row.packageType}`) }}</span
       >
-      <span v-if="row.packageCreatedAt" class="block text-caption leading-4 text-muted">
+      <span v-if="row.packageCreatedAt" class="block text-caption leading-4 text-muted-foreground">
         {{ $t('admin.polygonLink.history.builtAt', { date: dateText(row.packageCreatedAt) }) }}
       </span>
     </template>
@@ -113,7 +113,7 @@ const isFailed = (run: PolygonSyncRun) => run.result === 'failed';
         :rating="row.requestedBy.rating"
         :link="false"
       />
-      <span v-else class="text-muted">—</span>
+      <span v-else class="text-muted-foreground">—</span>
     </template>
     <template v-if="runs.data.value" #footer>
       <span>{{

@@ -66,7 +66,7 @@ const joinedLine = computed(() =>
             </Chip>
             <Chip v-if="isOwn" size="md" tone="accent">{{ $t('profile.own') }}</Chip>
           </div>
-          <p class="text-muted">{{ joinedLine }}</p>
+          <p class="text-muted-foreground">{{ joinedLine }}</p>
           <ul v-if="user.organizations.length" class="mt-1 flex flex-wrap gap-1.5">
             <li v-for="organization in user.organizations" :key="organization.id">
               <Chip
@@ -99,7 +99,7 @@ const joinedLine = computed(() =>
         <AdminEditLink :to="editTarget" />
         <ShortLinkButton :path="shortLinkPath({ kind: 'user', username: user.username })" />
       </div>
-      <p v-if="banReason || canUnban" data-testid="ban-status" class="text-sm text-negative">
+      <p v-if="banReason || canUnban" data-testid="ban-status" class="text-sm text-destructive">
         {{
           banReason
             ? $t('profile.ban.bannedWithReason', { reason: banReason })
@@ -110,13 +110,13 @@ const joinedLine = computed(() =>
     <div data-testid="rating-box" :class="RATING_BOX_CLASSES">
       <!-- Without a rating the box leads with the problems solved, a number a new student can raise every day. -->
       <template v-if="user.rating === null">
-        <p class="text-sm text-muted">{{ $t('profile.solvedLead') }}</p>
+        <p class="text-sm text-muted-foreground">{{ $t('profile.solvedLead') }}</p>
         <p data-testid="rating-figure" class="font-display text-stat leading-10 font-semibold">
           {{ formatNumber(user.problemCount, locale.locale) }}
         </p>
       </template>
       <template v-else>
-        <p class="text-sm text-muted">{{ $t('profile.rating') }}</p>
+        <p class="text-sm text-muted-foreground">{{ $t('profile.rating') }}</p>
         <p
           data-testid="rating-figure"
           :class="tierClass"
@@ -125,7 +125,10 @@ const joinedLine = computed(() =>
           {{ user.rating }}
         </p>
       </template>
-      <p v-if="user.rating !== null && user.ratingSummary" class="min-h-10 text-sm text-muted">
+      <p
+        v-if="user.rating !== null && user.ratingSummary"
+        class="min-h-10 text-sm text-muted-foreground"
+      >
         {{
           $t('profile.ratingSummary', {
             max: user.ratingSummary.max,

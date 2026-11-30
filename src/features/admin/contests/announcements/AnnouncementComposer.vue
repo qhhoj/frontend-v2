@@ -71,7 +71,7 @@ const { title, description, post, errors, submit } = useAnnouncementComposer(
       :contest-key="contestKey"
       :markdown="description"
     />
-    <p class="m-0 text-sm text-muted">
+    <p class="m-0 text-sm text-muted-foreground">
       {{
         isPushedLive
           ? $t('admin.contests.announcements.pushOn')

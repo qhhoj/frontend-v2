@@ -166,14 +166,14 @@ function loadDroppedFile(event: DragEvent) {
       >
         <RouterLink
           :to="`/contests/${encodeURIComponent(problem.contest.contestKey)}`"
-          class="font-semibold text-accent underline"
+          class="font-semibold text-primary underline"
           >{{
             $t('submit.inContest', { name: contest?.name ?? problem.contest.contestKey })
           }}</RouterLink
         >
         <template v-if="state.attemptsLeft !== null">
           ·
-          <span :class="state.attemptsLeft === 0 ? 'text-negative' : 'text-muted'">{{
+          <span :class="state.attemptsLeft === 0 ? 'text-destructive' : 'text-muted-foreground'">{{
             state.attemptsLeft === 0
               ? $t('submit.attemptsNone')
               : $t('submit.attemptsLeft', { count: state.attemptsLeft }, state.attemptsLeft)
@@ -227,7 +227,7 @@ function loadDroppedFile(event: DragEvent) {
         />
       </div>
       <div v-else-if="state.language" class="flex flex-col gap-2">
-        <p v-if="!state.uploadsOff" class="text-sm text-muted">
+        <p v-if="!state.uploadsOff" class="text-sm text-muted-foreground">
           {{ $t('submit.fileHelp', { extension: acceptedExtension(state.language) }) }}
         </p>
         <FileDropzone
@@ -253,7 +253,7 @@ function loadDroppedFile(event: DragEvent) {
     <p
       v-else-if="blockedReason"
       :id="reasonId"
-      class="basis-full text-sm text-muted"
+      class="basis-full text-sm text-muted-foreground"
       :class="REGION_ORDER.message"
     >
       {{ blockedReason }}
@@ -261,7 +261,7 @@ function loadDroppedFile(event: DragEvent) {
     <p
       v-if="state.resubmitUnavailable"
       role="status"
-      class="basis-full text-sm text-muted"
+      class="basis-full text-sm text-muted-foreground"
       :class="REGION_ORDER.message"
     >
       {{ $t('submit.resubmitUnavailable') }}
@@ -274,18 +274,18 @@ function loadDroppedFile(event: DragEvent) {
       <template v-if="!state.fileMode">
         <span
           class="font-mono"
-          :class="state.tooLong ? 'text-negative' : 'text-muted'"
+          :class="state.tooLong ? 'text-destructive' : 'text-muted-foreground'"
           data-testid="source-counter"
           >{{ formatCount(state.length) }} / {{ formatCount(MAX_SOURCE_LENGTH) }}</span
         >
-        <span v-if="state.tooLong" role="alert" class="text-negative">{{
+        <span v-if="state.tooLong" role="alert" class="text-destructive">{{
           $t('submit.overLimit', { max: MAX_SOURCE_LENGTH })
         }}</span>
-        <span v-if="state.templateRestored" class="text-muted">{{
+        <span v-if="state.templateRestored" class="text-muted-foreground">{{
           $t('submit.templateRestored')
         }}</span>
       </template>
-      <span v-if="state.languageLimits" class="text-muted">{{
+      <span v-if="state.languageLimits" class="text-muted-foreground">{{
         $t('submit.limits', {
           time: formatTimeLimit(state.languageLimits.timeLimit),
           memory: formatMemoryLimit(state.languageLimits.memoryLimit),
@@ -294,7 +294,7 @@ function loadDroppedFile(event: DragEvent) {
       <RouterLink
         :to="{ name: 'runtimes' }"
         data-testid="runtimes-link"
-        class="inline-flex min-h-11 items-center text-muted underline hover:text-content"
+        class="inline-flex min-h-11 items-center text-muted-foreground underline hover:text-foreground"
         >{{ $t('submit.versions') }}</RouterLink
       >
     </div>

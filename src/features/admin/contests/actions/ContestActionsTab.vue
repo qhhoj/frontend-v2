@@ -35,7 +35,8 @@ const SKELETON_HEIGHTS = [
   'h-[198px] lg:h-[178px]',
 ];
 /** A group heading: the cards are the sections' content, so the heading stays small. */
-const GROUP = 'm-0 text-caption leading-4 font-semibold tracking-wide text-muted uppercase';
+const GROUP =
+  'm-0 text-caption leading-4 font-semibold tracking-wide text-muted-foreground uppercase';
 const queryClient = useQueryClient();
 const viewer = useViewerId();
 const locale = useLocaleStore();
@@ -139,7 +140,7 @@ const runReplayRebuild = () => runAction(rebuildReplay);
             :run="runRescore"
           >
             <template #confirm-body>
-              <p class="text-muted">{{ rescoreBody }}</p>
+              <p class="text-muted-foreground">{{ rescoreBody }}</p>
             </template>
           </ContestActionCard>
           <ContestActionCard
@@ -154,8 +155,10 @@ const runReplayRebuild = () => runAction(rebuildReplay);
             :run="runJudgeFinal"
           >
             <template #confirm-body>
-              <p class="text-muted">{{ $t('admin.contests.actions.judgeFinal.confirmBody') }}</p>
-              <p v-if="isJudgingEarly" class="font-semibold text-negative">
+              <p class="text-muted-foreground">
+                {{ $t('admin.contests.actions.judgeFinal.confirmBody') }}
+              </p>
+              <p v-if="isJudgingEarly" class="font-semibold text-destructive">
                 {{ $t('admin.contests.actions.judgeFinal.earlyWarning') }}
               </p>
             </template>
@@ -173,7 +176,9 @@ const runReplayRebuild = () => runAction(rebuildReplay);
             :run="runRate"
           >
             <template #confirm-body>
-              <p class="text-muted">{{ $t('admin.contests.actions.rate.confirmBody') }}</p>
+              <p class="text-muted-foreground">
+                {{ $t('admin.contests.actions.rate.confirmBody') }}
+              </p>
             </template>
           </ContestActionCard>
           <ContestActionCard
@@ -188,7 +193,7 @@ const runReplayRebuild = () => runAction(rebuildReplay);
             :run="runReplayRebuild"
           >
             <template #confirm-body>
-              <p class="text-muted">{{ $t('admin.replay.rebuild.confirmBody') }}</p>
+              <p class="text-muted-foreground">{{ $t('admin.replay.rebuild.confirmBody') }}</p>
             </template>
           </ContestActionCard>
         </div>

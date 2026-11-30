@@ -37,11 +37,11 @@ const form = defineModel<LanguageForm>('form', { required: true });
       <div v-else data-testid="language-key-sealed" class="flex flex-col gap-1.5">
         <span class="text-sm font-semibold">{{ $t('admin.languages.form.labels.key') }}</span>
         <div class="flex min-h-11 flex-wrap items-center gap-2">
-          <Lock aria-hidden="true" class="size-4 text-muted" />
+          <Lock aria-hidden="true" class="size-4 text-muted-foreground" />
           <span class="font-mono">{{ form.key }}</span>
           <AdminChip>{{ $t('admin.languages.form.sealed') }}</AdminChip>
         </div>
-        <p class="text-caption leading-4 text-muted">
+        <p class="text-caption leading-4 text-muted-foreground">
           {{ $t('admin.languages.form.hints.sealed') }}
         </p>
       </div>

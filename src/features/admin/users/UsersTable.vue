@@ -71,7 +71,7 @@ const columns = computed<AdminColumn[]>(() => [
         />
         <span
           v-if="row.displayName !== row.username"
-          class="truncate text-caption leading-4 text-muted"
+          class="truncate text-caption leading-4 text-muted-foreground"
         >
           {{ row.displayName }}
         </span>
@@ -84,7 +84,7 @@ const columns = computed<AdminColumn[]>(() => [
       <AdminChip v-else-if="row.isStaff" tone="info">
         {{ $t('admin.users.list.status.staff') }}
       </AdminChip>
-      <span v-else class="text-muted">{{ memberRoleLabel(row.displayRank) }}</span>
+      <span v-else class="text-muted-foreground">{{ memberRoleLabel(row.displayRank) }}</span>
     </template>
     <template #cell-status="{ row }"><UserStatusChips :status="userStatusOf(row)" /></template>
     <template #cell-banReason="{ row }">
@@ -101,7 +101,7 @@ const columns = computed<AdminColumn[]>(() => [
       >
         {{ formatAgo(row.lastAccess, now, locale.locale) }}
       </span>
-      <span v-else class="text-muted">{{ $t('admin.users.list.neverAccessed') }}</span>
+      <span v-else class="text-muted-foreground">{{ $t('admin.users.list.neverAccessed') }}</span>
     </template>
     <template #actions="{ row }">
       <button
@@ -116,7 +116,7 @@ const columns = computed<AdminColumn[]>(() => [
       </button>
       <span
         v-else
-        class="inline-flex items-center gap-1 px-2 text-caption leading-4 text-muted"
+        class="inline-flex items-center gap-1 px-2 text-caption leading-4 text-muted-foreground"
         :title="$t(`admin.users.edit.locked.${locks[row.id]}`)"
       >
         <Lock aria-hidden="true" class="size-3.5" :stroke-width="1.75" />

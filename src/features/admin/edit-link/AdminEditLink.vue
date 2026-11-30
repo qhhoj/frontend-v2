@@ -17,7 +17,7 @@ defineProps<{ to: RouteLocationRaw | null }>();
     data-testid="admin-edit-link"
     :aria-label="$t('adminEdit.label')"
     :title="$t('adminEdit.label')"
-    class="relative inline-flex size-8 shrink-0 items-center justify-center rounded-pill border border-line-strong bg-surface-solid text-content before:absolute before:-inset-1.5 before:content-[''] hover:bg-surface-hover"
+    class="relative inline-flex size-8 shrink-0 items-center justify-center rounded-pill border border-border-strong bg-card text-foreground before:absolute before:-inset-1.5 before:content-[''] hover:bg-accent"
   >
     <Pencil aria-hidden="true" class="size-4" />
   </RouterLink>

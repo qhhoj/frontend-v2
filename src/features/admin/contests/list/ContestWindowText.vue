@@ -19,6 +19,6 @@ const spanText = computed(() => {
     <span class="whitespace-nowrap">{{
       $t('admin.contests.list.window', { start: window.start, end: window.end })
     }}</span>
-    {{ ' ' }}<span class="whitespace-nowrap text-muted">({{ spanText }})</span>
+    {{ ' ' }}<span class="whitespace-nowrap text-muted-foreground">({{ spanText }})</span>
   </span>
 </template>

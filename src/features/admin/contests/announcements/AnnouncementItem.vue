@@ -77,9 +77,11 @@ const menuItems = computed<RowMenuItem[]>(() => [
     <header class="flex items-start justify-between gap-3">
       <div class="flex min-w-0 flex-col gap-0.5">
         <h3 class="m-0 text-base font-semibold break-words">{{ announcement.title }}</h3>
-        <time class="text-caption leading-4 text-muted" :datetime="announcement.createdAt">{{
-          when
-        }}</time>
+        <time
+          class="text-caption leading-4 text-muted-foreground"
+          :datetime="announcement.createdAt"
+          >{{ when }}</time
+        >
       </div>
       <div v-if="!isEditing" class="flex shrink-0 items-center gap-1">
         <button type="button" :class="buttonClass('ghost', 'sm')" @click="isEditing = true">
@@ -114,7 +116,7 @@ const menuItems = computed<RowMenuItem[]>(() => [
       @confirm="remove.run(undefined)"
     >
       <template #error>
-        <p v-if="remove.failure.value" role="alert" class="text-sm text-negative">
+        <p v-if="remove.failure.value" role="alert" class="text-sm text-destructive">
           {{ failureTextOf(remove.failure.value) }}
         </p>
       </template>

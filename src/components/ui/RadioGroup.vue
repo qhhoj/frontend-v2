@@ -38,10 +38,12 @@ defineProps<{
           :disabled="option.disabled"
         />
         <span class="flex min-w-0 flex-col">
-          <span class="text-sm font-semibold" :class="{ 'text-muted': option.disabled }">{{
-            option.label
-          }}</span>
-          <span v-if="option.description" class="text-meta text-muted">{{
+          <span
+            class="text-sm font-semibold"
+            :class="{ 'text-muted-foreground': option.disabled }"
+            >{{ option.label }}</span
+          >
+          <span v-if="option.description" class="text-meta text-muted-foreground">{{
             option.description
           }}</span>
         </span>

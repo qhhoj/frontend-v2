@@ -40,7 +40,7 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
           <li
             v-for="row in VISIBLE"
             :key="row"
-            class="flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-row bg-surface px-3.5 py-3"
+            class="flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-row bg-card px-3.5 py-3"
           >
             <SkeletonBlock round class="size-10 shrink-0" />
             <span class="min-w-32 flex-1">
@@ -59,19 +59,19 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
         <li v-for="item in visible" :key="item.id">
           <RouterLink
             :to="{ name: 'submission', params: { id: item.id } }"
-            class="flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-row bg-surface px-3.5 py-3 text-content hover:bg-surface-hover"
+            class="flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-row bg-card px-3.5 py-3 text-foreground hover:bg-accent"
           >
             <VerdictBadge :verdict="submissionVerdictOf(item)" />
             <span class="min-w-32 flex-1">
               <span class="block truncate font-semibold">{{ item.problem?.name ?? '—' }}</span>
-              <span class="flex min-w-0 items-center gap-1 text-meta text-muted"
+              <span class="flex min-w-0 items-center gap-1 text-meta text-muted-foreground"
                 >{{ $t(submissionVerdictOf(item).labelKey) }} ·
                 <LanguageLabel v-if="item.language" :language="item.language" /><template v-else
                   >—</template
                 ></span
               >
             </span>
-            <span class="ml-auto text-right font-mono text-meta text-muted">
+            <span class="ml-auto text-right font-mono text-meta text-muted-foreground">
               {{ item.time !== null ? `${item.time.toFixed(2)}s · ` : ''
               }}{{ formatRelative(item.date, now, locale.locale) }}
             </span>

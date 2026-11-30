@@ -55,7 +55,7 @@ const titleId = useId();
         @cancel="editing = null"
       />
       <div v-else class="flex flex-col gap-4" data-testid="roles-list">
-        <p class="text-sm text-muted">
+        <p class="text-sm text-muted-foreground">
           {{ isSuperuser ? $t('admin.users.roles.lead') : $t('admin.users.roles.readOnly') }}
         </p>
         <button
@@ -67,14 +67,14 @@ const titleId = useId();
         >
           {{ $t('admin.users.roles.new') }}
         </button>
-        <p v-if="roles.length === 0" class="text-sm text-muted">
+        <p v-if="roles.length === 0" class="text-sm text-muted-foreground">
           {{ $t('admin.users.access.noRoles') }}
         </p>
-        <ul class="flex flex-col divide-y divide-line rounded-row border border-line">
+        <ul class="flex flex-col divide-y divide-border rounded-row border border-border">
           <li v-for="role in roles" :key="role.id" class="flex flex-col gap-2 p-3">
             <div class="flex flex-wrap items-center gap-3">
               <span class="font-semibold">{{ role.name }}</span>
-              <span class="text-sm text-muted">
+              <span class="text-sm text-muted-foreground">
                 {{
                   $t('admin.users.roles.counts', {
                     members: role.memberCount,
@@ -105,7 +105,7 @@ const titleId = useId();
               <li v-for="code in role.permissions" :key="code">
                 <AdminChip tone="accent">{{ labelOf(code) }}</AdminChip>
               </li>
-              <li v-if="role.permissions.length === 0" class="text-sm text-muted">
+              <li v-if="role.permissions.length === 0" class="text-sm text-muted-foreground">
                 {{ $t('admin.users.access.noneHeld') }}
               </li>
             </ul>

@@ -32,13 +32,13 @@ watch(
   },
 );
 const LINK =
-  'inline-flex min-h-8 items-center font-semibold text-accent-text underline underline-offset-2 hover:no-underline touch:min-h-11';
+  'inline-flex min-h-8 items-center font-semibold text-primary-text underline underline-offset-2 hover:no-underline touch:min-h-11';
 </script>
 
 <template>
   <div class="flex flex-col gap-3">
     <template v-if="kind === 'virtual'">
-      <p class="text-sm text-muted">{{ $t('contests.virtualRun.note') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('contests.virtualRun.note') }}</p>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <AppButton
           :to="{ name: 'contest-ranking', params: { key: contest.key }, query: { virtual: '1' } }"
@@ -56,10 +56,10 @@ const LINK =
       <strong>{{
         $t(kind === 'spectate' ? 'contests.actions.spectating' : 'contests.actions.inContest')
       }}</strong>
-      <span v-if="since && kind === 'live'" class="text-muted">
+      <span v-if="since && kind === 'live'" class="text-muted-foreground">
         {{ $t('contests.actions.since', { time: formatClock(since) }) }}
       </span>
-      <span aria-hidden="true" class="text-muted">·</span>
+      <span aria-hidden="true" class="text-muted-foreground">·</span>
       <button type="button" :class="LINK" @click="isConfirmOpen = true">
         {{ $t(`${keys}.link`) }}
       </button>

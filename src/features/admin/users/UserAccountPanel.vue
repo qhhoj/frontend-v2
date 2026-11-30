@@ -26,7 +26,7 @@ const isImpersonateOpen = ref(false);
   <div class="flex flex-col gap-6">
     <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-4">
       <div class="col-span-2 sm:col-span-4">
-        <dt class="text-muted">{{ $t('admin.users.card.facts.id') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.users.card.facts.id') }}</dt>
         <dd class="flex items-center gap-2">
           <code class="min-w-0 font-mono text-sm break-all">{{ page.id }}</code>
           <CopyButton
@@ -38,19 +38,19 @@ const isImpersonateOpen = ref(false);
         </dd>
       </div>
       <div>
-        <dt class="text-muted">{{ $t('admin.users.card.facts.rank') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.users.card.facts.rank') }}</dt>
         <dd class="font-semibold">{{ displayRankLabel(page.displayRank) }}</dd>
       </div>
       <div>
-        <dt class="text-muted">{{ $t('admin.users.card.facts.rating') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.users.card.facts.rating') }}</dt>
         <dd class="font-mono font-semibold">{{ page.rating ?? $t('admin.users.card.none') }}</dd>
       </div>
       <div>
-        <dt class="text-muted">{{ $t('admin.users.card.facts.solved') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.users.card.facts.solved') }}</dt>
         <dd class="font-mono font-semibold">{{ page.problemCount }}</dd>
       </div>
       <div class="min-w-0">
-        <dt class="text-muted">{{ $t('admin.users.card.facts.organization') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('admin.users.card.facts.organization') }}</dt>
         <dd class="truncate font-semibold">
           {{ page.organizations[0]?.name ?? $t('admin.users.card.none') }}
         </dd>
@@ -62,13 +62,13 @@ const isImpersonateOpen = ref(false);
       @renamed="(name) => emit('renamed', name)"
     />
     <section
-      class="flex flex-col rounded-row border border-negative px-4 py-4"
+      class="flex flex-col rounded-row border border-destructive px-4 py-4"
       :aria-label="$t('admin.users.edit.danger')"
     >
-      <h3 class="mb-2 font-display text-base font-semibold text-negative">
+      <h3 class="mb-2 font-display text-base font-semibold text-destructive">
         {{ $t('admin.users.edit.danger') }}
       </h3>
-      <div class="flex flex-col divide-y divide-line">
+      <div class="flex flex-col divide-y divide-border">
         <UserActivationRow v-if="edit && access.canCredentials.value" :user="edit" />
         <UserModerationPanel v-if="access.canModerate.value" :key="page.username" :user="page" />
         <UserDangerRow

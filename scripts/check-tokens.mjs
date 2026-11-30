@@ -8,7 +8,7 @@
 // So is a raw `<h1` outside PageHeader (scripts/page-headings.mjs).
 // So is an `<EmptyState>` without its `#action` next step (scripts/empty-actions.mjs).
 // So are raw elements, old wrapper imports and retired classes above a file's baseline (scripts/raw-elements.mjs).
-// So is a hairline border (`border-line`, `border-line-strong`) on a form control (scripts/control-borders.mjs).
+// So is a hairline border (`border-border`, `border-border-strong`) on a form control (scripts/control-borders.mjs).
 // So are arbitrary sizes, radii and z-indexes (`text-[13px]`, `rounded-[3px]`, `z-[5]`, `z-50`) and the arbitrary token wrappers `accent-[var(--qh-accent)]` and `min-h-[var(--qa-control)]`: use the named steps (scripts/arbitrary-utilities.mjs).
 // The exemptions are Bit's sprite palettes (src/mascot/bit-sprite.ts) and the avatar's sprite data (src/mascot/avatar/avatar-sprites.ts):
 // image-like data that Bit keeps in every theme.
@@ -52,7 +52,7 @@ const CHECKS = [
     find: perLine(stockUtilities),
   },
   {
-    message: `Retired radius roles rounded-tile (20 px) and rounded-panel (28 px): use rounded-row for an inset tile, a notice or a menu, rounded-cell for code and fields, rounded-card for a card or a dialog (docs/design-language.md):`,
+    message: `Retired classes. Radius roles rounded-tile and rounded-panel: use rounded-row, rounded-cell or rounded-card. Pre-shadcn colour names (text-content, bg-surface, border-line, bg-accent-soft, ring-focus, text-negative ...): use text-foreground, bg-card, border-border, bg-primary-soft, ring-ring, text-destructive (scripts/retired-utilities.mjs, docs/design-language.md):`,
     find: perLine(retiredUtilities),
   },
   {
@@ -64,7 +64,7 @@ const CHECKS = [
     find: tableHeaderUppercase,
   },
   {
-    message: `Hairline border on a form control (an input, select or textarea, or a wrapper that shows its focus or checked state, takes border-line-control: 3:1 on its ground, WCAG 1.4.11; docs/design-language.md):`,
+    message: `Hairline border on a form control (an input, select or textarea, or a wrapper that shows its focus or checked state, takes border-input: 3:1 on its ground, WCAG 1.4.11; docs/design-language.md):`,
     find: hairlineControlBorders,
   },
   {

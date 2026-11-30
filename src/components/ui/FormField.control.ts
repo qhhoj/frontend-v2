@@ -18,4 +18,4 @@ export const useFieldControl = () => inject(FIELD_CONTROL, undefined);
  * muted placeholder, a negative inset ring while invalid, the muted pair when disabled (no opacity). Height is added per control.
  */
 export const CONTROL_FRAME =
-  'w-full min-w-0 rounded-cell border border-line-control bg-surface-solid px-3 text-base text-content placeholder:text-muted aria-invalid:border-negative aria-invalid:inset-ring aria-invalid:inset-ring-negative disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-strong disabled:text-muted';
+  'w-full min-w-0 rounded-cell border border-input bg-card px-3 text-base text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive aria-invalid:inset-ring aria-invalid:inset-ring-destructive disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground';

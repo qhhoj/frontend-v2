@@ -19,7 +19,7 @@ defineProps<{ name: string }>();
       <h2 id="deleted-problem-title" class="font-display text-base font-bold">
         {{ $t('deletedProblem.noticeTitle') }}
       </h2>
-      <p class="text-muted">{{ $t('deletedProblem.noticeBody', { name }) }}</p>
+      <p class="text-muted-foreground">{{ $t('deletedProblem.noticeBody', { name }) }}</p>
     </div>
   </Card>
 </template>

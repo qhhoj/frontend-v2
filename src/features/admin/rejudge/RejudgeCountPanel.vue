@@ -58,7 +58,7 @@ const view = computed<CountView | null>(() => {
     v-else-if="view"
     role="status"
     :aria-busy="state.kind === 'counting' || undefined"
-    class="flex flex-col gap-2 rounded-row bg-surface-hover p-4"
+    class="flex flex-col gap-2 rounded-row bg-accent p-4"
   >
     <div class="flex flex-wrap items-center gap-3">
       <span class="font-mono text-stat leading-9 font-bold">{{ view.figure }}</span>

@@ -129,14 +129,14 @@ const explanation = computed(() => {
     <ScrollRegion v-if="hasBatches" :label="$t('submission.overview.scrollRegion')">
       <table class="w-full border-collapse text-sm max-sm:block sm:min-w-[640px] xl:min-w-0">
         <caption
-          class="border-t border-line px-4 pt-4 pb-2 text-left text-sm font-bold max-sm:block sm:px-6"
+          class="border-t border-border px-4 pt-4 pb-2 text-left text-sm font-bold max-sm:block sm:px-6"
         >
           {{
             $t('submission.overview.title')
           }}
         </caption>
         <thead class="max-sm:sr-only">
-          <tr class="text-left text-meta text-muted">
+          <tr class="text-left text-meta text-muted-foreground">
             <th scope="col" class="px-4 py-2 font-medium sm:px-6">
               {{ $t('submission.overview.group') }}
             </th>
@@ -156,13 +156,13 @@ const explanation = computed(() => {
             v-for="row in rows"
             :key="row.key"
             data-testid="overview-row"
-            class="border-t border-line max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-2 max-sm:px-4 max-sm:py-3"
+            class="border-t border-border max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-2 max-sm:px-4 max-sm:py-3"
           >
             <th scope="row" class="px-4 py-3.5 text-left align-top font-bold max-sm:p-0 sm:px-6">
               <span class="whitespace-nowrap">{{ rowName(row) }}</span>
               <span
                 data-testid="overview-rule"
-                class="mt-1 flex w-fit items-center gap-1 rounded-pill border border-dashed border-line-strong px-2 text-caption font-normal whitespace-nowrap text-muted"
+                class="mt-1 flex w-fit items-center gap-1 rounded-pill border border-dashed border-border-strong px-2 text-caption font-normal whitespace-nowrap text-muted-foreground"
               >
                 <component :is="RULE_ICONS[row.rule]" class="size-3.5" aria-hidden="true" />
                 {{
@@ -195,7 +195,7 @@ const explanation = computed(() => {
                   :class="rowChipClass(row)"
                   >{{ row.verdict }}</span
                 >
-                <span data-testid="overview-reason" class="text-meta text-muted">{{
+                <span data-testid="overview-reason" class="text-meta text-muted-foreground">{{
                   rowReason(row)
                 }}</span>
               </div>
@@ -211,7 +211,7 @@ const explanation = computed(() => {
       </table>
     </ScrollRegion>
     <div
-      class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-2 border-content px-4 py-4 sm:px-6"
+      class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-2 border-foreground px-4 py-4 sm:px-6"
     >
       <span class="font-bold">{{
         $t(inContest ? 'submission.overview.problemTotal' : 'submission.overview.total')
@@ -225,12 +225,12 @@ const explanation = computed(() => {
     <p
       v-if="explanation"
       data-testid="overview-explanation"
-      class="mx-4 mb-4 flex items-start gap-2.5 rounded-row bg-surface-strong px-4 py-2.5 text-meta sm:mx-6"
+      class="mx-4 mb-4 flex items-start gap-2.5 rounded-row bg-muted px-4 py-2.5 text-meta sm:mx-6"
     >
-      <Info class="mt-0.5 size-4 shrink-0 text-muted" aria-hidden="true" />
+      <Info class="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       <span
         >{{ explanation }}
-        <span class="text-muted">{{ $t('submission.overview.rounding') }}</span></span
+        <span class="text-muted-foreground">{{ $t('submission.overview.rounding') }}</span></span
       >
     </p>
   </div>

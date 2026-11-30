@@ -35,7 +35,7 @@ const isFullScore = (points: number, total: number) => points >= total;
         <Card as="div" class="flex flex-col gap-3 p-4 sm:p-5">
           <h2 :id="`solved-group-${index}`" class="font-display text-base font-bold">
             {{ group.name }}
-            <span class="ml-2 text-sm font-normal text-muted">
+            <span class="ml-2 text-sm font-normal text-muted-foreground">
               {{
                 $t('profileTabs.groupLine', {
                   count: group.problems.length,
@@ -44,7 +44,7 @@ const isFullScore = (points: number, total: number) => points >= total;
               }}
             </span>
           </h2>
-          <ul class="flex flex-col divide-y divide-line">
+          <ul class="flex flex-col divide-y divide-border">
             <li
               v-for="problem in group.problems"
               :key="problem.code"
@@ -53,11 +53,13 @@ const isFullScore = (points: number, total: number) => points >= total;
               <div class="flex min-w-0 flex-col">
                 <RouterLink
                   :to="{ name: 'problem', params: { code: problem.code } }"
-                  class="font-semibold text-accent-text hover:underline"
+                  class="font-semibold text-primary-text hover:underline"
                 >
                   {{ problem.name }}
                 </RouterLink>
-                <span class="font-mono text-caption leading-4 text-muted">{{ problem.code }}</span>
+                <span class="font-mono text-caption leading-4 text-muted-foreground">{{
+                  problem.code
+                }}</span>
               </div>
               <Chip
                 :tone="isFullScore(problem.points, problem.total) ? 'success' : 'warning'"

@@ -69,8 +69,8 @@ function stateOf(option: SegmentOption<Value>) {
 }
 
 const FRAME = {
-  md: 'flex gap-1 rounded-pill bg-surface-strong p-1',
-  sm: 'flex max-w-full flex-wrap gap-0.5 self-start overflow-x-auto rounded-row border border-line-strong bg-surface-solid p-0.5',
+  md: 'flex gap-1 rounded-pill bg-muted p-1',
+  sm: 'flex max-w-full flex-wrap gap-0.5 self-start overflow-x-auto rounded-row border border-border-strong bg-card p-0.5',
 };
 const SEGMENT = {
   md: 'min-h-11 flex-1 px-2 leading-tight',
@@ -78,9 +78,9 @@ const SEGMENT = {
 };
 /** One active look for every tab set: accent-soft fill, accent border. Disabled keeps full-contrast text, no opacity. */
 const ACTIVE =
-  'border-accent bg-accent-soft font-semibold text-accent-soft-text disabled:border-line-strong disabled:bg-surface-hover disabled:text-content';
+  'border-primary bg-primary-soft font-semibold text-primary-soft-foreground disabled:border-border-strong disabled:bg-accent disabled:text-foreground';
 const IDLE =
-  'border-transparent text-muted hover:text-content disabled:border-line disabled:bg-surface-strong';
+  'border-transparent text-muted-foreground hover:text-foreground disabled:border-border disabled:bg-muted';
 
 /** The option's dot: its own, else the red one `alertLabel` names. */
 function dotOf(option: SegmentOption<Value>): SegmentDot | undefined {

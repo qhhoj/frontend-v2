@@ -83,8 +83,10 @@ const scopeText = (scope: IntegrationScope) =>
   >
     <template #cell-name="{ row }">
       <span class="block font-semibold">{{ row.name }}</span>
-      <span class="block font-mono text-caption leading-4 text-muted">{{ row.keyPrefix }}…</span>
-      <span class="block text-caption leading-4 text-muted">{{
+      <span class="block font-mono text-caption leading-4 text-muted-foreground"
+        >{{ row.keyPrefix }}…</span
+      >
+      <span class="block text-caption leading-4 text-muted-foreground">{{
         $t('admin.integrations.table.actsAsUser', { username: row.actsAs.username })
       }}</span>
     </template>
@@ -99,7 +101,7 @@ const scopeText = (scope: IntegrationScope) =>
       </span>
     </template>
     <template #cell-lastUsed="{ row }">
-      <span class="block text-muted">{{
+      <span class="block text-muted-foreground">{{
         row.lastUsedAt ? dateOf(row.lastUsedAt) : $t('admin.integrations.table.never')
       }}</span>
       <span class="block text-caption leading-4">{{

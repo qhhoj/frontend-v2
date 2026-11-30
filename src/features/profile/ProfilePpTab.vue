@@ -87,7 +87,7 @@ const verdictFor = (submission: PpSubmission): Verdict =>
       <template #cell-rank="{ row }">{{ row.rank }}</template>
       <template #cell-problem="{ row }">
         <span class="block font-semibold">{{ row.problem.name }}</span>
-        <span class="block font-mono text-caption leading-4 text-muted">{{
+        <span class="block font-mono text-caption leading-4 text-muted-foreground">{{
           row.problem.code
         }}</span>
       </template>
@@ -109,7 +109,9 @@ const verdictFor = (submission: PpSubmission): Verdict =>
               {{ row.submission.casePoints }}/{{ row.submission.caseTotal }}
             </span>
           </span>
-          <span class="flex items-center gap-1 text-caption leading-4 whitespace-nowrap text-muted">
+          <span
+            class="flex items-center gap-1 text-caption leading-4 whitespace-nowrap text-muted-foreground"
+          >
             <LanguageLabel
               :language="{ key: row.submission.languageKey, name: row.submission.language }"
             />
@@ -119,7 +121,7 @@ const verdictFor = (submission: PpSubmission): Verdict =>
         </RouterLink>
       </template>
     </DataTable>
-    <p v-if="entries.length" class="text-center text-sm text-muted">
+    <p v-if="entries.length" class="text-center text-sm text-muted-foreground">
       {{ $t('profileTabs.ppFooter', { first: ranks.first, last: ranks.last }) }}
     </p>
   </div>

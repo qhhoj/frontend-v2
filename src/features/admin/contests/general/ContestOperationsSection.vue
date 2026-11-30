@@ -50,7 +50,7 @@ defineProps<{ errors: FieldErrors }>();
         data-testid="contest-balloon-staff"
         :label="$t('admin.contestRules.fields.balloonStaff')"
       />
-      <p class="text-caption leading-4 text-muted">
+      <p class="text-caption leading-4 text-muted-foreground">
         {{ $t('admin.contestRules.hints.balloonStaff') }}
       </p>
     </div>

@@ -1,28 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @import 'tailwindcss';
-@import '@fontsource/space-grotesk/500.css';
-@import '@fontsource/space-grotesk/600.css';
-@import '@fontsource/space-grotesk/700.css';
+@import 'tw-animate-css';
+@import './vendor/shadcn-tailwind.css';
+@import '@fontsource-variable/inter/index.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/600.css';
+@import './motion.css';
 @import './tokens.css';
+@import './shadcn.css';
 @import './themes/clay-light.css';
 @import './themes/clay-dark.css';
 @import './themes/glass-dark.css';
 @import './themes/glass-light.css';
+@import 'tw-animate-css';
 
+/* Dark mode is the theme attribute (html[data-theme], set before first paint), not shadcn's .dark class. */
+@custom-variant dark (&:where([data-theme$='dark'], [data-theme$='dark'] *));
 /* Phones and touch screens: a coarse pointer, or a viewport up to 640 px (a phone held either way is never wider than that in portrait). */
 @custom-variant touch (@media (pointer: coarse), (max-width: 40rem));
 /* Its opposite, for keyboard hints: a fine pointer that can hover, on a viewport wider than 640 px. Tailwind cannot negate
    `touch` (`not-touch:` generates no CSS for a media query list). */
 @custom-variant no-touch (@media (hover: hover) and (pointer: fine) and (width > 40rem));
 
-/* Only semantic names exist: Tailwind's palette, fonts, radii and shadows are dropped. */
+/* Only semantic colour and font names exist: Tailwind's palette and fonts are dropped. Radius is shadcn's scale (from --radius);
+   shadows and blurs are Tailwind's own, which the shadcn-vue components use. */
 @theme {
   --color-*: initial;
   --font-*: initial;
-  --radius-*: initial;
-  --shadow-*: initial;
-  --blur-*: initial;
   /* Named type scale (docs/design-language.md); sm 14 and base 16 are Tailwind's own. Font size only: the
      recommended leading lives with the primitives, so swapping an exact arbitrary size for its step changes nothing. */
   --text-tiny: 11px;
@@ -32,7 +37,7 @@
   --text-subtitle: 18px;
   --text-section: 20px;
   --text-display: 24px;
-  --text-page: 26px;
+  --text-page: 24px;
   --text-stat: 26px;
   --text-hero: 40px;
   --text-score: 56px;
@@ -49,30 +54,49 @@
 @theme inline {
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-ground: var(--qh-ground);
-  --color-surface: var(--qh-surface-live);
-  --color-surface-strong: var(--qh-surface-strong);
-  --color-surface-hover: var(--qh-surface-hover);
-  --color-surface-solid: var(--qh-surface-solid);
+  /* shadcn-vue's names (theme/shadcn.css). */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* QHHOJ's additions to that vocabulary: brand-coloured text (4.5:1 on every surface, which the fill colour is not),
+     the brand tint of an active tab or row, the stronger hairline of a menu, and the status roles. */
+  --color-primary-text: var(--qh-accent-text);
+  --color-primary-soft: var(--qh-accent-soft);
+  --color-primary-soft-foreground: var(--qh-accent-soft-text);
+  --color-border-strong: var(--qh-line-strong);
   --color-skeleton: var(--qh-skeleton);
-  --color-line: var(--qh-line);
-  --color-line-strong: var(--qh-line-strong);
-  --color-line-control: var(--qh-line-control);
-  --color-content: var(--qh-text);
-  --color-muted: var(--qh-text-muted);
-  --color-line-accent: var(--qh-line-accent);
-  --color-accent: var(--qh-accent);
-  --color-accent-2: var(--qh-accent-2);
-  --color-accent-text: var(--qh-accent-text);
-  --color-accent-soft: var(--qh-accent-soft);
-  --color-accent-soft-text: var(--qh-accent-soft-text);
-  --color-on-accent: var(--qh-on-accent);
   --color-on-coin: var(--qh-on-coin);
-  --color-focus: var(--qh-focus-ring);
   --color-positive: var(--qh-positive);
-  --color-negative: var(--qh-negative);
   --color-positive-bg: var(--qh-positive-bg);
-  --color-negative-bg: var(--qh-negative-bg);
+  --color-destructive-bg: var(--qh-negative-bg);
   --color-caution-strong: var(--qh-caution-strong);
   --color-on-caution-strong: var(--qh-on-caution-strong);
   --color-qr-ink: var(--qh-qr-ink);
@@ -144,9 +168,18 @@
   --color-info-bg: var(--qh-info-bg);
   --color-notice-info: var(--qh-notice-info);
   --color-notice-info-bg: var(--qh-notice-info-bg);
+  --font-sans: var(--qh-font-body);
+  --font-heading: var(--qh-font-display);
   --font-display: var(--qh-font-display);
   --font-body: var(--qh-font-body);
   --font-mono: var(--qh-font-mono);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
   --radius-cell: var(--qh-radius-cell);
   --radius-row: var(--qh-radius-row);
   --radius-card: var(--qh-radius-card);
@@ -159,6 +192,7 @@
   --ease-standard: var(--qh-ease);
   --default-transition-duration: var(--qh-duration-fast);
   --default-transition-timing-function: var(--qh-ease);
+  --font-heading: var(--font-sans);
 }
 
 /* Page width: the header, every page's column and the footer share one left and right edge. */
@@ -189,14 +223,16 @@
 @utility page-title {
   font-family: var(--qh-font-display);
   font-size: var(--text-page);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1.25;
 }
 /* Section title: the h2 of a page section, one step under the page title (--text-section, 20 px). */
 @utility section-title {
   font-family: var(--qh-font-display);
   font-size: var(--text-section);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1.75rem;
 }
 @utility glass {
@@ -310,6 +346,10 @@
 }
 
 @layer base {
+  /* shadcn-vue's base: every border is the hairline unless a class says otherwise. */
+  * {
+    border-color: var(--border);
+  }
   html {
     /* The page's scrollbar track is always reserved, so content does not jump sideways between a short and a long page. */
     scrollbar-gutter: stable;
@@ -791,5 +831,14 @@
     position: absolute;
     top: 0;
     left: 0;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }

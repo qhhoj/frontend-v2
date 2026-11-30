@@ -74,14 +74,14 @@ const CELL = {
     <nav
       v-if="crumbs.length > 0"
       :aria-label="$t('common.breadcrumb')"
-      class="col-span-full row-start-1 hidden flex-wrap items-center gap-1.5 text-meta text-muted md:flex"
+      class="col-span-full row-start-1 hidden flex-wrap items-center gap-1.5 text-meta text-muted-foreground md:flex"
     >
       <template v-for="(crumb, index) in crumbs" :key="index">
         <span v-if="index > 0" aria-hidden="true">/</span>
         <RouterLink
           v-if="crumb.to"
           :to="crumb.to"
-          class="hover:text-content hover:underline"
+          class="hover:text-foreground hover:underline"
           :class="{ 'font-mono': crumb.mono }"
           >{{ crumb.label }}</RouterLink
         >
@@ -92,7 +92,7 @@ const CELL = {
       v-if="back"
       :to="back.to"
       :aria-label="back.ariaLabel"
-      class="col-span-full row-start-1 -ml-1 inline-flex min-h-11 items-center gap-1 justify-self-start text-sm font-semibold text-accent-text"
+      class="col-span-full row-start-1 -ml-1 inline-flex min-h-11 items-center gap-1 justify-self-start text-sm font-semibold text-primary-text"
       :class="crumbs.length > 0 && 'md:hidden'"
     >
       <ChevronLeft aria-hidden="true" class="size-4" />{{ back.label }}
@@ -113,7 +113,7 @@ const CELL = {
     >
       <div
         v-if="meta.length > 0 || slots.meta"
-        class="mt-1 flex flex-wrap items-center gap-2 text-meta text-muted"
+        class="mt-1 flex flex-wrap items-center gap-2 text-meta text-muted-foreground"
       >
         <template v-for="(item, index) in meta" :key="index">
           <span v-if="index > 0" aria-hidden="true">·</span>
@@ -121,8 +121,8 @@ const CELL = {
         </template>
         <slot name="meta" />
       </div>
-      <div v-if="slots.lead" class="mt-0.5 text-sm text-muted"><slot name="lead" /></div>
-      <p v-else-if="lead" class="mt-0.5 text-sm text-muted">{{ lead }}</p>
+      <div v-if="slots.lead" class="mt-0.5 text-sm text-muted-foreground"><slot name="lead" /></div>
+      <p v-else-if="lead" class="mt-0.5 text-sm text-muted-foreground">{{ lead }}</p>
     </div>
     <div v-if="hasActions()" data-testid="page-header-actions" :class="CELL.actions">
       <Menu v-if="overflow.length > 0" :items="overflow" :label="$t('common.moreActions')">

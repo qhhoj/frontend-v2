@@ -43,7 +43,7 @@ const percentOf = (count: number) =>
       <RouterLink
         v-if="canEdit"
         :to="{ name: 'admin-languageEdit', params: { key: row.key } }"
-        class="font-mono font-semibold text-accent-text underline-offset-2 hover:underline"
+        class="font-mono font-semibold text-primary-text underline-offset-2 hover:underline"
         >{{ row.key }}</RouterLink
       >
       <span v-else class="font-mono font-semibold">{{ row.key }}</span>
@@ -52,7 +52,7 @@ const percentOf = (count: number) =>
       <AdminChip v-if="row.includeInProblem" tone="accent">
         {{ $t('admin.languages.table.inProblemChip') }}
       </AdminChip>
-      <span v-else class="text-muted">—</span>
+      <span v-else class="text-muted-foreground">—</span>
     </template>
     <template #cell-name="{ row }">
       <span class="inline-flex flex-wrap items-center gap-1.5">
@@ -73,15 +73,17 @@ const percentOf = (count: number) =>
             total: judgeTotal,
           })
         }}</span>
-        <span aria-hidden="true" class="h-1.5 w-16 rounded-pill bg-surface-strong">
+        <span aria-hidden="true" class="h-1.5 w-16 rounded-pill bg-muted">
           <span
-            class="block h-full rounded-pill bg-accent"
+            class="block h-full rounded-pill bg-primary"
             :style="{ width: `${percentOf(row.judges?.length ?? 0)}%` }"
           />
         </span>
         <span
           class="whitespace-nowrap"
-          :class="row.onlineJudges?.length ? 'text-muted' : 'font-semibold text-negative'"
+          :class="
+            row.onlineJudges?.length ? 'text-muted-foreground' : 'font-semibold text-destructive'
+          "
         >
           {{ $t('admin.languages.table.onlineCount', { count: row.onlineJudges?.length ?? 0 }) }}
         </span>
@@ -92,7 +94,7 @@ const percentOf = (count: number) =>
     </template>
     <template #cell-versions="{ row }">
       <details v-if="row.versions?.length" class="py-1.5">
-        <summary class="w-fit cursor-pointer text-accent-text">
+        <summary class="w-fit cursor-pointer text-primary-text">
           {{ $t('admin.languages.table.showJudges') }}
         </summary>
         <ul class="mt-1 font-mono text-caption leading-4">
@@ -100,11 +102,11 @@ const percentOf = (count: number) =>
             <RouterLink :to="{ name: 'admin-judges' }" class="hover:underline">{{
               version.judge
             }}</RouterLink>
-            <span class="text-muted"> · {{ version.runtime }}</span>
+            <span class="text-muted-foreground"> · {{ version.runtime }}</span>
           </li>
         </ul>
       </details>
-      <span v-else class="text-muted">—</span>
+      <span v-else class="text-muted-foreground">—</span>
     </template>
     <template #empty><slot name="empty" /></template>
     <template #footer>

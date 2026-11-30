@@ -23,7 +23,7 @@ const text = useDebouncedText(
   (value) => emit('change', { q: value }),
 );
 const CHIP =
-  'inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-sm font-semibold hover:bg-surface-hover aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-soft-text';
+  'inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-border px-3 text-sm font-semibold hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground';
 </script>
 
 <template>
@@ -76,7 +76,7 @@ const CHIP =
           {{ $t(`orgProblems.archive.${option}`)
           }}<span
             v-if="filters.archived === option && (total !== null || isLoading)"
-            class="text-muted"
+            class="text-muted-foreground"
           >
             ·
             <template v-if="total !== null">{{ formatNumber(total, locale.locale) }}</template

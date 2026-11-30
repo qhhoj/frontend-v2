@@ -77,8 +77,8 @@ const submitView = () => {
       >
         {{ $t('admin.similarity.scope.start') }}
       </button>
-      <p class="text-sm text-muted">{{ $t('admin.similarity.scope.startHint') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.similarity.scope.startHint') }}</p>
     </div>
-    <p v-else class="text-sm text-muted">{{ $t('admin.similarity.scope.noScope') }}</p>
+    <p v-else class="text-sm text-muted-foreground">{{ $t('admin.similarity.scope.noScope') }}</p>
   </SettingsCard>
 </template>

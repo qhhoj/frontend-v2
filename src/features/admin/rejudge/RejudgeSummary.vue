@@ -34,11 +34,11 @@ const ROW_KEYS = [
       </h2>
       <dl class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
         <template v-for="key in ROW_KEYS" :key="key">
-          <dt class="text-muted">{{ $t(`admin.rejudge.summary.${key}`) }}</dt>
+          <dt class="text-muted-foreground">{{ $t(`admin.rejudge.summary.${key}`) }}</dt>
           <dd class="min-w-0 font-medium break-words">{{ text[key] }}</dd>
         </template>
       </dl>
-      <p class="text-sm text-muted">{{ $t('admin.rejudge.summary.countNote') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.rejudge.summary.countNote') }}</p>
     </section>
 
     <section v-if="outcome" class="flex flex-col gap-3" aria-labelledby="rejudge-outcome-title">

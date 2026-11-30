@@ -245,7 +245,11 @@ watch(
         >
           {{ $t('admin.problems.general.create.createButton') }}
         </button>
-        <p v-if="isOwnerBlocked" class="text-sm text-muted" data-testid="creation-blocked">
+        <p
+          v-if="isOwnerBlocked"
+          class="text-sm text-muted-foreground"
+          data-testid="creation-blocked"
+        >
           {{ $t('admin.creation.owner.blocked') }}
         </p>
         <button
@@ -258,8 +262,10 @@ watch(
           {{ $t('admin.problems.general.create.suggestButton') }}
         </button>
       </div>
-      <p class="text-sm text-muted">{{ $t('admin.problems.general.create.required') }}</p>
-      <p v-if="!isOwnerBlocked" class="text-sm text-muted">
+      <p class="text-sm text-muted-foreground">
+        {{ $t('admin.problems.general.create.required') }}
+      </p>
+      <p v-if="!isOwnerBlocked" class="text-sm text-muted-foreground">
         {{ $t('admin.creation.problem.nextNote') }}
       </p>
       <AdminStatus

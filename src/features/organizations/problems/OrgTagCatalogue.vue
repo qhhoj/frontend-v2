@@ -74,7 +74,7 @@ function confirmDelete() {
       <h2 id="org-tags-title" class="font-display text-base font-bold">
         {{ $t('orgProblems.tags.title') }}
       </h2>
-      <span class="text-sm text-muted">{{
+      <span class="text-sm text-muted-foreground">{{
         $t('orgProblems.tags.count', { count: tags.length, max: MAX_TAGS })
       }}</span>
     </header>
@@ -86,13 +86,13 @@ function confirmDelete() {
           </li>
         </ul>
       </template>
-      <p v-if="tags.length === 0" class="flex items-center gap-2 text-sm text-muted">
+      <p v-if="tags.length === 0" class="flex items-center gap-2 text-sm text-muted-foreground">
         <InlineBit :kind="ORG_BITS.tagsEmpty" />{{ $t('orgProblems.tags.empty') }}
       </p>
       <ul v-else class="flex flex-col gap-1">
         <li v-for="tag in tags" :key="tag.id" class="flex items-center gap-2">
           <OrgTagChip :tag="tag" />
-          <span class="min-w-0 truncate font-mono text-caption leading-4 text-muted">{{
+          <span class="min-w-0 truncate font-mono text-caption leading-4 text-muted-foreground">{{
             tag.slug
           }}</span>
           <IconButton
@@ -133,7 +133,9 @@ function confirmDelete() {
       @confirm="confirmDelete"
     >
       <template #error>
-        <p v-if="removeFailure" role="alert" class="text-sm text-negative">{{ removeFailure }}</p>
+        <p v-if="removeFailure" role="alert" class="text-sm text-destructive">
+          {{ removeFailure }}
+        </p>
       </template>
     </ConfirmDialog>
   </GlassCard>

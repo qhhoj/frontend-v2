@@ -51,10 +51,10 @@ const pt = computed(() => {
   const width = props.side === 'bottom' ? '' : `${WIDTHS[props.size]} max-md:h-dvh`;
   return {
     root: {
-      class: `flex w-full flex-col border-line-strong bg-surface-solid text-content ${side.root} ${width}`,
+      class: `flex w-full flex-col border-border-strong bg-card text-foreground ${side.root} ${width}`,
       'aria-labelledby': titleId,
     },
-    mask: { class: `fixed inset-0 flex bg-ground/70 ${side.mask}` },
+    mask: { class: `fixed inset-0 flex bg-background/70 ${side.mask}` },
     transition: {
       enterFromClass: `${side.slide} opacity-0`,
       enterActiveClass: 'transition-[transform,opacity] duration-(--qh-duration) ease-standard',
@@ -108,7 +108,7 @@ function onAfterHide() {
     @after-hide="onAfterHide"
   >
     <template #container="{ closeCallback }">
-      <header class="flex shrink-0 items-start gap-3 border-b border-line px-5 pt-4 pb-3">
+      <header class="flex shrink-0 items-start gap-3 border-b border-border px-5 pt-4 pb-3">
         <div class="min-w-0 flex-1">
           <h2
             :id="titleId"
@@ -118,7 +118,7 @@ function onAfterHide() {
           >
             {{ title }}
           </h2>
-          <p v-if="subtitle" class="m-0 truncate text-sm text-muted">{{ subtitle }}</p>
+          <p v-if="subtitle" class="m-0 truncate text-sm text-muted-foreground">{{ subtitle }}</p>
           <div v-if="slots.meta" class="mt-2 flex flex-wrap items-center gap-1.5">
             <slot name="meta" />
           </div>
@@ -127,7 +127,7 @@ function onAfterHide() {
           <X aria-hidden="true" />
         </IconButton>
       </header>
-      <div v-if="slots.tabs" class="shrink-0 border-b border-line px-5">
+      <div v-if="slots.tabs" class="shrink-0 border-b border-border px-5">
         <slot name="tabs" />
       </div>
       <div ref="body" class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4">
@@ -135,7 +135,7 @@ function onAfterHide() {
       </div>
       <footer
         v-if="slots.footer"
-        class="flex shrink-0 flex-wrap items-center gap-2 border-t border-line px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        class="flex shrink-0 flex-wrap items-center gap-2 border-t border-border px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       >
         <slot name="footer" />
       </footer>

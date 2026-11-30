@@ -100,7 +100,7 @@ const LEGEND_MARKS = [
             <span aria-hidden="true">·</span>
           </template>
           <span
-            ><b class="font-mono font-semibold text-content">{{ partialSample }}</b>
+            ><b class="font-mono font-semibold text-foreground">{{ partialSample }}</b>
             {{ $t('problems.legendPartial') }}</span
           >
         </p>
@@ -120,7 +120,7 @@ const LEGEND_MARKS = [
       <p
         v-if="data"
         data-testid="problems-count"
-        class="min-h-11 content-center text-sm text-muted"
+        class="min-h-11 content-center text-sm text-muted-foreground"
       >
         {{ countText }}
       </p>

@@ -68,7 +68,7 @@ function close() {
         <span id="reveal-key-label" class="text-sm font-semibold">{{ texts.label }}</span>
         <code
           aria-labelledby="reveal-key-label"
-          class="rounded-row border border-line bg-surface-solid p-3 font-mono break-all"
+          class="rounded-row border border-border bg-card p-3 font-mono break-all"
           >{{ authKey }}</code
         >
         <div>

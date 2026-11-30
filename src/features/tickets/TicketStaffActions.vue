@@ -57,11 +57,11 @@ const markGood = () => patch({ isContributive: !props.ticket.isContributive });
           name="assignees"
           type="text"
           autocomplete="off"
-          class="min-h-11 rounded-cell border border-line-control bg-surface px-3.5 text-base text-content"
+          class="min-h-11 rounded-cell border border-input bg-card px-3.5 text-base text-foreground"
           @input="isEdited = true"
         />
       </label>
-      <p v-if="isOverLimit" role="alert" class="text-meta text-negative">
+      <p v-if="isOverLimit" role="alert" class="text-meta text-destructive">
         {{ $t('ticket.assigneesMax') }}
       </p>
       <div class="flex justify-end">
@@ -70,7 +70,7 @@ const markGood = () => patch({ isContributive: !props.ticket.isContributive });
         </AppButton>
       </div>
     </form>
-    <p v-if="failureKey" role="alert" class="text-meta text-negative">
+    <p v-if="failureKey" role="alert" class="text-meta text-destructive">
       {{ $t(failureKey) }}
     </p>
   </GlassCard>

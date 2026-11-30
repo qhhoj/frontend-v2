@@ -59,7 +59,7 @@ const tierOf = (key: ColumnKey) => (props.columnKeys ? '' : (COLUMN_TIER_CLASS[k
         v-for="row in ROW_COUNT"
         :key="row"
         data-skeleton-region="row"
-        class="flex items-center gap-3 border-t border-line px-3 py-2.5 first:border-t-0"
+        class="flex items-center gap-3 border-t border-border px-3 py-2.5 first:border-t-0"
       >
         <SkeletonBlock class="h-12 w-24 shrink-0 self-start" />
         <div class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -105,7 +105,7 @@ const tierOf = (key: ColumnKey) => (props.columnKeys ? '' : (COLUMN_TIER_CLASS[k
             v-for="row in ROW_COUNT"
             :key="row"
             data-skeleton-region="row"
-            class="border-t border-line"
+            class="border-t border-border"
           >
             <td v-if="hasPickColumn" :class="bodyCell">
               <SkeletonBlock round class="size-11" />

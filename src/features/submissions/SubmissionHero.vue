@@ -148,16 +148,18 @@ const problem = computed(() => {
           </span>
           <template v-if="!isProblemLoading && scoreText.outOf"
             >{{ ' '
-            }}<span class="whitespace-nowrap text-muted">{{ scoreText.outOf }}</span></template
+            }}<span class="whitespace-nowrap text-muted-foreground">{{
+              scoreText.outOf
+            }}</span></template
           >
         </p>
-        <p v-if="isProvisional" data-testid="provisional" class="text-meta text-muted">
+        <p v-if="isProvisional" data-testid="provisional" class="text-meta text-muted-foreground">
           {{ $t('submission.provisional') }}
         </p>
         <p
           v-if="line || submission.language"
           data-testid="hero-line"
-          class="mt-2 text-meta text-muted"
+          class="mt-2 text-meta text-muted-foreground"
         >
           {{ line }}
           <!-- The "·" wraps with the language, never alone at a line end. -->
@@ -165,7 +167,7 @@ const problem = computed(() => {
             ><template v-if="line">· </template><LanguageLabel :language="submission.language"
           /></span>
         </p>
-        <p v-if="submission.isPretested" class="mt-1 text-meta text-muted">
+        <p v-if="submission.isPretested" class="mt-1 text-meta text-muted-foreground">
           {{ $t('submission.pretest') }}
         </p>
       </div>

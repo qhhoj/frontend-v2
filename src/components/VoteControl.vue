@@ -26,7 +26,7 @@ const press = async (pressed: 1 | -1) => {
   if (await vote.cast(pressed)) emit('voted');
 };
 const ARROW =
-  'inline-flex size-11 items-center justify-center rounded-full hover:bg-surface-hover aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent aria-pressed:bg-accent-soft aria-pressed:text-accent-soft-text';
+  'inline-flex size-11 items-center justify-center rounded-full hover:bg-accent aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground';
 </script>
 
 <template>
@@ -67,7 +67,7 @@ const ARROW =
     <p
       v-if="vote.errorKey.value"
       role="alert"
-      class="max-w-40 text-center text-caption leading-4 text-negative"
+      class="max-w-40 text-center text-caption leading-4 text-destructive"
     >
       {{ $t(vote.errorKey.value) }}
     </p>

@@ -50,10 +50,13 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
           {{ post.title }}
         </RouterLink>
       </h2>
-      <p v-if="excerpt" class="line-clamp-2 leading-6 text-muted [overflow-wrap:anywhere]">
+      <p
+        v-if="excerpt"
+        class="line-clamp-2 leading-6 text-muted-foreground [overflow-wrap:anywhere]"
+      >
         {{ excerpt }}
       </p>
-      <footer class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-muted">
+      <footer class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-muted-foreground">
         <UserLink
           v-for="author in post.authors"
           :key="author.id"

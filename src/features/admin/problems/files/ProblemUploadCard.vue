@@ -56,18 +56,18 @@ const buttonKey = computed(() =>
     <header class="flex items-start gap-3">
       <span
         aria-hidden="true"
-        class="flex size-9 shrink-0 items-center justify-center rounded-cell bg-surface-strong text-muted"
+        class="flex size-9 shrink-0 items-center justify-center rounded-cell bg-muted text-muted-foreground"
       >
         <component :is="ICONS[kind]" class="size-[18px]" :stroke-width="1.75" />
       </span>
       <div class="min-w-0">
         <h2 class="font-display text-base font-semibold">{{ title }}</h2>
-        <p class="text-sm text-muted">{{ lead }}</p>
+        <p class="text-sm text-muted-foreground">{{ lead }}</p>
       </div>
     </header>
     <div
       v-if="keepsFile || upload.url.value"
-      class="flex min-h-11 flex-wrap items-center gap-2 rounded-cell border border-line px-3 py-2 text-sm"
+      class="flex min-h-11 flex-wrap items-center gap-2 rounded-cell border border-border px-3 py-2 text-sm"
     >
       <template v-if="shownUrl">
         <span class="min-w-0 flex-1 truncate font-mono" :title="shownUrl">{{ fileName }}</span>
@@ -76,7 +76,7 @@ const buttonKey = computed(() =>
           :href="shownUrl"
           target="_blank"
           rel="noopener"
-          class="inline-flex min-h-8 items-center gap-1 font-semibold text-accent-text hover:underline"
+          class="inline-flex min-h-8 items-center gap-1 font-semibold text-primary-text hover:underline"
         >
           {{ $t('admin.problems.files.open') }}
           <ExternalLink aria-hidden="true" class="size-3.5" :stroke-width="1.75" />
@@ -86,7 +86,7 @@ const buttonKey = computed(() =>
           v-if="canRemove"
           type="button"
           data-testid="remove-file"
-          :class="[iconButtonClass('ghost'), 'text-negative']"
+          :class="[iconButtonClass('ghost'), 'text-destructive']"
           :aria-label="$t('admin.problems.files.remove', { name: fileName })"
           :title="$t('admin.problems.files.remove', { name: fileName })"
           @click="isConfirmShown = true"
@@ -94,9 +94,9 @@ const buttonKey = computed(() =>
           <Trash2 aria-hidden="true" class="size-4" :stroke-width="1.75" />
         </button>
       </template>
-      <span v-else class="text-muted">{{ $t('admin.problems.files.none') }}</span>
+      <span v-else class="text-muted-foreground">{{ $t('admin.problems.files.none') }}</span>
     </div>
-    <p v-if="lockedBy" class="text-sm text-muted">{{ needsPermissionText(lockedBy) }}</p>
+    <p v-if="lockedBy" class="text-sm text-muted-foreground">{{ needsPermissionText(lockedBy) }}</p>
     <UploadButton
       v-else
       ref="picker"

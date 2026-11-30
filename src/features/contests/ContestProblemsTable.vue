@@ -67,7 +67,7 @@ const phoneFacts = (problem: ContestProblem) =>
     <p
       v-if="isCrowned"
       data-testid="solved-summary"
-      class="flex items-center gap-3 border-b border-line px-5 py-3 font-semibold"
+      class="flex items-center gap-3 border-b border-border px-5 py-3 font-semibold"
     >
       <InlineBit kind="crown" />
       {{
@@ -77,14 +77,16 @@ const phoneFacts = (problem: ContestProblem) =>
         })
       }}
     </p>
-    <p v-if="!contest.problems" class="px-5 py-8 text-center text-muted">
+    <p v-if="!contest.problems" class="px-5 py-8 text-center text-muted-foreground">
       {{ $t(HIDDEN_KEYS[contest.phase]) }}
     </p>
     <template v-else>
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3"
+      >
         <h2 class="min-w-0 section-title whitespace-nowrap">
           {{ $t('contests.problems.heading') }}
-          <span class="text-sm font-normal text-muted">({{ problems.length }})</span>
+          <span class="text-sm font-normal text-muted-foreground">({{ problems.length }})</span>
         </h2>
         <AppButton :to="{ name: 'contest-all', params: { key: contest.key } }" class="shrink-0">
           <template #icon><Printer class="size-4" aria-hidden="true" /></template>
@@ -98,7 +100,7 @@ const phoneFacts = (problem: ContestProblem) =>
           }}
         </caption>
         <thead>
-          <tr class="text-left text-meta text-muted">
+          <tr class="text-left text-meta text-muted-foreground">
             <th scope="col" class="px-5 py-3 font-semibold">
               {{ $t('contests.problems.columns.label') }}
             </th>
@@ -123,7 +125,7 @@ const phoneFacts = (problem: ContestProblem) =>
           <tr
             v-for="problem in contest.problems"
             :key="problem.problemId"
-            class="border-t border-line"
+            class="border-t border-border"
           >
             <th
               scope="row"
@@ -135,13 +137,19 @@ const phoneFacts = (problem: ContestProblem) =>
               <RouterLink
                 :to="problemLink(problem)"
                 :title="problem.name"
-                class="block truncate font-semibold hover:text-accent-text"
+                class="block truncate font-semibold hover:text-primary-text"
                 >{{ problem.name }}</RouterLink
               >
-              <span :title="problem.code" class="block truncate font-mono text-caption text-muted">
+              <span
+                :title="problem.code"
+                class="block truncate font-mono text-caption text-muted-foreground"
+              >
                 {{ problem.code }}
               </span>
-              <span v-if="capLines.get(problem.problemId)" class="block text-caption text-muted">
+              <span
+                v-if="capLines.get(problem.problemId)"
+                class="block text-caption text-muted-foreground"
+              >
                 {{ capLines.get(problem.problemId) }}
               </span>
             </td>
@@ -166,7 +174,7 @@ const phoneFacts = (problem: ContestProblem) =>
         <li
           v-for="problem in contest.problems"
           :key="problem.problemId"
-          class="flex min-h-16 items-center gap-3 border-t border-line px-3.5 py-3 first:border-t-0"
+          class="flex min-h-16 items-center gap-3 border-t border-border px-3.5 py-3 first:border-t-0"
         >
           <span class="w-7 font-display text-[22px] font-bold" aria-hidden="true">
             {{ problem.label }}
@@ -178,7 +186,10 @@ const phoneFacts = (problem: ContestProblem) =>
               ><span class="sr-only">{{ problem.label }}. </span
               ><span class="line-clamp-2">{{ problem.name }}</span></RouterLink
             >
-            <FactLine class="font-mono text-caption text-muted" :facts="phoneFacts(problem)" />
+            <FactLine
+              class="font-mono text-caption text-muted-foreground"
+              :facts="phoneFacts(problem)"
+            />
           </div>
           <OwnResultChip v-if="hasOwnResults" :problem="problem" :context="context" />
         </li>

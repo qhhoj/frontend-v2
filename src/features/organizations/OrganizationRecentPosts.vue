@@ -25,7 +25,7 @@ const isEmpty = computed(() => query.isSuccess.value && posts.value.length === 0
 
 <template>
   <Card v-if="!isEmpty || props.keepsEmpty" padding="md" class="flex flex-col gap-3">
-    <h2 class="font-display text-base font-bold text-accent-text">{{ $t('orgs.posts') }}</h2>
+    <h2 class="font-display text-base font-bold text-primary-text">{{ $t('orgs.posts') }}</h2>
     <QueryState
       :loading="query.isPending.value"
       :error="query.error.value"
@@ -36,7 +36,9 @@ const isEmpty = computed(() => query.isSuccess.value && posts.value.length === 0
           <SkeletonBlock v-for="row in 2" :key="row" text class="h-6 w-full" />
         </div>
       </template>
-      <p v-if="posts.length === 0" class="text-sm text-muted">{{ $t('orgs.noPosts') }}</p>
+      <p v-if="posts.length === 0" class="text-sm text-muted-foreground">
+        {{ $t('orgs.noPosts') }}
+      </p>
       <ul v-else class="flex flex-col gap-3">
         <li v-for="post in posts" :key="post.id" class="flex flex-col gap-1">
           <RouterLink
@@ -45,7 +47,7 @@ const isEmpty = computed(() => query.isSuccess.value && posts.value.length === 0
           >
             {{ post.title }}
           </RouterLink>
-          <p class="flex flex-wrap gap-x-3 text-sm text-muted">
+          <p class="flex flex-wrap gap-x-3 text-sm text-muted-foreground">
             <UserLink
               v-if="post.authors[0]"
               :username="post.authors[0].username"
@@ -64,7 +66,7 @@ const isEmpty = computed(() => query.isSuccess.value && posts.value.length === 0
     </QueryState>
     <RouterLink
       :to="{ name: 'organization-posts', params: { slug } }"
-      class="font-semibold text-accent-text hover:underline"
+      class="font-semibold text-primary-text hover:underline"
     >
       {{ $t('common.viewAll') }}
     </RouterLink>

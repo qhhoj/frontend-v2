@@ -22,7 +22,7 @@ const lines = computed(() => changeLinesOf(props.revision.changes));
 
 <template>
   <tbody data-testid="revision" class="contents">
-    <tr class="border-t border-line align-top">
+    <tr class="border-t border-border align-top">
       <td class="px-3 py-2 font-mono text-caption leading-4 whitespace-nowrap">
         {{ formatDate(revision.at, 'datetime', localeStore.locale) }}
       </td>
@@ -37,7 +37,9 @@ const lines = computed(() => changeLinesOf(props.revision.changes));
           :username="revision.editor.username"
           :rating="revision.editor.rating"
         />
-        <span v-else class="text-muted">{{ t('admin.pages.history.deletedEditor') }}</span>
+        <span v-else class="text-muted-foreground">{{
+          t('admin.pages.history.deletedEditor')
+        }}</span>
       </td>
       <td class="px-3 py-2">
         <ul class="flex flex-wrap gap-1">
@@ -50,7 +52,7 @@ const lines = computed(() => changeLinesOf(props.revision.changes));
         <div class="flex flex-wrap justify-end gap-2">
           <button
             type="button"
-            class="min-h-11 rounded-pill border border-line px-3 text-sm font-semibold hover:bg-surface-hover"
+            class="min-h-11 rounded-pill border border-border px-3 text-sm font-semibold hover:bg-accent"
             :aria-expanded="isOpen"
             :aria-label="t('admin.pages.history.showChanges')"
             @click="emit('toggle')"

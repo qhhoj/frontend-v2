@@ -46,7 +46,7 @@ const problems = computed(() => (home.value?.newProblems ?? []).slice(0, props.l
             >
               {{ problem.name }}
             </RouterLink>
-            <span v-if="variant === 'home'" class="text-caption leading-4 text-muted">
+            <span v-if="variant === 'home'" class="text-caption leading-4 text-muted-foreground">
               {{
                 $t('blog.problemLine', {
                   code: problem.code,
@@ -55,7 +55,7 @@ const problems = computed(() => (home.value?.newProblems ?? []).slice(0, props.l
               }}
             </span>
           </div>
-          <span class="shrink-0 font-mono text-sm tabular-nums text-muted">
+          <span class="shrink-0 font-mono text-sm tabular-nums text-muted-foreground">
             {{
               variant === 'home'
                 ? $t('blog.problemPoints', { points: formatNumber(problem.points, locale.locale) })

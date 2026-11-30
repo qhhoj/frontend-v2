@@ -56,13 +56,13 @@ const lowPowerOptions = computed(() =>
       <!-- ModeChoice's two groups (Style, Mode) name themselves. -->
       <ModeChoice />
       <div>
-        <p class="mb-2 text-caption leading-4 font-semibold text-muted">
+        <p class="mb-2 text-caption leading-4 font-semibold text-muted-foreground">
           {{ $t('appearance.accentTitle') }}
         </p>
         <AccentChoice />
       </div>
       <div>
-        <p class="mb-2 text-caption leading-4 font-semibold text-muted">
+        <p class="mb-2 text-caption leading-4 font-semibold text-muted-foreground">
           {{ $t('appearance.glass') }}
         </p>
         <SegmentedChoice
@@ -72,15 +72,15 @@ const lowPowerOptions = computed(() =>
           :disabled="reducedTransparency || !isGlassTheme"
           @pick="(stop) => void update({ glass: stop })"
         />
-        <p v-if="!isGlassTheme" class="mt-2 text-meta text-muted">
+        <p v-if="!isGlassTheme" class="mt-2 text-meta text-muted-foreground">
           {{ $t('appearance.glassOnly') }}
         </p>
-        <p v-else-if="reducedTransparency" class="mt-2 text-meta text-muted">
+        <p v-else-if="reducedTransparency" class="mt-2 text-meta text-muted-foreground">
           {{ $t('appearance.solidByDevice') }}
         </p>
       </div>
       <div>
-        <p class="mb-2 text-caption leading-4 font-semibold text-muted">
+        <p class="mb-2 text-caption leading-4 font-semibold text-muted-foreground">
           {{ $t('lowPower.title') }}
         </p>
         <SegmentedChoice
@@ -90,13 +90,13 @@ const lowPowerOptions = computed(() =>
           @pick="(preference) => lowPower.choose(preference)"
         />
       </div>
-      <div class="flex items-center justify-between gap-3 border-t border-line pt-3">
+      <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
         <AppButton tone="link" class="text-meta" @click="reset">{{
           $t('appearance.useSite')
         }}</AppButton>
         <RouterLink
           :to="{ name: 'settings-appearance' }"
-          class="inline-flex min-h-11 items-center text-meta text-accent-text underline"
+          class="inline-flex min-h-11 items-center text-meta text-primary-text underline"
           @click="popover?.hide()"
         >
           {{ $t('appearance.moreSettings') }}

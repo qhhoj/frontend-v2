@@ -26,11 +26,11 @@ const isAlert = computed(() => ALERT_KINDS.includes(props.kind));
     <component
       :is="isPageHeading ? 'h1' : 'h2'"
       :class="isPageHeading ? 'page-title' : 'section-title'"
-      class="text-content"
+      class="text-foreground"
     >
       {{ title }}
     </component>
-    <p v-if="body" class="max-w-md text-muted">{{ body }}</p>
+    <p v-if="body" class="max-w-md text-muted-foreground">{{ body }}</p>
     <ShortLinkNotFoundHint v-if="kind === 'notFound'" />
     <div v-if="$slots.default" class="flex flex-wrap justify-center gap-2.5"><slot /></div>
   </section>

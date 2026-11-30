@@ -164,7 +164,7 @@ const showUser = (username: string) => change({ user: username, search: '', kind
 <template>
   <div class="flex min-w-0 flex-col gap-3">
     <div class="flex flex-wrap items-start justify-between gap-3">
-      <p class="m-0 max-w-prose text-sm text-muted">
+      <p class="m-0 max-w-prose text-sm text-muted-foreground">
         {{ $t('admin.contests.participants.footnote') }}
       </p>
       <button type="button" :class="buttonClass('primary')" @click="isAddOpen = true">

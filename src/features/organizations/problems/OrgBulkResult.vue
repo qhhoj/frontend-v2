@@ -38,7 +38,7 @@ const isFull = computed(() => isFullSuccess(props.result));
       <li
         v-for="row in result.results"
         :key="row.code"
-        :class="row.outcome === 'done' ? '' : 'text-negative'"
+        :class="row.outcome === 'done' ? '' : 'text-destructive'"
       >
         <component
           :is="row.outcome === 'done' ? Check : X"

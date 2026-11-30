@@ -17,7 +17,7 @@ const show = (value: number) => formatNumber(value, locale.locale);
 
 <template>
   <aside
-    class="grid grid-cols-[auto_1fr] items-center gap-x-3.5 bg-accent-soft px-4 py-4 sm:px-8 xl:flex xl:flex-col xl:items-start xl:justify-between xl:p-12"
+    class="grid grid-cols-[auto_1fr] items-center gap-x-3.5 bg-primary-soft px-4 py-4 sm:px-8 xl:flex xl:flex-col xl:items-start xl:justify-between xl:p-12"
   >
     <BitLoop data-testid="login-bit" kind="welcome" class="row-span-2 [--bit-px:5px] xl:hidden" />
     <p class="font-display text-subtitle leading-snug font-bold xl:hidden">
@@ -31,14 +31,14 @@ const show = (value: number) => formatNumber(value, locale.locale);
         <p class="max-w-[460px] font-display text-[34px] leading-[1.15] font-bold">
           {{ $t('auth.brand.headline') }}
         </p>
-        <p class="mt-3 max-w-[460px] text-base leading-relaxed text-muted">
+        <p class="mt-3 max-w-[460px] text-base leading-relaxed text-muted-foreground">
           {{ $t('auth.brand.lead') }}
         </p>
       </div>
     </div>
     <p
       data-testid="site-counts"
-      class="min-h-5 font-mono text-caption leading-4 text-muted tabular-nums xl:text-sm"
+      class="min-h-5 font-mono text-caption leading-4 text-muted-foreground tabular-nums xl:text-sm"
     >
       <SkeletonBlock v-if="isPending" text class="w-40" />
       <template v-else-if="counts">{{

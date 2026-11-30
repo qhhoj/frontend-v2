@@ -194,7 +194,7 @@ async function goToMyRow() {
             <div class="page-title">
               <SkeletonBlock text class="w-80 max-w-full" />
             </div>
-            <p class="mt-1 text-meta text-muted"><SkeletonBlock text class="w-56" /></p>
+            <p class="mt-1 text-meta text-muted-foreground"><SkeletonBlock text class="w-56" /></p>
           </div>
           <div data-skeleton-region="controls" class="flex flex-wrap items-center gap-2.5">
             <SkeletonBlock pill class="h-(--qh-control) w-44" />
@@ -211,7 +211,7 @@ async function goToMyRow() {
               v-if="running"
               class="glass flex h-(--qh-control) items-center gap-2.5 rounded-pill px-4.5"
             >
-              <span aria-hidden="true" class="size-2 rounded-full bg-accent shadow-glow" />
+              <span aria-hidden="true" class="size-2 rounded-full bg-primary shadow-glow" />
               <span class="sr-only">{{ $t('ranking.timeLeft') }}</span>
               <CountdownTimer
                 :key="ownEndTime(contest.endTime, liveRun)"
@@ -269,7 +269,7 @@ async function goToMyRow() {
           <Card
             as="div"
             data-skeleton-region="podium"
-            class="grid divide-y divide-line overflow-hidden lg:grid-cols-3 lg:divide-x lg:divide-y-0"
+            class="grid divide-y divide-border overflow-hidden lg:grid-cols-3 lg:divide-x lg:divide-y-0"
           >
             <div
               v-for="place in PODIUM_SKELETON_CELLS"

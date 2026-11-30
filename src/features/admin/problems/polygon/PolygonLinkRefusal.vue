@@ -61,7 +61,7 @@ const title = computed(() => {
         {{ $t('admin.polygonLink.refusal.linked.withCode', { code: refusal.code }) }}
         <RouterLink
           :to="{ name: 'admin-problemGeneral', params: { code: refusal.code } }"
-          class="font-semibold text-accent-text underline"
+          class="font-semibold text-primary-text underline"
           >{{ $t('admin.polygonLink.refusal.linked.open', { code: refusal.code }) }}</RouterLink
         >
       </template>

@@ -27,8 +27,8 @@ const stepTitle = computed(() =>
 );
 const MARKER = {
   done: 'border-positive bg-verdict-ac-bg text-positive',
-  current: 'border-line-accent bg-accent-soft text-accent-soft-text',
-  later: 'border-line-strong text-muted',
+  current: 'border-primary bg-primary-soft text-primary-soft-foreground',
+  later: 'border-border-strong text-muted-foreground',
 } as const;
 const markerOf = (index: number) =>
   MARKER[index < stepIndex.value ? 'done' : index === stepIndex.value ? 'current' : 'later'];

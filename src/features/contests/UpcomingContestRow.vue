@@ -38,11 +38,11 @@ const startsInText = computed(() =>
 <template>
   <li
     data-testid="upcoming-contest"
-    class="flex flex-wrap items-center gap-4 border-t border-line px-5 py-4 first:border-t-0"
+    class="flex flex-wrap items-center gap-4 border-t border-border px-5 py-4 first:border-t-0"
   >
     <span
       data-testid="day-chip"
-      class="flex size-16 shrink-0 flex-col items-center justify-center rounded-row bg-accent-soft text-accent-soft-text"
+      class="flex size-16 shrink-0 flex-col items-center justify-center rounded-row bg-primary-soft text-primary-soft-foreground"
     >
       <span class="font-display text-display leading-none font-bold">{{ dayTile.day }}</span>
       <span class="text-caption font-semibold">{{ dayTile.month }}</span>
@@ -53,25 +53,25 @@ const startsInText = computed(() =>
       <h3 class="font-display text-subtitle leading-7 font-semibold">
         <RouterLink
           :to="{ name: 'contest', params: { key: contest.key } }"
-          class="hover:text-accent-text"
+          class="hover:text-primary-text"
           >{{ contest.name }}</RouterLink
         >
       </h3>
-      <p v-if="contest.summary" class="text-sm text-muted">{{ contest.summary }}</p>
+      <p v-if="contest.summary" class="text-sm text-muted-foreground">{{ contest.summary }}</p>
       <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
         <ContestChips :contest="contest" with-tags with-code-needed />
         <ViewerBadge :badge-key="call.badgeKey" />
-        <span class="font-mono text-caption text-muted">{{ contest.key }}</span>
+        <span class="font-mono text-caption text-muted-foreground">{{ contest.key }}</span>
         <ContestEditLink v-if="withEdit" :contest="contest" />
       </div>
     </div>
     <div class="text-sm">
       <p class="font-mono font-semibold tabular-nums">{{ timeRange }}</p>
-      <p class="text-muted">
+      <p class="text-muted-foreground">
         {{ durationText }} · {{ $t('contests.list.startsIn', { relative: startsInText }) }}
       </p>
     </div>
-    <p class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">
       {{
         $t(
           'contests.participants',

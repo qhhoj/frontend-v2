@@ -23,9 +23,9 @@ const isCurrent = (item: AdminNavItem) => isCurrentItem(item, route.path);
 const holdsCurrent = (navGroup: AdminNavGroup) => navGroup.items.some((item) => isCurrent(item));
 
 const ITEM_CLASS =
-  'flex min-h-(--qa-control) items-center gap-2.5 rounded-cell px-2.5 text-sm hover:bg-surface-hover aria-[current=page]:bg-accent-soft aria-[current=page]:font-semibold aria-[current=page]:text-accent-soft-text';
+  'flex min-h-(--qa-control) items-center gap-2.5 rounded-cell px-2.5 text-sm hover:bg-accent aria-[current=page]:bg-primary-soft aria-[current=page]:font-semibold aria-[current=page]:text-primary-soft-foreground';
 const GROUP_CLASS =
-  'flex min-h-8 w-full items-center justify-between rounded-cell px-2.5 text-caption leading-4 font-semibold tracking-wider text-muted uppercase touch:min-h-11';
+  'flex min-h-8 w-full items-center justify-between rounded-cell px-2.5 text-caption leading-4 font-semibold tracking-wider text-muted-foreground uppercase touch:min-h-11';
 </script>
 
 <template>
@@ -53,7 +53,7 @@ const GROUP_CLASS =
           :aria-expanded="isOpen(navGroup.id)"
           :aria-controls="`${idPrefix}-${navGroup.id}-items`"
           :class="GROUP_CLASS"
-          class="hover:bg-surface-hover hover:text-content"
+          class="hover:bg-accent hover:text-foreground"
           @click="toggle(navGroup.id)"
         >
           {{ $t(navGroup.labelKey) }}
@@ -84,7 +84,7 @@ const GROUP_CLASS =
               :class="
                 counts[item.id]?.needsAction
                   ? 'bg-verdict-tle-bg text-verdict-tle'
-                  : 'bg-surface-strong text-muted'
+                  : 'bg-muted text-muted-foreground'
               "
             >
               {{ counts[item.id]?.value }}

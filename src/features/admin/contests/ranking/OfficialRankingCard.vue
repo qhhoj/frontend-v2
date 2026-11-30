@@ -76,7 +76,7 @@ const submitUrl = () => upload.run({ url: urlText.value.trim() });
       <h2 class="m-0 text-base font-semibold">
         {{ $t('admin.contests.ranking.official.title') }}
       </h2>
-      <p class="text-sm text-muted">{{ $t('admin.contests.ranking.official.lead') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.contests.ranking.official.lead') }}</p>
     </header>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <div class="flex flex-col gap-5">
@@ -103,7 +103,7 @@ const submitUrl = () => upload.run({ url: urlText.value.trim() });
             :label="$t('admin.contests.ranking.official.chooseFile')"
             @picked="(file) => (pickedFile = file)"
           />
-          <p class="text-sm text-muted">
+          <p class="text-sm text-muted-foreground">
             {{ pickedFile ? `${pickedFile.name} · ${formatFileSize(pickedFile.size)}` : '' }}
             {{ $t('admin.contests.ranking.official.csvHint') }}
           </p>
@@ -134,12 +134,12 @@ const submitUrl = () => upload.run({ url: urlText.value.trim() });
         <div
           v-if="refusalText"
           role="alert"
-          class="flex flex-wrap items-center gap-3 rounded-cell border border-negative bg-surface-solid p-4"
+          class="flex flex-wrap items-center gap-3 rounded-cell border border-destructive bg-card p-4"
         >
           <AdminBit placement="refused" />
           <div>
             <p class="font-semibold">{{ $t('admin.contests.ranking.official.refusedTitle') }}</p>
-            <p class="text-sm text-negative">{{ refusalText }}</p>
+            <p class="text-sm text-destructive">{{ refusalText }}</p>
           </div>
         </div>
 
@@ -169,7 +169,7 @@ const submitUrl = () => upload.run({ url: urlText.value.trim() });
       @confirm="remove.run(undefined)"
     >
       <template #error>
-        <p v-if="remove.failure.value" role="alert" class="text-sm text-negative">
+        <p v-if="remove.failure.value" role="alert" class="text-sm text-destructive">
           {{ failureTextOf(remove.failure.value) }}
         </p>
       </template>

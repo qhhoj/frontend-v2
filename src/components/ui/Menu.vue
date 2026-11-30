@@ -106,7 +106,7 @@ const model = computed<MenuItem[]>(() => {
         v-bind="itemProps.action"
         :href="item.href"
         class="flex min-h-10 cursor-pointer items-center gap-3 px-3 text-sm no-underline touch:min-h-11"
-        :class="item.danger ? 'text-negative' : 'text-content'"
+        :class="item.danger ? 'text-destructive' : 'text-foreground'"
         @click="(event: MouseEvent) => item.href && !isModified(event) && event.preventDefault()"
       >
         <component
@@ -114,12 +114,14 @@ const model = computed<MenuItem[]>(() => {
           v-if="item.rowIcon"
           aria-hidden="true"
           class="size-4 shrink-0"
-          :class="item.danger ? 'text-negative' : 'text-muted'"
+          :class="item.danger ? 'text-destructive' : 'text-muted-foreground'"
           :stroke-width="1.75"
         />
         <span class="flex flex-col" :class="item.hint && 'py-1.5'">
           <span>{{ item.label }}</span>
-          <span v-if="item.hint" class="text-caption leading-4 text-muted">{{ item.hint }}</span>
+          <span v-if="item.hint" class="text-caption leading-4 text-muted-foreground">{{
+            item.hint
+          }}</span>
         </span>
       </a>
     </template>

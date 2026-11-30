@@ -10,7 +10,7 @@ defineProps<{ id: string }>();
     :to="{ name: 'submission', params: { id }, hash: '#source' }"
     :aria-label="$t('submissions.viewSource')"
     :title="$t('submissions.viewSource')"
-    class="relative inline-flex size-7 items-center justify-center rounded-pill text-muted hover:bg-surface-hover hover:text-content touch:after:absolute touch:after:-inset-2 touch:after:content-['']"
+    class="relative inline-flex size-7 items-center justify-center rounded-pill text-muted-foreground hover:bg-accent hover:text-foreground touch:after:absolute touch:after:-inset-2 touch:after:content-['']"
   >
     <Code class="size-4" aria-hidden="true" />
   </RouterLink>

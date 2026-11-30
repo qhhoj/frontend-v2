@@ -28,10 +28,10 @@ const ROW = 'grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-2';
     </div>
   </div>
   <div v-else-if="providers?.length" data-testid="social-buttons" class="flex flex-col gap-4">
-    <div class="flex items-center gap-3 text-meta text-muted">
-      <span aria-hidden="true" class="h-px flex-1 bg-line" />
+    <div class="flex items-center gap-3 text-meta text-muted-foreground">
+      <span aria-hidden="true" class="h-px flex-1 bg-border" />
       {{ $t('auth.social.or') }}
-      <span aria-hidden="true" class="h-px flex-1 bg-line" />
+      <span aria-hidden="true" class="h-px flex-1 bg-border" />
     </div>
     <div :class="ROW">
       <AppButton

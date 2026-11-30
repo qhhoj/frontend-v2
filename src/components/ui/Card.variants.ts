@@ -4,8 +4,8 @@
  */
 export const CARD_VARIANTS = {
   glass: 'glass rounded-card',
-  inset: 'rounded-row bg-surface-strong',
-  flat: 'rounded-row border border-line bg-surface',
+  inset: 'rounded-row bg-muted',
+  flat: 'rounded-row border border-border bg-card',
   plain: '',
 } as const;
 

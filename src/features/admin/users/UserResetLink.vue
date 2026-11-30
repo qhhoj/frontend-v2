@@ -23,7 +23,7 @@ const refusal = computed(() => {
 <template>
   <section class="flex flex-col gap-3" :aria-label="$t('admin.users.edit.reset.title')">
     <h3 class="font-display text-base font-semibold">{{ $t('admin.users.edit.reset.title') }}</h3>
-    <p class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">
       {{
         email ? $t('admin.users.edit.reset.note', { email }) : $t('admin.users.edit.reset.noEmail')
       }}

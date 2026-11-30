@@ -24,7 +24,7 @@ const waiting = computed(() => data.value?.meta.total ?? null);
     </span>
     <RouterLink
       :to="{ name: 'admin-submissions', query }"
-      class="font-semibold text-accent-text underline"
+      class="font-semibold text-primary-text underline"
     >
       {{ $t('admin.rejudge.progress.open') }}
     </RouterLink>

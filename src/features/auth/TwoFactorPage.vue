@@ -167,7 +167,7 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
     </form>
     <template v-else-if="view === 'key'">
       <!-- Always mounted: a live region inserted already holding its text is often not announced. -->
-      <p role="status" class="flex items-center justify-center gap-2 text-sm text-muted">
+      <p role="status" class="flex items-center justify-center gap-2 text-sm text-muted-foreground">
         <template v-if="waitingForKey">
           <LoaderCircle aria-hidden="true" class="size-4 motion-safe:animate-spin" />{{
             $t('auth.twoFactor.keyWaiting')
@@ -194,11 +194,11 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
     <template #after>
       <p
         v-if="username"
-        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted"
+        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground"
       >
         <span
           >{{ $t('auth.twoFactor.signedInAs') }}
-          <strong class="font-mono text-content">{{ username }}</strong></span
+          <strong class="font-mono text-foreground">{{ username }}</strong></span
         >
         <span aria-hidden="true">·</span>
         <AppButton tone="link" class="font-semibold" @click="signOut">

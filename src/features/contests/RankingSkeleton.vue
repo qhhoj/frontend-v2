@@ -31,7 +31,7 @@ const columns = computed(
       v-for="row in ROWS"
       :key="row"
       data-skeleton-region="row"
-      class="grid items-center border-t border-line py-2.5 font-mono text-sm"
+      class="grid items-center border-t border-border py-2.5 font-mono text-sm"
       :style="columns"
     >
       <span class="block px-5"><SkeletonBlock text class="w-8" /></span>

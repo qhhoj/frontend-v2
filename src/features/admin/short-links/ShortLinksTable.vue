@@ -68,7 +68,7 @@ const menuItems = (link: ShortLink) => [
       <span class="font-mono font-semibold">/s/{{ row.code }}</span>
     </template>
     <template #cell-path="{ row }">
-      <RouterLink :to="row.path" class="font-mono text-accent-text hover:underline">{{
+      <RouterLink :to="row.path" class="font-mono text-primary-text hover:underline">{{
         row.path
       }}</RouterLink>
     </template>
@@ -79,14 +79,14 @@ const menuItems = (link: ShortLink) => [
       <span v-else-if="row.expiresAt" class="whitespace-nowrap">{{
         dateOrDash(row.expiresAt)
       }}</span>
-      <span v-else class="text-muted">{{ $t('admin.shortlinks.table.never') }}</span>
+      <span v-else class="text-muted-foreground">{{ $t('admin.shortlinks.table.never') }}</span>
     </template>
     <template #cell-hits="{ row }">{{ formatNumber(row.hits, locale.locale) }}</template>
     <template #cell-kind="{ row }">
       {{ $t(row.isAuto ? 'admin.shortlinks.table.auto' : 'admin.shortlinks.table.chosen') }}
     </template>
     <template #cell-lastHit="{ row }">
-      <span class="whitespace-nowrap text-muted">{{ dateOrDash(row.lastHitAt) }}</span>
+      <span class="whitespace-nowrap text-muted-foreground">{{ dateOrDash(row.lastHitAt) }}</span>
     </template>
     <template #actions="{ row }">
       <AdminRowMenu

@@ -105,7 +105,7 @@ function saveTags(tagIds: string[]) {
   <section v-else-if="organization" data-testid="org-problems-tab" class="flex flex-col gap-5">
     <SettingsNotice v-if="!isAdmin" tone="info" :bit="ORG_BITS.memberReadOnly">
       <span
-        class="mr-2 rounded-pill bg-accent-soft px-2 py-0.5 text-sm font-semibold"
+        class="mr-2 rounded-pill bg-primary-soft px-2 py-0.5 text-sm font-semibold"
         data-testid="read-only-badge"
         >{{ $t('orgProblems.readOnlyBadge') }}</span
       >
@@ -174,7 +174,7 @@ function saveTags(tagIds: string[]) {
             <button
               v-if="filters.archived === 'false'"
               type="button"
-              class="ml-1 inline-flex min-h-11 items-center font-semibold text-accent-text underline"
+              class="ml-1 inline-flex min-h-11 items-center font-semibold text-primary-text underline"
               @click="applyFilters({ archived: 'true' })"
             >
               {{ $t('orgProblems.showArchived') }}
@@ -192,7 +192,7 @@ function saveTags(tagIds: string[]) {
             <NumberedPager :meta="problems.data.value.meta" :label="$t('orgProblems.pager')" />
           </template>
         </QueryState>
-        <p v-if="actions.failureText.value" role="alert" class="text-sm text-negative">
+        <p v-if="actions.failureText.value" role="alert" class="text-sm text-destructive">
           {{ actions.failureText.value }}
         </p>
       </GlassCard>
@@ -215,7 +215,7 @@ function saveTags(tagIds: string[]) {
       v-if="bulk.failureText.value"
       role="alert"
       data-testid="org-bulk-failure"
-      class="flex items-center gap-2 text-sm text-negative"
+      class="flex items-center gap-2 text-sm text-destructive"
     >
       <InlineBit :kind="ORG_BITS.bulkRefused" />{{ bulk.failureText.value }}
     </p>

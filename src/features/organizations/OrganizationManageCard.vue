@@ -24,7 +24,7 @@ const pendingTotal = computed(() => pending.data.value?.meta.total ?? 0);
 const createQuery = computed(() => ({ organization: props.organization.slug }));
 const params = computed(() => ({ slug: props.organization.slug }));
 const ROW =
-  'flex min-h-11 items-center gap-2 rounded-row px-2 text-sm font-semibold text-content hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus';
+  'flex min-h-11 items-center gap-2 rounded-row px-2 text-sm font-semibold text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring';
 </script>
 
 <template>
@@ -32,15 +32,15 @@ const ROW =
     data-testid="organization-manage-card"
     :aria-label="$t('orgs.manageCard.title')"
     padding="md"
-    class="flex flex-col gap-4 ring-2 ring-accent"
+    class="flex flex-col gap-4 ring-2 ring-primary"
   >
     <div class="flex items-center gap-3">
       <InlineBit kind="staff" />
       <div class="min-w-0">
-        <h2 class="font-display text-base font-bold text-accent-text">
+        <h2 class="font-display text-base font-bold text-primary-text">
           {{ $t('orgs.manageCard.title') }}
         </h2>
-        <p class="text-sm text-muted">{{ $t('orgs.manageCard.lead') }}</p>
+        <p class="text-sm text-muted-foreground">{{ $t('orgs.manageCard.lead') }}</p>
       </div>
     </div>
     <div v-if="viewer?.canCreateProblem || viewer?.canCreateContest" class="flex flex-col gap-2.5">
@@ -64,22 +64,22 @@ const ROW =
     </div>
     <nav
       :aria-label="$t('orgs.manageCard.shortcuts')"
-      class="flex flex-col border-t border-line pt-2"
+      class="flex flex-col border-t border-border pt-2"
     >
       <RouterLink :to="{ name: 'organization-problems', params }" :class="ROW">
         <span class="flex-1">{{ $t('orgs.manageCard.problems') }}</span>
-        <ChevronRight class="size-4 text-accent-text" aria-hidden="true" />
+        <ChevronRight class="size-4 text-primary-text" aria-hidden="true" />
       </RouterLink>
       <RouterLink :to="{ name: 'organization-contests', params }" :class="ROW">
         <span class="flex-1">{{ $t('orgs.manageCard.contests') }}</span>
-        <ChevronRight class="size-4 text-accent-text" aria-hidden="true" />
+        <ChevronRight class="size-4 text-primary-text" aria-hidden="true" />
       </RouterLink>
       <RouterLink v-if="canAdminister" :to="{ name: 'organization-manage', params }" :class="ROW">
         <span class="flex-1">{{ $t('orgs.manageCard.requests') }}</span>
         <Chip v-if="pendingTotal" tone="accent">
           {{ $t('orgs.manageCard.pending', { count: formatNumber(pendingTotal, locale.locale) }) }}
         </Chip>
-        <ChevronRight class="size-4 text-accent-text" aria-hidden="true" />
+        <ChevronRight class="size-4 text-primary-text" aria-hidden="true" />
       </RouterLink>
     </nav>
   </Card>

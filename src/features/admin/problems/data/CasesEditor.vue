@@ -60,7 +60,7 @@ const messagesAt = (index: number) => {
   ];
 };
 
-const HEAD = 'border-b border-line px-2 py-2 whitespace-nowrap';
+const HEAD = 'border-b border-border px-2 py-2 whitespace-nowrap';
 
 function move(index: number, offset: -1 | 1) {
   cases.value = moveCase(cases.value, index, offset);
@@ -79,11 +79,14 @@ function remove(index: number) {
     :description="countLine"
     :columns="1"
   >
-    <p v-if="isOverMax" role="alert" class="text-sm text-negative">
+    <p v-if="isOverMax" role="alert" class="text-sm text-destructive">
       {{ $t('admin.problems.data.cases.overMax', { max: data.limits.maxCases }) }}
     </p>
-    <p v-if="errors.cases" role="alert" class="text-sm text-negative">{{ errors.cases }}</p>
-    <p v-if="data.limits.maxCases < MASS_TESTCASE_LIMIT" class="text-caption leading-4 text-muted">
+    <p v-if="errors.cases" role="alert" class="text-sm text-destructive">{{ errors.cases }}</p>
+    <p
+      v-if="data.limits.maxCases < MASS_TESTCASE_LIMIT"
+      class="text-caption leading-4 text-muted-foreground"
+    >
       {{
         $t('admin.problems.data.cases.hardLimit', {
           max: MASS_TESTCASE_LIMIT,
@@ -102,8 +105,8 @@ function remove(index: number) {
           }}
         </caption>
         <thead>
-          <tr class="text-left text-caption leading-4 font-semibold text-muted">
-            <th scope="col" :class="[HEAD, 'sticky left-0 z-10 bg-surface']">
+          <tr class="text-left text-caption leading-4 font-semibold text-muted-foreground">
+            <th scope="col" :class="[HEAD, 'sticky left-0 z-10 bg-card']">
               {{ $t('admin.problems.data.cases.columns.order') }}
             </th>
             <th scope="col" :class="HEAD">{{ $t('admin.problems.data.cases.columns.type') }}</th>
@@ -148,6 +151,8 @@ function remove(index: number) {
         {{ $t('admin.problems.data.cases.addBatch') }}
       </button>
     </div>
-    <p class="text-caption leading-4 text-muted">{{ $t('admin.problems.data.cases.legend') }}</p>
+    <p class="text-caption leading-4 text-muted-foreground">
+      {{ $t('admin.problems.data.cases.legend') }}
+    </p>
   </AdminFormSection>
 </template>

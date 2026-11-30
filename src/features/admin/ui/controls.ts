@@ -33,17 +33,17 @@ export const BUTTON = {
 } as const;
 
 /** Text inputs, selects and textareas. Text stays at the inherited 16 px, so iOS does not zoom. Disabled: muted pair, no opacity. */
-export const INPUT = `${CONTROL_HEIGHT} w-full rounded-cell border border-line-control bg-surface-solid px-3 text-content aria-invalid:border-negative aria-invalid:inset-ring aria-invalid:inset-ring-negative disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-strong disabled:text-muted`;
+export const INPUT = `${CONTROL_HEIGHT} w-full rounded-cell border border-input bg-card px-3 text-foreground aria-invalid:border-destructive aria-invalid:inset-ring aria-invalid:inset-ring-destructive disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground`;
 
 /** A checkbox styled as a pill: language and verdict pickers. */
-export const CHECK_CHIP = `inline-flex ${CONTROL_HEIGHT} items-center gap-2 rounded-pill border border-line-control px-3 text-sm has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:text-accent-soft-text`;
+export const CHECK_CHIP = `inline-flex ${CONTROL_HEIGHT} items-center gap-2 rounded-pill border border-input px-3 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground`;
 
 /** A button that stays on (`aria-pressed`): the pressed one wears the accent-soft pair. */
-export const TOGGLE = `${buttonClass('secondary')} aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-soft-text`;
+export const TOGGLE = `${buttonClass('secondary')} aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground`;
 
 /** A form or table card: sections inside are split by hairlines, not by more cards. */
 export const CARD = CARD_VARIANTS.flat;
 
 /** One item of a page header's "⋯ Thêm" menu (`AdminPageHeader` #overflow). */
 export const OVERFLOW_ITEM =
-  'flex min-h-(--qa-control) w-full items-center gap-2 rounded-cell px-3 text-left text-sm hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-60';
+  'flex min-h-(--qa-control) w-full items-center gap-2 rounded-cell px-3 text-left text-sm hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60';

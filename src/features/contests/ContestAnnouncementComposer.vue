@@ -34,7 +34,7 @@ const isPushedLive = computed(() => props.contest.settings?.pushAnnouncements ??
     @submit.prevent="submit"
   >
     <template #actions>
-      <span class="text-meta text-muted">{{
+      <span class="text-meta text-muted-foreground">{{
         $t('contests.announcements.compose.onlyOrganisers')
       }}</span>
     </template>
@@ -67,7 +67,7 @@ const isPushedLive = computed(() => props.contest.settings?.pushAnnouncements ??
         {{ failureTextOf(post.failure.value) }}
       </Notice>
       <div class="flex flex-wrap items-center justify-end gap-3">
-        <p class="text-meta text-muted" role="status">
+        <p class="text-meta text-muted-foreground" role="status">
           <template v-if="post.isDone.value">{{
             $t('contests.announcements.compose.posted')
           }}</template>

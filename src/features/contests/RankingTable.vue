@@ -41,12 +41,12 @@ const props = defineProps<{
   ownSubmissionsOnly?: boolean;
 }>();
 /** Rank and name stay while the problem columns scroll (the rank column is `RANK_COLUMN_REM` = 5 rem = `left-20`). */
-const RANK_STICKY = 'sticky left-0 z-10 bg-surface-solid';
+const RANK_STICKY = 'sticky left-0 z-10 bg-card';
 /** Name sticks next to the rank at every width; below `sm` the score is printed under it and the score column is hidden. */
-const NAME_STICKY = 'sticky left-20 z-10 bg-surface-solid';
+const NAME_STICKY = 'sticky left-20 z-10 bg-card';
 /** The viewer's row keeps its tint over the opaque sticky cells. */
 const stickyBackground = (row: RankingRow) =>
-  row.user.id === props.viewerId ? 'bg-linear-to-b from-surface-hover to-surface-hover' : '';
+  row.user.id === props.viewerId ? 'bg-linear-to-b from-accent to-accent' : '';
 const penalty = computed(() => isPenaltyFormat(props.context.formatName));
 const root = ref<HTMLElement | null>(null);
 const isMotionAllowed = useMotionAllowed();
@@ -136,7 +136,7 @@ const scoreHeaderKey = computed(() =>
           }}
         </caption>
         <thead>
-          <tr class="text-center text-meta text-muted">
+          <tr class="text-center text-meta text-muted-foreground">
             <th scope="col" :class="[RANK_STICKY, 'w-14 px-3 py-4 text-right font-medium']">
               <RankColumnHeader :label="$t('ranking.columns.rank')" />
             </th>
@@ -156,7 +156,7 @@ const scoreHeaderKey = computed(() =>
               v-for="problem in ranking.problems"
               :key="problem.problemId"
               scope="col"
-              class="px-1.5 py-4 font-bold text-content"
+              class="px-1.5 py-4 font-bold text-foreground"
             >
               <RankingProblemHeader :problem="problem" :contest-key="contestKey" />
             </th>
@@ -167,8 +167,8 @@ const scoreHeaderKey = computed(() =>
             v-for="row in rows"
             :key="row.participationId"
             :data-row-id="row.participationId"
-            class="border-t border-line text-center"
-            :class="{ 'bg-surface-hover': row.user.id === viewerId }"
+            class="border-t border-border text-center"
+            :class="{ 'bg-accent': row.user.id === viewerId }"
           >
             <td
               class="w-14 px-3 py-2.5 text-right"
@@ -207,7 +207,7 @@ const scoreHeaderKey = computed(() =>
               <template v-else>{{ totalScoreText(row.score, ranking.problems, context) }}</template>
               <small
                 v-if="hasCombinedScore && !row.isDisqualified"
-                class="block text-tiny font-medium text-muted"
+                class="block text-tiny font-medium text-muted-foreground"
                 >{{ formatCumtime(context.formatName, row.cumtime, context.locale) }}</small
               >
             </td>
@@ -246,13 +246,13 @@ const scoreHeaderKey = computed(() =>
       v-if="!rows.length && ranking.rows.length"
       role="status"
       data-testid="ranking-no-match"
-      class="border-t border-line px-5 py-6 text-center text-muted"
+      class="border-t border-border px-5 py-6 text-center text-muted-foreground"
     >
       {{ $t('ranking.noMatch') }}
     </p>
     <ul
       v-if="penalty"
-      class="flex flex-wrap gap-x-4.5 gap-y-2 border-t border-line px-5 py-3.5 text-meta text-muted"
+      class="flex flex-wrap gap-x-4.5 gap-y-2 border-t border-border px-5 py-3.5 text-meta text-muted-foreground"
     >
       <li class="flex items-center gap-1.5">
         <span
@@ -267,7 +267,7 @@ const scoreHeaderKey = computed(() =>
     </ul>
     <ul
       v-else
-      class="flex flex-wrap gap-x-4.5 gap-y-2 border-t border-line px-5 py-3.5 text-meta text-muted"
+      class="flex flex-wrap gap-x-4.5 gap-y-2 border-t border-border px-5 py-3.5 text-meta text-muted-foreground"
     >
       <li v-if="context.showsTime" class="flex items-center gap-1.5">
         <span

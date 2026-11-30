@@ -142,7 +142,7 @@ defineExpose({
         type="email"
         autocomplete="off"
         :readonly="!canEditEmail"
-        :class="[INPUT, !canEditEmail && 'text-muted']"
+        :class="[INPUT, !canEditEmail && 'text-muted-foreground']"
         :aria-describedby="describedBy"
         :aria-invalid="invalid === 'true'"
       />
@@ -239,7 +239,7 @@ defineExpose({
       />
     </AdminField>
     <label v-if="user.inContest" class="flex min-h-11 items-center gap-3 text-sm">
-      <input v-model="form.leaveCurrentContest" type="checkbox" class="size-5 accent-accent" />
+      <input v-model="form.leaveCurrentContest" type="checkbox" class="size-5 accent-primary" />
       {{ $t('admin.users.edit.profile.leaveContest') }}
     </label>
     <OrganizationChips

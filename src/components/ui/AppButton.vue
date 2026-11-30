@@ -89,7 +89,7 @@ const WithReason = (_props: object, { slots }: { slots: { default?: () => VNode[
     : h('span', { class: 'inline-flex items-center gap-2' }, [
         slots.default?.(),
         reason.value
-          ? h('span', { id: reasonId, class: 'text-caption text-muted' }, reason.value)
+          ? h('span', { id: reasonId, class: 'text-caption text-muted-foreground' }, reason.value)
           : null,
       ]);
 </script>

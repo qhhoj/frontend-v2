@@ -61,7 +61,9 @@ const resultLabel = (code: SubmissionResult) => `${code} ${translate(`verdicts.$
     </div>
     <div class="flex min-w-0 flex-col gap-4" :class="{ 'md:row-span-2': showUser }">
       <fieldset class="m-0 min-w-0 border-0 p-0">
-        <legend class="mb-1 text-sm text-muted">{{ $t('submissions.rail.results') }}</legend>
+        <legend class="mb-1 text-sm text-muted-foreground">
+          {{ $t('submissions.rail.results') }}
+        </legend>
         <div class="grid grid-cols-2 gap-x-3 sm:grid-cols-3">
           <Checkbox
             v-for="code in RESULT_CHOICES"
@@ -76,7 +78,7 @@ const resultLabel = (code: SubmissionResult) => `${code} ${translate(`verdicts.$
         </div>
       </fieldset>
       <fieldset v-if="showStatusGroups" class="m-0 min-w-0 border-0 p-0">
-        <legend class="mb-1 text-sm text-muted">
+        <legend class="mb-1 text-sm text-muted-foreground">
           {{ $t('contests.submissions.statusTitle') }}
         </legend>
         <div class="grid gap-x-3 sm:grid-cols-2">

@@ -10,7 +10,7 @@ defineProps<{ row: OrganizationProblem }>();
 <template>
   <RouterLink
     :to="{ name: 'problem', params: { code: row.code } }"
-    class="font-semibold text-content hover:underline"
+    class="font-semibold text-foreground hover:underline"
     >{{ row.name }}</RouterLink
   >
   <EditLink
@@ -22,7 +22,7 @@ defineProps<{ row: OrganizationProblem }>();
   />
   <span
     v-if="row.isArchived"
-    class="ml-2 inline-block rounded-pill bg-surface-hover px-2 py-0.5 text-caption leading-4 font-semibold whitespace-nowrap text-content"
+    class="ml-2 inline-block rounded-pill bg-accent px-2 py-0.5 text-caption leading-4 font-semibold whitespace-nowrap text-foreground"
     >{{ $t('orgProblems.archivedChip') }}</span
   >
 </template>

@@ -59,7 +59,7 @@ const handlerNames = (ticket: TicketListItem) =>
 const byline = (ticket: TicketListItem) => `${ticket.creator.username} · ${ticket.link.title}`;
 const rowAttrs = (ticket: TicketListItem) => ({
   'data-ticket': ticket.id,
-  class: ticket.id === props.ticketId ? 'bg-accent-soft' : undefined,
+  class: ticket.id === props.ticketId ? 'bg-primary-soft' : undefined,
 });
 </script>
 
@@ -77,7 +77,7 @@ const rowAttrs = (ticket: TicketListItem) => ({
     @retry="$emit('retry')"
   >
     <template #empty>
-      <p class="m-0 flex flex-col items-center gap-2 p-8 text-center text-muted">
+      <p class="m-0 flex flex-col items-center gap-2 p-8 text-center text-muted-foreground">
         <AdminBit placement="empty" />
         {{ $t('admin.tickets.table.empty') }}
       </p>
@@ -90,10 +90,10 @@ const rowAttrs = (ticket: TicketListItem) => ({
         @click="selectTicket(row.id)"
       >
         <span class="font-semibold break-words">{{ row.title }}</span>
-        <span class="flex items-center gap-1 text-meta text-muted">
+        <span class="flex items-center gap-1 text-meta text-muted-foreground">
           {{ byline(row) }}
           <template v-if="row.isContributive">
-            <Star aria-hidden="true" class="size-3.5 text-accent-text" :stroke-width="1.75" />
+            <Star aria-hidden="true" class="size-3.5 text-primary-text" :stroke-width="1.75" />
             <span class="sr-only">{{ $t('admin.tickets.table.contributive') }}</span>
           </template>
         </span>
@@ -115,11 +115,11 @@ const rowAttrs = (ticket: TicketListItem) => ({
           :key="assignee.id"
           :username="assignee.username"
           :size="24"
-          class="ring-2 ring-surface-solid"
+          class="ring-2 ring-card"
         />
         <span
           v-if="row.assignees.length > AVATARS_SHOWN"
-          class="inline-flex size-6 items-center justify-center rounded-pill bg-surface-strong font-mono text-tiny tabular-nums"
+          class="inline-flex size-6 items-center justify-center rounded-pill bg-muted font-mono text-tiny tabular-nums"
           aria-hidden="true"
           >+{{ row.assignees.length - AVATARS_SHOWN }}</span
         >
@@ -137,11 +137,11 @@ const rowAttrs = (ticket: TicketListItem) => ({
           class="max-w-full"
         />
       </span>
-      <span v-else-if="narrow" class="text-muted">
+      <span v-else-if="narrow" class="text-muted-foreground">
         <span aria-hidden="true">—</span>
         <span class="sr-only">{{ $t('admin.tickets.table.unassigned') }}</span>
       </span>
-      <span v-else class="text-muted">{{ $t('admin.tickets.table.unassigned') }}</span>
+      <span v-else class="text-muted-foreground">{{ $t('admin.tickets.table.unassigned') }}</span>
     </template>
     <template #cell-messages="{ row }">{{
       formatNumber(row.messageCount, locale.locale)

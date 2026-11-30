@@ -67,7 +67,7 @@ const columns = computed<AdminColumn[]>(() => [
   {
     key: 'date',
     label: t('admin.problemList.columns.date'),
-    cellClass: 'whitespace-nowrap text-muted',
+    cellClass: 'whitespace-nowrap text-muted-foreground',
     sort: { asc: 'date', desc: '-date', first: 'desc' },
   },
 ]);
@@ -130,11 +130,11 @@ const menuItems = (code: string) =>
     <template #cell-problem="{ row }">
       <RouterLink
         :to="editorOf(row.code)"
-        class="block min-w-0 font-semibold text-accent-text hover:underline"
+        class="block min-w-0 font-semibold text-primary-text hover:underline"
       >
         <HighlightedText :text="row.name" :query="search" />
       </RouterLink>
-      <span class="block font-mono text-caption leading-4 text-muted">
+      <span class="block font-mono text-caption leading-4 text-muted-foreground">
         <HighlightedText :text="row.code" :query="search" />
       </span>
     </template>
@@ -175,14 +175,14 @@ const menuItems = (code: string) =>
     </template>
     <template #cell-group="{ row }">{{ row.group?.fullName ?? '—' }}</template>
     <template #cell-authors="{ row }">
-      <span v-if="row.authors.length === 0" class="text-muted">—</span>
+      <span v-if="row.authors.length === 0" class="text-muted-foreground">—</span>
       <span v-else class="inline-flex items-center gap-1.5">
         <AdminUserLabel
           :username="row.authors[0]!.username"
           :rating="row.authors[0]!.rating"
           :link="false"
         />
-        <span v-if="row.authors.length > 1" class="text-caption leading-4 text-muted">
+        <span v-if="row.authors.length > 1" class="text-caption leading-4 text-muted-foreground">
           {{ $t('admin.problemList.moreAuthors', { count: row.authors.length - 1 }) }}
         </span>
       </span>

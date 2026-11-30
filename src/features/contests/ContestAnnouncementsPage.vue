@@ -88,7 +88,7 @@ const goTo = (next: number) =>
               v-for="row in 3"
               :key="row"
               data-skeleton-region="announcement"
-              class="flex flex-col gap-1.5 border-t border-line py-3.5 first:border-t-0"
+              class="flex flex-col gap-1.5 border-t border-border py-3.5 first:border-t-0"
             >
               <p class="text-caption"><SkeletonBlock text class="w-32" /></p>
               <p class="font-semibold"><SkeletonBlock text class="w-2/3" /></p>

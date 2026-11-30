@@ -26,7 +26,7 @@ const hiddenCount = computed(() => props.data.archiveFiles.length - previewFiles
       <a
         v-if="data.archive"
         :href="problemDataFileUrl(code, data.archive)"
-        class="inline-flex min-h-8 items-center font-mono font-semibold text-accent-text hover:underline"
+        class="inline-flex min-h-8 items-center font-mono font-semibold text-primary-text hover:underline"
         >{{ data.archive }}</a
       >
       <span v-else class="font-semibold">{{ $t('admin.problems.data.archive.none') }}</span>
@@ -44,7 +44,7 @@ const hiddenCount = computed(() => props.data.archiveFiles.length - previewFiles
           ><span class="font-mono">{{ file }}</span></AdminChip
         >
       </li>
-      <li v-if="hiddenCount > 0" class="self-center text-caption leading-4 text-muted">
+      <li v-if="hiddenCount > 0" class="self-center text-caption leading-4 text-muted-foreground">
         {{ $t('admin.problems.data.archive.more', { count: hiddenCount }) }}
       </li>
     </ul>
@@ -60,7 +60,9 @@ const hiddenCount = computed(() => props.data.archiveFiles.length - previewFiles
         {{ $t('admin.problems.data.archive.viewInit') }}
       </button>
     </div>
-    <p class="text-caption leading-4 text-muted">{{ $t('admin.problems.data.archive.note') }}</p>
+    <p class="text-caption leading-4 text-muted-foreground">
+      {{ $t('admin.problems.data.archive.note') }}
+    </p>
     <slot name="summary" />
     <InitYamlDialog v-model:visible="isInitShown" :code="code" />
   </AdminFormSection>

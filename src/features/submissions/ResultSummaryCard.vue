@@ -38,8 +38,8 @@ const props = defineProps<{
 /** At most this many point-losing tests open by themselves; the others are a tap or the table away. */
 const OPEN_LOSSES_MAX = 3;
 const TILE =
-  'flex size-8 items-center justify-center rounded-skeleton font-mono text-caption font-bold touch:size-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
-const OPEN_TILE = 'ring-2 ring-content ring-offset-2 ring-offset-surface-solid';
+  'flex size-8 items-center justify-center rounded-skeleton font-mono text-caption font-bold touch:size-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+const OPEN_TILE = 'ring-2 ring-foreground ring-offset-2 ring-offset-card';
 const locale = useLocaleStore();
 
 const isLoss = (testCase: SubmissionCase) =>
@@ -117,14 +117,16 @@ const tableLink = computed(() =>
       class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 pt-5 pb-3 sm:px-6"
     >
       <h2 class="section-title">{{ $t('submission.cases.title') }}</h2>
-      <span v-if="running" class="text-meta text-muted">{{ $t('submission.liveUpdates') }}</span>
+      <span v-if="running" class="text-meta text-muted-foreground">{{
+        $t('submission.liveUpdates')
+      }}</span>
       <span v-else class="font-mono text-sm font-semibold tabular-nums">{{
         $t('submission.overview.allPassed', { passed: passedCount, total: testCount })
       }}</span>
     </div>
     <div class="flex flex-col gap-3 px-4 pb-4 sm:px-6">
       <div v-for="group in groups" :key="group.key">
-        <p v-if="group.label" class="mb-1.5 text-meta text-muted">{{ group.label }}</p>
+        <p v-if="group.label" class="mb-1.5 text-meta text-muted-foreground">{{ group.label }}</p>
         <ol
           class="flex flex-wrap gap-1.5"
           :aria-label="group.label ?? $t('submission.summary.tiles')"
@@ -141,7 +143,7 @@ const tableLink = computed(() =>
                 TILE,
                 caseTileClass(testCase),
                 isPartialCase(testCase) && 'bg-partial-bg-2 text-verdict-partial',
-                testCase.status === SKIPPED_STATUS && 'text-muted',
+                testCase.status === SKIPPED_STATUS && 'text-muted-foreground',
                 isOpen(testCase.position) && OPEN_TILE,
               ]"
               @click="toggle(testCase.position)"
@@ -154,7 +156,7 @@ const tableLink = computed(() =>
             :key="`pending-${position}`"
             :aria-label="pendingLabel(position)"
             :title="pendingLabel(position)"
-            class="border border-dashed border-line-strong text-muted"
+            class="border border-dashed border-border-strong text-muted-foreground"
             :class="TILE"
           >
             {{ position }}
@@ -167,27 +169,31 @@ const tableLink = computed(() =>
         v-for="testCase in openCases"
         :key="testCase.position"
         data-testid="result-open-case"
-        class="border-t border-line px-4 py-3 sm:px-6"
+        class="border-t border-border px-4 py-3 sm:px-6"
       >
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
           <span class="font-mono font-semibold"
             >{{ $t('submission.cases.test') }} {{ testCase.position }}</span
           >
           <VerdictLabel :verdict="caseVerdictOf(testCase)" />
-          <span class="ml-auto font-mono text-meta whitespace-nowrap text-muted tabular-nums">{{
-            caseFacts(testCase)
-          }}</span>
+          <span
+            class="ml-auto font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
+            >{{ caseFacts(testCase) }}</span
+          >
         </div>
         <CaseDetails :details="caseDetails(testCase)" />
       </div>
     </div>
-    <p v-if="allCorrectLine" class="border-t border-line px-4 py-3 text-meta text-muted sm:px-6">
+    <p
+      v-if="allCorrectLine"
+      class="border-t border-border px-4 py-3 text-meta text-muted-foreground sm:px-6"
+    >
       {{ allCorrectLine }}
     </p>
-    <div class="border-t border-line px-4 sm:px-6">
+    <div class="border-t border-border px-4 sm:px-6">
       <a
         href="#cases"
-        class="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-4 hover:underline"
+        class="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline"
         >{{ tableLink }}</a
       >
     </div>

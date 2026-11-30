@@ -16,7 +16,7 @@ defineProps<{
 const emit = defineEmits<{ select: [tag: string | null] }>();
 /** 44 px: these chips are buttons (26 px chips are only for display). */
 const CHIP =
-  'inline-flex min-h-11 items-center rounded-pill border px-4 text-sm font-semibold whitespace-nowrap hover:bg-surface-hover';
+  'inline-flex min-h-11 items-center rounded-pill border px-4 text-sm font-semibold whitespace-nowrap hover:bg-accent';
 const PRESSED = 'border-current ring-1 ring-current ring-inset';
 const SKELETON_CHIPS = 5;
 </script>
@@ -31,11 +31,11 @@ const SKELETON_CHIPS = 5;
     <p
       v-if="hasFailed"
       data-testid="tag-failed"
-      class="flex items-center gap-2.5 text-sm text-muted"
+      class="flex items-center gap-2.5 text-sm text-muted-foreground"
     >
       <InlineBit :kind="EXTRAS_BITS.tagNotice" />
       <span
-        ><strong class="text-content">{{ $t('contestTags.failedTitle') }}</strong>
+        ><strong class="text-foreground">{{ $t('contestTags.failedTitle') }}</strong>
         {{ $t('contestTags.failedBody') }}</span
       >
     </p>
@@ -65,7 +65,7 @@ const SKELETON_CHIPS = 5;
             :aria-pressed="selected === null || state === 'unknown'"
             :class="[
               CHIP,
-              'border-line bg-surface-strong text-content',
+              'border-border bg-muted text-foreground',
               (selected === null || state === 'unknown') && PRESSED,
             ]"
             @click="emit('select', null)"

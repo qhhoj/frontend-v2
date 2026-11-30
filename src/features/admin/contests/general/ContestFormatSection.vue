@@ -106,7 +106,7 @@ const pickFormat = (event: Event) => chooseFormat(form.value, textOf(event) as C
           })
         }}
       </legend>
-      <p v-if="FORMAT_FIELDS[form.formatName].length === 0" class="text-sm text-muted">
+      <p v-if="FORMAT_FIELDS[form.formatName].length === 0" class="text-sm text-muted-foreground">
         {{ $t('admin.contests.general.fields.formatNoOptions') }}
       </p>
       <template v-for="field in FORMAT_FIELDS[form.formatName]" :key="field.name">

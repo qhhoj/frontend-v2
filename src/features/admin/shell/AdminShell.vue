@@ -55,7 +55,7 @@ watch(
   <AdminTopBar :is-nav-open="isPhoneNavOpen" @search="openPalette" @menu="isPhoneNavOpen = true" />
   <div class="lg:grid lg:grid-cols-[var(--qa-sidebar)_minmax(0,1fr)]">
     <!-- The column draws the border at full page height; the nav inside is sticky, one screen tall, with its own scroll. -->
-    <div class="hidden border-r border-line lg:block">
+    <div class="hidden border-r border-border lg:block">
       <aside class="sticky top-0 h-dvh overflow-y-auto overscroll-contain px-3 py-4">
         <AdminNav :counts="navCounts" />
       </aside>

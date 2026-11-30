@@ -15,8 +15,10 @@ defineProps<{
       :username="comment.author.username"
       :rating="comment.author.rating"
     />
-    <span v-else class="font-semibold text-muted">{{ $t('comments.deletedAccount') }}</span>
-    <p class="m-0 line-clamp-2 break-words whitespace-pre-line text-muted">
+    <span v-else class="font-semibold text-muted-foreground">{{
+      $t('comments.deletedAccount')
+    }}</span>
+    <p class="m-0 line-clamp-2 break-words whitespace-pre-line text-muted-foreground">
       {{ comment.excerpt || $t('comments.deleted.placeholder') }}
     </p>
     <slot />

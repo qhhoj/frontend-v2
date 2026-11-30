@@ -49,7 +49,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
           {{ $t('problem.rail.submit.open') }}
           <KeyHint keys="S" />
         </AppButton>
-        <p class="text-meta text-muted">{{ $t('problem.rail.submit.hint') }}</p>
+        <p class="text-meta text-muted-foreground">{{ $t('problem.rail.submit.hint') }}</p>
       </template>
     </div>
   </Card>

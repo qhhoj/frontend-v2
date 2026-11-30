@@ -74,10 +74,10 @@ const oneDay = computed(() =>
             />
           </template>
         </PageHeader>
-        <p v-if="contest.summary" class="mt-1 hidden text-muted md:block">
+        <p v-if="contest.summary" class="mt-1 hidden text-muted-foreground md:block">
           {{ contest.summary }}
         </p>
-        <p class="mt-1 hidden text-sm text-muted md:block">
+        <p class="mt-1 hidden text-sm text-muted-foreground md:block">
           <template v-if="contest.authors.length">
             {{ $t('contests.detail.authors') }}
             <template v-for="(author, index) in contest.authors" :key="author.id"
@@ -95,7 +95,7 @@ const oneDay = computed(() =>
         </p>
       </div>
       <ContestTimeBar :contest="contest" :now="now" />
-      <p class="text-sm text-muted">
+      <p class="text-sm text-muted-foreground">
         <template v-if="oneDay">{{ oneDay }} · </template>
         {{ $t(lengthSpan.key, lengthSpan.params, lengthSpan.count ?? 1) }}
         <template v-if="elapsedSpan">
@@ -108,9 +108,7 @@ const oneDay = computed(() =>
         </template>
       </p>
     </div>
-    <div
-      :class="['flex flex-col gap-4', virtualRun && 'rounded-row border border-line-accent p-4']"
-    >
+    <div :class="['flex flex-col gap-4', virtualRun && 'rounded-row border border-primary p-4']">
       <ContestCountdown
         :contest="contest"
         :virtual-run="virtualRun"

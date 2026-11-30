@@ -49,10 +49,12 @@ const remove = useAdminMutation({
         <a
           v-if="storedName"
           :href="problemDataFileUrl(code, storedName)"
-          class="font-mono text-accent-text hover:underline"
+          class="font-mono text-primary-text hover:underline"
           >{{ storedName }}</a
         >
-        <span v-else class="text-muted">{{ $t('admin.problems.uploads.sources.none') }}</span>
+        <span v-else class="text-muted-foreground">{{
+          $t('admin.problems.uploads.sources.none')
+        }}</span>
       </p>
     </div>
     <div class="flex items-center gap-1">
@@ -72,7 +74,7 @@ const remove = useAdminMutation({
       <button
         v-if="storedName"
         type="button"
-        :class="[iconButtonClass('ghost'), 'text-negative']"
+        :class="[iconButtonClass('ghost'), 'text-destructive']"
         :aria-label="$t('admin.problems.uploads.sources.remove', { name: storedName })"
         :title="$t('admin.problems.uploads.sources.remove', { name: storedName })"
         @click="isConfirmShown = true"

@@ -85,7 +85,7 @@ const titleId = useId();
         <label
           v-for="option in ['single', 'csv'] as const"
           :key="option"
-          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-line-control px-4 text-sm font-semibold has-[:checked]:bg-accent-soft has-[:checked]:text-accent-soft-text has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus"
+          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-input px-4 text-sm font-semibold has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
         >
           <input v-model="mode" type="radio" :value="option" class="sr-only" />
           {{ $t(`admin.users.create.modes.${option}`) }}
@@ -93,7 +93,7 @@ const titleId = useId();
       </fieldset>
       <NewUserFields v-if="mode === 'single'" v-model="single" />
       <div v-else class="flex flex-col gap-3">
-        <p class="text-sm text-muted">{{ $t('admin.users.create.csvHint') }}</p>
+        <p class="text-sm text-muted-foreground">{{ $t('admin.users.create.csvHint') }}</p>
         <UploadButton
           :label="$t('admin.users.create.pickFile')"
           accept=".csv,text/csv"
@@ -107,10 +107,10 @@ const titleId = useId();
           v-model="csvText"
           rows="6"
           spellcheck="false"
-          class="w-full rounded-row border border-line-control bg-surface-solid px-3 py-2 font-mono text-base text-content"
+          class="w-full rounded-row border border-input bg-card px-3 py-2 font-mono text-base text-foreground"
           placeholder="username,fullname,email,password,invite"
         />
-        <p class="text-sm" :class="parsed.problem ? 'text-negative' : 'text-muted'">
+        <p class="text-sm" :class="parsed.problem ? 'text-destructive' : 'text-muted-foreground'">
           {{
             parsed.problem
               ? $t('admin.users.create.missingUsername')

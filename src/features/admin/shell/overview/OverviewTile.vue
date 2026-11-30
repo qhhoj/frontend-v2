@@ -30,23 +30,23 @@ const hasCount = computed(() => typeof props.value === 'number' && props.value >
       :to="to"
       :class="[
         CARD,
-        'flex h-full min-w-0 flex-col gap-1 p-4 wrap-anywhere hover:bg-surface-hover',
+        'flex h-full min-w-0 flex-col gap-1 p-4 wrap-anywhere hover:bg-accent',
         needsAttention && 'border-verdict-tle',
       ]"
       :data-attention="needsAttention || undefined"
     >
-      <span class="flex items-center gap-2 text-sm text-muted">
+      <span class="flex items-center gap-2 text-sm text-muted-foreground">
         <component
           :is="icon"
           aria-hidden="true"
-          class="size-4 shrink-0 text-accent"
+          class="size-4 shrink-0 text-primary"
           :stroke-width="1.75"
         />{{ label }}
       </span>
       <span class="flex items-baseline gap-2">
         <span
           class="font-display leading-9 font-semibold tabular-nums"
-          :class="needsAttention ? 'text-stat text-accent-text' : 'text-section'"
+          :class="needsAttention ? 'text-stat text-primary-text' : 'text-section'"
         >
           {{ value ?? '…' }}
         </span>
@@ -54,9 +54,9 @@ const hasCount = computed(() => typeof props.value === 'number' && props.value >
           {{ $t('admin.shell.overview.attention') }}
         </AdminChip>
       </span>
-      <span v-if="detail" class="text-caption leading-4 text-muted">{{ detail }}</span>
+      <span v-if="detail" class="text-caption leading-4 text-muted-foreground">{{ detail }}</span>
       <span
-        class="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-semibold text-accent-text"
+        class="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-semibold text-primary-text"
       >
         {{ hasCount ? linkText : $t('admin.shell.overview.links.open') }}
         <ArrowRight aria-hidden="true" class="size-3.5" />

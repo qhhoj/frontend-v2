@@ -176,7 +176,11 @@ const tooltip = computed(() => {
     place: row.place,
     rating: row.rating,
     delta: row.delta,
-    deltaClass: !point.delta ? 'fill-muted' : point.delta > 0 ? 'fill-positive' : 'fill-negative',
+    deltaClass: !point.delta
+      ? 'fill-muted-foreground'
+      : point.delta > 0
+        ? 'fill-positive'
+        : 'fill-destructive',
     tier: row.tier,
     tierClass: TIER_FILL_CLASSES[tierColor(ratingTier(point.rating))],
   };
@@ -189,7 +193,7 @@ const hitWidth = computed(() => Math.max(spacing.value, 24));
     <p
       v-if="current.delta !== null"
       data-testid="rating-delta"
-      class="flex items-center gap-2 text-sm text-muted"
+      class="flex items-center gap-2 text-sm text-muted-foreground"
     >
       {{ $t('ratingChart.delta') }}
       <Chip
@@ -247,13 +251,13 @@ const hitWidth = computed(() => Math.max(spacing.value, 24));
         :x="box.left - 8"
         :y="tick.y + 4"
         text-anchor="end"
-        class="fill-muted text-caption tabular-nums"
+        class="fill-muted-foreground text-caption tabular-nums"
       >
         {{ tick.rating }}
       </text>
       <polyline
         :points="points.map((point) => `${point.x},${point.y}`).join(' ')"
-        class="fill-none stroke-accent"
+        class="fill-none stroke-primary"
         stroke-width="2"
         stroke-linejoin="round"
         stroke-linecap="round"
@@ -265,19 +269,19 @@ const hitWidth = computed(() => Math.max(spacing.value, 24));
         :cy="point.y"
         :r="index === active ? 6 : points.length > 12 ? 3 : 4.5"
         stroke-width="2"
-        class="stroke-accent"
-        :class="index === active ? 'fill-accent' : 'fill-surface-solid'"
+        class="stroke-primary"
+        :class="index === active ? 'fill-primary' : 'fill-card'"
       />
       <circle
         :cx="best.x"
         :cy="best.y"
         r="7.5"
         fill="none"
-        class="stroke-content"
+        class="stroke-foreground"
         stroke-opacity="0.35"
         stroke-dasharray="2 2"
       />
-      <g v-for="mark in xLabels" :key="mark.key" class="fill-muted text-caption">
+      <g v-for="mark in xLabels" :key="mark.key" class="fill-muted-foreground text-caption">
         <text
           v-for="(line, row) in mark.names"
           :key="row"
@@ -302,7 +306,7 @@ const hitWidth = computed(() => Math.max(spacing.value, 24));
         :x2="activePoint.x"
         :y1="box.top"
         :y2="box.height - box.bottom"
-        class="stroke-content"
+        class="stroke-foreground"
         stroke-opacity="0.25"
       />
       <rect
@@ -328,22 +332,26 @@ const hitWidth = computed(() => Math.max(spacing.value, 24));
           :width="tooltip.width"
           :height="tooltip.height"
           rx="8"
-          class="fill-surface-solid stroke-line-strong"
+          class="fill-card stroke-border-strong"
         />
         <text
           :x="tooltip.x + 10"
           :y="tooltip.y + 19"
-          class="fill-content text-caption font-semibold"
+          class="fill-foreground text-caption font-semibold"
         >
           {{ tooltip.name }}
         </text>
-        <text :x="tooltip.x + 10" :y="tooltip.y + 37" class="fill-muted text-caption tabular-nums">
+        <text
+          :x="tooltip.x + 10"
+          :y="tooltip.y + 37"
+          class="fill-muted-foreground text-caption tabular-nums"
+        >
           {{ tooltip.place }}
         </text>
         <text
           :x="tooltip.x + 10"
           :y="tooltip.y + 57"
-          class="fill-content text-meta font-semibold tabular-nums"
+          class="fill-foreground text-meta font-semibold tabular-nums"
         >
           {{ tooltip.rating }}
           <tspan :class="tooltip.deltaClass">{{ tooltip.delta }}</tspan>

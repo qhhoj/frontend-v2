@@ -13,17 +13,18 @@ defineEmits<{ search: []; menu: [] }>();
   <!-- One line at every width, nothing wraps: the "Quản trị" label shows from `sm`, the locale switch from `sm`, the staff badge from `xl`; below `lg` the search is an icon button and the back link lives in the nav sheet. -->
   <header
     data-testid="admin-topbar"
-    class="flex items-center gap-2 border-b border-line bg-surface-strong px-4 py-2 sm:gap-4 sm:px-6 sm:py-3"
+    class="flex items-center gap-2 border-b border-border bg-muted px-4 py-2 sm:gap-4 sm:px-6 sm:py-3"
   >
     <div class="flex shrink-0 items-center gap-2">
       <BrandWordmark :to="{ name: 'admin-dashboard' }" size="sm" />
-      <span class="hidden font-body text-sm font-semibold whitespace-nowrap text-muted sm:inline">{{
-        $t('admin.shell.title')
-      }}</span>
+      <span
+        class="hidden font-body text-sm font-semibold whitespace-nowrap text-muted-foreground sm:inline"
+        >{{ $t('admin.shell.title') }}</span
+      >
     </div>
     <span
       data-testid="admin-staff-badge"
-      class="hidden shrink-0 items-center gap-1.5 rounded-pill bg-content px-3 py-1 text-caption leading-4 font-semibold whitespace-nowrap text-ground xl:inline-flex"
+      class="hidden shrink-0 items-center gap-1.5 rounded-pill bg-foreground px-3 py-1 text-caption leading-4 font-semibold whitespace-nowrap text-background xl:inline-flex"
     >
       <ShieldCheck aria-hidden="true" class="size-3.5" />{{ $t('admin.shell.staffOnly') }}
     </span>
@@ -31,21 +32,21 @@ defineEmits<{ search: []; menu: [] }>();
       type="button"
       data-testid="admin-search-button"
       aria-keyshortcuts="Control+K Meta+K /"
-      class="ml-auto flex min-h-(--qa-control) min-w-(--qa-control) shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-cell border border-line-strong bg-surface-solid px-3 text-sm text-muted hover:bg-surface-hover lg:min-w-56 lg:justify-start"
+      class="ml-auto flex min-h-(--qa-control) min-w-(--qa-control) shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-cell border border-border-strong bg-card px-3 text-sm text-muted-foreground hover:bg-accent lg:min-w-56 lg:justify-start"
       @click="$emit('search')"
     >
       <Search aria-hidden="true" class="size-4" />
       <span class="sr-only lg:not-sr-only">{{ $t('admin.shell.search.open') }}</span>
       <kbd
         aria-hidden="true"
-        class="ml-auto hidden rounded-row border border-line px-1.5 font-mono text-caption leading-4 lg:inline"
+        class="ml-auto hidden rounded-row border border-border px-1.5 font-mono text-caption leading-4 lg:inline"
         >{{ shortcutHint() }}</kbd
       >
     </button>
     <!-- Below `lg` the link to the public site lives in the nav sheet. -->
     <RouterLink
       to="/"
-      class="hidden min-h-11 shrink-0 items-center text-sm font-semibold whitespace-nowrap text-accent-text underline lg:flex"
+      class="hidden min-h-11 shrink-0 items-center text-sm font-semibold whitespace-nowrap text-primary-text underline lg:flex"
     >
       {{ $t('admin.shell.backToSite') }}
     </RouterLink>
@@ -58,7 +59,7 @@ defineEmits<{ search: []; menu: [] }>();
       aria-haspopup="dialog"
       :aria-expanded="isNavOpen"
       :aria-label="$t('admin.shell.navOpen')"
-      class="flex size-11 shrink-0 items-center justify-center rounded-cell border border-line-strong bg-surface-solid hover:bg-surface-hover lg:hidden"
+      class="flex size-11 shrink-0 items-center justify-center rounded-cell border border-border-strong bg-card hover:bg-accent lg:hidden"
       @click="$emit('menu')"
     >
       <Menu aria-hidden="true" class="size-5" />

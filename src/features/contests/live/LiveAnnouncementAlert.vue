@@ -79,7 +79,7 @@ const announcementsTab = computed(() => ({
     <AnnouncementsPausedNotice
       v-if="!isOnThisContest"
       :contest-key="key"
-      class="max-md:page-gutter max-md:mt-3 md:mb-0 md:rounded-row md:border md:border-line md:bg-surface-solid md:p-3 md:shadow-float"
+      class="max-md:page-gutter max-md:mt-3 md:mb-0 md:rounded-row md:border md:border-border md:bg-card md:p-3 md:shadow-float"
     />
     <aside
       v-if="shown"
@@ -88,7 +88,7 @@ const announcementsTab = computed(() => ({
     >
       <!-- Phone: one row under the contest bar; the body stays on the Announcements tab. -->
       <div
-        class="flex min-h-12 items-center gap-2 border-b border-l-3 border-b-line border-l-accent bg-surface py-1 pr-2 pl-4 md:hidden"
+        class="flex min-h-12 items-center gap-2 border-b border-l-3 border-b-border border-l-primary bg-card py-1 pr-2 pl-4 md:hidden"
       >
         <p class="min-w-0 flex-1 truncate text-sm">
           <span class="font-semibold">{{ $t('contests.announcements.alert.title') }}</span>
@@ -102,7 +102,7 @@ const announcementsTab = computed(() => ({
         </IconButton>
       </div>
       <div
-        class="flex items-start gap-3 rounded-row border border-accent bg-surface-solid p-4 max-md:hidden md:shadow-float"
+        class="flex items-start gap-3 rounded-row border border-primary bg-card p-4 max-md:hidden md:shadow-float"
       >
         <InlineBit kind="envelope" />
         <div class="min-w-0 flex-1">

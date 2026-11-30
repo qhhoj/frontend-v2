@@ -62,14 +62,18 @@ const facts = computed(() =>
         <p class="text-sm"><VerdictLabel :verdict="verdict" /></p>
         <p class="mt-1 font-mono text-section leading-none font-semibold tabular-nums">
           {{ score }}
-          <span class="text-base text-muted"
+          <span class="text-base text-muted-foreground"
             >/ {{ format(copy.problemPoints) }} {{ $t('share.result.points') }}</span
           >
         </p>
-        <FactLine v-if="facts.length" :facts="facts" class="mt-2 block text-meta text-muted" />
+        <FactLine
+          v-if="facts.length"
+          :facts="facts"
+          class="mt-2 block text-meta text-muted-foreground"
+        />
       </div>
     </div>
-    <p class="mt-4 mb-0 text-meta text-muted" data-testid="share-snapshot">
+    <p class="mt-4 mb-0 text-meta text-muted-foreground" data-testid="share-snapshot">
       <strong>{{ $t('share.result.snapshot') }}</strong>
       {{
         $t('share.result.snapshotAt', {

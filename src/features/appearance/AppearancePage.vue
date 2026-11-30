@@ -58,7 +58,9 @@ const toggle = () => (isOn.value ? turnOff() : update({}));
         <div class="flex items-center justify-between gap-4">
           <div>
             <p id="own-look-label" class="font-semibold">{{ $t('appearance.customLook') }}</p>
-            <p class="mt-1 text-meta text-muted">{{ $t('appearance.customLookHelp') }}</p>
+            <p class="mt-1 text-meta text-muted-foreground">
+              {{ $t('appearance.customLookHelp') }}
+            </p>
           </div>
           <Switch
             :model-value="isOn"
@@ -75,7 +77,7 @@ const toggle = () => (isOn.value ? turnOff() : update({}));
 
         <div>
           <p class="font-semibold">{{ $t('appearance.accentTitle') }}</p>
-          <p class="mt-1 text-meta text-muted">{{ $t('appearance.accentHelp') }}</p>
+          <p class="mt-1 text-meta text-muted-foreground">{{ $t('appearance.accentHelp') }}</p>
           <div class="mt-3"><AccentChoice :disabled="!isOn" /></div>
         </div>
 
@@ -91,10 +93,13 @@ const toggle = () => (isOn.value ? turnOff() : update({}));
           @input="(glass) => apply({ glass })"
           @commit="save()"
         >
-          <div class="flex justify-between text-caption leading-4 text-muted" aria-hidden="true">
+          <div
+            class="flex justify-between text-caption leading-4 text-muted-foreground"
+            aria-hidden="true"
+          >
             <span v-for="stop in GLASS_STOPS" :key="stop.value">{{ $t(stop.labelKey) }}</span>
           </div>
-          <p v-if="reducedTransparency" class="mt-2 text-meta text-muted">
+          <p v-if="reducedTransparency" class="mt-2 text-meta text-muted-foreground">
             {{ $t('appearance.solidByDevice') }}
           </p>
         </LevelSlider>
@@ -109,7 +114,7 @@ const toggle = () => (isOn.value ? turnOff() : update({}));
           @input="(glow) => apply({ glow })"
           @commit="save()"
         >
-          <p v-if="!isGlassTheme" class="mt-2 text-meta text-muted">
+          <p v-if="!isGlassTheme" class="mt-2 text-meta text-muted-foreground">
             {{ $t('appearance.glassOnly') }}
           </p>
         </LevelSlider>
@@ -124,7 +129,7 @@ const toggle = () => (isOn.value ? turnOff() : update({}));
           {{ $t('appearance.preview') }}
         </h2>
         <AppearancePreview />
-        <p role="status" class="text-meta text-muted">{{ $t(saveNoteKey) }}</p>
+        <p role="status" class="text-meta text-muted-foreground">{{ $t(saveNoteKey) }}</p>
       </section>
     </div>
     <BitRoamCard />

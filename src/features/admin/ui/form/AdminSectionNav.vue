@@ -65,7 +65,9 @@ onBeforeUnmount(() => observer?.disconnect());
     :aria-label="$t('admin.form.section.onThisPage')"
     class="sticky top-16 flex flex-col gap-0.5 text-meta"
   >
-    <p class="px-2.5 pb-2 text-caption leading-4 font-semibold tracking-wide text-muted uppercase">
+    <p
+      class="px-2.5 pb-2 text-caption leading-4 font-semibold tracking-wide text-muted-foreground uppercase"
+    >
       {{ $t('admin.form.section.onThisPage') }}
     </p>
     <a
@@ -73,8 +75,8 @@ onBeforeUnmount(() => observer?.disconnect());
       :key="section.id"
       :href="`#${section.id}`"
       :aria-current="currentId === section.id ? 'location' : undefined"
-      class="border-l-2 border-line px-2.5 py-1.5 hover:text-content aria-[current=location]:border-accent aria-[current=location]:font-semibold aria-[current=location]:text-content"
-      :class="section.danger ? 'text-negative' : 'text-muted'"
+      class="border-l-2 border-border px-2.5 py-1.5 hover:text-foreground aria-[current=location]:border-primary aria-[current=location]:font-semibold aria-[current=location]:text-foreground"
+      :class="section.danger ? 'text-destructive' : 'text-muted-foreground'"
       @click.prevent="goTo(section.id)"
     >
       {{ section.label }}

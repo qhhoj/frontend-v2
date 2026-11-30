@@ -101,19 +101,19 @@ const status = computed(() => viewerStatusOf(props.problem.viewerStatus));
   <Card :class="['p-4', !types.length && narrow?.limits]" data-testid="problem-facts">
     <dl data-testid="limits" :class="['grid grid-cols-2 gap-x-3 gap-y-3.5', narrow?.limits]">
       <div v-for="fact in facts" :key="fact.key">
-        <dt class="text-meta text-muted">{{ $t(fact.label) }}</dt>
+        <dt class="text-meta text-muted-foreground">{{ $t(fact.label) }}</dt>
         <dd class="mt-0.5 text-title font-bold tabular-nums">
           {{ fact.value }}
         </dd>
       </div>
       <div v-if="contestProblem && ownContext" data-testid="viewer-own-result">
-        <dt class="text-meta text-muted">{{ $t('contests.problems.columns.own') }}</dt>
+        <dt class="text-meta text-muted-foreground">{{ $t('contests.problems.columns.own') }}</dt>
         <dd class="mt-0.5 flex min-h-6 items-center text-title font-bold">
           <OwnResultChip :problem="contestProblem" :context="ownContext" inline />
         </dd>
       </div>
       <div v-else-if="isSignedIn" data-testid="viewer-status">
-        <dt class="text-meta text-muted">{{ $t('problem.rail.facts.status') }}</dt>
+        <dt class="text-meta text-muted-foreground">{{ $t('problem.rail.facts.status') }}</dt>
         <dd class="mt-0.5 flex min-h-6 items-center gap-1.5 text-sm font-bold" :class="status.text">
           {{ $t(status.key) }}
           <StateBit v-if="problem.viewerStatus === 'solved'" variant="rankUp" size="tiny" />
@@ -125,13 +125,16 @@ const status = computed(() => viewerStatusOf(props.problem.viewerStatus));
         :class="{ 'col-span-2': item.span }"
         :data-testid="`problem-io-${item.key}`"
       >
-        <dt class="text-meta text-muted">{{ $t(item.label) }}</dt>
+        <dt class="text-meta text-muted-foreground">{{ $t(item.label) }}</dt>
         <dd class="mt-0.5 break-all text-title font-bold">
           {{ item.text ?? $t('problem.rail.facts.stdio') }}
         </dd>
       </div>
     </dl>
-    <div v-if="types.length" :class="[narrow?.typesDivider ?? 'mt-3.5 border-t border-line pt-3']">
+    <div
+      v-if="types.length"
+      :class="[narrow?.typesDivider ?? 'mt-3.5 border-t border-border pt-3']"
+    >
       <Disclosure
         v-model:open="typesShown"
         :label="$t('problems.columns.types')"

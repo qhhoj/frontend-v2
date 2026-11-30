@@ -15,7 +15,7 @@ export const PROBLEM_LAYOUT = {
     /** The limit strip under the title, where the rail is not beside the statement. */
     strip: 'lg:hidden',
     /** What the strip already says (the facts card's limits) shows only beside the statement; the types keep their card. */
-    facts: { limits: 'max-lg:hidden', typesDivider: 'border-line lg:mt-3.5 lg:border-t lg:pt-3' },
+    facts: { limits: 'max-lg:hidden', typesDivider: 'border-border lg:mt-3.5 lg:border-t lg:pt-3' },
   },
   contest: {
     grid: 'grid gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]',
@@ -23,6 +23,6 @@ export const PROBLEM_LAYOUT = {
     left: 'xl:col-start-1',
     rail: 'xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:self-start',
     strip: 'xl:hidden',
-    facts: { limits: 'max-xl:hidden', typesDivider: 'border-line xl:mt-3.5 xl:border-t xl:pt-3' },
+    facts: { limits: 'max-xl:hidden', typesDivider: 'border-border xl:mt-3.5 xl:border-t xl:pt-3' },
   },
 } as const;

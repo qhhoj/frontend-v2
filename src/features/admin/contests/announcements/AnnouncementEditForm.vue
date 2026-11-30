@@ -72,7 +72,9 @@ const save = useAdminMutation({
       </template>
     </AdminField>
     <AnnouncementPreview :contest-key="contestKey" :markdown="description" />
-    <p class="m-0 text-sm text-muted">{{ $t('admin.contestOps.announcements.editNote') }}</p>
+    <p class="m-0 text-sm text-muted-foreground">
+      {{ $t('admin.contestOps.announcements.editNote') }}
+    </p>
     <div class="flex flex-wrap items-center gap-3">
       <button
         type="submit"

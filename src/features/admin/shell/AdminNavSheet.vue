@@ -48,11 +48,11 @@ onBeforeUnmount(() => {
     ref="sheet"
     data-testid="admin-nav-sheet"
     :aria-labelledby="titleId"
-    class="m-0 h-dvh max-h-none w-full max-w-none bg-surface-solid p-0 text-content lg:hidden"
+    class="m-0 h-dvh max-h-none w-full max-w-none bg-card p-0 text-foreground lg:hidden"
     @close="onClose"
   >
     <div class="flex h-full flex-col">
-      <div class="flex min-h-14 items-center justify-between gap-2 border-b border-line px-4">
+      <div class="flex min-h-14 items-center justify-between gap-2 border-b border-border px-4">
         <h2 :id="titleId" class="font-display text-subtitle leading-7 font-semibold">
           {{ $t('admin.shell.navLabel') }}
         </h2>
@@ -61,7 +61,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             :aria-label="$t('admin.shell.navClose')"
-            class="flex size-11 items-center justify-center rounded-cell text-muted hover:bg-surface-hover hover:text-content"
+            class="flex size-11 items-center justify-center rounded-cell text-muted-foreground hover:bg-accent hover:text-foreground"
             @click="open = false"
           >
             <X aria-hidden="true" class="size-5" />
@@ -76,7 +76,7 @@ onBeforeUnmount(() => {
       <RouterLink
         to="/"
         data-testid="admin-back-to-site"
-        class="flex min-h-11 items-center gap-2 border-t border-line px-4 text-sm font-semibold text-accent-text"
+        class="flex min-h-11 items-center gap-2 border-t border-border px-4 text-sm font-semibold text-primary-text"
       >
         <House aria-hidden="true" class="size-4" />{{ $t('admin.shell.backToSite') }}
       </RouterLink>

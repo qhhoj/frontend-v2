@@ -72,7 +72,7 @@ async function submit() {
           <span class="text-sm font-semibold">{{ $t('settings.totp.secretLabel') }}</span>
           <div class="flex flex-wrap items-center gap-2.5">
             <code
-              class="rounded-cell border border-line bg-surface-strong px-3.5 py-3 font-mono text-sm font-semibold tracking-wide break-all"
+              class="rounded-cell border border-border bg-muted px-3.5 py-3 font-mono text-sm font-semibold tracking-wide break-all"
               >{{ groupSecret(props.enrollment.secret) }}</code
             >
             <CopyButton :text="props.enrollment.secret" :label="$t('settings.totp.copySecret')" />
@@ -80,7 +80,7 @@ async function submit() {
         </div>
         <a
           :href="props.enrollment.otpauthUrl"
-          class="inline-flex min-h-11 items-center font-semibold text-accent-text max-md:hidden"
+          class="inline-flex min-h-11 items-center font-semibold text-primary-text max-md:hidden"
           >{{ $t('settings.totp.openApp') }}</a
         >
       </div>

@@ -29,7 +29,7 @@ const CELL = 'py-2 pr-3 align-middle';
     </EmptyState>
     <div v-else class="overflow-x-auto">
       <table class="w-full text-left text-sm">
-        <thead class="text-muted">
+        <thead class="text-muted-foreground">
           <tr>
             <th scope="col" :class="CELL">{{ $t('orgQuota.columns.at') }}</th>
             <th scope="col" :class="CELL">{{ $t('orgQuota.columns.reason') }}</th>
@@ -40,20 +40,20 @@ const CELL = 'py-2 pr-3 align-middle';
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(entry, index) in entries" :key="index" class="border-t border-line">
+          <tr v-for="(entry, index) in entries" :key="index" class="border-t border-border">
             <td :class="CELL" class="whitespace-nowrap tabular-nums">
               {{ formatDate(entry.createdAt, 'datetime', locale.locale) }}
             </td>
             <td :class="CELL">
               {{ $t(ledgerReasonKey(entry.reason)) }}
-              <span v-if="entry.ref" class="font-mono text-caption leading-4 text-muted"
+              <span v-if="entry.ref" class="font-mono text-caption leading-4 text-muted-foreground"
                 >· {{ entry.ref }}</span
               >
             </td>
             <td :class="CELL" class="text-right font-semibold tabular-nums">
               {{ ledgerAmountText(entry.amount, locale.locale) }}
             </td>
-            <td class="py-2 text-muted">{{ actorName(entry.actor) }}</td>
+            <td class="py-2 text-muted-foreground">{{ actorName(entry.actor) }}</td>
           </tr>
         </tbody>
       </table>

@@ -105,7 +105,7 @@ const status = computed(() => {
       <div class="relative">
         <Search
           aria-hidden="true"
-          class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+          class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
         />
         <input
           v-model="text"
@@ -124,7 +124,7 @@ const status = computed(() => {
           @keydown="onKeydown"
         />
       </div>
-      <p role="status" class="text-caption leading-4 text-muted">{{ status }}</p>
+      <p role="status" class="text-caption leading-4 text-muted-foreground">{{ status }}</p>
       <!-- Focusable so a keyboard user can scroll it; the combobox keeps the selection. -->
       <div
         role="region"
@@ -145,7 +145,7 @@ const status = computed(() => {
           {{ $t('admin.shell.search.emptyAdvice') }}
         </EmptyState>
       </div>
-      <p class="hidden text-caption leading-4 text-muted sm:block">
+      <p class="hidden text-caption leading-4 text-muted-foreground sm:block">
         {{ $t('admin.shell.search.keys') }}
       </p>
     </div>

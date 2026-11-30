@@ -22,7 +22,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
       <SkeletonBlock class="h-[42px] w-20" />
       <SkeletonBlock class="h-[42px] w-24" />
     </div>
-    <div class="flex items-center justify-between gap-2 border-t border-line pt-3">
+    <div class="flex items-center justify-between gap-2 border-t border-border pt-3">
       <SkeletonBlock pill class="h-[30px] w-24" />
       <SkeletonBlock pill class="h-9 w-24" />
     </div>

@@ -92,7 +92,7 @@ async function confirmRescore() {
       <p class="text-sm font-semibold">{{ $t('admin.rejudge.confirm.sample') }}</p>
       <AdminSubmissionTable :items="sample" :label="$t('admin.rejudge.confirm.sample')" />
     </div>
-    <p class="text-sm text-muted">{{ $t('admin.rejudge.confirm.body') }}</p>
+    <p class="text-sm text-muted-foreground">{{ $t('admin.rejudge.confirm.body') }}</p>
   </ConfirmDialog>
   <ConfirmDialog
     v-model:visible="isRescoreOpen"
@@ -109,6 +109,6 @@ async function confirmRescore() {
     />
     <p v-else role="status" class="text-sm font-semibold">{{ rescoreLine }}</p>
     <p class="text-sm">{{ line }}</p>
-    <p class="text-sm text-muted">{{ $t('admin.rejudge.rescore.body') }}</p>
+    <p class="text-sm text-muted-foreground">{{ $t('admin.rejudge.rescore.body') }}</p>
   </ConfirmDialog>
 </template>

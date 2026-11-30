@@ -22,38 +22,34 @@ const detailId = computed(() => `language-${props.language.key}`);
 </script>
 
 <template>
-  <li :data-testid="`language-${language.key}`" class="border-t border-line first:border-t-0">
+  <li :data-testid="`language-${language.key}`" class="border-t border-border first:border-t-0">
     <button
       type="button"
       :aria-expanded="isOpen"
       :aria-controls="detailId"
-      class="flex min-h-14 w-full flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 text-left hover:bg-surface-hover sm:px-6"
-      :class="{ 'bg-surface-strong': isOpen }"
+      class="flex min-h-14 w-full flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 text-left hover:bg-accent sm:px-6"
+      :class="{ 'bg-muted': isOpen }"
       @click="$emit('toggle')"
     >
       <LanguageIcon :language-key="language.key" size="md" />
       <span class="min-w-32 flex-1">
         <b>{{ language.name }}</b>
-        <span class="block text-caption leading-4 text-muted"
+        <span class="block text-caption leading-4 text-muted-foreground"
           >{{ compiler ?? $t('runtimes.noJudge') }}
           <span v-if="common" class="font-mono">{{ common }}</span></span
         >
       </span>
       <Chip v-if="odd.size" tone="tag-4">{{ $t('runtimes.mismatch', { count: odd.size }) }}</Chip>
-      <span class="font-mono text-sm text-muted">.{{ language.extension }}</span>
+      <span class="font-mono text-sm text-muted-foreground">.{{ language.extension }}</span>
       <component :is="isOpen ? ChevronDown : ChevronRight" aria-hidden="true" class="size-4" />
     </button>
-    <div
-      v-if="isOpen"
-      :id="detailId"
-      class="flex flex-col gap-3 bg-surface-strong px-4 pb-4 sm:px-6"
-    >
-      <p class="text-sm text-muted">
+    <div v-if="isOpen" :id="detailId" class="flex flex-col gap-3 bg-muted px-4 pb-4 sm:px-6">
+      <p class="text-sm text-muted-foreground">
         {{ $t('runtimes.extension') }}
         <Chip tone="accent" class="font-mono">.{{ language.extension }}</Chip>
         <span v-if="language.fileOnly" class="ml-2">{{ $t('submit.fileOnly') }}</span>
       </p>
-      <h4 class="text-caption leading-4 font-semibold text-muted">
+      <h4 class="text-caption leading-4 font-semibold text-muted-foreground">
         {{ $t('runtimes.perJudge') }}
       </h4>
       <ul class="flex flex-col gap-1">
@@ -61,7 +57,7 @@ const detailId = computed(() => `language-${props.language.key}`);
           <span
             aria-hidden="true"
             class="size-2 rounded-full"
-            :class="judge.online ? 'bg-verdict-ac' : 'bg-line-strong'"
+            :class="judge.online ? 'bg-verdict-ac' : 'bg-border-strong'"
           />
           <span class="flex-1">{{ judge.name }}</span>
           <Chip
@@ -70,7 +66,7 @@ const detailId = computed(() => `language-${props.language.key}`);
             class="font-mono"
             >{{ versionOf(judge.name) }}</Chip
           >
-          <span v-else class="text-caption leading-4 text-muted">{{
+          <span v-else class="text-caption leading-4 text-muted-foreground">{{
             $t('runtimes.notInstalled')
           }}</span>
         </li>

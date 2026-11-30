@@ -34,11 +34,12 @@ const lineNumbers = computed(() =>
       tabindex="0"
       role="region"
       :aria-label="$t('share.code.title')"
-      class="flex max-h-[75dvh] overflow-auto bg-surface-strong py-4 font-mono text-meta leading-relaxed focus-visible:-outline-offset-2"
+      class="flex max-h-[75dvh] overflow-auto bg-muted py-4 font-mono text-meta leading-relaxed focus-visible:-outline-offset-2"
     >
-      <pre aria-hidden="true" class="shrink-0 pr-4 pl-6 text-right text-muted select-none">{{
-        lineNumbers
-      }}</pre>
+      <pre
+        aria-hidden="true"
+        class="shrink-0 pr-4 pl-6 text-right text-muted-foreground select-none"
+        >{{ lineNumbers }}</pre>
       <pre ref="block" class="pr-6"></pre>
     </div>
     <SourceFileBar

@@ -52,14 +52,14 @@ const perParticipation = computed(() =>
         <h3 class="font-display text-section leading-7 font-semibold">
           <RouterLink
             :to="{ name: 'contest', params: { key: contest.key } }"
-            class="hover:text-accent-text"
+            class="hover:text-primary-text"
             >{{ contest.name }}</RouterLink
           >
         </h3>
-        <p class="flex items-center gap-1 font-mono text-meta text-muted">
+        <p class="flex items-center gap-1 font-mono text-meta text-muted-foreground">
           {{ contest.key }}<ContestEditLink v-if="withEdit" :contest="contest" />
         </p>
-        <p v-if="contest.summary" class="mt-1 text-muted">{{ contest.summary }}</p>
+        <p v-if="contest.summary" class="mt-1 text-muted-foreground">{{ contest.summary }}</p>
       </div>
       <!-- As the contest page's bar: the two ends under it, so dated labels never squeeze the bar on a phone. -->
       <div class="flex flex-col gap-1.5">
@@ -67,15 +67,17 @@ const perParticipation = computed(() =>
           :value="progressPercent"
           :label="$t('home.anon.elapsed', { percent: progressPercent })"
         />
-        <p class="flex justify-between gap-3 font-mono text-meta text-muted tabular-nums">
+        <p
+          class="flex justify-between gap-3 font-mono text-meta text-muted-foreground tabular-nums"
+        >
           <span>{{ timeline.start }}</span>
           <span>{{ timeline.end }}</span>
         </p>
       </div>
-      <p v-if="perParticipation" class="text-sm text-muted">
+      <p v-if="perParticipation" class="text-sm text-muted-foreground">
         {{ $t('contests.list.perParticipation', { span: perParticipation }) }}
       </p>
-      <p class="text-sm text-muted">
+      <p class="text-sm text-muted-foreground">
         {{
           $t(
             'contests.participants',

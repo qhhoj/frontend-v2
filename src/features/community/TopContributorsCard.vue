@@ -41,7 +41,9 @@ const contributors = computed(() => (home.value?.topContributors ?? []).slice(0,
           :key="user.username"
           class="flex items-center gap-2.5"
         >
-          <span class="w-5 shrink-0 text-right font-mono text-sm tabular-nums text-muted">
+          <span
+            class="w-5 shrink-0 text-right font-mono text-sm tabular-nums text-muted-foreground"
+          >
             {{ index + 1 }}
           </span>
           <UserLink :username="user.username" :rating="user.rating" size="sm" class="flex-1" />

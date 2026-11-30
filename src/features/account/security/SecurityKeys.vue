@@ -25,23 +25,25 @@ function askToRemove(key: SecurityKey) {
 </script>
 
 <template>
-  <li class="flex flex-col gap-3 border-t border-line py-3.5 first:border-t-0">
+  <li class="flex flex-col gap-3 border-t border-border py-3.5 first:border-t-0">
     <div class="flex flex-wrap items-center gap-3.5">
       <span
         aria-hidden="true"
-        class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-accent-soft text-accent-text"
+        class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-primary-soft text-primary-text"
       >
         <KeyRound class="size-5" />
       </span>
       <span class="flex min-w-0 flex-1 flex-col gap-0.5">
         <strong class="font-semibold">{{ $t('settings.keys.title') }}</strong>
-        <span class="text-meta text-muted">{{ $t('settings.keys.description') }}</span>
+        <span class="text-meta text-muted-foreground">{{ $t('settings.keys.description') }}</span>
       </span>
       <AppButton v-if="supported" :disabled="busy" @click="emit('add')">
         {{ $t('settings.keys.add') }}
       </AppButton>
     </div>
-    <p v-if="!supported" class="text-meta text-muted">{{ $t('settings.keys.unsupported') }}</p>
+    <p v-if="!supported" class="text-meta text-muted-foreground">
+      {{ $t('settings.keys.unsupported') }}
+    </p>
     <!-- Beside buttons the viewer can already press: no page-wide loading Bit for the key list. -->
     <QueryState
       :loading="keys.isPending.value"
@@ -58,11 +60,11 @@ function askToRemove(key: SecurityKey) {
           v-for="key in keys.data.value"
           :key="key.id"
           data-security-key
-          class="flex flex-wrap items-center gap-3 rounded-row border border-line bg-surface-strong px-3.5 py-2.5"
+          class="flex flex-wrap items-center gap-3 rounded-row border border-border bg-muted px-3.5 py-2.5"
         >
           <span class="flex min-w-0 flex-1 flex-col">
             <strong class="font-semibold break-words">{{ key.name }}</strong>
-            <span class="text-meta text-muted">{{ $t('settings.keys.kind') }}</span>
+            <span class="text-meta text-muted-foreground">{{ $t('settings.keys.kind') }}</span>
           </span>
           <AppButton
             tone="danger"

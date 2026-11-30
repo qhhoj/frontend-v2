@@ -19,7 +19,7 @@ const stored = computed(() => SOURCES.filter((source) => props.data[source.kind]
     <h2 id="data-sources-title" class="px-4 pt-4 font-display text-base font-semibold sm:px-5">
       {{ $t('admin.problems.uploads.sources.title') }}
     </h2>
-    <ul class="divide-y divide-line">
+    <ul class="divide-y divide-border">
       <DataSourceRow
         v-for="source in stored"
         :key="source.kind"

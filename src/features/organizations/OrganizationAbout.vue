@@ -33,7 +33,7 @@ const showsManageCard = computed(
         v-if="organization.aboutHtml || viewer?.canAdminister"
         class="flex flex-col gap-3 p-5 sm:p-6"
       >
-        <h2 class="font-display text-base font-bold text-accent-text">{{ $t('orgs.about') }}</h2>
+        <h2 class="font-display text-base font-bold text-primary-text">{{ $t('orgs.about') }}</h2>
         <UserContent v-if="organization.aboutHtml" :html="organization.aboutHtml" />
         <EmptyState v-else>{{ $t('orgs.noAbout') }}</EmptyState>
       </Card>
@@ -46,7 +46,7 @@ const showsManageCard = computed(
         padding="md"
         class="flex flex-col gap-3"
       >
-        <h2 class="font-display text-base font-bold text-accent-text">{{ $t('orgs.admins') }}</h2>
+        <h2 class="font-display text-base font-bold text-primary-text">{{ $t('orgs.admins') }}</h2>
         <ul class="flex flex-col gap-2">
           <li v-for="admin in organization.admins" :key="admin.id" class="flex items-center gap-2">
             <UserLink :username="admin.username" :rating="admin.rating" size="sm" />

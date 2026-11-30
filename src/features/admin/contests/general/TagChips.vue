@@ -34,13 +34,13 @@ const remove = (tag: string) => (tags.value = tags.value.filter((item) => item !
       <li
         v-for="tag in tags"
         :key="tag"
-        class="inline-flex min-h-(--qa-chip) items-center gap-0.5 rounded-pill border border-line-strong bg-surface-solid pl-2.5 text-caption leading-4 font-semibold"
+        class="inline-flex min-h-(--qa-chip) items-center gap-0.5 rounded-pill border border-border-strong bg-card pl-2.5 text-caption leading-4 font-semibold"
       >
         <span>{{ tag }}</span>
         <button
           v-if="!lockedBy"
           type="button"
-          class="inline-flex size-6 items-center justify-center rounded-full text-muted hover:bg-surface-hover hover:text-content touch:size-9"
+          class="inline-flex size-6 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground touch:size-9"
           :aria-label="$t('admin.ui.removeChip', { name: tag })"
           @click="remove(tag)"
         >
@@ -59,8 +59,8 @@ const remove = (tag: string) => (tags.value = tags.value.filter((item) => item !
       autocomplete="off"
       @keydown.enter.prevent="add"
     />
-    <p v-if="error" :id="`${id}-error`" class="text-sm text-negative">{{ error }}</p>
-    <p v-if="lockedBy" class="text-caption leading-4 text-muted">
+    <p v-if="error" :id="`${id}-error`" class="text-sm text-destructive">{{ error }}</p>
+    <p v-if="lockedBy" class="text-caption leading-4 text-muted-foreground">
       {{ needsPermissionText(lockedBy) }}
     </p>
   </div>

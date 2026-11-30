@@ -85,7 +85,9 @@ const FILTER_CLASS =
         :aria-label="`${$t('notifications.statusLabel')}, ${$t('notifications.kindLabel')}`"
         class="flex gap-1 overflow-x-auto lg:flex-col lg:self-start"
       >
-        <p class="hidden px-4 pb-1 text-caption leading-4 font-semibold text-muted lg:block">
+        <p
+          class="hidden px-4 pb-1 text-caption leading-4 font-semibold text-muted-foreground lg:block"
+        >
           {{ $t('notifications.statusLabel') }}
         </p>
         <RouterLink
@@ -96,8 +98,8 @@ const FILTER_CLASS =
           :class="[
             FILTER_CLASS,
             option === state
-              ? 'bg-accent-soft font-semibold text-accent-soft-text'
-              : 'text-muted hover:bg-surface-hover hover:text-content',
+              ? 'bg-primary-soft font-semibold text-primary-soft-foreground'
+              : 'text-muted-foreground hover:bg-accent hover:text-foreground',
           ]"
         >
           <span>{{ $t(`notifications.filters.${option}`) }}</span>
@@ -105,7 +107,9 @@ const FILTER_CLASS =
             {{ formatNumber(totals[option], locale.locale) }}
           </span>
         </RouterLink>
-        <p class="hidden px-4 pt-3 pb-1 text-caption leading-4 font-semibold text-muted lg:block">
+        <p
+          class="hidden px-4 pt-3 pb-1 text-caption leading-4 font-semibold text-muted-foreground lg:block"
+        >
           {{ $t('notifications.kindLabel') }}
         </p>
         <RouterLink
@@ -116,8 +120,8 @@ const FILTER_CLASS =
           :class="[
             FILTER_CLASS,
             option === group
-              ? 'bg-accent-soft font-semibold text-accent-soft-text'
-              : 'text-muted hover:bg-surface-hover hover:text-content',
+              ? 'bg-primary-soft font-semibold text-primary-soft-foreground'
+              : 'text-muted-foreground hover:bg-accent hover:text-foreground',
           ]"
         >
           {{ $t(`notifications.kinds.${option}`) }}
@@ -172,7 +176,7 @@ const FILTER_CLASS =
             />
             <footer
               v-if="meta && hasMorePages"
-              class="mt-4 flex justify-end border-t border-line pt-3"
+              class="mt-4 flex justify-end border-t border-border pt-3"
             >
               <NumberedPager :meta="meta" :label="$t('notifications.pager')" />
             </footer>

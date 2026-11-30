@@ -25,9 +25,9 @@ const init = useInitYamlQuery(
       :error="init.error.value"
       @retry="() => void init.refetch()"
     >
-      <pre
-        class="max-h-[60vh] overflow-auto rounded-cell bg-surface-strong p-3 font-mono text-sm"
-        >{{ init.data.value }}</pre>
+      <pre class="max-h-[60vh] overflow-auto rounded-cell bg-muted p-3 font-mono text-sm">{{
+        init.data.value
+      }}</pre>
     </QueryState>
   </Dialog>
 </template>

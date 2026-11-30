@@ -16,7 +16,7 @@ const NUMBER_COLUMN_COUNT = 3;
     <div class="overflow-x-auto">
       <table aria-hidden="true" class="w-full border-collapse sm:min-w-[560px] xl:min-w-0 text-sm">
         <thead>
-          <tr class="text-left text-meta text-muted">
+          <tr class="text-left text-meta text-muted-foreground">
             <th
               v-for="column in COLUMN_COUNT"
               :key="column"
@@ -32,7 +32,7 @@ const NUMBER_COLUMN_COUNT = 3;
             v-for="row in ROW_COUNT"
             :key="row"
             data-skeleton-region="case-row"
-            class="border-t border-line"
+            class="border-t border-border"
           >
             <th scope="row" class="px-6 py-3 text-left font-mono font-normal xl:px-3 xl:py-2.5">
               <SkeletonBlock text class="w-6" />

@@ -14,7 +14,7 @@ import { PLACEMENT_LOOKS } from '@/mascot/bit-sprite';
       <BitSprite :look="PLACEMENT_LOOKS.crying" blinking tears />
     </div>
     <h1 class="page-title">{{ $t('contests.detail.notFoundTitle') }}</h1>
-    <p class="text-muted">{{ $t('contests.detail.notFoundBody') }}</p>
+    <p class="text-muted-foreground">{{ $t('contests.detail.notFoundBody') }}</p>
     <ShortLinkNotFoundHint />
     <AppButton tone="primary" :to="{ name: 'contests' }">
       {{ $t('contests.detail.backToList') }}

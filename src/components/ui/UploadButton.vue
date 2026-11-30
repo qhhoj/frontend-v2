@@ -56,7 +56,7 @@ defineOptions({ name: 'UiUploadButton' });
       :for="id"
       :class="[
         buttonClasses({ tone: 'secondary', size: 'md' }),
-        'cursor-pointer focus-within:ring-2 focus-within:ring-accent',
+        'cursor-pointer focus-within:ring-2 focus-within:ring-primary',
       ]"
     >
       {{ isPending ? $t('common.upload.uploading') : label }}
@@ -70,10 +70,15 @@ defineOptions({ name: 'UiUploadButton' });
         @change="onChange"
       />
     </label>
-    <span v-if="refusal" :id="`${id}-error`" role="alert" class="text-sm text-negative">
+    <span v-if="refusal" :id="`${id}-error`" role="alert" class="text-sm text-destructive">
       {{ $t('common.upload.tooLarge', { max: refusal }) }}
     </span>
-    <span v-if="isBusyNoticeShown" :id="`${id}-busy`" role="status" class="text-sm text-muted">
+    <span
+      v-if="isBusyNoticeShown"
+      :id="`${id}-busy`"
+      role="status"
+      class="text-sm text-muted-foreground"
+    >
       {{ $t('common.upload.busy') }}
     </span>
   </span>

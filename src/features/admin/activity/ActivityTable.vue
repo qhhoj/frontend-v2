@@ -96,10 +96,10 @@ const goTo = (next: number) => (page.value = next);
         >
           <AdminUserLabel :username="row.username" :link="false" class="max-w-full" />
         </button>
-        <span v-else class="text-muted">{{ $t('admin.activity.table.guest') }}</span>
+        <span v-else class="text-muted-foreground">{{ $t('admin.activity.table.guest') }}</span>
         <time
           :datetime="row.at"
-          class="font-mono text-caption leading-4 whitespace-nowrap text-muted tabular-nums"
+          class="font-mono text-caption leading-4 whitespace-nowrap text-muted-foreground tabular-nums"
         >
           {{ formatDate(row.at, 'datetimeSeconds', locale.locale) }}
         </time>
@@ -108,9 +108,9 @@ const goTo = (next: number) => (page.value = next);
     <template #cell-request="{ row }">
       <div class="flex min-w-0 flex-col gap-0.5 py-1 font-mono">
         <span class="break-all md:truncate" :title="`${row.method} ${row.path}`">
-          <span class="text-muted">{{ row.method }}</span> {{ row.path }}
+          <span class="text-muted-foreground">{{ row.method }}</span> {{ row.path }}
         </span>
-        <ActivityIp :ip="row.ip" class="text-caption leading-4 text-muted" />
+        <ActivityIp :ip="row.ip" class="text-caption leading-4 text-muted-foreground" />
       </div>
     </template>
     <template #cell-status="{ row }">

@@ -32,7 +32,7 @@ function valueText(rule: RuleRow): string {
         :key="rule.termKey"
         class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3"
       >
-        <dt class="text-muted">{{ $t(rule.termKey) }}</dt>
+        <dt class="text-muted-foreground">{{ $t(rule.termKey) }}</dt>
         <dd>
           {{ valueText(rule) }}
         </dd>

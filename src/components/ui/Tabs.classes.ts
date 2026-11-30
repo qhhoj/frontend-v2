@@ -3,7 +3,7 @@ export type TabsVariant = 'pill' | 'underline' | 'rail';
 
 export const TABS_FRAME: Record<TabsVariant, string> = {
   pill: 'flex',
-  underline: 'relative flex items-end border-b border-line',
+  underline: 'relative flex items-end border-b border-border',
   rail: 'flex lg:glass lg:w-60 lg:shrink-0 lg:rounded-card lg:p-2.5',
 };
 
@@ -39,7 +39,7 @@ export const tabsList = (variant: TabsVariant, hasMenu: boolean) =>
   hasMenu ? `${LIST[variant]} ${MENU_ROOM[variant]}` : LIST[variant];
 
 const PILL_TAB =
-  'min-h-11 rounded-pill border border-transparent px-4 font-medium hover:bg-surface-hover aria-[current=page]:font-semibold aria-selected:font-semibold';
+  'min-h-11 rounded-pill border border-transparent px-4 font-medium hover:bg-accent aria-[current=page]:font-semibold aria-selected:font-semibold';
 
 /** One active look for every tab set: accent-soft fill, accent border. */
 export const TAB_CLASS: Record<TabsVariant, string> = {
@@ -50,7 +50,7 @@ export const TAB_CLASS: Record<TabsVariant, string> = {
 };
 
 export const TAB_BASE =
-  'inline-flex items-center gap-2 text-sm whitespace-nowrap text-muted hover:text-content aria-[current=page]:border-accent aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent-soft-text aria-selected:border-accent aria-selected:bg-accent-soft aria-selected:text-accent-soft-text';
+  'inline-flex items-center gap-2 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-soft-foreground aria-selected:border-primary aria-selected:bg-primary-soft aria-selected:text-primary-soft-foreground';
 
 /** The "⋯" button sits over the strip's right end: on the underline's baseline, or centred on the pill row. */
 export const MORE_CLASS: Record<TabsVariant, string> = {

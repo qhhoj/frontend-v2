@@ -31,13 +31,18 @@ const pointsText = computed(() =>
     <h2 :id="`print-problem-${problem.code}`" class="font-display text-display leading-8 font-bold">
       {{ problem.label }}. {{ problem.name }}
     </h2>
-    <p v-if="showLimits" class="print-limits mt-2 flex flex-wrap gap-2 text-sm text-muted">
-      <span class="rounded-pill border border-line px-3 py-0.5">{{ limitsText(problem) }}</span>
-      <span class="rounded-pill border border-line px-3 py-0.5">{{
+    <p
+      v-if="showLimits"
+      class="print-limits mt-2 flex flex-wrap gap-2 text-sm text-muted-foreground"
+    >
+      <span class="rounded-pill border border-border px-3 py-0.5">{{ limitsText(problem) }}</span>
+      <span class="rounded-pill border border-border px-3 py-0.5">{{
         $t('contests.print.points', { points: pointsText })
       }}</span>
     </p>
-    <p v-if="isError" class="mt-4 text-muted">{{ $t('contests.print.statementFailed') }}</p>
+    <p v-if="isError" class="mt-4 text-muted-foreground">
+      {{ $t('contests.print.statementFailed') }}
+    </p>
     <template v-else-if="statement">
       <NoStatement
         v-if="hasNoStatement(statement)"

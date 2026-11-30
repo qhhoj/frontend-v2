@@ -31,7 +31,7 @@ import { NO_VALUE } from '@/lib/format';
  * shade beside them once scrolled.
  * `density="compact"` is the admin look (40 px rows, flat card, small pager); `comfortable` the public one (48 px rows, the
  * page card, the regular pager). A row is at least that tall: cells carry no vertical padding, so a two-line cell (a name
- * over its code) fits the 48 px. Both draw the header the same way: `text-meta text-muted`, sentence case.
+ * over its code) fits the 48 px. Both draw the header the same way: `text-meta text-muted-foreground`, sentence case.
  * `rowTo` makes a row open a page on click (Ctrl/Cmd or middle click: a new tab; never at the end of a text selection);
  * the primary cell is the link, so keyboard and screen readers use that.
  *
@@ -168,13 +168,13 @@ const growsOf = (column: DataTableColumn) =>
   column.grow ?? (!props.columns.some((other) => other.grow) && column === primary.value);
 const growClass = (column: DataTableColumn) => growsOf(column) && 'w-full max-w-0';
 const CELL_BASE =
-  'border-b border-line px-3 align-middle [overflow-wrap:anywhere] [:where(&)]:max-w-64';
+  'border-b border-border px-3 align-middle [overflow-wrap:anywhere] [:where(&)]:max-w-64';
 /** A body cell is the row's minimum height (admin 40 px, public 48 px); a header cell is as tall as an admin row, or 40 px. */
 const CELL = computed(() => `${isCompact.value ? 'h-(--qa-row)' : 'h-12'} ${CELL_BASE}`);
 const HEAD_CELL = computed(() => `${isCompact.value ? 'h-(--qa-row)' : 'h-10'} ${CELL_BASE}`);
-const HEAD_TEXT = 'text-meta font-semibold whitespace-nowrap text-muted';
+const HEAD_TEXT = 'text-meta font-semibold whitespace-nowrap text-muted-foreground';
 const SORT_BUTTON =
-  'inline-flex min-h-6 items-center gap-1 rounded-cell hover:text-content touch:min-h-11';
+  'inline-flex min-h-6 items-center gap-1 rounded-cell hover:text-foreground touch:min-h-11';
 const FRAME = computed(() => CARD_VARIANTS[isCompact.value ? 'flat' : 'glass']);
 const frameStyle = computed(() => (props.maxHeight ? { maxHeight: props.maxHeight } : undefined));
 
@@ -228,12 +228,12 @@ watch(headRow, observePinned, { flush: 'post' });
 onBeforeUnmount(() => observer?.disconnect());
 
 const SHADE =
-  'after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-6 after:bg-linear-to-r after:from-content/15 after:to-transparent';
+  'after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-6 after:bg-linear-to-r after:from-foreground/15 after:to-transparent';
 /** Header cells stick to the top; pinned ones (`stack="scroll"`) also to the left, above the rest. */
 const headPin = (index: number) => {
   const pin = pinOf(index);
   return {
-    class: ['sticky top-0 bg-surface-solid', pin ? ['z-20', pin.class] : 'z-10'],
+    class: ['sticky top-0 bg-card', pin ? ['z-20', pin.class] : 'z-10'],
     style: pin?.style,
   };
 };
@@ -242,7 +242,7 @@ function pinOf(index: number) {
   if (index >= pinnedCount.value) return undefined;
   const isEdge = index === pinnedCount.value - 1 && isScrolledSideways.value;
   return {
-    class: ['sticky bg-surface-solid', isEdge && SHADE],
+    class: ['sticky bg-card', isEdge && SHADE],
     style: { left: `${pinnedLefts.value[index] ?? 0}px` },
   };
 }
@@ -260,7 +260,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
     </BulkBar>
     <div
       v-else-if="$slots.toolbar"
-      class="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2"
+      class="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2"
     >
       <slot name="toolbar" />
     </div>
@@ -271,7 +271,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           <li
             v-for="index in skeletonRows"
             :key="index"
-            class="flex flex-col gap-1.5 border-b border-line px-4 py-3 text-sm last:border-b-0"
+            class="flex flex-col gap-1.5 border-b border-border px-4 py-3 text-sm last:border-b-0"
           >
             <span><SkeletonBlock text class="w-48" /></span>
             <span v-if="secondary.length"><SkeletonBlock text class="w-32" /></span>
@@ -348,8 +348,8 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           v-for="(row, index) in rows"
           :key="rowKey(row)"
           v-bind="rowAttrs?.(row)"
-          class="flex flex-col gap-1.5 border-b border-line px-4 py-3 last:border-b-0"
-          :class="[selected.has(rowKey(row)) && 'bg-accent-soft', rowTo && 'cursor-pointer']"
+          class="flex flex-col gap-1.5 border-b border-border px-4 py-3 last:border-b-0"
+          :class="[selected.has(rowKey(row)) && 'bg-primary-soft', rowTo && 'cursor-pointer']"
           @click="openRow(row, $event)"
           @auxclick="openRowInTab(row, $event)"
         >
@@ -384,7 +384,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           </div>
           <p
             v-if="secondary.length"
-            class="m-0 flex flex-wrap gap-x-4 gap-y-1 text-muted"
+            class="m-0 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground"
             :class="isCompact ? 'text-meta' : 'text-sm'"
           >
             <span
@@ -397,7 +397,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
               <span
                 class="min-w-0 [overflow-wrap:anywhere]"
                 :class="[
-                  column.stacked ? 'w-full' : 'text-content',
+                  column.stacked ? 'w-full' : 'text-foreground',
                   column.align === 'end' && 'font-mono tabular-nums whitespace-nowrap',
                   column.mono && 'font-mono',
                 ]"
@@ -437,7 +437,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
             class="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm"
           >
             <template v-for="column in meta" :key="column.key">
-              <dt class="text-muted">{{ column.label }}</dt>
+              <dt class="text-muted-foreground">{{ column.label }}</dt>
               <dd class="m-0 min-w-0 break-words">
                 <slot :name="`cell-${column.key}`" :row="row">{{ cellText(row, column.key) }}</slot>
               </dd>
@@ -488,7 +488,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                   <button
                     v-else-if="column.sort"
                     type="button"
-                    :class="[SORT_BUTTON, ariaSortOf(column.sort, sort) && 'text-content']"
+                    :class="[SORT_BUTTON, ariaSortOf(column.sort, sort) && 'text-foreground']"
                     @click="sort = nextSort(column.sort, sort)"
                   >
                     {{ column.label }}
@@ -509,7 +509,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                 <th
                   v-if="$slots.actions"
                   scope="col"
-                  :class="[HEAD_CELL, 'sticky top-0 z-10 bg-surface-solid']"
+                  :class="[HEAD_CELL, 'sticky top-0 z-10 bg-card']"
                 >
                   <span class="sr-only">{{ $t('common.table.actions') }}</span>
                 </th>
@@ -520,9 +520,9 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                 v-for="row in rows"
                 :key="rowKey(row)"
                 v-bind="rowAttrs?.(row)"
-                class="hover:bg-surface-hover"
+                class="hover:bg-accent"
                 :class="[
-                  selected.has(rowKey(row)) && 'bg-accent-soft hover:bg-accent-soft',
+                  selected.has(rowKey(row)) && 'bg-primary-soft hover:bg-primary-soft',
                   rowTo && 'cursor-pointer',
                 ]"
                 @click="openRow(row, $event)"
@@ -573,7 +573,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
 
     <div
       v-if="hasFooter && (pager || $slots.footer)"
-      class="flex flex-wrap items-center gap-3 border-t border-line px-3 py-2 text-sm text-muted"
+      class="flex flex-wrap items-center gap-3 border-t border-border px-3 py-2 text-sm text-muted-foreground"
     >
       <slot name="footer">
         <span v-if="range" class="font-mono tabular-nums">{{

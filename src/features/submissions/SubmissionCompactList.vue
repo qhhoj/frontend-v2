@@ -45,10 +45,10 @@ const costOf = (row: SubmissionListItem) =>
       v-for="(row, index) in submissions"
       :key="row.id"
       :data-id="row.id"
-      class="flex cursor-pointer items-center gap-3 border-t border-line px-3 py-2.5 first:border-t-0 hover:bg-surface-hover"
+      class="flex cursor-pointer items-center gap-3 border-t border-border px-3 py-2.5 first:border-t-0 hover:bg-accent"
       :class="{
         'row-added': highlightIds.has(row.id),
-        'bg-accent-soft hover:bg-accent-soft':
+        'bg-primary-soft hover:bg-primary-soft':
           ownUsername !== undefined && row.user?.username === ownUsername,
       }"
       @click="openRow($event, row.id)"
@@ -56,7 +56,7 @@ const costOf = (row: SubmissionListItem) =>
     >
       <span
         v-if="rankStart !== undefined"
-        class="w-6 shrink-0 self-start text-right text-sm leading-12 font-semibold text-muted tabular-nums"
+        class="w-6 shrink-0 self-start text-right text-sm leading-12 font-semibold text-muted-foreground tabular-nums"
         >{{ rankStart + index }}</span
       >
       <SubmissionVerdictBlock :row="row" compact class="shrink-0 self-start" />
@@ -71,7 +71,7 @@ const costOf = (row: SubmissionListItem) =>
         </div>
         <div
           v-if="isShown('when') || isShown('language')"
-          class="flex min-w-0 items-center gap-1.5 text-caption leading-4 whitespace-nowrap text-muted"
+          class="flex min-w-0 items-center gap-1.5 text-caption leading-4 whitespace-nowrap text-muted-foreground"
         >
           <time
             v-if="isShown('when')"
@@ -92,7 +92,7 @@ const costOf = (row: SubmissionListItem) =>
         </div>
         <div
           v-if="costOf(row)"
-          class="font-mono text-caption leading-4 whitespace-nowrap text-muted"
+          class="font-mono text-caption leading-4 whitespace-nowrap text-muted-foreground"
         >
           {{ costOf(row) }}
         </div>

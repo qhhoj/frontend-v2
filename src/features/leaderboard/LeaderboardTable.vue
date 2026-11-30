@@ -50,7 +50,7 @@ const columns = computed<DataTableColumn[]>(() => [
         {
           key: 'organization',
           label: t('leaderboard.columns.organization'),
-          cellClass: 'max-w-32 truncate text-muted',
+          cellClass: 'max-w-32 truncate text-muted-foreground',
         },
       ]
     : []),
@@ -71,7 +71,7 @@ const changeSort = (key: string | undefined) => {
 const rowAttrs = (entry: LeaderboardEntry) => ({
   id: rowAnchor(entry.username),
   tabindex: '-1',
-  class: entry.username === props.viewerName ? 'bg-accent-soft' : 'target:bg-accent-soft',
+  class: entry.username === props.viewerName ? 'bg-primary-soft' : 'target:bg-primary-soft',
 });
 const valueOf = (entry: LeaderboardEntry, key: string) => {
   const value = entry[key as RankField];
@@ -137,7 +137,7 @@ watch(() => [props.entries, route.hash], scrollToTarget, { immediate: true });
           </span>
           <span
             v-if="row.displayName !== row.username"
-            class="truncate text-caption leading-4 text-muted"
+            class="truncate text-caption leading-4 text-muted-foreground"
           >
             {{ row.displayName }}
           </span>

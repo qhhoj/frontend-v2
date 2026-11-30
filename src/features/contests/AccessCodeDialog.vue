@@ -35,7 +35,10 @@ function submit() {
     @confirm="submit"
   >
     <!-- PrimeVue focuses the first [autofocus] field after the open transition; without it the close button gets focus. -->
-    <label :for="INPUT_ID" class="text-caption font-semibold tracking-wider text-muted uppercase">
+    <label
+      :for="INPUT_ID"
+      class="text-caption font-semibold tracking-wider text-muted-foreground uppercase"
+    >
       {{ $t('contests.actions.codeLabel') }}
     </label>
     <input
@@ -46,9 +49,9 @@ function submit() {
       autocomplete="new-password"
       maxlength="255"
       aria-describedby="contest-access-code-hint"
-      class="min-h-11 rounded-pill border border-line-control bg-surface-strong px-4"
+      class="min-h-11 rounded-pill border border-input bg-muted px-4"
     />
-    <p id="contest-access-code-hint" class="text-sm text-muted">
+    <p id="contest-access-code-hint" class="text-sm text-muted-foreground">
       {{ $t('contests.actions.codeHint') }}
     </p>
     <template #error>

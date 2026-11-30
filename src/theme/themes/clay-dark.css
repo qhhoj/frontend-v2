@@ -1,20 +1,20 @@
-/* Clay dark: warm charcoal ground, opaque surfaces, a lighter clay accent. No blur, no blobs. Every text pair is checked by themes.node.spec.ts. */
+/* Dark: shadcn neutral (near-black ground, dark grey cards) with the lighter QHHOJ accent as primary. No blur, no blobs. Every text pair is checked by themes.node.spec.ts. */
 :root[data-theme='clay-dark'] {
   color-scheme: dark;
   --qh-blur: 0px;
   --qh-blob-display: none;
-  --qh-ground: #1a1816;
-  --qh-surface: #24211e;
-  --qh-surface-strong: #2d2926;
-  --qh-surface-hover: #352f2b;
-  --qh-skeleton: #3a3530;
-  --qh-surface-solid: #24211e;
-  --qh-line: #39342f;
-  --qh-line-strong: #4a443d;
-  --qh-line-control: #8f877c;
+  --qh-ground: #0a0a0a;
+  --qh-surface: #171717;
+  --qh-surface-strong: #262626;
+  --qh-surface-hover: #262626;
+  --qh-skeleton: #2e2e2e;
+  --qh-surface-solid: #171717;
+  --qh-line: #262626;
+  --qh-line-strong: #383838;
+  --qh-line-control: #383838;
   --qh-line-accent: #d97757;
-  --qh-text: #f2eee8;
-  --qh-text-muted: #c9c1b6;
+  --qh-text: #fafafa;
+  --qh-text-muted: #a1a1a1;
   --qh-accent: #d97757;
   --qh-accent-2: #e8825f;
   --qh-chart-line-start: var(--qh-accent);
@@ -26,7 +26,7 @@
   --qh-bit-halo: var(--qh-text-muted);
   --qh-gradient-accent: linear-gradient(90deg, #d97757, #d97757);
   --qh-glow: 0 0 0 0 rgba(0, 0, 0, 0);
-  --qh-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --qh-shadow-float: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
   --qh-positive: #86efac;
   --qh-negative: #fca5a5;
   --qh-caution-strong: #f0b44c;
@@ -111,7 +111,7 @@
 /* Accent presets, one rule per id in src/theme/appearance.ts; the clay rule repeats the base above. Every rule keeps the theme flat (opaque hover, transparent blobs, one-colour gradient, invisible glow). Checked by themes.node.spec.ts. */
 :root[data-theme='clay-dark'][data-accent='clay'],
 :root[data-theme='clay-dark'] [data-accent='clay'] {
-  --qh-surface-hover: #352f2b;
+  --qh-surface-hover: #262626;
   --qh-line-accent: #d97757;
   --qh-accent: #d97757;
   --qh-accent-2: #e8825f;
@@ -129,7 +129,7 @@
 
 :root[data-theme='clay-dark'][data-accent='orchid'],
 :root[data-theme='clay-dark'] [data-accent='orchid'] {
-  --qh-surface-hover: #352f2b;
+  --qh-surface-hover: #262626;
   --qh-line-accent: #a64aad;
   --qh-accent: #fc72ff;
   --qh-accent-2: #9b86ff;
@@ -147,7 +147,7 @@
 
 :root[data-theme='clay-dark'][data-accent='ocean'],
 :root[data-theme='clay-dark'] [data-accent='ocean'] {
-  --qh-surface-hover: #352f2b;
+  --qh-surface-hover: #262626;
   --qh-line-accent: #2f86b5;
   --qh-accent: #38bdf8;
   --qh-accent-2: #818cf8;
@@ -165,7 +165,7 @@
 
 :root[data-theme='clay-dark'][data-accent='mint'],
 :root[data-theme='clay-dark'] [data-accent='mint'] {
-  --qh-surface-hover: #352f2b;
+  --qh-surface-hover: #262626;
   --qh-line-accent: #2a9f78;
   --qh-accent: #34d399;
   --qh-accent-2: #0ea5e9;
@@ -183,7 +183,7 @@
 
 :root[data-theme='clay-dark'][data-accent='sunset'],
 :root[data-theme='clay-dark'] [data-accent='sunset'] {
-  --qh-surface-hover: #352f2b;
+  --qh-surface-hover: #262626;
   --qh-line-accent: #b86a2e;
   --qh-accent: #fb923c;
   --qh-accent-2: #f43f5e;
@@ -201,7 +201,7 @@
 
 :root[data-theme='clay-dark'][data-accent='gold'],
 :root[data-theme='clay-dark'] [data-accent='gold'] {
-  --qh-surface-hover: #352f2b;
+  --qh-surface-hover: #262626;
   --qh-line-accent: #b8960f;
   --qh-accent: #facc15;
   --qh-accent-2: #f97316;
@@ -219,7 +219,7 @@
 
 :root[data-theme='clay-dark'][data-accent='mono'],
 :root[data-theme='clay-dark'] [data-accent='mono'] {
-  --qh-surface-hover: #352f2b;
+  --qh-surface-hover: #262626;
   --qh-line-accent: #7a808c;
   --qh-accent: #e5e7eb;
   --qh-accent-2: #94a3b8;
@@ -237,7 +237,7 @@
 
 :root[data-theme='clay-dark'][data-accent='red'],
 :root[data-theme='clay-dark'] [data-accent='red'] {
-  --qh-surface-hover: #352f2b;
+  --qh-surface-hover: #262626;
   --qh-line-accent: #d0766c;
   --qh-accent: #d0766c;
   --qh-accent-2: #da8a80;

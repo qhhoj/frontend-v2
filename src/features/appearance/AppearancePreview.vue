@@ -16,16 +16,16 @@ import Card from '@/components/ui/Card.vue';
       </div>
       <p class="leading-relaxed">
         {{ $t('appearance.previewBody') }}
-        <span class="text-accent-text underline">{{ $t('appearance.previewLink') }}</span>
+        <span class="text-primary-text underline">{{ $t('appearance.previewLink') }}</span>
       </p>
       <span
-        class="bg-gradient-accent flex h-13 items-center justify-center rounded-pill font-display font-bold text-on-accent"
+        class="bg-gradient-accent flex h-13 items-center justify-center rounded-pill font-display font-bold text-primary-foreground"
       >
         {{ $t('appearance.previewSubmit') }}
       </span>
     </Card>
     <span
-      class="inline-flex h-10 w-fit items-center gap-2 rounded-pill border border-accent bg-accent-soft px-3.5 text-sm text-accent-soft-text"
+      class="inline-flex h-10 w-fit items-center gap-2 rounded-pill border border-primary bg-primary-soft px-3.5 text-sm text-primary-soft-foreground"
     >
       <span class="bg-gradient-accent size-6 rounded-full" />
       {{ $t('appearance.previewTag') }}

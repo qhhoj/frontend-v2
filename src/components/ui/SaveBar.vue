@@ -158,14 +158,14 @@ function keepFocusAbove() {
       :class="[
         variant === 'footer'
           ? 'flex-auto'
-          : 'sticky bottom-0 z-savebar -mx-[var(--qa-gutter,1rem)] border-t border-line bg-surface-solid px-[var(--qa-gutter,1rem)] py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]',
+          : 'sticky bottom-0 z-savebar -mx-[var(--qa-gutter,1rem)] border-t border-border bg-card px-[var(--qa-gutter,1rem)] py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]',
       ]"
     >
       <p role="status" class="flex min-w-0 flex-1 basis-48 items-center gap-2 text-sm">
         <span
           v-if="isDirty || note"
           aria-hidden="true"
-          class="size-2 shrink-0 rounded-full bg-accent"
+          class="size-2 shrink-0 rounded-full bg-primary"
         />
         <slot name="status">
           <span
@@ -173,19 +173,26 @@ function keepFocusAbove() {
             class="inline-flex items-center gap-1.5 font-semibold text-positive"
             ><Check class="size-4 shrink-0" aria-hidden="true" />{{ statusText }}</span
           >
-          <span v-else-if="statusText" :class="isDirty ? 'font-semibold' : 'text-muted'">{{
-            statusText
-          }}</span>
+          <span
+            v-else-if="statusText"
+            :class="isDirty ? 'font-semibold' : 'text-muted-foreground'"
+            >{{ statusText }}</span
+          >
         </slot>
         <template v-if="note">
-          <span v-if="statusText || slots.status" aria-hidden="true" class="text-muted">·</span>
+          <span v-if="statusText || slots.status" aria-hidden="true" class="text-muted-foreground"
+            >·</span
+          >
           <span class="font-semibold">{{ note }}</span>
         </template>
         <template v-if="immediateNote">
-          <span v-if="statusText || slots.status || note" aria-hidden="true" class="text-muted"
+          <span
+            v-if="statusText || slots.status || note"
+            aria-hidden="true"
+            class="text-muted-foreground"
             >·</span
           >
-          <span class="text-muted">{{ immediateNote }}</span>
+          <span class="text-muted-foreground">{{ immediateNote }}</span>
         </template>
       </p>
       <div class="ml-auto flex flex-wrap items-center gap-2">

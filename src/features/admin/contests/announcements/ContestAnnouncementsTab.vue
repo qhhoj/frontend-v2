@@ -76,7 +76,9 @@ watch(data, (answer) => {
             :is-just-posted="item.id === justPostedId"
             :is-pushed-live="isPushedLive"
           />
-          <footer class="flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+          <footer
+            class="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground"
+          >
             <span>{{
               $t('admin.contests.announcements.pager', { total, page, pages: pageCount })
             }}</span>

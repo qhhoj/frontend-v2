@@ -38,12 +38,14 @@ const id = computed(() => props.inputId ?? generatedId);
       />
       <Check
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0.5 hidden size-4 text-on-accent peer-checked:block"
+        class="pointer-events-none absolute inset-0.5 hidden size-4 text-primary-foreground peer-checked:block"
       />
     </span>
     <span v-if="label" class="flex min-w-0 flex-col">
-      <span class="text-sm font-semibold" :class="{ 'text-muted': disabled }">{{ label }}</span>
-      <span v-if="description" class="text-meta text-muted">{{ description }}</span>
+      <span class="text-sm font-semibold" :class="{ 'text-muted-foreground': disabled }">{{
+        label
+      }}</span>
+      <span v-if="description" class="text-meta text-muted-foreground">{{ description }}</span>
     </span>
   </label>
 </template>

@@ -16,7 +16,11 @@ const COLUMNS = computed(recentContestColumns);
 const orDash = (value: number | null) => (value === null ? NO_VALUE : String(Math.round(value)));
 const deltaText = (delta: number | null) => (delta === null ? NO_VALUE : signedScore(delta));
 const deltaClass = (delta: number | null) =>
-  delta === null || delta === 0 ? 'text-muted' : delta > 0 ? 'text-positive' : 'text-negative';
+  delta === null || delta === 0
+    ? 'text-muted-foreground'
+    : delta > 0
+      ? 'text-positive'
+      : 'text-destructive';
 /** A hidden contest has no key and no page: its row is a plain label (so no `rowTo`, which every row would need). */
 const rowKey = (row: RecentContestRow) => row.key ?? `hidden-${rows.value.indexOf(row)}`;
 </script>
@@ -41,7 +45,7 @@ const rowKey = (row: RecentContestRow) => row.key ?? `hidden-${rows.value.indexO
       >
         {{ row.name }}
       </RouterLink>
-      <span v-else class="text-muted">{{ $t('ratingChart.hiddenContest') }}</span>
+      <span v-else class="text-muted-foreground">{{ $t('ratingChart.hiddenContest') }}</span>
     </template>
     <template #cell-rank="{ row }">{{ orDash(row.rank) }}</template>
     <template #cell-performance="{ row }">{{ orDash(row.performance) }}</template>

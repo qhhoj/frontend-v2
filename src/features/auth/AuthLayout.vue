@@ -33,7 +33,7 @@ const WIDTHS = {
     class="flex min-h-[calc(100dvh-env(safe-area-inset-top))] flex-col pb-[env(safe-area-inset-bottom)]"
   >
     <header
-      class="flex items-center justify-between gap-3 border-b border-line px-4 py-2 sm:px-8 sm:py-3"
+      class="flex items-center justify-between gap-3 border-b border-border px-4 py-2 sm:px-8 sm:py-3"
     >
       <BrandWordmark />
       <div class="flex items-center gap-2 text-sm sm:gap-3">
@@ -55,7 +55,11 @@ const WIDTHS = {
           <slot name="badge" />
           <div :class="centered && 'text-center'">
             <h1 class="page-title">{{ title }}</h1>
-            <p v-if="lead" :role="leadRole" class="mt-1.5 text-sm leading-relaxed text-muted">
+            <p
+              v-if="lead"
+              :role="leadRole"
+              class="mt-1.5 text-sm leading-relaxed text-muted-foreground"
+            >
               {{ lead }}
             </p>
           </div>

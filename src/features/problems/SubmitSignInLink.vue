@@ -16,7 +16,7 @@ const signInTarget = computed(() => ({
 <template>
   <RouterLink
     :to="signInTarget"
-    class="flex h-11 items-center justify-center gap-2 font-display font-semibold text-accent"
+    class="flex h-11 items-center justify-center gap-2 font-display font-semibold text-primary"
   >
     <LogIn class="size-5" aria-hidden="true" />
     {{ $t(labelKey) }}

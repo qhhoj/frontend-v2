@@ -52,7 +52,7 @@ const action = computed(() => {
 <template>
   <Card as="div">
     <EmptyState>
-      <span class="block font-semibold text-content">{{ messageText }}</span>
+      <span class="block font-semibold text-foreground">{{ messageText }}</span>
       <span v-if="showsUpcomingHint" class="block">{{
         $t('contests.list.empty.upcomingHint')
       }}</span>

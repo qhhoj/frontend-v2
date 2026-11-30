@@ -25,11 +25,11 @@ onMounted(() => {
   if (scroller.value) scroller.value.scrollLeft = scroller.value.scrollWidth;
 });
 const HEAT_CLASSES: Record<HeatmapLevel, string> = {
-  0: 'fill-surface-strong',
-  1: 'fill-accent/30',
-  2: 'fill-accent/55',
-  3: 'fill-accent/80',
-  4: 'fill-accent',
+  0: 'fill-muted',
+  1: 'fill-primary/30',
+  2: 'fill-primary/55',
+  3: 'fill-primary/80',
+  4: 'fill-primary',
 };
 const LEVELS: HeatmapLevel[] = [0, 1, 2, 3, 4];
 /** Geometry in SVG units: a 14-unit step per day or week, an 11-unit square, and a row of month labels on top. */
@@ -42,11 +42,11 @@ const cellY = (row: number) => LABEL_ROW + row * STEP;
 </script>
 
 <template>
-  <p v-if="total === 0" data-testid="heatmap-empty" class="text-sm text-muted">
+  <p v-if="total === 0" data-testid="heatmap-empty" class="text-sm text-muted-foreground">
     {{ $t('ratingChart.activityNone') }}
   </p>
   <div v-else class="flex flex-col gap-3">
-    <p class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">
       {{ $t('ratingChart.activityLine', { count: total, zone: activity.timezone }) }}
     </p>
     <div ref="scroller" class="overflow-x-auto">
@@ -62,7 +62,7 @@ const cellY = (row: number) => LABEL_ROW + row * STEP;
           :x="cellX(mark.column) > 700 ? 739 : cellX(mark.column) + 2"
           y="10"
           :text-anchor="cellX(mark.column) > 700 ? 'end' : 'start'"
-          class="fill-muted text-tiny"
+          class="fill-muted-foreground text-tiny"
         >
           {{ $t(`ratingChart.months.${mark.month}`) }}
         </text>
@@ -85,7 +85,7 @@ const cellY = (row: number) => LABEL_ROW + row * STEP;
         </template>
       </svg>
     </div>
-    <div class="flex items-center justify-end gap-1.5 text-caption leading-4 text-muted">
+    <div class="flex items-center justify-end gap-1.5 text-caption leading-4 text-muted-foreground">
       <span>{{ $t('ratingChart.less') }}</span>
       <svg
         v-for="level in LEVELS"

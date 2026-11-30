@@ -1,10 +1,9 @@
 /* Tokens shared by every theme; a theme file may override any of them. Colours live only in themes/. */
 /* Defaults sit on :root, not on a theme, so every theme and the pre-paint script read one shared fallback. The personal look is written inline on <html> and overrides these. */
 :root {
-  /* Body and UI text, Codeforces style: Verdana where installed, else the system's own sans (DejaVu on Linux, Roboto on Android). System fonts only: a bundled web font behind Verdana rendered missing glyphs in Safari. */
-  --qh-font-body: Verdana, 'DejaVu Sans', 'Bitstream Vera Sans', Geneva, sans-serif;
-  /* Headings keep Space Grotesk (product owner's decision). */
-  --qh-font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  /* One sans for text and headings: Inter (variable, self-hosted, with the Vietnamese subset), the shadcn default. */
+  --qh-font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --qh-font-display: var(--qh-font-body);
   --qh-font-mono: 'JetBrains Mono', ui-monospace, monospace;
   /* Limit chips by meaning: time blue, memory violet, points amber. They reuse the tag colours, so their contrast is the tag pairs' (themes.node.spec.ts). */
   --qh-limit-time: var(--qh-tag-5);
@@ -25,17 +24,17 @@
   --qh-notice-info-bg: var(--qh-accent-soft);
   --qh-page-max: 80rem;
   --qh-sidebar-width: 20rem;
-  --qh-radius-cell: 12px;
-  --qh-radius-row: 16px;
-  --qh-radius-card: 24px;
+  /* Radius by role, on shadcn's scale (--radius 10 px, theme/shadcn.css): controls, inputs and code 8, tiles, notices and menus 10, cards and dialogs 14. */
+  --qh-radius-cell: calc(var(--radius) * 0.8);
+  --qh-radius-row: var(--radius);
+  --qh-radius-card: calc(var(--radius) * 1.4);
   --qh-radius-pill: 999px;
-  --qh-radius-skeleton: 8px;
-  /* Radius by role: controls (buttons, tabs, segmented) are pills on public pages; the admin scope (.qh-admin) sets 12 px. */
-  --qh-radius-control: var(--qh-radius-pill);
-  /* Control heights: md is the default, sm for toolbars and row actions (44 px on touch), lg for the submit card only. */
-  --qh-control: 2.75rem;
-  --qh-control-sm: 2.25rem;
-  --qh-control-lg: 3.5rem;
+  --qh-radius-skeleton: calc(var(--radius) * 0.8);
+  --qh-radius-control: calc(var(--radius) * 0.8);
+  /* Control heights, shadcn's: md 36 px is the default, sm 32 for rows and the admin area, lg 40. All are 44 px on touch. */
+  --qh-control: 2.25rem;
+  --qh-control-sm: 2rem;
+  --qh-control-lg: 2.5rem;
   /* Admin density, global so no size depends on whether the admin chunk has loaded: 40 px rows, 36 px controls, 24 px chips (48, 44, 32 on touch). */
   --qa-row: 2.5rem;
   --qa-control: var(--qh-control-sm);
@@ -51,14 +50,17 @@
     var(--qh-surface)
   );
   --qh-blur-live: calc(var(--qh-blur) * (100 - var(--qh-glass-level)) / 100);
-  --qh-duration-fast: 150ms;
-  --qh-duration: 200ms;
-  --qh-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Colour, border and opacity changes read the motion scale (theme/motion.css). */
+  --qh-duration-fast: var(--duration-quick);
+  --qh-duration: var(--duration-fast);
+  --qh-ease: var(--ease-smooth-out);
 }
 
 @media (pointer: coarse), (max-width: 40rem) {
   :root {
+    --qh-control: 2.75rem;
     --qh-control-sm: 2.75rem;
+    --qh-control-lg: 2.75rem;
     --qa-row: 3rem;
     --qa-chip: 2rem;
   }

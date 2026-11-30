@@ -118,20 +118,22 @@ const remove = (chipId: string) => (chips.value = chips.value.filter((chip) => c
         v-for="chip in chips"
         :key="chip.id"
         :data-testid="chipTestId"
-        class="inline-flex items-center gap-1 rounded-pill border border-line py-0.5 pl-3 text-sm"
+        class="inline-flex items-center gap-1 rounded-pill border border-border py-0.5 pl-3 text-sm"
       >
         <span :class="!isNamed(chip) && 'font-mono'">{{ nameOf(chip) }}</span>
         <button
           v-if="!lockedBy"
           type="button"
-          class="inline-flex size-11 items-center justify-center rounded-full hover:bg-surface-hover"
+          class="inline-flex size-11 items-center justify-center rounded-full hover:bg-accent"
           :aria-label="$t('admin.ui.removeChip', { name: nameOf(chip) })"
           @click="remove(chip.id)"
         >
           <X aria-hidden="true" class="size-4" />
         </button>
       </li>
-      <li v-if="chips.length === 0" class="text-sm text-muted">{{ $t('admin.ui.nobody') }}</li>
+      <li v-if="chips.length === 0" class="text-sm text-muted-foreground">
+        {{ $t('admin.ui.nobody') }}
+      </li>
     </ul>
     <div class="flex items-start gap-2">
       <div class="relative min-w-0 flex-1">
@@ -160,7 +162,7 @@ const remove = (chipId: string) => (chips.value = chips.value.filter((chip) => c
           :id="listboxId"
           role="listbox"
           :aria-label="label"
-          class="absolute top-full right-0 left-0 z-10 mt-1 max-h-72 overflow-y-auto rounded-row border border-line bg-surface-solid p-1"
+          class="absolute top-full right-0 left-0 z-10 mt-1 max-h-72 overflow-y-auto rounded-row border border-border bg-card p-1"
         >
           <li
             v-for="(chip, index) in suggestions.options.value"
@@ -168,7 +170,7 @@ const remove = (chipId: string) => (chips.value = chips.value.filter((chip) => c
             :key="chip.id"
             role="option"
             :aria-selected="index === suggestions.activeIndex.value"
-            class="flex min-h-11 cursor-pointer items-center rounded-row px-3 text-sm aria-selected:bg-accent-soft aria-selected:text-accent-soft-text hover:bg-surface-hover"
+            class="flex min-h-11 cursor-pointer items-center rounded-row px-3 text-sm aria-selected:bg-primary-soft aria-selected:text-primary-soft-foreground hover:bg-accent"
             @mousedown.prevent
             @click="pick(chip)"
           >
@@ -186,13 +188,13 @@ const remove = (chipId: string) => (chips.value = chips.value.filter((chip) => c
         {{ $t('common.add') }}
       </AppButton>
     </div>
-    <p v-if="lookupError || error" :id="`${id}-error`" class="text-sm text-negative">
+    <p v-if="lookupError || error" :id="`${id}-error`" class="text-sm text-destructive">
       {{ lookupError || error }}
     </p>
-    <p v-if="isChipsFull" :id="`${id}-full`" class="text-caption leading-4 text-muted">
+    <p v-if="isChipsFull" :id="`${id}-full`" class="text-caption leading-4 text-muted-foreground">
       {{ $t('admin.ui.maxReached', { max }) }}
     </p>
-    <p v-if="lockedBy" :id="`${id}-locked`" class="text-caption leading-4 text-muted">
+    <p v-if="lockedBy" :id="`${id}-locked`" class="text-caption leading-4 text-muted-foreground">
       {{ needsPermissionText(lockedBy) }}
     </p>
   </div>

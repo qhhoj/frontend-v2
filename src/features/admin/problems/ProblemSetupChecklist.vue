@@ -45,7 +45,7 @@ const linkOf = (step: SetupStep) => ({
     v-if="isOpen"
     data-testid="problem-setup"
     :aria-label="$t('admin.creation.steps.label')"
-    class="flex flex-col gap-3 rounded-row border border-line bg-surface px-3 py-2"
+    class="flex flex-col gap-3 rounded-row border border-border bg-card px-3 py-2"
   >
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
       <h2 class="mr-auto flex items-center gap-2 font-display sm:mr-0 text-base font-bold">
@@ -61,9 +61,9 @@ const linkOf = (step: SetupStep) => ({
           :key="step.id"
           aria-hidden="true"
           class="size-2.5 rounded-full border"
-          :class="step.isDone ? 'border-positive bg-positive' : 'border-line-strong'"
+          :class="step.isDone ? 'border-positive bg-positive' : 'border-border-strong'"
         />
-        <span aria-hidden="true" class="ml-1 text-sm text-muted"
+        <span aria-hidden="true" class="ml-1 text-sm text-muted-foreground"
           >{{ doneCount }}/{{ steps.length }}</span
         >
       </span>
@@ -105,15 +105,15 @@ const linkOf = (step: SetupStep) => ({
         :data-step="step.id"
         :aria-current="step === next ? 'step' : undefined"
         class="flex flex-wrap items-center gap-3 rounded-row border px-3 py-2.5"
-        :class="step === next ? 'border-2 border-accent bg-accent-soft' : 'border-line'"
+        :class="step === next ? 'border-2 border-primary bg-primary-soft' : 'border-border'"
       >
         <span
           aria-hidden="true"
           class="flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-caption leading-4 font-bold"
           :class="
             step.isDone
-              ? 'border-positive bg-positive text-on-accent'
-              : 'border-line-strong text-muted'
+              ? 'border-positive bg-positive text-primary-foreground'
+              : 'border-border-strong text-muted-foreground'
           "
         >
           <Check v-if="step.isDone" class="size-3.5" :stroke-width="3" />
@@ -124,7 +124,9 @@ const linkOf = (step: SetupStep) => ({
             <template v-if="step === next">{{ `${$t('admin.creation.steps.next')} ` }}</template
             >{{ $t(titleKey(step)) }}
           </b>
-          <span class="text-sm text-muted">{{ $t(`admin.creation.steps.${step.id}.hint`) }}</span>
+          <span class="text-sm text-muted-foreground">{{
+            $t(`admin.creation.steps.${step.id}.hint`)
+          }}</span>
           <span class="sr-only">{{
             step.isDone ? $t('admin.creation.steps.done') : $t('admin.creation.steps.todo')
           }}</span>

@@ -142,10 +142,10 @@ onBeforeUnmount(() => observer.disconnect());
           :aria-invalid="error ? 'true' : undefined"
           :aria-describedby="describedBy"
         />
-        <p v-if="error" :id="`${id}-error`" role="alert" class="text-sm text-negative">
+        <p v-if="error" :id="`${id}-error`" role="alert" class="text-sm text-destructive">
           {{ error }}
         </p>
-        <div class="flex justify-between gap-3 text-caption leading-4 text-muted">
+        <div class="flex justify-between gap-3 text-caption leading-4 text-muted-foreground">
           <span :id="`${id}-hint`">{{ hint ?? $t('common.markdown.supported') }}</span>
           <span>{{
             maxLength === undefined
@@ -161,17 +161,19 @@ onBeforeUnmount(() => observer.disconnect());
         class="min-w-0 flex-col gap-1.5"
         :class="previewClass"
       >
-        <div class="min-h-40 rounded-row border border-line bg-surface-strong p-4">
+        <div class="min-h-40 rounded-row border border-border bg-muted p-4">
           <UserContent :html="rendered.html.value" />
         </div>
-        <p v-if="rendered.isRateLimited.value" class="text-caption leading-4 text-negative">
+        <p v-if="rendered.isRateLimited.value" class="text-caption leading-4 text-destructive">
           {{ $t('common.markdown.rateLimited') }}
           <template v-if="rendered.retryAfterSeconds.value">
             {{ $t('common.markdown.retryIn', { seconds: rendered.retryAfterSeconds.value }) }}
           </template>
         </p>
-        <p v-if="failureLine" class="text-sm text-negative">{{ failureLine }}</p>
-        <p class="text-caption leading-4 text-muted">{{ $t('common.markdown.previewHint') }}</p>
+        <p v-if="failureLine" class="text-sm text-destructive">{{ failureLine }}</p>
+        <p class="text-caption leading-4 text-muted-foreground">
+          {{ $t('common.markdown.previewHint') }}
+        </p>
       </div>
     </div>
   </div>

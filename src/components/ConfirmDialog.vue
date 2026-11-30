@@ -91,10 +91,12 @@ onBeforeUnmount(returnFocus);
     @update:visible="dismiss"
   >
     <form :id="bodyId" class="flex flex-col gap-3" @submit.prevent="confirm">
-      <p v-if="body" class="text-muted">{{ body }}</p>
+      <p v-if="body" class="text-muted-foreground">{{ body }}</p>
       <slot />
       <slot name="error" />
-      <p v-if="showReason" :id="reasonId" class="m-0 text-sm text-muted">{{ blockedReason }}</p>
+      <p v-if="showReason" :id="reasonId" class="m-0 text-sm text-muted-foreground">
+        {{ blockedReason }}
+      </p>
     </form>
     <template #footer>
       <AppButton :disabled="busy" @click="cancel">

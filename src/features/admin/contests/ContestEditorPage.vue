@@ -114,12 +114,12 @@ function openDelete(close: () => void) {
             :class="OVERFLOW_ITEM"
             @click="openClone(close)"
           >
-            <Copy aria-hidden="true" class="size-4 text-muted" :stroke-width="1.75" />
+            <Copy aria-hidden="true" class="size-4 text-muted-foreground" :stroke-width="1.75" />
             {{ $t('admin.ui.row.clone') }}
           </button>
           <button
             type="button"
-            :class="[OVERFLOW_ITEM, 'text-negative']"
+            :class="[OVERFLOW_ITEM, 'text-destructive']"
             :disabled="Boolean(deleteBlock)"
             :title="deleteBlock"
             data-testid="contest-header-delete"
@@ -128,7 +128,7 @@ function openDelete(close: () => void) {
             <Trash2 aria-hidden="true" class="size-4" :stroke-width="1.75" />
             <span class="flex flex-col">
               {{ $t('admin.ui.row.remove') }}
-              <span v-if="deleteBlock" class="text-caption leading-4 text-muted">{{
+              <span v-if="deleteBlock" class="text-caption leading-4 text-muted-foreground">{{
                 deleteBlock
               }}</span>
             </span>

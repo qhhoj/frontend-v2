@@ -66,7 +66,7 @@ const CELL = 'py-2 pr-3 align-middle';
           $t('orgProblems.tableCaption')
         }}
       </caption>
-      <thead class="text-muted">
+      <thead class="text-muted-foreground">
         <tr>
           <th v-if="isAdmin" scope="col" class="w-11 py-2 pr-3">
             <OrgSelectBox
@@ -89,7 +89,7 @@ const CELL = 'py-2 pr-3 align-middle';
         </tr>
       </thead>
       <tbody>
-        <tr v-for="row in rows" :key="row.code" class="border-t border-line">
+        <tr v-for="row in rows" :key="row.code" class="border-t border-border">
           <td v-if="isAdmin" class="py-2 pr-3">
             <OrgSelectBox
               :checked="selected.includes(row.code)"
@@ -103,7 +103,7 @@ const CELL = 'py-2 pr-3 align-middle';
             <OrgProblemTags v-if="row.tags.length" :tags="row.tags" class="mt-1 @3xl:hidden" />
           </td>
           <td class="hidden @3xl:table-cell" :class="CELL">
-            <span v-if="row.tags.length === 0" class="text-muted">{{
+            <span v-if="row.tags.length === 0" class="text-muted-foreground">{{
               $t('orgProblems.noTags')
             }}</span>
             <OrgProblemTags v-else :tags="row.tags" />

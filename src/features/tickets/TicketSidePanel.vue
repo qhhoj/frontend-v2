@@ -25,7 +25,7 @@ const linkLabel = computed(() =>
     : translate('tickets.general'),
 );
 const toggleLabel = computed(() => (props.ticket.isOpen ? 'ticket.close' : 'ticket.reopen'));
-const DT = 'text-meta font-semibold text-muted';
+const DT = 'text-meta font-semibold text-muted-foreground';
 const DD = 'text-sm';
 </script>
 
@@ -51,9 +51,9 @@ const DD = 'text-sm';
       <dt :class="DT">{{ $t('ticket.updated') }}</dt>
       <dd :class="DD">{{ formatAgo(ticket.lastMessageAt, now, locale.locale) }}</dd>
     </dl>
-    <section class="flex flex-col gap-2 border-t border-line pt-4">
+    <section class="flex flex-col gap-2 border-t border-border pt-4">
       <h2 class="text-sm font-semibold">{{ $t('ticket.status') }}</h2>
-      <p class="text-meta text-muted">{{ $t('ticket.statusHint') }}</p>
+      <p class="text-meta text-muted-foreground">{{ $t('ticket.statusHint') }}</p>
       <AppButton
         v-if="canToggle"
         data-testid="toggle-open"
@@ -63,7 +63,7 @@ const DD = 'text-sm';
       >
         {{ $t(toggleLabel) }}
       </AppButton>
-      <p v-if="failureKey" role="alert" class="text-meta text-negative">
+      <p v-if="failureKey" role="alert" class="text-meta text-destructive">
         {{ $t(failureKey) }}
       </p>
     </section>

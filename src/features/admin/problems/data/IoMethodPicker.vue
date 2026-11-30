@@ -77,7 +77,7 @@ const fileName = (name: 'io_input_file' | 'io_output_file') =>
       </div>
     </template>
 
-    <p v-else class="text-sm text-muted" data-testid="data-io-other-grader">
+    <p v-else class="text-sm text-muted-foreground" data-testid="data-io-other-grader">
       {{ t(`${key}.ioOtherGrader`, { grader: t(`${key}.grader.${form.grader}.label`) }) }}
     </p>
   </AdminFormSection>

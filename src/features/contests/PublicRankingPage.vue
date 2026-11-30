@@ -33,7 +33,7 @@ const context = computed<RankingContext | null>(() => {
   <div class="page-column">
     <Card v-if="isMissing" as="div">
       <EmptyState data-testid="public-ranking-missing">
-        <strong class="block text-content">{{ $t('ranking.public.notFoundTitle') }}</strong>
+        <strong class="block text-foreground">{{ $t('ranking.public.notFoundTitle') }}</strong>
         {{ $t('ranking.public.notFoundBody') }}
       </EmptyState>
     </Card>
@@ -42,7 +42,7 @@ const context = computed<RankingContext | null>(() => {
       <template v-if="data && context">
         <PageHeader :title="data.contest.name">
           <template #above>
-            <p class="text-muted">{{ $t('ranking.public.subtitle') }}</p>
+            <p class="text-muted-foreground">{{ $t('ranking.public.subtitle') }}</p>
           </template>
         </PageHeader>
         <Card v-if="!data.ranking.rows.length" as="div">

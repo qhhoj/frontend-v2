@@ -58,7 +58,7 @@ const toggle = (id: string) =>
             @update:model-value="toggle(type.id)"
           />
         </li>
-        <li v-if="!shown.length" class="px-1 py-2 text-sm text-muted">
+        <li v-if="!shown.length" class="px-1 py-2 text-sm text-muted-foreground">
           {{ $t('problems.noTypes') }}
         </li>
       </ul>

@@ -63,7 +63,7 @@ const speedOptions = REPLAY_SPEEDS.map((option) => ({ value: option, label: `x${
         {{ isPlaying ? $t('replay.player.pause') : $t('replay.player.play') }}
       </AppButton>
       <p class="font-mono tabular-nums">
-        {{ clock }} <span class="text-muted">/ {{ total }}</span>
+        {{ clock }} <span class="text-muted-foreground">/ {{ total }}</span>
       </p>
       <span class="hidden flex-1 sm:block" />
       <SegmentedControl
@@ -90,7 +90,7 @@ const speedOptions = REPLAY_SPEEDS.map((option) => ({ value: option, label: `x${
         :value="thumbSecond"
         :aria-label="$t('replay.player.scrub')"
         :aria-valuetext="clock"
-        class="mt-2 h-11 w-full accent-accent"
+        class="mt-2 h-11 w-full accent-primary"
         @pointerdown="hold"
         @change="release"
         @input="onScrub"
@@ -98,11 +98,13 @@ const speedOptions = REPLAY_SPEEDS.map((option) => ({ value: option, label: `x${
     </div>
     <div
       aria-hidden="true"
-      class="flex justify-between font-mono text-caption leading-4 text-muted tabular-nums"
+      class="flex justify-between font-mono text-caption leading-4 text-muted-foreground tabular-nums"
     >
       <span>00:00</span>
       <span>{{ total }}</span>
     </div>
-    <p class="text-caption leading-4 text-muted">{{ $t('replay.player.marksLegend') }}</p>
+    <p class="text-caption leading-4 text-muted-foreground">
+      {{ $t('replay.player.marksLegend') }}
+    </p>
   </Card>
 </template>

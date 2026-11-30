@@ -59,7 +59,7 @@ function onPanelEscape(event: KeyboardEvent) {
     role="dialog"
     aria-modal="true"
     tabindex="-1"
-    class="fixed inset-0 z-overlay flex flex-col bg-surface-solid pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] outline-none"
+    class="fixed inset-0 z-overlay flex flex-col bg-card pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] outline-none"
     @keydown.esc="onPanelEscape"
   >
     <div class="min-h-0 flex-1 px-4 py-3">
@@ -88,7 +88,7 @@ function onPanelEscape(event: KeyboardEvent) {
     v-else-if="open && isSignedIn"
     ref="dock"
     :aria-label="$t('submit.title')"
-    class="fixed inset-x-0 bottom-0 z-30 border-t border-line-accent bg-surface-solid pb-[env(safe-area-inset-bottom)]"
+    class="fixed inset-x-0 bottom-0 z-30 border-t border-primary bg-card pb-[env(safe-area-inset-bottom)]"
   >
     <div class="mx-auto max-h-[70dvh] max-w-[920px] overflow-x-hidden overflow-y-auto px-4 py-2">
       <SubmitForm :id="BODY_ID" :problem="problem" :form="form" layout="dock">

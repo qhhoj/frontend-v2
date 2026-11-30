@@ -19,16 +19,16 @@ const preview = useDebouncedPreview(
     :aria-busy="preview.isUpdating.value || undefined"
   >
     <p class="text-sm font-semibold">{{ $t('admin.contestOps.announcements.previewLabel') }}</p>
-    <div class="min-h-24 rounded-cell border border-line bg-surface-strong p-4">
+    <div class="min-h-24 rounded-cell border border-border bg-muted p-4">
       <UserContent v-if="preview.html.value" :html="preview.html.value" />
-      <p v-else class="text-sm text-muted">
+      <p v-else class="text-sm text-muted-foreground">
         {{ $t('admin.contestOps.announcements.previewEmpty') }}
       </p>
     </div>
-    <p v-if="preview.isRateLimited.value" class="text-caption leading-4 text-negative">
+    <p v-if="preview.isRateLimited.value" class="text-caption leading-4 text-destructive">
       {{ $t('admin.ui.previewRateLimited') }}
     </p>
-    <p v-if="preview.failure.value" class="text-sm text-negative">
+    <p v-if="preview.failure.value" class="text-sm text-destructive">
       {{ failureTextOf(preview.failure.value) }}
     </p>
   </section>

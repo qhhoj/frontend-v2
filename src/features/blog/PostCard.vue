@@ -35,13 +35,13 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
       :to="{ name: 'post', params: { id: post.id } }"
       tabindex="-1"
       aria-hidden="true"
-      class="flex h-36 shrink-0 items-center justify-center overflow-hidden bg-accent-soft"
+      class="flex h-36 shrink-0 items-center justify-center overflow-hidden bg-primary-soft"
     >
       <img v-if="image" :src="image" alt="" loading="lazy" class="size-full object-cover" />
       <BitLoop v-else kind="writing" class="[--bit-px:5px]" />
     </RouterLink>
     <div class="flex flex-1 flex-col gap-2 p-4 sm:px-5">
-      <p class="text-caption leading-4 font-semibold text-accent-text">
+      <p class="text-caption leading-4 font-semibold text-primary-text">
         {{ $t('blog.pinnedLabel') }}
       </p>
       <h2
@@ -54,10 +54,12 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
           {{ post.title }}
         </RouterLink>
       </h2>
-      <p class="line-clamp-2 h-[2lh] leading-6 text-muted [overflow-wrap:anywhere]">
+      <p class="line-clamp-2 h-[2lh] leading-6 text-muted-foreground [overflow-wrap:anywhere]">
         {{ excerpt }}
       </p>
-      <footer class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-sm text-muted">
+      <footer
+        class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-sm text-muted-foreground"
+      >
         <UserLink
           v-for="author in post.authors"
           :key="author.id"

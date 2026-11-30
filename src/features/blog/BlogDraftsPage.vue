@@ -44,7 +44,7 @@ const posts = computed(() => data.value?.items ?? []);
             {{ $t('blog.write') }}
           </AppButton>
         </StatePanel>
-        <ul v-else class="divide-y divide-line">
+        <ul v-else class="divide-y divide-border">
           <li
             v-for="post in posts"
             :key="post.id"
@@ -60,7 +60,7 @@ const posts = computed(() => data.value?.items ?? []);
             >
               {{ post.title }}
             </RouterLink>
-            <time :datetime="post.publishOn" class="text-sm text-muted">
+            <time :datetime="post.publishOn" class="text-sm text-muted-foreground">
               {{
                 postStateOf(post) === 'scheduled'
                   ? $t('blog.drafts.publishesAt', {

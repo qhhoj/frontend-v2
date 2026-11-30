@@ -65,7 +65,7 @@ const emptyNextOf = (code: string): ContestProblem => {
           {{ $t('contests.submissions.ownHeading') }}
         </h2>
         <p
-          class="flex items-center gap-1.5 text-meta text-muted"
+          class="flex items-center gap-1.5 text-meta text-muted-foreground"
           :title="$t('contests.submissions.ownOnlyBody')"
         >
           <Lock class="size-3.5" aria-hidden="true" />{{ $t('contests.submissions.onlyYou') }}

@@ -32,24 +32,24 @@ const objectName = computed(() => props.entry.object.label ?? shortId(props.entr
     data-testid="audit-entry"
     class="grid gap-x-4 gap-y-1 px-4 py-3 sm:grid-cols-[11rem_minmax(0,12rem)_minmax(0,1fr)]"
   >
-    <time :datetime="entry.at" class="text-sm text-muted tabular-nums">
+    <time :datetime="entry.at" class="text-sm text-muted-foreground tabular-nums">
       {{ formatDate(entry.at, 'datetimeSeconds', locale.locale) }}
     </time>
     <span class="min-w-0 text-sm">
       <AdminUserLabel v-if="entry.actor?.username" :username="entry.actor.username" :link="false" />
-      <span v-else-if="entry.actor" class="font-mono text-muted">{{
+      <span v-else-if="entry.actor" class="font-mono text-muted-foreground">{{
         shortId(entry.actor.id)
       }}</span>
-      <span v-else class="text-muted">{{ $t('admin.audit.system') }}</span>
+      <span v-else class="text-muted-foreground">{{ $t('admin.audit.system') }}</span>
     </span>
     <div class="flex min-w-0 flex-col gap-1">
       <p class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm">
         <AdminChip>{{ actionLabel }}</AdminChip>
-        <span class="text-muted">{{ typeLabel }}</span>
+        <span class="text-muted-foreground">{{ typeLabel }}</span>
         <RouterLink
           v-if="link"
           :to="link"
-          class="min-w-0 truncate font-mono font-semibold text-accent hover:underline"
+          class="min-w-0 truncate font-mono font-semibold text-primary hover:underline"
           >{{ objectName }}</RouterLink
         >
         <span
@@ -58,18 +58,20 @@ const objectName = computed(() => props.entry.object.label ?? shortId(props.entr
           :class="{ 'line-through': entry.object.deleted }"
           >{{ objectName }}</span
         >
-        <span v-if="entry.object.deleted" class="text-caption leading-4 text-muted">{{
+        <span v-if="entry.object.deleted" class="text-caption leading-4 text-muted-foreground">{{
           $t('admin.audit.deleted')
         }}</span>
       </p>
       <p
         v-if="entry.changedFields.length > 0"
-        class="text-caption leading-4 break-words text-muted"
+        class="text-caption leading-4 break-words text-muted-foreground"
       >
         {{ $t('admin.audit.fields') }}
         <span class="font-mono">{{ entry.changedFields.join(', ') }}</span>
       </p>
-      <p v-if="entry.comment" class="text-caption leading-4 text-muted">{{ entry.comment }}</p>
+      <p v-if="entry.comment" class="text-caption leading-4 text-muted-foreground">
+        {{ entry.comment }}
+      </p>
     </div>
   </li>
 </template>

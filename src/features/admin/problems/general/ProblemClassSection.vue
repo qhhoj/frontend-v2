@@ -103,18 +103,18 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
     <div class="flex flex-col gap-2 lg:col-span-2">
       <h3 class="text-sm font-semibold">
         {{ $t('admin.problems.general.classes.types')
-        }}<span aria-hidden="true" class="ml-0.5 text-negative">*</span>
+        }}<span aria-hidden="true" class="ml-0.5 text-destructive">*</span>
       </h3>
       <ul v-if="form.typeIds.length > 0" class="flex flex-wrap gap-2">
         <li
           v-for="typeId in form.typeIds"
           :key="typeId"
-          class="flex items-center gap-1 rounded-pill border border-line-strong py-0.5 pr-0.5 pl-3 text-sm"
+          class="flex items-center gap-1 rounded-pill border border-border-strong py-0.5 pr-0.5 pl-3 text-sm"
         >
           {{ typeNameOf(typeId) }}
           <button
             type="button"
-            class="inline-flex size-8 items-center justify-center rounded-pill text-muted hover:bg-surface-hover hover:text-content touch:size-11"
+            class="inline-flex size-8 items-center justify-center rounded-pill text-muted-foreground hover:bg-accent hover:text-foreground touch:size-11"
             :aria-label="$t('admin.ui.removeChip', { name: typeNameOf(typeId) })"
             @click="removeType(typeId)"
           >
@@ -122,7 +122,7 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
           </button>
         </li>
       </ul>
-      <p v-if="errors.typeIds" class="text-sm text-negative">{{ errors.typeIds }}</p>
+      <p v-if="errors.typeIds" class="text-sm text-destructive">{{ errors.typeIds }}</p>
       <div v-if="unpickedTypes.length > 0" class="flex flex-wrap items-center gap-2">
         <select
           id="problem-type-pick"
@@ -148,7 +148,7 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
     >
       <legend class="text-sm font-semibold">
         {{ $t('admin.problems.general.classes.allowedLanguages') }}
-        <span class="font-normal text-muted tabular-nums">{{
+        <span class="font-normal text-muted-foreground tabular-nums">{{
           $t('admin.problems.general.classes.allowedCount', {
             count: form.allowedLanguages.length,
             total: meta.languages.length,
@@ -170,7 +170,7 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
         <label v-for="language in meta.languages" :key="language.id" :class="CHECK_CHIP">
           <input
             type="checkbox"
-            class="size-4 accent-accent"
+            class="size-4 accent-primary"
             :checked="form.allowedLanguages.includes(language.id)"
             :disabled="isStaffLocked"
             @change="setLanguageAllowed(language.id, ($event.target as HTMLInputElement).checked)"
@@ -178,13 +178,13 @@ function setLanguageAllowed(languageId: string, isAllowed: boolean) {
           <LanguageLabel :language="language" />
         </label>
       </div>
-      <p v-if="errors.allowedLanguages" class="text-sm text-negative" role="alert">
+      <p v-if="errors.allowedLanguages" class="text-sm text-destructive" role="alert">
         {{ errors.allowedLanguages }}
       </p>
       <p
         v-if="isStaffLocked"
         :id="allowedLanguagesLockId"
-        class="text-caption leading-4 text-muted"
+        class="text-caption leading-4 text-muted-foreground"
       >
         {{ lockNotice(isStaffLocked) }}
       </p>

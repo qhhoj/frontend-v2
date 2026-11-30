@@ -132,7 +132,7 @@ function openClone(close: () => void) {
           </template>
           <template v-if="canClone" #overflow="{ close }">
             <button type="button" :class="OVERFLOW_ITEM" @click="openClone(close)">
-              <Copy aria-hidden="true" class="size-4 text-muted" :stroke-width="1.75" />
+              <Copy aria-hidden="true" class="size-4 text-muted-foreground" :stroke-width="1.75" />
               {{ $t('admin.problems.clone.open') }}
             </button>
           </template>
@@ -153,7 +153,7 @@ function openClone(close: () => void) {
           :problem="problem.data.value"
           :meta="meta.data.value"
         />
-        <p v-else class="text-muted">{{ $t('admin.shell.placeholder') }}</p>
+        <p v-else class="text-muted-foreground">{{ $t('admin.shell.placeholder') }}</p>
         <ProblemCloneDialog v-if="canClone" v-model:visible="isCloneOpen" :code="code" />
       </template>
     </QueryState>

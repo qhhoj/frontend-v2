@@ -30,7 +30,7 @@ const trimmedCode = computed(() => draft.problemCode.trim());
 
 <template>
   <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 sm:px-8">
-    <p class="text-meta text-muted">
+    <p class="text-meta text-muted-foreground">
       <RouterLink :to="{ name: 'tickets' }" class="hover:underline">{{
         $t('tickets.title')
       }}</RouterLink>
@@ -51,16 +51,14 @@ const trimmedCode = computed(() => draft.problemCode.trim());
                 :key="option.value"
                 class="flex cursor-pointer flex-col gap-1 rounded-row border p-4"
                 :class="
-                  draft.kind === option.value
-                    ? 'border-accent bg-accent-soft'
-                    : 'border-line-control'
+                  draft.kind === option.value ? 'border-primary bg-primary-soft' : 'border-input'
                 "
               >
                 <span class="flex items-center gap-2 font-semibold">
                   <input v-model="draft.kind" type="radio" name="kind" :value="option.value" />
                   {{ $t(option.titleKey) }}
                 </span>
-                <span class="text-meta text-muted">{{ $t(option.bodyKey) }}</span>
+                <span class="text-meta text-muted-foreground">{{ $t(option.bodyKey) }}</span>
               </label>
             </div>
           </fieldset>
@@ -75,7 +73,11 @@ const trimmedCode = computed(() => draft.problemCode.trim());
             >
               <TextInput v-model="draft.problemCode" name="problemCode" autocomplete="off" />
             </FormField>
-            <p id="problem-lookup" aria-live="polite" class="min-h-6 text-meta text-muted">
+            <p
+              id="problem-lookup"
+              aria-live="polite"
+              class="min-h-6 text-meta text-muted-foreground"
+            >
               <template v-if="problemName">{{
                 $t('tickets.new.problemName', { name: problemName })
               }}</template>
@@ -119,11 +121,11 @@ const trimmedCode = computed(() => draft.problemCode.trim());
 
       <GlassCard as="aside" class="h-fit p-6">
         <h2 class="font-display text-base font-bold">{{ $t('tickets.new.before') }}</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
           <li>
             <RouterLink
               :to="{ name: 'tickets', query: { scope: 'all', open: '1' } }"
-              class="text-content underline"
+              class="text-foreground underline"
             >
               {{ $t('tickets.new.checkOpen') }}
             </RouterLink>

@@ -154,7 +154,7 @@ defineExpose({ save, discard: discardEdits });
       <h2 :id="headingId" class="font-display text-base font-semibold">
         {{ $t(`admin.settings.blocks.${block.id}.title`) }}
       </h2>
-      <p class="mt-0.5 max-w-prose text-sm text-muted">
+      <p class="mt-0.5 max-w-prose text-sm text-muted-foreground">
         {{ $t(`admin.settings.blocks.${block.id}.help`) }}
       </p>
     </header>
@@ -164,7 +164,7 @@ defineExpose({ save, discard: discardEdits });
         v-show="isShown(setting.key)"
         :key="setting.key"
         :data-key="setting.key"
-        class="flex items-start gap-2 border-t border-line pt-4 first:border-t-0 first:pt-0"
+        class="flex items-start gap-2 border-t border-border pt-4 first:border-t-0 first:pt-0"
       >
         <SettingField
           v-if="drafts[setting.key]"

@@ -32,19 +32,19 @@ function commitPosition(event: Event) {
   input.value = String(props.position);
 }
 const CELL = 'px-2 py-3 max-md:p-0';
-const CAPTION = 'block text-caption leading-4 text-muted md:hidden';
+const CAPTION = 'block text-caption leading-4 text-muted-foreground md:hidden';
 const ICON_BUTTON = iconButtonClass('ghost', 'sm');
 </script>
 
 <template>
   <tr
-    class="border-t border-line align-top max-md:grid max-md:grid-cols-2 max-md:gap-3 max-md:py-4 max-sm:grid-cols-1"
+    class="border-t border-border align-top max-md:grid max-md:grid-cols-2 max-md:gap-3 max-md:py-4 max-sm:grid-cols-1"
   >
     <td :class="CELL" class="max-md:col-span-full">
       <div class="flex items-start gap-3">
         <input
           type="checkbox"
-          class="mt-0.5 size-4 shrink-0 accent-accent"
+          class="mt-0.5 size-4 shrink-0 accent-primary"
           :checked="isSelected"
           :aria-label="$t('admin.contests.bulk.selectRow', { name: row.code })"
           @change="emit('select', checked($event))"
@@ -52,18 +52,18 @@ const ICON_BUTTON = iconButtonClass('ghost', 'sm');
         <span class="font-semibold">{{ label }}</span>
         <div class="min-w-0 md:hidden">
           <div class="font-semibold">{{ row.name }}</div>
-          <div class="font-mono text-caption leading-4 text-muted">{{ row.code }}</div>
+          <div class="font-mono text-caption leading-4 text-muted-foreground">{{ row.code }}</div>
         </div>
       </div>
     </td>
     <td :class="CELL" class="max-md:col-span-full">
       <div class="max-md:hidden">
         <div class="font-semibold">{{ row.name }}</div>
-        <div data-testid="code" class="font-mono text-caption leading-4 text-muted">
+        <div data-testid="code" class="font-mono text-caption leading-4 text-muted-foreground">
           {{ row.code }}
         </div>
       </div>
-      <p v-if="issue" class="text-sm text-negative">{{ issue }}</p>
+      <p v-if="issue" class="text-sm text-destructive">{{ issue }}</p>
     </td>
     <td :class="CELL">
       <span :class="CAPTION">{{ $t('admin.contests.problems.columns.points') }}</span>
@@ -81,7 +81,7 @@ const ICON_BUTTON = iconButtonClass('ghost', 'sm');
         <input
           v-model="row.partial"
           type="checkbox"
-          class="size-4 accent-accent"
+          class="size-4 accent-primary"
           :aria-label="$t('admin.contests.problems.partialFor', { code: row.code })"
         />
         <span class="text-sm md:hidden">{{ $t('admin.contests.problems.columns.partial') }}</span>
@@ -92,7 +92,7 @@ const ICON_BUTTON = iconButtonClass('ghost', 'sm');
         <input
           v-model="row.isPretested"
           type="checkbox"
-          class="size-4 accent-accent"
+          class="size-4 accent-primary"
           :aria-label="$t('admin.contests.problems.pretestFor', { code: row.code })"
         />
         <span class="text-sm md:hidden">{{ $t('admin.contests.problems.columns.pretest') }}</span>

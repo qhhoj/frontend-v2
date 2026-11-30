@@ -27,7 +27,7 @@ const field = useFieldControl();
     </select>
     <ChevronDown
       aria-hidden="true"
-      class="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted"
+      class="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
     />
   </span>
 </template>

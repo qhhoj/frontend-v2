@@ -21,7 +21,7 @@ const emit = defineEmits<{
 }>();
 
 const rowNumber = computed(() => props.index + 1);
-const CELL = 'border-b border-line px-2 py-2 align-top';
+const CELL = 'border-b border-border px-2 py-2 align-top';
 const ICON = iconButtonClass('ghost', 'sm');
 const argsDraft = ref(argsText(row.value.checkerArgs));
 const CASE_CHECKERS: CaseChecker[] = [
@@ -48,7 +48,7 @@ function setOptionalNumber(field: 'points' | 'outputPrefix' | 'outputLimit', eve
 
 <template>
   <tr>
-    <th scope="row" :class="[CELL, 'sticky left-0 z-10 bg-surface text-left']">
+    <th scope="row" :class="[CELL, 'sticky left-0 z-10 bg-card text-left']">
       <p class="mb-1 font-mono text-caption leading-4 font-semibold tabular-nums">
         {{ $t('admin.problems.data.cases.rowLabel', { row: rowNumber }) }}
       </p>
@@ -75,7 +75,7 @@ function setOptionalNumber(field: 'points' | 'outputPrefix' | 'outputLimit', eve
         </button>
         <button
           type="button"
-          :class="[ICON, 'text-negative']"
+          :class="[ICON, 'text-destructive']"
           :aria-label="$t('admin.problems.data.cases.remove', { row: rowNumber })"
           :title="$t('admin.problems.data.cases.remove', { row: rowNumber })"
           @click="emit('remove')"
@@ -135,7 +135,7 @@ function setOptionalNumber(field: 'points' | 'outputPrefix' | 'outputLimit', eve
         @input="setOptionalNumber('points', $event)"
       />
       <label v-if="row.type === 'C'" class="mt-1 flex min-h-8 items-center gap-2 text-sm">
-        <input v-model="row.isPretest" type="checkbox" class="size-4 accent-accent" />
+        <input v-model="row.isPretest" type="checkbox" class="size-4 accent-primary" />
         {{ $t('admin.problems.data.cases.pretest') }}
       </label>
     </td>
@@ -203,7 +203,7 @@ function setOptionalNumber(field: 'points' | 'outputPrefix' | 'outputLimit', eve
       </details>
     </td>
     <td :class="CELL">
-      <ul class="flex max-w-56 flex-col gap-1 text-caption leading-4 text-negative">
+      <ul class="flex max-w-56 flex-col gap-1 text-caption leading-4 text-destructive">
         <li v-for="message in messages" :key="message">{{ message }}</li>
       </ul>
     </td>

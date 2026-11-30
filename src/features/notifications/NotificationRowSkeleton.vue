@@ -5,7 +5,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 <template>
   <li
     data-skeleton-region="notification-row"
-    class="flex items-start gap-3 border-t border-line py-3 first:border-t-0"
+    class="flex items-start gap-3 border-t border-border py-3 first:border-t-0"
   >
     <SkeletonBlock class="size-10 shrink-0" />
     <span class="flex min-h-11 min-w-0 flex-1 flex-col gap-1 px-1">
