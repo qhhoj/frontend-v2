@@ -1,11 +1,12 @@
 /**
- * Card recipes (docs/design-language.md). `glass` is the page card: the theme decides whether it is a white hairline card
- * (Clay) or frosted (Glass). `inset` is a tinted tile inside a card. `flat` is the admin form and table card. `plain` has no chrome: one section inside a card that another part draws (the blog rail).
+ * Card recipes. `glass` (the old name of the page card) is shadcn-vue's card: card colour, hairline, the smallest shadow.
+ * `inset` is a grey tile inside a card. `flat` is a card without the shadow (admin forms and tables). `plain` has no chrome: one
+ * section inside a card that another part draws (the blog rail).
  */
 export const CARD_VARIANTS = {
-  glass: 'glass rounded-card',
+  glass: 'glass rounded-card text-card-foreground',
   inset: 'rounded-row bg-muted',
-  flat: 'rounded-row border border-border bg-card',
+  flat: 'rounded-card border border-border bg-card text-card-foreground',
   plain: '',
 } as const;
 

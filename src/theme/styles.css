@@ -235,9 +235,11 @@
   letter-spacing: -0.025em;
   line-height: 1.75rem;
 }
+/* The page card (the name is from the old Glass look): shadcn's card surface, hairline and smallest shadow; frosted only in a Glass theme. */
 @utility glass {
-  background-color: var(--qh-surface-live);
-  border: 1px solid var(--qh-line);
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
   -webkit-backdrop-filter: blur(var(--qh-blur-live));
   backdrop-filter: blur(var(--qh-blur-live));
 }

@@ -53,8 +53,8 @@ const cardClass = computed(() => [
       :class="headerClass"
     >
       <div class="min-w-0">
-        <h2 v-if="title" class="text-title leading-5.5 font-semibold">{{ title }}</h2>
-        <p v-if="lead" class="mt-1 text-meta leading-4.5 text-muted-foreground">{{ lead }}</p>
+        <h2 v-if="title" class="text-base leading-snug font-semibold">{{ title }}</h2>
+        <p v-if="lead" class="mt-1 text-sm text-muted-foreground">{{ lead }}</p>
       </div>
       <div v-if="$slots.actions" class="flex flex-wrap items-center gap-2">
         <slot name="actions" />
