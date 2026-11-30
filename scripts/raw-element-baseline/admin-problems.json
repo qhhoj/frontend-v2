@@ -142,7 +142,7 @@
   },
   "features/admin/problems/general/ProblemClassSection.vue": {
     "AdminField": 2,
-    "button": 3,
+    "button": 2,
     "checkbox": 1,
     "controls": 7,
     "select": 3
@@ -170,7 +170,6 @@
     "controls": 1
   },
   "features/admin/problems/general/ProblemOrganizationsField.vue": {
-    "button": 1,
     "controls": 1,
     "select": 1
   },
@@ -293,7 +292,6 @@
   },
   "features/admin/problems/statements/ProblemStatementsTab.vue": {
     "AdminField": 1,
-    "button": 1,
     "controls": 3,
     "input": 1
   },

@@ -124,7 +124,7 @@ const remove = (chipId: string) => (chips.value = chips.value.filter((chip) => c
         <button
           v-if="!lockedBy"
           type="button"
-          class="inline-flex size-11 items-center justify-center rounded-full hover:bg-accent"
+          class="inline-flex size-6 items-center justify-center rounded-full hover:bg-accent touch:size-11"
           :aria-label="$t('admin.ui.removeChip', { name: nameOf(chip) })"
           @click="remove(chip.id)"
         >

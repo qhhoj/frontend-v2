@@ -17,12 +17,6 @@
   "features/organizations/problems/OrgBulkTagDialog.vue": {
     "radio": 3
   },
-  "features/organizations/problems/OrgProblemActions.vue": {
-    "button": 2
-  },
-  "features/organizations/problems/OrgProblemFilters.vue": {
-    "button": 3
-  },
   "features/organizations/problems/OrgProblemTable.vue": {
     "table": 1
   },
@@ -91,8 +85,7 @@
     "GlassCard": 1
   },
   "features/tickets/TicketStaffActions.vue": {
-    "GlassCard": 1,
-    "input": 1
+    "GlassCard": 1
   },
   "features/tickets/TicketTable.vue": {
     "fixed-size": 2,

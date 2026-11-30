@@ -36,8 +36,8 @@ export const BUTTON = {
 /** Text inputs, selects and textareas: shadcn's `Input` look (`INPUT_LOOK`, `components/ui/FormField.control.ts`) at the control height. Disabled: muted pair, no opacity. */
 export const INPUT = INPUT_LOOK;
 
-/** A checkbox styled as a pill: language and verdict pickers. */
-export const CHECK_CHIP = `inline-flex ${CONTROL_HEIGHT} items-center gap-2 rounded-pill border border-input px-3 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground`;
+/** A checkbox drawn as a toggle button: language and verdict pickers. */
+export const CHECK_CHIP = `inline-flex ${CONTROL_HEIGHT} items-center gap-2 rounded-control border border-input px-3 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:text-primary-soft-foreground`;
 
 /** A button that stays on (`aria-pressed`): the pressed one wears the accent-soft pair. */
 export const TOGGLE = `${buttonClass('secondary')} aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground`;

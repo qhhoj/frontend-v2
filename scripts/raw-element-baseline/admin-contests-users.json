@@ -149,7 +149,6 @@
     "select": 1
   },
   "features/admin/contests/general/TagChips.vue": {
-    "button": 1,
     "controls": 2,
     "input": 1
   },
@@ -289,9 +288,6 @@
     "AdminChip": 1,
     "button": 3,
     "controls": 6
-  },
-  "features/admin/users/UserAccessSection.vue": {
-    "button": 1
   },
   "features/admin/users/UserAccountPanel.vue": {
     "button": 1,
