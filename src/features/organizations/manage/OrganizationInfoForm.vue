@@ -44,7 +44,7 @@ const isSlugChanged = computed(() => form.slug !== props.slug);
 const isSaveBlocked = computed(() => !isDirty.value || isLogoUploading.value);
 const headingId = useId();
 /** The viewer's own open/closed choice; unsaved edits keep the fold open whatever it is. */
-const isOpenChosen = ref(false);
+const isOpenChosen = ref(true);
 const isOpen = computed(() => isDirty.value || isOpenChosen.value);
 /** The summary's click (Enter and Space click it too) toggles through Vue, so `open` never drifts from `isOpen`. */
 function toggleFold() {

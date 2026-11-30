@@ -6,7 +6,9 @@ import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
-import StateBit from '@/components/StateBit.vue';
+import InlineBit from '@/components/InlineBit.vue';
+import FilterBar from '@/components/ui/FilterBar.vue';
+import { staggerOnMount } from '@/lib/use-stagger';
 import StatePanel from '@/components/StatePanel.vue';
 import { pageFromQuery } from '@/lib/paging';
 import { formatNumber } from '@/lib/format';
@@ -49,7 +51,19 @@ const predicates: Record<Filter, (entry: (typeof ranked.value)[number]) => boole
   mine: ({ item }) => myIds.value.has(item.id),
   open: ({ item }) => item.isOpen,
 };
-const visible = computed(() => ranked.value.filter(predicates[filter.value]));
+const search = ref('');
+const visible = computed(() => {
+  const needle = search.value.trim().toLowerCase();
+  return ranked.value
+    .filter(predicates[filter.value])
+    .filter(
+      ({ item }) =>
+        !needle ||
+        item.name.toLowerCase().includes(needle) ||
+        item.shortName.toLowerCase().includes(needle),
+    );
+});
+const stagger = staggerOnMount();
 const count = (key: Filter) =>
   formatNumber(ranked.value.filter(predicates[key]).length, locale.locale);
 const filters = computed<SegmentOption<Filter>[]>(() =>
@@ -68,15 +82,8 @@ const isCreateOpen = ref(false);
 <template>
   <div class="page-column">
     <PageHeader :title="$t('orgs.title')" :lead="$t('orgs.lead')">
-      <template #start><StateBit variant="community" size="inline" /></template>
+      <template v-if="!isListEmpty" #start><InlineBit kind="staff" /></template>
       <template #actions>
-        <SegmentedControl
-          v-if="!isListEmpty"
-          v-model="filter"
-          :options="filters"
-          :label="$t('orgs.filtersLabel')"
-          size="sm"
-        />
         <AppButton
           v-if="canCreate"
           data-testid="create-organization"
@@ -90,6 +97,16 @@ const isCreateOpen = ref(false);
       </template>
     </PageHeader>
     <CreateOrganizationDialog v-if="canCreate" v-model:visible="isCreateOpen" />
+    <FilterBar v-if="!isListEmpty" v-model:search="search" :search-label="$t('orgs.searchLabel')">
+      <template #view>
+        <SegmentedControl
+          v-model="filter"
+          :options="filters"
+          :label="$t('orgs.filtersLabel')"
+          size="sm"
+        />
+      </template>
+    </FilterBar>
 
     <QueryState :loading="list.isPending.value" :error="list.error.value" @retry="list.refetch()">
       <template #skeleton>
@@ -109,7 +126,7 @@ const isCreateOpen = ref(false);
         :title="$t('orgs.emptyFilterTitle')"
         :body="$t('orgs.emptyFilterBody')"
       />
-      <div v-else class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div v-else class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" :class="stagger && 't-stagger'">
         <OrganizationCard
           v-for="{ item, rank } in visible"
           :key="item.id"

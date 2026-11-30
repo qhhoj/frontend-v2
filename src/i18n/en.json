@@ -1880,6 +1880,14 @@
       "contests": "The organization's contests",
       "requests": "Join requests",
       "pending": "{count} waiting"
+    },
+    "searchLabel": "Search organizations",
+    "manageTabs": {
+      "label": "Management sections",
+      "requests": "Requests",
+      "members": "Members",
+      "info": "Information",
+      "history": "History"
     }
   },
   "orgMembership": {

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import type { MemberSort } from '@/api/types/organizations';
 import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import StatePanel from '@/components/StatePanel.vue';
-import Tabs from '@/components/ui/Tabs.vue';
-import type { TabItem } from '@/components/ui/Tabs.vue';
+import SegmentedControl from '@/components/ui/SegmentedControl.vue';
+import type { SegmentOption } from '@/components/ui/SegmentedControl.vue';
 import { formatNumber } from '@/lib/format';
 import { pageFromQuery } from '@/lib/paging';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -26,6 +26,7 @@ const SORT_OPTIONS: Array<Exclude<MemberSort, 'rating'>> = [
 const PAGE_SIZE = 100;
 
 const route = useRoute();
+const router = useRouter();
 const locale = useLocaleStore();
 const { slug } = useOrganization();
 const sort = computed<Exclude<MemberSort, 'rating'>>(() => {
@@ -34,17 +35,15 @@ const sort = computed<Exclude<MemberSort, 'rating'>>(() => {
 });
 const page = computed(() => pageFromQuery(route.query.page));
 const { t } = useI18n();
-const sortTabs = computed<TabItem[]>(() =>
-  SORT_OPTIONS.map((option) => ({
-    key: option,
-    label: t(`orgs.columns.${option}`),
-    to: {
-      name: 'organization-members',
-      params: { slug: slug.value },
-      query: option === SORT_OPTIONS[0] ? {} : { sort: option },
-    },
-  })),
+const sortOptions = computed<SegmentOption<string>[]>(() =>
+  SORT_OPTIONS.map((option) => ({ value: option, label: t(`orgs.columns.${option}`) })),
 );
+/** The sort lives in `?sort=` (the default sort leaves it out); another sort starts from page 1. */
+const sortModel = computed({
+  get: () => sort.value,
+  set: (value: string) =>
+    void router.replace({ query: value === SORT_OPTIONS[0] ? {} : { sort: value } }),
+});
 const { data, error, isPending, refetch } = useMembersQuery(slug, () => ({
   sort: sort.value,
   page: page.value,
@@ -69,12 +68,17 @@ const footer = computed(() => {
 
 <template>
   <div class="flex flex-col gap-4">
-    <Tabs
-      :model-value="sort"
-      :items="sortTabs"
-      :label="$t('orgMembership.sortLabel')"
-      overflow="scroll"
-    />
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <SegmentedControl
+        v-model="sortModel"
+        :options="sortOptions"
+        :label="$t('orgMembership.sortLabel')"
+        size="sm"
+      />
+      <p v-if="data" class="text-sm text-muted-foreground">
+        {{ $t('orgMembership.membersFooter', footer) }}
+      </p>
+    </div>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton><SkeletonBlock class="h-64 w-full" /></template>
       <StatePanel
@@ -84,9 +88,6 @@ const footer = computed(() => {
       />
       <template v-else>
         <MemberTable :members="members" :columns="columns" />
-        <p class="text-sm text-muted-foreground">
-          {{ $t('orgMembership.membersFooter', footer) }}
-        </p>
       </template>
       <NumberedPager
         v-if="data"
