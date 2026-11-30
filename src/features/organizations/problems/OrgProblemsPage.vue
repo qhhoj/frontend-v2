@@ -4,7 +4,7 @@ import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { OrganizationProblem } from '@/api/types/organization-problems';
 import EmptyState from '@/components/EmptyState.vue';
-import GlassCard from '@/components/GlassCard.vue';
+import Card from '@/components/ui/Card.vue';
 import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
@@ -106,14 +106,14 @@ function saveTags(tagIds: string[]) {
     :body="$t('orgProblems.forbiddenBody')"
   />
   <section v-else-if="organization" data-testid="org-problems-tab" class="flex flex-col gap-5">
-    <SettingsNotice v-if="!isAdmin" tone="info" :bit="ORG_BITS.memberReadOnly">
+    <SettingsNotice v-if="!isAdmin" tone="info">
       <Chip tone="info" class="mr-2" data-testid="read-only-badge">{{
         $t('orgProblems.readOnlyBadge')
       }}</Chip>
       {{ $t('orgProblems.memberReadOnly') }}
     </SettingsNotice>
     <div class="flex flex-col gap-6">
-      <GlassCard
+      <Card
         ref="listCard"
         as="div"
         tabindex="-1"
@@ -207,7 +207,7 @@ function saveTags(tagIds: string[]) {
         <p v-if="actions.failureText.value" role="alert" class="text-sm text-destructive">
           {{ actions.failureText.value }}
         </p>
-      </GlassCard>
+      </Card>
     </div>
     <Drawer
       v-if="isAdmin"

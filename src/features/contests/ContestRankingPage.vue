@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PageHeader from '@/components/ui/PageHeader.vue';
 import { LocateFixed } from 'lucide-vue-next';
 import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -20,7 +19,7 @@ import type { RankingContext } from '@/lib/ranking-cells';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
-import ContestTabs from './ContestTabs.vue';
+import ContestCompactHeader from './ContestCompactHeader.vue';
 import { ownSubmissionsOnly } from './own-submissions';
 import { podiumRows } from './podium-rows';
 import RankingSkeleton from './RankingSkeleton.vue';
@@ -103,12 +102,6 @@ const hiddenBodyKey = computed(() => {
 });
 
 const search = ref('');
-const listTo = { name: 'contests' };
-const crumbs = computed(() => [
-  { label: t('contests.title'), to: listTo },
-  { label: contest.value?.name ?? '' },
-]);
-const back = computed(() => ({ to: listTo, label: t('contests.title') }));
 const locale = useLocaleStore();
 /** How this contest prints cells and scores; the podium and the table share it. */
 const rankingContext = computed<RankingContext>(() => ({
@@ -209,7 +202,7 @@ async function goToMyRow() {
         </div>
       </template>
       <template v-if="contest">
-        <PageHeader :title="contest.name" :crumbs="crumbs" :back="back">
+        <ContestCompactHeader :contest="contest">
           <template #meta>{{ summary }}</template>
           <template v-if="myRow && !isComparing" #actions>
             <AppButton tone="primary" data-testid="my-row" @click="goToMyRow">
@@ -221,10 +214,7 @@ async function goToMyRow() {
               }}
             </AppButton>
           </template>
-          <template #tabs>
-            <ContestTabs :contest-key="key" :phase="contest.phase" in-header />
-          </template>
-        </PageHeader>
+        </ContestCompactHeader>
         <!-- One status line: the clock and what the board hides or freezes. Without any of them the line takes no room. -->
         <div
           data-testid="ranking-status"

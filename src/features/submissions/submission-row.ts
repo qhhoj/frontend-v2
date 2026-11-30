@@ -9,24 +9,17 @@ import {
 } from '@/lib/format';
 import type { Locale } from '@/i18n';
 import { ringFraction } from '@/lib/grading';
-import {
-  VERDICT_EDGE_CLASSES,
-  VERDICT_EDGE_FORCED_CLASSES,
-  submissionVerdictOf,
-} from '@/lib/verdicts';
 
 const PERCENT = 100;
 const POINT_FRACTION_DIGITS = 2;
 
 export const isFinished = (row: SubmissionListItem) => FINISHED_STATUSES.includes(row.status);
 
-/** The row's state tint: its verdict's colour (the verdict chip names it), amber while it is still queued or judging. No side bar. */
-export const verdictEdgeOf = (row: SubmissionListItem, forced = false): string =>
-  isFinished(row)
-    ? (forced ? VERDICT_EDGE_FORCED_CLASSES : VERDICT_EDGE_CLASSES)[submissionVerdictOf(row).tone]
-    : forced
-      ? 'bg-warning-bg/40!'
-      : 'bg-warning-bg/40';
+/** The row's state tint: amber while it is still queued or judging, none once finished (the verdict chip names the verdict). */
+export const pendingTintOf = (row: SubmissionListItem, forced = false): string => {
+  if (isFinished(row)) return '';
+  return forced ? 'bg-warning-bg/40!' : 'bg-warning-bg/40';
+};
 
 /** "738.46 / 1000" ("738.46/1000" when `tight`), or just the score where the problem's max points are unknown (an older backend). Empty when the row has no score. */
 export function scoreText(row: SubmissionListItem, locale: Locale, tight = false): string {
