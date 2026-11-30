@@ -43,7 +43,7 @@ async function create() {
     @confirm="create"
   >
     <div class="flex flex-col gap-4">
-      <p class="text-muted">{{ $t('orgAdmin.create.lead') }}</p>
+      <p class="text-muted-foreground">{{ $t('orgAdmin.create.lead') }}</p>
       <FormField
         input-id="org-create-name"
         :label="$t('orgAdmin.create.name')"
@@ -70,7 +70,9 @@ async function create() {
       <FormField input-id="org-create-about" :label="$t('orgAdmin.create.about')">
         <TextArea v-model="form.about" rows="3" />
       </FormField>
-      <p class="text-caption leading-4 text-muted">{{ $t('orgAdmin.create.unlistedNote') }}</p>
+      <p class="text-caption leading-4 text-muted-foreground">
+        {{ $t('orgAdmin.create.unlistedNote') }}
+      </p>
     </div>
     <template #error>
       <Notice v-if="mutation.failure.value" tone="danger">

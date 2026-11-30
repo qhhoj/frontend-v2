@@ -174,7 +174,7 @@ const isHistoryOpen = ref(false);
   >
     <template #header-end>
       <span class="inline-flex items-center gap-2">
-        <Link2 aria-hidden="true" class="size-4 text-muted" />
+        <Link2 aria-hidden="true" class="size-4 text-muted-foreground" />
         <Chip :tone="CHIP_TONES[banner]">{{ $t(`admin.polygonLink.panel.status.${banner}`) }}</Chip>
       </span>
     </template>
@@ -196,11 +196,11 @@ const isHistoryOpen = ref(false);
     />
 
     <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 text-sm">
-      <dt class="text-muted">{{ $t('admin.polygonLink.panel.facts.polygon') }}</dt>
+      <dt class="text-muted-foreground">{{ $t('admin.polygonLink.panel.facts.polygon') }}</dt>
       <dd class="font-mono break-words">
         {{ state.link.name }} · {{ state.link.problemId }} · {{ state.link.owner }}
       </dd>
-      <dt class="text-muted">{{ $t('admin.polygonLink.panel.facts.options') }}</dt>
+      <dt class="text-muted-foreground">{{ $t('admin.polygonLink.panel.facts.options') }}</dt>
       <dd class="flex flex-wrap items-baseline gap-x-2" data-testid="polygon-link-options">
         <span class="min-w-0 break-words">{{ linkOptionsLineOf(state.link.options) }}</span>
         <AppButton
@@ -213,7 +213,7 @@ const isHistoryOpen = ref(false);
           {{ $t('common.edit') }}
         </AppButton>
       </dd>
-      <dt class="text-muted">{{ $t('admin.polygonLink.panel.facts.autoSync') }}</dt>
+      <dt class="text-muted-foreground">{{ $t('admin.polygonLink.panel.facts.autoSync') }}</dt>
       <dd class="flex flex-wrap items-baseline gap-x-2" data-testid="polygon-link-auto-sync">
         <span>{{ $t(`admin.polygonLink.panel.${state.link.autoSync ? 'on' : 'off'}`) }}</span>
         <AppButton
@@ -232,11 +232,11 @@ const isHistoryOpen = ref(false);
       kind="refused"
       :text="failureTextOf(autoSync.failure.value)"
     />
-    <p v-if="!canSync" class="text-meta text-muted" data-testid="polygon-link-read-only">
+    <p v-if="!canSync" class="text-meta text-muted-foreground" data-testid="polygon-link-read-only">
       {{ $t('admin.polygonLink.panel.readOnly', { needs: needsPermissionText(SYNC_POLYGON) }) }}
     </p>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
       <AppButton
         tone="ghost"
         size="sm"
@@ -247,7 +247,7 @@ const isHistoryOpen = ref(false);
         <template #icon>
           <ChevronRight
             aria-hidden="true"
-            class="size-4 text-muted transition-transform"
+            class="size-4 text-muted-foreground transition-transform"
             :class="isHistoryOpen && 'rotate-90'"
             :stroke-width="1.75"
           />
@@ -295,11 +295,11 @@ const isHistoryOpen = ref(false);
             )
           }}
         </p>
-        <p class="text-muted">{{ $t('admin.polygonLink.panel.syncConfirm.kept') }}</p>
+        <p class="text-muted-foreground">{{ $t('admin.polygonLink.panel.syncConfirm.kept') }}</p>
         <ImportCheckbox
           v-model="isOverwrite"
           tone="danger"
-          class="mt-1 border-t border-line pt-3"
+          class="mt-1 border-t border-border pt-3"
           :label="$t('admin.polygonLink.panel.syncConfirm.overwriteLocal.label')"
           :description="$t('admin.polygonLink.panel.syncConfirm.overwriteLocal.consequence')"
         />

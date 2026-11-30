@@ -70,8 +70,8 @@ const centerText = computed(() => {
   >
     <span
       aria-hidden="true"
-      class="flex items-center justify-center rounded-full bg-surface-solid font-mono font-semibold tabular-nums"
-      :class="[sizeClasses.hole, { 'text-muted': isEmpty }]"
+      class="flex items-center justify-center rounded-full bg-card font-mono font-semibold tabular-nums"
+      :class="[sizeClasses.hole, { 'text-muted-foreground': isEmpty }]"
       >{{ centerText }}</span
     >
   </div>

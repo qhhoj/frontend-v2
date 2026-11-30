@@ -40,7 +40,7 @@ const publishLabel = computed(() => {
       <Notice v-else-if="isNothingToSave" tone="info" role="status">
         {{ $t('postEditor.nothingToSave') }}
       </Notice>
-      <span v-else :class="isDirty ? 'font-semibold' : 'text-muted'">
+      <span v-else :class="isDirty ? 'font-semibold' : 'text-muted-foreground'">
         {{ $t(isDirty ? 'postEditor.bar.unsaved' : 'postEditor.bar.clean') }}
       </span>
     </template>

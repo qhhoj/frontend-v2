@@ -14,7 +14,7 @@ const meanLoadText = computed(() =>
   props.stats.meanLoad === null ? null : formatNumber(props.stats.meanLoad, locale.locale, 2),
 );
 const toggle = (next: JudgeStatus) => (status.value = status.value === next ? null : next);
-const TILE = `${CARD} flex flex-col items-start px-4 py-3 text-left hover:bg-surface-hover aria-pressed:border-accent aria-pressed:bg-accent-soft`;
+const TILE = `${CARD} flex flex-col items-start px-4 py-3 text-left hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary-soft`;
 const STATIC_TILE = `${CARD} px-4 py-3`;
 </script>
 
@@ -26,19 +26,19 @@ const STATIC_TILE = `${CARD} px-4 py-3`;
       :aria-pressed="status === 'online'"
       @click="toggle('online')"
     >
-      <span class="font-display text-display leading-8 font-semibold"
+      <span class="text-display leading-8 font-semibold"
         >{{ stats.online }} / {{ stats.total }}</span
       >
-      <span class="flex items-center gap-1.5 text-sm text-muted">
+      <span class="flex items-center gap-1.5 text-sm text-muted-foreground">
         <AdminBit v-if="stats.online > 0" placement="queued" />
         {{ $t('admin.judges.stats.online') }}
       </span>
     </button>
     <div :class="STATIC_TILE">
-      <p class="font-display text-display leading-8 font-semibold">
+      <p class="text-display leading-8 font-semibold">
         {{ meanLoadText ?? $t('admin.judges.stats.noLoad') }}
       </p>
-      <p class="text-sm text-muted">{{ $t('admin.judges.stats.load') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.judges.stats.load') }}</p>
     </div>
     <button
       v-for="key in ['blocked', 'disabled'] as const"
@@ -48,8 +48,8 @@ const STATIC_TILE = `${CARD} px-4 py-3`;
       :aria-pressed="status === key"
       @click="toggle(key)"
     >
-      <span class="font-display text-display leading-8 font-semibold">{{ stats[key] }}</span>
-      <span class="text-sm text-muted">{{ $t(`admin.judges.stats.${key}`) }}</span>
+      <span class="text-display leading-8 font-semibold">{{ stats[key] }}</span>
+      <span class="text-sm text-muted-foreground">{{ $t(`admin.judges.stats.${key}`) }}</span>
     </button>
   </section>
 </template>

@@ -100,7 +100,7 @@ async function save() {
               maxlength="20"
               autocomplete="off"
               spellcheck="false"
-              :class="[INPUT, 'font-mono', !isCreate && 'bg-surface-strong text-muted']"
+              :class="[INPUT, 'font-mono', !isCreate && 'bg-muted text-muted-foreground']"
               :aria-describedby="describedBy"
               :aria-invalid="invalid ? 'true' : undefined"
             />

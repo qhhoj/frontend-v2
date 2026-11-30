@@ -63,7 +63,7 @@ export function pendingPositions(
 const isSkipped = (testCase: SubmissionCase) => testCase.status === SKIPPED_STATUS;
 /** The tone of a test's square or tile: dashed when skipped, outlined when partial (the caller fills it), else solid by verdict. */
 export function caseTileClass(testCase: SubmissionCase): string {
-  if (isSkipped(testCase)) return 'border border-dashed border-line-strong';
+  if (isSkipped(testCase)) return 'border border-dashed border-border-strong';
   const { code, tone } = caseVerdictOf(testCase);
   return code === PARTIAL_CODE ? 'border border-verdict-partial' : BLOCK_TONE_CLASSES[tone];
 }

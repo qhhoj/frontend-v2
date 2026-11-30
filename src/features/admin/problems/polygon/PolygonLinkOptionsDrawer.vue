@@ -103,8 +103,10 @@ const submit = () => repeatedLanguages(languages.value).length === 0 && save.run
       :import-tutorial="flags.importTutorial"
       @update:model-value="choose"
     />
-    <p v-else class="text-sm text-muted">{{ $t('admin.polygonLink.panel.drawer.noLanguages') }}</p>
-    <div class="flex flex-col gap-4 border-t border-line pt-4">
+    <p v-else class="text-sm text-muted-foreground">
+      {{ $t('admin.polygonLink.panel.drawer.noLanguages') }}
+    </p>
+    <div class="flex flex-col gap-4 border-t border-border pt-4">
       <ImportCheckbox
         v-model="flags.ignoreZeroPointBatches"
         :label="$t('admin.polygon.form.ignoreBatches')"
@@ -126,7 +128,7 @@ const submit = () => repeatedLanguages(languages.value).length === 0 && save.run
         :description="$t('admin.polygon.form.appendSolutionHint')"
       />
     </div>
-    <p class="text-meta text-muted">{{ $t('admin.polygonLink.panel.drawer.note') }}</p>
+    <p class="text-meta text-muted-foreground">{{ $t('admin.polygonLink.panel.drawer.note') }}</p>
     <AdminStatus v-if="pageRefusal" kind="refused" :text="pageRefusal" />
     <template #footer>
       <AppButton @click="visible = false">

@@ -41,23 +41,23 @@ function regenerate() {
 </script>
 
 <template>
-  <li class="flex flex-wrap items-center gap-3.5 border-t border-line py-3.5 first:border-t-0">
+  <li class="flex flex-wrap items-center gap-3.5 border-t border-border py-3.5 first:border-t-0">
     <span
       aria-hidden="true"
       class="flex size-10 shrink-0 items-center justify-center rounded-cell"
-      :class="enabled ? 'bg-verdict-ac-bg text-positive' : 'bg-accent-soft text-accent-text'"
+      :class="enabled ? 'bg-verdict-ac-bg text-positive' : 'bg-muted text-muted-foreground'"
     >
       <Smartphone class="size-5" />
     </span>
     <span class="flex min-w-0 flex-1 flex-col gap-0.5">
       <strong class="font-semibold">{{ $t('settings.totp.title') }}</strong>
-      <span class="text-meta text-muted">{{
+      <span class="text-meta text-muted-foreground">{{
         enabled ? $t('settings.totp.descriptionOn') : $t('settings.totp.descriptionOff')
       }}</span>
       <span
         v-if="remainingText"
         class="text-meta"
-        :class="lowOnCodes ? 'font-semibold text-negative' : 'text-muted'"
+        :class="lowOnCodes ? 'font-semibold text-destructive' : 'text-muted-foreground'"
         >{{ remainingText }}</span
       >
     </span>

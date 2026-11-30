@@ -109,7 +109,7 @@ const retry = () =>
         data-testid="user-access"
         @submit.prevent="canEdit && hasChanges && save.run(undefined)"
       >
-        <p v-if="!canEdit" class="text-sm text-muted" data-testid="access-read-only">
+        <p v-if="!canEdit" class="text-sm text-muted-foreground" data-testid="access-read-only">
           {{ $t('admin.users.access.readOnly') }}
         </p>
         <AdminSwitch
@@ -142,30 +142,38 @@ const retry = () =>
         />
         <fieldset class="flex flex-col gap-2">
           <legend class="mb-1 text-sm font-semibold">{{ $t('admin.users.access.roles') }}</legend>
-          <p v-if="roles.length === 0" class="text-sm text-muted">
+          <p v-if="roles.length === 0" class="text-sm text-muted-foreground">
             {{ $t('admin.users.access.noRoles') }}
           </p>
           <div class="flex flex-wrap gap-2">
             <template v-for="role in roles" :key="role.id">
               <Chip
                 v-if="canEdit"
+                size="md"
+                interactive
                 :pressed="form.groups.includes(role.id)"
                 data-testid="role-chip"
                 @click="toggleRole(role.id)"
-                >{{ role.name }}</Chip
               >
-              <Chip v-else-if="form.groups.includes(role.id)" strong data-testid="role-chip">{{
-                role.name
-              }}</Chip>
+                {{ role.name }}
+              </Chip>
+              <Chip
+                v-else-if="form.groups.includes(role.id)"
+                size="md"
+                tone="accent"
+                data-testid="role-chip"
+              >
+                {{ role.name }}
+              </Chip>
             </template>
-            <span v-if="!canEdit && form.groups.length === 0" class="text-sm text-muted">
+            <span v-if="!canEdit && form.groups.length === 0" class="text-sm text-muted-foreground">
               {{ $t('admin.users.access.noRolesHeld') }}
             </span>
           </div>
         </fieldset>
         <div class="flex flex-col gap-2">
           <h4 class="text-sm font-semibold">{{ $t('admin.users.access.permissions') }}</h4>
-          <p class="text-caption leading-4 text-muted">
+          <p class="text-caption leading-4 text-muted-foreground">
             {{ $t('admin.users.access.permissionsHint') }}
           </p>
           <PermissionChecklist

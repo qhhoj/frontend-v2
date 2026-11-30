@@ -2,7 +2,7 @@
 /** Decoration: the heading beside it says the same, so the badge is hidden from assistive technology. */
 defineProps<{ tone: 'accent' | 'positive' | 'warning' | 'negative' }>();
 const TONES = {
-  accent: 'bg-accent-soft text-accent-text',
+  accent: 'bg-primary-soft text-primary-text',
   positive: 'bg-verdict-ac-bg text-verdict-ac',
   warning: 'bg-verdict-tle-bg text-verdict-tle',
   negative: 'bg-verdict-wa-bg text-verdict-wa',

@@ -28,7 +28,7 @@ const when = (at: string) => formatDate(at, 'datetime', locale.locale);
 
 <template>
   <section :aria-label="$t('ticket.messages')" class="flex flex-col gap-4">
-    <p data-testid="thread-counts" class="text-meta text-muted">
+    <p data-testid="thread-counts" class="text-meta text-muted-foreground">
       {{
         $t('ticketTimeline.counts', {
           messages: formatNumber(ticket.messageCount, locale.locale),
@@ -44,7 +44,7 @@ const when = (at: string) => formatDate(at, 'datetime', locale.locale);
       <article
         v-if="row.kind === 'message'"
         data-testid="ticket-message"
-        class="flex gap-3 rounded-card border border-line bg-surface p-4"
+        class="flex gap-3 rounded-card border border-border bg-card p-4"
       >
         <UserAvatar :username="row.message.author.username" :size="32" />
         <div class="flex min-w-0 flex-1 flex-col gap-2">
@@ -53,7 +53,7 @@ const when = (at: string) => formatDate(at, 'datetime', locale.locale);
             <Chip v-if="isAssignee(row.message.author.username)" tone="accent">
               {{ $t('ticket.assigneeChip') }}
             </Chip>
-            <time :datetime="row.message.createdAt" class="text-meta text-muted">
+            <time :datetime="row.message.createdAt" class="text-meta text-muted-foreground">
               {{ when(row.message.createdAt) }}
             </time>
           </div>
@@ -64,12 +64,12 @@ const when = (at: string) => formatDate(at, 'datetime', locale.locale);
       <details
         v-else
         data-testid="ticket-event-group"
-        class="rounded-row border border-line bg-surface-strong"
+        class="rounded-row border border-border bg-muted"
       >
         <summary
-          class="flex min-h-11 cursor-pointer flex-wrap items-center gap-2 px-4 py-2 text-meta text-muted"
+          class="flex min-h-10 touch:min-h-11 cursor-pointer flex-wrap items-center gap-2 px-4 py-2 text-meta text-muted-foreground"
         >
-          <span class="font-semibold text-content">
+          <span class="font-semibold text-foreground">
             {{ $t('ticketTimeline.group', { count: row.events.length }) }}
           </span>
           <span>
@@ -86,12 +86,16 @@ const when = (at: string) => formatDate(at, 'datetime', locale.locale);
         </div>
       </details>
     </template>
-    <p v-if="endsClosed(rows)" data-testid="thread-closed-note" class="text-meta text-muted">
+    <p
+      v-if="endsClosed(rows)"
+      data-testid="thread-closed-note"
+      class="text-meta text-muted-foreground"
+    >
       {{ $t('ticketTimeline.noMessagesAfterClose') }}
     </p>
-    <p class="flex items-center gap-2 text-meta text-muted">
+    <p class="flex items-center gap-2 text-meta text-muted-foreground">
       <template v-if="isLive">
-        <span aria-hidden="true" class="inline-block size-2 rounded-full bg-accent"></span>
+        <span aria-hidden="true" class="inline-block size-2 rounded-full bg-primary"></span>
         <span>{{ $t('ticket.liveOn') }}</span>
       </template>
       <span v-else>{{ $t('ticket.liveOff') }}</span>

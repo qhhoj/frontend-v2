@@ -72,7 +72,7 @@ async function remove() {
         v-for="slug in providers"
         :key="slug"
         data-social-link
-        class="flex flex-wrap items-center gap-3 rounded-row border border-line bg-surface-strong px-3.5 py-2.5"
+        class="flex flex-wrap items-center gap-3 rounded-row border border-border bg-muted px-3.5 py-2.5"
       >
         <strong class="min-w-0 flex-1 font-semibold break-words">{{ providerName(slug) }}</strong>
         <AppButton

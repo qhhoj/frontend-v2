@@ -46,12 +46,12 @@ function goToPage(target: number) {
       :error="query.error.value"
       @retry="query.refetch()"
     >
-      <p v-if="items.length === 0" class="flex items-center gap-3 text-muted">
+      <p v-if="items.length === 0" class="flex items-center gap-3 text-muted-foreground">
         <AdminBit placement="empty" />{{ t('admin.pages.history.empty') }}
       </p>
-      <div v-else class="relative overflow-x-auto rounded-card border border-line bg-surface-solid">
+      <div v-else class="relative overflow-x-auto rounded-card border border-border bg-card">
         <table class="w-full min-w-[640px] text-sm">
-          <thead class="text-left text-caption leading-4 text-muted">
+          <thead class="text-left text-caption leading-4 text-muted-foreground">
             <tr>
               <th class="px-3 py-2 font-semibold">{{ t('admin.pages.history.columns.time') }}</th>
               <th class="px-3 py-2 font-semibold">{{ t('admin.pages.history.columns.action') }}</th>
@@ -74,7 +74,7 @@ function goToPage(target: number) {
         </table>
       </div>
       <footer class="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <span class="text-muted">{{ t('admin.pages.history.total', { total }) }}</span>
+        <span class="text-muted-foreground">{{ t('admin.pages.history.total', { total }) }}</span>
         <div class="flex gap-2">
           <button
             type="button"
@@ -94,7 +94,7 @@ function goToPage(target: number) {
           </button>
         </div>
       </footer>
-      <p v-if="!readonly" class="text-caption leading-4 text-muted">
+      <p v-if="!readonly" class="text-caption leading-4 text-muted-foreground">
         {{ t('admin.pages.history.note') }}
       </p>
     </QueryState>

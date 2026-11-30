@@ -8,7 +8,7 @@ import LanguageLabel from '@/components/language/LanguageLabel.vue';
 import DataTable from '@/components/ui/DataTable.vue';
 import type { DataTableColumn } from '@/components/ui/DataTableColumns';
 import StatePanel from '@/components/StatePanel.vue';
-import VerdictChip from '@/components/ui/VerdictChip.vue';
+import VerdictLabel from '@/components/VerdictLabel.vue';
 import { translate } from '@/i18n';
 import { usePpQuery } from '@/features/users/users.queries';
 import { formatFixed, formatNumber, scoreCut } from '@/lib/format';
@@ -87,7 +87,7 @@ const verdictFor = (submission: PpSubmission): Verdict =>
       <template #cell-rank="{ row }">{{ row.rank }}</template>
       <template #cell-problem="{ row }">
         <span class="block font-semibold">{{ row.problem.name }}</span>
-        <span class="block font-mono text-caption leading-4 text-muted">{{
+        <span class="block font-mono text-caption leading-4 text-muted-foreground">{{
           row.problem.code
         }}</span>
       </template>
@@ -104,12 +104,14 @@ const verdictFor = (submission: PpSubmission): Verdict =>
           class="flex flex-col items-start gap-0.5 hover:underline"
         >
           <span class="flex items-center gap-2">
-            <VerdictChip :verdict="verdictFor(row.submission)" />
+            <VerdictLabel :verdict="verdictFor(row.submission)" short />
             <span class="font-mono text-meta tabular-nums">
               {{ row.submission.casePoints }}/{{ row.submission.caseTotal }}
             </span>
           </span>
-          <span class="flex items-center gap-1 text-caption leading-4 whitespace-nowrap text-muted">
+          <span
+            class="flex items-center gap-1 text-caption leading-4 whitespace-nowrap text-muted-foreground"
+          >
             <LanguageLabel
               :language="{ key: row.submission.languageKey, name: row.submission.language }"
             />
@@ -119,7 +121,7 @@ const verdictFor = (submission: PpSubmission): Verdict =>
         </RouterLink>
       </template>
     </DataTable>
-    <p v-if="entries.length" class="text-center text-sm text-muted">
+    <p v-if="entries.length" class="text-center text-sm text-muted-foreground">
       {{ $t('profileTabs.ppFooter', { first: ranks.first, last: ranks.last }) }}
     </p>
   </div>

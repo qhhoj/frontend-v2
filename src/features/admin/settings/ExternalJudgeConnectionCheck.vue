@@ -33,7 +33,7 @@ function run() {
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 border-t border-line pt-4">
+  <div class="flex flex-col gap-4 border-t border-border pt-4">
     <AdminStatus
       v-if="isPlainHttp"
       kind="refused"
@@ -49,7 +49,9 @@ function run() {
       >
         <Activity aria-hidden="true" class="size-4" />{{ $t('admin.externalJudge.check.button') }}
       </button>
-      <p class="min-w-0 flex-1 text-sm text-muted">{{ $t('admin.externalJudge.check.hint') }}</p>
+      <p class="min-w-0 flex-1 text-sm text-muted-foreground">
+        {{ $t('admin.externalJudge.check.hint') }}
+      </p>
     </div>
     <AdminStatus
       v-if="result"

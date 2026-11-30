@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AdminUserLabel from '../ui/AdminUserLabel.vue';
 import { shortId } from '../ui/short-id';
-import VerdictChip from '@/components/ui/VerdictChip.vue';
+import VerdictBadge from '@/components/VerdictBadge.vue';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -39,28 +39,28 @@ const factsText = computed(() => {
   return parts.join(' · ');
 });
 /** Fragments alternate between two background tokens, so neighbours read apart without colour alone. */
-const fragmentClass = (index: number) => (index % 2 === 0 ? 'bg-accent-soft' : 'bg-surface-strong');
+const fragmentClass = (index: number) => (index % 2 === 0 ? 'bg-primary-soft' : 'bg-muted');
 /** A matched line takes its fragment's background and a left rule; an unmatched line has no class. */
 const lineClass = (line: number): string => {
   const fragment = props.fragmentOf.get(line);
-  return fragment === undefined ? '' : `${fragmentClass(fragment)} border-l-4 border-accent`;
+  return fragment === undefined ? '' : `${fragmentClass(fragment)} border-l-4 border-primary`;
 };
 </script>
 
 <template>
-  <section class="flex min-w-0 flex-col gap-3 rounded-card border border-line p-3">
+  <section class="flex min-w-0 flex-col gap-3 rounded-card border border-border p-3">
     <header class="flex flex-wrap items-center gap-2">
       <AdminUserLabel :username="source.username" :size="28" />
-      <VerdictChip v-if="verdict" :verdict="verdict" />
-      <span class="text-sm text-muted">{{ factsText }}</span>
+      <VerdictBadge v-if="verdict" :verdict="verdict" size="sm" />
+      <span class="text-sm text-muted-foreground">{{ factsText }}</span>
       <RouterLink
         :to="`/submissions/${source.submissionId}`"
-        class="font-mono text-caption leading-4 underline min-h-11 inline-flex items-center"
+        class="font-mono text-caption leading-4 underline min-h-(--qh-control) inline-flex items-center"
       >
         {{ shortId(source.submissionId) }}
       </RouterLink>
     </header>
-    <p v-if="isDeleted" class="text-sm text-muted">
+    <p v-if="isDeleted" class="text-sm text-muted-foreground">
       {{ $t('admin.similarity.pair.pane.deleted') }}
     </p>
     <div
@@ -81,9 +81,11 @@ const lineClass = (line: number): string => {
           class="flex gap-3 whitespace-pre"
           :class="lineClass(index + 1)"
         >
-          <span aria-hidden="true" class="w-10 shrink-0 text-right text-muted select-none">{{
-            index + 1
-          }}</span>
+          <span
+            aria-hidden="true"
+            class="w-10 shrink-0 text-right text-muted-foreground select-none"
+            >{{ index + 1 }}</span
+          >
           <span>{{ text }}</span>
         </li>
       </ol>

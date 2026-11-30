@@ -1,22 +1,30 @@
 <!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
 <script setup lang="ts">
-import { X } from 'lucide-vue-next';
-import { computed, useAttrs, useId, useTemplateRef } from 'vue';
-import IconButton from './IconButton.vue';
-import { useModalDialog } from './modal-dialog';
+import { cn } from 'cn';
+import { computed, useAttrs } from 'vue';
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn/dialog';
+import { dialogWidthClass, focusFirstControl } from './dialog-support';
+import type { ModalSize } from './dialog-support';
 
-export type ModalSize = 'sm' | 'md' | 'lg';
+export type { ModalSize };
 
 /**
- * The one dialog: a native modal `<dialog>` (`modal-dialog.ts`: top layer, the page inert behind it, Escape closes, the page
- * does not scroll). Focus returns to the opener when it closes. On open, focus goes to the first meaningful control (an
- * `[autofocus]` element, else the first field in the body, else the first enabled footer button), never to the close button,
- * and a mouse- or touch-opened dialog shows no focus ring there (`:focus-visible` decides).
- * `size` picks a width (sm 480, md 640, lg 760 px, never wider than the viewport minus 2 rem); `lg` fills
- * the screen below 640 px, sm and md stay a centred card; without it the dialog is 448 px at every width.
- * `closable` false hides the close button and ignores Escape (a busy step). `dismissable`: a click outside closes it too.
- * Slots: default (body), `header` (in place of `title`; name the dialog with `aria-labelledby`), `footer`.
- * Other attributes (`style`, `aria-describedby`, `data-testid`) go to the `<dialog>`.
+ * The one dialog: shadcn-vue's Dialog (Reka UI), modal, with a labelled close button and Escape to close, opening with the
+ * transitions.dev modal recipe (theme/transitions/modal.css). Focus is trapped while it is open. On open, focus goes to the
+ * first meaningful control (the first field in the body, else the first enabled footer button), never to the close button; the
+ * close button and Escape give focus back to the element that opened it, unless the caller already moved it elsewhere.
+ * `size` picks a width (sm 480, md 640, lg 760 px, never wider than the viewport minus 2 rem); `lg` fills the screen below
+ * 640 px, sm and md stay a centred card; without it the dialog is 448 px at every width. A tall body scrolls under a fixed header
+ * and footer. `closable` false hides the close button and ignores Escape and outside clicks (a busy step). An outside click
+ * does not close the dialog unless `dismissable` (a quick-search palette).
+ * Slots: default (body), `header` (in place of `title`), `footer`. Other attributes (`class`, `data-testid`, `aria-describedby`)
+ * go to the dialog panel.
  */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
@@ -30,83 +38,39 @@ const props = withDefaults(
 );
 const visible = defineModel<boolean>('visible', { required: true });
 const attrs = useAttrs();
-const titleId = useId();
-
-const WIDTHS: Record<ModalSize, string> = {
-  sm: 'sm:w-(--width-dialog-sm)',
-  md: 'sm:w-(--width-dialog-md)',
-  lg: 'sm:w-(--width-dialog-lg)',
-};
-/** Only the widest size is full screen on a phone; sm and md stay a centred card with 1 rem margins. */
-const FULL_ON_PHONE =
-  'max-sm:h-dvh max-sm:max-h-dvh max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:border-0';
-const sizeClass = computed(
-  () => props.size && [WIDTHS[props.size], props.size === 'lg' && FULL_ON_PHONE],
-);
-const labelledBy = computed(
-  () => (attrs['aria-labelledby'] as string | undefined) ?? (props.title ? titleId : undefined),
-);
-
-const body = useTemplateRef<HTMLElement>('body');
-const footer = useTemplateRef<HTMLElement>('footer');
-const FIRST_FIELD = 'input:not([type=hidden]):not(:disabled), select, textarea';
-const FIRST_FOOTER_BUTTON = 'button:not(:disabled):not([aria-disabled=true])';
-/** `[autofocus]` first, then a field, then the footer's first enabled button (Cancel on a confirm), then the close button. */
-const initialFocus = (dialog: HTMLDialogElement) =>
-  body.value?.querySelector<HTMLElement>('[autofocus]') ??
-  body.value?.querySelector<HTMLElement>(FIRST_FIELD) ??
-  footer.value?.querySelector<HTMLElement>(FIRST_FOOTER_BUTTON) ??
-  dialog.querySelector<HTMLElement>('[data-modal-close]');
-
-const handlers = useModalDialog(useTemplateRef<HTMLDialogElement>('dialog'), visible, {
-  isClosable: () => props.closable,
-  isDismissable: () => props.dismissable,
-  initialFocus,
+const passed = computed(() => {
+  const rest = { ...attrs };
+  delete rest.class;
+  return { 'aria-describedby': undefined, ...rest };
 });
+const panelClass = computed(() =>
+  cn(
+    'flex max-h-[calc(100dvh-2rem)] flex-col',
+    dialogWidthClass(props.size),
+    attrs.class as string,
+  ),
+);
+const canDismiss = computed(() => props.closable && props.dismissable);
 </script>
 
 <template>
-  <!-- Created on open, so the dialog comes last in <body>: the newest overlay is last in DOM order too. -->
-  <Teleport v-if="visible" to="body">
-    <dialog
-      ref="dialog"
-      v-bind="attrs"
-      role="dialog"
-      aria-modal="true"
-      :aria-labelledby="labelledBy"
-      class="m-auto max-h-[calc(100dvh-2rem)] w-(--width-dialog) max-w-[calc(100vw-2rem)] flex-col rounded-card overlay-surface p-0 text-content outline-none transition-[opacity,scale] duration-(--qh-duration) ease-standard backdrop:bg-ground/70 backdrop:transition-opacity backdrop:duration-(--qh-duration-fast) open:flex starting:open:scale-96 starting:open:opacity-0 starting:open:backdrop:opacity-0"
-      :class="sizeClass"
-      @cancel="handlers.onCancel"
-      @close="handlers.onClose"
-      @pointerdown="handlers.onPointerdown"
-      @click="handlers.onClick"
+  <Dialog v-model:open="visible">
+    <DialogContent
+      v-bind="passed"
+      :class="panelClass"
+      :show-close-button="closable"
+      :close-label="$t('common.close')"
+      @escape-key-down="!closable && $event.preventDefault()"
+      @interact-outside="!canDismiss && $event.preventDefault()"
+      @open-auto-focus="focusFirstControl"
     >
-      <header
-        class="flex shrink-0 items-start justify-between gap-3 px-(--qh-pad-dialog) pt-(--qh-pad-dialog)"
-      >
-        <slot name="header">
-          <h2 :id="titleId" class="m-0 font-display text-section font-semibold">
-            {{ title }}
-          </h2>
-        </slot>
-        <IconButton
-          v-if="closable"
-          data-modal-close
-          :label="$t('common.close')"
-          @click="visible = false"
-        >
-          <X aria-hidden="true" />
-        </IconButton>
-      </header>
-      <!-- A dialog taller than the screen scrolls here, so the header (close button) and footer stay on screen. -->
-      <div ref="body" class="min-h-0 overflow-y-auto px-(--qh-pad-dialog) py-4"><slot /></div>
-      <footer
-        v-if="$slots.footer"
-        ref="footer"
-        class="flex shrink-0 justify-end gap-2 px-(--qh-pad-dialog) pb-(--qh-pad-dialog)"
-      >
-        <slot name="footer" />
-      </footer>
-    </dialog>
-  </Teleport>
+      <DialogHeader v-if="title || $slots.header" :class="closable && 'pr-8'">
+        <DialogTitle class="text-base leading-6 font-semibold">
+          <slot name="header">{{ title }}</slot>
+        </DialogTitle>
+      </DialogHeader>
+      <div data-dialog-body class="-m-1 min-h-0 flex-1 overflow-y-auto p-1"><slot /></div>
+      <DialogFooter v-if="$slots.footer" data-dialog-footer><slot name="footer" /></DialogFooter>
+    </DialogContent>
+  </Dialog>
 </template>

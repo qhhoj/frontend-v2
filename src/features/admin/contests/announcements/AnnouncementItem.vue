@@ -31,18 +31,19 @@ const isEditing = ref(false);
 const listKey = (): AdminQueryKey => ['admin', 'contest-announcements', props.contestKey];
 const when = computed(() =>
   props.isJustPosted
-    ? translate('admin.announcements.justPosted')
+    ? translate('admin.contests.announcements.justPosted')
     : formatDate(props.announcement.createdAt, 'datetime', locale.locale),
 );
 
 const resend = useAdminMutation({
   mutate: () => resendAnnouncement(props.contestKey, props.announcement.id),
-  successText: () => translate('admin.announcements.resent'),
+  successText: () => translate('admin.contests.announcements.resent'),
 });
 const remove = useAdminMutation({
   mutate: () => deleteAnnouncement(props.contestKey, props.announcement.id),
   invalidates: () => [listKey(), ['contests', 'announcements']],
-  successText: () => translate('admin.announcements.deleted', { title: props.announcement.title }),
+  successText: () =>
+    translate('admin.contestOps.announcements.deleted', { title: props.announcement.title }),
   onDone: () => {
     isConfirmOpen.value = false;
   },
@@ -53,7 +54,7 @@ const menuItems = computed<RowMenuItem[]>(() => [
   ...(props.isPushedLive
     ? [
         {
-          label: translate('admin.announcements.resend'),
+          label: translate('admin.contests.announcements.resend'),
           icon: Send,
           run: () => void resend.run(undefined),
         },
@@ -76,9 +77,11 @@ const menuItems = computed<RowMenuItem[]>(() => [
     <header class="flex items-start justify-between gap-3">
       <div class="flex min-w-0 flex-col gap-0.5">
         <h3 class="m-0 text-base font-semibold break-words">{{ announcement.title }}</h3>
-        <time class="text-caption leading-4 text-muted" :datetime="announcement.createdAt">{{
-          when
-        }}</time>
+        <time
+          class="text-caption leading-4 text-muted-foreground"
+          :datetime="announcement.createdAt"
+          >{{ when }}</time
+        >
       </div>
       <div v-if="!isEditing" class="flex shrink-0 items-center gap-1">
         <button type="button" :class="buttonClass('ghost', 'sm')" @click="isEditing = true">
@@ -87,7 +90,7 @@ const menuItems = computed<RowMenuItem[]>(() => [
         </button>
         <AdminRowMenu
           :items="menuItems"
-          :label="$t('admin.announcements.more', { title: announcement.title })"
+          :label="$t('admin.contestOps.announcements.more', { title: announcement.title })"
         />
       </div>
     </header>
@@ -105,15 +108,15 @@ const menuItems = computed<RowMenuItem[]>(() => [
     />
     <ConfirmDialog
       v-model:visible="isConfirmOpen"
-      :title="$t('admin.announcements.deleteTitle', { title: announcement.title })"
-      :body="$t('admin.announcements.deleteBody')"
+      :title="$t('admin.contests.announcements.deleteTitle', { title: announcement.title })"
+      :body="$t('admin.contests.announcements.deleteBody')"
       tone="danger"
       :return-focus-to="composeHeading"
       :busy="remove.isPending.value"
       @confirm="remove.run(undefined)"
     >
       <template #error>
-        <p v-if="remove.failure.value" role="alert" class="text-sm text-negative">
+        <p v-if="remove.failure.value" role="alert" class="text-sm text-destructive">
           {{ failureTextOf(remove.failure.value) }}
         </p>
       </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import type { TicketDetail } from '@/api/types/tickets';
-import Card from '@/components/ui/Card.vue';
+import GlassCard from '@/components/GlassCard.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { useTicketPatch } from './use-ticket-patch';
 
@@ -21,7 +21,7 @@ const save = () => patch({ notes: draft.value }, () => (isEdited.value = false))
 </script>
 
 <template>
-  <Card as="section" class="flex flex-col gap-3 p-5">
+  <GlassCard as="section" class="flex flex-col gap-3 p-5">
     <h2 class="text-sm font-semibold">
       {{ ticket.can.assign ? $t('ticket.notesInternal') : $t('ticket.notes') }}
     </h2>
@@ -32,7 +32,7 @@ const save = () => patch({ notes: draft.value }, () => (isEdited.value = false))
           v-model="draft"
           name="notes"
           rows="5"
-          class="rounded-cell border border-line-control bg-surface px-3.5 py-2.5 text-base text-content"
+          class="rounded-cell border border-input bg-card px-3.5 py-2.5 text-base text-foreground"
           @input="isEdited = true"
         />
       </label>
@@ -43,9 +43,9 @@ const save = () => patch({ notes: draft.value }, () => (isEdited.value = false))
       </div>
     </form>
     <p v-else class="whitespace-pre-wrap text-sm">{{ ticket.notes || $t('ticket.noNotes') }}</p>
-    <p class="text-meta text-muted">{{ $t('ticket.notesHint') }}</p>
-    <p v-if="failureKey" role="alert" class="text-meta text-negative">
+    <p class="text-meta text-muted-foreground">{{ $t('ticket.notesHint') }}</p>
+    <p v-if="failureKey" role="alert" class="text-meta text-destructive">
       {{ $t(failureKey) }}
     </p>
-  </Card>
+  </GlassCard>
 </template>

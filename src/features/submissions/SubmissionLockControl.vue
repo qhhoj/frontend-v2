@@ -47,7 +47,7 @@ const label = computed(() =>
         />
         {{ $t(label) }}
       </button>
-      <span class="text-sm text-muted">{{ $t('admin.staff.lockControl.hint') }}</span>
+      <span class="text-sm text-muted-foreground">{{ $t('admin.staff.lockControl.hint') }}</span>
     </div>
     <AdminStatus
       v-if="mutation.failure.value"

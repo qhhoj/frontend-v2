@@ -48,9 +48,9 @@ const numberOf = (value: number) => formatNumber(value, locale.locale);
           <div
             v-for="tile in tiles"
             :key="tile.key"
-            class="rounded-cell border border-line bg-surface-solid px-3 py-2"
+            class="rounded-cell border border-border bg-card px-3 py-2"
           >
-            <dt class="text-caption leading-4 text-muted">
+            <dt class="text-caption leading-4 text-muted-foreground">
               {{ $t(`admin.activity.live.${tile.key}`) }}
             </dt>
             <dd class="m-0 font-mono text-subtitle leading-7 font-semibold tabular-nums">
@@ -58,7 +58,7 @@ const numberOf = (value: number) => formatNumber(value, locale.locale);
             </dd>
           </div>
         </dl>
-        <ul v-if="users.length > 0" class="m-0 flex list-none flex-col divide-y divide-line p-0">
+        <ul v-if="users.length > 0" class="m-0 flex list-none flex-col divide-y divide-border p-0">
           <li
             v-for="entry in users"
             :key="entry.user.id"
@@ -71,13 +71,15 @@ const numberOf = (value: number) => formatNumber(value, locale.locale);
             />
             <time
               :datetime="entry.lastSeenAt"
-              class="font-mono text-caption leading-4 text-muted tabular-nums"
+              class="font-mono text-caption leading-4 text-muted-foreground tabular-nums"
             >
               {{ formatDate(entry.lastSeenAt, 'datetime', locale.locale) }}
             </time>
           </li>
         </ul>
-        <p v-else class="m-0 text-sm text-muted">{{ $t('admin.activity.live.empty') }}</p>
+        <p v-else class="m-0 text-sm text-muted-foreground">
+          {{ $t('admin.activity.live.empty') }}
+        </p>
         <div v-if="page > 1 || mayHaveNextPage" class="flex justify-end gap-2">
           <button
             v-if="page > 1"

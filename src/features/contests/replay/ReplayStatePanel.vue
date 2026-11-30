@@ -43,10 +43,10 @@ const hasRankingLink = computed(() => RANKING_LINK_STATES.includes(props.state))
       :label="$t(bit.labelKey)"
       :size="isCompact ? 'inline' : 'panel'"
     />
-    <h2 class="section-title text-content">
+    <h2 class="section-title text-foreground">
       {{ $t(`replay.states.${state}.title`) }}
     </h2>
-    <p class="max-w-md text-muted">{{ $t(`replay.states.${state}.body`) }}</p>
+    <p class="max-w-md text-muted-foreground">{{ $t(`replay.states.${state}.body`) }}</p>
     <AppButton v-if="hasRetry" @click="$emit('retry')">
       {{ $t('common.retry') }}
     </AppButton>

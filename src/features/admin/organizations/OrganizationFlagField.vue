@@ -15,13 +15,16 @@ const checked = defineModel<boolean>({ required: true });
       type="checkbox"
       :disabled="disabled"
       :aria-describedby="`${inputId}-hint`"
-      class="mt-0.5 size-4 shrink-0 accent-accent disabled:cursor-not-allowed"
+      class="mt-0.5 size-4 shrink-0 accent-primary disabled:cursor-not-allowed"
     />
     <span class="flex min-w-0 flex-col">
-      <label :for="inputId" class="text-sm font-semibold" :class="disabled && 'text-muted'">{{
-        label
-      }}</label>
-      <span :id="`${inputId}-hint`" class="text-sm text-muted">{{ hint }}</span>
+      <label
+        :for="inputId"
+        class="text-sm font-semibold"
+        :class="disabled && 'text-muted-foreground'"
+        >{{ label }}</label
+      >
+      <span :id="`${inputId}-hint`" class="text-sm text-muted-foreground">{{ hint }}</span>
     </span>
   </div>
 </template>

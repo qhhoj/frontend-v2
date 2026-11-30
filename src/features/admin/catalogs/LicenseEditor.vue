@@ -42,7 +42,7 @@ const TEXT_FIELDS = [
 
 <template>
   <div class="flex flex-col gap-4">
-    <p v-if="!canWrite" class="text-sm text-muted">{{ $t('admin.catalogs.noAdd') }}</p>
+    <p v-if="!canWrite" class="text-sm text-muted-foreground">{{ $t('admin.catalogs.noAdd') }}</p>
     <form v-else class="flex flex-col gap-4" novalidate @submit.prevent="save">
       <AdminField
         v-for="input in TEXT_FIELDS"
@@ -73,7 +73,7 @@ const TEXT_FIELDS = [
           :error="errors.text"
         />
       </div>
-      <div class="flex border-t border-line pt-4">
+      <div class="flex border-t border-border pt-4">
         <AdminSaveBar
           variant="footer"
           :dirty-count="dirtyCount"

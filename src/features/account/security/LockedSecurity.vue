@@ -44,11 +44,11 @@ const LOCKED_ACTIONS = [
         v-for="action in LOCKED_ACTIONS"
         :key="action.titleKey"
         data-locked-action
-        class="flex flex-wrap items-center gap-3.5 border-t border-line py-3.5 first:border-t-0"
+        class="flex flex-wrap items-center gap-3.5 border-t border-border py-3.5 first:border-t-0"
       >
         <span class="flex min-w-0 flex-1 flex-col gap-0.5">
           <strong class="font-semibold">{{ $t(action.titleKey) }}</strong>
-          <span class="text-meta text-muted">{{ $t(action.reasonKey) }}</span>
+          <span class="text-meta text-muted-foreground">{{ $t(action.reasonKey) }}</span>
         </span>
         <AppButton disabled>{{ $t(action.actionKey) }}</AppButton>
       </li>

@@ -17,14 +17,16 @@ const isOpen = ref(false);
     <h3 class="m-0 text-base font-semibold">
       {{ $t('admin.contests.actions.clone.title') }}
     </h3>
-    <p class="text-sm text-muted">{{ $t('admin.contests.actions.clone.description') }}</p>
-    <p v-if="!can('judge.clone_contest')" class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">
+      {{ $t('admin.contests.actions.clone.description') }}
+    </p>
+    <p v-if="!can('judge.clone_contest')" class="text-sm text-muted-foreground">
       {{ needsPermissionText('judge.clone_contest') }}
     </p>
     <button
       v-else
       type="button"
-      :class="buttonClass('secondary')"
+      :class="buttonClass('primary')"
       class="self-start"
       @click="isOpen = true"
     >

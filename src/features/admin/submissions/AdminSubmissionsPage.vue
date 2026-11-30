@@ -149,7 +149,9 @@ const resultText = computed(() =>
           </button>
         </template>
         <template #empty>
-          <p class="px-4 py-8 text-center text-muted">{{ $t('admin.submissions.empty') }}</p>
+          <p class="px-4 py-8 text-center text-muted-foreground">
+            {{ $t('admin.submissions.empty') }}
+          </p>
         </template>
       </AdminSubmissionTable>
     </QueryState>

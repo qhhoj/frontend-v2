@@ -10,7 +10,7 @@ const emit = defineEmits<{ remove: [patch: Partial<ProblemFilters>]; clearAll: [
 
 <template>
   <ul v-if="chips.length" class="flex flex-wrap items-center gap-2 text-meta">
-    <li class="text-muted">{{ $t('problems.filtering') }}</li>
+    <li class="text-muted-foreground">{{ $t('problems.filtering') }}</li>
     <li v-for="chip in chips" :key="chip.key" class="min-w-0">
       <Chip
         size="md"

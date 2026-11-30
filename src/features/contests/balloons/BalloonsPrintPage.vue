@@ -81,12 +81,12 @@ const printSheet = () => window.print();
             v-for="(item, index) in queue.items"
             :key="balloonRowId(item)"
             data-testid="print-row"
-            class="flex min-h-14 items-center gap-4 border-b border-line py-2 text-section-legacy leading-7"
+            class="flex min-h-14 items-center gap-4 border-b border-border py-2 text-section leading-7"
           >
-            <span class="w-8 text-right font-mono text-muted">{{ index + 1 }}</span>
+            <span class="w-8 text-right font-mono text-muted-foreground">{{ index + 1 }}</span>
             <span
               :class="[
-                'inline-flex size-11 items-center justify-center rounded-full border font-display font-bold',
+                'inline-flex size-11 items-center justify-center rounded-full border font-bold',
                 swatchClassOf(item.problemLabel),
               ]"
               >{{ item.problemLabel }}</span

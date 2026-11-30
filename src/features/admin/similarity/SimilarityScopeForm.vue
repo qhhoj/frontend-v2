@@ -2,7 +2,7 @@
 import { ref, useId, watch } from 'vue';
 import SettingsCard from '@/features/account/settings/SettingsCard.vue';
 import type { SimilarityScope, SimilarityScopeKind } from '@/api/types/similarity';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 import { INPUT, buttonClass } from '../ui/controls';
 import { needsPermissionText } from '../ui/permission-text';
 import { scopeKindOf, scopeValueOf } from './similarity-runs';
@@ -36,18 +36,18 @@ const submitView = () => {
     :lead="$t('admin.similarity.scope.lead')"
   >
     <template #header-end>
-      <Chip>{{ needsPermissionText('judge.moss_contest') }}</Chip>
+      <AdminChip>{{ needsPermissionText('judge.moss_contest') }}</AdminChip>
     </template>
     <form class="flex flex-col gap-4" @submit.prevent="submitView">
       <fieldset class="flex flex-wrap gap-4">
         <legend class="mb-2 text-sm font-semibold">
           {{ $t('admin.similarity.scope.kindLegend') }}
         </legend>
-        <label class="inline-flex min-h-11 items-center gap-2">
+        <label class="inline-flex min-h-(--qh-control) items-center gap-2">
           <input v-model="kind" type="radio" value="problem" />
           {{ $t('admin.similarity.scope.problem') }}
         </label>
-        <label class="inline-flex min-h-11 items-center gap-2">
+        <label class="inline-flex min-h-(--qh-control) items-center gap-2">
           <input v-model="kind" type="radio" value="contest" />
           {{ $t('admin.similarity.scope.contest') }}
         </label>
@@ -77,8 +77,8 @@ const submitView = () => {
       >
         {{ $t('admin.similarity.scope.start') }}
       </button>
-      <p class="text-sm text-muted">{{ $t('admin.similarity.scope.startHint') }}</p>
+      <p class="text-sm text-muted-foreground">{{ $t('admin.similarity.scope.startHint') }}</p>
     </div>
-    <p v-else class="text-sm text-muted">{{ $t('admin.similarity.scope.noScope') }}</p>
+    <p v-else class="text-sm text-muted-foreground">{{ $t('admin.similarity.scope.noScope') }}</p>
   </SettingsCard>
 </template>

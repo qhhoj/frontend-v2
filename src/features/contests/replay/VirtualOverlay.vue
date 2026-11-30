@@ -94,7 +94,7 @@ const summaryBit = computed(() =>
         </p>
         <div data-overlay-part="panels" class="grid items-start gap-5 lg:grid-cols-2">
           <Card as="div" class="overflow-hidden">
-            <h2 class="px-5 pt-4 font-display text-base font-bold">
+            <h2 class="px-5 pt-4 text-base font-semibold tracking-tight">
               {{ $t('replay.overlay.realBoard', { time: clock }) }}
             </h2>
             <ReplayTable
@@ -106,7 +106,7 @@ const summaryBit = computed(() =>
             />
           </Card>
           <Card as="div" class="overflow-hidden">
-            <h2 class="px-5 pt-4 font-display text-base font-bold">
+            <h2 class="px-5 pt-4 text-base font-semibold tracking-tight">
               {{ $t('replay.overlay.yourBoard', { time: clock }) }}
             </h2>
             <ReplayTable

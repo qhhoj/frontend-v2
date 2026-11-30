@@ -35,8 +35,11 @@ function submit() {
     :can-confirm="code.trim() !== ''"
     @confirm="submit"
   >
-    <!-- `Modal` focuses the body's [autofocus] field first. -->
-    <label :for="INPUT_ID" class="text-caption font-semibold tracking-wider text-muted uppercase">
+    <!-- The Modal focuses the first [autofocus] field when it opens; without one it picks the first field or footer button. -->
+    <label
+      :for="INPUT_ID"
+      class="text-caption font-semibold tracking-wider text-muted-foreground uppercase"
+    >
       {{ $t('contests.actions.codeLabel') }}
     </label>
     <TextInput
@@ -48,7 +51,7 @@ function submit() {
       maxlength="255"
       aria-describedby="contest-access-code-hint"
     />
-    <p id="contest-access-code-hint" class="text-sm text-muted">
+    <p id="contest-access-code-hint" class="text-sm text-muted-foreground">
       {{ $t('contests.actions.codeHint') }}
     </p>
     <template #error>

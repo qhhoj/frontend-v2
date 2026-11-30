@@ -20,12 +20,14 @@ const titleId = useId();
     :aria-labelledby="titleId"
     data-testid="local-edits"
   >
-    <h3 :id="titleId" class="font-display font-semibold">
+    <h3 :id="titleId" class="font-semibold">
       {{ $t(`admin.polygonLink.progress.localEdits.${isLastSync ? 'lastSyncTitle' : 'title'}`) }}
     </h3>
     <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 text-sm">
       <template v-for="row in rows" :key="row.kind">
-        <dt class="text-muted">{{ $t(`admin.polygonLink.progress.localEdits.${row.kind}`) }}</dt>
+        <dt class="text-muted-foreground">
+          {{ $t(`admin.polygonLink.progress.localEdits.${row.kind}`) }}
+        </dt>
         <dd class="break-words" :data-local-edits="row.kind">{{ row.names }}</dd>
       </template>
     </dl>

@@ -1,35 +1,35 @@
 <script setup lang="ts">
 import { Ellipsis } from 'lucide-vue-next';
 import type { Component } from 'vue';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { RouteLocationRaw } from 'vue-router';
 import { RouterLink, useRoute } from 'vue-router';
+import Chip from './Chip.vue';
 import AppButton from './AppButton.vue';
 import Menu from './Menu.vue';
 import type { MenuEntry } from './Menu.vue';
 import StatusMark from './StatusMark.vue';
 import {
   MORE_CLASS,
-  TAB_BASE,
-  TAB_CLASS,
-  TAB_COUNT,
-  TAB_INDICATOR,
+  PILL_CLASS,
   TABS_FRAME,
+  TABS_LIST_VARIANT,
+  tabClass,
   tabsList,
+  tabsRoom,
   tabsScroller,
 } from './Tabs.classes';
 import type { TabsVariant } from './Tabs.classes';
 import { useTabsOverflow } from './TabsOverflow';
-import { SLIDE, useSlidingIndicator } from './useSlidingIndicator';
+import { useSlidingPill } from './use-sliding-pill';
 
 export interface TabItem {
   key: string;
   label: string;
   /** A link tab: the section lives in the URL. Without `to` on every item the tabs are an in-page tablist. */
   to?: RouteLocationRaw;
-  /** Set on every item when the router's exact match is not enough (tabs told apart by a query, as `?tab=`): true lights the
-   *  tab, false keeps it dark even on an exact match. Left out, the router marks the exact match. */
+  /** Lights a link tab on a page that is not its own route; otherwise the router marks the exact match. */
   isCurrent?: boolean;
   /** A 16 px icon before the label (a side nav's sections). */
   icon?: Component;
@@ -50,8 +50,8 @@ export interface TabItem {
 }
 
 /**
- * A row of tabs, underline only: the current tab is ink text over a 2 px brand bar (`underline`, the default; `pill` is an old name
- * of it); `rail` is a side menu from `lg` and the same row below it. Link tabs mark the open one `aria-current="page"` (the `v-model` key, else the
+ * A row of tabs. `pill` is the public look; `underline` switches an admin page's sections; `rail` is a vertical side nav
+ * from `lg` and the pill row below it. Link tabs mark the open one `aria-current="page"` (the `v-model` key, else the
  * router's exact match); without links the row is a tablist with a roving tabindex and arrow keys. `overflow="menu"`
  * hides a tab that does not fit whole (never the current one) and lists it behind a "⋯ Thêm" button; `scroll` lets the row
  * scroll sideways.
@@ -67,7 +67,7 @@ const props = withDefaults(
     moreLabel?: string;
     moreTestid?: string;
   }>(),
-  { variant: 'underline', overflow: 'menu', moreLabel: undefined, moreTestid: 'tabs-more' },
+  { variant: 'pill', overflow: 'menu', moreLabel: undefined, moreTestid: 'tabs-more' },
 );
 defineOptions({ name: 'UiTabs' });
 const current = defineModel<string>();
@@ -79,6 +79,7 @@ const isTablist = computed(() => props.items.every((item) => !item.to));
 const selectedKey = computed(() => current.value ?? props.items[0]?.key);
 const scroller = ref<HTMLElement | null>(null);
 const trigger = ref<HTMLElement | null>(null);
+const pill = ref<HTMLElement | null>(null);
 const hasMenu = props.overflow === 'menu';
 /** A route change re-reveals the current tab too: link tabs without a model get it from the router alone. */
 const { hiddenKeys, measure } = useTabsOverflow(scroller, trigger, hasMenu, [
@@ -86,30 +87,13 @@ const { hiddenKeys, measure } = useTabsOverflow(scroller, trigger, hasMenu, [
   () => props.items.length,
   () => route.fullPath,
 ]);
-/** The indicator slides to the current tab when the model, the router or the items change. */
-const indicator = useSlidingIndicator(
-  scroller,
-  '[data-tab-key]',
-  [
-    current,
-    () => route.fullPath,
-    () => props.variant,
-    () => props.items.map((item) => `${item.key}:${item.isCurrent}`).join(),
-  ],
-  () => true,
-);
-/** A scrolling row (a phone) opens with the current tab in view, and brings the new one in after a route change; no smooth scroll. */
-function revealCurrent() {
-  if (props.overflow !== 'scroll') return;
-  scroller.value
-    ?.querySelector<HTMLElement>('[aria-current="page"], [aria-selected="true"]')
-    ?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
-}
-onMounted(revealCurrent);
-watch(
-  () => [route.fullPath, current.value],
-  () => nextTick(revealCurrent),
-);
+/** The pill look of a tablist slides its active pill (transitions.dev 16); link tabs are separate pages and just switch. */
+const slides = computed(() => props.variant === 'pill' && isTablist.value);
+useSlidingPill(scroller, pill, '[role="tab"][aria-selected="true"]', [
+  selectedKey,
+  () => props.items.map((item) => `${item.key}${item.label}${item.count ?? ''}`).join('|'),
+]);
+
 /** A tab out of view, hidden whole; the current one is always kept in view. */
 const isHidden = (item: TabItem) =>
   hiddenKeys.value.includes(item.key) && item.key !== current.value && !item.isCurrent;
@@ -117,8 +101,7 @@ const isHidden = (item: TabItem) =>
 function linkCurrent(item: TabItem) {
   if (current.value !== undefined)
     return { 'aria-current': item.key === current.value ? 'page' : undefined };
-  if (item.isCurrent === undefined) return {};
-  return { 'aria-current': item.isCurrent ? 'page' : undefined };
+  return item.isCurrent ? { 'aria-current': 'page' } : {};
 }
 
 function tabAttrs(item: TabItem) {
@@ -129,6 +112,7 @@ function tabAttrs(item: TabItem) {
     id: item.panelId && `${item.panelId}-tab`,
     'aria-controls': item.panelId,
     'aria-selected': item.key === selectedKey.value,
+    'data-active': item.key === selectedKey.value ? '' : undefined,
     tabindex: item.key === selectedKey.value ? 0 : -1,
   };
 }
@@ -188,70 +172,76 @@ const triggerWord = computed(() => t('nav.more'));
 const triggerName = computed(() =>
   hiddenMark.value ? `${triggerWord.value}: ${hiddenMark.value.label}` : triggerWord.value,
 );
+/** The count is a small Chip; `accent` (something waits for the viewer) is the filled one. */
+const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
 </script>
 
 <template>
   <component
     :is="isTablist ? 'div' : 'nav'"
     :aria-label="isTablist ? undefined : label"
-    :class="[TABS_FRAME[variant], sticky && 'sticky top-0 z-20 bg-ground']"
+    data-orientation="horizontal"
+    :class="[TABS_FRAME[variant], sticky && 'sticky top-0 z-20 bg-background']"
   >
     <div class="relative min-w-0 flex-1">
       <div ref="scroller" :class="tabsScroller(variant, hasMenu)" @scroll.passive="measure">
-        <span
-          v-if="indicator.visible.value"
-          aria-hidden="true"
-          :class="[TAB_INDICATOR[variant], indicator.animate.value && SLIDE]"
-          :style="indicator.style.value"
-        />
-        <ul
-          :class="tabsList(variant, hasMenu)"
-          :role="isTablist ? 'tablist' : undefined"
-          :aria-label="isTablist ? label : undefined"
-        >
-          <li
-            v-for="(item, index) in items"
-            :key="item.key"
-            class="flex"
-            :class="isHidden(item) && 'invisible'"
-            :role="isTablist ? 'presentation' : undefined"
+        <span v-if="slides" ref="pill" aria-hidden="true" class="t-tabs-pill" :class="PILL_CLASS" />
+        <div :class="tabsRoom(variant, hasMenu)">
+          <ul
+            :class="tabsList(variant)"
+            :data-variant="TABS_LIST_VARIANT[variant]"
+            :role="isTablist ? 'tablist' : undefined"
+            :aria-label="isTablist ? label : undefined"
           >
-            <component
-              :is="item.to ? RouterLink : 'button'"
-              v-bind="tabAttrs(item)"
-              :data-tab-key="item.key"
-              :data-testid="item.testid"
-              :class="[TAB_BASE, TAB_CLASS[variant]]"
-              @click="item.to ? undefined : (current = item.key)"
-              @keydown="item.to ? undefined : onTabKeydown($event, index)"
+            <li
+              v-for="(item, index) in items"
+              :key="item.key"
+              class="flex"
+              :class="isHidden(item) && 'invisible'"
+              :role="isTablist ? 'presentation' : undefined"
             >
               <component
-                :is="item.icon"
-                v-if="item.icon"
-                aria-hidden="true"
-                class="size-4 shrink-0"
-              />
-              {{ item.label }}
-              <span v-if="item.count != null" :class="TAB_COUNT[item.countTone ?? 'neutral']">
-                <span
-                  :data-testid="item.countTestid"
-                  :aria-hidden="item.countLabel ? 'true' : undefined"
-                  >{{ item.count }}</span
-                >
-                <span v-if="item.countLabel" class="sr-only">{{ item.countLabel }}</span>
-              </span>
-              <span
-                v-if="item.dirty"
-                data-testid="tab-dirty"
-                class="inline-flex items-center gap-1 font-mono text-caption text-accent-text tabular-nums"
+                :is="item.to ? RouterLink : 'button'"
+                v-bind="tabAttrs(item)"
+                :data-tab-key="item.key"
+                :data-testid="item.testid"
+                :class="tabClass(variant, Boolean(item.to), slides)"
+                @click="item.to ? undefined : (current = item.key)"
+                @keydown="item.to ? undefined : onTabKeydown($event, index)"
               >
-                <StatusMark tone="accent" :label="t('form.saveBar.unsaved', item.dirty)" />
-                <span aria-hidden="true">{{ item.dirty }}</span>
-              </span>
-              <StatusMark v-if="item.alertLabel" tone="danger" :label="item.alertLabel" />
-            </component>
-          </li>
-        </ul>
+                <component
+                  :is="item.icon"
+                  v-if="item.icon"
+                  aria-hidden="true"
+                  class="size-4 shrink-0"
+                />
+                {{ item.label }}
+                <Chip
+                  v-if="item.count != null"
+                  size="sm"
+                  class="font-mono tabular-nums"
+                  :tone="COUNT_TONE[item.countTone ?? 'neutral']"
+                >
+                  <span
+                    :data-testid="item.countTestid"
+                    :aria-hidden="item.countLabel ? 'true' : undefined"
+                    >{{ item.count }}</span
+                  >
+                  <span v-if="item.countLabel" class="sr-only">{{ item.countLabel }}</span>
+                </Chip>
+                <span
+                  v-if="item.dirty"
+                  data-testid="tab-dirty"
+                  class="inline-flex items-center gap-1 font-mono text-caption text-primary-text tabular-nums"
+                >
+                  <StatusMark tone="accent" :label="t('form.saveBar.unsaved', item.dirty)" />
+                  <span aria-hidden="true">{{ item.dirty }}</span>
+                </span>
+                <StatusMark v-if="item.alertLabel" tone="danger" :label="item.alertLabel" />
+              </component>
+            </li>
+          </ul>
+        </div>
       </div>
       <!-- Always laid out (hidden while nothing overflows) and over the strip, so its showing never resizes the strip. -->
       <span
@@ -264,8 +254,8 @@ const triggerName = computed(() =>
           <template #trigger="{ toggle, open, setOpener }">
             <AppButton
               :ref="(el) => setOpener((el as { $el?: HTMLElement } | null)?.$el ?? null)"
-              tone="quiet"
-              size="sm"
+              tone="ghost"
+              :size="variant === 'underline' ? 'sm' : 'md'"
               :aria-label="triggerName"
               :data-testid="moreTestid"
               aria-haspopup="menu"
@@ -279,7 +269,7 @@ const triggerName = computed(() =>
                   v-if="hiddenMark"
                   aria-hidden="true"
                   data-testid="tabs-more-mark"
-                  class="pointer-events-none absolute -top-1 -right-2"
+                  class="pointer-events-none absolute -top-1 -right-2.5"
                   :tone="hiddenMark.tone"
                   :label="hiddenMark.label"
                 />

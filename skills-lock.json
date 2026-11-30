@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "skills": {
+    "shadcn-vue": {
+      "source": "unovue/shadcn-vue",
+      "commit": "eba11c3b87259a46826c6372bb794ef7fcc98127",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn-vue/SKILL.md",
+      "computedHash": "a5a9b576670e98117b103e966dccb833386d4a616cd7e42d338ea8fa7c3f32fe",
+      "installMode": "copy"
+    },
+    "transitions-dev": {
+      "source": "Jakubantalik/transitions.dev",
+      "commit": "43d4cf88ba0b0bac3591f01ccfd4e8a8349b80f2",
+      "sourceType": "github",
+      "skillPath": "skills/transitions-dev/SKILL.md",
+      "computedHash": "3da9b87265d94b37fca852a836973be40e474dcf9b3063684dbc0282aed6080e",
+      "installMode": "copy"
+    },
+    "transitions-polish": {
+      "source": "Jakubantalik/transitions.dev",
+      "commit": "43d4cf88ba0b0bac3591f01ccfd4e8a8349b80f2",
+      "sourceType": "github",
+      "skillPath": "skills/transitions-polish/SKILL.md",
+      "computedHash": "37a0842bfb0d9778b9a01fdd83947749476a9549addc60b31c9b8bfe2b2d9aae",
+      "installMode": "copy"
+    }
+  }
+}

@@ -19,7 +19,7 @@ const ROW_COUNT = 6;
       <div
         v-for="row in ROW_COUNT"
         :key="row"
-        class="flex items-center gap-3 border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0"
+        class="flex items-center gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0"
       >
         <div class="min-w-0 flex-1 text-sm">
           <SkeletonBlock text class="w-56 max-w-full" />

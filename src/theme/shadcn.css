@@ -1,0 +1,37 @@
+/* shadcn-vue's theme variables, as aliases of the theme files' own values (themes/*.css, tokens.css). Components and pages
+   use the shadcn names (bg-background, text-muted-foreground, bg-primary ...); a theme or an accent preset changes the
+   --qh-* value and every alias follows. --primary is the QHHOJ accent (owner choice 2026-11-30). */
+:root {
+  --radius: 0.625rem;
+  --background: var(--qh-ground);
+  --foreground: var(--qh-text);
+  --card: var(--qh-surface);
+  --card-foreground: var(--qh-text);
+  --popover: var(--qh-surface-solid);
+  --popover-foreground: var(--qh-text);
+  --primary: var(--qh-accent);
+  --primary-foreground: var(--qh-on-accent);
+  --secondary: var(--qh-surface-strong);
+  --secondary-foreground: var(--qh-text);
+  --muted: var(--qh-surface-strong);
+  --muted-foreground: var(--qh-text-muted);
+  --accent: var(--qh-surface-hover);
+  --accent-foreground: var(--qh-text);
+  --destructive: var(--qh-negative);
+  --border: var(--qh-line);
+  --input: var(--qh-line-control);
+  --ring: var(--qh-focus-ring);
+  --chart-1: var(--qh-accent);
+  --chart-2: var(--qh-tag-5);
+  --chart-3: var(--qh-tag-3);
+  --chart-4: var(--qh-tag-6);
+  --chart-5: var(--qh-tag-8);
+  --sidebar: var(--qh-surface-strong);
+  --sidebar-foreground: var(--qh-text);
+  --sidebar-primary: var(--qh-accent);
+  --sidebar-primary-foreground: var(--qh-on-accent);
+  --sidebar-accent: var(--qh-surface-hover);
+  --sidebar-accent-foreground: var(--qh-text);
+  --sidebar-border: var(--qh-line);
+  --sidebar-ring: var(--qh-focus-ring);
+}

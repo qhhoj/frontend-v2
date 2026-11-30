@@ -11,7 +11,7 @@ defineProps<{ contestKey: string }>();
   <p
     v-if="isAnnouncementStreamPaused(contestKey)"
     data-testid="announcements-paused"
-    class="mb-3 flex flex-wrap items-center gap-3 text-sm text-muted"
+    class="mb-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground"
   >
     <InlineBit kind="sweat" />
     {{ $t('contests.announcements.paused') }}

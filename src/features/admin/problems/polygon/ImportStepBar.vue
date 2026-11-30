@@ -8,9 +8,9 @@ import type { ShownStep, StepStatus } from '../import/import-steps';
 defineProps<{ steps: ShownStep[]; attention?: boolean }>();
 const FILLS: Record<StepStatus, string> = {
   done: 'bg-positive',
-  current: 'bg-accent',
-  failed: 'bg-negative',
-  pending: 'bg-surface-strong',
+  current: 'bg-primary',
+  failed: 'bg-destructive',
+  pending: 'bg-muted',
 };
 /** The end fails with every failed job; the bar marks it only when no step before it failed. */
 function fillOf(step: ShownStep, steps: ShownStep[], attention: boolean) {

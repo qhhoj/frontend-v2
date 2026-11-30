@@ -21,15 +21,15 @@ const itemText = (fragment: SimilarityFragment, index: number) =>
 
 <template>
   <section class="flex flex-col gap-2">
-    <h2 class="font-display text-base font-bold">
+    <h2 class="text-base font-semibold">
       {{ $t('admin.similarity.pair.fragments.heading') }}
     </h2>
-    <p class="text-sm text-muted">{{ $t('admin.similarity.pair.fragments.scrolls') }}</p>
+    <p class="text-sm text-muted-foreground">{{ $t('admin.similarity.pair.fragments.scrolls') }}</p>
     <ol class="flex flex-col gap-2">
       <li v-for="(fragment, index) in fragments" :key="index">
         <button
           type="button"
-          class="min-h-11 w-full rounded-row border border-line px-3 py-2 text-left font-mono text-sm hover:bg-surface-hover"
+          class="min-h-10 touch:min-h-11 w-full rounded-row border border-border px-3 py-2 text-left font-mono text-sm hover:bg-accent"
           :aria-pressed="activeIndex === index"
           @click="emit('select', index)"
         >

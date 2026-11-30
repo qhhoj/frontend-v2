@@ -77,27 +77,30 @@ async function submit() {
     <p id="contest-add-problem-hint" class="sr-only">
       {{ $t('admin.contests.problems.addHint') }}
     </p>
-    <p v-if="error" id="contest-add-problem-error" class="text-sm text-negative">{{ error }}</p>
+    <p v-if="error" id="contest-add-problem-error" class="text-sm text-destructive">{{ error }}</p>
     <ul
       v-if="isSearching"
       id="contest-add-problem-results"
-      class="flex flex-col divide-y divide-line rounded-row border border-line"
+      class="flex flex-col divide-y divide-border rounded-row border border-border"
       :aria-busy="isFetching"
       :aria-label="$t('admin.contests.problems.matches')"
     >
-      <li v-if="data && matches.length === 0" class="px-3 py-2 text-sm text-muted">
+      <li v-if="data && matches.length === 0" class="px-3 py-2 text-sm text-muted-foreground">
         {{ $t('admin.contests.problems.noMatch', { q: searched }) }}
       </li>
       <li v-for="problem in matches" :key="problem.id">
         <button
           type="button"
-          class="flex min-h-11 w-full flex-wrap items-center gap-x-3 px-3 py-2 text-left text-sm hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-60"
+          class="flex min-h-10 touch:min-h-11 w-full flex-wrap items-center gap-x-3 px-3 py-2 text-left text-sm hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
           :disabled="listedIds.includes(problem.id)"
           @click="pick(problem)"
         >
           <span class="font-mono font-semibold">{{ problem.code }}</span>
           <span class="min-w-0 flex-1 truncate">{{ problem.name }}</span>
-          <span v-if="listedIds.includes(problem.id)" class="text-caption leading-4 text-muted">
+          <span
+            v-if="listedIds.includes(problem.id)"
+            class="text-caption leading-4 text-muted-foreground"
+          >
             {{ $t('admin.contests.problems.listed') }}
           </span>
         </button>

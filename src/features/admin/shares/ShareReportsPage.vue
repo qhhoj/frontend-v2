@@ -110,12 +110,12 @@ const codeOf = (report: ShareReport) => report.code;
         <RouterLink
           v-if="row.share"
           :to="{ name: 'share', params: { code: row.share.code } }"
-          class="font-mono font-semibold text-accent-text hover:underline"
+          class="font-mono font-semibold text-primary-text hover:underline"
           >/c/{{ row.share.code }}</RouterLink
         >
         <span v-else class="flex flex-col">
           <span class="font-mono font-semibold">/c/{{ row.code }}</span>
-          <span class="text-meta text-muted">{{ $t('share.reports.gone') }}</span>
+          <span class="text-meta text-muted-foreground">{{ $t('share.reports.gone') }}</span>
         </span>
       </template>
       <template #cell-reason="{ row }">
@@ -130,10 +130,10 @@ const codeOf = (report: ShareReport) => report.code;
           :username="row.reporter.username"
           :rating="row.reporter.rating"
         />
-        <span v-else class="text-muted">—</span>
+        <span v-else class="text-muted-foreground">—</span>
       </template>
       <template #cell-createdAt="{ row }">
-        <span class="whitespace-nowrap text-muted">{{
+        <span class="whitespace-nowrap text-muted-foreground">{{
           formatDate(row.createdAt, 'datetime', locale.locale)
         }}</span>
       </template>

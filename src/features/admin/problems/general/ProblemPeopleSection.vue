@@ -40,7 +40,7 @@ const editsAllProblems = computed(() => can(EDIT_ALL_PROBLEM));
     >
       {{ $t('admin.problems.people.suggester') }}
       <AdminUserLabel :username="suggester.username" :rating="suggester.rating" />
-      <span v-if="isSuggestionPending" class="text-muted">{{
+      <span v-if="isSuggestionPending" class="text-muted-foreground">{{
         $t('admin.problems.people.suggesterPending')
       }}</span>
     </p>

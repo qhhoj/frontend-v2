@@ -45,7 +45,7 @@ const extraDescribedBy = computed(
   () => [props.hint && hintId, props.describedBy].filter(Boolean).join(' ') || undefined,
 );
 /** A free or taken username line colours the frame (`!` beats the kit's own border colour); a plain error is the kit's. */
-const TONE_BORDERS = { positive: 'border-positive!', negative: 'border-negative!' } as const;
+const TONE_BORDERS = { positive: 'border-positive!', negative: 'border-destructive!' } as const;
 const toneClass = computed(() => (props.tone ? TONE_BORDERS[props.tone] : undefined));
 </script>
 
@@ -81,7 +81,7 @@ const toneClass = computed(() => (props.tone ? TONE_BORDERS[props.tone] : undefi
     </template>
     <template #after>
       <slot />
-      <p v-if="hint" :id="hintId" class="text-meta text-muted">{{ hint }}</p>
+      <p v-if="hint" :id="hintId" class="text-meta text-muted-foreground">{{ hint }}</p>
     </template>
   </FormField>
 </template>

@@ -18,10 +18,10 @@ const sentAt = computed(() =>
 
 <template>
   <div class="flex flex-col gap-1 text-meta md:text-right">
-    <p v-if="request" class="text-muted">
+    <p v-if="request" class="text-muted-foreground">
       {{ $t('orgMembership.sentAt', { date: sentAt }) }}
     </p>
-    <p class="text-muted">{{ $t('orgMembership.pendingLine') }}</p>
+    <p class="text-muted-foreground">{{ $t('orgMembership.pendingLine') }}</p>
     <p v-if="request?.reason" class="line-clamp-1">{{ request.reason }}</p>
   </div>
 </template>

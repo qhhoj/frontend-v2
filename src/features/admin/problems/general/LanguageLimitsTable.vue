@@ -4,7 +4,6 @@ import { Plus, X } from 'lucide-vue-next';
 import type { LanguageOption } from '@/api/types/problem-editing';
 import LanguageLabel from '@/components/language/LanguageLabel.vue';
 import { languageById } from '@/components/language/language-by-id';
-import { KIB_PER_MIB } from '@/lib/measure';
 import type { FieldErrors } from '../../ui/admin-errors';
 import { INPUT, buttonClass, iconButtonClass } from '../../ui/controls';
 import type { LanguageLimitForm } from './problem-form';
@@ -46,17 +45,6 @@ function removeLimit(index: number) {
   limits.value.splice(index, 1);
 }
 
-/** The API keeps KiB; the box shows MB, as the problem's own limit does. */
-const memoryMbOf = (limit: LanguageLimitForm) =>
-  Number.isFinite(limit.memoryLimit) ? limit.memoryLimit / KIB_PER_MIB : '';
-/** An emptied or unreadable box holds '' (as `v-model.number` leaves it), so the form's check reports it. */
-function setMemoryMb(limit: LanguageLimitForm, event: Event) {
-  const megabytes = (event.target as HTMLInputElement).valueAsNumber;
-  limit.memoryLimit = (
-    Number.isNaN(megabytes) ? '' : Math.round(megabytes * KIB_PER_MIB)
-  ) as number;
-}
-
 const ROW =
   'grid grid-cols-2 items-start gap-x-3 gap-y-2 sm:grid-cols-[minmax(0,1fr)_9rem_9rem_auto]';
 </script>
@@ -67,14 +55,14 @@ const ROW =
     <div
       v-if="limits.length > 0"
       aria-hidden="true"
-      :class="[ROW, 'hidden text-caption leading-4 font-semibold text-muted sm:grid']"
+      :class="[ROW, 'hidden text-caption leading-4 font-semibold text-muted-foreground sm:grid']"
     >
       <span>{{ $t('admin.problems.general.limits.languageColumn') }}</span>
       <span>{{ $t('admin.problems.general.limits.timeColumn') }}</span>
       <span>{{ $t('admin.problems.general.limits.memoryColumn') }}</span>
       <span class="w-9" />
     </div>
-    <ul v-if="limits.length > 0" class="flex flex-col divide-y divide-line">
+    <ul v-if="limits.length > 0" class="flex flex-col divide-y divide-border">
       <li v-for="(limit, index) in limits" :key="limit.languageId" :class="[ROW, 'py-2']">
         <span
           class="col-span-1 flex min-h-(--qa-control) items-center text-sm font-semibold sm:col-span-1"
@@ -105,7 +93,9 @@ const ROW =
             <X aria-hidden="true" class="size-4" :stroke-width="1.75" />
           </button>
         </span>
-        <label class="flex flex-col gap-1 text-caption leading-4 font-semibold text-muted">
+        <label
+          class="flex flex-col gap-1 text-caption leading-4 font-semibold text-muted-foreground"
+        >
           <span class="sm:sr-only">{{ $t('admin.problems.general.limits.timeColumn') }}</span>
           <input
             :id="`language-limit-time-${index}`"
@@ -113,7 +103,7 @@ const ROW =
             type="number"
             inputmode="decimal"
             step="0.01"
-            :class="[INPUT, 'font-mono font-normal text-content tabular-nums']"
+            :class="[INPUT, 'font-mono font-normal text-foreground tabular-nums']"
             :aria-label="
               $t('admin.problems.general.limits.timeFor', { language: nameOf(limit.languageId) })
             "
@@ -125,20 +115,21 @@ const ROW =
           <span
             v-if="timeErrorOf(index)"
             :id="`language-limit-time-${index}-error`"
-            class="text-sm font-normal text-negative"
+            class="text-sm font-normal text-destructive"
           >
             {{ timeErrorOf(index) }}
           </span>
         </label>
-        <label class="flex flex-col gap-1 text-caption leading-4 font-semibold text-muted">
+        <label
+          class="flex flex-col gap-1 text-caption leading-4 font-semibold text-muted-foreground"
+        >
           <span class="sm:sr-only">{{ $t('admin.problems.general.limits.memoryColumn') }}</span>
           <input
-            :value="memoryMbOf(limit)"
+            v-model.number="limit.memoryLimit"
             type="number"
-            inputmode="decimal"
+            inputmode="numeric"
             step="1"
-            @input="setMemoryMb(limit, $event)"
-            :class="[INPUT, 'font-mono font-normal text-content tabular-nums']"
+            :class="[INPUT, 'font-mono font-normal text-foreground tabular-nums']"
             :aria-label="
               $t('admin.problems.general.limits.memoryFor', { language: nameOf(limit.languageId) })
             "
@@ -150,14 +141,16 @@ const ROW =
           <span
             v-if="memoryErrorOf(index)"
             :id="`language-limit-memory-${index}-error`"
-            class="text-sm font-normal text-negative"
+            class="text-sm font-normal text-destructive"
           >
             {{ memoryErrorOf(index) }}
           </span>
         </label>
       </li>
     </ul>
-    <p v-else class="text-sm text-muted">{{ $t('admin.problems.general.limits.noLimits') }}</p>
+    <p v-else class="text-sm text-muted-foreground">
+      {{ $t('admin.problems.general.limits.noLimits') }}
+    </p>
     <div v-if="unlistedLanguages.length > 0" class="flex flex-wrap items-center gap-2">
       <select
         v-model="pickedLanguageId"

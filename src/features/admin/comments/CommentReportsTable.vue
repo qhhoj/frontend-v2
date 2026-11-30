@@ -10,7 +10,7 @@ import AppButton from '@/components/ui/AppButton.vue';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import { adminRouteName } from '../admin-screens';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 import { buttonClass } from '../ui/controls';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
@@ -116,13 +116,13 @@ const rowName = (item: CommentReportQueueItem) =>
     <template #bulk><slot name="bulk" /></template>
     <template #cell-comment="{ row }"><CommentExcerpt :comment="row.comment" /></template>
     <template #cell-state="{ row }">
-      <Chip v-if="row.comment.deleted">{{ $t('admin.comments.chips.deleted') }}</Chip>
-      <Chip v-else-if="row.comment.hidden" tone="warning" :icon="EyeOff">
+      <AdminChip v-if="row.comment.deleted">{{ $t('admin.comments.chips.deleted') }}</AdminChip>
+      <AdminChip v-else-if="row.comment.hidden" tone="caution" :icon="EyeOff">
         {{ $t('admin.comments.chips.hidden') }}
-      </Chip>
-      <Chip v-else tone="success" :icon="Eye">
+      </AdminChip>
+      <AdminChip v-else tone="positive" :icon="Eye">
         {{ $t('admin.comments.chips.visible') }}
-      </Chip>
+      </AdminChip>
     </template>
     <template #cell-reports="{ row }">
       <ul class="m-0 flex max-w-48 min-w-0 list-none flex-col gap-1 p-0 py-2">
@@ -131,17 +131,20 @@ const rowName = (item: CommentReportQueueItem) =>
           :key="index"
           class="flex flex-wrap items-center gap-x-2 gap-y-1"
         >
-          <Chip :tone="report.status === 'open' ? 'danger' : 'neutral'">
+          <AdminChip :tone="report.status === 'open' ? 'negative' : 'neutral'">
             {{ $t(`comments.report.reason.${report.reason}`) }}
-          </Chip>
+          </AdminChip>
           <UserName
             v-if="report.reporter"
             :username="report.reporter.username"
             :rating="report.reporter.rating"
             class="max-w-full truncate"
           />
-          <span v-if="report.note" class="text-muted">“{{ report.note }}”</span>
-          <span v-if="report.status !== 'open'" class="text-caption leading-4 text-muted">
+          <span v-if="report.note" class="text-muted-foreground">“{{ report.note }}”</span>
+          <span
+            v-if="report.status !== 'open'"
+            class="text-caption leading-4 text-muted-foreground"
+          >
             {{ $t(`admin.comments.outcome.${report.status}`) }}
             <template v-if="report.settledBy">
               · {{ $t('admin.comments.settledBy', { name: report.settledBy.username }) }}
@@ -152,7 +155,7 @@ const rowName = (item: CommentReportQueueItem) =>
     </template>
     <template #cell-page="{ row }">
       <CommentPlace :item="row" />
-      <span class="block text-caption leading-4 text-muted">
+      <span class="block text-caption leading-4 text-muted-foreground">
         {{ when(row) }} ·
         {{ $t('admin.comments.reporters', { count: row.reporterCount }, row.reporterCount) }}
       </span>

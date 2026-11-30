@@ -20,10 +20,11 @@ const props = defineProps<{
 }>();
 const share = computed(() => meterPercent({ used: props.used, limit: props.limit }));
 const tone = computed(() => {
-  if (share.value.percent >= FULL_PERCENT) return { bar: 'bg-negative', text: 'text-negative' };
+  if (share.value.percent >= FULL_PERCENT)
+    return { bar: 'bg-destructive', text: 'text-destructive' };
   if (share.value.percent > CAUTION_PERCENT)
     return { bar: 'bg-verdict-tle', text: 'text-verdict-tle' };
-  return { bar: 'bg-accent', text: 'text-muted' };
+  return { bar: 'bg-primary', text: 'text-muted-foreground' };
 });
 </script>
 
@@ -49,7 +50,7 @@ const tone = computed(() => {
       :aria-valuemax="limit"
       :aria-valuenow="Math.min(used, limit)"
       :aria-valuetext="$t('admin.quota.percent', { percent: share.percent })"
-      class="block h-1.5 w-full overflow-hidden rounded-pill bg-surface-strong"
+      class="block h-1.5 w-full overflow-hidden rounded-pill bg-muted"
     >
       <span
         class="block h-full rounded-pill"

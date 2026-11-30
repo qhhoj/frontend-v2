@@ -78,7 +78,10 @@ const tabs = computed<AdminTab[]>(() =>
               (slug === null ? $t('admin.organizations.editor.createTitle') : slug)
             }}
           </h2>
-          <p v-if="organization" class="m-0 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <p
+            v-if="organization"
+            class="m-0 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
+          >
             <span class="font-mono">{{ organization.slug }}</span>
             <AdminChip :tone="organization.isOpen ? 'positive' : 'neutral'">{{
               $t(

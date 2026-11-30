@@ -28,23 +28,31 @@ const instantOrNotYet = (instant: string | null) =>
     <SettingsCard :title="$t('admin.similarity.summary.heading', { id: shortId(run.id) })">
       <dl class="grid gap-4 sm:grid-cols-2">
         <div>
-          <dt class="text-sm text-muted">{{ $t('admin.similarity.runs.columns.status') }}</dt>
+          <dt class="text-sm text-muted-foreground">
+            {{ $t('admin.similarity.runs.columns.status') }}
+          </dt>
           <dd class="font-semibold">{{ runStatusText(run) }}</dd>
         </div>
         <div>
-          <dt class="text-sm text-muted">{{ $t('admin.similarity.summary.startedAt') }}</dt>
+          <dt class="text-sm text-muted-foreground">
+            {{ $t('admin.similarity.summary.startedAt') }}
+          </dt>
           <dd class="font-semibold">{{ instantOrNotYet(run.startedAt) }}</dd>
         </div>
         <div>
-          <dt class="text-sm text-muted">{{ $t('admin.similarity.summary.finishedAt') }}</dt>
+          <dt class="text-sm text-muted-foreground">
+            {{ $t('admin.similarity.summary.finishedAt') }}
+          </dt>
           <dd class="font-semibold">{{ instantOrNotYet(run.finishedAt) }}</dd>
         </div>
         <div>
-          <dt class="text-sm text-muted">{{ $t('admin.similarity.summary.threshold') }}</dt>
+          <dt class="text-sm text-muted-foreground">
+            {{ $t('admin.similarity.summary.threshold') }}
+          </dt>
           <dd class="font-semibold">{{ run.limits.minPercent }}%</dd>
         </div>
         <div class="sm:col-span-2">
-          <dt class="text-sm text-muted">{{ $t('admin.similarity.summary.limits') }}</dt>
+          <dt class="text-sm text-muted-foreground">{{ $t('admin.similarity.summary.limits') }}</dt>
           <dd class="font-semibold">
             {{
               $t('admin.similarity.summary.limitsValue', {
@@ -79,7 +87,7 @@ const instantOrNotYet = (instant: string | null) =>
           <li
             v-for="entry in run.unsupported"
             :key="entry.language"
-            class="rounded-pill bg-surface-solid px-3 py-1 text-sm"
+            class="rounded-pill bg-card px-3 py-1 text-sm"
           >
             {{
               $t('admin.similarity.summary.unsupportedChip', {
@@ -93,7 +101,7 @@ const instantOrNotYet = (instant: string | null) =>
       <RouterLink
         v-if="pairs !== null"
         :to="{ name: 'admin-similarityPairs', params: { runId: run.id } }"
-        class="inline-flex min-h-11 items-center font-semibold underline"
+        class="inline-flex min-h-(--qh-control) items-center font-semibold underline"
       >
         {{ $t('admin.similarity.summary.viewPairs', { count: count(pairs) }) }}
       </RouterLink>

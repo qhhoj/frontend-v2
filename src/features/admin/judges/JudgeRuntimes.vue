@@ -23,7 +23,7 @@ const columns = computed<AdminColumn[]>(() => [
 
 <template>
   <section class="flex flex-col gap-2">
-    <p class="text-sm text-muted">{{ $t('admin.judges.runtimes.caption') }}</p>
+    <p class="text-sm text-muted-foreground">{{ $t('admin.judges.runtimes.caption') }}</p>
     <AdminDataTable
       :columns="columns"
       :rows="runtimes"

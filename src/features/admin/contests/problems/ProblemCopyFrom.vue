@@ -67,7 +67,7 @@ async function submit() {
       v-if="message"
       role="status"
       class="text-sm"
-      :class="isError ? 'text-negative' : 'text-muted'"
+      :class="isError ? 'text-destructive' : 'text-muted-foreground'"
     >
       {{ message }}
     </p>

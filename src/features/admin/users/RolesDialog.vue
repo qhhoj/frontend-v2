@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import Modal from '@/components/ui/Modal.vue';
-import { computed, ref, useId } from 'vue';
+import { computed, ref } from 'vue';
 import type { Role } from '@/api/types/users-admin';
 import QueryState from '@/components/QueryState.vue';
+import Modal from '@/components/ui/Modal.vue';
 import { usePermissions } from '@/stores/use-permissions';
 import { BUTTON } from '../ui/controls';
 import RoleEditor from './RoleEditor.vue';
 import { usePermissionLabel } from './use-permission-label';
 import { usePermissionCatalogQuery, useRolesQuery } from './users.queries';
-import Chip from '@/components/ui/Chip.vue';
+import AdminChip from '../ui/AdminChip.vue';
 
 /** Roles (legacy groups): everyone with the users screen reads them; a superuser creates and edits them. */
 const visible = defineModel<boolean>('visible', { required: true });
@@ -23,21 +23,10 @@ const retry = () => Promise.all([rolesQuery.refetch(), catalogQuery.refetch()]);
 const permissionLabel = usePermissionLabel();
 const labelOf = (code: string) =>
   permissionLabel(code, catalogQuery.data.value?.find((entry) => entry.codename === code)?.label);
-/** The custom header slot has no title of the Modal's own, so the dialog is named by its heading here. */
-const titleId = useId();
 </script>
 
 <template>
-  <Modal
-    v-model:visible="visible"
-    :style="{ width: '760px', maxWidth: 'calc(100vw - 2rem)' }"
-    :aria-labelledby="titleId"
-  >
-    <template #header>
-      <h2 :id="titleId" class="font-display text-subtitle leading-7 font-semibold">
-        {{ $t('admin.users.roles.title') }}
-      </h2>
-    </template>
+  <Modal v-model:visible="visible" size="lg" :title="$t('admin.users.roles.title')">
     <QueryState
       :loading="rolesQuery.isPending.value || catalogQuery.isPending.value"
       :error="rolesQuery.error.value ?? catalogQuery.error.value"
@@ -52,7 +41,7 @@ const titleId = useId();
         @cancel="editing = null"
       />
       <div v-else class="flex flex-col gap-4" data-testid="roles-list">
-        <p class="text-sm text-muted">
+        <p class="text-sm text-muted-foreground">
           {{ isSuperuser ? $t('admin.users.roles.lead') : $t('admin.users.roles.readOnly') }}
         </p>
         <button
@@ -64,14 +53,14 @@ const titleId = useId();
         >
           {{ $t('admin.users.roles.new') }}
         </button>
-        <p v-if="roles.length === 0" class="text-sm text-muted">
+        <p v-if="roles.length === 0" class="text-sm text-muted-foreground">
           {{ $t('admin.users.access.noRoles') }}
         </p>
-        <ul class="flex flex-col divide-y divide-line rounded-row border border-line">
+        <ul class="flex flex-col divide-y divide-border rounded-row border border-border">
           <li v-for="role in roles" :key="role.id" class="flex flex-col gap-2 p-3">
             <div class="flex flex-wrap items-center gap-3">
               <span class="font-semibold">{{ role.name }}</span>
-              <span class="text-sm text-muted">
+              <span class="text-sm text-muted-foreground">
                 {{
                   $t('admin.users.roles.counts', {
                     members: role.memberCount,
@@ -100,9 +89,9 @@ const titleId = useId();
             </div>
             <ul v-if="opened === role.id" class="flex flex-wrap gap-1">
               <li v-for="code in role.permissions" :key="code">
-                <Chip tone="accent">{{ labelOf(code) }}</Chip>
+                <AdminChip tone="accent">{{ labelOf(code) }}</AdminChip>
               </li>
-              <li v-if="role.permissions.length === 0" class="text-sm text-muted">
+              <li v-if="role.permissions.length === 0" class="text-sm text-muted-foreground">
                 {{ $t('admin.users.access.noneHeld') }}
               </li>
             </ul>

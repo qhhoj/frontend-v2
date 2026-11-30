@@ -12,12 +12,12 @@ const target = () => commentRoute(props.item.page, props.item.comment.id);
     <RouterLink
       v-if="target()"
       :to="target()!"
-      class="truncate font-semibold text-accent-text hover:underline"
+      class="truncate font-semibold text-primary-text hover:underline"
     >
       {{ item.page.title }}
     </RouterLink>
     <span v-else class="truncate font-semibold">{{ item.page.title }}</span>
-    <span class="text-caption leading-4 text-muted">{{
+    <span class="text-caption leading-4 text-muted-foreground">{{
       $t(`admin.comments.all.pageTypes.${item.page.type}`)
     }}</span>
   </span>

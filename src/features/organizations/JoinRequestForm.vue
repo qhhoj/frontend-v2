@@ -21,7 +21,9 @@ const send = () => {
       <TextArea v-model="reason" :maxlength="JOIN_REASON_MAX_LENGTH" rows="4" class="min-h-24" />
     </FormField>
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <span class="text-sm text-muted">{{ reason.length }} / {{ JOIN_REASON_MAX_LENGTH }}</span>
+      <span class="text-sm text-muted-foreground"
+        >{{ reason.length }} / {{ JOIN_REASON_MAX_LENGTH }}</span
+      >
       <AppButton type="submit" tone="primary" :disabled="!canSend" :loading="busy">
         {{ $t('orgMembership.send') }}
       </AppButton>

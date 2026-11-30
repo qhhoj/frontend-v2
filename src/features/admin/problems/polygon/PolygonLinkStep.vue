@@ -58,14 +58,16 @@ const elapsed = computed(() => {
       data-testid="polygon-how-to"
       @toggle="onHowToToggle"
     >
-      <summary class="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-2 font-semibold">
+      <summary
+        class="flex min-h-(--qh-control) cursor-pointer flex-wrap items-center gap-x-2 font-semibold"
+      >
         <ChevronRight
           aria-hidden="true"
-          class="size-4 text-muted transition-transform group-open:rotate-90"
+          class="size-4 text-muted-foreground transition-transform group-open:rotate-90"
           :stroke-width="1.75"
         />
         {{ $t('admin.polygonLink.howTo.fold') }}
-        <span class="text-meta font-normal text-muted">{{
+        <span class="text-meta font-normal text-muted-foreground">{{
           $t('admin.polygonLink.howTo.foldMeta')
         }}</span>
       </summary>
@@ -77,7 +79,7 @@ const elapsed = computed(() => {
         <label for="polygon-link" class="font-semibold">{{
           $t('admin.polygonLink.link.label')
         }}</label>
-        <p id="polygon-link-hint" class="text-sm text-muted">
+        <p id="polygon-link-hint" class="text-sm text-muted-foreground">
           {{ $t('admin.polygonLink.link.hint', { account }) }}
         </p>
         <input
@@ -96,22 +98,22 @@ const elapsed = computed(() => {
         <p
           id="polygon-link-parts"
           aria-live="polite"
-          class="flex min-h-6 flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted"
+          class="flex min-h-6 flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground"
         >
           <template v-if="parts">
             <span
               >{{ $t('admin.polygonLink.link.token') }}
-              <strong class="font-mono text-content">{{ parts.token }}</strong></span
+              <strong class="font-mono text-foreground">{{ parts.token }}</strong></span
             >
             <span aria-hidden="true">·</span>
             <span
               >{{ $t('admin.polygonLink.link.owner') }}
-              <strong class="font-mono text-content break-all">{{ parts.owner }}</strong></span
+              <strong class="font-mono text-foreground break-all">{{ parts.owner }}</strong></span
             >
             <span aria-hidden="true">·</span>
             <span
               >{{ $t('admin.polygonLink.link.problem') }}
-              <strong class="font-mono text-content break-all">{{ parts.name }}</strong></span
+              <strong class="font-mono text-foreground break-all">{{ parts.name }}</strong></span
             >
             <span v-if="isChecking">{{ $t('admin.polygonLink.link.checking') }}</span>
             <AdminChip
@@ -133,7 +135,7 @@ const elapsed = computed(() => {
         data-testid="polygon-link-slow"
       >
         <p>{{ $t('admin.polygonLink.link.slow.body') }}</p>
-        <p class="mt-1 flex items-center gap-1.5 text-muted">
+        <p class="mt-1 flex items-center gap-1.5 text-muted-foreground">
           <LoaderCircle aria-hidden="true" class="size-4 animate-spin" :stroke-width="1.75" />
           {{ $t('admin.polygonLink.link.slow.elapsed', { time: elapsed }) }}
         </p>

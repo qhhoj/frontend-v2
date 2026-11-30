@@ -52,7 +52,7 @@ const resultName = (code: ResultCode) =>
     >
       <table data-testid="problem-results" class="w-full min-w-[720px] border-collapse">
         <thead>
-          <tr class="text-left text-meta text-muted">
+          <tr class="text-left text-meta text-muted-foreground">
             <th scope="col" class="px-4 py-3 font-medium">
               {{ $t('contests.stats.columns.label') }}
             </th>
@@ -74,21 +74,23 @@ const resultName = (code: ResultCode) =>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="problem in problems" :key="problem.problemId" class="border-t border-line">
+          <tr v-for="problem in problems" :key="problem.problemId" class="border-t border-border">
             <th
               scope="row"
-              class="px-4 py-3 text-left font-display text-subtitle leading-7 font-bold"
+              class="px-4 py-3 text-left text-subtitle leading-7 font-semibold tracking-tight"
             >
               {{ problem.label }}
             </th>
             <td class="px-4 py-3">
               <div class="font-medium">{{ problem.name }}</div>
-              <div class="font-mono text-caption leading-4 text-muted">{{ problem.code }}</div>
+              <div class="font-mono text-caption leading-4 text-muted-foreground">
+                {{ problem.code }}
+              </div>
             </td>
             <td class="px-4 py-3">
               <div
                 aria-hidden="true"
-                class="flex h-3 gap-px overflow-hidden rounded-pill bg-surface-hover"
+                class="flex h-3 gap-px overflow-hidden rounded-pill bg-accent"
               >
                 <span
                   v-for="segment in resultSegments(problem.results, problem.total)"
@@ -119,6 +121,8 @@ const resultName = (code: ResultCode) =>
         </tbody>
       </table>
     </Card>
-    <p class="px-1 text-caption leading-4 text-muted">{{ $t('contests.stats.errNote') }}</p>
+    <p class="px-1 text-caption leading-4 text-muted-foreground">
+      {{ $t('contests.stats.errNote') }}
+    </p>
   </section>
 </template>

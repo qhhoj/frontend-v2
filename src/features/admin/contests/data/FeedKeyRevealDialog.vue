@@ -35,11 +35,13 @@ const rows = computed(() => [
     </p>
     <dl class="flex flex-col gap-3">
       <div v-for="row in rows" :key="row.id" class="flex flex-col gap-1">
-        <dt class="text-sm text-muted">{{ $t(`admin.contestData.feed.reveal.rows.${row.id}`) }}</dt>
+        <dt class="text-sm text-muted-foreground">
+          {{ $t(`admin.contestData.feed.reveal.rows.${row.id}`) }}
+        </dt>
         <dd class="flex min-w-0 items-center gap-2">
           <code
             :data-testid="`reveal-${row.id}`"
-            class="min-w-0 flex-1 rounded-cell bg-surface-strong px-3 py-2 font-mono text-sm break-all"
+            class="min-w-0 flex-1 rounded-cell bg-muted px-3 py-2 font-mono text-sm break-all"
             >{{ row.value }}</code
           >
           <CopyButton
@@ -49,7 +51,7 @@ const rows = computed(() => [
         </dd>
       </div>
     </dl>
-    <p class="text-sm text-muted">
+    <p class="text-sm text-muted-foreground">
       {{
         $t('admin.contestData.feed.reveal.meta', {
           mode: $t(`admin.contestData.feed.modes.${minted.mode}`),

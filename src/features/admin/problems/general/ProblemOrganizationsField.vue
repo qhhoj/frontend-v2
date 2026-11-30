@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Chip from '@/components/ui/Chip.vue';
 import { computed, ref, useId } from 'vue';
 import { Lock } from 'lucide-vue-next';
+import Chip from '@/components/ui/Chip.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
@@ -76,17 +76,19 @@ function add() {
       <li v-for="organizationId in ids" :key="organizationId" data-testid="organization-chip">
         <Chip
           v-if="!lockReason(organizationId)"
+          size="md"
           removable
           :remove-label="$t('admin.ui.removeChip', { name: nameOf(organizationId) })"
           @remove="remove(organizationId)"
-          >{{ nameOf(organizationId) }}</Chip
         >
-        <Chip v-else :icon="Lock" :title="lockReason(organizationId)!"
-          >{{ nameOf(organizationId)
-          }}<span class="sr-only"> {{ lockReason(organizationId) }}</span></Chip
-        >
+          {{ nameOf(organizationId) }}
+        </Chip>
+        <Chip v-else size="md" :icon="Lock" :title="lockReason(organizationId)!">
+          {{ nameOf(organizationId) }}
+          <span class="sr-only">{{ lockReason(organizationId) }}</span>
+        </Chip>
       </li>
-      <li v-if="ids.length === 0" class="text-sm text-muted">
+      <li v-if="ids.length === 0" class="text-sm text-muted-foreground">
         {{ $t('admin.problems.people.orgSite') }}
       </li>
     </ul>
@@ -103,8 +105,8 @@ function add() {
       <option value="">{{ $t('admin.problems.people.orgAdd') }}</option>
       <option v-for="owner in addable" :key="owner.id" :value="owner.id">{{ owner.name }}</option>
     </select>
-    <p v-if="error" :id="`${id}-error`" class="text-sm text-negative">{{ error }}</p>
-    <p v-else :id="`${id}-hint`" class="text-caption leading-4 text-muted">
+    <p v-if="error" :id="`${id}-error`" class="text-sm text-destructive">{{ error }}</p>
+    <p v-else :id="`${id}-hint`" class="text-caption leading-4 text-muted-foreground">
       {{ $t('admin.problems.people.orgMoveHint') }}
     </p>
     <Notice v-if="isSiteMoveRefused" tone="warning" compact data-testid="organization-site-notice">

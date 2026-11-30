@@ -23,7 +23,6 @@
   "cannotEdit": "Tài khoản này không sửa được kỳ thi {key}.",
   "index": {
     "title": "Kỳ thi",
-    "titleOwn": "Kỳ thi của tôi",
     "lead": "Tìm, lọc và mở kỳ thi bạn quản trị.",
     "create": "Tạo kỳ thi"
   },
@@ -37,10 +36,10 @@
     "empty": "Chưa có kỳ thi nào.",
     "columns": {
       "contest": "Kỳ thi",
-      "state": "Trạng thái",
+      "phase": "Giai đoạn",
       "time": "Thời gian",
       "users": "Thí sinh",
-      "flags": "Ghi chú"
+      "flags": "Trạng thái"
     },
     "window": "{start} → {end}",
     "scopeLabel": "Phạm vi",
@@ -73,10 +72,6 @@
       "rated": "{value}",
       "from": "Từ {value}",
       "before": "Trước {value}"
-    },
-    "state": {
-      "draft": "Bản nháp",
-      "frozen": "Đóng băng bảng"
     },
     "badges": {
       "hidden": "Đang ẩn",
@@ -147,6 +142,7 @@
       "labelNumeric": "1, 2, 3…",
       "pointsPrecision": "Số chữ số điểm",
       "formatConfigTitle": "Cấu hình thể thức {format}",
+      "formatConfigNote": "Trường thay đổi theo thể thức; đổi thể thức sẽ về cấu hình mặc định của thể thức đó.",
       "formatNoOptions": "Thể thức này không có tùy chọn.",
       "runPretestsOnly": "Chỉ chạy pretest",
       "hideProblemTags": "Ẩn thẻ bài",
@@ -164,6 +160,7 @@
       "rankingAccessCode": "Mã xem bảng xếp hạng",
       "removeRankingAccessCode": "Bỏ mã xem bảng",
       "isPrivate": "Riêng tư",
+      "isPrivateHint": "Chỉ danh sách thí sinh được chọn.",
       "privateContestants": "Thí sinh được chọn",
       "isOrganizationPrivate": "Riêng tư theo tổ chức",
       "organizations": "Tổ chức",
@@ -177,8 +174,10 @@
       "rateExclude": "Loại khỏi rating",
       "ogImage": "Ảnh xem trước liên kết",
       "logoOverrideImage": "Logo trong kỳ thi",
+      "optionsTitle": "Tùy chọn hiển thị và chấm",
       "runPretestsOnlyHint": "Trong giờ thi chỉ chấm pretest; chấm đủ test khi chấm cuối.",
-      "hideProblemTagsHint": "Thí sinh không thấy thẻ của bài."
+      "hideProblemTagsHint": "Thí sinh không thấy thẻ của bài.",
+      "isOrganizationPrivateHint": "Chỉ thành viên các tổ chức được chọn vào được."
     },
     "hints": {
       "key": "Không đổi được sau khi tạo.",
@@ -331,6 +330,26 @@
     "rejudgeLine": "Chấm lại hoặc tính lại điểm một bài:",
     "rejudgeLink": "tab Thao tác."
   },
+  "announcements": {
+    "composeTitle": "Đăng thông báo",
+    "titleLabel": "Tiêu đề",
+    "titleHint": "Tối đa 100 ký tự.",
+    "bodyLabel": "Nội dung (Markdown)",
+    "pushOn": "Đã bật gửi qua kênh trực tiếp.",
+    "pushOff": "Chưa bật gửi qua kênh trực tiếp. Bật ở tab Thông tin chung.",
+    "post": "Đăng thông báo",
+    "posted": "Đã đăng.",
+    "justPosted": "Vừa đăng",
+    "resend": "Gửi lại cho những người chưa nhận được",
+    "resent": "Đã gửi lại cho những người chưa nhận được.",
+    "deleteTitle": "Xóa thông báo “{title}”?",
+    "deleteBody": "Thí sinh không còn thấy thông báo này.",
+    "empty": "Chưa có thông báo nào.",
+    "pager": "{total} thông báo · trang {page} của {pages}",
+    "pagerLabel": "Trang thông báo",
+    "listLabel": "Các thông báo đã đăng",
+    "titleError": "Tiêu đề từ 1 đến 100 ký tự."
+  },
   "ranking": {
     "official": {
       "title": "Bảng xếp hạng chính thức",
@@ -356,16 +375,16 @@
       "empty": "Chưa có bảng chính thức."
     },
     "link": {
-      "title": "Liên kết xếp hạng",
+      "title": "Liên kết xếp hạng công khai",
       "none": "Chưa có liên kết? Nhấn Tạo liên kết để sinh đường dẫn mới; trạng thái ban đầu theo cấu hình kỳ thi.",
       "create": "Tạo liên kết",
       "activeLine": "Liên kết đang hoạt động. Người có đường dẫn xem được bảng xếp hạng không cần đăng nhập.",
-      "inactiveLine": "Liên kết đã hết hạn hoặc đang đóng.",
+      "inactiveLine": "Liên kết đã hết hạn hoặc đang riêng tư.",
       "copy": "Sao chép đường dẫn",
       "regeneratedAt": "Tạo lại lúc {time}. Tạo lại làm mất hiệu lực đường dẫn cũ.",
       "statusLegend": "Trạng thái",
-      "statusPublic": "Mở cho người có liên kết",
-      "statusPrivate": "Đóng",
+      "statusPublic": "Công khai",
+      "statusPrivate": "Riêng tư",
       "expiryLegend": "Hết hạn",
       "expiryNone": "Không",
       "expiryMinutes": "Sau một số phút",
@@ -507,194 +526,5 @@
     "selectRow": "Chọn {name}"
   },
   "backToList": "Danh sách kỳ thi",
-  "participantCount": "{count} thí sinh",
-  "workbench": {
-    "back": "Kỳ thi của tôi",
-    "viewAsStudent": "Xem như học sinh",
-    "tabs": {
-      "setup": "Thiết lập và điều hành",
-      "results": "Kết quả",
-      "other": "Khác"
-    },
-    "sections": {
-      "time": "Thời gian và thể thức",
-      "problems": "Bài",
-      "participants": "Thí sinh",
-      "announcements": "Thông báo",
-      "info": "Giới thiệu và người phụ trách"
-    },
-    "plate": {
-      "label": "Trạng thái kỳ thi",
-      "state": "Trạng thái",
-      "timeline": "Kỳ thi trên trục thời gian",
-      "sentence": {
-        "hidden": "Đang ẩn · học sinh chưa thấy kỳ thi",
-        "upcoming": "Đang hiện · học sinh thấy kỳ thi, chưa bắt đầu",
-        "running": "Đang diễn ra · học sinh đang làm bài",
-        "ended": "Đã kết thúc · học sinh vẫn thấy kỳ thi"
-      },
-      "clock": {
-        "upcoming": "Bắt đầu lúc {time}.",
-        "running": "Kết thúc lúc {time}.",
-        "ended": "Đã kết thúc lúc {time}."
-      },
-      "gaps": {
-        "loading": "Đang kiểm tra các bài…",
-        "none": "Đã có bài và quy định thí sinh.",
-        "noProblems": "Chưa có bài",
-        "problemSetup": "Bài {label} chưa xong thiết lập",
-        "open": "Chưa giới hạn thí sinh: ai thấy kỳ thi cũng vào được"
-      },
-      "freeze": "Đóng băng bảng xếp hạng {minutes} phút cuối, từ {time}.",
-      "saveFirst": "Lưu trước",
-      "show": {
-        "button": "Hiện cho học sinh",
-        "title": "Hiện kỳ thi {key} cho học sinh?",
-        "body": "Người được phép tham gia sẽ thấy kỳ thi trong danh sách và vào được khi đến giờ.",
-        "confirm": "Hiện kỳ thi",
-        "warning": "Kỳ thi còn thiếu"
-      },
-      "hide": {
-        "button": "Ẩn",
-        "title": "Ẩn kỳ thi {key}?",
-        "body": "Học sinh không còn thấy kỳ thi. Bài nộp và kết quả vẫn giữ; hiện lại bất cứ lúc nào.",
-        "confirm": "Ẩn kỳ thi"
-      }
-    },
-    "time": {
-      "more": "Thêm: đăng ký, khóa chấm, nhãn bài, rating, bộ nhớ đệm",
-      "freeze": "đóng băng {minutes} phút cuối",
-      "startFirst": "Chọn giờ bắt đầu trước",
-      "scoreboardLabel": "Bảng xếp hạng",
-      "scoreboard": {
-        "V": "Học sinh thấy",
-        "H": "Ẩn với học sinh",
-        "C": "Ẩn trong lúc thi",
-        "P": "Ẩn trong lượt tham gia"
-      },
-      "noFreeze": "Thể thức {format} không đóng băng bảng xếp hạng; số này chỉ có tác dụng với ICPC và VNOJ."
-    },
-    "problems": {
-      "setup": "Thiết lập",
-      "total": "{count} bài · tổng {points} điểm",
-      "none": "Chưa có bài",
-      "rescore": "Lưu danh sách bài sẽ tính lại điểm của kỳ thi.",
-      "showLimits": "Thêm cột: cắt output, số lần nộp tối đa",
-      "hideLimits": "Ẩn cột cắt output và số lần nộp"
-    },
-    "participants": {
-      "label": "Ai được tham gia",
-      "list": "Người đã vào kỳ thi",
-      "more": "Thêm: cấm tài khoản, cấm máy chấm",
-      "modes": {
-        "organization": "Cả tổ chức",
-        "code": "Ai có mã vào",
-        "list": "Danh sách chọn",
-        "open": "Không giới hạn"
-      },
-      "notes": {
-        "organization": "Chỉ thành viên các tổ chức đã chọn thấy và vào được kỳ thi.",
-        "code": "Ai cũng thấy kỳ thi; phải nhập đúng mã mới vào thi được.",
-        "list": "Chỉ các tài khoản trong danh sách thấy và vào được kỳ thi.",
-        "open": "Ai cũng thấy kỳ thi; tài khoản nào cũng vào thi được."
-      },
-      "joined": "Đã vào: {count} thí sinh.",
-      "mixed": "Kỳ thi đang giới hạn bằng nhiều cách cùng lúc ({modes}); thí sinh phải qua tất cả. Chọn một cách nếu muốn bỏ các cách còn lại.",
-      "code": {
-        "set": "Đặt mã vào",
-        "replace": "Đặt mã mới"
-      },
-      "gaps": {
-        "organization": "Chưa chọn tổ chức",
-        "list": "Danh sách thí sinh còn trống",
-        "code": "Chưa nhập mã vào"
-      },
-      "changes": {
-        "title": "Khi lưu",
-        "removed": {
-          "organizationNamed": "Bỏ giới hạn tổ chức {names}",
-          "organization": "Bỏ giới hạn theo tổ chức ({count} tổ chức)",
-          "list": "Bỏ danh sách {count} thí sinh",
-          "code": "Bỏ mã vào"
-        },
-        "added": {
-          "organization": "Thêm giới hạn theo tổ chức",
-          "list": "Thêm giới hạn theo danh sách",
-          "code": "Thêm mã vào"
-        }
-      },
-      "refused": "Máy chủ từ chối thay đổi người tham gia",
-      "widen": {
-        "title": "Bỏ giới hạn người tham gia của {key}?",
-        "intro": "Lần lưu này:",
-        "see": {
-          "everyone": "Thấy kỳ thi: mọi người, kể cả khách chưa đăng nhập.",
-          "organization": "Thấy kỳ thi: chỉ thành viên các tổ chức đã chọn.",
-          "list": "Thấy kỳ thi: chỉ các tài khoản trong danh sách.",
-          "both": "Thấy kỳ thi: chỉ thành viên các tổ chức đã chọn có tên trong danh sách."
-        },
-        "join": {
-          "everyone": "Vào thi: mọi tài khoản đã đăng nhập.",
-          "organization": "Vào thi: thành viên các tổ chức đã chọn.",
-          "list": "Vào thi: các tài khoản trong danh sách.",
-          "both": "Vào thi: thành viên các tổ chức đã chọn có tên trong danh sách."
-        },
-        "withCode": "Phải nhập đúng mã vào.",
-        "withoutCode": "Không cần mã vào.",
-        "shown": "Kỳ thi đang hiện: thay đổi có hiệu lực ngay khi lưu.",
-        "hidden": "Kỳ thi đang ẩn: thay đổi có hiệu lực khi bạn hiện kỳ thi.",
-        "confirm": "Bỏ giới hạn và lưu"
-      }
-    },
-    "announcements": {
-      "summary": "Một ô soạn; học sinh thấy ngay trong kỳ thi"
-    },
-    "info": {
-      "summary": "Tên, mô tả, thẻ, người phụ trách, quy định"
-    },
-    "save": {
-      "parts": {
-        "settings": "Thiết lập kỳ thi",
-        "problems": "Danh sách bài"
-      }
-    },
-    "tools": {
-      "label": "Khi kỳ thi diễn ra",
-      "summary": "Bài nộp của kỳ thi · Chấm lại · Tương đồng",
-      "open": "Mở",
-      "submissions": {
-        "title": "Bài nộp của kỳ thi",
-        "problem": "Bài",
-        "allProblems": "Tất cả",
-        "user": "Lọc theo thí sinh",
-        "userPlaceholder": "Thí sinh: tên đăng nhập, Enter để lọc",
-        "shown": "{shown} / {total}",
-        "seeAll": "Xem tất cả",
-        "empty": "Chưa có bài nộp nào trong kỳ thi này.",
-        "emptyFiltered": "Không có bài nộp nào khớp bộ lọc.",
-        "pickAll": "Chọn cả {count} bài đang hiện",
-        "bulkLine": "{count} bài nộp đã chọn trong kỳ thi này.",
-        "rescoreNote": "Trong một kỳ thi, tính lại điểm luôn tính lại kết quả của cả kỳ thi, không riêng các bài nộp đã chọn."
-      },
-      "rejudge": {
-        "title": "Chấm lại",
-        "line": "Phạm vi: {scope} · {user} · {results} · bài bị khóa: {locked}"
-      },
-      "similarity": {
-        "title": "Tương đồng",
-        "running": "Kỳ thi này đang có một lượt chưa xong.",
-        "pairsTitle": "Các cặp giống nhau nhất",
-        "pairsShown": "{shown} cặp giống nhau nhất / {total}",
-        "allPairs": "Xem tất cả cặp, có bộ lọc"
-      }
-    },
-    "results": {
-      "ranking": "Bảng chính thức và liên kết xếp hạng"
-    },
-    "other": {
-      "data": "Dữ liệu",
-      "copy": "Nhân bản",
-      "danger": "Vùng nguy hiểm"
-    }
-  }
+  "participantCount": "{count} thí sinh"
 }

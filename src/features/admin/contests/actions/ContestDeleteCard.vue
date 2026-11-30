@@ -16,13 +16,13 @@ const blockedBy = computed(() => deleteBlockedBy(props.contest.settings?.isVisib
 <template>
   <section
     data-testid="action-delete"
-    class="flex flex-col gap-3 rounded-card border border-negative bg-surface-solid p-5"
+    class="flex flex-col gap-3 rounded-card border border-destructive bg-card p-5"
   >
-    <h3 class="m-0 text-base font-semibold text-negative">
+    <h3 class="m-0 text-base font-semibold text-destructive">
       {{ $t('admin.contestOps.delete.title') }}
     </h3>
-    <p class="text-sm text-muted">{{ $t('admin.contestOps.delete.description') }}</p>
-    <p v-if="blockedBy" class="text-sm text-muted">{{ blockedBy }}</p>
+    <p class="text-sm text-muted-foreground">{{ $t('admin.contestOps.delete.description') }}</p>
+    <p v-if="blockedBy" class="text-sm text-muted-foreground">{{ blockedBy }}</p>
     <button
       v-else
       type="button"

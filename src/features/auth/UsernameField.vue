@@ -27,9 +27,9 @@ const TONES = {
 } as const;
 const LINE = {
   idle: { key: '', icon: null, colour: '' },
-  checking: { key: 'auth.usernameChecking', icon: LoaderCircle, colour: 'text-muted' },
+  checking: { key: 'auth.usernameChecking', icon: LoaderCircle, colour: 'text-muted-foreground' },
   available: { key: 'auth.usernameFree', icon: Check, colour: 'text-positive' },
-  taken: { key: 'auth.usernameBusy', icon: CircleAlert, colour: 'text-negative' },
+  taken: { key: 'auth.usernameBusy', icon: CircleAlert, colour: 'text-destructive' },
 } as const;
 /** One message under the field: a rule or server error replaces the live availability line. */
 const line = computed(() => ((problem.value ?? props.error) ? LINE.idle : LINE[status.value]));
@@ -70,7 +70,7 @@ const hintId = useId();
       >
         <template v-if="line.key">{{ $t(line.key) }}</template>
       </p>
-      <p v-if="!line.key" :id="hintId" class="col-start-1 row-start-1 text-muted">
+      <p v-if="!line.key" :id="hintId" class="col-start-1 row-start-1 text-muted-foreground">
         {{ $t('auth.usernameHint') }}
       </p>
     </div>

@@ -31,7 +31,7 @@ const columns = computed<AdminColumn[]>(() => [
     :label="$t('admin.users.create.results.caption')"
   >
     <template #cell-status="{ row }">
-      <span :class="row.status === 'created' ? 'text-verdict-ac' : 'text-negative'">
+      <span :class="row.status === 'created' ? 'text-verdict-ac' : 'text-destructive'">
         {{ $t(`admin.users.create.results.${row.status}`) }}
       </span>
     </template>

@@ -58,7 +58,7 @@ const CHIP_TONES = {
     </div>
     <div
       data-testid="preview"
-      class="min-h-40 overflow-auto rounded-row border border-line bg-surface-strong p-4"
+      class="min-h-40 overflow-auto rounded-row border border-border bg-muted p-4"
     >
       <UserContent :html="html" />
     </div>
@@ -69,9 +69,9 @@ const CHIP_TONES = {
           : $t('admin.pages.preview.paused')
       }}
     </Notice>
-    <p v-if="preview.failure.value" role="alert" class="text-sm text-negative">
+    <p v-if="preview.failure.value" role="alert" class="text-sm text-destructive">
       {{ failureTextOf(preview.failure.value) }}
     </p>
-    <p class="text-caption leading-4 text-muted">{{ $t('admin.pages.preview.hint') }}</p>
+    <p class="text-caption leading-4 text-muted-foreground">{{ $t('admin.pages.preview.hint') }}</p>
   </section>
 </template>

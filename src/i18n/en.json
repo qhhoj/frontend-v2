@@ -12,18 +12,9 @@
     "users": "Rankings",
     "blog": "Blog",
     "organizations": "Organizations",
-    "manage": "Manage",
-    "myProblems": "My problems",
-    "myContests": "My contests",
     "more": "More",
     "menu": "Menu",
-    "railCollapse": "Collapse the sidebar",
-    "railExpand": "Expand the sidebar",
-    "runningCount": "{count} running",
-    "me": "Me",
-    "back": "Back",
-    "breadcrumb": "Breadcrumb",
-    "rail": "Sidebar"
+    "openMenu": "Open the menu"
   },
   "pages": {
     "problem": "Problem",
@@ -67,15 +58,14 @@
     "contestReplay": "Replay",
     "contestBalloons": "Balloons",
     "contestBalloonsPrint": "Balloon run sheet",
+    "problemBest": "Best submissions",
     "runtimes": "Judges and languages",
     "postDrafts": "My drafts",
     "contestAll": "All statements",
-    "devKit": "Kit gallery",
     "contestProblemBest": "Best submissions of a problem",
     "paste": "Paste code",
     "share": "Shared link",
-    "settingsShares": "My links",
-    "tagProblems": "Tagged problems"
+    "settingsShares": "My links"
   },
   "contests": {
     "title": "Contests",
@@ -127,12 +117,17 @@
     "detail": {
       "authors": "Set by:",
       "freezeAt": "{time} freeze",
-      "endedOn": "Ended at {time}",
+      "freeze": "Freeze",
+      "timeLeft": "Time left",
+      "notStarted": "Not started yet",
+      "endedAt": "Ended at {time}",
       "elapsed": "{span} in",
       "notFoundTitle": "Contest not found",
       "notFoundBody": "This contest does not exist or is hidden from you.",
       "backToList": "Back to contests",
-      "aside": "Contest details"
+      "aside": "Contest details",
+      "ratingChange": "Your rating {change}",
+      "firstRating": "First rating: {rating}"
     },
     "problems": {
       "caption": "Contest problems",
@@ -140,7 +135,7 @@
         "label": "Problem",
         "name": "Name",
         "points": "Points",
-        "own": "Mine",
+        "own": "Yours",
         "open": "Open"
       },
       "open": "Open",
@@ -153,6 +148,7 @@
       "afterStart": "The problems show when the contest starts and you enter.",
       "afterJoin": "The problems show as soon as you enter.",
       "hidden": "The problems are not public yet.",
+      "heading": "Problems",
       "printAll": "Print all statements"
     },
     "announcements": {
@@ -285,13 +281,13 @@
       "ratedOnly": "Rated only",
       "allGroups": "View all groups",
       "timeLeft": "{span} left",
-      "next": "Next contest: {name} · {when}",
       "perParticipation": "{span} per participation, from the moment you enter",
       "enter": "Enter",
       "searchPlaceholder": "Search by key or name",
+      "startsIn": "starts {relative}",
       "viewAndRegister": "View & register",
+      "endedRegion": "Ended contests, scrolls sideways",
       "shownOf": "{shown} of {total}",
-      "count": "{n} contest | {n} contests",
       "view": "View",
       "codeNeeded": "Code needed",
       "badges": {
@@ -301,8 +297,7 @@
       },
       "columns": {
         "contest": "Contest",
-        "when": "Date",
-        "length": "Length",
+        "when": "Date · length",
         "format": "Format",
         "participants": "Contestants",
         "action": "Action"
@@ -310,6 +305,7 @@
       "empty": {
         "running": "No contest is running",
         "upcoming": "No upcoming contest",
+        "upcomingHint": "Nothing is scheduled yet. Meanwhile, take an ended contest as a virtual run.",
         "seeEnded": "See ended contests",
         "ended": "No contest has ended yet",
         "noMatch": "No contest matches these filters",
@@ -380,20 +376,6 @@
       "title": "Start now?",
       "body": "The {span} clock runs from the moment you click and cannot be paused.",
       "wait": "Not yet"
-    },
-    "plate": {
-      "label": "Clock and results of the contest",
-      "left": "time left",
-      "startsIn": "starts in",
-      "freezeIn": "Freeze in",
-      "start": "Start",
-      "length": "Length",
-      "rating": "Rating",
-      "timeline": "Contest timeline",
-      "now": "Now: {elapsed}",
-      "event": "{elapsed} · Problem {problem}: {verdict}",
-      "eventsNote": "The dots on the scale are your submissions.",
-      "freezeNote": "Hatched zone: the scoreboard is frozen from {time}."
     }
   },
   "placeholder": {
@@ -670,55 +652,25 @@
   },
   "appearance": {
     "title": "Appearance",
+    "customLook": "Use my own look",
+    "customLookHelp": "Off: you see the site's own look. On: your choices below.",
     "mode": "Mode",
     "modeOption": {
       "light": "Light",
       "dark": "Dark",
       "auto": "Device"
     },
-    "contrast": "Contrast",
-    "contrastHelp": "High: darker text, borders and verdict colours. Until you choose, the page follows your device.",
-    "contrastOption": {
-      "standard": "Standard",
-      "high": "High"
-    },
-    "backgroundTitle": "Page background",
-    "backgroundHelp": "A faint pattern behind the page; cards, tables and text stay on solid surfaces. Low-power mode shows a flat tint.",
-    "background": {
-      "none": "None",
-      "paper": "Paper",
-      "grainy": "Grainy gradient",
-      "contour": "Contour lines",
-      "halftone": "Halftone",
-      "dither": "Dithered",
-      "stipple": "Stippled",
-      "landscape": "Landscape"
-    },
-    "paletteTitle": "Colour palette",
-    "paletteHelp": "The page's grounds, text and result colours. Every palette is checked so text stays readable in light, dark and high contrast. The choice is kept in this browser.",
-    "palette": {
-      "sonmai": "Sơn mài (lacquer)",
-      "catppuccin-mocha": "Catppuccin Mocha",
-      "catppuccin-frappe": "Catppuccin Frappé",
-      "palletism": "Palletism",
-      "wonderlist": "Wonderlist",
-      "motionin": "Motionin",
-      "iris": "Iris",
-      "lagoon": "Lagoon",
-      "lotus": "Lotus",
-      "ink": "Ink",
-      "plum": "Plum",
-      "petrol": "Petrol",
-      "paper": "Paper"
-    },
     "accentTitle": "Accent",
-    "accentHelp": "Every accent is checked for readable text in light, dark and high contrast.",
+    "accentHelp": "Every preset is checked for readable text in light and dark.",
     "accent": {
-      "ultramarine": "Ultramarine",
-      "teal": "Teal",
-      "plum": "Plum",
-      "terracotta": "Terracotta",
-      "graphite": "Graphite"
+      "clay": "Clay",
+      "orchid": "Orchid",
+      "ocean": "Ocean",
+      "mint": "Mint",
+      "sunset": "Sunset",
+      "gold": "Gold",
+      "mono": "Mono",
+      "red": "Red"
     },
     "reset": "Reset to site default",
     "useSite": "Use site default",
@@ -731,8 +683,7 @@
     "previewTag": "dynamic programming",
     "showingSite": "Showing the site's own look",
     "savedAccount": "Saved to your account · applies on every device",
-    "savedBrowser": "Saved in this browser · sign in to keep it on every device",
-    "migrated": "QHHOJ has a new look. Your earlier choices moved to the nearest colours; change them in Settings › Appearance."
+    "savedBrowser": "Saved in this browser · sign in to keep it on every device"
   },
   "bitRoam": {
     "title": "Bits around the page",
@@ -743,6 +694,10 @@
     "stillNote": "The Bits stand still in low-power mode or with reduced motion.",
     "resting": "The Bits are resting until this session ends",
     "callBack": "Call back"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
   },
   "locale": {
     "switchTo": "Chuyển sang tiếng Việt",
@@ -760,6 +715,11 @@
     },
     "noAccountPrompt": "No account yet?",
     "resendLink": "Resend the activation email",
+    "brand": {
+      "headline": "Practice algorithms every day, with Bit.",
+      "lead": "Submit, see your verdict at once and climb the rankings.",
+      "counts": "{problems} problems · {users} members"
+    },
     "notice": {
       "passwordReset": "Your password was changed. Sign in again."
     },
@@ -1012,13 +972,11 @@
     "already_participating": "This user already has a live participation in the contest.",
     "participation_has_submissions": "The participation has submissions, so it cannot be deleted.",
     "file_unreadable": "The file can no longer be read (moved, changed or deleted); pick it again.",
-    "upload_still_processing": "The server is still processing the upload; reload the page to see the result.",
-    "problem_has_no_tests": "This problem has no tests yet, so it cannot be judged.",
-    "final_pending_limit": "Too many of your submissions wait for the final judging. Wait until the contest has judged them.",
-    "spectator_cannot_submit": "You are watching this contest as a spectator, so you cannot submit."
+    "upload_still_processing": "The server is still processing the upload; reload the page to see the result."
   },
   "common": {
     "clearSearch": "Clear search",
+    "clearChoice": "Clear selection",
     "scrollHint": "Swipe sideways to see more columns →",
     "retry": "Retry",
     "loading": "Loading…",
@@ -1137,30 +1095,22 @@
       "afternoon": "Good afternoon, {username}",
       "evening": "Good evening, {username}"
     },
-    "posts": "News",
-    "newProblems": "New problems",
-    "mine": {
-      "title": "My problems",
-      "empty": "You have no problems yet.",
-      "create": "New problem"
-    },
-    "recentSubmissions": "Your recent submissions",
-    "continue": {
-      "title": "Continue",
-      "empty": "You have no unfinished problem.",
-      "all": "All problems",
-      "map": "Problem map",
-      "mapSummary": "{solved} of {total} problems solved",
-      "solved": "solved",
-      "unsolved": "not solved",
-      "attempted": "in progress"
-    },
+    "ratingDelta": "{delta} at the last contest",
+    "ratingTier": "Rating · {tier}",
+    "ratingChart": "Rating over {count} contest, from {first} to {last} | Rating over {count} contests, from {first} to {last}",
+    "solved": "Solved",
+    "solvedUnrated": "Problems solved · no rating yet",
+    "points": "Points",
+    "rank": "Rank",
+    "recentSubmissions": "Recent submissions",
+    "continue": "Continue: {problem}",
     "noSubmissions": "You have not submitted anything yet.",
+    "noLiveContest": "No contest is running.",
     "browseContests": "Browse contests",
     "anon": {
       "title": "Quoc Hoc Hue Online Judge",
       "body": "The online judge of Quoc Hoc Hue High School for the Gifted.",
-      "register": "Sign up",
+      "register": "Create an account",
       "signIn": "Sign in",
       "problems": "Browse problems",
       "bit": "Bit in a graduation cap",
@@ -1170,47 +1120,25 @@
         "submissions": "submissions",
         "contests": "contests"
       },
+      "running": "Running contests",
+      "allContests": "All contests",
+      "contestants": "{key} · {count} contestants",
       "elapsed": "{percent}% of the time has passed",
+      "viewContest": "View contest",
       "newPosts": "New posts",
+      "allPosts": "All posts",
       "score": "{score} points",
       "topPp": "Top performance points",
       "pp": "{pp} PP",
       "leaderboard": "Leaderboard",
       "noPerformers": "No one has performance points yet."
-    },
-    "upcomingContests": "Coming contests",
-    "otherContests": "Other contests",
-    "allContests": "All contests",
-    "plate": {
-      "label": "Contest",
-      "mine": "Running · you are in",
-      "running": "Running",
-      "upcoming": "Coming",
-      "timeLeft": "Time left",
-      "startsIn": "Starts in",
-      "rank": "Your rank",
-      "score": "Score",
-      "contestants": "Contestants",
-      "start": "Start",
-      "length": "Length",
-      "enter": "Go to the problems",
-      "join": "Join",
-      "timeline": "Contest timeline",
-      "now": "Now: {time}",
-      "none": "No contest is running or coming."
     }
   },
   "problem": {
     "copySample": "Copy sample",
     "tabs": {
       "statement": "Statement",
-      "editorial": "Editorial",
-      "submissions": "All submissions",
-      "mine": "My submissions",
-      "best": "Best"
-    },
-    "menu": {
-      "report": "Report a problem"
+      "editorial": "Editorial"
     },
     "tabsLabel": "Problem sections",
     "editorial": {
@@ -1220,13 +1148,7 @@
       "time": "Time",
       "memory": "Memory",
       "points": "Points",
-      "title": "Limits",
-      "inputFile": "Input file",
-      "outputFile": "Output file",
-      "fileWarning": "This problem reads and writes files, not the keyboard and the screen.",
-      "solvers": "{count} solver | {count} solvers",
-      "perLanguage": "Limits per language",
-      "judgedOn": "Judged on"
+      "acRate": "AC rate"
     },
     "noStatement": {
       "title": "No statement yet",
@@ -1249,8 +1171,19 @@
     "noSubmissions": "You have not submitted this problem yet.",
     "rail": {
       "railLabel": "Problem info",
+      "submit": {
+        "title": "Submit",
+        "open": "Submit",
+        "hint": "Opens the code editor at the bottom of the page."
+      },
       "facts": {
+        "solvers": "Solvers",
+        "io": "Input/Output",
+        "input": "Input",
+        "output": "Output",
+        "stdio": "Standard I/O",
         "status": "Status",
+        "untried": "Not tried",
         "contestPoints": "Contest points"
       },
       "mine": {
@@ -1259,24 +1192,34 @@
         "siteOutOf": "/ {max} problem points"
       },
       "links": {
+        "label": "Problem links",
+        "title": "Links",
+        "submissions": "All submissions",
+        "best": "Best submissions",
         "pdfStatement": "PDF statement",
-        "material": "Attached material"
+        "material": "Attached material",
+        "report": "Report a problem with this task"
       }
     },
-    "pdfRender": "Download PDF",
+    "pdfRender": "Download statement as PDF",
+    "externalJudge": "Judged on {oj}",
     "strip": {
       "partial": "partial",
-      "acRate": "AC rate"
-    },
-    "contestLabel": "Problem {label}"
+      "solves": "AC {rate}% · {count} solvers"
+    }
   },
   "problems": {
     "title": "Problems",
-    "otherJudges": "Problems on other judges",
     "results": "{n} result | {n} results",
+    "solvedCount": "{solved} solved",
     "search": "Code or name",
+    "types": "Filter by problem type",
+    "pointsAny": "Points",
+    "pointsFilter": "Filter by points",
     "listName": "Problem list",
+    "pointsRange": "Points {min}–{max}",
     "pointsAnyBound": "Any",
+    "pointsDone": "Done",
     "pointsMin": "Points from",
     "pointsMax": "Points to",
     "columns": {
@@ -1303,12 +1246,15 @@
     "random": "Random problem",
     "randomNone": "No matching problem.",
     "randomFailed": "Could not pick a problem, try again.",
+    "hideSolved": "Hide solved",
     "hasEditorial": "Has editorial",
     "filtering": "Filtering:",
     "clearAll": "Clear all",
     "removeFilter": "Remove filter: {name}",
     "pointsChip": "{min}–{max} points",
     "count": "{n} problem | {n} problems",
+    "legendPartial": "= partial scoring",
+    "legend": "Legend",
     "uncategorized": "Uncategorized",
     "attemptedLong": "Attempted, not solved",
     "notTried": "Not tried",
@@ -1320,18 +1266,13 @@
       "acRate": "AC",
       "userCount": "Solved"
     },
+    "solverCount": "{count} solved",
     "filterPanel": "Filters",
-    "partialHint": "partial scoring",
-    "hasEditorialHint": "Only problems with a published editorial",
-    "meta": {
-      "solvedLabel": "You solved",
-      "solvedOnly": "{solved} problems"
-    },
-    "solvedFilter": {
-      "label": "Filter by solved",
-      "any": "All",
-      "unsolved": "Unsolved",
-      "solved": "Solved"
+    "tier": {
+      "1": "Easy",
+      "2": "Medium",
+      "3": "Hard",
+      "4": "Very hard"
     }
   },
   "submissions": {
@@ -1345,16 +1286,16 @@
       "language": "language"
     },
     "listName": "Submissions",
+    "viewSource": "View source",
     "scrollRegion": "Submissions table, scrolls horizontally",
     "columns": {
       "verdict": "Verdict",
       "problem": "Problem",
       "user": "User",
-      "score": "Score",
-      "time": "Time",
-      "memory": "Memory",
+      "cost": "Time · Memory",
       "language": "Language",
       "when": "When",
+      "source": "Source code",
       "rank": "Rank"
     },
     "rail": {
@@ -1381,10 +1322,17 @@
       "positionOpen": "Page {page}"
     },
     "stats": {
+      "judgedToday": "judged today",
+      "acceptedToday": "accepted",
+      "queue": "waiting",
       "judges": "judges",
-      "noJudge": "no judge online"
+      "noJudge": "no judge online",
+      "unavailable": "Statistics unavailable",
+      "distribution": "Today's verdicts by result"
     },
-    "viewSource": "View source",
+    "queued": "In queue",
+    "queuedShort": "Wait",
+    "gradingShort": "Grading",
     "rowLabel": "Submission #{id} by {user} on {problem}: {verdict}",
     "liveAdded": "{count} new submission | {count} new submissions",
     "liveNew": "{count} new submission on the first page | {count} new submissions on the first page",
@@ -1399,7 +1347,6 @@
     },
     "live": "Live",
     "quick": {
-      "all": "All",
       "mine": "Mine",
       "accepted": "AC",
       "errors": "Errors",
@@ -1423,8 +1370,7 @@
       "label": "Score {percent}%",
       "grading": "{percent}% of the points judged"
     },
-    "mineSummary": "Your submissions · {count}",
-    "selectRow": "Select submission {id}"
+    "mineSummary": "Your submissions · {count}"
   },
   "ranking": {
     "public": {
@@ -1432,6 +1378,7 @@
       "notFoundTitle": "Ranking not found",
       "notFoundBody": "This link is wrong, switched off or expired."
     },
+    "summary": "{format} · {problems} problem · {participants} | {format} · {problems} problems · {participants}",
     "viewMode": "Board mode",
     "official": "Official",
     "withVirtual": "Include virtual",
@@ -1443,11 +1390,9 @@
       "afterParticipation": "The ranking opens once your participation ends.",
       "afterContest": "The ranking opens once the contest ends."
     },
+    "frozenTitle": "The board is frozen",
     "frozenBody": "In the last {minutes} minute new results show \"?\" until they are revealed. | In the last {minutes} minutes new results show \"?\" until they are revealed.",
-    "freeze": {
-      "label": "Frozen",
-      "pendingLabel": "Results pending"
-    },
+    "podium": "Top 3",
     "timeLeft": "Time left",
     "scrollRegion": "Scrollable ranking board",
     "columns": {
@@ -1456,19 +1401,18 @@
       "penalty": "Penalty",
       "score": "Score",
       "scoreTime": "Score · time",
-      "ratingChange": "Δ rating",
-      "scorePenalty": "Score · Penalty"
+      "ratingChange": "Δ rating"
     },
     "legend": {
-      "label": "Legend",
-      "fullPoints": "full score",
-      "partialPoints": "partial",
-      "zeroPoints": "no points",
-      "notAttempted": "not tried",
-      "solved": "solved after n wrong tries",
-      "failed": "n wrong tries",
-      "pending": "awaiting results",
-      "firstSolve": "first solve"
+      "firstSolve": "first solve",
+      "solved": "+n: solved after n wrong tries, with the time",
+      "failed": "−n: n wrong tries",
+      "pending": "?n: waiting to be revealed",
+      "firstPoints": "full points and first to solve",
+      "fullPoints": "green: the problem's full points",
+      "partialPoints": "Partial points, tinted in three steps",
+      "zeroPoints": "0: submitted, no points yet",
+      "notAttempted": "blank: not attempted"
     },
     "cell": {
       "firstSolve": "First solve, after {tries} wrong try, at {time} | First solve, after {tries} wrong tries, at {time}",
@@ -1481,7 +1425,6 @@
       "firstPointsAt": "First solve: {points} points at {time}"
     },
     "empty": "No contestants yet.",
-    "emptyAction": "See the problems",
     "disqualified": "Disqualified",
     "refreshFailed": "Could not refresh the board, retrying.",
     "scrollHint": "Swipe sideways to see the problems →",
@@ -1499,9 +1442,6 @@
       "button": "Publish results",
       "confirmTitle": "Publish the final results?",
       "confirmBody": "The board unfreezes for everyone and is rescored; contestants see the real results at once."
-    },
-    "pinned": {
-      "label": "Your row"
     }
   },
   "formats": {
@@ -1563,6 +1503,7 @@
       "sourceLength": "The source is longer than {max} characters."
     },
     "versions": "Compiler versions",
+    "close": "Close the submit panel",
     "result": {
       "atTest": "{verdict} on test {test}",
       "details": "See details",
@@ -1570,17 +1511,20 @@
     }
   },
   "submission": {
-    "step": {
-      "queued": "Queued",
-      "processing": "Processing",
-      "running": "Test {test}/{total}",
-      "grading": "Grading"
-    },
     "ringLabel": "Graded {graded} of {total} tests",
     "ringLabelPoints": "{percent}% of the points earned",
+    "provisional": "provisional score",
     "liveUpdates": "Live updates",
     "staleReload": "The connection stopped; reload to see the latest status",
     "reload": "Reload",
+    "facts": {
+      "problem": "Problem",
+      "user": "Author",
+      "language": "Language",
+      "judge": "Judge",
+      "submitted": "Submitted",
+      "contest": "Contest"
+    },
     "pretest": "This submission was graded on the pretests only.",
     "overview": {
       "title": "By subtask",
@@ -1614,28 +1558,28 @@
       "moreLosses": "+{count} more tests lost points · Table of {total} tests"
     },
     "cases": {
-      "title": "Tests",
-      "scrollRegion": "Tests, scrolls sideways",
+      "title": "Judging result",
+      "scrollRegion": "Judging result, scroll sideways",
       "none": "No test results yet",
       "test": "Test",
       "result": "Result",
       "time": "Time",
       "memory": "Memory",
       "points": "Points",
+      "pending": "Waiting",
       "batch": "Batch {number}",
       "compileLog": "Compiler message",
       "feedback": "Feedback",
       "extendedFeedback": "Detailed feedback",
       "output": "Output",
       "compileLogHidden": "Compilation error. The compile log shows only to viewers who may see the source.",
-      "expandAll": "Expand all",
-      "collapseAll": "Collapse all"
+      "detailsTitle": "Test details"
     },
     "source": {
       "title": "Source code",
       "copy": "Copy the source code",
       "collapse": "Collapse",
-      "expand": "Show source",
+      "expand": "Show source ({count} lines)",
       "lines": "{count} lines",
       "raw": "View raw source",
       "rawShort": "Raw",
@@ -1665,9 +1609,7 @@
     },
     "actions": {
       "problem": "Back to problem",
-      "resubmit": "Resubmit",
-      "resubmitFix": "Fix and resubmit",
-      "next": "Next problem"
+      "resubmit": "Resubmit"
     },
     "sourceLocked": {
       "signIn": "Sign in to see the source, if the problem allows it.",
@@ -1679,32 +1621,6 @@
       "problemScore": "Problem score {score} / {max}",
       "next": "Problem {label} · {name}",
       "minute": "{time} · minute {minute}"
-    },
-    "strip": {
-      "showAll": "Show all ({count})",
-      "onlyLost": "Only tests that lost points",
-      "allFull": "All {count} tests passed.",
-      "folded": "{count} passing tests are folded. Click to show them."
-    },
-    "plate": {
-      "label": "Judging result",
-      "verdict": "Result",
-      "score": "Score",
-      "provisional": "Provisional score",
-      "contestScore": "Contest score",
-      "failedAt": "{verdict} on test {number}",
-      "judging": "Judging test {current}/{total}",
-      "passed": "Tests passed",
-      "tests": "Tests",
-      "squares": "Result of each test",
-      "groupSquares": "Result of each subtask",
-      "testTitle": "Test {number}: {verdict}",
-      "groupTitle": "Subtask {number}: {verdict}",
-      "waitingTest": "Test {number}: waiting",
-      "slowest": "Slowest test",
-      "largest": "Peak memory",
-      "limit": "limit {limit}",
-      "ofLimit": "{value} of {limit}"
     }
   },
   "states": {
@@ -1880,6 +1796,7 @@
     "title": "Profile sections"
   },
   "orgs": {
+    "lead": "Classes, teams and clubs on QHHOJ",
     "open": "Open to join",
     "private": "Approval needed",
     "unlisted": "Hidden",
@@ -1920,9 +1837,7 @@
       "user": "User",
       "performancePoints": "PP",
       "points": "Points",
-      "problemCount": "Solved",
-      "organization": "Organization",
-      "join": "Joining"
+      "problemCount": "Solved"
     },
     "title": "Organizations",
     "filtersLabel": "Filter organizations",
@@ -1932,9 +1847,14 @@
       "open": "Open"
     },
     "rankLabel": "Rank",
+    "rankBadge": "Rank {rank}",
     "membersLabel": "Members",
+    "ppLabel": "Performance points",
     "act": {
-      "joined": "Joined"
+      "join": "Join",
+      "request": "Request",
+      "joined": "Joined",
+      "signIn": "Sign in"
     },
     "emptyPublicTitle": "No public organizations yet",
     "emptyPublicBody": "Once an organization goes public it will show up here.",
@@ -1946,15 +1866,13 @@
     "membersMeta": "{count} members",
     "manageCard": {
       "title": "Manage organization",
+      "lead": "You are an administrator",
       "shortcuts": "Management shortcuts",
       "problems": "The organization's problems",
       "contests": "The organization's contests",
       "requests": "Join requests",
       "pending": "{count} waiting"
-    },
-    "search": "Search organizations",
-    "showMore": "Show more",
-    "showLess": "Show less"
+    }
   },
   "orgMembership": {
     "signIn": "Sign in to join",
@@ -2009,8 +1927,11 @@
     "readMore": "Read more",
     "pager": "Post pages",
     "empty": "No posts yet",
+    "recentComments": "Recent comments",
     "noComments": "No comments yet.",
     "newProblems": "New problems",
+    "problemLine": "{code} · {date}",
+    "problemPoints": "{points} points",
     "topContributors": "Top contributors",
     "toLeaderboard": "Leaderboard",
     "title": "Blog",
@@ -2050,8 +1971,6 @@
     "deletedAccount": "Deleted account",
     "inPage": "on",
     "title": "Comments",
-    "showMore": "Show more",
-    "showLess": "Show less",
     "sectionLabel": "Comments on this page",
     "count": "{count} comment | {count} comments",
     "pageOf": "page {page} / {last}",
@@ -2073,8 +1992,7 @@
       "lock": "Lock comments",
       "unlock": "Unlock",
       "report": "Report",
-      "unhide": "Unhide",
-      "votes": "Who voted"
+      "unhide": "Unhide"
     },
     "composer": {
       "label": "Write a comment",
@@ -2197,14 +2115,7 @@
       "lockedOverride": "Other users can only read; you can still comment with the lock override.",
       "lockedBody": "Other users can only read."
     },
-    "unhideFailed": "Could not unhide the comment. Try again.",
-    "votes": {
-      "title": "Who voted",
-      "count": "{up} up · {down} down",
-      "loading": "Loading votes…",
-      "none": "No votes.",
-      "gone": "Deleted account"
-    }
+    "unhideFailed": "Could not unhide the comment. Try again."
   },
   "tickets": {
     "lead": "Report statement mistakes, wrong tests or site problems. Staff answer here.",
@@ -2274,8 +2185,7 @@
       "failedTitle": "The ticket was not sent",
       "rateLimitedWait": "Too many attempts. Try again in {seconds} seconds."
     },
-    "title": "Support tickets",
-    "pickOne": "Pick a ticket on the left to read it."
+    "title": "Support tickets"
   },
   "ticket": {
     "title": "Ticket",
@@ -2409,19 +2319,18 @@
       "on": {
         "title": "Always on",
         "body": "Fewer effects; text and colours stay.",
-        "preview": "Still Bit · flat background"
+        "preview": "Still Bit"
       },
       "off": {
         "title": "Always off",
         "body": "Every effect, even on a weak device.",
-        "preview": "Moving Bit · patterned background"
+        "preview": "Moving Bit"
       }
     },
     "machineOn": "This device: on",
     "machineOff": "This device: off",
     "effectsTitle": "When on",
     "effects": {
-      "background": "Page background shown as one flat colour",
       "motion": "No motion effects",
       "bit": "Bit is a still picture",
       "replay": "Ranking replay without moving rows",
@@ -2672,12 +2581,13 @@
     "changed": "The rules were just updated, please read them again.",
     "cardTitle": "Rules",
     "revision": "revision {revision}",
+    "read": "Read the rules",
+    "hide": "Collapse",
     "cardNote": "You will be asked to accept them when you register or take a virtual run.",
     "accepted": "Accepted revision {revision} at {time}"
   },
   "problemSwitcher": {
-    "collapse": "Collapse the problem list",
-    "expand": "Expand the problem list",
+    "limitsColumn": "Limits",
     "status": {
       "solved": "Solved",
       "tried": "Tried, not solved",
@@ -2691,20 +2601,7 @@
     "live": "In contest",
     "virtual": "Virtual #{run}",
     "spectate": "Spectating",
-    "rankingShort": "Ranking",
-    "sticky": {
-      "label": "Live contest bar"
-    },
-    "rank": "Rank {rank}",
-    "score": "{score} points",
-    "problems": "Problems of the contest",
-    "letter": {
-      "solved": "solved",
-      "partial": "partial score",
-      "failed": "tried, no points yet",
-      "pending": "judging",
-      "none": "not tried"
-    }
+    "rankingShort": "Ranking"
   },
   "balloons": {
     "tab": "Balloons",
@@ -2750,9 +2647,14 @@
     "searchPlaceholder": "Code or name",
     "tableCaption": "Organization problems",
     "columns": {
+      "code": "Code",
+      "name": "Name",
       "tags": "Tags",
-      "updated": "Updated"
+      "updated": "Updated",
+      "actions": "Actions"
     },
+    "selectAll": "Select every problem on this page",
+    "selectRow": "Select {code}",
     "archivedChip": "Archived",
     "noTags": "No tags",
     "editTags": "Tags",
@@ -2807,6 +2709,8 @@
       }
     },
     "bulk": {
+      "label": "Bulk actions",
+      "selected": "{count} problem selected | {count} problems selected",
       "tag": "Tag…",
       "archive": "Archive",
       "unarchive": "Unarchive",
@@ -3273,83 +3177,6 @@
         "title": "Source code is not public",
         "body": "The setter shows this problem's source code only to the submission's owner and testers."
       }
-    }
-  },
-  "rail": {
-    "next": {
-      "title": "Next contest",
-      "startsIn": "starts in {span}",
-      "endsAt": "ends {date}",
-      "upcomingDot": "A contest is coming up"
-    },
-    "live": "In contest",
-    "rank": "rank {rank}"
-  },
-  "search": {
-    "title": "Search",
-    "label": "Search pages, problems, contests, users",
-    "placeholder": "Page name, problem code, contest name…",
-    "results": "Search results",
-    "searching": "Searching…",
-    "failed": "A source could not be searched; results may be incomplete.",
-    "empty": "No results.",
-    "emptyAdvice": "Nothing matches. Try a problem code, a contest name or the start of a username.",
-    "tooShort": "Type at least {count} characters to search problems, contests and users.",
-    "count": "{count} result | {count} results",
-    "keys": "↑ ↓ to choose · Enter to open · Esc to close",
-    "groups": {
-      "pages": "Pages",
-      "problems": "Problems",
-      "contests": "Contests",
-      "users": "Users"
-    },
-    "inProblems": "Search the problem list"
-  },
-  "tags": {
-    "title": "Tagged problems",
-    "lead": "Problems from other judges, tagged by topic by our members.",
-    "search": "Search by name or code",
-    "pager": "Tagged problem pages",
-    "empty": "No tagged problems yet.",
-    "emptyFiltered": "No problem matches these filters.",
-    "facts": {
-      "problems": "Problems"
-    },
-    "filters": {
-      "anyTag": "Any tag",
-      "tag": "Tag",
-      "anyJudge": "Any judge",
-      "judge": "Judge"
-    },
-    "table": {
-      "name": "Problem",
-      "tags": "Tags",
-      "judge": "Judge",
-      "caption": "Tagged problems",
-      "more": "+{count}"
-    },
-    "add": {
-      "open": "Add a problem",
-      "title": "Add a problem",
-      "body": "Paste the link to a problem on another judge.",
-      "confirm": "Add",
-      "link": "Link",
-      "linkHint": "For example https://codeforces.com/problemset/problem/1/A",
-      "name": "Name"
-    },
-    "assign": {
-      "label": "Add a tag",
-      "placeholder": "Pick a tag",
-      "submit": "Add tag",
-      "pickFirst": "Pick a tag first"
-    },
-    "detail": {
-      "open": "Open on {judge}",
-      "theJudge": "the judge",
-      "tags": "Tags",
-      "noTags": "No tags yet.",
-      "addedBy": "added by",
-      "addedByGone": "a deleted user"
     }
   }
 }

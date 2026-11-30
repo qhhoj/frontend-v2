@@ -19,9 +19,8 @@ No file may gain a use, and every fix lowers its count.
     wrong area's file.
   - ESLint (`no-restricted-imports`, built from the same baselines) flags a new wrapper import as you type. A file
     listed for one wrapper is still refused the others.
-- **Only shrink:** `scripts/raw-elements.first.json` keeps the first baselines (its hash is pinned: a deliberate edit, such as a rule that now sees more uses, needs the new `sha256sum scripts/raw-elements.first.json` in the spec; the failure message says so).
-  `scripts/raw-elements.spec.ts` fails when a baseline holds a file or a count that the first one does not.
-- **Not checked:** specs, and the kit for raw elements (its job); a kit file importing a wrapper (a barrel) counts like any file. Opacity beside a `disabled`/`busy`/`pending` word in the same line counts as `disabled-opacity`, in the kit too; only the token class `opacity-(--qh-opacity-disabled)` passes; `{ uppercase: x }` counts as `uppercase`.
+- **Only shrink:** `npm run raw-elements:shrink` never raises or adds a count; review a baseline diff that grows one.
+- **Not checked:** specs, and the kit for raw elements and PrimeVue (its job); a kit file importing a wrapper (a barrel) counts like any file. Opacity beside a `disabled`/`busy`/`pending` word in the same line counts as `disabled-opacity`; `{ uppercase: x }` counts as `uppercase`.
 - **Bypasses closed:**
   - tags in any letter case (`<BUTTON>` renders a button);
   - `<component :is="'button'">`;
@@ -69,6 +68,7 @@ Uses, then files. The last M lane updates this table; the M lanes before it only
 | `AdminPageHeader`    | `features/admin/ui/AdminPageHeader.vue`           | 33 | 33 | `PageHeader`                                             |
 | `AdminRowMenu`       | `features/admin/ui/table/AdminRowMenu.vue`        | 29 | 18 | `RowMenu`                                                |
 | `AdminNotice`        | `features/admin/ui/feedback/AdminNotice.vue`      | 24 | 21 | `Notice`                                                 |
+| `GlassCard`          | `components/GlassCard.vue`                        | 23 | 20 | `Card`                                                   |
 | `SettingsNotice`     | `features/account/settings/SettingsNotice.vue`    | 27 | 20 | `Notice`                                                 |
 | `use-admin-toast`    | `features/admin/ui/feedback/use-admin-toast.ts`   | 18 | 18 | `useToast` (`components/ui/use-toast`)                   |
 | `AdminUserLabel`     | `features/admin/ui/AdminUserLabel.vue`            | 18 | 17 | `UserLink`                                               |
@@ -78,9 +78,8 @@ Uses, then files. The last M lane updates this table; the M lanes before it only
 | `AdminDrawer`        | `features/admin/ui/AdminDrawer.vue`               | 8 | 8 | `Drawer`                                                 |
 | `CommunityCard`      | `features/community/CommunityCard.vue`            | 5 | 5 | `Card` + `QueryState`                                    |
 | `AdminChoiceCards`   | `features/admin/ui/form/ChoiceCards.vue`          | 4 | 4 | `ChoiceCards` (`components/ui`)                          |
+| `PillTabs`           | `components/PillTabs.vue`                         | 9 | 3 | `Tabs`                                                   |
 | `SubmissionPager`    | `features/submissions/SubmissionPager.vue`        | 3 | 3 | `NumberedPager`                                          |
-| `AuthNotice`         | `features/auth/AuthNotice.vue`                    | 3 | 2 | `Notice`                                                 |
-| `admin-toasts`       | `features/admin/ui/feedback/admin-toasts.ts`      | 0 | 0 | `components/ui/toasts`                                   |
 
 A use is each reference to a name the import binds: a tag in either case (`<Badge>`, `<badge>`), a class constant, a
 type. An import whose names are unused counts once, as does each dynamic import or re-export. When the last importer of a
@@ -91,7 +90,7 @@ Not restricted, because they add behaviour the kit part lacks:
 - `AdminSwitch` and `AdminCheckbox` add `lockedBy`.
 - `MarkdownField` adds the staff preview call.
 - `UsernameChips` and `OrganizationChips` add the lookups over `ChipPicker`.
-- `ToolbarSelect` is gone: the toolbar filter select is `SelectField prefix` (2026-11-20).
+- `ToolbarSelect` is a native select dressed as a toolbar button, with no kit equal yet.
 - `button-classes.ts` is the kit's own recipe, for a link that looks like a button.
 
 ### Classes
@@ -100,12 +99,10 @@ Not restricted, because they add behaviour the kit part lacks:
 | ------------------ | ---- | ----- | ---------------------------------------------------------------------------- |
 | `verdict-tone`     | 77   | 31    | the status tones (`positive-bg`, `negative-bg`, success/danger/warning)      |
 | `fixed-size`       | 75   | 38    | the size steps (icons `size-3.5/4/5`, controls `min-h-(--qh-control)`); a skeleton copies the real markup |
-| `status-colour`    | 186  | 126   | a Chip or StatusDot tone, or a `cue-*` token (`DESIGN.md`)                   |
 | `uppercase`        | 25   | 19    | sentence case, `text-caption font-semibold`                                  |
-| `disabled-opacity` | 3    | 3     | the kit control's disabled state (`AppButton disabledReason`); the kit draws it           |
+| `disabled-opacity` | 3    | 3     | the kit control's muted disabled pair (`AppButton disabledReason`)           |
 
 - `fixed-size` is `size-`, `h-` or `min-h-` with a `[N px|rem]` value.
-- `status-colour` is a `positive`, `negative`, `warning` or `info` colour utility (`text-`, `bg-`, `border-` …, with or without `-bg`) outside the kit and the verdict parts.
 - `verdict-tone` is any `*-verdict-*` colour outside the verdict parts. Those parts are listed in `VERDICT_PARTS` and
   draw a submission's result or the viewer's solved state.
 
@@ -140,4 +137,4 @@ Whichever lane edits one of those files lowers its count.
 A moved or split file starts with no counts: move its uses to the kit in the same change. Shrink never adds an entry,
 and the spec refuses one the first baselines lack.
 
-Never add a file or raise a count, whether in a baseline or in `raw-elements.first.json`: a new file uses the kit.
+Never add a file or raise a count in a baseline: a new file uses the kit.

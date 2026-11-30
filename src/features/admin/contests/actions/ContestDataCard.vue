@@ -45,12 +45,14 @@ const isReady = computed(() => status.value?.state === 'ready');
       <h3 class="m-0 text-base font-semibold">
         {{ $t('admin.contests.actions.data.title') }}
       </h3>
-      <p class="text-sm text-muted">{{ $t('admin.contests.actions.data.description') }}</p>
+      <p class="text-sm text-muted-foreground">
+        {{ $t('admin.contests.actions.data.description') }}
+      </p>
     </header>
-    <p v-if="!isEnded" class="text-sm text-muted">
+    <p v-if="!isEnded" class="text-sm text-muted-foreground">
       {{ $t('admin.contests.actions.data.notEnded') }}
     </p>
-    <p v-else-if="isNotConfigured" class="text-sm text-muted">
+    <p v-else-if="isNotConfigured" class="text-sm text-muted-foreground">
       {{ $t('admin.contests.actions.data.notConfigured') }}
     </p>
     <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
@@ -64,8 +66,10 @@ const isReady = computed(() => status.value?.state === 'ready');
         >
           {{ $t('admin.contests.actions.data.ready', { size: formatFileSize(status.size) }) }}
         </p>
-        <p v-else class="text-sm text-muted">{{ $t('admin.contests.actions.data.none') }}</p>
-        <p v-if="isReady && status.readyAt" class="text-sm text-muted">
+        <p v-else class="text-sm text-muted-foreground">
+          {{ $t('admin.contests.actions.data.none') }}
+        </p>
+        <p v-if="isReady && status.readyAt" class="text-sm text-muted-foreground">
           {{
             $t('admin.contests.actions.data.readyDetail', {
               readyAt: formatDate(status.readyAt, 'datetime', locale.locale),
@@ -78,7 +82,7 @@ const isReady = computed(() => status.value?.state === 'ready');
         <div class="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            :class="buttonClass('secondary')"
+            :class="buttonClass('primary')"
             :aria-disabled="!mayPrepare || undefined"
             @click="mayPrepare && (isPrepareOpen = true)"
           >
@@ -94,7 +98,7 @@ const isReady = computed(() => status.value?.state === 'ready');
         </div>
         <p
           v-if="!mayPrepare && status.state !== 'preparing' && status.nextPrepareAt"
-          class="text-sm text-muted"
+          class="text-sm text-muted-foreground"
         >
           {{
             $t('admin.contests.actions.data.waitUntil', {

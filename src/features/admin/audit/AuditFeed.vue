@@ -35,19 +35,22 @@ function showFilter(next: AuditFilter) {
       <template #skeleton><SkeletonBlock class="h-96 w-full" /></template>
       <ol
         v-if="entries.length > 0"
-        class="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface-solid"
+        class="divide-y divide-border overflow-hidden rounded-card border border-border bg-card"
         :aria-label="$t('admin.audit.listLabel')"
       >
         <AuditEntryRow v-for="entry in entries" :key="entry.id" :entry="entry" />
       </ol>
-      <p v-else class="rounded-card border border-line px-4 py-8 text-center text-muted">
+      <p
+        v-else
+        class="rounded-card border border-border px-4 py-8 text-center text-muted-foreground"
+      >
         <AdminBit placement="empty" />
         {{ $t('admin.audit.empty') }}
       </p>
       <p
         v-if="entries.length > 0 && feed.error.value"
         role="alert"
-        class="text-center text-sm text-negative"
+        class="text-center text-sm text-destructive"
       >
         {{ $t('admin.audit.loadFailed') }}
       </p>

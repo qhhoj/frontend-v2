@@ -1,4 +1,22 @@
 {
+  "view": "View problem",
+  "tabsLabel": "Problem sections",
+  "tabs": {
+    "general": "General",
+    "statements": "Statements",
+    "editorial": "Editorial",
+    "data": "Test data",
+    "files": "Files",
+    "external": "External judge"
+  },
+  "leads": {
+    "general": "Code, limits, classification, people and status.",
+    "statements": "Statements per language, with a live preview.",
+    "editorial": "The editorial, its visibility and its authors.",
+    "data": "The data package, checker settings and the test list.",
+    "files": "Images in the statement, the PDF statement and attached material.",
+    "external": "Judge this problem on a remote online judge instead of here."
+  },
   "notFound": "Problem {code} not found.",
   "cannotEdit": "This account cannot edit problem {code}.",
   "indexLead": "Open by code or search the list.",
@@ -8,10 +26,14 @@
   "general": {
     "create": {
       "title": "Create problem",
-      "lead": "Choose where the problem lives and type its code and name. The rest is set on its page.",
+      "lead": "Pick where the problem lives, then give its code, name and limits. The rest is set on the problem's tabs.",
       "leadSuggest": "Without the right to add problems, the problem is sent as a suggestion for staff to review.",
+      "createButton": "Create problem",
       "suggestButton": "Send suggestion",
-      "suggested": "Suggestion for {code} sent."
+      "suggested": "Suggestion for {code} sent.",
+      "required": "Fields marked * are required.",
+      "createdToast": "Created {code}.",
+      "cancel": "Cancel"
     },
     "sections": {
       "basics": "More details",
@@ -26,7 +48,7 @@
       "code": "Problem code",
       "codeHint": "Lowercase letters, digits, underscore (1 to 32 characters). Changing the code changes the address.",
       "name": "Name",
-      "nameHint": "Up to 100 characters. Sent only when you edit it; per-language names live in the Statement section.",
+      "nameHint": "Up to 100 characters. Sent only when you edit it; per-language names live in the Statements tab.",
       "source": "Source",
       "date": "Date",
       "summary": "Summary",
@@ -46,7 +68,7 @@
       "languageTitle": "Limits per language",
       "languageColumn": "Language",
       "timeColumn": "Time (seconds)",
-      "memoryColumn": "Memory (MB)",
+      "memoryColumn": "Memory (KiB)",
       "pickLanguage": "Pick a language",
       "addLimit": "Add limit",
       "removeLimit": "Remove the limit for {language}",
@@ -109,6 +131,7 @@
       "people": "Who edits, tests and sees the problem.",
       "status": "Saved with the sections above."
     },
+    "savedToast": "Saved {code}.",
     "basic": {
       "sections": {
         "info": "Code, name and limits"
@@ -159,18 +182,35 @@
     },
     "missing": "missing",
     "unsaved": "unsaved",
+    "otherUnsaved": "{slot}: {count} unsaved change | {slot}: {count} unsaved changes",
     "nameLabel": "Name ({language})",
     "nameHint": "Up to 100 characters.",
     "contentLabel": "Content (Markdown)",
     "imageButton": "Insert image",
     "imageHint": "An uploaded image is inserted at the cursor.",
     "fullMarkupNote": "This problem uses full markup: the preview uses the plain style because you lack the “Use unsanitised problem markup” permission.",
+    "save": {
+      "vi": "Save Vietnamese translation",
+      "en": "Save English translation",
+      "original": "Save original description"
+    },
     "errors": {
       "nameLength": "Name is 1 to {max} characters.",
       "descriptionLength": "Content is at most {max} characters.",
       "character": "Do not use the character {character}; use a plain one instead."
     },
+    "savedToast": "Saved {slot}.",
     "nameDefaultHint": "Defaults to the problem's name; type to change it for {language}.",
+    "written": {
+      "label": "Statements written",
+      "short": {
+        "vi": "VI",
+        "en": "EN",
+        "original": "Base"
+      },
+      "yes": "{slot}: written",
+      "no": "{slot}: missing"
+    },
     "trust": {
       "trustedTitle": "This text is trusted",
       "trustedSummary": "The problem uses full markup: HTML in this text renders unsanitised on the problem page.",
@@ -195,18 +235,20 @@
     "publishOn": "Publish from",
     "publishOnHint": "The editorial opens to everyone at this time (when publishing is on).",
     "authors": "Editorial authors",
-    "content": "Content (Markdown)"
+    "content": "Content (Markdown)",
+    "savedToast": "Editorial saved."
   },
   "data": {
     "badJson": "Invalid JSON.",
     "archive": {
-      "none": "No test archive yet",
+      "title": "Data archive",
+      "lead": "The zip, init.yml and the files inside it.",
+      "none": "No data archive yet",
       "initMade": "init.yml generated",
       "initMissing": "No init.yml yet",
       "more": "{count} more files",
       "viewInit": "View init.yml",
-      "current": "Current archive:",
-      "fileCount": "{count} files"
+      "note": "Archive files only name the tests; download through their own link, never shown inline."
     },
     "init": {
       "title": "init.yml"
@@ -243,17 +285,24 @@
     },
     "cases": {
       "title": "Test list",
+      "count": "{count} tests",
       "countOver": "{count} tests, over the advised {soft}.",
       "hardLimit": "The “{permission}” permission allows up to {max} tests; this account has the usual limit.",
+      "legend": "C: single test · S: open a scored group · E: close the group. A group's points are the whole group's.",
       "addCase": "Add test",
       "addBatch": "Add group",
       "columns": {
+        "type": "Type",
         "input": "Input file",
         "output": "Output file",
         "points": "Points",
-        "test": "Test",
-        "actions": "Actions",
-        "trial": "Model solution"
+        "options": "Options",
+        "order": "Order"
+      },
+      "types": {
+        "C": "C · single test",
+        "S": "S · open group",
+        "E": "E · close group"
       },
       "batchLabel": "Group {n}",
       "pretest": "Pretest",
@@ -261,51 +310,18 @@
       "caseChecker": "Own checker",
       "caseCheckerInherit": "Problem's",
       "caseArgs": "Test checker arguments (JSON)",
+      "moveUp": "Move test {row} up",
+      "moveDown": "Move test {row} down",
+      "remove": "Remove test {row}",
+      "rowLabel": "Test {row}",
       "warnings": {
         "missingFile": "missing file {file}",
         "unclosedBatch": "group not closed",
-        "strayEnd": "group end with no open group"
+        "strayEnd": "E without an S"
       },
-      "badJsonRows": "Fix the invalid JSON in {rows} before saving.",
+      "badJsonRows": "Fix the invalid JSON in test {rows} before saving.",
       "overMax": "Over the limit of {max} rows; saving will be refused. Remove tests or groups.",
-      "autofill": "Create tests from the archive",
-      "groupRule": "every test must pass for the group to score",
-      "groupPoints": "Points of group {n}",
-      "inputOf": "Input file of test {row}",
-      "outputOf": "Output file of test {row}",
-      "pointsOf": "Points of test {row}",
-      "scoredByGroup": "Scored by its group",
-      "hasOptions": "Own options",
-      "pretestHint": "Runs first in a contest with pretests.",
-      "strayEnd": "A group end with no open group",
-      "removeStrayEnd": "Remove the stray group end",
-      "empty": "No tests yet. Drop files on the box above, or add a test by hand.",
-      "menu": {
-        "test": "Actions for test {row}",
-        "group": "Actions for group {n}",
-        "testOptions": "Test options",
-        "groupOptions": "Group options",
-        "hideOptions": "Hide options",
-        "testUp": "Move test {row} up",
-        "testDown": "Move test {row} down",
-        "testRemove": "Remove test {row}",
-        "groupUp": "Move group {n} up",
-        "groupDown": "Move group {n} down",
-        "groupRemove": "Remove group {n}, keep its tests",
-        "groupAdd": "Add a test to group {n}"
-      },
-      "rowName": {
-        "test": "test {n}",
-        "group": "group {n}"
-      },
-      "trial": {
-        "none": "not run",
-        "waiting": "waiting",
-        "skipped": "not judged",
-        "stale": "Result on the old tests",
-        "of": "Model solution",
-        "staleNote": "The \"Model solution\" column is from before the tests or the judging changed. Run again in section 4."
-      }
+      "autofill": "Create tests from the zip"
     },
     "errors": {
       "fileName": "A file name is at most 100 characters and holds no NUL character.",
@@ -313,9 +329,12 @@
       "count": "Must be a whole number, zero or more.",
       "argsTotal": "All test arguments together are over 1 MiB; shorten them."
     },
+    "savedToast": "Saved the judging setup of {code}.",
     "autofill": {
+      "title": "Create tests from the zip",
+      "found": "Found {count} input/output pairs",
       "rules": "Name files in one of these layouts: 1.in + 1.out, test01/task.inp + test01/task.out, input1.txt + output1.txt. Inputs end in .in or .inp or start with input; outputs end in .out, .ans or .ok or start with output.",
-      "modeLegend": "How the tests enter the table",
+      "modeLegend": "The list already has tests",
       "modes": {
         "append": "Add after the {count} existing tests",
         "replace": "Replace the {count} existing tests"
@@ -323,17 +342,26 @@
       "skipped": "Skipping {count} pairs already in the list.",
       "total": "Total points",
       "totalHint": "Split evenly across the tests; the remainder goes to the last tests. Edit each test's points afterwards.",
+      "previewLabel": "Tests to create",
       "unpaired": "{count} files left unpaired",
       "unpairedHint": "These files will not become tests. Check their names: a test's input and output must share a folder and a base name.",
       "others": "{count} other files (not input/output)",
-      "applied": "Added {count} tests from the archive, not saved yet.",
-      "appliedReplace": "Replaced with {count} tests from the archive, not saved yet.",
-      "nothingNew": "All {count} file pairs of the archive are already in the table; no test was added.",
-      "noPairs": "The archive has no input/output pair that can be matched."
+      "apply": "Add {count} tests",
+      "applyReplace": "Replace with {count} tests",
+      "applied": "Added {count} tests. Press “Save configuration” to save.",
+      "appliedReplace": "Replaced with {count} tests. Press “Save configuration” to save.",
+      "skip": "Skip, add tests by hand"
     },
     "config": {
+      "checkerTitle": "Checker",
+      "checkerDescription": "How a submission's output is compared with each test's answer.",
       "familyLegend": "Checker type",
       "family": {
+        "stock": {
+          "label": "Built-in",
+          "description": "Right for most problems; no file to upload.",
+          "otherRule": "A built-in rule. Change the rule on the Advanced tab."
+        },
         "testlib": {
           "label": "Testlib",
           "description": "A C++ checker written with testlib.h (registerTestlibCmd)."
@@ -411,7 +439,9 @@
       "percentage": "Checker points are a percentage",
       "percentageHint": "On: \"points 50\" is 50% of the test. Off: \"points N\" is N points of the test.",
       "themisHint": "The checker finds files by the names in its source and by the file I/O names below. If it uses the problem's file names, choose \"Files\".",
-      "graderLegend": "Submission kind",
+      "graderTitle": "How the program runs",
+      "graderDescription": "How a submission reads input and returns its result.",
+      "graderLegend": "Problem type",
       "grader": {
         "standard": {
           "label": "Standard",
@@ -430,17 +460,20 @@
           "description": "Contestants submit output files, not source code."
         }
       },
+      "ioLegend": "Input/output",
       "io": {
         "standard": {
-          "label": "Keyboard and screen"
+          "label": "stdin / stdout",
+          "description": "Read from standard input, print to standard output."
         },
         "file": {
-          "label": "Files"
+          "label": "Files",
+          "description": "Read and write files with fixed names."
         }
       },
-      "io_input_file": "Input file",
+      "io_input_file": "Input file name",
       "io_input_fileHint": "e.g. SUM.INP",
-      "io_output_file": "Output file",
+      "io_output_file": "Output file name",
       "io_output_fileHint": "e.g. SUM.OUT",
       "interactorFile": "Interactor (.cpp, testlib)",
       "interactorMissing": "No interactor yet. The problem cannot be judged until one is uploaded.",
@@ -448,6 +481,8 @@
       "headerFile": "Header (.h)",
       "allowMain": "Allow contestants to write main",
       "allowMainHint": "Off: a submission with main is refused.",
+      "advancedTitle": "Advanced options",
+      "advancedDescription": "Rarely changed.",
       "outputLimitHint": "Largest output in bytes. Empty: the judge default.",
       "outputPrefixHint": "Leading output bytes kept for review.",
       "unicodeHint": "Treat Unicode whitespace as whitespace when comparing.",
@@ -466,14 +501,10 @@
         "log": "Compile log",
         "reason": "Reason"
       },
-      "ioOtherGrader": "A “{grader}” problem does not read input this way.",
-      "compare": {
-        "label": "Compare results",
-        "stock": "Match the answer",
-        "custom": "Own checker",
-        "interactive": "Interactive",
-        "otherRule": "Rule in use: {rule}. Change it under “More options”."
-      }
+      "checkerOptionsTitle": "Checker details",
+      "checkerOptionsDescription": "The comparison rule and its options; the checker type is picked on the Basic tab.",
+      "checkerNoOptions": "This checker type has no further options.",
+      "ioOtherGrader": "A “{grader}” problem does not read input this way. Change the problem kind on the Advanced tab."
     },
     "basic": {
       "summary": "{count} tests · {points} points in total",
@@ -489,29 +520,12 @@
       "resume": "Resume upload",
       "chunk": "part {number}/{count}",
       "finishing": "Finishing on the server; it can no longer be cancelled."
-    },
-    "drop": {
-      "title": "Drop a .zip or loose input and output files here",
-      "hint": "File pairs are matched by name (1.inp and 1.out, test01/…). A large upload goes in parts and resumes after a lost connection.",
-      "pick": "Choose files",
-      "packing": "Packing the files into one zip…",
-      "refused": {
-        "empty": "No file was chosen.",
-        "mixed": "Choose one .zip, or loose input and output files; not both.",
-        "duplicate": "Two files are named “{name}”. Each file in the archive needs its own name.",
-        "tooMany": "Too many loose files for one archive. Zip them and upload the .zip.",
-        "tooLarge": "Over the {max} limit of a test archive.",
-        "folder": "A folder cannot be read. Choose the files inside it, or zip the folder.",
-        "unreadable": "One of the chosen files could not be read. Choose them again."
-      },
-      "replaceTitle": "This problem already has the test archive “{archive}”",
-      "replaceBody": "The server keeps one archive and cannot add loose files to it. If you go on, the {count} chosen files replace all {stored} files of the current archive.",
-      "replaceConfirm": "Replace the archive with these {count} files",
-      "replaceZipBody": "The server keeps one archive. If you go on, “{name}” replaces all {stored} files of the current archive.",
-      "replaceZipConfirm": "Replace the current test archive with {name}"
     }
   },
   "uploads": {
+    "archive": {
+      "upload": "Upload tests (.zip)"
+    },
     "sources": {
       "title": "Attached source files",
       "generator": "Test generator",
@@ -556,6 +570,17 @@
     "suggested": "Suggested"
   },
   "visibility": {
+    "title": {
+      "everyone": "Shown to contestants",
+      "members": "Shown to members"
+    },
+    "lead": {
+      "private": "Off: only the problem's staff see it. Publish once it is ready.",
+      "public": "On: contestants see the problem in the list and can submit.",
+      "members": "On: only organization members see the problem in the list and can submit."
+    },
+    "missing": "Missing:",
+    "ready": "All steps done:",
     "checks": {
       "statement": {
         "done": "Statement written",
@@ -570,8 +595,8 @@
         "missing": "Tests score nothing"
       },
       "trial": {
-        "done": "A model solution was accepted",
-        "missing": "No accepted model solution yet"
+        "done": "Tried",
+        "missing": "Not tried yet"
       }
     },
     "publish": {
@@ -596,128 +621,5 @@
     },
     "publishedToast": "Published {code}.",
     "hiddenToast": "{code} is private now."
-  },
-  "workbench": {
-    "back": "My problems",
-    "viewAsStudent": "View as a student",
-    "plate": {
-      "label": "Problem status",
-      "state": "Status",
-      "sentence": {
-        "draft": "Draft · students cannot see this problem yet",
-        "suggested": "Suggested problem · awaiting review, students cannot see it",
-        "public": "Public · students can see it and submit",
-        "members": "Shown to organization members"
-      },
-      "note": {
-        "public": "You can make it private at any time; past submissions are kept.",
-        "loading": "Reading the test data…",
-        "ready": "Every step is done. Publish when you are ready.",
-        "trial": "One step left: run a model solution to check the tests and the judging.",
-        "todo": "{count} steps left. First: {missing}.",
-        "unread": "The test data could not be read. Open section 3 to retry."
-      },
-      "steps": {
-        "info": "Info",
-        "statement": "Statement",
-        "tests": "Tests and judging",
-        "trial": "Trial run"
-      },
-      "stepDone": "Done",
-      "next": {
-        "statement": "Write the statement",
-        "tests": "Add tests and points",
-        "trial": "Run a model solution"
-      },
-      "publishBlocked": "Cannot publish yet: {missing}",
-      "saveFirst": "Save first"
-    },
-    "sections": {
-      "info": "Info",
-      "statement": "Statement",
-      "tests": "Tests and judging",
-      "trial": "Trial run",
-      "other": "Other",
-      "edit": "Edit",
-      "collapse": "Collapse"
-    },
-    "summary": {
-      "code": "Code {code}",
-      "points": "{points} points",
-      "partial": "partial scoring",
-      "allOrNothing": "all tests or nothing",
-      "noStatement": "no statement yet",
-      "hasPdf": "has a PDF statement",
-      "noPdf": "no PDF statement",
-      "hasEditorial": "has an editorial",
-      "noEditorial": "no editorial"
-    },
-    "info": {
-      "more": "Rarely used settings",
-      "memory": "Memory (MB)",
-      "memoryHint": "At most 1024."
-    },
-    "statement": {
-      "files": "Images, PDF statement and material",
-      "editorial": "Editorial"
-    },
-    "tests": {
-      "judging": "Judging",
-      "ioTitle": "Students read and write with",
-      "advanced": "More options",
-      "total": "{tests} tests · {groups} groups · total {sum} / {points} points",
-      "totalOff": "The tests' total differs from the problem's points."
-    },
-    "trial": {
-      "todo": "No accepted model solution yet",
-      "done": "A model solution was accepted",
-      "open": "Run",
-      "label": "Trial run result",
-      "idle": {
-        "label": "Model solution",
-        "word": "Not run yet",
-        "note": "The result of each test shows here and in the test table of section 3.",
-        "tests": "Tests",
-        "squares": "Tests waiting for the first run",
-        "waiting": "Test {number}: not run yet"
-      },
-      "panel": "Model solution",
-      "run": "Run this solution",
-      "hint": "Also run a wrong or slow solution to make sure the tests catch it.",
-      "blocked": {
-        "unsaved": "Save first: a run is judged on what is saved.",
-        "noTests": "No saved tests yet. Add tests in section 3 and save."
-      },
-      "source": {
-        "page": "The last run on this page",
-        "earlier": "Your newest submission to this problem"
-      },
-      "stale": "The tests or the judging changed after this run. Run again for a current result.",
-      "full": "Open the full submission",
-      "runs": {
-        "title": "Trial runs",
-        "empty": "No runs yet."
-      }
-    },
-    "other": {
-      "summary": "External judging, Polygon, package, source files, delete"
-    },
-    "save": {
-      "partial": "Not everything was saved. The unsaved parts are still on this page: fix them and save again.",
-      "complaint": "Saved, but the judge reports a problem with the test setup.",
-      "parts": {
-        "problem": "Info and original description",
-        "translationVi": "Vietnamese translation",
-        "translationEn": "English translation",
-        "editorial": "Editorial",
-        "data": "Tests and judging"
-      },
-      "status": {
-        "saved": "saved",
-        "savedWithNote": "saved, the judge reports",
-        "failed": "not saved",
-        "skipped": "not sent because an earlier part failed"
-      }
-    }
   }
 }

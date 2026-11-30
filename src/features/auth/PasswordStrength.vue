@@ -5,15 +5,15 @@ defineProps<{ password: string; score: PasswordScore }>();
 const STEPS = [1, 2, 3, 4] as const;
 /** Red for weak, amber for fair, green from strong; the level is always written next to it. */
 const FILLS: Record<PasswordScore, string> = {
-  0: 'bg-line',
-  1: 'bg-negative',
+  0: 'bg-border',
+  1: 'bg-destructive',
   2: 'bg-verdict-tle',
   3: 'bg-positive',
   4: 'bg-positive',
 };
 const TEXTS: Record<PasswordScore, string> = {
-  0: 'text-muted',
-  1: 'text-negative',
+  0: 'text-muted-foreground',
+  1: 'text-destructive',
   2: 'text-verdict-tle',
   3: 'text-positive',
   4: 'text-positive',
@@ -37,7 +37,7 @@ const STRONG_SCORE = 3;
         :key="step"
         :data-step-filled="step <= score ? 'true' : 'false'"
         class="h-1.5 flex-1 rounded-pill"
-        :class="step <= score ? FILLS[score] : 'bg-line'"
+        :class="step <= score ? FILLS[score] : 'bg-border'"
       />
     </div>
     <!-- The level line appears with the first keystroke; no height is held for it. -->

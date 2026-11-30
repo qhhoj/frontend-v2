@@ -45,9 +45,7 @@
     "notStarted": "not started",
     "detail": "Details",
     "label": "Runs",
-    "seconds": "{seconds} s",
-    "showPairs": "Show pairs",
-    "hidePairs": "Hide pairs"
+    "seconds": "{seconds} s"
   },
   "status": {
     "queued": "Waiting",

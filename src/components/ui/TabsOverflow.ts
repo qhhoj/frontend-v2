@@ -72,8 +72,9 @@ export function useTabsOverflow(
     const tabs = tabsOf(strip);
     const { fits, width } = tabWindow(strip, tabs, trigger.value);
     const tab = strip.querySelector<HTMLElement>(CURRENT_TAB);
-    if (fits) strip.scrollLeft = 0;
-    else if (tab) scrollIntoStrip(strip, tabs, tab, width);
+    // From the start every time, so a width always gives one split, whatever widths the strip passed through before.
+    strip.scrollLeft = 0;
+    if (!fits && tab) scrollIntoStrip(strip, tabs, tab, width);
     measure();
   }
 

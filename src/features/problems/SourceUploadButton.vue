@@ -22,7 +22,7 @@ function onPicked(event: Event) {
     <input :id="inputId" type="file" class="peer sr-only" @change="onPicked" />
     <label
       :for="inputId"
-      class="cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
+      class="cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring"
       :class="labelClass"
     >
       <Upload class="size-4" aria-hidden="true" />

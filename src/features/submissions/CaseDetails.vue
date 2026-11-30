@@ -7,9 +7,9 @@ defineProps<{ details: CaseDetail[] }>();
 
 <template>
   <div v-for="detail in details" :key="detail.field" class="mt-1.5">
-    <p class="text-meta text-muted">{{ detail.label }}</p>
+    <p class="text-meta text-muted-foreground">{{ detail.label }}</p>
     <pre
-      class="mt-1 max-h-48 overflow-auto rounded-cell bg-surface-strong p-3 font-mono text-meta whitespace-pre-wrap [overflow-wrap:anywhere]"
+      class="mt-1 max-h-48 overflow-auto rounded-cell bg-muted p-3 font-mono text-meta whitespace-pre-wrap [overflow-wrap:anywhere]"
       >{{ detail.text }}</pre>
   </div>
 </template>

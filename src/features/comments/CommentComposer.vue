@@ -90,16 +90,16 @@ function submit() {
   <form
     v-else
     :aria-label="$t(mode === 'edit' ? 'comments.composer.editLabel' : 'comments.composer.label')"
-    :class="mode === 'new' && 'rounded-card border border-line bg-surface-solid'"
+    :class="mode === 'new' && 'rounded-card border border-border bg-card'"
     @submit.prevent="submit"
   >
     <div
       v-if="replyTo"
-      class="flex flex-wrap items-center gap-2.5 rounded-t-card bg-surface-strong px-4 py-1.5 text-sm"
+      class="flex flex-wrap items-center gap-2.5 rounded-t-card bg-muted px-4 py-1.5 text-sm"
     >
       <span class="min-w-0 flex-1">
         {{ $t('comments.composer.replyingTo') }}
-        <a :href="replyTo.href" class="font-semibold text-accent-text hover:underline">
+        <a :href="replyTo.href" class="font-semibold text-primary-text hover:underline">
           {{ replyTarget }}
         </a>
       </span>
@@ -144,7 +144,7 @@ function submit() {
       >
         <CommentPreview :text="text" :is-active="tab === 'preview'" />
       </div>
-      <p :id="`${id}-help`" class="mt-1.5 text-caption leading-4 text-muted">
+      <p :id="`${id}-help`" class="mt-1.5 text-caption leading-4 text-muted-foreground">
         {{ $t(mode === 'edit' ? 'comments.composer.editHint' : 'comments.composer.markdownHelp') }}
       </p>
     </div>
@@ -163,7 +163,7 @@ function submit() {
       <span
         :id="`${id}-count`"
         class="mr-auto text-sm tabular-nums"
-        :class="isTooLong ? 'text-negative' : 'text-muted'"
+        :class="isTooLong ? 'text-destructive' : 'text-muted-foreground'"
       >
         {{
           $t('comments.composer.counter', {

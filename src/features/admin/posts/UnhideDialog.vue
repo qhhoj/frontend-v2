@@ -26,9 +26,9 @@ const authors = computed(() => props.post.authors.map((author) => author.usernam
     :busy="busy"
     @confirm="$emit('confirm')"
   >
-    <div class="rounded-row bg-surface-hover px-3.5 py-3" data-testid="unhide-post">
+    <div class="rounded-row bg-accent px-3.5 py-3" data-testid="unhide-post">
       <strong>{{ post.title }}</strong>
-      <p class="m-0 text-sm text-muted">
+      <p class="m-0 text-sm text-muted-foreground">
         {{
           $t('admin.posts.unhide.facts', {
             authors,
@@ -42,7 +42,7 @@ const authors = computed(() => props.post.authors.map((author) => author.usernam
     <Notice v-if="plan.scheduled" tone="warning">
       {{ $t('admin.posts.unhide.ahead', { time: publishTime }) }}
     </Notice>
-    <p v-else class="text-muted">{{ $t('admin.posts.unhide.now') }}</p>
+    <p v-else class="text-muted-foreground">{{ $t('admin.posts.unhide.now') }}</p>
     <template #error>
       <Notice v-if="failure" tone="danger">{{ failure }}</Notice>
     </template>

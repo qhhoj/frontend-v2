@@ -5,43 +5,33 @@ import type { RunStatus, SimilarityRun, SimilarityScope } from '@/api/types/simi
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
-import AppButton from '@/components/ui/AppButton.vue';
-import Chip from '@/components/ui/Chip.vue';
-import type { ChipTone } from '@/components/ui/Chip.vue';
-import DataTable from '@/components/ui/DataTable.vue';
-import type { DataTableColumn } from '@/components/ui/DataTableColumns';
+import AdminChip from '../ui/AdminChip.vue';
+import type { ChipTone } from '../ui/AdminChip.vue';
+import { buttonClass } from '../ui/controls';
 import { shortId } from '../ui/short-id';
+import AdminDataTable from '../ui/table/AdminDataTable.vue';
+import type { AdminColumn } from '../ui/table/table-columns';
 import { runDurationText, runStatusText } from './run-text';
 import { scopeQuery, totalPairs } from './similarity-runs';
 
-/**
- * The scope's runs, newest first, each linking to its summary. Cards below 768 px. With `inPlace` the table sits inside
- * another page (the contest workbench): no heading of its own, and a finished run's action asks the host to show its
- * pairs there (`open`; `openId` is the run whose pairs are shown) instead of leaving for the summary page.
- */
-const props = defineProps<{
-  runs: SimilarityRun[];
-  scope: SimilarityScope;
-  inPlace?: boolean;
-  openId?: string | null;
-}>();
-defineEmits<{ open: [runId: string] }>();
+/** The scope's runs, newest first, each linking to its summary. Cards below 768 px. */
+const props = defineProps<{ runs: SimilarityRun[]; scope: SimilarityScope }>();
 const { t } = useI18n();
 const locale = useLocaleStore();
 
-const columns = computed<DataTableColumn[]>(() => [
+const columns = computed<AdminColumn[]>(() => [
   { key: 'id', label: t('admin.similarity.runs.columns.id'), priority: 'primary' },
   { key: 'status', label: t('admin.similarity.runs.columns.status'), priority: 'badge' },
+  { key: 'createdAt', label: t('admin.similarity.runs.columns.createdAt') },
+  { key: 'duration', label: t('admin.similarity.runs.columns.duration') },
   { key: 'groups', label: t('admin.similarity.runs.columns.groups'), align: 'end' },
   { key: 'pairs', label: t('admin.similarity.runs.columns.pairs'), align: 'end' },
-  { key: 'duration', label: t('admin.similarity.runs.columns.duration'), align: 'end' },
-  { key: 'createdAt', label: t('admin.similarity.runs.columns.createdAt') },
 ]);
 const TONES: Record<RunStatus, ChipTone> = {
   queued: 'neutral',
   running: 'info',
-  done: 'success',
-  failed: 'danger',
+  done: 'positive',
+  failed: 'negative',
 };
 const pairsText = (run: SimilarityRun) => {
   const pairs = totalPairs(run);
@@ -55,16 +45,15 @@ const detailTo = (run: SimilarityRun) => ({
 
 <template>
   <section class="flex flex-col gap-3">
-    <h2 v-if="!inPlace" class="font-display text-base font-semibold">
+    <h2 class="text-base font-semibold">
       {{
         'problem' in scope
           ? $t('admin.similarity.runs.ofProblem', { code: scope.problem })
           : $t('admin.similarity.runs.ofContest', { key: scope.contest })
       }}
     </h2>
-    <DataTable
+    <AdminDataTable
       data-testid="runs"
-      :variant="inPlace ? 'ledger' : 'surface'"
       :columns="columns"
       :rows="runs"
       :row-key="(run) => run.id"
@@ -76,7 +65,7 @@ const detailTo = (run: SimilarityRun) => ({
         <span class="font-mono font-semibold">{{ shortId(row.id) }}</span>
       </template>
       <template #cell-status="{ row }">
-        <Chip :tone="TONES[row.status]">{{ runStatusText(row) }}</Chip>
+        <AdminChip :tone="TONES[row.status]">{{ runStatusText(row) }}</AdminChip>
       </template>
       <template #cell-createdAt="{ row }">
         <span class="whitespace-nowrap">{{
@@ -87,19 +76,10 @@ const detailTo = (run: SimilarityRun) => ({
       <template #cell-groups="{ row }">{{ row.groups.length }}</template>
       <template #cell-pairs="{ row }">{{ pairsText(row) }}</template>
       <template #actions="{ row }">
-        <AppButton
-          v-if="inPlace && row.status === 'done'"
-          size="sm"
-          data-testid="run-pairs"
-          :aria-expanded="openId === row.id"
-          @click="$emit('open', row.id)"
-        >
-          {{ $t(`admin.similarity.runs.${openId === row.id ? 'hidePairs' : 'showPairs'}`) }}
-        </AppButton>
-        <AppButton v-else size="sm" :to="detailTo(row)">
+        <RouterLink :to="detailTo(row)" :class="buttonClass('secondary', 'sm')">
           {{ $t('admin.similarity.runs.detail') }}
-        </AppButton>
+        </RouterLink>
       </template>
-    </DataTable>
+    </AdminDataTable>
   </section>
 </template>

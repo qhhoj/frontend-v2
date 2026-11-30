@@ -17,15 +17,8 @@ defineProps<{ items: MenuEntry[]; label: string }>();
 
 <template>
   <Menu :items="items" :label="label">
-    <template #trigger="{ toggle, open, setOpener }">
-      <IconButton
-        :ref="(el) => setOpener((el as { $el?: HTMLElement } | null)?.$el ?? null)"
-        :label="label"
-        size="sm"
-        aria-haspopup="menu"
-        :aria-expanded="open"
-        @click="toggle"
-      >
+    <template #trigger>
+      <IconButton :label="label" size="sm">
         <Ellipsis aria-hidden="true" />
       </IconButton>
     </template>

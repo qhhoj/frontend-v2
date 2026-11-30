@@ -80,12 +80,12 @@ async function request() {
     </template>
     <div
       v-if="file.kind === 'ready'"
-      class="flex flex-wrap items-center gap-4 rounded-row border border-line bg-surface-strong p-4"
+      class="flex flex-wrap items-center gap-4 rounded-row border border-border bg-muted p-4"
     >
       <InlineBit kind="crown" />
       <div class="min-w-0 flex-1">
         <strong class="font-mono break-all">{{ username }}-data.zip</strong>
-        <p class="text-meta text-muted">
+        <p class="text-meta text-muted-foreground">
           {{
             $t('settings.data.fileFacts', {
               size: formatFileSize(file.size),
@@ -97,7 +97,7 @@ async function request() {
       <AppButton :href="DATA_EXPORT_DOWNLOAD_URL" download tone="primary">
         {{ $t('settings.data.download') }}
       </AppButton>
-      <p class="w-full text-meta text-muted">
+      <p class="w-full text-meta text-muted-foreground">
         {{
           $t('settings.data.expires', {
             time: when(file.expiresAt),
@@ -109,14 +109,14 @@ async function request() {
     <p v-else class="text-sm">{{ fileText }}</p>
     <dl v-if="status.preparedAt" class="m-0 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
       <dt class="font-semibold sm:col-span-2">{{ $t('settings.data.lastRequest') }}</dt>
-      <dt class="text-muted">{{ $t('settings.data.requestedAt') }}</dt>
+      <dt class="text-muted-foreground">{{ $t('settings.data.requestedAt') }}</dt>
       <dd class="m-0">{{ when(status.preparedAt) }}</dd>
       <template v-if="status.readyAt">
-        <dt class="text-muted">{{ $t('settings.data.readyAt') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('settings.data.readyAt') }}</dt>
         <dd class="m-0">{{ when(status.readyAt) }}</dd>
       </template>
       <template v-if="status.nextPrepareAt">
-        <dt class="text-muted">{{ $t('settings.data.nextAt') }}</dt>
+        <dt class="text-muted-foreground">{{ $t('settings.data.nextAt') }}</dt>
         <dd class="m-0">{{ when(status.nextPrepareAt) }}</dd>
       </template>
     </dl>
@@ -131,7 +131,7 @@ async function request() {
       >
         {{ buttonText }}
       </AppButton>
-      <p v-if="ruleText" :id="ruleId" class="text-meta text-muted">{{ ruleText }}</p>
+      <p v-if="ruleText" :id="ruleId" class="text-meta text-muted-foreground">{{ ruleText }}</p>
     </div>
   </Card>
 </template>

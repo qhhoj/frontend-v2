@@ -67,10 +67,10 @@ const set = (patch: Partial<NewUserRow>) => {
         @input="set({ password: ($event.target as HTMLInputElement).value || undefined })"
       />
     </AdminField>
-    <label class="flex min-h-11 items-center gap-3 text-sm md:col-span-2">
+    <label class="flex min-h-10 touch:min-h-11 items-center gap-3 text-sm md:col-span-2">
       <input
         type="checkbox"
-        class="size-5 accent-accent"
+        class="size-5 accent-primary"
         :checked="row.invite === true"
         @change="
           set({

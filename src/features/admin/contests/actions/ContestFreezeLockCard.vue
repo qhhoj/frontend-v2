@@ -139,7 +139,7 @@ const isFreezeValid = computed(
       <div class="flex flex-col gap-2" data-testid="lock-state">
         <h4 class="font-semibold">{{ $t('admin.contestOps.freezeLock.lockHeading') }}</h4>
         <p class="text-sm">{{ lockLine }}</p>
-        <p v-if="!can('judge.lock_contest')" class="text-sm text-muted">
+        <p v-if="!can('judge.lock_contest')" class="text-sm text-muted-foreground">
           {{ needsPermissionText('judge.lock_contest') }}
         </p>
         <button
@@ -173,7 +173,7 @@ const isFreezeValid = computed(
       @confirm="pending && mutation.run(pending.patch)"
     >
       <template #error>
-        <p v-if="mutation.failure.value" role="alert" class="text-sm text-negative">
+        <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
           {{ failureTextOf(mutation.failure.value) }}
         </p>
       </template>
