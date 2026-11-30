@@ -10,7 +10,7 @@ import {
   CommandList,
 } from '@/components/shadcn/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn/popover';
-import { useFieldControl } from './FormField.control';
+import { INPUT_LOOK, useFieldControl } from './FormField.control';
 
 /**
  * A long pick-list: a button framed like a `TextInput` (44 px tall on touch, 16 px text) that opens shadcn-vue's Popover
@@ -102,21 +102,21 @@ watch(isOpen, (open) => {
           :aria-expanded="isOpen"
           :aria-invalid="isInvalid || undefined"
           :aria-describedby="describedBy ?? field?.describedBy"
-          class="flex min-h-(--qh-control) w-full min-w-0 cursor-pointer items-center gap-2 rounded-cell border bg-card pl-3 text-base text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           :class="[
-            isInvalid ? 'border-destructive' : 'border-input',
-            clearable && hasValue ? 'pr-14' : 'pr-3',
+            INPUT_LOOK,
+            'flex cursor-pointer items-center gap-2 text-base md:text-sm',
+            clearable && hasValue ? 'pr-14' : 'pr-2.5',
           ]"
         >
           <span
-            class="min-w-0 flex-1 truncate py-2 text-left"
+            class="min-w-0 flex-1 truncate py-1 text-left"
             :class="!hasValue && 'text-muted-foreground'"
           >
             <slot name="value" :value="model" :placeholder="placeholder">
               {{ chosen ? labelOf(chosen) : placeholder }}
             </slot>
           </span>
-          <ChevronDown class="size-4 shrink-0" aria-hidden="true" />
+          <ChevronDown class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         </button>
       </PopoverTrigger>
       <PopoverContent

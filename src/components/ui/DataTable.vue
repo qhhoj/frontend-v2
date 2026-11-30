@@ -10,7 +10,7 @@ import { fallbackPageOf } from '@/lib/paging';
 import QueryState from '@/components/QueryState.vue';
 import ScrollRegion from '@/components/ScrollRegion.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
-import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/shadcn/table';
+import { TableBody, TableHead, TableHeader, TableRow } from '@/components/shadcn/table';
 import { useMediaQuery } from '@/lib/use-media-query';
 import AppButton from './AppButton.vue';
 import { CARD_VARIANTS } from './Card.variants';
@@ -169,7 +169,7 @@ const growsOf = (column: DataTableColumn) =>
   column.grow ?? (!props.columns.some((other) => other.grow) && column === primary.value);
 const growClass = (column: DataTableColumn) => growsOf(column) && 'w-full max-w-0';
 const CELL_BASE =
-  'border-b border-border px-3 align-middle whitespace-normal [overflow-wrap:anywhere] [:where(&)]:max-w-64';
+  'border-b border-border px-3 align-middle [overflow-wrap:anywhere] [:where(&)]:max-w-64';
 /** A body cell is the row's minimum height (admin 40 px, public 48 px); a header cell is as tall as an admin row, or 40 px. */
 const CELL = computed(() => `${isCompact.value ? 'h-(--qa-row)' : 'h-12'} ${CELL_BASE}`);
 const HEAD_CELL = computed(() => `${isCompact.value ? 'h-(--qa-row)' : 'h-10'} ${CELL_BASE}`);
@@ -305,19 +305,20 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           </TableHeader>
           <TableBody>
             <TableRow v-for="index in skeletonRows" :key="index">
-              <TableCell v-if="selectable" :class="[CELL, 'w-10']"
-                ><SkeletonBlock class="size-4"
-              /></TableCell>
-              <TableCell
+              <td data-slot="table-cell" v-if="selectable" :class="[CELL, 'w-10']">
+                <SkeletonBlock class="size-4" />
+              </td>
+              <td
+                data-slot="table-cell"
                 v-for="column in columns"
                 :key="column.key"
                 :class="[CELL, alignClass(column), growClass(column), hiddenClass(column)]"
               >
                 <SkeletonBlock text :class="skeletonWidth(column)" />
-              </TableCell>
-              <TableCell v-if="$slots.actions" :class="[CELL, 'w-px']">
+              </td>
+              <td data-slot="table-cell" v-if="$slots.actions" :class="[CELL, 'w-px']">
                 <SkeletonBlock text class="w-6" />
-              </TableCell>
+              </td>
             </TableRow>
           </TableBody>
         </table>
@@ -534,7 +535,8 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                 @click="openRow(row, $event)"
                 @auxclick="openRowInTab(row, $event)"
               >
-                <TableCell
+                <td
+                  data-slot="table-cell"
                   v-if="selectable"
                   :class="[CELL, bodyPin(0)?.class]"
                   :style="bodyPin(0)?.style"
@@ -544,8 +546,9 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                     :label="$t('common.table.selectRow', { name: labelOf(row) })"
                     @change="toggleRow(row, $event)"
                   />
-                </TableCell>
-                <TableCell
+                </td>
+                <td
+                  data-slot="table-cell"
                   v-for="(column, index) in columns"
                   :key="column.key"
                   :class="[
@@ -568,12 +571,16 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                     </RouterLink>
                     <template v-else>{{ cellText(row, column.key) }}</template>
                   </slot>
-                </TableCell>
-                <TableCell v-if="$slots.actions" :class="[CELL, 'w-px whitespace-nowrap']">
+                </td>
+                <td
+                  data-slot="table-cell"
+                  v-if="$slots.actions"
+                  :class="[CELL, 'w-px whitespace-nowrap']"
+                >
                   <div class="flex items-center justify-end gap-1">
                     <slot name="actions" :row="row" />
                   </div>
-                </TableCell>
+                </td>
               </TableRow>
             </TableBody>
           </table>

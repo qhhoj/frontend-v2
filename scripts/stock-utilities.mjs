@@ -1,11 +1,12 @@
 // Tailwind's stock utilities that bypass the named scales (docs/design-language.md).
-// Radius and shadow: `@theme` resets `--radius-*` and `--shadow-*`, so these generate no CSS and the element renders square or flat.
+// Radius: app code names the role (`rounded-control`, `rounded-cell`, `rounded-row`, `rounded-card`, `rounded-pill`), which sits on shadcn's
+// scale; the stock steps (`rounded-md`, `rounded-lg`) belong to the generated components in src/components/shadcn/ only.
 // Type size: `text-xs` and `text-lg` ... `text-9xl` still render, but the scale is text-tiny|caption|meta|sm|base|title|subtitle|section|display|page|stat|hero|score.
-// The project's role names (rounded-cell, rounded-pill, text-section, ...) are not matched.
+// Shadows are Tailwind's own since the shadcn rework (`shadow-xs` on controls and cards, `shadow-md`/`shadow-float` on floating surfaces) and are not matched.
 import { classTokens, utilityOf } from './class-tokens.mjs';
 
 const STOCK =
-  /^(?:rounded(?:-(?:[tblrse]|tl|tr|bl|br|ss|se|ee|es))?(?:-(?:xs|sm|md|lg|xl|2xl|3xl))?|shadow(?:-(?:xs|sm|md|lg|xl|2xl))?|text-(?:xs|lg|xl|[2-9]xl)(?:\/\S+)?)$/;
+  /^(?:rounded(?:-(?:[tblrse]|tl|tr|bl|br|ss|se|ee|es))?(?:-(?:xs|sm|md|lg|xl|2xl|3xl))?|text-(?:xs|lg|xl|[2-9]xl)(?:\/\S+)?)$/;
 
 /** The stock class names used in the string literals of one source line, without their variants; comment lines are ignored. */
 export const stockUtilities = (line) =>

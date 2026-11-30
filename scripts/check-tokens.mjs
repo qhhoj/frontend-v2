@@ -48,7 +48,7 @@ const CHECKS = [
     ),
   },
   {
-    message: `Stock classes that skip the named scales: the theme resets rounded-lg and shadow-md (they render nothing), and text-xs, text-lg...text-9xl bypass the type scale (use text-caption (add leading-4 for its 16 px line), rounded-cell|row|card|pill|skeleton|control, shadow-float, text-subtitle|section|display|page|stat|hero|score):`,
+    message: `Stock classes that skip the named scales: rounded-md|lg|xl (name the role: rounded-control|cell|row|card|pill|skeleton) and text-xs, text-lg...text-9xl (use text-caption (add leading-4 for its 16 px line), text-subtitle|section|display|page|stat|hero|score):`,
     find: perLine(stockUtilities),
   },
   {
