@@ -15,16 +15,22 @@ from main, shadcn look with the QHHOJ accent as primary, straight through. Decis
 - Checks green in the working tree: typecheck, 202 tests, ESLint, Prettier, lint rules, build.
 - Screenshot harness: `node .batch/shots/run.mjs [names] [--no-build]` -> `.batch/shots/out/` (13 pages, 2 widths, 2 themes).
 
-## Running
+## Running (2026-11-30)
 
-- Agent "browser QA": opens every overlay, form flow and motion recipe in a real browser, fixes kit defects.
-- Agent "docs": rewrites the web-style skill, kit README, CLAUDE.md pointer for the new system.
-- Clean-clone check (`npm ci`, `npm run check`, build) in the scratchpad.
+- Page pass round 1, three agents in worktrees (brief `.batch/shadcn/PAGE-BRIEF.md`): branches `pages/shell-auth-account`,
+  `pages/problems-submissions`, `pages/contests`. Each fixes leftover old-look markup in its area with before/after screenshots.
 
 ## Next
 
-- Extend the harness to every route; triage screenshots into a defect list; fix kit causes once; then page agents (max 3 at a time).
-- Page pass by area: shell/home/auth/account, problems/submissions, contests, profile/orgs/blog/tickets, admin.
+- Merge round 1; round 2: `pages/community` (profile, users, organizations, blog, tickets), `pages/admin-a`, `pages/admin-b`.
+- Final: full check in a clean clone, all-routes screenshots (`node .batch/shots/run.mjs --sheets`), report to the owner.
+
+## Verified so far
+
+- Clean clone: `npm ci`, `npm run check`, `vite build` pass; same CSS as the working tree.
+- Browser QA: every overlay, form flow and motion recipe opened in Chromium (motion on, reduced motion, low-power); four kit
+  defects found and fixed; no Vue or Reka warnings in the dev console.
+- All 113 routes (119 page states) render with fake data and no page errors; contact sheets in `.batch/shots/out/sheets/`.
 
 ## Blockers and trade-offs for the owner
 
