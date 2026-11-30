@@ -28,7 +28,7 @@ Follow this for every change that affects what the site looks like. Decisions: t
 - ended, archived, off, none → muted, no tint;
 - yours, current, selected → brand (`bg-primary-soft text-primary-soft-foreground`, or a `primary` edge);
 - a kind with no order (problem type, tag, contest format, organisation) → one stable tag tone per name, `tagToneOf(name)` in `src/lib/tag-tone.ts` (it hashes the canonical name, never the translated label).
-Rows and cards take a cue as a 3 px start edge plus a light tint (`src/lib/row-cue.ts`; a submission row uses `VERDICT_EDGE_CLASSES` in `src/lib/verdicts.ts`). A countdown turns amber under 15 min and red under 5 (`countdownUrgency`, `ToneCountdown`). Keep the cue small: an edge, a chip or a figure, never a whole page washed in colour.
+Rows take a cue as a light tint (`ROW_CUE_CLASSES` in `src/lib/row-cue.ts`) plus a chip, dot or word that names the state; a card names its state with a chip. **Never a coloured side bar** (`border-l-*`/`border-s-*` edge on a row, card or header): the owner rejected it (2026-11-30). A countdown turns amber under 15 min and red under 5 (`countdownUrgency`, `ToneCountdown`). Keep the cue small: a tint, a chip, a dot or a figure, never a whole page washed in colour.
 
 **Where values live.** Colours: `src/theme/themes/*.css` (`--qh-*`), aliased to shadcn's variables in `src/theme/shadcn.css`. Sizes: `src/theme/tokens.css`. Class names: `@theme` in `src/theme/styles.css`.
 
