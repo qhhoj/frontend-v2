@@ -59,6 +59,7 @@ const statusCell = () =>
     :busy="moveStart.isPending.value"
     :can-confirm="Boolean(start) && !hasUnreadableDate"
     size="sm"
+    :error-text="moveStart.failure.value ? failureTextOf(moveStart.failure.value) : null"
     @confirm="row && start && !hasUnreadableDate && moveStart.run({ row, start })"
   >
     <div class="flex flex-col gap-4">
@@ -70,11 +71,6 @@ const statusCell = () =>
         :label="$t('admin.contestOps.participants.startLabel')"
       />
     </div>
-    <template #error>
-      <p v-if="moveStart.failure.value" role="alert" class="text-sm text-negative">
-        {{ failureTextOf(moveStart.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 
   <ConfirmDialog
@@ -90,14 +86,9 @@ const statusCell = () =>
     :confirm-label="$t('admin.contests.participants.disqualify')"
     tone="danger"
     :busy="disqualify.isPending.value"
+    :error-text="disqualify.failure.value ? failureTextOf(disqualify.failure.value) : null"
     @confirm="row && disqualify.run(row)"
-  >
-    <template #error>
-      <p v-if="disqualify.failure.value" role="alert" class="text-sm text-negative">
-        {{ failureTextOf(disqualify.failure.value) }}
-      </p>
-    </template>
-  </ConfirmDialog>
+  />
 
   <ConfirmDialog
     v-model:visible="isRestoreOpen"
@@ -106,14 +97,9 @@ const statusCell = () =>
     :body="$t('admin.contests.participants.restoreBody', { kind: kindText, time: startText })"
     :confirm-label="$t('admin.contests.participants.restore')"
     :busy="restore.isPending.value"
+    :error-text="restore.failure.value ? failureTextOf(restore.failure.value) : null"
     @confirm="row && restore.run(row)"
-  >
-    <template #error>
-      <p v-if="restore.failure.value" role="alert" class="text-sm text-negative">
-        {{ failureTextOf(restore.failure.value) }}
-      </p>
-    </template>
-  </ConfirmDialog>
+  />
 
   <ConfirmDialog
     v-model:visible="isDeleteOpen"
@@ -122,12 +108,7 @@ const statusCell = () =>
     :confirm-label="$t('admin.contestOps.participants.deleteConfirm')"
     tone="danger"
     :busy="remove.isPending.value"
+    :error-text="remove.failure.value ? failureTextOf(remove.failure.value) : null"
     @confirm="row && remove.run(row)"
-  >
-    <template #error>
-      <p v-if="remove.failure.value" role="alert" class="text-sm text-negative">
-        {{ failureTextOf(remove.failure.value) }}
-      </p>
-    </template>
-  </ConfirmDialog>
+  />
 </template>

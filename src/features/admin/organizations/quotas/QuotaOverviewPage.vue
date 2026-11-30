@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { openWhileSet } from '@/lib/open-while-set';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import type { UsageOverviewRow, UsageSort } from '@/api/types/organization-usage';
@@ -31,12 +32,7 @@ const page = computed(() => pageFromQuery(route.query.page));
 const { data, isPending, error, refetch } = useUsageOverviewQuery(sort, page);
 const rows = computed(() => data.value?.items ?? []);
 const editing = ref<UsageOverviewRow | null>(null);
-const isEditOpen = computed({
-  get: () => editing.value !== null,
-  set: (isOpen: boolean) => {
-    if (!isOpen) editing.value = null;
-  },
-});
+const isEditOpen = openWhileSet(editing);
 const sortTabs = computed<AdminFilterTab[]>(() =>
   SORTS.map((key) => ({ key, label: t(`admin.quota.sort.${key}`) })),
 );

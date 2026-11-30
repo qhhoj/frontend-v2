@@ -38,6 +38,7 @@ function submit() {
     :title="$t('admin.contests.actions.data.prepareTitle')"
     :confirm-label="$t('admin.contests.actions.data.prepareConfirm')"
     :busy="mutation.isPending.value"
+    :error-text="mutation.failure.value ? failureTextOf(mutation.failure.value) : null"
     @confirm="submit"
   >
     <div class="flex flex-col gap-2">
@@ -72,10 +73,5 @@ function submit() {
         </label>
       </div>
     </fieldset>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-negative">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

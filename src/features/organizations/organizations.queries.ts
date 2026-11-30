@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/vue-query';
+import { useViewerKeyed } from '@/features/contests/use-viewer-keyed';
 import { computed, toValue } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
 import {
@@ -64,17 +65,9 @@ export const useOrganizationPostsQuery = (
   slug: MaybeRefOrGetter<string>,
   page: MaybeRefOrGetter<number>,
 ) => {
-  const viewer = useViewerId();
   return useQuery({
-    queryKey: computed(() => [
-      'organizations',
-      'posts',
-      toValue(slug),
-      toValue(page),
-      viewer.value,
-    ]),
+    ...useViewerKeyed(() => ['organizations', 'posts', toValue(slug), toValue(page)]),
     queryFn: () => fetchOrganizationPosts(toValue(slug), toValue(page)),
-    placeholderData: computed(() => keepPreviousForSameViewer(4, viewer.value)),
   });
 };
 
@@ -84,18 +77,15 @@ export const useJoinRequestsQuery = (
   page: MaybeRefOrGetter<number>,
   isEnabled: MaybeRefOrGetter<boolean>,
 ) => {
-  const viewer = useViewerId();
   return useQuery({
-    queryKey: computed(() => [
+    ...useViewerKeyed(() => [
       'organizations',
       'requests',
       toValue(slug),
       toValue(state),
       toValue(page),
-      viewer.value,
     ]),
     queryFn: () => fetchJoinRequests(toValue(slug), toValue(state), toValue(page)),
-    placeholderData: computed(() => keepPreviousForSameViewer(5, viewer.value)),
     enabled: computed(() => toValue(isEnabled)),
   });
 };

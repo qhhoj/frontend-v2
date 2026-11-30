@@ -17,7 +17,7 @@ import type { ModalSize } from '@/components/ui/Modal.vue';
  * each emit once. Focus returns to the element that opened it (`Modal` restores it when the dialog closes).
  * `returnFocusTo` names where focus lands when the dialog closes after a confirm (not after Cancel, Escape or the close button):
  * pass it when the opener row disappears with the confirmed action, so `Modal` has nothing to return focus to.
- * The body is `body` or the default slot; the `error` slot shows a failed confirm inside the dialog.
+ * The body is `body` or the default slot; `errorText` (or the `error` slot, for a richer line) shows a failed confirm inside the dialog.
  * `size` (sm 480, md 640, lg 760 px; lg is full screen on a phone) widens the dialog past the default 448 px, for a body with a form.
  * `blockedReason` says under the body why the confirm is blocked while `canConfirm` is false ("Nhập đúng mã để xác nhận").
  * A `<button>` in the body needs `type="button"`, or it submits the form and confirms.
@@ -34,6 +34,7 @@ const props = withDefaults(
     blockedReason?: string;
     canConfirm?: boolean;
     returnFocusTo?: () => HTMLElement | null | undefined;
+    errorText?: string | null;
   }>(),
   {
     body: undefined,
@@ -45,6 +46,7 @@ const props = withDefaults(
     blockedReason: undefined,
     canConfirm: true,
     returnFocusTo: undefined,
+    errorText: undefined,
   },
 );
 const visible = defineModel<boolean>('visible', { required: true });
@@ -94,6 +96,7 @@ onBeforeUnmount(returnFocus);
       <p v-if="body" class="text-muted">{{ body }}</p>
       <slot />
       <slot name="error" />
+      <p v-if="errorText" role="alert" class="text-sm text-negative">{{ errorText }}</p>
       <p v-if="showReason" :id="reasonId" class="m-0 text-sm text-muted">{{ blockedReason }}</p>
     </form>
     <template #footer>

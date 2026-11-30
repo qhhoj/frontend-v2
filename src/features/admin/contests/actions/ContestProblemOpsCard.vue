@@ -5,7 +5,7 @@ import { rescoreContestProblem } from '@/api/contest-admin.api';
 import type { EditableContest } from '@/api/types/contest-editing';
 import AppButton from '@/components/ui/AppButton.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { CARD, INPUT, buttonClass } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { CONTEST_TOOLS_ANCHORS } from '../workbench/contest-workbench-tabs';
@@ -74,10 +74,6 @@ const rejudgeTo = computed(() => ({
       kind="queued"
       :text="$t('admin.contestOps.problemOps.rescoreQueued', { code: selectedCode })"
     />
-    <AdminStatus
-      v-if="rescore.failure.value"
-      kind="refused"
-      :text="failureTextOf(rescore.failure.value)"
-    />
+    <AdminRefusal :failure="rescore.failure.value" />
   </section>
 </template>

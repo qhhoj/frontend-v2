@@ -33,6 +33,7 @@ const save = () =>
     :confirm-label="$t('common.save')"
     :busy="busy"
     :can-confirm="isWithinLimit"
+    :error-text="failureText"
     @confirm="save"
   >
     <p v-if="tags.length === 0" class="text-muted">{{ $t('orgProblems.tagsDialog.none') }}</p>
@@ -48,8 +49,5 @@ const save = () =>
       </label>
       <p class="text-caption leading-4 text-muted">{{ $t('orgProblems.tagsDialog.limit') }}</p>
     </fieldset>
-    <template #error>
-      <p v-if="failureText" role="alert" class="text-sm text-negative">{{ failureText }}</p>
-    </template>
   </ConfirmDialog>
 </template>

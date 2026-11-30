@@ -18,8 +18,7 @@ import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
-import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { needsPermissionText } from '../../ui/permission-text';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { freezeStateOf } from '../contest-admin';
@@ -188,11 +187,7 @@ const action = computed(() => (isVisible.value ? 'hide' : 'show'));
         </Notice>
       </div>
       <template #error>
-        <AdminStatus
-          v-if="mutation.failure.value"
-          kind="refused"
-          :text="failureTextOf(mutation.failure.value)"
-        />
+        <AdminRefusal :failure="mutation.failure.value" />
       </template>
     </ConfirmDialog>
   </Readout>

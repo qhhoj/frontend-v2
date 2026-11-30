@@ -9,8 +9,7 @@ import Notice from '@/components/ui/Notice.vue';
 import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
-import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import {
   editableProblemKey,
@@ -89,11 +88,7 @@ const confirmKey = computed(() => {
       <Checkbox v-if="canSetDate" v-model="isDateNow" :label="$t(`${KEY}.publish.dateNow`)" />
     </div>
     <template #error>
-      <AdminStatus
-        v-if="mutation.failure.value"
-        kind="refused"
-        :text="failureTextOf(mutation.failure.value)"
-      />
+      <AdminRefusal :failure="mutation.failure.value" />
     </template>
   </ConfirmDialog>
 </template>

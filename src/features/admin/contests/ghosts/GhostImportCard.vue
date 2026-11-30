@@ -180,6 +180,7 @@ function startReplace() {
       :confirm-label="$t('admin.ghosts.import.confirm')"
       tone="danger"
       :busy="replacing.isPending.value"
+      :error-text="replacing.failure.value ? failureTextOf(replacing.failure.value) : null"
       @confirm="replacing.run(undefined)"
     >
       <p class="text-muted">
@@ -191,11 +192,6 @@ function startReplace() {
         class="inline-flex min-h-11 items-center font-semibold text-accent-text underline"
         >{{ $t('admin.ghosts.import.download') }}</a
       >
-      <template #error>
-        <p v-if="replacing.failure.value" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(replacing.failure.value) }}
-        </p>
-      </template>
     </ConfirmDialog>
   </section>
 </template>

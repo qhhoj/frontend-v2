@@ -6,8 +6,7 @@ import { useOrganizationQuery } from '@/features/organizations/organizations.que
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../ui/AdminField.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
-import { failureTextOf } from '../ui/admin-errors';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { CARD, INPUT, buttonClass } from '../ui/controls';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
@@ -102,11 +101,7 @@ function open() {
         </template>
       </AdminField>
       <template #error>
-        <AdminStatus
-          v-if="remove.failure.value"
-          kind="refused"
-          :text="failureTextOf(remove.failure.value)"
-        />
+        <AdminRefusal :failure="remove.failure.value" />
       </template>
     </ConfirmDialog>
   </div>

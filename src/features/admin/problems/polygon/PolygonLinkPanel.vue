@@ -14,8 +14,8 @@ import SettingsCard from '@/features/account/settings/SettingsCard.vue';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AdminStatus from '../../ui/AdminStatus.vue';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import ImportCheckbox from '../import/ImportCheckbox.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { SYNC_POLYGON } from '../../admin-screens';
 import { needsPermissionText } from '../../ui/permission-text';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
@@ -227,11 +227,7 @@ const isHistoryOpen = ref(false);
         </AppButton>
       </dd>
     </dl>
-    <AdminStatus
-      v-if="autoSync.failure.value"
-      kind="refused"
-      :text="failureTextOf(autoSync.failure.value)"
-    />
+    <AdminRefusal :failure="autoSync.failure.value" />
     <p v-if="!canSync" class="text-meta text-muted" data-testid="polygon-link-read-only">
       {{ $t('admin.polygonLink.panel.readOnly', { needs: needsPermissionText(SYNC_POLYGON) }) }}
     </p>
@@ -322,11 +318,7 @@ const isHistoryOpen = ref(false);
       @confirm="unlink.run(undefined)"
     >
       <template #error>
-        <AdminStatus
-          v-if="unlink.failure.value"
-          kind="refused"
-          :text="failureTextOf(unlink.failure.value)"
-        />
+        <AdminRefusal :failure="unlink.failure.value" />
       </template>
     </ConfirmDialog>
   </SettingsCard>

@@ -37,6 +37,7 @@ function submit() {
     "
     :confirm-label="$t('common.save')"
     :busy="busy"
+    :error-text="failureText"
     @confirm="submit"
   >
     <FormField
@@ -84,8 +85,5 @@ function submit() {
         </label>
       </div>
     </fieldset>
-    <template #error>
-      <p v-if="failureText" role="alert" class="text-sm text-negative">{{ failureText }}</p>
-    </template>
   </ConfirmDialog>
 </template>

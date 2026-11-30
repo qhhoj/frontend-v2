@@ -254,8 +254,7 @@
   "features/admin/search/ProblemBulkVisibilityDialog.vue": {
     "checkbox": 1,
     "controls": 3,
-    "input": 1,
-    "status-colour": 1
+    "input": 1
   },
   "features/admin/search/ProblemListFilters.vue": {
     "AdminField": 3,

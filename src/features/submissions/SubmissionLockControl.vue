@@ -4,9 +4,8 @@ import { useQueryClient } from '@tanstack/vue-query';
 import { computed } from 'vue';
 import { lockSubmission, unlockSubmission } from '@/api/submission-actions.api';
 import type { SubmissionDetail } from '@/api/types/submissions';
-import AdminStatus from '@/features/admin/ui/AdminStatus.vue';
+import AdminRefusal from '@/features/admin/ui/AdminRefusal.vue';
 import { BUTTON } from '@/features/admin/ui/controls';
-import { failureTextOf } from '@/features/admin/ui/admin-errors';
 import { useAdminMutation } from '@/features/admin/ui/use-admin-mutation';
 import { useViewerId } from '@/stores/use-viewer-id';
 
@@ -49,10 +48,6 @@ const label = computed(() =>
       </button>
       <span class="text-sm text-muted">{{ $t('admin.staff.lockControl.hint') }}</span>
     </div>
-    <AdminStatus
-      v-if="mutation.failure.value"
-      kind="refused"
-      :text="failureTextOf(mutation.failure.value)"
-    />
+    <AdminRefusal :failure="mutation.failure.value" />
   </div>
 </template>

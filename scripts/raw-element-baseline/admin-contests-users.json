@@ -5,8 +5,7 @@
   },
   "features/admin/contests/actions/ContestActionCard.vue": {
     "button": 1,
-    "controls": 2,
-    "status-colour": 1
+    "controls": 2
   },
   "features/admin/contests/actions/ContestActionsTab.vue": {
     "fixed-size": 7,
@@ -30,8 +29,7 @@
     "button": 4,
     "controls": 7,
     "hardcoded-script-value": 1,
-    "input": 1,
-    "status-colour": 1
+    "input": 1
   },
   "features/admin/contests/actions/ContestProblemOpsCard.vue": {
     "button": 1,
@@ -41,14 +39,12 @@
   "features/admin/contests/actions/ContestPublishCard.vue": {
     "button": 2,
     "checkbox": 1,
-    "controls": 3,
-    "status-colour": 1
+    "controls": 3
   },
   "features/admin/contests/actions/PrepareDataDialog.vue": {
     "checkbox": 1,
     "controls": 3,
-    "input": 1,
-    "status-colour": 1
+    "input": 1
   },
   "features/admin/contests/actions/PublishResultTable.vue": {
     "AdminDataTable": 1
@@ -70,8 +66,7 @@
   "features/admin/contests/announcements/AnnouncementItem.vue": {
     "AdminRowMenu": 2,
     "button": 1,
-    "controls": 2,
-    "status-colour": 1
+    "controls": 2
   },
   "features/admin/contests/announcements/AnnouncementPreview.vue": {
     "status-colour": 2
@@ -88,8 +83,7 @@
     "controls": 7,
     "hardcoded-script-value": 1,
     "input": 1,
-    "radio": 1,
-    "status-colour": 1
+    "radio": 1
   },
   "features/admin/contests/general/ContestInfoSection.vue": {
     "AdminField": 3,
@@ -112,13 +106,12 @@
   },
   "features/admin/contests/ghosts/GhostCurrentCard.vue": {
     "button": 1,
-    "controls": 3,
-    "status-colour": 1
+    "controls": 3
   },
   "features/admin/contests/ghosts/GhostImportCard.vue": {
     "button": 2,
     "controls": 3,
-    "status-colour": 4
+    "status-colour": 3
   },
   "features/admin/contests/ghosts/GhostPreviewTable.vue": {
     "AdminDataTable": 1
@@ -127,17 +120,12 @@
     "AdminDateTimeField": 1,
     "AdminField": 1,
     "controls": 2,
-    "input": 1,
-    "status-colour": 1
+    "input": 1
   },
   "features/admin/contests/lifecycle/ContestDeleteDialog.vue": {
     "AdminField": 1,
     "controls": 2,
-    "input": 1,
-    "status-colour": 1
-  },
-  "features/admin/contests/list/ContestBulkVisibilityDialog.vue": {
-    "status-colour": 1
+    "input": 1
   },
   "features/admin/contests/list/ContestFlagChips.vue": {
     "AdminChip": 2
@@ -164,9 +152,6 @@
     "radio": 2,
     "status-colour": 1
   },
-  "features/admin/contests/participants/BulkDisqualifyDialog.vue": {
-    "status-colour": 1
-  },
   "features/admin/contests/participants/ContestParticipantsTab.vue": {
     "AdminChip": 1,
     "AdminDataTable": 1,
@@ -181,8 +166,7 @@
     "select": 3
   },
   "features/admin/contests/participants/ParticipationDialogs.vue": {
-    "AdminDateTimeField": 1,
-    "status-colour": 4
+    "AdminDateTimeField": 1
   },
   "features/admin/contests/participants/use-participation-actions.ts": {
     "AdminRowMenu": 1
@@ -205,7 +189,7 @@
     "controls": 8,
     "input": 1,
     "radio": 2,
-    "status-colour": 3
+    "status-colour": 2
   },
   "features/admin/contests/ranking/RankingLinkCard.vue": {
     "AdminDateTimeField": 1,
@@ -213,7 +197,7 @@
     "controls": 12,
     "input": 1,
     "radio": 6,
-    "status-colour": 2
+    "status-colour": 1
   },
   "features/admin/contests/ranking/ranking-link.ts": {
     "hardcoded-script-value": 2
@@ -247,9 +231,6 @@
     "button": 3,
     "controls": 6,
     "hardcoded-value": 3
-  },
-  "features/admin/users/UnbanUserDialog.vue": {
-    "status-colour": 1
   },
   "features/admin/users/UserAccountPanel.vue": {
     "button": 1,

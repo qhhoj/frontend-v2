@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { openWhileSet } from '@/lib/open-while-set';
 import { useQueryClient } from '@tanstack/vue-query';
 import { useRoute } from 'vue-router';
 import { deleteShortLink } from '@/api/short-links.api';
@@ -8,8 +9,7 @@ import type { ShortLink } from '@/api/types/short-links';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AdminBit from '../shell/AdminBit.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
-import { failureTextOf } from '../ui/admin-errors';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import ShortLinkCreateForm from './ShortLinkCreateForm.vue';
 import ShortLinksTable from './ShortLinksTable.vue';
@@ -32,12 +32,7 @@ const remove = useAdminMutation<string, void>({
     pending.value = null;
   },
 });
-const isConfirmOpen = computed({
-  get: () => pending.value !== null,
-  set: (isOpen: boolean) => {
-    if (!isOpen) pending.value = null;
-  },
-});
+const isConfirmOpen = openWhileSet(pending);
 function askToRemove(link: ShortLink) {
   remove.reset();
   pending.value = link;
@@ -80,11 +75,7 @@ const tableRegion = () => document.getElementById('short-links-table');
       @confirm="confirmRemove"
     >
       <template #error>
-        <AdminStatus
-          v-if="remove.failure.value"
-          kind="refused"
-          :text="failureTextOf(remove.failure.value)"
-        />
+        <AdminRefusal :failure="remove.failure.value" />
       </template>
     </ConfirmDialog>
   </div>

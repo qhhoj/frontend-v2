@@ -10,6 +10,7 @@ import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AdminStatus from '../../ui/AdminStatus.vue';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import AdminSwitch from '../../ui/AdminSwitch.vue';
 import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, buttonClass } from '../../ui/controls';
@@ -104,11 +105,7 @@ const summaryText = computed(() =>
       :kind="autoOutcome?.status === 'published' ? 'done' : 'refused'"
       :text="autoText"
     />
-    <AdminStatus
-      v-if="autoSwitch.failure.value"
-      kind="refused"
-      :text="failureTextOf(autoSwitch.failure.value)"
-    />
+    <AdminRefusal :failure="autoSwitch.failure.value" />
     <p v-if="!hasEnded" class="text-sm text-muted">{{ $t('admin.contestPublish.notEnded') }}</p>
     <template v-else>
       <label class="flex min-h-11 items-center gap-3 font-semibold">
@@ -161,13 +158,8 @@ const summaryText = computed(() =>
       :confirm-label="$t('admin.contestPublish.publish')"
       tone="neutral"
       :busy="run.isPending.value"
+      :error-text="run.failure.value ? failureTextOf(run.failure.value) : null"
       @confirm="runReal"
-    >
-      <template #error>
-        <p v-if="run.failure.value" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(run.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

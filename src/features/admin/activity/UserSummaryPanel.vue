@@ -12,8 +12,7 @@ import { formatDate } from '@/lib/format-date';
 import { useRevealOnMount } from '@/lib/use-reveal-on-mount';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
-import AdminStatus from '../ui/AdminStatus.vue';
-import { failureTextOf } from '../ui/admin-errors';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { CARD, buttonClass, iconButtonClass } from '../ui/controls';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
@@ -167,11 +166,7 @@ const tops = computed(() =>
       @confirm="removal.run()"
     >
       <template #error>
-        <AdminStatus
-          v-if="removal.failure.value"
-          kind="refused"
-          :text="failureTextOf(removal.failure.value)"
-        />
+        <AdminRefusal :failure="removal.failure.value" />
       </template>
     </ConfirmDialog>
   </section>

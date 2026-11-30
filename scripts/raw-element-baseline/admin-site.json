@@ -44,8 +44,7 @@
     "AdminPageHeader": 1,
     "AdminRowMenu": 2,
     "button": 2,
-    "controls": 2,
-    "status-colour": 1
+    "controls": 2
   },
   "features/admin/contest-tags/TagContestsPanel.vue": {
     "AdminDrawer": 1,
@@ -228,7 +227,7 @@
     "checkbox": 1,
     "controls": 10,
     "input": 2,
-    "status-colour": 2,
+    "status-colour": 1,
     "textarea": 1
   },
   "features/admin/pages/FlatpageHistoryPanel.vue": {
@@ -259,8 +258,7 @@
   },
   "features/admin/settings/ClearSecretButton.vue": {
     "button": 1,
-    "controls": 2,
-    "status-colour": 1
+    "controls": 2
   },
   "features/admin/settings/DiscordWebhooksTable.vue": {
     "button": 5,
@@ -290,8 +288,7 @@
   },
   "features/admin/settings/RevisionsPanel.vue": {
     "button": 3,
-    "controls": 7,
-    "status-colour": 1
+    "controls": 7
   },
   "features/admin/settings/ScalarSettingField.vue": {
     "AdminField": 1,

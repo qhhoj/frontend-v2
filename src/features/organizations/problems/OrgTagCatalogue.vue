@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
+import { openWhileSet } from '@/lib/open-while-set';
 import { computed, ref, toRef } from 'vue';
 import type { ProblemTag } from '@/api/types/organization-problems';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -29,12 +30,7 @@ const { save, remove } = useOrgTagActions(toRef(props, 'slug'));
 const editing = ref<ProblemTag | null>(null);
 const isFormOpen = ref(false);
 const deleting = ref<ProblemTag | null>(null);
-const isDeleteOpen = computed({
-  get: () => deleting.value !== null,
-  set: (isOpen: boolean) => {
-    if (!isOpen) deleting.value = null;
-  },
-});
+const isDeleteOpen = openWhileSet(deleting);
 const isFull = computed(() => props.tags.length >= MAX_TAGS);
 const saveFailure = computed(() => (save.error.value ? orgFailureText(save.error.value) : ''));
 const removeFailure = computed(() =>
@@ -130,11 +126,8 @@ function confirmDelete() {
       :body="$t('orgProblems.tags.deleteBody')"
       :confirm-label="$t('orgProblems.tags.deleteConfirm')"
       :busy="remove.isPending.value"
+      :error-text="removeFailure"
       @confirm="confirmDelete"
-    >
-      <template #error>
-        <p v-if="removeFailure" role="alert" class="text-sm text-negative">{{ removeFailure }}</p>
-      </template>
-    </ConfirmDialog>
+    />
   </Card>
 </template>

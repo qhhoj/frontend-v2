@@ -25,20 +25,15 @@
     "hardcoded-value": 1
   },
   "features/organizations/problems/OrgProblemTagsDialog.vue": {
-    "checkbox": 1,
-    "status-colour": 1
+    "checkbox": 1
   },
   "features/organizations/problems/OrgProblemsPage.vue": {
     "SettingsNotice": 1,
     "button": 1,
     "status-colour": 2
   },
-  "features/organizations/problems/OrgTagCatalogue.vue": {
-    "status-colour": 1
-  },
   "features/organizations/problems/OrgTagDialog.vue": {
-    "radio": 1,
-    "status-colour": 1
+    "radio": 1
   },
   "features/organizations/problems/ProblemArchivedNotice.vue": {
     "SettingsNotice": 1

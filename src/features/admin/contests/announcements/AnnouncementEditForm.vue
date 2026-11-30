@@ -3,8 +3,7 @@ import { computed, ref } from 'vue';
 import { updateAnnouncement } from '@/api/contest-admin.api';
 import type { Announcement } from '@/api/types/contest-editing';
 import AdminField from '../../ui/AdminField.vue';
-import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { INPUT, buttonClass } from '../../ui/controls';
 import AdminLeaveGuard from '../../ui/form/AdminLeaveGuard.vue';
 import { translate } from '@/i18n';
@@ -84,11 +83,7 @@ const save = useAdminMutation({
       <button type="button" :class="buttonClass('ghost')" @click="emit('close')">
         {{ $t('common.cancel') }}
       </button>
-      <AdminStatus
-        v-if="save.failure.value"
-        kind="refused"
-        :text="failureTextOf(save.failure.value)"
-      />
+      <AdminRefusal :failure="save.failure.value" />
     </div>
     <AdminLeaveGuard :dirty-count="dirtyCount" />
   </form>

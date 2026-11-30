@@ -78,14 +78,10 @@ function open() {
       :confirm-label="confirmLabel"
       tone="neutral"
       :busy="mutation.isPending.value"
+      :error-text="mutation.failure.value ? failureTextOf(mutation.failure.value) : null"
       @confirm="mutation.run(undefined)"
     >
       <slot name="confirm-body" />
-      <template #error>
-        <p v-if="mutation.failure.value" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(mutation.failure.value) }}
-        </p>
-      </template>
     </ConfirmDialog>
   </article>
 </template>

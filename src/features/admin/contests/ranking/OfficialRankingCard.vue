@@ -166,13 +166,8 @@ const submitUrl = () => upload.run({ url: urlText.value.trim() });
       :body="$t('admin.contests.ranking.official.removeBody')"
       tone="danger"
       :busy="remove.isPending.value"
+      :error-text="remove.failure.value ? failureTextOf(remove.failure.value) : null"
       @confirm="remove.run(undefined)"
-    >
-      <template #error>
-        <p v-if="remove.failure.value" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(remove.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

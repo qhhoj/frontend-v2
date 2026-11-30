@@ -5,6 +5,9 @@
   "components/CodeEditor.vue": {
     "textarea": 1
   },
+  "components/ConfirmDialog.vue": {
+    "status-colour": 1
+  },
   "components/CopyButton.vue": {
     "status-colour": 1
   },

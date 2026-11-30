@@ -34,16 +34,12 @@ const verb = computed(() => (props.isVisible ? 'show' : 'hide'));
     tone="neutral"
     :busy="mutation.isPending.value"
     size="sm"
+    :error-text="mutation.failure.value ? failureTextOf(mutation.failure.value) : null"
     @confirm="mutation.run(undefined)"
   >
     <div class="flex flex-col gap-3 text-sm">
       <p>{{ $t(`admin.contests.list.bulk.${verb}Body`) }}</p>
       <p class="font-mono text-caption leading-4 break-words text-muted">{{ keys.join(', ') }}</p>
     </div>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-negative">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

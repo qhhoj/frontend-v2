@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
+import { useViewerKeyed } from '@/features/contests/use-viewer-keyed';
 import type { QueryClient } from '@tanstack/vue-query';
 import { computed, toValue } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
@@ -17,7 +18,6 @@ import {
 import type { CommentDraft } from '@/api/comments.api';
 import type { CommentPageType } from '@/api/types/comments';
 import { useViewerId } from '@/stores/use-viewer-id';
-import { keepPreviousForSameViewer } from '@/features/contests/keep-previous-for-viewer';
 
 /** Every cached page number (and viewer) of one comment page. */
 export const commentPageKey = (type: CommentPageType, key: string) =>
@@ -44,15 +44,9 @@ export const useCommentPageQuery = (
   key: MaybeRefOrGetter<string>,
   page: MaybeRefOrGetter<number>,
 ) => {
-  const viewer = useViewerId();
   return useQuery({
-    queryKey: computed(() => [
-      ...commentPageKey(toValue(type), toValue(key)),
-      toValue(page),
-      viewer.value,
-    ]),
+    ...useViewerKeyed(() => [...commentPageKey(toValue(type), toValue(key)), toValue(page)]),
     queryFn: () => fetchCommentPage(toValue(type), toValue(key), toValue(page)),
-    placeholderData: computed(() => keepPreviousForSameViewer(5, viewer.value)),
   });
 };
 

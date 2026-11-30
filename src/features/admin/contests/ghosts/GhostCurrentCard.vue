@@ -65,13 +65,8 @@ const removing = useAdminMutation({
       :body="$t('admin.ghosts.current.deleteBody')"
       tone="danger"
       :busy="removing.isPending.value"
+      :error-text="removing.failure.value ? failureTextOf(removing.failure.value) : null"
       @confirm="removing.run(undefined)"
-    >
-      <template #error>
-        <p v-if="removing.failure.value" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(removing.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

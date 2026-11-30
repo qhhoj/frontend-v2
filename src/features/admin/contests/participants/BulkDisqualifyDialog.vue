@@ -42,6 +42,7 @@ const verb = computed(() => (props.disqualified ? 'disqualify' : 'reinstate'));
     :tone="disqualified ? 'danger' : 'neutral'"
     :busy="mutation.isPending.value"
     size="sm"
+    :error-text="mutation.failure.value ? failureTextOf(mutation.failure.value) : null"
     @confirm="mutation.run(undefined)"
   >
     <div class="flex flex-col gap-3 text-sm">
@@ -50,10 +51,5 @@ const verb = computed(() => (props.disqualified ? 'disqualify' : 'reinstate'));
         {{ usernames.join(', ') }}
       </p>
     </div>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-negative">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

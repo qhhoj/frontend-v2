@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { openWhileSet } from '@/lib/open-while-set';
 import type { EditableContest } from '@/api/types/contest-editing';
 import type { FeedKeyMode } from '@/api/types/contest-ops';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -37,12 +38,7 @@ const mayRelease = computed(() =>
   status.value ? canRelease(status.value, props.contest, now.value) : false,
 );
 const MUTATIONS = { mint: actions.mint, revoke: actions.revoke, release: actions.release };
-const isConfirmOpen = computed({
-  get: () => pending.value !== null,
-  set: (isOpen: boolean) => {
-    if (!isOpen) pending.value = null;
-  },
-});
+const isConfirmOpen = openWhileSet(pending);
 const isRevealOpen = computed({
   get: () => actions.minted.value !== null,
   set: (isOpen: boolean) => {
@@ -177,14 +173,9 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
       :confirm-label="pending ? $t(`admin.contestData.feed.confirm.${pending}.label`) : ''"
       :tone="pending === 'mint' ? 'neutral' : 'danger'"
       :busy="pending ? MUTATIONS[pending].isPending.value : false"
+      :error-text="failure ? failureTextOf(failure) : null"
       @confirm="confirm"
-    >
-      <template #error>
-        <p v-if="failure" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(failure) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
     <FeedKeyRevealDialog
       v-if="actions.minted.value"
       v-model:visible="isRevealOpen"

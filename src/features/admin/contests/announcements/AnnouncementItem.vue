@@ -8,7 +8,7 @@ import UserContent from '@/components/UserContent.vue';
 import { formatDate } from '@/lib/format-date';
 import { translate } from '@/i18n';
 import { useLocaleStore } from '@/stores/locale.store';
-import AdminStatus from '../../ui/AdminStatus.vue';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, buttonClass } from '../../ui/controls';
 import AdminRowMenu from '../../ui/table/AdminRowMenu.vue';
@@ -98,11 +98,7 @@ const menuItems = computed<RowMenuItem[]>(() => [
       @close="isEditing = false"
     />
     <UserContent v-else :html="announcement.descriptionHtml" />
-    <AdminStatus
-      v-if="resend.failure.value"
-      kind="refused"
-      :text="failureTextOf(resend.failure.value)"
-    />
+    <AdminRefusal :failure="resend.failure.value" />
     <ConfirmDialog
       v-model:visible="isConfirmOpen"
       :title="$t('admin.announcements.deleteTitle', { title: announcement.title })"
@@ -110,13 +106,8 @@ const menuItems = computed<RowMenuItem[]>(() => [
       tone="danger"
       :return-focus-to="composeHeading"
       :busy="remove.isPending.value"
+      :error-text="remove.failure.value ? failureTextOf(remove.failure.value) : null"
       @confirm="remove.run(undefined)"
-    >
-      <template #error>
-        <p v-if="remove.failure.value" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(remove.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </article>
 </template>

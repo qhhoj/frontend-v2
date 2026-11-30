@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { openWhileSet } from '@/lib/open-while-set';
 import { useI18n } from 'vue-i18n';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import QueryState from '@/components/QueryState.vue';
@@ -54,12 +55,7 @@ const restoreLabel = computed(() =>
       : 'admin.settings.revisions.restore',
   ),
 );
-const isConfirmOpen = computed({
-  get: () => restoreTarget.value !== null,
-  set: (isOpen: boolean) => {
-    if (!isOpen) restoreTarget.value = null;
-  },
-});
+const isConfirmOpen = openWhileSet(restoreTarget);
 
 const restore = useAdminMutation<SettingRevision, Setting>({
   mutate: (revision) => restoreSettingRevision(props.settingKey, revision.id),
@@ -152,13 +148,8 @@ function restoreFailureText(failure: ApiError): string {
       :body="t('admin.settings.revisions.confirmBody')"
       :confirm-label="t('admin.settings.revisions.restore')"
       :busy="restore.isPending.value"
+      :error-text="restore.failure.value ? restoreFailureText(restore.failure.value) : null"
       @confirm="restoreTarget && restore.run(restoreTarget)"
-    >
-      <template #error>
-        <p v-if="restore.failure.value" role="alert" class="text-sm text-negative">
-          {{ restoreFailureText(restore.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

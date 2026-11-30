@@ -4,10 +4,9 @@ import type { RouteLocationNormalized } from 'vue-router';
 import type { OrganizationDetail } from '@/api/types/organizations';
 import { translate } from '@/i18n';
 import AdminField from '../ui/AdminField.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import MarkdownField from '../ui/MarkdownField.vue';
 import UsernameChips from '../ui/UsernameChips.vue';
-import { failureTextOf } from '../ui/admin-errors';
 import { CARD, INPUT } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
@@ -194,11 +193,7 @@ const fieldAttrs = (invalid: unknown, describedBy: string | undefined) => ({
         />
       </AdminFormSection>
     </div>
-    <AdminStatus
-      v-if="mutation.failure.value"
-      kind="refused"
-      :text="failureTextOf(mutation.failure.value)"
-    />
+    <AdminRefusal :failure="mutation.failure.value" />
     <AdminSaveBar
       class="mx-0! rounded-row border"
       :dirty-count="dirtyCount"

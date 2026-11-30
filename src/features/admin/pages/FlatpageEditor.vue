@@ -226,13 +226,8 @@ defineExpose({ loadOldValues, focusTitle });
       :body="t('admin.pages.delete.body')"
       :confirm-label="t('admin.pages.delete.confirm')"
       :busy="remover.isPending.value"
+      :error-text="remover.failure.value ? failureTextOf(remover.failure.value) : null"
       @confirm="removePage"
-    >
-      <template #error>
-        <p v-if="remover.failure.value" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(remover.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </QueryState>
 </template>

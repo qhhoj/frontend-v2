@@ -15,7 +15,7 @@ import QueryState from '@/components/QueryState.vue';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import { failureTextOf } from '../../ui/admin-errors';
-import AdminStatus from '../../ui/AdminStatus.vue';
+import AdminRefusal from '../../ui/AdminRefusal.vue';
 import AdminDateTimeField from '../../ui/form/AdminDateTimeField.vue';
 import { provideDateValidity } from '@/components/ui/date-validity';
 import { CARD, INPUT, buttonClass } from '../../ui/controls';
@@ -128,11 +128,7 @@ async function saveLink() {
         >
           {{ $t('admin.contests.ranking.link.create') }}
         </button>
-        <AdminStatus
-          v-if="create.failure.value"
-          kind="refused"
-          :text="failureTextOf(create.failure.value)"
-        />
+        <AdminRefusal :failure="create.failure.value" />
       </div>
 
       <div v-else class="flex flex-col gap-5">
@@ -227,11 +223,7 @@ async function saveLink() {
           <button type="button" :class="buttonClass('danger')" @click="isRegenerateOpen = true">
             {{ $t('admin.contests.ranking.link.regenerate') }}
           </button>
-          <AdminStatus
-            v-if="save.failure.value"
-            kind="refused"
-            :text="failureTextOf(save.failure.value)"
-          />
+          <AdminRefusal :failure="save.failure.value" />
         </div>
       </div>
     </QueryState>
@@ -243,13 +235,8 @@ async function saveLink() {
       :confirm-label="$t('admin.contests.ranking.link.regenerateConfirm')"
       tone="danger"
       :busy="regenerate.isPending.value"
+      :error-text="regenerate.failure.value ? failureTextOf(regenerate.failure.value) : null"
       @confirm="regenerate.run(undefined)"
-    >
-      <template #error>
-        <p v-if="regenerate.failure.value" role="alert" class="text-sm text-negative">
-          {{ failureTextOf(regenerate.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

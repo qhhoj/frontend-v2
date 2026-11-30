@@ -85,6 +85,7 @@ function confirm() {
     :title="$t(`${KEY}.confirmTitle`)"
     :confirm-label="$t(`${KEY}.confirm`)"
     :busy="mutation.isPending.value"
+    :error-text="pageFailure"
     @confirm="confirm"
   >
     <p class="text-muted">{{ $t(`${KEY}.description`) }}</p>
@@ -109,8 +110,5 @@ function confirm() {
       required
       :hint="endText ? $t(`${KEY}.endLine`, { time: endText }) : undefined"
     />
-    <template #error>
-      <p v-if="pageFailure" role="alert" class="text-sm text-negative">{{ pageFailure }}</p>
-    </template>
   </ConfirmDialog>
 </template>
