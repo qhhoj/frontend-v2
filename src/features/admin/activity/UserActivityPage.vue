@@ -13,6 +13,7 @@ import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import ActivityFilters from './ActivityFilters.vue';
 import ActivityTable from './ActivityTable.vue';
+import LiveCountsStrip from './LiveCountsStrip.vue';
 import LiveVisitorsCard from './LiveVisitorsCard.vue';
 import UserSummaryPanel from './UserSummaryPanel.vue';
 import { activityFilterFromQuery, activityFilterQuery, toActivityRequest } from './activity';
@@ -55,7 +56,7 @@ const MENU_ITEM =
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
+  <div class="flex flex-col gap-6">
     <AdminPageHeader :title="$t('admin.activity.title')" :lead="$t('admin.activity.lead')">
       <template #actions>
         <a :href="exportUrl" download :class="buttonClass('secondary')">
@@ -70,13 +71,7 @@ const MENU_ITEM =
         </button>
       </template>
     </AdminPageHeader>
-    <AdminNotice
-      tone="info"
-      :title="$t('admin.activity.notice.title')"
-      :summary="$t('admin.activity.notice.summary')"
-    >
-      <p class="m-0">{{ $t('admin.activity.note') }}</p>
-    </AdminNotice>
+    <LiveCountsStrip />
     <div class="grid items-start gap-5 min-[1440px]:grid-cols-[minmax(0,1fr)_22rem]">
       <div class="flex min-w-0 flex-col gap-3">
         <ActivityFilters :filter="filter" @change="showFilter" />
@@ -94,6 +89,13 @@ const MENU_ITEM =
         <LiveVisitorsCard />
       </aside>
     </div>
+    <AdminNotice
+      tone="info"
+      :title="$t('admin.activity.notice.title')"
+      :summary="$t('admin.activity.notice.summary')"
+    >
+      <p class="m-0">{{ $t('admin.activity.note') }}</p>
+    </AdminNotice>
     <ConfirmDialog
       v-model:visible="isAnonymousConfirmOpen"
       :title="$t('admin.activity.confirm.anonymousTitle')"

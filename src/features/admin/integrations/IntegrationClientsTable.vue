@@ -1,26 +1,28 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { Ban } from 'lucide-vue-next';
 import type { NumberedPageMeta } from '@/api/client';
 import type { IntegrationClient, IntegrationScope } from '@/api/types/integration-clients';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminChip from '../ui/AdminChip.vue';
 import type { ChipTone } from '../ui/AdminChip.vue';
-import { buttonClass } from '../ui/controls';
+import RowMenu from '@/components/ui/RowMenu.vue';
+import type { RowMenuItem } from '@/components/ui/RowMenu.vue';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
 import { SCOPE_KEYS } from './integration-form';
 
 /** The card takes focus after a revoke (`tabindex=-1`, id `integration-table`). On a phone each client is a card. */
-defineProps<{
+const props = defineProps<{
   clients: IntegrationClient[];
   meta?: NumberedPageMeta;
   isLocked: boolean;
   loading: boolean;
   error: unknown;
 }>();
-defineEmits<{ revoke: [client: IntegrationClient]; retry: [] }>();
+const emit = defineEmits<{ revoke: [client: IntegrationClient]; retry: [] }>();
 defineSlots<{ empty?: () => unknown }>();
 const locale = useLocaleStore();
 const { t } = useI18n();
@@ -59,6 +61,16 @@ const stateText = (client: IntegrationClient) => {
     return t('admin.integrations.table.expiredAt', { date: dateOf(client.expiresAt!) });
   return t('admin.integrations.table.active');
 };
+/** Revoking is the one row action and the last item of the menu, in the danger tone. */
+const menuItems = (client: IntegrationClient): RowMenuItem[] => [
+  {
+    label: t('admin.integrations.table.revoke'),
+    icon: Ban,
+    danger: true,
+    disabled: props.isLocked,
+    run: () => emit('revoke', client),
+  },
+];
 const scopeText = (scope: IntegrationScope) =>
   t(`admin.integrations.form.scope.${SCOPE_KEYS[scope]}`);
 </script>
@@ -116,16 +128,11 @@ const scopeText = (scope: IntegrationScope) =>
       }}</span>
     </template>
     <template #actions="{ row }">
-      <button
+      <RowMenu
         v-if="!row.revokedAt"
-        type="button"
-        :class="buttonClass('danger', 'sm')"
-        :aria-label="$t('admin.integrations.table.revokeLabel', { name: row.name })"
-        :aria-disabled="isLocked || undefined"
-        @click="isLocked || $emit('revoke', row)"
-      >
-        {{ $t('admin.integrations.table.revoke') }}
-      </button>
+        :label="$t('common.table.rowMenu', { name: row.name })"
+        :items="menuItems(row)"
+      />
     </template>
     <template #empty><slot name="empty" /></template>
   </AdminDataTable>

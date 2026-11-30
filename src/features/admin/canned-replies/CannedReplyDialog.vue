@@ -8,8 +8,9 @@ import {
   CANNED_REPLY_ORDER_MAX,
   CANNED_REPLY_TITLE_MAX_LENGTH,
 } from '@/api/types/tickets';
-import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import AppButton from '@/components/ui/AppButton.vue';
 import { translate } from '@/i18n';
+import Drawer from '@/components/ui/Drawer.vue';
 import AdminField from '../ui/AdminField.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
 import { isNotFound } from '../ui/admin-errors';
@@ -24,7 +25,7 @@ import {
 } from './canned-reply-form';
 import type { CannedReplyForm, CannedReplySave } from './canned-reply-form';
 
-/** Add (`reply` null) or edit one canned reply; the page keeps it mounted and it resets each time it opens. */
+/** Add (`reply` null) or edit one canned reply in a side drawer; the page keeps it mounted and it resets each time it opens. */
 const props = defineProps<{ reply: CannedReply | null }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ saved: [reply: CannedReply]; gone: [] }>();
@@ -79,63 +80,70 @@ const pageLine = computed(() =>
 </script>
 
 <template>
-  <ConfirmDialog
-    v-model:visible="visible"
-    :title="title"
-    :confirm-label="$t('common.save')"
-    :busy="save.isPending.value"
-    @confirm="submit"
-  >
-    <AdminField
-      v-slot="{ id, describedBy }"
-      :label="$t('admin.cannedReplies.dialog.titleLabel')"
-      :hint="$t('admin.cannedReplies.dialog.titleHint', { max: CANNED_REPLY_TITLE_MAX_LENGTH })"
-      :error="errorOf('title')"
-      input-id="canned-title"
-    >
-      <input
-        :id="id"
-        v-model="form.title"
-        :class="INPUT"
-        :aria-describedby="describedBy"
-        :aria-invalid="errorOf('title') ? 'true' : undefined"
-        autocomplete="off"
-      />
-    </AdminField>
-    <AdminField
-      v-slot="{ id, describedBy }"
-      :label="$t('admin.cannedReplies.dialog.bodyLabel')"
-      :hint="$t('admin.cannedReplies.dialog.bodyHint', { max: CANNED_REPLY_BODY_MAX_LENGTH })"
-      :error="errorOf('body')"
-      input-id="canned-body"
-    >
-      <textarea
-        :id="id"
-        v-model="form.body"
-        rows="6"
-        :class="[INPUT, 'min-h-32 resize-y']"
-        :aria-describedby="describedBy"
-        :aria-invalid="errorOf('body') ? 'true' : undefined"
-      />
-    </AdminField>
-    <AdminField
-      v-slot="{ id, describedBy }"
-      :label="$t('admin.cannedReplies.dialog.orderLabel')"
-      :hint="$t('admin.cannedReplies.dialog.orderHint', { max: CANNED_REPLY_ORDER_MAX })"
-      :error="errorOf('order')"
-      input-id="canned-order"
-    >
-      <input
-        :id="id"
-        v-model="form.order"
-        inputmode="numeric"
-        :class="[INPUT, 'tabular-nums']"
-        :aria-describedby="describedBy"
-        :aria-invalid="errorOf('order') ? 'true' : undefined"
-      />
-    </AdminField>
-    <template #error>
+  <Drawer v-model:visible="visible" :title="title">
+    <form id="canned-reply-form" class="flex flex-col gap-5" novalidate @submit.prevent="submit">
+      <AdminField
+        v-slot="{ id, describedBy }"
+        :label="$t('admin.cannedReplies.dialog.titleLabel')"
+        :hint="$t('admin.cannedReplies.dialog.titleHint', { max: CANNED_REPLY_TITLE_MAX_LENGTH })"
+        :error="errorOf('title')"
+        input-id="canned-title"
+      >
+        <input
+          :id="id"
+          v-model="form.title"
+          :class="INPUT"
+          :aria-describedby="describedBy"
+          :aria-invalid="errorOf('title') ? 'true' : undefined"
+          autocomplete="off"
+        />
+      </AdminField>
+      <AdminField
+        v-slot="{ id, describedBy }"
+        :label="$t('admin.cannedReplies.dialog.bodyLabel')"
+        :hint="$t('admin.cannedReplies.dialog.bodyHint', { max: CANNED_REPLY_BODY_MAX_LENGTH })"
+        :error="errorOf('body')"
+        input-id="canned-body"
+      >
+        <textarea
+          :id="id"
+          v-model="form.body"
+          rows="6"
+          :class="[INPUT, 'min-h-32 resize-y']"
+          :aria-describedby="describedBy"
+          :aria-invalid="errorOf('body') ? 'true' : undefined"
+        />
+      </AdminField>
+      <AdminField
+        v-slot="{ id, describedBy }"
+        :label="$t('admin.cannedReplies.dialog.orderLabel')"
+        :hint="$t('admin.cannedReplies.dialog.orderHint', { max: CANNED_REPLY_ORDER_MAX })"
+        :error="errorOf('order')"
+        input-id="canned-order"
+      >
+        <input
+          :id="id"
+          v-model="form.order"
+          inputmode="numeric"
+          :class="[INPUT, 'tabular-nums']"
+          :aria-describedby="describedBy"
+          :aria-invalid="errorOf('order') ? 'true' : undefined"
+        />
+      </AdminField>
       <AdminStatus v-if="pageLine" kind="refused" :text="pageLine" />
+    </form>
+    <template #footer>
+      <div class="flex justify-end gap-2">
+        <AppButton @click="visible = false">{{ $t('common.cancel') }}</AppButton>
+        <AppButton
+          type="submit"
+          form="canned-reply-form"
+          tone="primary"
+          :loading="save.isPending.value"
+        >
+          {{ $t('common.save') }}
+        </AppButton>
+      </div>
     </template>
-  </ConfirmDialog>
+  </Drawer>
 </template>

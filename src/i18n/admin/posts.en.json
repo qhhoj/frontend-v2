@@ -8,6 +8,8 @@
     "scheduled": "Scheduled",
     "note": "Pin and newsfeed buttons appear for staff who hold those permissions.",
     "organization": "Organization posts",
+    "other": "Other lists",
+    "otherNone": "None",
     "any": "Every post"
   },
   "table": {

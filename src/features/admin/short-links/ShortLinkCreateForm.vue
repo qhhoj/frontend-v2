@@ -5,6 +5,7 @@ import { createShortLink } from '@/api/short-links.api';
 import type { CreatedShortLink } from '@/api/types/short-links';
 import { CircleCheck } from 'lucide-vue-next';
 import CopyButton from '@/components/CopyButton.vue';
+import AppButton from '@/components/ui/AppButton.vue';
 import DateTimeField from '@/components/ui/DateTimeField.vue';
 import { provideDateValidity } from '@/components/ui/date-validity';
 import { shortLinkUrl } from '@/features/short-links/short-link-path';
@@ -12,10 +13,11 @@ import { translate } from '@/i18n';
 import AdminField from '../ui/AdminField.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
 import { failureTextOf, isConflict } from '../ui/admin-errors';
-import { BUTTON, CARD, INPUT } from '../ui/controls';
+import { INPUT } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import { shortLinksKey } from './short-links.queries';
 
+defineEmits<{ cancel: [] }>();
 const path = ref('');
 const code = ref('');
 const expires = ref<string | null>(null);
@@ -79,15 +81,14 @@ const expiresError = computed(() =>
 </script>
 
 <template>
-  <div :class="[CARD, 'p-4 sm:p-5']">
+  <div>
     <form
       data-testid="short-link-form"
       class="flex flex-col gap-4"
       novalidate
       @submit.prevent="submit"
     >
-      <h2 class="text-base font-semibold">{{ $t('admin.shortlinks.form.title') }}</h2>
-      <div class="grid gap-4 md:grid-cols-3">
+      <div class="grid gap-5">
         <AdminField
           v-slot="{ id, describedBy, invalid }"
           input-id="short-link-path"
@@ -125,21 +126,17 @@ const expiresError = computed(() =>
         </AdminField>
         <DateTimeField
           v-model="expires"
-          class="md:col-span-3 xl:col-span-1"
           input-id="short-link-expires"
           :label="$t('admin.shortlinks.form.expires')"
           :hint="$t('admin.shortlinks.form.expiresHint')"
           :error="expiresError"
         />
       </div>
-      <div>
-        <button
-          type="submit"
-          :class="BUTTON.primary"
-          :aria-disabled="create.isPending.value || undefined"
-        >
+      <div class="flex justify-end gap-2">
+        <AppButton @click="$emit('cancel')">{{ $t('common.cancel') }}</AppButton>
+        <AppButton type="submit" tone="primary" :loading="create.isPending.value">
           {{ $t('admin.shortlinks.form.submit') }}
-        </button>
+        </AppButton>
       </div>
       <div
         v-if="created"

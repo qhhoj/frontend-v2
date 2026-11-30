@@ -12,7 +12,14 @@ import { CHECK_CHIP, INPUT } from '../ui/controls';
 import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
 import { useSessionStore } from '@/stores/session.store';
 import TicketQueueShortcuts from './TicketQueueShortcuts.vue';
-import { isMineOnly, queueLocation, seedQueueQuery, statusOf, withStatus } from './ticket-queue';
+import {
+  isMineOnly,
+  queueLocation,
+  seedQueueQuery,
+  statusOf,
+  withMineOnly,
+  withStatus,
+} from './ticket-queue';
 import type { QueueStatus } from './ticket-queue';
 
 const QUEUE_STATUSES: QueueStatus[] = ['awaiting', 'open', 'closed', 'all'];
@@ -61,7 +68,13 @@ const hasAssigneeChip = computed(
   () =>
     props.filters.assignee.length > 0 && !isMineOnly(props.filters, session.user?.username ?? ''),
 );
+const isMine = computed(() => isMineOnly(props.filters, session.user?.username ?? ''));
 const chips = computed(() => [
+  // The shortcuts sit in the filter panel, so an active one shows here as a removable chip.
+  ...(isMine.value ? [{ key: 'mine', label: t('admin.tickets.filters.mine') }] : []),
+  ...(props.filters.aboutMine
+    ? [{ key: 'aboutMine', label: t('admin.tickets.filters.aboutMine') }]
+    : []),
   ...(props.filters.own ? [{ key: 'own', label: t('admin.tickets.filters.own') }] : []),
   ...(hasAssigneeChip.value
     ? [
@@ -85,6 +98,9 @@ const chips = computed(() => [
 ]);
 function removeChip(key: string) {
   if (key === 'own') void setOwn(false);
+  else if (key === 'mine')
+    void show(withMineOnly(props.filters, session.user?.username ?? '', false));
+  else if (key === 'aboutMine') void show({ ...props.filters, aboutMine: undefined, page: 1 });
   else if (key === 'user') void show({ ...props.filters, user: [], page: 1 });
   else void show({ ...props.filters, assignee: [], page: 1 });
 }
@@ -105,9 +121,6 @@ const reset = () =>
     @remove="removeChip"
     @clear-all="reset"
   >
-    <template #selects>
-      <TicketQueueShortcuts :filters="filters" @show="show" />
-    </template>
     <template #view>
       <AdminFilterTabs
         :tabs="statusTabs"
@@ -117,6 +130,9 @@ const reset = () =>
       />
     </template>
     <template #filters>
+      <div class="flex flex-wrap gap-2 self-end">
+        <TicketQueueShortcuts :filters="filters" @show="show" />
+      </div>
       <label :class="[CHECK_CHIP, 'self-end']">
         <input
           type="checkbox"

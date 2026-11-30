@@ -9,7 +9,7 @@ import { useTicketStream } from '@/features/tickets/use-ticket-stream';
 import { usePermissions } from '@/stores/use-permissions';
 import { TICKET_STAFF, adminRouteName } from '../admin-screens';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import { buttonClass } from '../ui/controls';
+import AppButton from '@/components/ui/AppButton.vue';
 import TicketQueueDetail from './TicketQueueDetail.vue';
 import TicketQueueFilters from './TicketQueueFilters.vue';
 import TicketQueueTable from './TicketQueueTable.vue';
@@ -43,18 +43,18 @@ const resultText = computed(() => {
 
 <template>
   <div class="flex w-full flex-col gap-4">
-    <AdminPageHeader :title="$t('admin.tickets.title')" :lead="$t('admin.tickets.lead')">
+    <AdminPageHeader
+      :title="$t('admin.tickets.title')"
+      :lead="$t('admin.tickets.lead')"
+      :meta="isLive ? [$t('admin.tickets.live')] : []"
+    >
       <template v-if="isStaff" #actions>
-        <RouterLink :to="{ name: adminRouteName('cannedReplies') }" :class="buttonClass()">
+        <AppButton :to="{ name: adminRouteName('cannedReplies') }">
           {{ $t('admin.cannedReplies.openFromQueue') }}
-        </RouterLink>
+        </AppButton>
       </template>
     </AdminPageHeader>
     <TicketAlertsStrip />
-    <p v-if="isLive" class="m-0 flex items-center gap-2 text-meta text-muted-foreground">
-      <span aria-hidden="true" class="inline-block size-2 rounded-full bg-primary"></span>
-      {{ $t('admin.tickets.live') }}
-    </p>
     <p class="sr-only" aria-live="polite" data-testid="queue-live">{{ announcement }}</p>
     <TicketQueueFilters
       :filters="filters"
@@ -64,7 +64,7 @@ const resultText = computed(() => {
     />
     <div
       class="grid items-start gap-4"
-      :class="ticketId && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]'"
+      :class="ticketId && 'xl:grid-cols-[var(--qh-sidebar-width)_minmax(0,1fr)]'"
     >
       <TicketQueueTable
         :items="data?.items ?? []"
@@ -74,6 +74,7 @@ const resultText = computed(() => {
         :filters="filters"
         :ticket-id="ticketId"
         :narrow="ticketId !== null"
+        :class="ticketId && 'max-xl:hidden'"
         @retry="refetch()"
       />
       <TicketQueueDetail v-if="ticketId" :key="ticketId" :ticket-id="ticketId" />
