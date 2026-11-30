@@ -16,6 +16,7 @@ export default defineConfigWithVueTs(
       '.superpowers/',
       '.batch/',
       '.claude/',
+      '.agents/',
     ],
   },
   pluginVue.configs['flat/recommended'],

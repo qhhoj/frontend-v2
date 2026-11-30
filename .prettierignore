@@ -12,3 +12,4 @@ src/theme/vendor/
 skills-lock.json
 playwright-report/
 test-results/
+.agents/

@@ -79,7 +79,7 @@ Stock `text-xs` and `text-lg` ... `text-9xl` are lint errors.
 - Thin wrappers (`AdminField`, `AdminChip`, `GlassCard`, `controls.ts` and others) stay for old call sites only; ESLint rejects a new import. List: `scripts/wrapper-imports.mjs`; ledger: `docs/wrapper-migration.md`.
 - `src/lib/cn.ts` is the class merger. The bare `cn` import is an alias to it (`vite.config.ts`, `tsconfig.app.json`), so generated components use it unedited. It knows our scales; without that, tailwind-merge takes `text-meta` for a colour and keeps both of `rounded-md rounded-control`. A new step of a scale in `styles.css` goes into `createCn` there.
 - Add a shadcn-vue component: `npx shadcn-vue@latest add <name> -y`; revert any change the CLI makes to `src/theme/styles.css` (`git checkout src/theme/styles.css`); pin every dependency it adds to an exact version in `package.json`; never import Google Fonts. Then render it from a kit part and add the part to the README.
-- Third-party skills `shadcn-vue`, `transitions-dev` and `transitions-polish` are pinned in `skills-lock.json`, restored with `npx skills experimental_install` and git-ignored. Read `shadcn-vue` before adding or composing a generated component, `transitions-dev` before adding a motion recipe, `transitions-polish` before tuning motion that already exists.
+- Third-party skills `shadcn-vue`, `transitions-dev` and `transitions-polish` are pinned in `skills-lock.json`, restored with `npx skills experimental_install -a claude-code -y` and git-ignored. Read `shadcn-vue` before adding or composing a generated component, `transitions-dev` before adding a motion recipe, `transitions-polish` before tuning motion that already exists.
 
 ## 4. Rules
 
