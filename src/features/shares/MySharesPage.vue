@@ -4,12 +4,12 @@ import { computed, nextTick, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import type { ShareListItem } from '@/api/types/shares';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import Card from '@/components/ui/Card.vue';
 import Chip from '@/components/ui/Chip.vue';
 import DataTable from '@/components/ui/DataTable.vue';
 import type { DataTableColumn } from '@/components/ui/DataTableColumns';
 import AppButton from '@/components/ui/AppButton.vue';
 import Notice from '@/components/ui/Notice.vue';
+import PageSection from '@/components/ui/PageSection.vue';
 import RowMenu from '@/components/ui/RowMenu.vue';
 import { useToast } from '@/components/ui/use-toast';
 import { translate } from '@/i18n';
@@ -24,7 +24,7 @@ import { shareFailureOf } from './share-failure';
 import { shareUrl } from './share-url';
 import { useDeleteShare, useMySharesQuery } from './shares.queries';
 
-/** `/settings/shares` ("Liên kết của tôi"): the viewer's links, newest first; the row opens the share, "Sửa" changes title and expiry. */
+/** `/settings/shares` ("Liên kết của tôi"): the viewer's links, newest first; the row opens the share, "Sửa" (in the row menu) changes title and expiry. */
 const route = useRoute();
 const locale = useLocaleStore();
 const toast = useToast();
@@ -32,10 +32,12 @@ const page = computed(() => pageFromQuery(route.query.page));
 const { data, isPending, error, refetch } = useMySharesQuery(page);
 const rows = computed(() => data.value?.items ?? []);
 const editing = ref<ShareListItem | null>(null);
-/** The "Sửa" button that opened the dialog: it takes focus back when the dialog closes (the dialog is unmounted by then). */
+/** The row menu button that led to the dialog: it takes focus back when the dialog closes (the dialog is unmounted by then). */
 let editOpener: HTMLElement | null = null;
-function openEdit(share: ShareListItem, event: MouseEvent) {
-  editOpener = event.currentTarget as HTMLElement;
+function openEdit(share: ShareListItem) {
+  editOpener = document.querySelector<HTMLElement>(
+    `[aria-label="${CSS.escape(menuLabel(share))}"]`,
+  );
   editing.value = share;
 }
 function closeEdit() {
@@ -51,17 +53,27 @@ const remove = useDeleteShare();
 
 const columns = computed<DataTableColumn[]>(() => [
   { key: 'title', label: translate('share.list.title'), priority: 'primary' },
-  { key: 'kind', label: translate('share.list.kind'), priority: 'badge' },
   { key: 'createdAt', label: translate('share.list.createdAt'), hideBelow: 'md' },
   { key: 'expiresAt', label: translate('share.list.expiresAt') },
 ]);
 const nameOf = (share: ShareListItem) => share.title || translate(`share.kind.${share.kind}`);
+const menuLabel = (share: ShareListItem) =>
+  translate('common.table.rowMenu', { name: nameOf(share) });
+const DAY_MS = 86_400_000;
+/** The expiry chip: red once over, amber under 3 days, plain text for a far or no end. */
+function expiryTone(expiresAt: string | null): 'danger' | 'warning' | null {
+  if (expiresAt === null) return null;
+  const left = new Date(expiresAt).getTime() - Date.now();
+  if (left <= 0) return 'danger';
+  return left < 3 * DAY_MS ? 'warning' : null;
+}
 
 async function copyLink(share: ShareListItem) {
   const isCopied = await copyText(shareUrl(share.code));
   toast.show({ text: translate(isCopied ? 'common.copied' : 'share.list.copyFailed') });
 }
 const menuItems = (share: ShareListItem) => [
+  { label: translate('common.edit'), icon: Pencil, run: () => openEdit(share) },
   { label: translate('share.link.copy'), icon: Copy, run: () => void copyLink(share) },
   {
     label: translate('share.delete.confirm'),
@@ -86,12 +98,11 @@ async function removeShare() {
 
 <template>
   <SettingsLayout>
-    <Card
-      padding="lg"
-      class="flex flex-col gap-5 [&>header]:mb-0"
-      :title="$t('share.list.heading')"
-      :lead="$t('share.list.lead')"
-    >
+    <template v-if="rows.length > 0" #actions>
+      <AppButton tone="primary" :to="{ name: 'paste' }">{{ $t('share.list.newPaste') }}</AppButton>
+    </template>
+    <PageSection :title="$t('share.list.heading')">
+      <p class="-mt-2 text-sm text-muted-foreground">{{ $t('share.list.lead') }}</p>
       <Notice v-if="failureKey" tone="danger">{{ $t(failureKey) }}</Notice>
       <DataTable
         :columns="columns"
@@ -116,37 +127,30 @@ async function removeShare() {
               $t('share.list.takenDownReason', { reason: row.takenDown.reason })
             }}</span>
           </span>
-          <RouterLink
-            v-else
-            :to="{ name: 'share', params: { code: row.code } }"
-            class="font-semibold [overflow-wrap:anywhere] hover:underline"
-            >{{ nameOf(row) }}</RouterLink
-          >
-        </template>
-        <template #cell-kind="{ row }">
-          <Chip tone="neutral">{{ $t(`share.kind.${row.kind}`) }}</Chip>
+          <span v-else class="flex flex-col gap-0.5">
+            <RouterLink
+              :to="{ name: 'share', params: { code: row.code } }"
+              class="font-semibold [overflow-wrap:anywhere] hover:underline"
+              >{{ nameOf(row) }}</RouterLink
+            >
+            <span class="text-meta text-muted-foreground">{{ $t(`share.kind.${row.kind}`) }}</span>
+          </span>
         </template>
         <template #cell-createdAt="{ row }"
           ><span class="whitespace-nowrap">{{
             formatDate(row.createdAt, 'datetime', locale.locale)
           }}</span></template
         >
-        <template #cell-expiresAt="{ row }"
-          ><span class="whitespace-nowrap">{{
+        <template #cell-expiresAt="{ row }">
+          <Chip v-if="expiryTone(row.expiresAt)" :tone="expiryTone(row.expiresAt)!" size="sm">{{
             expiryMessage(row.expiresAt, Date.now())
-          }}</span></template
-        >
+          }}</Chip>
+          <span v-else class="whitespace-nowrap">{{
+            expiryMessage(row.expiresAt, Date.now())
+          }}</span>
+        </template>
         <template #actions="{ row }">
-          <template v-if="!row.takenDown">
-            <AppButton size="sm" @click="openEdit(row, $event)">
-              <template #icon><Pencil aria-hidden="true" class="size-4" /></template>
-              {{ $t('common.edit') }}
-            </AppButton>
-            <RowMenu
-              :label="$t('common.table.rowMenu', { name: nameOf(row) })"
-              :items="menuItems(row)"
-            />
-          </template>
+          <RowMenu v-if="!row.takenDown" :label="menuLabel(row)" :items="menuItems(row)" />
         </template>
         <template #emptyAction>
           <AppButton tone="primary" :to="{ name: 'paste' }">{{
@@ -154,7 +158,7 @@ async function removeShare() {
           }}</AppButton>
         </template>
       </DataTable>
-    </Card>
+    </PageSection>
     <EditShareDialog v-if="editing" :visible="true" :share="editing" @update:visible="closeEdit" />
     <ConfirmDialog
       :visible="deleting !== null"

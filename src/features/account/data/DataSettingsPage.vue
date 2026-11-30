@@ -48,19 +48,6 @@ const unavailable = computed(
         </template>
         <DataExportCard v-if="status" :status="status" :username="session.user?.username ?? ''" />
       </QueryState>
-      <Card
-        padding="lg"
-        class="flex flex-col gap-5 [&>header]:mb-0"
-        :title="$t('settings.data.limitsTitle')"
-        :lead="$t('settings.data.limitsLead')"
-      >
-        <ul class="m-0 flex list-disc flex-col gap-1 pl-5 text-sm">
-          <li>{{ $t('settings.data.limitInterval') }}</li>
-          <li>{{ $t('settings.data.limitDaily') }}</li>
-          <li>{{ $t('settings.data.limitOneAtATime') }}</li>
-          <li>{{ $t('settings.data.limitLifetime') }}</li>
-        </ul>
-      </Card>
     </template>
   </SettingsLayout>
 </template>

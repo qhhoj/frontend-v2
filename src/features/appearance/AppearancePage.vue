@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import BitMascot from '@/components/BitMascot.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
+import Disclosure from '@/components/ui/Disclosure.vue';
 import Switch from '@/components/ui/Switch.vue';
 import SettingsLayout from '@/features/account/settings/SettingsLayout.vue';
 import { PLACEMENT_LOOKS } from '@/mascot/bit-sprite';
@@ -27,6 +29,10 @@ const saveNoteKey = computed(() =>
       ? 'appearance.savedAccount'
       : 'appearance.savedBrowser',
 );
+/** Secondary settings stay folded; a link to `#low-power` opens its block. */
+const route = useRoute();
+const isRoamOpen = ref(false);
+const isLowPowerOpen = ref(route.hash === '#low-power');
 const toggle = () => (isOn.value ? turnOff() : update({}));
 </script>
 
@@ -41,8 +47,9 @@ const toggle = () => (isOn.value ? turnOff() : update({}));
         class="[--bit-px:4px] sm:[--bit-px:6px]"
       />
     </div>
-    <div class="flex flex-wrap items-start gap-5">
-      <Card class="flex min-w-0 flex-[1_1_420px] flex-col gap-6 p-6">
+    <!-- The preview sits beside the choices from xl only and stays in view while they are changed. -->
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start">
+      <Card class="flex min-w-0 flex-col gap-6 p-6">
         <div class="flex items-center justify-between gap-4">
           <div>
             <p id="own-look-label" class="font-semibold">{{ $t('appearance.customLook') }}</p>
@@ -74,7 +81,7 @@ const toggle = () => (isOn.value ? turnOff() : update({}));
         </div>
       </Card>
 
-      <section class="flex min-w-0 flex-[1_1_420px] flex-col gap-3.5">
+      <section class="flex min-w-0 flex-col gap-3.5 xl:sticky xl:top-24">
         <h2 class="section-title">
           {{ $t('appearance.preview') }}
         </h2>
@@ -82,8 +89,12 @@ const toggle = () => (isOn.value ? turnOff() : update({}));
         <p role="status" class="text-meta text-muted-foreground">{{ $t(saveNoteKey) }}</p>
       </section>
     </div>
-    <BitRoamCard />
-    <LowPowerChoice />
+    <Disclosure v-model:open="isRoamOpen" :label="$t('bitRoam.title')">
+      <BitRoamCard />
+    </Disclosure>
+    <Disclosure v-model:open="isLowPowerOpen" :label="$t('lowPower.title')">
+      <LowPowerChoice />
+    </Disclosure>
     <BuildInfo />
   </SettingsLayout>
 </template>

@@ -120,7 +120,7 @@ async function request() {
         <dd class="m-0">{{ when(status.nextPrepareAt) }}</dd>
       </template>
     </dl>
-    <Notice v-if="failureText" tone="danger" bit="sweat">{{ failureText }}</Notice>
+    <Notice v-if="failureText" tone="danger">{{ failureText }}</Notice>
     <div class="flex flex-col items-start gap-1.5">
       <AppButton
         data-request-export
@@ -133,5 +133,15 @@ async function request() {
       </AppButton>
       <p v-if="ruleText" :id="ruleId" class="text-meta text-muted-foreground">{{ ruleText }}</p>
     </div>
+    <Notice tone="info">
+      <strong>{{ $t('settings.data.limitsTitle') }}</strong>
+      <span class="text-muted-foreground"> {{ $t('settings.data.limitsLead') }}</span>
+      <ul class="m-0 mt-2 flex list-disc flex-col gap-1 pl-5 text-sm">
+        <li>{{ $t('settings.data.limitInterval') }}</li>
+        <li>{{ $t('settings.data.limitDaily') }}</li>
+        <li>{{ $t('settings.data.limitOneAtATime') }}</li>
+        <li>{{ $t('settings.data.limitLifetime') }}</li>
+      </ul>
+    </Notice>
   </Card>
 </template>

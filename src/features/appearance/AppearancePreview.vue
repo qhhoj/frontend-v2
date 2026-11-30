@@ -5,7 +5,7 @@ import Card from '@/components/ui/Card.vue';
 <template>
   <!-- Decorative: it shows the page's own tokens at work, so assistive technology skips it. Nothing in here is focusable. -->
   <div aria-hidden="true" class="flex flex-col gap-3.5">
-    <Card class="flex flex-col gap-3.5 p-6">
+    <Card class="flex flex-col gap-3.5 p-5">
       <div class="flex items-center justify-between gap-3">
         <h3 class="text-title font-semibold tracking-tight">{{ $t('appearance.previewTitle') }}</h3>
         <span

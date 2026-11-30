@@ -17,9 +17,9 @@ const session = useSessionStore();
     <template v-else>
       <PasswordSection />
       <TwoFactorSection />
+      <LogoutEverywhereSection />
       <SocialLinksSection />
       <ApiTokenSection />
-      <LogoutEverywhereSection />
     </template>
   </SettingsLayout>
 </template>
