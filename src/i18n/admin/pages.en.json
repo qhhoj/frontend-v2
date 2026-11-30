@@ -1,6 +1,6 @@
 {
   "lead": "Static pages shown outside the blog. The URL is the page's public address.",
-  "newPage": "New page",
+  "newPage": "Create page",
   "list": {
     "total": "{total} pages",
     "loginChip": "Login required",

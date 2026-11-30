@@ -27,8 +27,13 @@ const tabs: AdminTab[] = [
 </script>
 
 <template>
-  <AdminPageHeader :title="t('admin.settings.log.title')" :lead="t('admin.audit.lead')" />
-  <AdminTabs :tabs="tabs" :current="view" :label="t('admin.audit.tabs.label')" />
-  <AuditFeed v-if="view === 'all'" />
-  <SettingsLogPanel v-else />
+  <div class="flex flex-col gap-6">
+    <AdminPageHeader :title="t('admin.settings.log.title')" :lead="t('admin.audit.lead')">
+      <template #tabs>
+        <AdminTabs :tabs="tabs" :current="view" :label="t('admin.audit.tabs.label')" />
+      </template>
+    </AdminPageHeader>
+    <AuditFeed v-if="view === 'all'" />
+    <SettingsLogPanel v-else />
+  </div>
 </template>

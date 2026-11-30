@@ -28,7 +28,7 @@
   "create": "Tạo thẻ",
   "created": "Đã thêm thẻ.",
   "saved": "Đã lưu thẻ.",
-  "empty": "Chưa có thẻ nào. Bấm “Thêm thẻ” để tạo thẻ đầu tiên.",
+  "empty": "Chưa có thẻ nào. Bấm “Tạo thẻ” để tạo thẻ đầu tiên.",
   "columns": {
     "tag": "Thẻ",
     "slug": "Mã",
@@ -57,5 +57,6 @@
   "fullTitle": "Danh mục đã đủ thẻ",
   "removed": "Đã xóa thẻ {name}.",
   "editLabel": "Sửa thẻ {name}",
-  "more": "Thao tác khác với thẻ {name}"
+  "more": "Thao tác khác với thẻ {name}",
+  "count": "{count} thẻ"
 }
