@@ -2,9 +2,10 @@
 import { onBeforeUnmount, ref } from 'vue';
 import { Check, Copy } from 'lucide-vue-next';
 import { buttonClasses } from '@/components/ui/button-classes';
+import TextSwap from '@/components/ui/TextSwap.vue';
 import { COPIED_FEEDBACK_MS, clipboardAvailable, copyText } from '@/lib/clipboard';
 
-/** A secondary button; its copy icon swaps to a check (transitions.dev 09). `iconOnlyOnPhone` drops the visible word below `sm`; the label stays for assistive tech. */
+/** A secondary button; its copy icon swaps to a check (transitions.dev 09) and "Đã sao chép" swaps in (04). `iconOnlyOnPhone` drops the visible word below `sm`; the label stays for assistive tech. */
 const props = defineProps<{ text: string; label: string; iconOnlyOnPhone?: boolean }>();
 const copied = ref(false);
 const BUTTON = buttonClasses({ tone: 'secondary' });
@@ -30,8 +31,8 @@ onBeforeUnmount(() => clearTimeout(resetTimer));
       </span>
       <span :class="{ 'max-sm:sr-only': iconOnlyOnPhone }">{{ $t('common.copy') }}</span>
     </button>
-    <span class="text-sm text-muted-foreground" aria-live="polite">{{
-      copied ? $t('common.copied') : ''
-    }}</span>
+    <span class="text-sm text-muted-foreground" aria-live="polite"
+      ><TextSwap :text="copied ? $t('common.copied') : ''"
+    /></span>
   </span>
 </template>

@@ -16,6 +16,19 @@
 @import './transitions/skeleton-reveal.css' layer(components);
 @import './transitions/icon-swap.css' layer(components);
 @import './transitions/learn-more-hover.css' layer(components);
+@import './transitions/page-enter.css' layer(components);
+@import './transitions/tooltip.css';
+@import './transitions/notification-badge.css' layer(components);
+@import './transitions/text-swap.css' layer(components);
+@import './transitions/error-shake.css' layer(components);
+@import './transitions/input-clear.css' layer(components);
+@import './transitions/success-check.css' layer(components);
+@import './transitions/shimmer-text.css' layer(components);
+@import './transitions/texts-reveal.css' layer(components);
+@import './transitions/like-button.css' layer(components);
+@import './transitions/number-pop.css' layer(components);
+@import './transitions/number-subtle.css' layer(components);
+@import './transitions/spinning-counter.css' layer(components);
 @import './transitions/modal.css';
 @import './transitions/menu-dropdown.css';
 @import './tokens.css';
@@ -247,15 +260,6 @@
   box-shadow: var(--shadow-xs);
 }
 /* Loading indicators keep their own durations (--qh-duration is 0 under reduced motion) and switch themselves off there. */
-@keyframes qh-skeleton-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
 @keyframes qh-bit-sob {
   0%,
   100% {
@@ -291,12 +295,6 @@
 @utility row-added {
   @media (prefers-reduced-motion: no-preference) {
     animation: qh-row-added 2s ease-out;
-  }
-}
-@utility skeleton-pulse {
-  animation: qh-skeleton-pulse 1.4s ease-in-out infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
   }
 }
 @utility bit-sob {

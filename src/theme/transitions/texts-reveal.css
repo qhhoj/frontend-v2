@@ -1,0 +1,47 @@
+/* transitions.dev 18 texts reveal (.claude/skills/transitions-dev/18-texts-reveal.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* Entrance only, as a keyframe with a backwards fill: there is no hidden resting state (low power and reduced motion show the text at once) and no class to toggle. `t-stagger` on the container; each direct child rises in order, 40 ms apart (`--stagger-stagger`, up to eight children). Leaving is the caller's v-if: the recipe's `.is-hiding` quiet fade is not needed. */
+:root {
+  --stagger-dur: var(--duration-very-slow);
+  --stagger-distance: var(--distance-medium);
+  --stagger-stagger: var(--duration-stagger);
+  --stagger-blur: var(--blur-medium);
+  --stagger-ease: var(--ease-smooth-out);
+}
+@keyframes t-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--stagger-distance));
+    filter: blur(var(--stagger-blur));
+  }
+}
+.t-stagger > * {
+  animation: t-stagger-in var(--stagger-dur) var(--stagger-ease) backwards;
+  animation-delay: calc(var(--stagger-stagger) * var(--i, 0));
+}
+.t-stagger > :nth-child(2) {
+  --i: 1;
+}
+.t-stagger > :nth-child(3) {
+  --i: 2;
+}
+.t-stagger > :nth-child(4) {
+  --i: 3;
+}
+.t-stagger > :nth-child(5) {
+  --i: 4;
+}
+.t-stagger > :nth-child(6) {
+  --i: 5;
+}
+.t-stagger > :nth-child(7) {
+  --i: 6;
+}
+.t-stagger > :nth-child(n + 8) {
+  --i: 7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-stagger > * {
+    animation: none !important;
+  }
+}

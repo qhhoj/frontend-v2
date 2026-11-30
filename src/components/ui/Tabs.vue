@@ -11,6 +11,7 @@ import Menu from './Menu.vue';
 import type { MenuEntry } from './Menu.vue';
 import StatusMark from './StatusMark.vue';
 import {
+  BAR_CLASS,
   MORE_CLASS,
   PILL_CLASS,
   TABS_FRAME,
@@ -93,6 +94,23 @@ useSlidingPill(scroller, pill, '[role="tab"][aria-selected="true"]', [
   selectedKey,
   () => props.items.map((item) => `${item.key}${item.label}${item.count ?? ''}`).join('|'),
 ]);
+/**
+ * The underline look slides a 2 px bar under the current tab, for button tabs and link tabs alike (transitions.dev 16). A link tab
+ * click usually rebuilds the strip on the next page, so the bar remembers where it was for 2 s and slides from there.
+ */
+const hasBar = props.variant === 'underline';
+const bar = ref<HTMLElement | null>(null);
+useSlidingPill(
+  scroller,
+  bar,
+  '[role="tab"][aria-selected="true"], [aria-current="page"]',
+  [
+    selectedKey,
+    () => route.fullPath,
+    () => props.items.map((item) => `${item.key}${item.label}${item.count ?? ''}`).join('|'),
+  ],
+  { mode: 'bar', remember: () => props.label },
+);
 
 /** A tab out of view, hidden whole; the current one is always kept in view. */
 const isHidden = (item: TabItem) =>
@@ -186,6 +204,7 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
     <div class="relative min-w-0 flex-1">
       <div ref="scroller" :class="tabsScroller(variant, hasMenu)" @scroll.passive="measure">
         <span v-if="slides" ref="pill" aria-hidden="true" class="t-tabs-pill" :class="PILL_CLASS" />
+        <span v-if="hasBar" ref="bar" aria-hidden="true" class="t-tabs-bar" :class="BAR_CLASS" />
         <div :class="tabsRoom(variant, hasMenu)">
           <ul
             :class="tabsList(variant)"
@@ -205,7 +224,7 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
                 v-bind="tabAttrs(item)"
                 :data-tab-key="item.key"
                 :data-testid="item.testid"
-                :class="tabClass(variant, Boolean(item.to), slides)"
+                :class="tabClass(variant, Boolean(item.to), slides, hasBar)"
                 @click="item.to ? undefined : (current = item.key)"
                 @keydown="item.to ? undefined : onTabKeydown($event, index)"
               >

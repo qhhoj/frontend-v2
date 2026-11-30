@@ -255,6 +255,9 @@ const bodyPin = (index: number) => {
   const pin = pinOf(index);
   return pin && { class: ['z-1', pin.class], style: pin.style };
 };
+/** A row that opens a page keeps shadcn's hover tint and eases it with the motion tokens (card rows tint the same way). */
+const ROW_OPENS =
+  'cursor-pointer transition-colors duration-(--duration-quick) ease-(--ease-smooth-out) hover:bg-muted/50';
 const offset = computed(() => (props.selectable ? 1 : 0));
 </script>
 
@@ -357,7 +360,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           :key="rowKey(row)"
           v-bind="rowAttrs?.(row)"
           class="flex flex-col gap-1.5 border-b border-border px-4 py-3 last:border-b-0"
-          :class="[selected.has(rowKey(row)) && 'bg-primary-soft', rowTo && 'cursor-pointer']"
+          :class="[selected.has(rowKey(row)) && 'bg-primary-soft', rowTo && ROW_OPENS]"
           @click="openRow(row, $event)"
           @auxclick="openRowInTab(row, $event)"
         >
@@ -530,7 +533,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                 v-bind="rowAttrs?.(row)"
                 :class="[
                   selected.has(rowKey(row)) && 'bg-primary-soft hover:bg-primary-soft',
-                  rowTo && 'cursor-pointer',
+                  rowTo && ROW_OPENS,
                 ]"
                 @click="openRow(row, $event)"
                 @auxclick="openRowInTab(row, $event)"

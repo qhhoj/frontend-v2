@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ChevronLeft, Ellipsis } from 'lucide-vue-next';
 import { useSlots } from 'vue';
+import { staggerOnMount } from '@/lib/use-stagger';
 import type { RouteLocationRaw } from 'vue-router';
 import {
   Breadcrumb,
@@ -61,6 +62,8 @@ defineSlots<{
   tabs?: () => unknown;
 }>();
 const slots = useSlots();
+/** transitions.dev 18: breadcrumb, title, meta and lead, actions and tabs enter in order the first time the header mounts (not while a page change is already entering). */
+const stagger = staggerOnMount();
 const hasActions = () => Boolean(slots.actions) || props.overflow.length > 0;
 
 /**
@@ -78,6 +81,7 @@ const CELL = {
 <template>
   <header
     class="grid grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[auto_minmax(min(100%,16rem),1fr)_minmax(0,auto)]"
+    :class="stagger && 't-stagger'"
   >
     <Breadcrumb
       v-if="crumbs.length > 0"

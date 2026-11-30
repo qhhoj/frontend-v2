@@ -7,6 +7,7 @@ import {
   EmptyHeader,
   EmptyMedia,
 } from '@/components/shadcn/empty';
+import { staggerOnMount } from '@/lib/use-stagger';
 import ShortLinkNotFoundHint from '@/components/ShortLinkNotFoundHint.vue';
 import StateBit from '@/components/StateBit.vue';
 import { STATE_BITS } from '@/mascot/state-bits';
@@ -17,6 +18,8 @@ const props = withDefaults(
   defineProps<{ kind: StateKind; title: string; body?: string; isPageHeading?: boolean }>(),
   { body: undefined, isPageHeading: false },
 );
+/** transitions.dev 18: Bit, the heading, the line and the actions rise in order on mount. */
+const stagger = staggerOnMount();
 const ALERT_KINDS: StateKind[] = ['error', 'signIn', 'forbidden'];
 const bit = computed(() => STATE_BITS[props.kind]);
 const isAlert = computed(() => ALERT_KINDS.includes(props.kind));
@@ -28,6 +31,7 @@ const isAlert = computed(() => ALERT_KINDS.includes(props.kind));
     :data-state="kind"
     :role="isAlert ? 'alert' : undefined"
     class="flex-none gap-3 px-6 py-10"
+    :class="stagger && 't-stagger'"
   >
     <EmptyMedia class="mb-0">
       <StateBit :variant="bit.variant" :label="$t(bit.labelKey)" />

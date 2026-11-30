@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, provide, useId } from 'vue';
+import { computed, nextTick, onBeforeUnmount, provide, useId, useTemplateRef, watch } from 'vue';
 import { Field, FieldDescription, FieldLabel } from '@/components/shadcn/field';
+import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import { FIELD_CONTROL } from './FormField.control';
 import type { FieldControl } from './FormField.control';
 import FormFieldError from './FormFieldError.vue';
@@ -45,11 +46,47 @@ const control = computed<FieldControl>(() => {
   };
 });
 provide(FIELD_CONTROL, control);
+
+/**
+ * transitions.dev 12 (error state shake): the control shakes once when the error appears or its text changes. The control is found
+ * by the id this field owns (the slot's children keep their own widths, so the field wraps nothing); the shake is one keyframe
+ * run (`t-input is-shaking`, theme/transitions/error-shake.css) and never loops. An error that is already there when the field
+ * mounts does not shake, and nothing moves under reduced motion or in low-power mode.
+ */
+const motion = useMotionAllowed();
+const root = useTemplateRef<{ $el: HTMLElement }>('root');
+let shaken: HTMLElement | null = null;
+function shake() {
+  const target = root.value?.$el.querySelector<HTMLElement>(`[id="${id}"]`);
+  if (!target) return;
+  const box = target.closest<HTMLElement>('[data-slot=input-group]') ?? target;
+  box.classList.remove('is-shaking');
+  void box.offsetWidth;
+  box.classList.add('t-input', 'is-shaking');
+  shaken = box;
+  box.addEventListener(
+    'animationend',
+    () => {
+      box.classList.remove('is-shaking');
+      if (shaken === box) shaken = null;
+    },
+    { once: true },
+  );
+}
+watch(
+  () => props.error,
+  async (next) => {
+    if (!next || !motion.value) return;
+    await nextTick();
+    shake();
+  },
+);
+onBeforeUnmount(() => shaken?.classList.remove('is-shaking'));
 </script>
 
 <template>
   <!-- `*:w-auto`: a child keeps the width its own class gives it (shadcn's `*:w-full` would fight it); the column stretches the rest. -->
-  <Field class="gap-1.5 *:w-auto">
+  <Field ref="root" class="gap-1.5 *:w-auto">
     <div class="flex items-baseline justify-between gap-3">
       <FieldLabel :for="id" class="leading-snug">
         {{ label

@@ -59,6 +59,13 @@ const sideClass = computed(() =>
 /** The slide uses the motion tokens (open 250 ms, close 150 ms, smooth-out) in place of shadcn's 200 ms ease-in-out. */
 const MOTION =
   'gap-0 duration-(--duration-fast) ease-(--ease-smooth-out) data-closed:duration-(--duration-quick)';
+/**
+ * The content reveal (transitions.dev 18, a shorter run of the texts reveal; 07 panel reveal is for panels inside a region, so it
+ * does not fit a sheet that already slides): header, tabs, body and footer rise in one after the other while the sheet settles.
+ * It plays on open only and does not touch the slide.
+ */
+const REVEAL =
+  't-stagger [--stagger-dur:var(--duration-medium)] [--stagger-distance:var(--distance-base)] [--stagger-blur:var(--blur-small)]';
 
 function focusFirst(event: Event) {
   event.preventDefault();
@@ -73,7 +80,7 @@ function focusFirst(event: Event) {
       :side="side"
       :show-close-button="false"
       v-bind="subtitle ? {} : { 'aria-describedby': undefined }"
-      :class="`${MOTION} ${sideClass} border-border-strong bg-card text-foreground`"
+      :class="`${MOTION} ${REVEAL} ${sideClass} border-border-strong bg-card text-foreground`"
       @open-auto-focus="focusFirst"
       @close-auto-focus="emit('hide')"
     >

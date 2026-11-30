@@ -2,6 +2,7 @@
 import { computed, useSlots } from 'vue';
 import {
   CARD_HEADER_BLEED,
+  CARD_INTERACTIVE,
   CARD_PADDING,
   CARD_VARIANTS,
   type CardPadding,
@@ -17,6 +18,8 @@ const props = withDefaults(
     lead?: string;
     /** A rule between the header and the body, edge to edge when `padding` is set. */
     divided?: boolean;
+    /** The whole card is a link or opens something: it lifts on hover. Default: on when `as="a"`. */
+    interactive?: boolean;
   }>(),
   {
     as: 'section',
@@ -25,6 +28,7 @@ const props = withDefaults(
     title: undefined,
     lead: undefined,
     divided: false,
+    interactive: undefined,
   },
 );
 
@@ -42,6 +46,7 @@ const headerClass = computed(() =>
 const cardClass = computed(() => [
   CARD_VARIANTS[props.variant],
   props.padding && CARD_PADDING[props.padding],
+  (props.interactive ?? props.as === 'a') && CARD_INTERACTIVE,
 ]);
 </script>
 

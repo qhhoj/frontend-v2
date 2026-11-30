@@ -63,13 +63,19 @@ const readAllFailureKey = ref<string | null>(null);
       @click="isOpen = !isOpen"
     >
       <Bell aria-hidden="true" class="size-5" />
+      <!-- transitions.dev 03: the wrapper slides in once; the dot is keyed by its text, so a changed count pops it again. -->
       <span
         v-if="badge"
         aria-hidden="true"
         data-testid="notification-badge"
-        class="absolute -top-1 -right-1 min-w-5 rounded-pill bg-primary px-1.5 text-center text-caption leading-5 font-bold text-primary-foreground"
+        class="t-badge is-new absolute -top-1 -right-1"
       >
-        {{ badge }}
+        <span
+          :key="badge"
+          class="t-badge-dot min-w-5 rounded-pill bg-primary px-1.5 text-center text-caption leading-5 font-bold text-primary-foreground"
+        >
+          {{ badge }}
+        </span>
       </span>
     </IconButton>
     <Drawer v-model:visible="isOpen" :title="$t('notifications.drawerTitle')" size="sm">
