@@ -75,7 +75,7 @@ onBeforeUnmount(() => observer?.disconnect());
       :key="section.id"
       :href="`#${section.id}`"
       :aria-current="currentId === section.id ? 'location' : undefined"
-      class="border-l-2 border-border px-2.5 py-1.5 hover:text-foreground aria-[current=location]:border-primary aria-[current=location]:font-semibold aria-[current=location]:text-foreground"
+      class="rounded-row px-2.5 py-1.5 hover:text-foreground aria-[current=location]:bg-primary-soft aria-[current=location]:font-semibold aria-[current=location]:text-primary-soft-foreground"
       :class="section.danger ? 'text-destructive' : 'text-muted-foreground'"
       @click.prevent="goTo(section.id)"
     >

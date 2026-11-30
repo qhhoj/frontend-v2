@@ -3,8 +3,6 @@ import type { BitMood } from '@/mascot/bit-moods';
 
 /** Which Bit each ticket placement shows; components never name a kind themselves. */
 export const TICKET_BITS = {
-  /** "Chỉ hiện 200 sự kiện gần nhất". */
-  cap: 'staff',
   /** No canned reply exists yet: the quill. */
   cannedEmpty: 'writing',
   /** Tickets wait for the viewer. */

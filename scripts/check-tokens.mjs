@@ -3,6 +3,7 @@
 // Stock radius/shadow class names are rejected too: `@theme` resets them, so they render nothing. So are the stock type sizes `text-lg` ... `text-9xl`,
 // which skip the named scale (scripts/stock-utilities.mjs).
 // The retired radius roles rounded-tile and rounded-panel are rejected as well (scripts/retired-utilities.mjs).
+// So is a coloured or thick side bar (border-l-2|3|4, border-l-<colour>) in src/features and src/components/ui (scripts/side-bars.mjs).
 // So are the bare transitions that also animate transform (scripts/transition-utilities.mjs).
 // So is `uppercase` on a table header cell or header recipe (scripts/table-header-case.mjs).
 // So is a raw `<h1` outside PageHeader (scripts/page-headings.mjs).
@@ -23,6 +24,7 @@ import {
   staleCounts,
 } from './raw-elements.mjs';
 import { retiredUtilities } from './retired-utilities.mjs';
+import { sideBars } from './side-bars.mjs';
 import { sourceTree } from './source-tree.mjs';
 import { stockUtilities } from './stock-utilities.mjs';
 import { tableHeaderUppercase } from './table-header-case.mjs';
@@ -54,6 +56,10 @@ const CHECKS = [
   {
     message: `Retired classes. Radius roles rounded-tile and rounded-panel: use rounded-row, rounded-cell or rounded-card. Pre-shadcn colour names (text-content, bg-surface, border-line, bg-accent-soft, ring-focus, text-negative ...): use text-foreground, bg-card, border-border, bg-primary-soft, ring-ring, text-destructive (scripts/retired-utilities.mjs, docs/design-language.md):`,
     find: perLine(retiredUtilities),
+  },
+  {
+    message: `Side bar (border-l-2|3|4, border-s-2|3|4, border-l-<colour>, border-s-<colour>): the owner rule of 2026-11-30 refuses a coloured edge on a row, card, header or nav item. Show the state as a light tint (bg-primary-soft text-primary-soft-foreground, bg-warning-bg/40) plus a chip or dot (scripts/side-bars.mjs):`,
+    find: perLine(sideBars),
   },
   {
     message: `Bare transition, transition-all and transition-transform also animate transform and layout (use transition-colors or transition-opacity; real motion goes in ALLOWED in scripts/transition-utilities.mjs with its reason):`,

@@ -43,30 +43,6 @@ export const VERDICT_TONE_CLASSES: Record<VerdictTone, string> = {
   ce: 'bg-verdict-ce-bg text-verdict-ce',
   pending: 'bg-verdict-pending-bg text-verdict-pending',
 };
-/**
- * Retired: a submission row used to carry a 3 px edge in its verdict's colour; the owner rejected side-bar indicators
- * (2026-11-30), so the verdict badge alone carries it. Kept empty until the page groups that call it have merged; then the
- * calls and these maps go.
- */
-export const VERDICT_EDGE_CLASSES: Record<VerdictTone, string> = {
-  ac: '',
-  pc: '',
-  wa: '',
-  tle: '',
-  rte: '',
-  ce: '',
-  pending: '',
-};
-/** Retired with `VERDICT_EDGE_CLASSES`. */
-export const VERDICT_EDGE_FORCED_CLASSES: Record<VerdictTone, string> = {
-  ac: '',
-  pc: '',
-  wa: '',
-  tle: '',
-  rte: '',
-  ce: '',
-  pending: '',
-};
 /** Custom properties of the verdict tones (tokens), for drawings that need a colour value (rings, strips). */
 export const VERDICT_TONE_VARS: Record<VerdictTone, string> = {
   ac: '--qh-verdict-ac',

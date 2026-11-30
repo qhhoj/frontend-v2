@@ -14,7 +14,7 @@ import { formatNumber, scoreBelowFull } from '@/lib/format';
 import { formatAgoCompact } from '@/lib/format-date';
 import { useNow } from '@/lib/use-now';
 import { submissionVerdictOf } from '@/lib/verdicts';
-import { verdictEdgeOf } from '@/features/submissions/submission-row';
+import { pendingTintOf } from '@/features/submissions/submission-row';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import { railScore } from './rail-score';
@@ -88,7 +88,7 @@ const rows = computed(() =>
           v-for="{ submission, score } in rows"
           :key="submission.id"
           class="flex min-h-11 items-center gap-2.5 pl-2"
-          :class="verdictEdgeOf(submission)"
+          :class="pendingTintOf(submission)"
         >
           <RouterLink :to="{ name: 'submission', params: { id: submission.id } }">
             <VerdictBadge :verdict="submissionVerdictOf(submission)" size="sm" />

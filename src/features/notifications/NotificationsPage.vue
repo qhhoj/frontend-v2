@@ -77,17 +77,13 @@ const stateOptions = computed(() =>
         <MarkAllReadButton @failed="readAllFailureKey = $event" />
       </template>
     </PageHeader>
-    <SettingsNotice
-      v-if="!opener.canMarkRead.value"
-      tone="info"
-      :bit="NOTIFICATION_BITS.impersonating"
-    >
+    <SettingsNotice v-if="!opener.canMarkRead.value" tone="info">
       {{ $t('notifications.impersonating') }}
     </SettingsNotice>
-    <SettingsNotice v-if="readAllFailureKey" tone="error" :bit="NOTIFICATION_BITS.readAllFailed">
+    <SettingsNotice v-if="readAllFailureKey" tone="error">
       {{ $t(readAllFailureKey) }}
     </SettingsNotice>
-    <SettingsNotice v-if="opener.lastStaleId.value" tone="warning" :bit="NOTIFICATION_BITS.stale">
+    <SettingsNotice v-if="opener.lastStaleId.value" tone="warning">
       {{ $t('notifications.staleOpened') }}
     </SettingsNotice>
     <div class="flex flex-col gap-2">

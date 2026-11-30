@@ -4,7 +4,6 @@ import { computed } from 'vue';
 import type { BulkBody, BulkProblemsResult } from '@/api/types/organization-problems';
 import IconButton from '@/components/ui/IconButton.vue';
 import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
-import { ORG_BITS } from '../org-bits';
 import { isFullSuccess, rowTextKey } from './bulk-outcome';
 
 /** The result card: one line per code and the n/m summary, announced once; "Đóng" removes it. */
@@ -48,11 +47,7 @@ const isFull = computed(() => isFullSuccess(props.result));
         {{ $t(rowTextKey(row), { code: row.code }) }}
       </li>
     </ul>
-    <SettingsNotice
-      role="status"
-      :tone="isFull ? 'success' : 'warning'"
-      :bit="isFull ? ORG_BITS.bulkDone : ORG_BITS.bulkPartial"
-    >
+    <SettingsNotice role="status" :tone="isFull ? 'success' : 'warning'">
       {{ $t('orgProblems.bulk.summary', { done: result.done, total }) }}
     </SettingsNotice>
   </section>

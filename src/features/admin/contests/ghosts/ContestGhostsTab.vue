@@ -29,7 +29,7 @@ const ghosts = computed(() => data.value?.ghosts ?? []);
   <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
     <template #skeleton>
       <div data-ghost-part="grid" class="flex flex-col gap-6">
-        <SkeletonBlock data-skeleton-region="ghost-import" class="h-80 w-full" />
+        <SkeletonBlock data-skeleton-region="ghost-import" class="h-80 w-full max-w-(--qa-form)" />
         <SkeletonBlock data-skeleton-region="ghost-current" class="h-80 w-full" />
       </div>
     </template>

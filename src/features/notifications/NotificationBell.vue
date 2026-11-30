@@ -89,20 +89,10 @@ const readAllFailureKey = ref<string | null>(null);
           @failed="readAllFailureKey = $event"
         />
       </div>
-      <SettingsNotice
-        v-if="!opener.canMarkRead.value"
-        tone="info"
-        :bit="NOTIFICATION_BITS.impersonating"
-        class="mb-3"
-      >
+      <SettingsNotice v-if="!opener.canMarkRead.value" tone="info" class="mb-3">
         {{ $t('notifications.impersonating') }}
       </SettingsNotice>
-      <SettingsNotice
-        v-if="readAllFailureKey"
-        tone="error"
-        :bit="NOTIFICATION_BITS.readAllFailed"
-        class="mb-3"
-      >
+      <SettingsNotice v-if="readAllFailureKey" tone="error" class="mb-3">
         {{ $t(readAllFailureKey) }}
       </SettingsNotice>
       <NotificationLoadError

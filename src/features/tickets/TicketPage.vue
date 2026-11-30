@@ -70,7 +70,7 @@ function takeSentFlag(current: Router): boolean {
         <!-- Keyed by ticket: a jump between tickets remounts the panels, so drafts and PATCHes never cross over. -->
         <div :key="ticket.id" class="flex flex-col gap-6">
           <TicketHeader :ticket="ticket" />
-          <SplitLayout :aside-label="$t('ticket.status')">
+          <SplitLayout :aside-label="$t('ticket.status')" :aside-first-below-lg="false">
             <TicketMessages :ticket="ticket" :is-live="isLive" />
             <!-- The reply box stays in reach at the end of a long thread; it folds to one row until it takes focus. -->
             <div class="sticky bottom-4 z-sticky rounded-card shadow-float">

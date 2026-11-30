@@ -151,7 +151,11 @@ const retry = () => {
           :tabs="routeTabs(PROBLEM_TABS, { code })"
           :label="$t('admin.problems.tabsLabel')"
         />
-        <ProblemSetupChecklist v-if="canEdit" :problem="problem.data.value" />
+        <ProblemSetupChecklist
+          v-if="canEdit"
+          :problem="problem.data.value"
+          class="max-w-(--qa-form)"
+        />
         <p v-if="!canEdit" role="alert" class="flex items-center gap-3">
           <AdminBit placement="forbidden" />{{ $t('admin.problems.cannotEdit', { code }) }}
         </p>

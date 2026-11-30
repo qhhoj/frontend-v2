@@ -3,7 +3,6 @@ import { useSessionStore } from '@/stores/session.store';
 import { computed } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
-import { NOTIFICATION_BITS } from './notification-bits';
 import { isTicketKind } from './notification-kinds';
 import { localizedTitle } from './notification-title';
 import { useHighPriorityQuery } from './notifications.queries';
@@ -32,7 +31,7 @@ const session = useSessionStore();
       :aria-label="$t('notifications.banner.region')"
       class="page-gutter pt-4"
     >
-      <SettingsNotice tone="info" :bit="NOTIFICATION_BITS.banner">
+      <SettingsNotice tone="info">
         <strong class="block text-caption leading-4 font-semibold">{{
           $t('notifications.banner.label')
         }}</strong>
