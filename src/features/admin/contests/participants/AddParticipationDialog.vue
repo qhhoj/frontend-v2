@@ -80,11 +80,11 @@ watch(visible, (isOpen) => {
         <legend class="mb-1.5 text-sm font-semibold">
           {{ $t('admin.contestOps.participants.kindLabel') }}
         </legend>
-        <label class="flex min-h-11 items-center gap-2">
+        <label class="flex min-h-(--qh-control) items-center gap-2">
           <input v-model="kind" type="radio" value="live" class="size-4 accent-primary" />
           {{ $t('admin.contestOps.participants.kindLive') }}
         </label>
-        <label class="flex min-h-11 items-center gap-2">
+        <label class="flex min-h-(--qh-control) items-center gap-2">
           <input v-model="kind" type="radio" value="virtual" class="size-4 accent-primary" />
           {{ $t('admin.contestOps.participants.kindVirtual') }}
         </label>

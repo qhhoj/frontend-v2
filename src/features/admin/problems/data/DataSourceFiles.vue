@@ -16,7 +16,7 @@ const stored = computed(() => SOURCES.filter((source) => props.data[source.kind]
 
 <template>
   <section v-if="stored.length > 0" :class="CARD" aria-labelledby="data-sources-title">
-    <h2 id="data-sources-title" class="px-4 pt-4 font-display text-base font-semibold sm:px-5">
+    <h2 id="data-sources-title" class="px-4 pt-4 text-base font-semibold sm:px-5">
       {{ $t('admin.problems.uploads.sources.title') }}
     </h2>
     <ul class="divide-y divide-border">

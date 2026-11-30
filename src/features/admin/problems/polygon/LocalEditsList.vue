@@ -20,7 +20,7 @@ const titleId = useId();
     :aria-labelledby="titleId"
     data-testid="local-edits"
   >
-    <h3 :id="titleId" class="font-display font-semibold">
+    <h3 :id="titleId" class="font-semibold">
       {{ $t(`admin.polygonLink.progress.localEdits.${isLastSync ? 'lastSyncTitle' : 'title'}`) }}
     </h3>
     <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 text-sm">

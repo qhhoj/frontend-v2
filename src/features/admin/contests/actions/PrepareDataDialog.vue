@@ -66,7 +66,7 @@ function submit() {
         <label
           v-for="code in SUBMISSION_RESULT_CODES"
           :key="code"
-          class="flex min-h-11 items-center gap-2 text-sm"
+          class="flex min-h-(--qh-control) items-center gap-2 text-sm"
         >
           <input v-model="results" type="checkbox" :value="code" />{{ code }}
         </label>

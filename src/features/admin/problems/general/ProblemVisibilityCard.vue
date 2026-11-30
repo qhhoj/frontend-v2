@@ -166,7 +166,7 @@ function openDialog() {
             </li>
           </ul>
         </div>
-        <label v-if="canSetDate" class="mt-3 flex min-h-11 items-center gap-2 text-sm">
+        <label v-if="canSetDate" class="mt-3 flex min-h-(--qh-control) items-center gap-2 text-sm">
           <input v-model="isDateNow" type="checkbox" class="size-5 accent-primary" />
           {{ $t(`${KEY}.publish.dateNow`) }}
         </label>

@@ -17,7 +17,7 @@ const rows = computed(() => summaryRowsOf(props.summary, props.kept));
 
 <template>
   <section class="flex flex-col gap-2" aria-labelledby="import-summary-title">
-    <h3 id="import-summary-title" class="font-display font-semibold">
+    <h3 id="import-summary-title" class="font-semibold">
       {{ $t('admin.polygonLink.progress.summary.title') }}
     </h3>
     <table class="w-full text-sm" data-testid="import-summary">

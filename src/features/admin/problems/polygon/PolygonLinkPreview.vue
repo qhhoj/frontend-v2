@@ -47,7 +47,7 @@ const cautionTitle = (caution: PreviewCaution) =>
     class="flex flex-col gap-3 rounded-row border border-border bg-muted p-4"
   >
     <div class="flex flex-wrap items-start justify-between gap-2">
-      <h2 class="font-display text-title leading-7 font-bold break-words">
+      <h2 class="text-title leading-7 font-semibold break-words">
         {{ problem.title ?? problem.name }}
         <span class="font-mono text-sm font-normal text-muted-foreground"
           >{{ problem.name }} · #{{ problem.id }}</span

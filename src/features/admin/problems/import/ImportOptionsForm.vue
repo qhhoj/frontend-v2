@@ -139,7 +139,7 @@ function submit() {
 
 <template>
   <section :class="[CARD, 'flex flex-col gap-4 p-4 md:p-5']">
-    <h2 class="font-display text-base font-semibold">
+    <h2 class="text-base font-semibold">
       {{ title ?? $t('admin.polygon.form.board') }}
     </h2>
 
@@ -268,7 +268,7 @@ function submit() {
       </slot>
 
       <div class="flex flex-col gap-3 border-t border-border pt-4">
-        <h3 v-if="linksPolygon" class="font-display font-semibold">
+        <h3 v-if="linksPolygon" class="font-semibold">
           {{ $t('admin.polygonLink.configure.judging') }}
         </h3>
         <div class="grid gap-3 @lg:grid-cols-2">
@@ -302,7 +302,7 @@ function submit() {
         data-testid="import-catalog-fold"
       >
         <summary
-          class="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-2 font-display font-semibold"
+          class="flex min-h-(--qh-control) cursor-pointer flex-wrap items-center gap-x-2 font-semibold"
         >
           <ChevronRight
             aria-hidden="true"

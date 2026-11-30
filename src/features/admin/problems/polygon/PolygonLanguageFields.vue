@@ -48,7 +48,7 @@ const statementLabel = ({ language, title }: PolygonProblem['statements'][number
     class="flex flex-col gap-4 border-t border-border pt-4"
     data-testid="polygon-languages"
   >
-    <h3 class="font-display font-semibold">
+    <h3 class="font-semibold">
       {{ $t('admin.polygonLink.configure.languages.title') }}
     </h3>
     <p v-if="statements.length === 1" class="text-sm text-muted-foreground">

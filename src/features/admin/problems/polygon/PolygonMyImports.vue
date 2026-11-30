@@ -38,7 +38,7 @@ const LOOKS: Record<MyImportStatus, { tone: ChipTone; icon: Component }> = {
     aria-labelledby="polygon-my-imports-title"
   >
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="polygon-my-imports-title" class="font-display text-title font-semibold">
+      <h2 id="polygon-my-imports-title" class="text-title font-semibold">
         {{ $t('admin.polygonLink.myImports.title') }}
       </h2>
       <span class="text-meta text-muted-foreground">{{
@@ -49,7 +49,7 @@ const LOOKS: Record<MyImportStatus, { tone: ChipTone; icon: Component }> = {
       <li
         v-for="{ job, status } in rows"
         :key="job.id"
-        class="flex min-h-11 items-center gap-3 border-t border-border py-2 first:border-t-0"
+        class="flex min-h-10 touch:min-h-11 items-center gap-3 border-t border-border py-2 first:border-t-0"
       >
         <span class="min-w-0 flex-1 truncate font-mono text-sm" :title="job.code">
           {{ job.code }}

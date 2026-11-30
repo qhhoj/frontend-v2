@@ -91,7 +91,7 @@ async function submit() {
       <li v-for="problem in matches" :key="problem.id">
         <button
           type="button"
-          class="flex min-h-11 w-full flex-wrap items-center gap-x-3 px-3 py-2 text-left text-sm hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+          class="flex min-h-10 touch:min-h-11 w-full flex-wrap items-center gap-x-3 px-3 py-2 text-left text-sm hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
           :disabled="listedIds.includes(problem.id)"
           @click="pick(problem)"
         >

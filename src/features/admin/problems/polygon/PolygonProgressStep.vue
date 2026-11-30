@@ -95,7 +95,7 @@ const syncOptionsTo = computed(() => ({
       <div v-if="kind === 'failed'" class="flex flex-col gap-1" data-testid="import-failure">
         <p class="font-semibold">{{ reading.cause }}</p>
         <p class="text-sm">{{ reading.fix }}</p>
-        <p v-if="reading.detail" class="font-mono text-meta break-words text-muted-foreground">
+        <p v-if="reading.detail" class="text-meta break-words text-muted-foreground">
           {{ $t(`${KEY}.serverSays`, { text: reading.detail }) }}
         </p>
       </div>
@@ -162,7 +162,9 @@ const syncOptionsTo = computed(() => ({
       </div>
 
       <details class="group border-t border-border pt-3">
-        <summary class="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold">
+        <summary
+          class="flex min-h-(--qh-control) cursor-pointer items-center gap-2 text-sm font-semibold"
+        >
           <ChevronRight
             aria-hidden="true"
             class="size-4 text-muted-foreground transition-transform group-open:rotate-90"

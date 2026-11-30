@@ -102,7 +102,11 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
         <legend class="mb-1 text-sm font-semibold">
           {{ $t('admin.contestData.feed.modeLabel') }}
         </legend>
-        <label v-for="option in MODES" :key="option" class="flex min-h-11 items-start gap-3">
+        <label
+          v-for="option in MODES"
+          :key="option"
+          class="flex min-h-(--qh-control) items-start gap-3"
+        >
           <input
             v-model="mode"
             type="radio"

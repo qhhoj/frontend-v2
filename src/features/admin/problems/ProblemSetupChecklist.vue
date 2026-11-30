@@ -48,7 +48,7 @@ const linkOf = (step: SetupStep) => ({
     class="flex flex-col gap-3 rounded-row border border-border bg-card px-3 py-2"
   >
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <h2 class="mr-auto flex items-center gap-2 font-display sm:mr-0 text-base font-bold">
+      <h2 class="mr-auto flex items-center gap-2 sm:mr-0 text-base font-semibold">
         <AdminBit placement="composing" />{{ $t('admin.creation.steps.heading') }}
       </h2>
       <span
@@ -109,7 +109,7 @@ const linkOf = (step: SetupStep) => ({
       >
         <span
           aria-hidden="true"
-          class="flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-caption leading-4 font-bold"
+          class="flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-caption leading-4 font-semibold"
           :class="
             step.isDone
               ? 'border-positive bg-positive text-primary-foreground'

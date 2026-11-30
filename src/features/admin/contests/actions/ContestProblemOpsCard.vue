@@ -177,7 +177,7 @@ const count = (value: number) => formatNumber(value, locale.locale);
       <p v-if="lastPreview && !lastPreview.allowed" class="text-sm text-destructive">
         {{ needsPermissionText('judge.rejudge_submission_lot') }}
       </p>
-      <label class="flex min-h-11 items-center gap-2 text-sm">
+      <label class="flex min-h-(--qh-control) items-center gap-2 text-sm">
         <input v-model="includeLocked" type="checkbox" class="size-5" />
         {{ $t('admin.contestOps.problemOps.includeLocked') }}
       </label>
