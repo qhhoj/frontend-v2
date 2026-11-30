@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Dialog from 'primevue/dialog';
 import { TriangleAlert } from 'lucide-vue-next';
-import { computed, ref, useId, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
+import Modal from '@/components/ui/Modal.vue';
 import AdminChip from '../../ui/AdminChip.vue';
 import AdminField from '../../ui/AdminField.vue';
 import { BUTTON, INPUT } from '../../ui/controls';
@@ -24,7 +24,6 @@ const props = defineProps<{
   dismissLabel?: string;
 }>();
 const emit = defineEmits<{ apply: [rows: KeyedCase[], mode: AutofillMode] }>();
-const titleId = useId();
 
 const mode = ref<AutofillMode>('replace');
 const total = ref(totalPointsOf(props.problemPoints));
@@ -59,19 +58,7 @@ const CELL = 'border-b border-border px-2 py-1.5';
 </script>
 
 <template>
-  <Dialog
-    v-model:visible="visible"
-    modal
-    :draggable="false"
-    :style="{ width: '720px', maxWidth: 'calc(100vw - 2rem)' }"
-    :close-button-props="{ 'aria-label': $t('common.close') }"
-    :pt="{ root: { 'aria-labelledby': titleId } }"
-  >
-    <template #header>
-      <h2 :id="titleId" class="font-display text-subtitle leading-7 font-semibold">
-        {{ $t('admin.problems.data.autofill.title') }}
-      </h2>
-    </template>
+  <Modal v-model:visible="visible" size="lg" :title="$t('admin.problems.data.autofill.title')">
     <form
       data-testid="zip-autofill"
       class="flex min-w-0 flex-col gap-4"
@@ -208,5 +195,5 @@ const CELL = 'border-b border-border px-2 py-1.5';
         </button>
       </div>
     </form>
-  </Dialog>
+  </Modal>
 </template>

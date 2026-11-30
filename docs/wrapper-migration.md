@@ -4,7 +4,7 @@ The kit (`src/components/ui/`) has a part for every job. A ratchet holds the old
 (`5eecc7ca`, after the kit lanes K2-K6). It covers three kinds of use:
 
 - raw template elements;
-- imports of the thin wrappers kept for old call sites, and direct PrimeVue parts;
+- imports of the thin wrappers kept for old call sites;
 - class words the standard retires.
 
 No file may gain a use, and every fix lowers its count.
@@ -74,7 +74,6 @@ Uses, then files. The last M lane updates this table; the M lanes before it only
 | `AdminUserLabel`     | `features/admin/ui/AdminUserLabel.vue`            | 18 | 17 | `UserLink`                                               |
 | `SettingsCard`       | `features/account/settings/SettingsCard.vue`      | 19 | 17 | `Card`                                                   |
 | `AuthField`          | `features/auth/AuthField.vue`                     | 17 | 15 | `FormField` + `TextInput` or `PasswordInput`             |
-| `primevue`           | `primevue/*` (not `config`, not `menuitem` types) | 20 | 14 | `Modal`/`ConfirmDialog`, `Menu`/`RowMenu`, `Drawer`, `Popover`, `ComboBox` |
 | `AdminDateTimeField` | `features/admin/ui/form/AdminDateTimeField.vue`   | 15 | 11 | `DateTimeField scale="admin"`                            |
 | `AdminDrawer`        | `features/admin/ui/AdminDrawer.vue`               | 8 | 8 | `Drawer`                                                 |
 | `CommunityCard`      | `features/community/CommunityCard.vue`            | 5 | 5 | `Card` + `QueryState`                                    |

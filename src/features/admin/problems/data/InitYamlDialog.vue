@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Dialog from 'primevue/dialog';
 import QueryState from '@/components/QueryState.vue';
+import Modal from '@/components/ui/Modal.vue';
 import { useInitYamlQuery } from './problem-data.queries';
 
 const isOpen = defineModel<boolean>('visible', { required: true });
@@ -12,14 +12,7 @@ const init = useInitYamlQuery(
 </script>
 
 <template>
-  <Dialog
-    v-model:visible="isOpen"
-    modal
-    :header="$t('admin.problems.data.init.title')"
-    :draggable="false"
-    :close-button-props="{ 'aria-label': $t('common.close') }"
-    class="w-[min(40rem,calc(100vw-2rem))]"
-  >
+  <Modal v-model:visible="isOpen" size="md" :title="$t('admin.problems.data.init.title')">
     <QueryState
       :loading="init.isPending.value"
       :error="init.error.value"
@@ -29,5 +22,5 @@ const init = useInitYamlQuery(
         init.data.value
       }}</pre>
     </QueryState>
-  </Dialog>
+  </Modal>
 </template>
