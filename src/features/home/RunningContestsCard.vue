@@ -50,7 +50,7 @@ const timeLeftOf = (contest: ContestListItem) =>
           <div
             v-for="row in 2"
             :key="row"
-            class="flex flex-col gap-2 rounded-row border-l-3 border-l-border bg-muted/40 px-4 py-3"
+            class="flex flex-col gap-2 rounded-row bg-muted/40 px-4 py-3"
           >
             <SkeletonBlock pill class="h-7 w-32" />
             <p class="text-title leading-6 font-semibold"><SkeletonBlock text class="w-3/4" /></p>
