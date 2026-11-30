@@ -56,7 +56,7 @@ const canReadAll = computed(() => unread.value > 0 && opener.canMarkRead.value);
 /** Why "mark all read" failed (the button reports it); its success is a toast. */
 const readAllFailureKey = ref<string | null>(null);
 const FILTER_CLASS =
-  'inline-flex min-h-11 items-center justify-between gap-3 rounded-pill px-4 text-sm whitespace-nowrap';
+  'inline-flex min-h-(--qh-control) items-center justify-between gap-3 rounded-control px-4 text-sm whitespace-nowrap';
 </script>
 
 <template>

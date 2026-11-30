@@ -29,7 +29,7 @@ function askToRemove(key: SecurityKey) {
     <div class="flex flex-wrap items-center gap-3.5">
       <span
         aria-hidden="true"
-        class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-primary-soft text-primary-text"
+        class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-muted text-muted-foreground"
       >
         <KeyRound class="size-5" />
       </span>

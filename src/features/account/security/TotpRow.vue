@@ -45,7 +45,7 @@ function regenerate() {
     <span
       aria-hidden="true"
       class="flex size-10 shrink-0 items-center justify-center rounded-cell"
-      :class="enabled ? 'bg-verdict-ac-bg text-positive' : 'bg-primary-soft text-primary-text'"
+      :class="enabled ? 'bg-verdict-ac-bg text-positive' : 'bg-muted text-muted-foreground'"
     >
       <Smartphone class="size-5" />
     </span>

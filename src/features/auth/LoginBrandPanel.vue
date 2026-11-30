@@ -17,10 +17,10 @@ const show = (value: number) => formatNumber(value, locale.locale);
 
 <template>
   <aside
-    class="grid grid-cols-[auto_1fr] items-center gap-x-3.5 bg-primary-soft px-4 py-4 sm:px-8 xl:flex xl:flex-col xl:items-start xl:justify-between xl:p-12"
+    class="grid grid-cols-[auto_1fr] items-center gap-x-3.5 bg-muted px-4 py-4 sm:px-8 xl:flex xl:flex-col xl:items-start xl:justify-between xl:p-12"
   >
     <BitLoop data-testid="login-bit" kind="welcome" class="row-span-2 [--bit-px:5px] xl:hidden" />
-    <p class="font-display text-subtitle leading-snug font-bold xl:hidden">
+    <p class="text-subtitle leading-snug font-semibold tracking-tight xl:hidden">
       {{ $t('auth.brand.headline') }}
     </p>
     <!-- Keeps the counts at the panel's foot from xl. -->
@@ -28,7 +28,7 @@ const show = (value: number) => formatNumber(value, locale.locale);
     <div class="hidden xl:flex xl:flex-col xl:gap-7">
       <BitLoop data-testid="login-bit" kind="welcome" class="[--bit-px:14px]" />
       <div>
-        <p class="max-w-[460px] font-display text-[34px] leading-[1.15] font-bold">
+        <p class="max-w-[460px] text-[34px] leading-[1.15] font-semibold tracking-tight">
           {{ $t('auth.brand.headline') }}
         </p>
         <p class="mt-3 max-w-[460px] text-base leading-relaxed text-muted-foreground">
@@ -38,7 +38,7 @@ const show = (value: number) => formatNumber(value, locale.locale);
     </div>
     <p
       data-testid="site-counts"
-      class="min-h-5 font-mono text-caption leading-4 text-muted-foreground tabular-nums xl:text-sm"
+      class="min-h-5 text-caption leading-4 text-muted-foreground tabular-nums xl:text-sm"
     >
       <SkeletonBlock v-if="isPending" text class="w-40" />
       <template v-else-if="counts">{{

@@ -47,7 +47,7 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
               <span class="block font-semibold"><SkeletonBlock text class="w-2/3" /></span>
               <span class="block text-meta"><SkeletonBlock text class="w-1/3" /></span>
             </span>
-            <span class="ml-auto font-mono text-meta"><SkeletonBlock text class="w-24" /></span>
+            <span class="ml-auto text-meta"><SkeletonBlock text class="w-24" /></span>
           </li>
         </ul>
       </template>
@@ -71,7 +71,7 @@ const visible = computed(() => (submissions.value ?? []).slice(0, VISIBLE));
                 ></span
               >
             </span>
-            <span class="ml-auto text-right font-mono text-meta text-muted-foreground">
+            <span class="ml-auto text-right text-meta text-muted-foreground tabular-nums">
               {{ item.time !== null ? `${item.time.toFixed(2)}s · ` : ''
               }}{{ formatRelative(item.date, now, locale.locale) }}
             </span>

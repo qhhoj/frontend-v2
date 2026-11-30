@@ -65,7 +65,7 @@ function onConfirmed(value: string[]) {
         :aria-current="name === step ? 'step' : undefined"
       >
         <span
-          class="flex size-7 items-center justify-center rounded-full border text-meta font-bold"
+          class="flex size-7 items-center justify-center rounded-full border text-meta font-semibold"
           :class="markerOf(index)"
         >
           <Check v-if="index < stepIndex" aria-hidden="true" class="size-4" />
@@ -77,7 +77,7 @@ function onConfirmed(value: string[]) {
     <h3
       ref="heading"
       tabindex="-1"
-      class="font-display text-subtitle leading-7 font-bold focus-visible:outline-none"
+      class="text-subtitle leading-7 font-semibold tracking-tight focus-visible:outline-none"
     >
       {{ stepTitle }}
     </h3>

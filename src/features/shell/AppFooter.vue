@@ -15,21 +15,21 @@ const session = useSessionStore();
     <a
       data-testid="source-link"
       :href="SOURCE_URL"
-      class="inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline"
+      class="inline-flex min-h-10 touch:min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline"
       rel="noopener"
       >{{ $t('footer.source') }}</a
     >
     <RouterLink
       :to="{ name: 'runtimes' }"
       data-testid="runtimes-footer"
-      class="inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline"
+      class="inline-flex min-h-10 touch:min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline"
       >{{ $t('footer.runtimes') }}</RouterLink
     >
     <RouterLink
       v-if="session.status === 'authenticated'"
       :to="{ name: 'tickets' }"
       data-testid="support-footer"
-      class="inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline"
+      class="inline-flex min-h-10 touch:min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline"
       >{{ $t('footer.support') }}</RouterLink
     >
   </footer>

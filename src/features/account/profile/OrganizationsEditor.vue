@@ -3,6 +3,7 @@ import Card from '@/components/ui/Card.vue';
 import { ArrowDown, ArrowUp, Building2, X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import type { ProfileOrganization } from '@/api/types/profile';
+import Chip from '@/components/ui/Chip.vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import { translate } from '@/i18n';
 import OfficialLockNote from '@/features/official-mode/OfficialLockNote.vue';
@@ -76,7 +77,7 @@ function leave(organization: ProfileOrganization) {
       >
         <span
           aria-hidden="true"
-          class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-primary-soft text-primary-text"
+          class="flex size-10 shrink-0 items-center justify-center rounded-cell bg-muted text-muted-foreground"
         >
           <Building2 class="size-5" />
         </span>
@@ -84,18 +85,12 @@ function leave(organization: ProfileOrganization) {
           <strong class="font-semibold">{{ organization.name }}</strong>
           <span class="flex flex-wrap items-center gap-2 text-caption leading-4">
             <span class="font-mono text-muted-foreground">{{ organization.shortName }}</span>
-            <span
-              v-if="index === 0"
-              class="rounded-pill bg-primary-soft px-2.5 py-0.5 font-semibold text-primary-soft-foreground"
-            >
+            <Chip v-if="index === 0" tone="accent">
               {{ $t('settings.organizations.shownBesideName') }}
-            </span>
-            <span
-              v-if="organization.isAdmin"
-              class="rounded-pill bg-verdict-pending-bg px-2.5 py-0.5 font-semibold text-verdict-pending"
-            >
+            </Chip>
+            <Chip v-if="organization.isAdmin" tone="warning">
               {{ $t('settings.organizations.admin') }}
-            </span>
+            </Chip>
           </span>
         </span>
         <span class="flex gap-1.5">
@@ -145,7 +140,7 @@ function leave(organization: ProfileOrganization) {
       :id="rows.length ? undefined : profileFieldId('organizations')"
       ref="browseLink"
       :to="{ name: 'organizations' }"
-      class="inline-flex min-h-11 items-center self-start font-semibold text-primary-text"
+      class="inline-flex min-h-10 touch:min-h-11 items-center self-start font-semibold text-primary-text"
     >
       {{ $t('settings.organizations.browse') }}
     </RouterLink>

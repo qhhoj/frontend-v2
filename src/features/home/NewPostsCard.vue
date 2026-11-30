@@ -37,7 +37,7 @@ const posts = computed(() => (data.value?.items ?? []).slice(0, POST_COUNT));
       <ul v-else class="flex flex-col gap-4">
         <li v-for="post in posts" :key="post.id" class="flex flex-col gap-1">
           <div class="flex flex-wrap items-center gap-2">
-            <Chip class="font-mono tabular-nums">{{
+            <Chip class="tabular-nums">{{
               $t('home.anon.score', { score: formatNumber(post.score, locale.locale) })
             }}</Chip>
             <Chip v-if="post.sticky" tone="accent">{{ $t('blog.pinned') }}</Chip>

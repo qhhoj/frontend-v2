@@ -26,7 +26,7 @@ const emit = defineEmits<{ input: [value: number]; commit: [] }>();
  * accent up to the thumb (`--fill`), muted when disabled. Spelled out in full because Tailwind finds a class only as written.
  */
 const SLIDER =
-  'mt-2 h-11 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed ' +
+  'mt-2 h-(--qh-control) w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed ' +
   '[&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-pill [&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,var(--color-primary)_var(--fill),var(--color-input)_var(--fill))] ' +
   'disabled:[&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,var(--color-border-strong)_var(--fill),var(--color-input)_var(--fill))] ' +
   '[&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-pill [&::-moz-range-track]:bg-input [&::-moz-range-progress]:h-1.5 [&::-moz-range-progress]:rounded-pill [&::-moz-range-progress]:bg-primary ' +

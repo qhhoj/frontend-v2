@@ -37,7 +37,7 @@ const lowPowerOptions = computed(() =>
   <Popover ref="popover" :labelledby="TITLE_ID" @show="isOpen = true" @hide="isOpen = false">
     <div class="flex w-[min(20rem,calc(100vw-4rem))] flex-col gap-4">
       <div class="flex items-center justify-between gap-3">
-        <p :id="TITLE_ID" class="font-display text-subtitle leading-7 font-bold">
+        <p :id="TITLE_ID" class="text-subtitle leading-7 font-semibold tracking-tight">
           {{ $t('appearance.title') }}
         </p>
         <BitMascot :look="PLACEMENT_LOOKS.hero" blinks class="[--bit-px:2px]" />
@@ -66,7 +66,7 @@ const lowPowerOptions = computed(() =>
         }}</AppButton>
         <RouterLink
           :to="{ name: 'settings-appearance' }"
-          class="inline-flex min-h-11 items-center text-meta text-primary-text underline"
+          class="inline-flex min-h-10 touch:min-h-11 items-center text-meta text-primary-text underline"
           @click="popover?.hide()"
         >
           {{ $t('appearance.moreSettings') }}
