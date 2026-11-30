@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue';
 import { Check, Copy } from 'lucide-vue-next';
+import { buttonClasses } from '@/components/ui/button-classes';
 import { COPIED_FEEDBACK_MS, clipboardAvailable, copyText } from '@/lib/clipboard';
 
-/** `iconOnlyOnPhone` drops the visible word below `sm`; the label stays for assistive tech. */
+/** A secondary button; its copy icon swaps to a check (transitions.dev 09). `iconOnlyOnPhone` drops the visible word below `sm`; the label stays for assistive tech. */
 const props = defineProps<{ text: string; label: string; iconOnlyOnPhone?: boolean }>();
 const copied = ref(false);
+const BUTTON = buttonClasses({ tone: 'secondary' });
 let resetTimer: ReturnType<typeof setTimeout> | undefined;
 
 async function copy() {
@@ -20,18 +22,12 @@ onBeforeUnmount(() => clearTimeout(resetTimer));
 
 <template>
   <span v-if="clipboardAvailable()" class="inline-flex items-center gap-2">
-    <button
-      type="button"
-      class="inline-flex min-h-11 items-center gap-2 rounded-pill border border-border-strong bg-card px-4 text-sm font-semibold text-foreground"
-      :aria-label="label"
-      @click="copy"
-    >
-      <component
-        :is="copied ? Check : Copy"
-        aria-hidden="true"
-        class="size-4 transition-colors"
-        :class="{ 'text-positive': copied }"
-      />
+    <button type="button" :class="BUTTON" :aria-label="label" @click="copy">
+      <!-- transitions.dev 09: both icons stay in one grid cell and cross-fade with blur and scale. -->
+      <span class="t-icon-swap" :data-state="copied ? 'b' : 'a'" aria-hidden="true">
+        <Copy class="t-icon size-4" data-icon="a" />
+        <Check class="t-icon size-4 text-positive" data-icon="b" />
+      </span>
       <span :class="{ 'max-sm:sr-only': iconOnlyOnPhone }">{{ $t('common.copy') }}</span>
     </button>
     <span class="text-sm text-muted-foreground" aria-live="polite">{{

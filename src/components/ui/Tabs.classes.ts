@@ -1,10 +1,17 @@
+import { cn } from 'cn';
+import { tabsListVariants } from '@/components/shadcn/tabs';
+
 /** The class recipes of `Tabs`, per look. `rail` is the pill row on a phone and a vertical side nav from `lg`. */
 export type TabsVariant = 'pill' | 'underline' | 'rail';
 
+/**
+ * The frame carries shadcn's `group/tabs` and its orientation, which the trigger classes below key on. The pill look is shadcn's
+ * TabsList (muted track, raised active trigger); `underline` is its `line` variant (a bar under the active trigger).
+ */
 export const TABS_FRAME: Record<TabsVariant, string> = {
-  pill: 'flex',
-  underline: 'relative flex items-end border-b border-border',
-  rail: 'flex lg:glass lg:w-60 lg:shrink-0 lg:rounded-card lg:p-2.5',
+  pill: 'group/tabs flex',
+  underline: 'group/tabs relative flex items-end border-b border-border',
+  rail: 'group/tabs flex lg:glass lg:w-60 lg:shrink-0 lg:rounded-card lg:p-2.5',
 };
 
 /**
@@ -20,10 +27,23 @@ export function tabsScroller(variant: TabsVariant, hasMenu: boolean): string {
   return variant === 'rail' ? `${frame} lg:m-0 lg:overflow-visible lg:p-0` : frame;
 }
 
+/** shadcn's `tabsListVariants` (`default` = the muted track, `line` = no track), sized to the row and not to a fixed 36 px. */
 const LIST: Record<TabsVariant, string> = {
-  pill: 'flex min-w-max gap-1',
-  underline: 'flex min-w-max gap-1',
-  rail: 'flex min-w-max gap-1 lg:min-w-0 lg:flex-col',
+  pill: cn(tabsListVariants({ variant: 'default' }), 'group-data-horizontal/tabs:h-auto min-w-max'),
+  underline: cn(
+    tabsListVariants({ variant: 'line' }),
+    'group-data-horizontal/tabs:h-auto min-w-max p-0',
+  ),
+  rail: cn(
+    tabsListVariants({ variant: 'default' }),
+    'group-data-horizontal/tabs:h-auto min-w-max lg:h-auto lg:w-full lg:min-w-0 lg:flex-col lg:items-stretch lg:bg-transparent lg:p-0',
+  ),
+};
+/** The list's `data-variant`, which the trigger classes key on (`group-data-[variant=line]/tabs-list`). */
+export const TABS_LIST_VARIANT: Record<TabsVariant, 'default' | 'line'> = {
+  pill: 'default',
+  underline: 'line',
+  rail: 'default',
 };
 /**
  * With the menu the list keeps room at its end for the "⋯" button (icon, "Thêm" and a 4 px gap, under 96 px), so the last tab can
@@ -36,21 +56,51 @@ const MENU_ROOM: Record<TabsVariant, string> = {
 };
 
 export const tabsList = (variant: TabsVariant, hasMenu: boolean) =>
-  hasMenu ? `${LIST[variant]} ${MENU_ROOM[variant]}` : LIST[variant];
+  hasMenu ? cn(LIST[variant], MENU_ROOM[variant]) : LIST[variant];
 
-const PILL_TAB =
-  'min-h-11 rounded-pill border border-transparent px-4 font-medium hover:bg-accent aria-[current=page]:font-semibold aria-selected:font-semibold';
+/**
+ * shadcn's `TabsTrigger` class string (src/components/shadcn/tabs/TabsTrigger.vue), for tabs that are links or that slide a pill:
+ * the trigger there is a Reka button, a link tab cannot be one. The active tab carries `data-active` (shadcn's own variant).
+ * Keep in step with that file when shadcn is upgraded.
+ */
+const TRIGGER = cn(
+  'gap-1.5 rounded-control border border-transparent px-2 py-1 text-sm font-medium group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*=size-])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-colors group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
+  'data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground',
+  'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
+);
 
-/** One active look for every tab set: accent-soft fill, accent border. */
-export const TAB_CLASS: Record<TabsVariant, string> = {
-  pill: PILL_TAB,
+/** Triggers size to their content (shadcn's own fill the list), at the control height. */
+const SIZE = 'h-auto min-h-(--qh-control) flex-none px-3';
+
+/** A sliding pill carries the active look itself; the trigger only changes its text. */
+export const SLIDING_ACTIVE =
+  'data-active:bg-transparent dark:data-active:border-transparent dark:data-active:bg-transparent';
+
+/** The sliding pill: the active trigger's look (raised on the muted track), as its own element. */
+export const PILL_CLASS =
+  'rounded-control border border-border bg-background dark:border-input dark:bg-input/30';
+
+const VARIANT_EXTRA: Record<TabsVariant, string> = {
+  pill: '',
   underline:
-    '-mb-px min-h-(--qh-control-sm) rounded-t-cell border-b-2 border-transparent px-3 font-semibold focus-visible:-outline-offset-2',
-  rail: `${PILL_TAB} lg:flex-1`,
+    '-mb-px min-h-(--qh-control-sm) rounded-b-none group-data-horizontal/tabs:after:-bottom-px focus-visible:-outline-offset-2',
+  rail: 'lg:flex-1 lg:justify-start',
 };
 
-export const TAB_BASE =
-  'inline-flex items-center gap-2 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-soft-foreground aria-selected:border-primary aria-selected:bg-primary-soft aria-selected:text-primary-soft-foreground';
+/** A link tab is active by the router's `aria-current="page"`, where a button tab carries shadcn's `data-active`. */
+const LINK_TRIGGER = TRIGGER.replaceAll('data-active:', 'aria-[current=page]:');
+
+/** One tab's classes: shadcn's trigger look, `link` for a router link, `sliding` when a pill slides under the tabs instead. */
+export function tabClass(variant: TabsVariant, link: boolean, sliding: boolean): string {
+  return cn(
+    link ? LINK_TRIGGER : TRIGGER,
+    SIZE,
+    VARIANT_EXTRA[variant],
+    sliding && SLIDING_ACTIVE,
+    't-tab',
+  );
+}
 
 /** The "⋯" button sits over the strip's right end: on the underline's baseline, or centred on the pill row. */
 export const MORE_CLASS: Record<TabsVariant, string> = {

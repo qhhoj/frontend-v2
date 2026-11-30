@@ -2,6 +2,14 @@
 import { ChevronLeft, Ellipsis } from 'lucide-vue-next';
 import { useSlots } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/shadcn/breadcrumb';
 import AppButton from './AppButton.vue';
 import Menu from './Menu.vue';
 import type { MenuEntry } from './Menu.vue';
@@ -19,7 +27,7 @@ export interface PageCrumb {
  * under it all. The actions sit on the title's row from `md` (whatever the lead or meta under it) and below the title on
  * a phone; `overflow` adds a "⋯ Thêm" menu left of them for a third action or more (destructive items last), so the
  * primary stays the right-most button.
- * `crumbs` is the trail; below `md` it gives way to `back` (the phone's way up). A `back` without crumbs shows at every
+ * `crumbs` is the trail (shadcn's Breadcrumb); below `md` it gives way to `back` (the phone's way up). A `back` without crumbs shows at every
  * width. `meta` strings are joined by "·"; the `#meta` slot adds chips or a status to the same line. `#start` is the
  * page's Bit, logo or avatar: always left of the title, on the phone too (a page Bit never goes in `#actions`).
  * `#above` is a kicker line over the title (a code, chips, a summary) and `#lead` a lead that holds more than a string.
@@ -71,23 +79,29 @@ const CELL = {
   <header
     class="grid grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[auto_minmax(min(100%,16rem),1fr)_minmax(0,auto)]"
   >
-    <nav
+    <Breadcrumb
       v-if="crumbs.length > 0"
       :aria-label="$t('common.breadcrumb')"
-      class="col-span-full row-start-1 hidden flex-wrap items-center gap-1.5 text-meta text-muted-foreground md:flex"
+      class="col-span-full row-start-1 hidden md:block [&>ol]:text-meta [&>ol]:leading-normal"
     >
-      <template v-for="(crumb, index) in crumbs" :key="index">
-        <span v-if="index > 0" aria-hidden="true">/</span>
-        <RouterLink
-          v-if="crumb.to"
-          :to="crumb.to"
-          class="hover:text-foreground hover:underline"
-          :class="{ 'font-mono': crumb.mono }"
-          >{{ crumb.label }}</RouterLink
-        >
-        <span v-else :class="{ 'font-mono': crumb.mono }">{{ crumb.label }}</span>
-      </template>
-    </nav>
+      <BreadcrumbList class="gap-1.5 sm:gap-1.5">
+        <template v-for="(crumb, index) in crumbs" :key="index">
+          <BreadcrumbSeparator v-if="index > 0" />
+          <BreadcrumbItem>
+            <BreadcrumbLink v-if="crumb.to" as-child :class="{ 'font-mono': crumb.mono }">
+              <RouterLink :to="crumb.to">{{ crumb.label }}</RouterLink>
+            </BreadcrumbLink>
+            <BreadcrumbPage
+              v-else-if="index === crumbs.length - 1"
+              :class="{ 'font-mono': crumb.mono }"
+            >
+              {{ crumb.label }}
+            </BreadcrumbPage>
+            <span v-else :class="{ 'font-mono': crumb.mono }">{{ crumb.label }}</span>
+          </BreadcrumbItem>
+        </template>
+      </BreadcrumbList>
+    </Breadcrumb>
     <RouterLink
       v-if="back"
       :to="back.to"

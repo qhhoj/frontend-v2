@@ -12,14 +12,16 @@ import type { MenuEntry } from './Menu.vue';
 import StatusMark from './StatusMark.vue';
 import {
   MORE_CLASS,
-  TAB_BASE,
-  TAB_CLASS,
+  PILL_CLASS,
   TABS_FRAME,
+  TABS_LIST_VARIANT,
+  tabClass,
   tabsList,
   tabsScroller,
 } from './Tabs.classes';
 import type { TabsVariant } from './Tabs.classes';
 import { useTabsOverflow } from './TabsOverflow';
+import { useSlidingPill } from './use-sliding-pill';
 
 export interface TabItem {
   key: string;
@@ -76,6 +78,7 @@ const isTablist = computed(() => props.items.every((item) => !item.to));
 const selectedKey = computed(() => current.value ?? props.items[0]?.key);
 const scroller = ref<HTMLElement | null>(null);
 const trigger = ref<HTMLElement | null>(null);
+const pill = ref<HTMLElement | null>(null);
 const hasMenu = props.overflow === 'menu';
 /** A route change re-reveals the current tab too: link tabs without a model get it from the router alone. */
 const { hiddenKeys, measure } = useTabsOverflow(scroller, trigger, hasMenu, [
@@ -83,6 +86,13 @@ const { hiddenKeys, measure } = useTabsOverflow(scroller, trigger, hasMenu, [
   () => props.items.length,
   () => route.fullPath,
 ]);
+/** The pill look of a tablist slides its active pill (transitions.dev 16); link tabs are separate pages and just switch. */
+const slides = computed(() => props.variant === 'pill' && isTablist.value);
+useSlidingPill(scroller, pill, '[role="tab"][aria-selected="true"]', [
+  selectedKey,
+  () => props.items.map((item) => `${item.key}${item.label}${item.count ?? ''}`).join('|'),
+]);
+
 /** A tab out of view, hidden whole; the current one is always kept in view. */
 const isHidden = (item: TabItem) =>
   hiddenKeys.value.includes(item.key) && item.key !== current.value && !item.isCurrent;
@@ -101,6 +111,7 @@ function tabAttrs(item: TabItem) {
     id: item.panelId && `${item.panelId}-tab`,
     'aria-controls': item.panelId,
     'aria-selected': item.key === selectedKey.value,
+    'data-active': item.key === selectedKey.value ? '' : undefined,
     tabindex: item.key === selectedKey.value ? 0 : -1,
   };
 }
@@ -168,12 +179,15 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
   <component
     :is="isTablist ? 'div' : 'nav'"
     :aria-label="isTablist ? undefined : label"
+    data-orientation="horizontal"
     :class="[TABS_FRAME[variant], sticky && 'sticky top-0 z-20 bg-background']"
   >
     <div class="relative min-w-0 flex-1">
       <div ref="scroller" :class="tabsScroller(variant, hasMenu)" @scroll.passive="measure">
+        <span v-if="slides" ref="pill" aria-hidden="true" class="t-tabs-pill" :class="PILL_CLASS" />
         <ul
           :class="tabsList(variant, hasMenu)"
+          :data-variant="TABS_LIST_VARIANT[variant]"
           :role="isTablist ? 'tablist' : undefined"
           :aria-label="isTablist ? label : undefined"
         >
@@ -189,7 +203,7 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
               v-bind="tabAttrs(item)"
               :data-tab-key="item.key"
               :data-testid="item.testid"
-              :class="[TAB_BASE, TAB_CLASS[variant]]"
+              :class="tabClass(variant, Boolean(item.to), slides)"
               @click="item.to ? undefined : (current = item.key)"
               @keydown="item.to ? undefined : onTabKeydown($event, index)"
             >
