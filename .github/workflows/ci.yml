@@ -66,6 +66,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm run api:types
       - env:
           LINT_SHARD: ${{ matrix.shard }}/4
         run: bash scripts/lint-changed.sh "$([ "$DIFF_ONLY" = true ] && echo "$BASE")"
