@@ -3,10 +3,10 @@ import { Plus } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { usePermissions } from '@/stores/use-permissions';
+import AppButton from '@/components/ui/AppButton.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import AdminTabs from '../ui/AdminTabs.vue';
 import type { AdminTab } from '../ui/AdminTabs.vue';
-import { buttonClass } from '../ui/controls';
 import LicenseCatalogPanel from './LicenseCatalogPanel.vue';
 import TaxonCatalogPanel from './TaxonCatalogPanel.vue';
 
@@ -43,20 +43,22 @@ watch(active, () => (creating.value = false));
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-6">
     <AdminPageHeader :title="$t('admin.shell.screens.types')" :lead="$t('admin.catalogs.lead')">
       <template v-if="active && can(active.addPermission)" #actions>
-        <button type="button" :class="buttonClass('primary')" @click="creating = true">
-          <Plus aria-hidden="true" class="size-4" :stroke-width="1.75" />
+        <AppButton tone="primary" @click="creating = true">
+          <template #icon><Plus aria-hidden="true" class="size-4" :stroke-width="1.75" /></template>
           {{ $t(`admin.catalogs.${active.id}.createTitle`) }}
-        </button>
+        </AppButton>
+      </template>
+      <template #tabs>
+        <AdminTabs
+          :tabs="tabItems"
+          :current="active?.id ?? ''"
+          :label="$t('admin.catalogs.tabsLabel')"
+        />
       </template>
     </AdminPageHeader>
-    <AdminTabs
-      :tabs="tabItems"
-      :current="active?.id ?? ''"
-      :label="$t('admin.catalogs.tabsLabel')"
-    />
     <LicenseCatalogPanel v-if="active?.id === 'licenses'" v-model:creating="creating" />
     <TaxonCatalogPanel
       v-else-if="active"

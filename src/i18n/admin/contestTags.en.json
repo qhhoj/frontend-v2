@@ -28,7 +28,7 @@
   "create": "Create tag",
   "created": "Tag added.",
   "saved": "Tag saved.",
-  "empty": "No tags yet. Press “Add tag” to create the first one.",
+  "empty": "No tags yet. Press “Create tag” to create the first one.",
   "columns": {
     "tag": "Tag",
     "slug": "Key",
@@ -57,5 +57,6 @@
   "fullTitle": "The catalogue is full",
   "removed": "Deleted tag {name}.",
   "editLabel": "Edit tag {name}",
-  "more": "More actions for tag {name}"
+  "more": "More actions for tag {name}",
+  "count": "{count} tags"
 }

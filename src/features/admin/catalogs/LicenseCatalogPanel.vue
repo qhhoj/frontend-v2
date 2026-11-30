@@ -3,8 +3,8 @@ import { Pencil } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { LicenseAdmin } from '@/api/types/problem-catalogs';
+import AppButton from '@/components/ui/AppButton.vue';
 import AdminDrawer from '../ui/AdminDrawer.vue';
-import { buttonClass } from '../ui/controls';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
 import { useLicensesAdminQuery } from './catalogs.queries';
@@ -52,15 +52,15 @@ const columns = computed<AdminColumn[]>(() => [
       <span class="font-semibold">{{ row.name }}</span>
     </template>
     <template #actions="{ row }">
-      <button
-        type="button"
-        :class="buttonClass('ghost', 'sm')"
+      <AppButton
+        tone="ghost"
+        size="sm"
         :aria-label="$t('admin.catalogs.editLabel', { name: row.name })"
         @click="editing = row"
       >
-        <Pencil aria-hidden="true" class="size-4" :stroke-width="1.75" />
+        <template #icon><Pencil aria-hidden="true" class="size-4" :stroke-width="1.75" /></template>
         {{ $t('common.edit') }}
-      </button>
+      </AppButton>
     </template>
   </AdminDataTable>
   <AdminDrawer

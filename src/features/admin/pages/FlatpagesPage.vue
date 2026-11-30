@@ -3,12 +3,14 @@ import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import NumberedPager from '@/components/NumberedPager.vue';
+import EmptyState from '@/components/EmptyState.vue';
 import QueryState from '@/components/QueryState.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import Card from '@/components/ui/Card.vue';
+import Chip from '@/components/ui/Chip.vue';
 import type { FlatpageRevision } from '@/api/types/flatpages-admin';
 import { usePermissions } from '@/stores/use-permissions';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import AdminChip from '../ui/AdminChip.vue';
-import { BUTTON, CARD } from '../ui/controls';
 import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
 import DeletedFlatpagesList from './DeletedFlatpagesList.vue';
 import FlatpageEditor from './FlatpageEditor.vue';
@@ -82,36 +84,30 @@ async function loadRevision(revision: FlatpageRevision) {
 
 <template>
   <div class="flex w-full flex-col gap-6">
-    <AdminPageHeader :title="$t('admin.shell.screens.pages')" :lead="$t('admin.pages.lead')">
+    <AdminPageHeader
+      :title="$t('admin.shell.screens.pages')"
+      :lead="$t('admin.pages.lead')"
+      :meta="list.data.value ? [t('admin.pages.list.total', { total })] : []"
+    >
       <template #actions>
-        <button
-          v-if="can('flatpages.add_flatpage')"
-          type="button"
-          :class="BUTTON.primary"
-          @click="goTo('new')"
-        >
+        <AppButton v-if="can('flatpages.add_flatpage')" tone="primary" @click="goTo('new')">
           {{ t('admin.pages.newPage') }}
-        </button>
+        </AppButton>
       </template>
     </AdminPageHeader>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start">
       <section class="flex min-w-0 flex-col gap-3" :aria-label="$t('admin.shell.screens.pages')">
-        <AdminFilterBar
-          v-model:search="searchText"
-          :search-label="t('admin.pages.list.search')"
-          :result-text="list.data.value ? t('admin.pages.list.total', { total }) : undefined"
-        />
+        <AdminFilterBar v-model:search="searchText" :search-label="t('admin.pages.list.search')" />
         <QueryState
           :loading="list.isPending.value"
           :error="list.error.value"
           @retry="list.refetch()"
         >
-          <ul
-            :class="[
-              CARD,
-              'm-0 flex list-none flex-col divide-y divide-border overflow-hidden p-0',
-            ]"
+          <Card
+            as="ul"
+            variant="flat"
+            class="m-0 flex list-none flex-col divide-y divide-border overflow-hidden p-0"
           >
             <li v-for="item in list.data.value?.items ?? []" :key="item.id">
               <button
@@ -122,16 +118,16 @@ async function loadRevision(revision: FlatpageRevision) {
               >
                 <span class="flex min-w-0 items-center gap-2">
                   <span class="min-w-0 flex-1 truncate font-semibold">{{ item.title }}</span>
-                  <AdminChip v-if="item.registrationRequired" tone="accent">
+                  <Chip v-if="item.registrationRequired" tone="accent">
                     {{ t('admin.pages.list.loginChip') }}
-                  </AdminChip>
+                  </Chip>
                 </span>
                 <span class="truncate font-mono text-caption leading-4 text-muted-foreground">{{
                   item.url
                 }}</span>
               </button>
             </li>
-          </ul>
+          </Card>
           <NumberedPager
             v-if="list.data.value"
             compact
@@ -166,12 +162,14 @@ async function loadRevision(revision: FlatpageRevision) {
             @load="loadRevision"
           />
         </template>
-        <p
-          v-else
-          class="rounded-row border border-dashed border-border-strong p-6 text-center text-muted-foreground"
-        >
+        <EmptyState v-else>
           {{ t('admin.pages.pick') }}
-        </p>
+          <template #action>
+            <AppButton v-if="can('flatpages.add_flatpage')" @click="goTo('new')">
+              {{ t('admin.pages.newPage') }}
+            </AppButton>
+          </template>
+        </EmptyState>
       </section>
     </div>
   </div>

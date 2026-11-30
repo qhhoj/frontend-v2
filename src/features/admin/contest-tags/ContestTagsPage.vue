@@ -5,12 +5,12 @@ import { useI18n } from 'vue-i18n';
 import { CONTEST_TAG_PAGE_SIZE, deleteContestTag } from '@/api/contest-tags.api';
 import type { ContestTag } from '@/api/types/contest-tags';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import AppButton from '@/components/ui/AppButton.vue';
+import Chip from '@/components/ui/Chip.vue';
 import { CONTEST_TAGS_KEY, useContestTagsQuery } from '@/features/contests/contest-extras.queries';
-import { TAG_COLOR_CLASSES } from '@/features/contests/tag-colors';
 import { translate } from '@/i18n';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import { failureTextOf } from '../ui/admin-errors';
-import { buttonClass } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
@@ -86,19 +86,23 @@ const menuOf = (tag: ContestTag): RowMenuItem[] => [
 
 <template>
   <div class="flex flex-col gap-6">
-    <AdminPageHeader :title="$t('admin.contestTags.title')" :lead="$t('admin.contestTags.lead')">
+    <AdminPageHeader
+      :title="$t('admin.contestTags.title')"
+      :lead="$t('admin.contestTags.lead')"
+      :meta="rows.length > 0 ? [$t('admin.contestTags.count', { count: rows.length })] : []"
+    >
       <template #actions>
-        <button
-          type="button"
+        <AppButton
+          tone="primary"
           data-testid="tag-create"
-          :class="buttonClass('primary')"
-          :aria-disabled="isFull || undefined"
-          :title="isFull ? $t('admin.contestTags.full') : undefined"
+          :disabled="isFull"
           @click="openEditor(null)"
         >
-          <Plus aria-hidden="true" class="size-4" :stroke-width="1.75" />
+          <template #icon>
+            <Plus aria-hidden="true" class="size-4" :stroke-width="1.75" />
+          </template>
           {{ $t('admin.contestTags.create') }}
-        </button>
+        </AppButton>
       </template>
     </AdminPageHeader>
     <AdminNotice
@@ -122,28 +126,24 @@ const menuOf = (tag: ContestTag): RowMenuItem[] => [
       @retry="refetch()"
     >
       <template #cell-tag="{ row }">
-        <span
-          :class="[
-            'inline-flex h-(--qa-chip) items-center rounded-pill border px-2.5 text-caption leading-4 font-semibold',
-            TAG_COLOR_CLASSES[row.color],
-          ]"
-          >{{ row.name }}</span
-        >
+        <Chip :tone="row.color">{{ row.name }}</Chip>
       </template>
       <template #cell-slug="{ row }">
         <span class="font-mono text-meta">{{ row.slug }}</span>
       </template>
       <template #cell-description="{ row }">{{ row.description || '—' }}</template>
       <template #actions="{ row }">
-        <button
-          type="button"
-          :class="buttonClass('ghost', 'sm')"
+        <AppButton
+          tone="ghost"
+          size="sm"
           :aria-label="$t('admin.contestTags.editLabel', { name: row.name })"
           @click="openEditor(row)"
         >
-          <Pencil aria-hidden="true" class="size-4" :stroke-width="1.75" />
+          <template #icon>
+            <Pencil aria-hidden="true" class="size-4" :stroke-width="1.75" />
+          </template>
           {{ $t('common.edit') }}
-        </button>
+        </AppButton>
         <AdminRowMenu
           :items="menuOf(row)"
           :label="$t('admin.contestTags.more', { name: row.name })"
