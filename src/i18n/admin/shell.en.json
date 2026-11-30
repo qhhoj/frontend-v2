@@ -124,6 +124,7 @@
     "requests": "Organization join requests",
     "requestsDetail": "Requests waiting for a decision across organizations.",
     "attention": "Needs action",
+    "more": "More figures",
     "unpublished": "Unpublished problems",
     "unpublishedDetail": "Problems you can edit, seen only by their setters.",
     "aboutMine": "Tickets on my problems",
