@@ -3,8 +3,6 @@ import type { UserEdit, UserEditBody } from '@/api/types/users-admin';
 
 /** The backend's `StaffDisplayRank`: `banned` is set by the ban route only. */
 export const STAFF_DISPLAY_RANKS = ['user', 'setter', 'daor', 'staff', 'admin', 'teacher'] as const;
-export type StaffDisplayRank = (typeof STAFF_DISPLAY_RANKS)[number];
-
 /** The profile form's values; organizations are chips so the shared slug lookup can add them. */
 export interface UserEditForm {
   displayName: string;

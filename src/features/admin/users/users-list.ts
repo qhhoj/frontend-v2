@@ -5,7 +5,6 @@ import type { StaffUser, StaffUserQuery } from '@/api/types/users-admin';
 import { pageFromQuery } from '@/lib/paging';
 import { isBannedPage } from '@/lib/user-ban';
 
-export { BAN_REASON_MAX_LENGTH };
 /** The backend refuses deeper pages (skipping is linear in the page number). */
 export const STAFF_USERS_MAX_PAGE = 500;
 

@@ -43,7 +43,6 @@
     "settingsProfile": "Profile settings",
     "settingsSecurity": "Security settings",
     "settingsData": "Personal data",
-    "admin": "Administration",
     "notFound": "Page not found",
     "contestAnnouncements": "Contest announcements",
     "contestSubmissions": "Contest submissions",
@@ -97,8 +96,7 @@
       "stats": "Statistics",
       "ranking": "Ranking",
       "replay": "Replay",
-      "manage": "Manage",
-      "manageContest": "Manage contest"
+      "manage": "Manage"
     },
     "submissions": {
       "statusTitle": "Judging state",
@@ -323,16 +321,12 @@
       "onePerPage": "One problem per page",
       "print": "Print / Save PDF",
       "printShort": "Print",
-      "loading": "Loading statements…",
       "kicker": "All statements · {count} problems",
       "pageBreak": "page break when printed",
       "headerRight": "All statements",
       "pageNumber": "Page",
       "hiddenTitle": "The statements are not available yet",
-      "missingTitle": "Contest not found",
       "statementFailed": "This statement could not be loaded.",
-      "time": "Time {value}",
-      "memory": "Memory {value}",
       "points": "{points} points"
     },
     "best": {
@@ -377,9 +371,6 @@
       "body": "The {span} clock runs from the moment you click and cannot be paused.",
       "wait": "Not yet"
     }
-  },
-  "placeholder": {
-    "pending": "This screen is waiting for an approved mock-up."
   },
   "bit": {
     "accepted": "Bit wearing a crown",
@@ -1046,14 +1037,6 @@
     "diff": {
       "added": "Added line",
       "removed": "Removed line"
-    },
-    "prepared": {
-      "preparing": "Preparing the file…",
-      "ready": "The file is ready.",
-      "none": "No file yet.",
-      "prepare": "Prepare the file",
-      "download": "Download",
-      "waitUntil": "You can prepare it again after {time}."
     }
   },
   "verdicts": {
@@ -1165,7 +1148,6 @@
     "pdfRateLimited": "Too many PDF requests",
     "pdfRetryIn": "Try again in {seconds} s",
     "pdfStatement": {
-      "open": "Open in a new tab",
       "title": "PDF statement"
     },
     "noSubmissions": "You have not submitted this problem yet.",
@@ -1668,7 +1650,6 @@
   },
   "ratingChart": {
     "label": "Rating over {count} contests, highest {max}, now {current}",
-    "pointTitle": "{contest}: {rating}",
     "hiddenContest": "A contest you cannot see",
     "heatmapLabel": "Submission activity over 53 weeks",
     "activityLine": "{count} submissions in the last 53 weeks · time zone {zone}",
@@ -1693,10 +1674,6 @@
     "title": "Rating chart",
     "place": "rank {rank}",
     "delta": "Δ latest",
-    "current": "Current",
-    "max": "Highest",
-    "contests": "Contests",
-    "noDelta": "—",
     "tierShort": {
       "newbie": "N",
       "pupil": "P",
@@ -1741,7 +1718,6 @@
       "rating": "Rating",
       "delta": "Change"
     },
-    "rankLine": "Rank {rank}",
     "stats": "Statistics",
     "ppRank": "PP rank",
     "ppRankHint": "among active users",
@@ -1802,11 +1778,9 @@
     "unlisted": "Hidden",
     "members": "{count} members",
     "pp": "{pp} PP",
-    "ppLong": "{pp} performance points",
     "founded": "Founded {date}",
     "slotsUnlimited": "Places: unlimited",
     "slotsLeft": "{free} of {slots} places left",
-    "breadcrumb": "Breadcrumb",
     "tabsLabel": "Organization sections",
     "tabs": {
       "about": "Overview",
@@ -1924,7 +1898,6 @@
     "pinned": "Pinned",
     "pinnedLabel": "Pinned",
     "comments": "{count} comments",
-    "readMore": "Read more",
     "pager": "Post pages",
     "empty": "No posts yet",
     "recentComments": "Recent comments",
@@ -1948,7 +1921,6 @@
     }
   },
   "blogPost": {
-    "breadcrumb": "Breadcrumb",
     "back": "News feed",
     "pinned": "Pinned",
     "comments": "{count} comments",
@@ -2305,8 +2277,7 @@
     "pickTitle": "Pick two submissions to compare",
     "pickBody": "Open a submission and press “Compare with another”, or tick two rows in the submission list.",
     "toList": "Go to submissions",
-    "forbiddenBodyOwn": "You may not see this source (the {side} side). The {otherSide} side, {otherId}, is still yours.",
-    "title": "Compare submissions"
+    "forbiddenBodyOwn": "You may not see this source (the {side} side). The {otherSide} side, {otherId}, is still yours."
   },
   "lowPower": {
     "editorHint": "Tab: indent · Shift+Tab: outdent · Esc then Tab: leave the editor",
@@ -2358,11 +2329,9 @@
     "limitTitle": "You have created the maximum of {limit} short links today.",
     "limitBody": "Try again tomorrow, or use the full link. Links you made earlier can still be copied.",
     "clipboardBlocked": "The browser blocked copying. Select and copy it yourself:",
-    "manualLabel": "Short link",
-    "title": "Short link"
+    "manualLabel": "Short link"
   },
   "flatpage": {
-    "breadcrumb": "Breadcrumb",
     "home": "Home",
     "signInTitle": "Sign in to read this page",
     "signInBody": "This page is for signed-in members.",
@@ -3091,7 +3060,6 @@
     "state": {
       "goneTitle": "This link no longer works",
       "goneBody": "This link does not exist, has expired or was taken down.",
-      "newPaste": "Paste new code",
       "home": "Back to home"
     },
     "report": {

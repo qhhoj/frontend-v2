@@ -43,7 +43,6 @@
     "settingsProfile": "Cài đặt hồ sơ",
     "settingsSecurity": "Cài đặt bảo mật",
     "settingsData": "Dữ liệu cá nhân",
-    "admin": "Quản trị",
     "notFound": "Không tìm thấy trang",
     "contestAnnouncements": "Thông báo kỳ thi",
     "contestSubmissions": "Bài nộp kỳ thi",
@@ -97,8 +96,7 @@
       "stats": "Thống kê",
       "ranking": "Bảng xếp hạng",
       "replay": "Phát lại",
-      "manage": "Quản lý",
-      "manageContest": "Quản lý kỳ thi"
+      "manage": "Quản lý"
     },
     "submissions": {
       "statusTitle": "Trạng thái chấm",
@@ -323,16 +321,12 @@
       "onePerPage": "Mỗi bài một trang",
       "print": "In / Lưu PDF",
       "printShort": "In",
-      "loading": "Đang tải đề…",
       "kicker": "Tất cả đề · {count} bài",
       "pageBreak": "ngắt trang khi in",
       "headerRight": "Tất cả đề",
       "pageNumber": "Trang",
       "hiddenTitle": "Chưa xem được đề",
-      "missingTitle": "Không tìm thấy kỳ thi",
       "statementFailed": "Không tải được đề bài này.",
-      "time": "Thời gian {value}",
-      "memory": "Bộ nhớ {value}",
       "points": "{points} điểm"
     },
     "best": {
@@ -377,9 +371,6 @@
       "body": "Đồng hồ {span} chạy từ lúc bạn bấm và không dừng lại được.",
       "wait": "Chưa bắt đầu"
     }
-  },
-  "placeholder": {
-    "pending": "Màn hình này đang chờ mockup được duyệt."
   },
   "bit": {
     "accepted": "Bit đội vương miện",
@@ -1046,14 +1037,6 @@
     "diff": {
       "added": "Dòng được thêm",
       "removed": "Dòng bị xóa"
-    },
-    "prepared": {
-      "preparing": "Đang chuẩn bị tệp…",
-      "ready": "Tệp đã sẵn sàng.",
-      "none": "Chưa có tệp.",
-      "prepare": "Chuẩn bị tệp",
-      "download": "Tải xuống",
-      "waitUntil": "Có thể chuẩn bị lại sau {time}."
     }
   },
   "verdicts": {
@@ -1165,7 +1148,6 @@
     "pdfRateLimited": "Quá nhiều yêu cầu PDF",
     "pdfRetryIn": "Thử lại sau {seconds} giây",
     "pdfStatement": {
-      "open": "Mở trong thẻ mới",
       "title": "Đề bài PDF"
     },
     "noSubmissions": "Bạn chưa nộp bài này.",
@@ -1668,7 +1650,6 @@
   },
   "ratingChart": {
     "label": "Biểu đồ rating qua {count} kỳ thi, cao nhất {max}, hiện tại {current}",
-    "pointTitle": "{contest}: {rating}",
     "hiddenContest": "Kỳ thi bạn không được xem",
     "heatmapLabel": "Biểu đồ hoạt động nộp bài 53 tuần",
     "activityLine": "{count} bài nộp trong 53 tuần qua · múi giờ {zone}",
@@ -1693,10 +1674,6 @@
     "title": "Biểu đồ rating",
     "place": "hạng {rank}",
     "delta": "Δ gần nhất",
-    "current": "Hiện tại",
-    "max": "Cao nhất",
-    "contests": "Số kỳ thi",
-    "noDelta": "—",
     "tierShort": {
       "newbie": "N",
       "pupil": "P",
@@ -1741,7 +1718,6 @@
       "rating": "Rating",
       "delta": "Thay đổi"
     },
-    "rankLine": "Hạng {rank}",
     "stats": "Thống kê",
     "ppRank": "Hạng PP",
     "ppRankHint": "trong người dùng hoạt động",
@@ -1802,11 +1778,9 @@
     "unlisted": "Ẩn",
     "members": "{count} thành viên",
     "pp": "{pp} PP",
-    "ppLong": "{pp} điểm PP",
     "founded": "Lập ngày {date}",
     "slotsUnlimited": "Còn chỗ: không giới hạn",
     "slotsLeft": "còn {free} chỗ trên {slots}",
-    "breadcrumb": "Đường dẫn",
     "tabsLabel": "Mục tổ chức",
     "tabs": {
       "about": "Tổng quan",
@@ -1924,7 +1898,6 @@
     "pinned": "Ghim",
     "pinnedLabel": "Đã ghim",
     "comments": "{count} bình luận",
-    "readMore": "Đọc tiếp",
     "pager": "Trang bài viết",
     "empty": "Chưa có bài viết nào",
     "recentComments": "Bình luận gần đây",
@@ -1948,7 +1921,6 @@
     }
   },
   "blogPost": {
-    "breadcrumb": "Đường dẫn",
     "back": "Bảng tin",
     "pinned": "Ghim",
     "comments": "{count} bình luận",
@@ -2305,8 +2277,7 @@
     "pickTitle": "Chọn hai bài nộp để so sánh",
     "pickBody": "Mở một bài nộp rồi bấm “So sánh với bài khác”, hoặc chọn hai bài trong danh sách bài nộp.",
     "toList": "Đến danh sách bài nộp",
-    "forbiddenBodyOwn": "Bạn không có quyền xem mã nguồn của bài này (cạnh {side}). Bên {otherSide} {otherId} vẫn là của bạn.",
-    "title": "So sánh bài nộp"
+    "forbiddenBodyOwn": "Bạn không có quyền xem mã nguồn của bài này (cạnh {side}). Bên {otherSide} {otherId} vẫn là của bạn."
   },
   "lowPower": {
     "editorHint": "Tab: thụt lề · Shift+Tab: lùi lề · Esc rồi Tab: rời ô soạn mã",
@@ -2358,11 +2329,9 @@
     "limitTitle": "Hôm nay bạn đã tạo tối đa {limit} liên kết ngắn.",
     "limitBody": "Thử lại vào ngày mai, hoặc dùng liên kết đầy đủ. Liên kết đã tạo trước đó vẫn sao chép được.",
     "clipboardBlocked": "Trình duyệt chặn sao chép. Chọn và sao chép thủ công:",
-    "manualLabel": "Liên kết ngắn",
-    "title": "Liên kết ngắn"
+    "manualLabel": "Liên kết ngắn"
   },
   "flatpage": {
-    "breadcrumb": "Đường dẫn",
     "home": "Trang chủ",
     "signInTitle": "Đăng nhập để đọc trang này",
     "signInBody": "Trang này chỉ mở cho thành viên đã đăng nhập.",
@@ -3091,7 +3060,6 @@
     "state": {
       "goneTitle": "Liên kết không còn dùng được",
       "goneBody": "Liên kết này không tồn tại, đã hết hạn hoặc đã bị gỡ.",
-      "newPaste": "Dán mã mới",
       "home": "Về trang chủ"
     },
     "report": {

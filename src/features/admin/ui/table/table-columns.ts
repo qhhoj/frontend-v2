@@ -4,4 +4,3 @@ export type {
   ColumnSort,
   DataTableColumn as AdminColumn,
 } from '@/components/ui/DataTableColumns';
-export { ariaSortOf, nextSort, rangeOf } from '@/components/ui/DataTableColumns';

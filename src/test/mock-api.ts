@@ -100,12 +100,6 @@ export function mockApi(routes: Record<string, MockHandler>): ApiCall[] {
   return calls;
 }
 
-/** A handler that answers `responses` in order and keeps repeating the last one. */
-export const sequence = (...responses: MockResponse[]): MockHandler => {
-  let index = 0;
-  return () => responses[Math.min(index++, responses.length - 1)]!;
-};
-
 export const ok = (data: unknown): MockResponse => ({ body: { data } });
 export const page = (items: unknown[], meta: Record<string, unknown> = {}): MockResponse => ({
   body: { data: items, meta: { page: 1, pageSize: 50, total: items.length, ...meta } },
@@ -150,35 +144,6 @@ export function invalid(...issues: FieldIssue[]): MockResponse {
   for (const { field, message } of issues) (fields[field] ??= []).push(message);
   return fail(400, 'validation_failed', fields, issues);
 }
-/** A refusal shaped like the backend's `conflictIssue`/`badRequestIssue`: one issue carrying a stable code. */
-export const failWithCode = (status: number, field: string, code: string): MockResponse =>
-  fail(status, status === 409 ? 'conflict' : 'validation_failed', undefined, [
-    issue(field, code, `English message of ${code}`),
-  ]);
-/** A 403 `quota_exceeded` exactly as the backend's `quotaExceeded()` sends it: `details` plus one issue on the meter's name. */
-export const quotaExceeded = (details: {
-  meter: 'credits' | 'storage';
-  limit: number;
-  used: number;
-  needed: number;
-}): MockResponse =>
-  fail(
-    403,
-    'quota_exceeded',
-    undefined,
-    [issue(details.meter, 'quota_exceeded', `The organization has no ${details.meter} left`)],
-    { details },
-  );
-export const noContent = (): MockResponse => ({ status: 204 });
-
-/** A 429 `rate_limited` carrying `Retry-After` (whole seconds) and its field-less issue, as the backend's rate limiter sends it. */
-export const rateLimited = (seconds: number): MockResponse => ({
-  ...fail(429, 'rate_limited', undefined, [
-    issue('', 'rate_limited', 'Too many attempts; try again later'),
-  ]),
-  headers: { 'Retry-After': String(seconds) },
-});
-
 /** After `mockApi`: requests whose URL contains none of `allowed` never answer, so a screen stays in its loading state. */
 export function hangRequestsExcept(allowed: string[]) {
   const answer = globalThis.fetch;
@@ -186,13 +151,5 @@ export function hangRequestsExcept(allowed: string[]) {
     allowed.some((fragment) => String(input).includes(fragment))
       ? answer(input, init)
       : new Promise<Response>(() => {}),
-  );
-}
-
-/** After `mockApi`: requests whose URL contains `fragment` never answer; every other request is answered as routed. */
-export function holdRequestsTo(fragment: string) {
-  const answer = globalThis.fetch;
-  vi.stubGlobal('fetch', (input: string, init?: RequestInit) =>
-    String(input).includes(fragment) ? new Promise<Response>(() => {}) : answer(input, init),
   );
 }
