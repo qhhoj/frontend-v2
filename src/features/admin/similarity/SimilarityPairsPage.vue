@@ -4,12 +4,12 @@ import { useRoute, useRouter } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
+import AppButton from '@/components/ui/AppButton.vue';
 import { translate } from '@/i18n';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import { buttonClass } from '../ui/controls';
 import { shortId } from '../ui/short-id';
 import PairFilters from './PairFilters.vue';
 import PairsTable from './PairsTable.vue';
@@ -81,29 +81,37 @@ const showFilter = (next: PairFilter | null) =>
 </script>
 
 <template>
-  <AdminPageHeader :trail="trail" :title="$t('admin.similarity.pairs.title')" :lead="lead">
-    <template #actions>
-      <RouterLink v-if="summaryTo" :to="summaryTo" :class="buttonClass('secondary')">
-        {{ $t('admin.similarity.pairs.backToSummary') }}
-      </RouterLink>
-    </template>
-  </AdminPageHeader>
-  <PairFilters
-    :filter="filter"
-    :problems="problems"
-    :languages="languages"
-    :run-min-percent="runMinPercent"
-    @change="showFilter"
-    @reset="showFilter(null)"
-  />
-  <QueryState :loading="pairs.isPending.value" :error="pairs.error.value" @retry="pairs.refetch()">
-    <template #skeleton><SkeletonBlock class="h-60 w-full" /></template>
-    <p class="m-0 text-sm font-semibold" aria-live="polite">{{ countLine }}</p>
-    <PairsTable
-      :pairs="pairs.data.value?.items ?? []"
-      :total="pairs.data.value?.meta.total ?? 0"
+  <div class="flex flex-col gap-6">
+    <AdminPageHeader :trail="trail" :title="$t('admin.similarity.pairs.title')" :lead="lead">
+      <template #actions>
+        <AppButton v-if="summaryTo" :to="summaryTo">
+          {{ $t('admin.similarity.pairs.backToSummary') }}
+        </AppButton>
+      </template>
+    </AdminPageHeader>
+    <PairFilters
       :filter="filter"
+      :problems="problems"
+      :languages="languages"
+      :run-min-percent="runMinPercent"
+      @change="showFilter"
       @reset="showFilter(null)"
     />
-  </QueryState>
+    <QueryState
+      :loading="pairs.isPending.value"
+      :error="pairs.error.value"
+      @retry="pairs.refetch()"
+    >
+      <template #skeleton><SkeletonBlock class="h-60 w-full" /></template>
+      <div class="flex flex-col gap-3">
+        <p class="m-0 text-sm font-semibold" aria-live="polite">{{ countLine }}</p>
+        <PairsTable
+          :pairs="pairs.data.value?.items ?? []"
+          :total="pairs.data.value?.meta.total ?? 0"
+          :filter="filter"
+          @reset="showFilter(null)"
+        />
+      </div>
+    </QueryState>
+  </div>
 </template>

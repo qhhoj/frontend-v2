@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { useId } from 'vue';
-import SettingsCard from '@/features/account/settings/SettingsCard.vue';
-import { INPUT, buttonClass } from '../ui/controls';
+import AppButton from '@/components/ui/AppButton.vue';
+import FormField from '@/components/ui/FormField.vue';
+import SelectField from '@/components/ui/SelectField.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import type { PairFilter, ProblemOption } from './similarity-pairs';
 
+/**
+ * The pair list's filter row, right under the header: problem, language family and the lowest similarity, with "Đặt lại".
+ * The list has no text to search, so this is a plain row of fields (`FilterBar` is built around its search box).
+ */
 const props = defineProps<{
   filter: PairFilter;
   problems: ProblemOption[];
@@ -13,35 +18,22 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ change: [filter: PairFilter]; reset: [] }>();
 
-const problemInputId = useId();
-const languageInputId = useId();
-const minPercentInputId = useId();
-
-const valueOf = (event: Event) => (event.target as HTMLInputElement | HTMLSelectElement).value;
 /** Every change restarts the list at its first page. */
 const changeTo = (patch: Partial<PairFilter>) =>
   emit('change', { ...props.filter, ...patch, page: 1 });
-
-const onProblemChange = (event: Event) => changeTo({ problemId: valueOf(event) });
-const onLanguageChange = (event: Event) => changeTo({ language: valueOf(event) });
 const onMinPercentChange = (event: Event) => {
-  const value = valueOf(event);
+  const value = (event.target as HTMLInputElement).value;
   changeTo({ minPercent: value === '' ? null : Number(value) });
 };
 </script>
 
 <template>
-  <SettingsCard :title="$t('admin.similarity.pairs.filters.heading')">
-    <form class="grid gap-4 sm:grid-cols-3" @submit.prevent>
-      <div class="flex flex-col gap-1.5">
-        <label :for="problemInputId" class="text-sm font-semibold">
-          {{ $t('admin.similarity.pairs.filters.problem') }}
-        </label>
-        <select
-          :id="problemInputId"
-          :value="filter.problemId"
-          :class="INPUT"
-          @change="onProblemChange"
+  <form class="flex flex-col gap-2" @submit.prevent>
+    <div class="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
+      <FormField :label="$t('admin.similarity.pairs.filters.problem')">
+        <SelectField
+          :model-value="filter.problemId"
+          @update:model-value="changeTo({ problemId: String($event ?? '') })"
         >
           <option value="">
             {{ $t('admin.similarity.pairs.filters.allProblems', { count: problems.length }) }}
@@ -49,57 +41,46 @@ const onMinPercentChange = (event: Event) => {
           <option v-for="problem in problems" :key="problem.id" :value="problem.id">
             {{ problem.code }}
           </option>
-        </select>
-      </div>
-      <div class="flex flex-col gap-1.5">
-        <label :for="languageInputId" class="text-sm font-semibold">
-          {{ $t('admin.similarity.pairs.filters.language') }}
-        </label>
-        <select
-          :id="languageInputId"
-          :value="filter.language"
-          :class="INPUT"
-          @change="onLanguageChange"
+        </SelectField>
+      </FormField>
+      <FormField :label="$t('admin.similarity.pairs.filters.language')">
+        <SelectField
+          :model-value="filter.language"
+          @update:model-value="changeTo({ language: String($event ?? '') })"
         >
           <option value="">{{ $t('admin.similarity.pairs.filters.allLanguages') }}</option>
           <option v-for="language in languages" :key="language" :value="language">
             {{ language }}
           </option>
-        </select>
-      </div>
-      <div class="flex flex-col gap-1.5">
-        <label :for="minPercentInputId" class="text-sm font-semibold">
-          {{ $t('admin.similarity.pairs.filters.minPercent') }}
-        </label>
-        <input
-          :id="minPercentInputId"
-          :value="filter.minPercent ?? ''"
+        </SelectField>
+      </FormField>
+      <FormField
+        :label="$t('admin.similarity.pairs.filters.minPercent')"
+        :hint="
+          $t('admin.similarity.pairs.filters.minPercentHint', {
+            fraction: filter.minPercent === null ? '' : filter.minPercent / 100,
+            minPercent: runMinPercent,
+          })
+        "
+      >
+        <TextInput
+          :model-value="filter.minPercent ?? ''"
           type="number"
           min="0"
           max="100"
           step="1"
           inputmode="numeric"
-          :class="INPUT"
-          :aria-describedby="`${minPercentInputId}-hint`"
           @change="onMinPercentChange"
         />
-        <p :id="`${minPercentInputId}-hint`" class="text-caption leading-4 text-muted-foreground">
-          {{
-            $t('admin.similarity.pairs.filters.minPercentHint', {
-              fraction: filter.minPercent === null ? '' : filter.minPercent / 100,
-              minPercent: runMinPercent,
-            })
-          }}
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 sm:col-span-3">
-        <button type="button" :class="buttonClass()" @click="emit('reset')">
+      </FormField>
+      <div class="flex items-end sm:col-span-2 lg:col-span-1 lg:pt-6">
+        <AppButton tone="ghost" @click="emit('reset')">
           {{ $t('admin.similarity.pairs.filters.reset') }}
-        </button>
-        <p class="text-sm text-muted-foreground">
-          {{ $t('admin.similarity.pairs.filters.hiddenNote') }}
-        </p>
+        </AppButton>
       </div>
-    </form>
-  </SettingsCard>
+    </div>
+    <p class="m-0 text-meta text-muted-foreground">
+      {{ $t('admin.similarity.pairs.filters.hiddenNote') }}
+    </p>
+  </form>
 </template>

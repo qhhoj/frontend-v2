@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import Chip from '@/components/ui/Chip.vue';
+import PageSection from '@/components/ui/PageSection.vue';
 import type { SimilarityFragment } from '@/api/types/similarity';
 
+/** The matching stretches as a wrap of toggle chips: one press scrolls both panes to that stretch. */
 defineProps<{ fragments: SimilarityFragment[]; activeIndex: number | null }>();
 const emit = defineEmits<{ select: [index: number] }>();
 
@@ -20,22 +23,21 @@ const itemText = (fragment: SimilarityFragment, index: number) =>
 </script>
 
 <template>
-  <section class="flex flex-col gap-2">
-    <h2 class="text-base font-semibold">
-      {{ $t('admin.similarity.pair.fragments.heading') }}
-    </h2>
-    <p class="text-sm text-muted-foreground">{{ $t('admin.similarity.pair.fragments.scrolls') }}</p>
-    <ol class="flex flex-col gap-2">
+  <PageSection :title="$t('admin.similarity.pair.fragments.heading')" :count="fragments.length">
+    <p class="m-0 -mt-2 text-sm text-muted-foreground">
+      {{ $t('admin.similarity.pair.fragments.scrolls') }}
+    </p>
+    <ol class="m-0 flex list-none flex-wrap gap-2 p-0">
       <li v-for="(fragment, index) in fragments" :key="index">
-        <button
-          type="button"
-          class="min-h-10 touch:min-h-11 w-full rounded-row border border-border px-3 py-2 text-left font-mono text-sm hover:bg-accent"
-          :aria-pressed="activeIndex === index"
+        <Chip
+          size="md"
+          class="font-mono"
+          :pressed="activeIndex === index"
           @click="emit('select', index)"
         >
           {{ itemText(fragment, index) }}
-        </button>
+        </Chip>
       </li>
     </ol>
-  </section>
+  </PageSection>
 </template>

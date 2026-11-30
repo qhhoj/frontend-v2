@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import Card from '@/components/ui/Card.vue';
 import AdminUserLabel from '../ui/AdminUserLabel.vue';
 import { shortId } from '../ui/short-id';
 import VerdictBadge from '@/components/VerdictBadge.vue';
@@ -40,15 +41,15 @@ const factsText = computed(() => {
 });
 /** Fragments alternate between two background tokens, so neighbours read apart without colour alone. */
 const fragmentClass = (index: number) => (index % 2 === 0 ? 'bg-primary-soft' : 'bg-muted');
-/** A matched line takes its fragment's background and a left rule; an unmatched line has no class. */
+/** A matched line takes its fragment's background (a tint, never a side bar); an unmatched line has no class. */
 const lineClass = (line: number): string => {
   const fragment = props.fragmentOf.get(line);
-  return fragment === undefined ? '' : `${fragmentClass(fragment)} border-l-4 border-primary`;
+  return fragment === undefined ? '' : fragmentClass(fragment);
 };
 </script>
 
 <template>
-  <section class="flex min-w-0 flex-col gap-3 rounded-card border border-border p-3">
+  <Card padding="md" class="flex min-w-0 flex-col gap-3">
     <header class="flex flex-wrap items-center gap-2">
       <AdminUserLabel :username="source.username" :size="28" />
       <VerdictBadge v-if="verdict" :verdict="verdict" size="sm" />
@@ -90,5 +91,5 @@ const lineClass = (line: number): string => {
         </li>
       </ol>
     </div>
-  </section>
+  </Card>
 </template>
