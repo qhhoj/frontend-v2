@@ -3,6 +3,7 @@ import { STAFF_ICONS } from '@/features/admin/ui/staff-action-icons';
 import { computed, ref, useTemplateRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import QueryState from '@/components/QueryState.vue';
+import AppButton from '@/components/ui/AppButton.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { useProblemMetaQuery } from '@/features/problems/problems.queries';
 import { translate } from '@/i18n';
@@ -10,7 +11,6 @@ import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
-import { buttonClass } from '../ui/controls';
 import BatchActionDialogs from '../rejudge/BatchActionDialogs.vue';
 import type { RejudgeOutcome } from '../rejudge/use-bulk-rejudge';
 import AdminSubmissionFilterBar from './AdminSubmissionFilterBar.vue';
@@ -84,16 +84,18 @@ const resultText = computed(() =>
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
+  <div class="flex flex-col gap-6">
     <AdminPageHeader
       :title="$t('admin.shell.screens.submissions')"
       :lead="$t('admin.submissions.lead')"
     >
       <template #actions>
-        <RouterLink :to="{ name: 'admin-rejudge' }" :class="buttonClass('secondary')">
-          <component :is="STAFF_ICONS.rejudge" class="size-4 shrink-0" aria-hidden="true" />
+        <AppButton tone="primary" :to="{ name: 'admin-rejudge' }">
+          <template #icon>
+            <component :is="STAFF_ICONS.rejudge" class="size-4 shrink-0" aria-hidden="true" />
+          </template>
           {{ $t('admin.submissions.toRejudge') }}
-        </RouterLink>
+        </AppButton>
       </template>
     </AdminPageHeader>
     <AdminSubmissionFilterBar
@@ -122,31 +124,20 @@ const resultText = computed(() =>
               })
             }}
           </span>
-          <button
-            v-else-if="canSelectAll"
-            type="button"
-            :class="buttonClass('ghost', 'sm')"
-            @click="allMatching = true"
-          >
+          <AppButton v-else-if="canSelectAll" tone="ghost" size="sm" @click="allMatching = true">
             {{
               $t('admin.submissions.bulk.selectAll', { total: formatNumber(total, locale.locale) })
             }}
-          </button>
-          <button
-            type="button"
-            :class="buttonClass('secondary', 'sm')"
-            @click="dialogs?.open('rescore')"
-          >
+          </AppButton>
+          <AppButton size="sm" @click="dialogs?.open('rescore')">
             {{ $t('common.rescore') }}
-          </button>
-          <button
-            type="button"
-            :class="buttonClass('secondary', 'sm')"
-            @click="dialogs?.open('rejudge')"
-          >
-            <component :is="STAFF_ICONS.rejudge" class="size-4 shrink-0" aria-hidden="true" />
+          </AppButton>
+          <AppButton size="sm" @click="dialogs?.open('rejudge')">
+            <template #icon>
+              <component :is="STAFF_ICONS.rejudge" class="size-4 shrink-0" aria-hidden="true" />
+            </template>
             {{ $t('common.rejudge') }}
-          </button>
+          </AppButton>
         </template>
         <template #empty>
           <p class="px-4 py-8 text-center text-muted-foreground">

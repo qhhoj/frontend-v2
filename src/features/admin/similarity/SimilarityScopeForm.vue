@@ -1,16 +1,22 @@
 <script setup lang="ts">
-import { ref, useId, watch } from 'vue';
-import SettingsCard from '@/features/account/settings/SettingsCard.vue';
+import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import AppButton from '@/components/ui/AppButton.vue';
+import Card from '@/components/ui/Card.vue';
+import FormField from '@/components/ui/FormField.vue';
+import SegmentedControl from '@/components/ui/SegmentedControl.vue';
+import TextInput from '@/components/ui/TextInput.vue';
 import type { SimilarityScope, SimilarityScopeKind } from '@/api/types/similarity';
-import AdminChip from '../ui/AdminChip.vue';
-import { INPUT, buttonClass } from '../ui/controls';
-import { needsPermissionText } from '../ui/permission-text';
 import { scopeKindOf, scopeValueOf } from './similarity-runs';
 
-const props = defineProps<{ scope: SimilarityScope | null; isPending: boolean }>();
-const emit = defineEmits<{ view: [scope: SimilarityScope]; start: [] }>();
+/**
+ * The scope picker: a problem or a contest, its code, "Xem". Starting a run is the page header's one primary (it needs only the
+ * scope), so this card holds just the choice and, once a scope is picked, the hourly limit as a hint.
+ */
+const props = defineProps<{ scope: SimilarityScope | null }>();
+const emit = defineEmits<{ view: [scope: SimilarityScope] }>();
 
-const valueInputId = useId();
+const { t } = useI18n();
 const kind = ref<SimilarityScopeKind>(props.scope ? scopeKindOf(props.scope) : 'problem');
 const typed = ref(props.scope ? scopeValueOf(props.scope) : '');
 /** The URL changed under the form (a link, the back button): the fields follow it. */
@@ -23,6 +29,15 @@ watch(
   },
 );
 
+const kindOptions = computed(() => [
+  { value: 'problem' as const, label: t('admin.similarity.scope.problem') },
+  { value: 'contest' as const, label: t('admin.similarity.scope.contest') },
+]);
+const kindModel = computed<SimilarityScopeKind>({
+  get: () => kind.value,
+  set: (next) => (kind.value = next),
+});
+
 const submitView = () => {
   const value = typed.value.trim();
   if (!value) return;
@@ -31,54 +46,33 @@ const submitView = () => {
 </script>
 
 <template>
-  <SettingsCard
+  <Card
     :title="$t('admin.similarity.scope.heading')"
     :lead="$t('admin.similarity.scope.lead')"
+    padding="md"
   >
-    <template #header-end>
-      <AdminChip>{{ needsPermissionText('judge.moss_contest') }}</AdminChip>
-    </template>
-    <form class="flex flex-col gap-4" @submit.prevent="submitView">
-      <fieldset class="flex flex-wrap gap-4">
-        <legend class="mb-2 text-sm font-semibold">
-          {{ $t('admin.similarity.scope.kindLegend') }}
-        </legend>
-        <label class="inline-flex min-h-(--qh-control) items-center gap-2">
-          <input v-model="kind" type="radio" value="problem" />
-          {{ $t('admin.similarity.scope.problem') }}
-        </label>
-        <label class="inline-flex min-h-(--qh-control) items-center gap-2">
-          <input v-model="kind" type="radio" value="contest" />
-          {{ $t('admin.similarity.scope.contest') }}
-        </label>
-      </fieldset>
-      <div class="flex flex-wrap items-end gap-2">
-        <div class="flex min-w-60 flex-1 flex-col gap-1.5">
-          <label :for="valueInputId" class="text-sm font-semibold">
-            {{
-              kind === 'problem'
-                ? $t('admin.similarity.scope.problemCode')
-                : $t('admin.similarity.scope.contestKey')
-            }}
-          </label>
-          <input :id="valueInputId" v-model="typed" :class="INPUT" autocomplete="off" />
-        </div>
-        <button type="submit" :class="buttonClass()">
-          {{ $t('admin.similarity.scope.view') }}
-        </button>
-      </div>
-    </form>
-    <div v-if="scope" class="flex flex-wrap items-center gap-3">
-      <button
-        type="button"
-        :class="buttonClass('primary')"
-        :aria-disabled="isPending || undefined"
-        @click="emit('start')"
+    <form class="flex flex-wrap items-end gap-3" @submit.prevent="submitView">
+      <SegmentedControl
+        v-model="kindModel"
+        :label="$t('admin.similarity.scope.kindLegend')"
+        :options="kindOptions"
+        size="sm"
+      />
+      <FormField
+        class="min-w-60 flex-1"
+        :label="
+          kind === 'problem'
+            ? $t('admin.similarity.scope.problemCode')
+            : $t('admin.similarity.scope.contestKey')
+        "
+        :hint="scope ? $t('admin.similarity.scope.startHint') : undefined"
       >
-        {{ $t('admin.similarity.scope.start') }}
-      </button>
-      <p class="text-sm text-muted-foreground">{{ $t('admin.similarity.scope.startHint') }}</p>
-    </div>
-    <p v-else class="text-sm text-muted-foreground">{{ $t('admin.similarity.scope.noScope') }}</p>
-  </SettingsCard>
+        <TextInput v-model="typed" autocomplete="off" />
+      </FormField>
+      <AppButton type="submit">{{ $t('admin.similarity.scope.view') }}</AppButton>
+    </form>
+    <p v-if="!scope" class="mt-3 text-sm text-muted-foreground">
+      {{ $t('admin.similarity.scope.noScope') }}
+    </p>
+  </Card>
 </template>
