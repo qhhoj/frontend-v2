@@ -77,7 +77,7 @@ const resultName = (code: ResultCode) =>
           <tr v-for="problem in problems" :key="problem.problemId" class="border-t border-border">
             <th
               scope="row"
-              class="px-4 py-3 text-left font-display text-subtitle leading-7 font-bold"
+              class="px-4 py-3 text-left text-subtitle leading-7 font-semibold tracking-tight"
             >
               {{ problem.label }}
             </th>

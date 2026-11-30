@@ -129,7 +129,7 @@ const phoneFacts = (problem: ContestProblem) =>
           >
             <th
               scope="row"
-              class="px-5 py-3 text-left font-display text-section leading-7 font-bold"
+              class="px-5 py-3 text-left text-section leading-7 font-semibold tracking-tight"
             >
               {{ problem.label }}
             </th>
@@ -176,13 +176,13 @@ const phoneFacts = (problem: ContestProblem) =>
           :key="problem.problemId"
           class="flex min-h-16 items-center gap-3 border-t border-border px-3.5 py-3 first:border-t-0"
         >
-          <span class="w-7 font-display text-[22px] font-bold" aria-hidden="true">
+          <span class="w-7 text-[22px] font-bold" aria-hidden="true">
             {{ problem.label }}
           </span>
           <div class="min-w-0 flex-1">
             <RouterLink
               :to="problemLink(problem)"
-              class="flex min-h-11 min-w-0 items-center font-semibold"
+              class="flex min-h-10 min-w-0 items-center font-semibold touch:min-h-11"
               ><span class="sr-only">{{ problem.label }}. </span
               ><span class="line-clamp-2">{{ problem.name }}</span></RouterLink
             >

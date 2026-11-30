@@ -71,10 +71,7 @@ function accept() {
       <InlineBit :kind="EXTRAS_BITS.rulesHeading" />
       <span>{{ $t('joinRules.dialogLead', { name: contestName, revision }) }}</span>
     </p>
-    <p
-      v-if="isVirtual"
-      class="rounded-row bg-primary-soft px-3 py-2 text-sm text-primary-soft-foreground"
-    >
+    <p v-if="isVirtual" class="rounded-row bg-muted px-3 py-2 text-sm text-foreground">
       <strong>{{ $t('joinRules.virtualAgain') }}</strong>
       <template v-if="previousAcceptance">
         {{

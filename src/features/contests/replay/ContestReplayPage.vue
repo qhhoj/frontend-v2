@@ -119,13 +119,13 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
               class="flex flex-col gap-3 p-4 sm:p-5"
             >
               <div class="flex flex-wrap items-center gap-3">
-                <SkeletonBlock pill class="h-11 w-28" />
+                <SkeletonBlock pill class="h-(--qh-control) w-28" />
                 <p class="font-mono"><SkeletonBlock text class="w-40" /></p>
                 <span class="hidden flex-1 sm:block" />
                 <SkeletonBlock pill class="h-[52px] w-[184px]" />
               </div>
               <div class="relative">
-                <span class="mt-2 inline-block h-11 w-full"
+                <span class="mt-2 inline-block h-(--qh-control) w-full"
                   ><SkeletonBlock class="size-full"
                 /></span>
               </div>
@@ -154,7 +154,7 @@ const goToMyRow = () => myRowId.value && table.value?.focusRow(myRowId.value);
                 data-replay-part="feed"
                 class="flex flex-col gap-3 p-5"
               >
-                <div class="font-display text-subtitle leading-7">
+                <div class="text-subtitle leading-7">
                   <SkeletonBlock text class="w-28" />
                 </div>
                 <SkeletonBlock text class="w-full" />

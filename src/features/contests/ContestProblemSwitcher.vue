@@ -35,7 +35,7 @@ const LINK =
   >
     <RouterLink
       :to="{ name: 'contest', params: { key: contestKey } }"
-      class="hidden min-h-11 items-center px-3 font-display text-sm font-semibold hover:text-primary-text lg:flex"
+      class="hidden min-h-11 items-center px-3 text-sm font-semibold hover:text-primary-text lg:flex"
       >{{ contestName }}</RouterLink
     >
     <ul class="m-0 flex list-none gap-1 overflow-x-auto p-0 lg:flex-col lg:overflow-visible">
@@ -45,7 +45,7 @@ const LINK =
           :aria-current="entry.isCurrent ? 'page' : undefined"
           :class="LINK"
         >
-          <span class="font-display text-subtitle leading-7 font-bold">{{ entry.label }}</span>
+          <span class="text-subtitle leading-7 font-semibold">{{ entry.label }}</span>
           <span class="flex min-w-0 flex-col">
             <span class="max-w-40 truncate font-semibold lg:max-w-none lg:whitespace-normal">{{
               entry.name

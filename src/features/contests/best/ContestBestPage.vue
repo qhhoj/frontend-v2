@@ -68,7 +68,7 @@ const isMissing = computed(
 const isPhone = useMediaQuery(PHONE_QUERY);
 const isRefused = computed(() => statusOf(error.value) === 403);
 const CHIP =
-  'inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill border border-border-strong px-4 font-display font-bold text-muted-foreground hover:bg-accent aria-[current=page]:border-primary aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-soft-foreground';
+  'inline-flex min-h-(--qh-control) min-w-(--qh-control) items-center justify-center rounded-control border border-border-strong px-4 font-semibold text-muted-foreground hover:bg-accent aria-[current=page]:border-primary aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-soft-foreground';
 </script>
 
 <template>
