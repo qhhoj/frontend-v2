@@ -76,9 +76,8 @@ type DraftState = ReturnType<typeof useDraftState>;
 type Refetch = () => Promise<{ data: Profile | undefined }>;
 
 /**
- * A 409 has two causes: an admin tried to leave an organization, or the memberships changed elsewhere. Either way the
- * server's list becomes the baseline, and the draft is rebased onto it (see `rebaseOrganizationIds`), so a retry never
- * removes an organization the viewer did not see removed.
+ * After a 409, the server's list becomes the baseline and the draft is rebased on it. A retry then
+ * never leaves an organization that the viewer did not remove.
  */
 async function reloadOrganizations(form: DraftState, refetch: Refetch) {
   const { data } = await refetch();

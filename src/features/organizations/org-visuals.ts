@@ -1,4 +1,7 @@
-/** Tile colours: the eight tag tokens, so every theme styles them. Literal class names keep Tailwind's scanner happy. */
+/**
+ * Tile colours: the eight tag tokens, so every theme styles them. Literal class names keep
+ * Tailwind's scanner happy.
+ */
 const TILE_CLASSES = [
   'bg-tag-1-bg text-tag-1',
   'bg-tag-2-bg text-tag-2',
@@ -17,7 +20,10 @@ export function tileClass(slug: string): string {
   return TILE_CLASSES[hash % TILE_CLASSES.length]!;
 }
 
-/** Up to two capitals from the name's words ("Đội tuyển Quốc Học Huế" -> "ĐT"); the short name when the name has none. */
+/**
+ * Up to two capitals from the name's words ("Đội tuyển Quốc Học Huế" -> "ĐT"); the short name when
+ * the name has none.
+ */
 export function initialsOf(name: string, shortName: string): string {
   const letters = name
     .split(/\s+/)

@@ -7,7 +7,10 @@ import type { ContestListItem } from '@/api/types/contests';
 import AdminChip from '../../ui/AdminChip.vue';
 import type { ChipTone } from '../../ui/AdminChip.vue';
 
-/** What hides, limits or rates a contest, and submissions waiting for a judge, as chips; hidden and waiting need attention (caution). */
+/**
+ * What hides, limits or rates a contest, and submissions waiting for a judge, as chips; hidden and
+ * waiting need attention (caution).
+ */
 const props = defineProps<{ contest: ContestListItem }>();
 interface Flag {
   key: string;

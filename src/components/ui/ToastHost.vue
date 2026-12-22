@@ -7,11 +7,9 @@ import { dismissToast, pauseToast, resumeToast, toasts } from './toasts';
 import type { Toast } from './toasts';
 
 /**
- * The toast stack, drawn in shadcn's Sonner look (popover surface, hairline, the card radius, a soft shadow). Not vue-sonner itself:
- * its store has no equivalent of the kit's rules here (at most three toasts, a failure is never the one pushed out and stays until
- * closed, a timer paused while hovered or focused, an undo that closes the toast, the offset above a save bar), and its toasts
- * are not an `ol` region the specs and the `useToast` API address. One polite region (a failure is an alert), bottom right, bottom centre on phones.
- * Texts come from the global `translate`: the host outlives the component that mounted it.
+ * The toast stack. It does not use vue-sonner, which lacks the rules here, such as never pushing
+ * out a failure.
+ * Texts use the global `translate`, because the host outlives its caller.
  */
 const ICONS = { success: CircleCheck, danger: CircleAlert, info: Info } as const;
 const ICON_TONES = {
@@ -34,7 +32,8 @@ function undo(toast: Toast) {
     :aria-label="translate('common.toast.region')"
     class="pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-toast flex justify-center sm:inset-x-auto sm:right-6 sm:bottom-6"
   >
-    <!-- transitions.dev 22: a toast is `.t-toast.is-open`; it enters from the closed look on the open clock and leaves back to it on the close clock. -->
+    <!-- transitions.dev 22: a toast is `.t-toast.is-open`; it enters from the closed look on the
+         open clock and leaves back to it on the close clock. -->
     <TransitionGroup
       tag="ol"
       class="m-0 flex w-full max-w-sm list-none flex-col gap-2 p-0"

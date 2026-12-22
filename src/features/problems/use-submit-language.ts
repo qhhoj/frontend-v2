@@ -8,9 +8,9 @@ import { readStorage, writeStorage } from '@/lib/storage';
 export const LANGUAGE_STORAGE_KEY = 'qhhoj.submit.language';
 
 /**
- * Which allowed language is selected: the viewer's pick, else the language they picked last (remembered in this
- * browser), else the account's language (whenever the profile loads), else the first text language. A file-only language is never a default, only a pick. A pick or a remembered language the
- * problem does not allow counts as none. `onSwitch` runs when a pick changes the language.
+ * The order is the pick, the last picked language, the account's language, then the first text
+ * language.
+ * A file-only language is never a default.
  */
 export function useSubmitLanguage(problem: Ref<ProblemDetail>, onSwitch: () => void) {
   const { data: profile } = useProfileQuery();

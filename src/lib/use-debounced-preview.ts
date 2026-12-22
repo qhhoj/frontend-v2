@@ -56,7 +56,10 @@ export interface DebouncedPreviewOptions {
   alsoWatch?: WatchSource[];
 }
 
-/** The preview follows the text 0.5 s after the last key; the newest request wins. A 429 keeps the last preview, and text typed during its wait is sent once the wait ends. */
+/**
+ * The preview follows the text 0.5 s after the last key; the newest request wins. A 429 keeps the
+ * last preview, and text typed during its wait is sent once the wait ends.
+ */
 export function useDebouncedPreview(
   markdown: () => string,
   render: (text: string) => Promise<string>,

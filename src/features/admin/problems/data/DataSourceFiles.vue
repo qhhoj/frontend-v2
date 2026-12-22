@@ -10,7 +10,10 @@ const props = defineProps<{ code: string; data: ProblemData }>();
 const SOURCES: { kind: Exclude<DataFileKind, 'archive'>; labelKey: string }[] = [
   { kind: 'generator', labelKey: 'admin.problems.uploads.sources.generator' },
 ];
-/** The judge refuses test generators, so a slot is offered only for a file already stored: it can be deleted, not replaced. */
+/**
+ * The judge refuses test generators, so a slot is offered only for a file already stored: it can be
+ * deleted, not replaced.
+ */
 const stored = computed(() => SOURCES.filter((source) => props.data[source.kind]));
 </script>
 

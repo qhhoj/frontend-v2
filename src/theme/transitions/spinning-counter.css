@@ -1,5 +1,6 @@
-/* transitions.dev 26 spinning counter (.claude/skills/transitions-dev/26-spinning-counter.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* The CSS half of the recipe; the drums are built and driven per frame by components/ui/spinning-counter.ts (read through AnimatedNumber `variant="spin"`). The drum timings are the recipe's own (a damped spring), not motion tokens. */
+/* The transitions.dev spinning counter recipe, with the motion tokens of theme/motion.css. */
+/* components/ui/spinning-counter.ts builds and drives the drums. Their timings are a damped spring,
+   not motion tokens. */
 :root {
   --reel-step-dur: 130ms;
   --reel-stagger: 90ms;

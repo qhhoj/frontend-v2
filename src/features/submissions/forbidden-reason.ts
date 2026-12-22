@@ -6,7 +6,10 @@ const REASON_CODES: ReadonlySet<string> = new Set(['solve_first', 'contest_runni
 export const isForbidden = (error: unknown): error is ApiError =>
   error instanceof ApiError && error.status === 403;
 
-/** The message key of a reason, or null for any other error. The 403 carries no problem code, so there is nothing to link to. */
+/**
+ * The message key of a reason, or null for any other error. The 403 carries no problem code, so
+ * there is nothing to link to.
+ */
 export const forbiddenReasonKey = (error: unknown): string | null =>
   isForbidden(error) && REASON_CODES.has(error.code) ? `submission.forbidden.${error.code}` : null;
 

@@ -13,9 +13,8 @@ function packageStatusOf({ link, latestPackage }: PolygonLinkState): PackageStat
 export const canSyncNow = ({ latestPackage }: PolygonLinkState) => latestPackage?.state === 'READY';
 
 /**
- * The panel's status banner (option C), first match: a sync running (none can start meanwhile), options saved since
- * the last sync (sync to apply them), a failed last sync (`attention` when it imported but a file step failed), then the
- * package status.
+ * The first match wins: a running sync, options saved since the last sync, a failed last sync, then
+ * the package status. `attention` means only a file step failed.
  */
 export type BannerKind = 'running' | 'saved' | 'failed' | 'attention' | PackageStatus;
 

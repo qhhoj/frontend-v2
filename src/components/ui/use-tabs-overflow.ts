@@ -14,8 +14,8 @@ function tabsEnd(tabs: HTMLElement[]): number {
 }
 
 /**
- * The part of the strip that shows whole tabs: all of it when every tab fits, else all but the room of the "⋯" button,
- * which sits over the strip's right end. A pure function of the measured widths, so a width always gives one split.
+ * The width that shows whole tabs, less the menu button's room when not all fit. It is pure, so one
+ * width always gives one split.
  */
 function tabWindow(strip: HTMLElement, tabs: HTMLElement[], trigger: HTMLElement | null) {
   const fits = tabsEnd(tabs) <= strip.clientWidth + SLACK_PX;
@@ -40,11 +40,9 @@ function scrollIntoStrip(strip: HTMLElement, tabs: HTMLElement[], tab: HTMLEleme
 }
 
 /**
- * The tab strip's overflow: which tabs (`data-tab-key`) do not fit whole (the strip hides them and lists them behind
- * the "⋯" `trigger`), and the current tab kept in view. The trigger sits over the strip and the list keeps room for it,
- * so neither its showing nor the hiding changes a measured size: a resize never loops. The strip or its tabs changing
- * size (a drawer finishing its layout, a font loading, a count appearing) re-fits the current tab. Without the menu
- * (`enabled` false) the strip still scrolls the current tab into view but hides and lists nothing.
+ * Finds the tabs that do not fit and keeps the current one in view.
+ * The list reserves room for the menu button, so showing or hiding changes no measured size and
+ * cannot loop.
  */
 export function useTabsOverflow(
   scroller: Ref<HTMLElement | null>,

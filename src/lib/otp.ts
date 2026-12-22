@@ -9,13 +9,15 @@ export interface OtpEdit {
 
 export const digitsOf = (text: string) => text.replace(/\D/g, '');
 
-/** Scratch codes are 16 upper-case base32 characters; people type them with spaces or dashes, which the backend keeps. */
+/**
+ * Scratch codes are 16 upper-case base32 characters; people type them with spaces or dashes, which
+ * the backend keeps.
+ */
 export const normalizeBackupCode = (text: string) => text.replace(/[\s-]/g, '').toUpperCase();
 
 /**
- * Typing or pasting `text` into box `index` of a code that currently reads `code`. A code is always a run of digits
- * without gaps. A full-length paste replaces everything wherever it lands; a shorter one overwrites from the box it
- * lands in (or from the first empty box when that is earlier). Nothing but digits is ever accepted.
+ * A full-length paste replaces the whole code. A shorter one writes from its box, or from the first
+ * empty box if that is earlier. The code never has gaps.
  */
 export function enterDigits(code: string, index: number, text: string): OtpEdit | null {
   const digits = digitsOf(text);
@@ -30,7 +32,10 @@ export function enterDigits(code: string, index: number, text: string): OtpEdit 
   return { code: next, focus: Math.min(start + digits.length, OTP_LENGTH - 1) };
 }
 
-/** Clears the digit in box `index`, or the previous one when that box is empty; later digits shift left so there is no gap. */
+/**
+ * Clears the digit in box `index`, or the previous one when that box is empty; later digits shift
+ * left so there is no gap.
+ */
 export function eraseDigit(code: string, index: number): OtpEdit {
   const target = index < code.length ? index : index - 1;
   if (target < 0) return { code, focus: 0 };

@@ -4,7 +4,10 @@ import { shortId } from '../ui/short-id';
 /** The translator the sentence needs: a text when the key exists, else nothing. */
 export type TextOf = (key: string) => string | null;
 
-/** The words of one change as a sentence ("bitcoder đã sửa bài tập trash_02"); the page puts them in `admin.audit.sentence`. */
+/**
+ * The words of one change as a sentence ("bitcoder đã sửa bài tập trash_02"); the page puts them in
+ * `admin.audit.sentence`.
+ */
 export interface AuditSentence {
   /** The username, a short id when the account is gone, or null for a system write. */
   actor: string | null;

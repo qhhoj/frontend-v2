@@ -1,6 +1,6 @@
 /**
- * An edited id list for a write that replaces the whole stored list: what the form added and removed, applied to `stored`,
- * the list read just before the save, so a change made elsewhere since the form loaded stays.
+ * Applies the form's added and removed ids to the list read just before a save, so a change made
+ * elsewhere stays.
  */
 export function applyListEdit(loaded: string[], edited: string[], stored: string[]): string[] {
   const kept = edited.filter((id) => !loaded.includes(id) || stored.includes(id));

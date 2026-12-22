@@ -17,8 +17,8 @@ const partsOf = (iso: string, zone: string) => {
 };
 
 /**
- * A contest's start and end for one list line ("08/10 15:00 → 18:24"), in the site's time zone. The year shows only when
- * the start is not in the current year (`now`).
+ * A contest's start and end for one list line ("08/10 15:00 → 18:24"), in the site's time zone. The
+ * year shows only when the start is not in the current year (`now`).
  */
 export function contestWindowOf(
   startTime: string,

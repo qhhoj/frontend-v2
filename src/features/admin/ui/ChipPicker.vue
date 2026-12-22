@@ -27,7 +27,10 @@ const props = defineProps<{
 }>();
 const id = useId();
 
-/** Only a real `not_found` says the account or organization does not exist; a network drop or a 429 says its own thing. */
+/**
+ * Only a real `not_found` says the account or organization does not exist; a network drop or a 429
+ * says its own thing.
+ */
 function lookupFailureText(error: unknown, typed: string): string {
   if (isNotFound(error)) return props.noSuchText(typed);
   return failureTextOf(error);
@@ -86,8 +89,8 @@ async function lookUp(text: string): Promise<boolean> {
 }
 
 /**
- * Looks the typed text up and picks it; true when nothing is left typed (picked, or nothing was typed). A lookup already
- * running (started by the blur) is awaited, so a save right after leaving the box still gets its answer.
+ * Looks up the typed text and picks it, and returns true when nothing is left typed. It awaits a
+ * lookup that the blur started, so a save right after gets its answer.
  */
 async function add(): Promise<boolean> {
   if (inflight && !(await inflight)) return false;
@@ -106,7 +109,10 @@ registerChipBox(async () => {
   return isAdded;
 });
 
-/** Leaving the box commits what was typed; a click on a suggestion keeps focus (mousedown is prevented), so it never races this. */
+/**
+ * Leaving the box commits what was typed; a click on a suggestion keeps focus (mousedown is
+ * prevented), so it never races this.
+ */
 function onBlur() {
   suggestions.close();
   void add();

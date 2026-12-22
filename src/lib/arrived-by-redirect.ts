@@ -13,8 +13,8 @@ const samePath = (url: string, path: string) =>
   decodedPath(new URL(url).pathname) === decodedPath(path);
 
 /**
- * The document arrived through a same-origin redirect (a `/s/<code>` short link answers 302; cross-origin redirects count 0)
- * and the router is still on that first path, so an in-app move to a 404 never counts.
+ * True for a page that arrived through a same-origin redirect, such as a `/s/<code>` short link. An
+ * in-app move to a 404 never counts.
  */
 export function arrivedByRedirect(
   entry: NavigationEntryLike | undefined,
@@ -35,7 +35,10 @@ export function firstNavigationEntry(): NavigationEntryLike | undefined {
 }
 
 const isOnFirstPageState = ref(true);
-/** False for good once the router completed a second navigation: leaving and returning to the first path is no longer a short-link visit. */
+/**
+ * Turns false for good at the second completed navigation, so that a return to the first path does
+ * not count as a short-link visit.
+ */
 export const isOnFirstPage = readonly(isOnFirstPageState);
 
 /** Watches `router` for the first completed navigation and every one after it. */

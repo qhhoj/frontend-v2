@@ -36,7 +36,10 @@ export function useSettleReports() {
   });
 }
 
-/** Hide or show the reported comment from its card; `resolve` also settles its reports (one action for the common case). */
+/**
+ * Hide or show the reported comment from its card; `resolve` also settles its reports (one action
+ * for the common case).
+ */
 export function useReportedCommentHide() {
   const queryClient = useQueryClient();
   return useAdminMutation({

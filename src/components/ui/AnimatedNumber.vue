@@ -6,18 +6,17 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { paint, roll } from './spinning-counter';
 
 /**
- * A number whose changes are seen. `value` is the number; `formatter` turns it into the text (default: `formatNumber` in the
- * viewer's locale; pass your own for scores, units or durations: `(n) => formatFixed(n, 2)`). `variant` is how loud the change is:
- * `subtle` (transitions.dev 36, the default) cross-fades only the changed digits, rising or falling with the value, for what
- * changes often (a countdown, a live count); `pop` (02) swaps them on a drum with a bounce, for a value whose change should be
- * noticed (a score, a rank); `spin` (26) rolls every digit through 0-9 and lands with a spring, for an event (a rating change).
- * The first value never animates; a later one does. Assistive tech gets the full text once (an `sr-only` copy; the digits are
- * `aria-hidden`); the digits use tabular numerals. Under reduced motion and in low-power mode it is the plain text.
+ * A number whose changes animate, except the first value. Assistive tech reads the full text once.
  */
 const props = withDefaults(
   defineProps<{
     value: number;
+    /** Turns the number into text; the default formats it in the viewer's locale. */
     formatter?: (value: number) => string;
+    /**
+     * How loud a change is: `subtle` for frequent changes, `pop` for a score or rank, `spin` for an
+     * event such as a rating change.
+     */
     variant?: 'subtle' | 'pop' | 'spin';
   }>(),
   { formatter: undefined, variant: 'subtle' },
@@ -28,7 +27,10 @@ const format = (value: number) =>
   props.formatter ? props.formatter(value) : formatNumber(value, locale.locale);
 const text = computed(() => format(props.value));
 
-/** What the last change came from: the old text and value, and a counter that re-creates the digits so the keyframes replay. */
+/**
+ * The previous text and value, and a counter that re-creates the digits so that the animation
+ * replays.
+ */
 const last = ref<{ text: string; value: number } | null>(null);
 const run = ref(0);
 /** The digits settle back to plain text once the keyframes are over, so the page holds no hidden old digits. */
@@ -55,7 +57,10 @@ watch(
     }
   },
 );
-/** The drums are built when the element appears (first paint, or motion allowed again) and when the text changes without a value change (a locale switch). */
+/**
+ * The drums are built when the element appears (first paint, or motion allowed again) and when the
+ * text changes without a value change (a locale switch).
+ */
 watch(
   [reel, text],
   ([el, now], [, before]) => {
@@ -78,7 +83,6 @@ interface Cell {
   stagger?: 1 | 2;
 }
 const DIGIT = /\d/;
-/** The cells of the changed text: unchanged characters stay plain, changed digits get a slot holding the old one. */
 const cells = computed<Cell[]>(() => {
   const now = text.value;
   const was = last.value?.text ?? '';

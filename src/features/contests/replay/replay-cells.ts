@@ -3,7 +3,10 @@ import type { ReplayProblem } from '@/api/types/replay';
 import { rankingCell } from '@/lib/ranking-cells';
 import type { RankingContext } from '@/lib/ranking-cells';
 
-/** A replay problem read by the ranking's cell rules, which also want the board's first solve and count (unknown here). */
+/**
+ * A replay problem read by the ranking's cell rules, which also want the board's first solve and
+ * count (unknown here).
+ */
 export const asRankingProblem = (problem: ReplayProblem): RankingProblem => ({
   ...problem,
   firstSolve: null,

@@ -9,8 +9,8 @@ import type { LengthProblem } from './profile-draft';
 const invalidKey = (field: string) => `settings.profile.invalid.${field}`;
 
 /**
- * `/profile` answers `issues` (code + field) and English `fields` messages: the field decides the sentence, so a field
- * this form shows gets its own Vietnamese text and any other field keeps the backend's message.
+ * A field that this form shows gets its own translated message. Any other field keeps the backend's
+ * message.
  */
 export const serverFieldErrors = (error: unknown): Record<string, string> =>
   Object.fromEntries(
@@ -52,10 +52,7 @@ export const PROFILE_FIELD_ORDER = [
   'timezone',
 ];
 
-/**
- * The sentence above the form for a failed save that no field of this form explains; null when one does.
- * An issue on a field the form does not render (`officialMode` on `locked_in_official_contest`) falls back to the code's text.
- */
+/** The message above the form for a failed save, or null when a field of this form explains it. */
 export function saveErrorText(error: unknown): string | null {
   if (!error) return null;
   if (PROFILE_FIELD_ORDER.some((field) => field in fieldErrorTexts(error))) return null;

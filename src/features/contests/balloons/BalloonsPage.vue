@@ -87,7 +87,10 @@ const pendingAnnouncement = computed(() =>
 );
 
 const root = ref<HTMLElement | null>(null);
-/** Delivering drops the row from the pending list, taking the focused button with it: focus the row that took its place. */
+/**
+ * Delivering drops the row from the pending list, taking the focused button with it: focus the row
+ * that took its place.
+ */
 async function toggleKeepingFocus(item: Balloon) {
   const index =
     queue.value?.items.findIndex((row) => balloonRowId(row) === balloonRowId(item)) ?? 0;

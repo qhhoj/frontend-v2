@@ -5,8 +5,8 @@ import { useCreationScope } from './creation-scope';
 import type { CreationKind } from './creation-scope';
 
 /**
- * Mock-up 2C: "Tạo bài tập" / "Tạo kỳ thi" on the public lists, only for a viewer the backend lets create (site-wide or in
- * an organization they administer); nobody else sees a button. The create form asks who owns the new item.
+ * Shows only to a viewer whom the backend lets create, site-wide or in an organization they
+ * administer.
  */
 const props = defineProps<{ kind: CreationKind }>();
 const { canCreate } = useCreationScope(props.kind);

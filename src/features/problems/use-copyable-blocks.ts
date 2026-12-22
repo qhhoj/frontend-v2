@@ -43,7 +43,10 @@ function copyIcon(): SVGElement {
   return icon;
 }
 
-/** Wraps every titled `pre` (title row + block) in `.sample`, and each two neighbouring samples (input, output) in `.sample-pair`, so CSS can lay them side by side. */
+/**
+ * Wraps every titled `pre` (title row + block) in `.sample`, and each two neighbouring samples
+ * (input, output) in `.sample-pair`, so CSS can lay them side by side.
+ */
 function pairSamples(root: HTMLElement) {
   const samples: HTMLElement[] = [];
   for (const block of root.querySelectorAll<HTMLElement>('pre')) {
@@ -68,12 +71,9 @@ function pairSamples(root: HTMLElement) {
 }
 
 /**
- * Adds a copy button to every `pre` in backend-sanitized HTML (samples have no structured form yet).
- * Right after a title row the button joins that row (right-aligned, no extra line above the box); otherwise a bar
- * sits above the block. Either way it is a sibling above the block, never inside it: the button covers no sample
- * text and its focus ring is not cut by the block's scroll box. `v-html` replaces the whole subtree when `html`
- * changes, so the bars are made again after each render; a `pre` that already has its bar is skipped. Without
- * the Clipboard API no bar is added and the sample stays selectable text.
+ * Adds a copy button to every `pre` in sanitized HTML, never inside the block, so it covers no
+ * sample text.
+ * Without the Clipboard API no button is added.
  */
 export function useCopyableBlocks(root: Ref<HTMLElement | null>, html: Ref<string>) {
   const bars = new Set<CopyBar>();

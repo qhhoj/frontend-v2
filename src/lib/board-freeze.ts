@@ -8,8 +8,8 @@ export const freezesInFormat = (formatName: ContestFormatName): boolean =>
   FREEZE_FORMATS.includes(formatName);
 
 /**
- * Mirrors backend `frozenTime`/`isFrozen`: a board is frozen only in a freezing format with a freeze window set. The freeze
- * outlives the end until an editor sets the window to 0, so rating and the replay stay refused until then.
+ * Mirrors the backend. The freeze outlives the end of the contest until an editor sets the window
+ * to 0, so rating and replay stay refused until then.
  */
 export const isBoardFrozen = (contest: {
   formatName: ContestFormatName;

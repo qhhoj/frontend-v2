@@ -35,8 +35,8 @@ export const useSubmissionQuery = (id: Ref<string>) => {
 };
 
 /**
- * The source of one submission per viewer. The submission page asks only once the detail's `sourceAccess` is granted
- * (`enabled`); the diff page deliberately fires detail and source together, so a forbidden side costs two doomed requests.
+ * The source per viewer. The diff page asks for detail and source together, so a forbidden side
+ * costs two failed requests.
  */
 export const useSubmissionSourceQuery = (
   id: Ref<string>,
@@ -50,10 +50,7 @@ export const useSubmissionSourceQuery = (
   });
 };
 
-/**
- * One page of a scope's submission list (see `list/submission-scope.ts`). `enabled` holds it until the viewer may ask
- * (an anonymous viewer's tab, an organization outsider, a contest visitor on the own-only list).
- */
+/** One page of a scope's list. `enabled` holds the request until the viewer may ask. */
 export const useScopedSubmissionListQuery = (
   scope: MaybeRefOrGetter<SubmissionScope>,
   filters: Ref<SubmissionFilters>,
@@ -84,7 +81,10 @@ export const useBestSubmissionsQuery = (code: Ref<string>, page: Ref<number>) =>
   });
 };
 
-/** One page of a contest problem's best submissions per viewer (the ranking's freeze and visibility depend on who asks). */
+/**
+ * One page of a contest problem's best submissions per viewer (the ranking's freeze and visibility
+ * depend on who asks).
+ */
 export const useContestBestSubmissionsQuery = (
   key: Ref<string>,
   code: Ref<string>,

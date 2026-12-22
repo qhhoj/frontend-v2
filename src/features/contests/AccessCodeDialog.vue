@@ -35,7 +35,8 @@ function submit() {
     :can-confirm="code.trim() !== ''"
     @confirm="submit"
   >
-    <!-- The Modal focuses the first [autofocus] field when it opens; without one it picks the first field or footer button. -->
+    <!-- The Modal focuses the first [autofocus] field when it opens; without one it picks the first
+         field or footer button. -->
     <label
       :for="INPUT_ID"
       class="text-caption font-semibold tracking-wider text-muted-foreground uppercase"

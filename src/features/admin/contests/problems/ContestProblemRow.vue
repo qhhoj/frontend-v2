@@ -9,11 +9,6 @@ import { INPUT, iconButtonClass } from '../../ui/controls';
 import { numberBoxValue } from '../../ui/form/number-box';
 import type { ProblemRow } from './contest-problems';
 
-/**
- * One problem of the contest order: its label, points, flags, and its points and order, with
- * select, move and remove. Partial scoring, pretest, output cut and submission cap are the row's options, in a drawer
- * ("Tùy chọn") with a chip under the name for each one set. Below `md` the row turns into a card.
- */
 const row = defineModel<ProblemRow>({ required: true });
 const props = defineProps<{
   label: string;

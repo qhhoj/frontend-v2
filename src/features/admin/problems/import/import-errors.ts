@@ -7,9 +7,8 @@ type Param = string | number | string[];
 export type ImportErrorParams = Record<string, Param> | null;
 
 /**
- * What a failure asks of the setter, which picks its one action: `options` (the languages or the test count: edit the
- * import's options), `target` (the problem code: edit the target), `transient` (try again later), `attention` (imported,
- * a sync repairs the files), `other` (fix the package on Polygon, or ask an administrator).
+ * Each kind picks the one action offered: edit the options, edit the target code, retry later, sync
+ * to repair files, or fix the package.
  */
 export type ImportErrorKind = 'options' | 'target' | 'transient' | 'attention' | 'other';
 
@@ -47,7 +46,10 @@ const paramTexts = (params: ImportErrorParams) =>
 const isKnown = (code: string) =>
   i18n.global.te(`admin.polygonErrors.${code}.title`, DEFAULT_LOCALE);
 
-/** The failure of an import or sync as the setter reads it: its translated cause and fix, and what kind of action helps. */
+/**
+ * The failure of an import or sync as the setter reads it: its translated cause and fix, and what
+ * kind of action helps.
+ */
 export function importErrorOf(
   code: ImportErrorCode | null,
   params: ImportErrorParams,

@@ -29,8 +29,8 @@ export function pageFromQuery(value: unknown): number {
 }
 
 /**
- * Where to send a reader whose page holds no rows although earlier pages exist (an old or edited `?page=`): the last page
- * when the total is known, else the first. Null when the page is the first or has rows.
+ * The page to open when an old or edited `?page=` has no rows: the last page if the total is known,
+ * else the first. Null when no move is needed.
  */
 export function fallbackPageOf(meta: NumberedPageMeta, rowCount: number): number | null {
   if (rowCount > 0 || meta.page <= 1) return null;

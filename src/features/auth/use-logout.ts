@@ -6,9 +6,8 @@ import { useSessionStore } from '@/stores/session.store';
 import { clearSocialReturn } from './social-return';
 
 /**
- * Ends the session (the shell drops the account's cached queries), then runs `afterSignOut`: by default it leaves pages
- * that need an account. This browser's own traces (recent admin screens) go at once. A sign-out the server did not
- * confirm keeps the viewer signed in and says so in a toast with "Thử lại". Call in `setup`.
+ * Signs out, then runs `afterSignOut`, which by default leaves pages that need an account. A failed
+ * request keeps the viewer signed in. Call in `setup`.
  */
 export function useLogout(afterSignOut?: () => Promise<unknown>) {
   const session = useSessionStore();

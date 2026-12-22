@@ -11,7 +11,7 @@ export const TAG_COLOR_CLASSES: Record<TagColor, string> = {
   'tag-7': 'border-transparent bg-tag-7-bg text-tag-7',
   'tag-8': 'border-transparent bg-tag-8-bg text-tag-8',
 };
-/** A slug without a catalogue entry (legacy, or a deleted tag): the plain chip. */
+/** A slug without a catalogue entry, for example a deleted tag. */
 export const NEUTRAL_TAG_CLASS = 'border-border text-muted-foreground';
 export const TAG_COLORS = Object.keys(TAG_COLOR_CLASSES) as TagColor[];
 

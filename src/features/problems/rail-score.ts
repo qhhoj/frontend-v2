@@ -5,8 +5,8 @@ import type { ScoreScale } from './submit-result';
 const SITE_DIGITS = 2;
 
 /**
- * One rail row's score: `points` on the `scale` it is counted on, out of `max` (null where the row does not say what the
- * scale tops out at), written with `digits` decimals. `points` null is a score not given yet.
+ * One rail row's score. `max` is null when the row does not say what its scale tops out at, and
+ * `points` is null before a score.
  */
 export interface RailScore {
   scale: 'contest' | 'site';
@@ -16,10 +16,8 @@ export interface RailScore {
 }
 
 /**
- * A row's score on its own submission's scale: a submission made in a contest counts the contest's
- * points, as the scoreboard does; any other counts the problem's. The contest's maximum and decimals are known only for
- * the viewer's own contest, as the rail makes no request for another one. A contest that holds no points for the row
- * (the problem left it) leaves the problem's score, as the submission page does.
+ * A contest row counts contest points, and any other row counts problem points.
+ * The contest maximum is known only for the viewer's own contest.
  */
 export function railScore(
   submission: Pick<SubmissionListItem, 'points' | 'contest'>,

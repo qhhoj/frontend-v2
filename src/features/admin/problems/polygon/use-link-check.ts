@@ -12,7 +12,10 @@ import {
 import type { LinkRefusal } from './polygon-problem-link';
 
 const CHECK_DELAY_MS = 400;
-/** A `polygon_link_checking` answer is checked again by itself this many times; each check spends one of 20 per 10 minutes. */
+/**
+ * A `polygon_link_checking` answer is checked again by itself this many times; each check spends
+ * one of 20 per 10 minutes.
+ */
 const MAX_AUTO_RECHECKS = 3;
 const DEFAULT_RECHECK_SECONDS = 60;
 

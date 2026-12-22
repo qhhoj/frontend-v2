@@ -13,7 +13,9 @@ export interface RecentVisit {
 export interface RecentScreen extends RecentVisit {
   visits: number;
 }
-/** Pages remembered per account; the oldest falls off, so a screen no longer used stops being a shortcut. */
+/**
+ * Pages remembered per account. The oldest falls off, so an unused screen stops being a shortcut.
+ */
 export const RECENT_LIMIT = 20;
 /** The dashboard's "Lối tắt": the most-opened pages. */
 export const SHORTCUT_LIMIT = 6;
@@ -32,7 +34,10 @@ const isRecentVisit = (value: unknown): value is RecentVisit & { visits?: unknow
 const visitsOf = (value: unknown) =>
   typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : 1;
 
-/** The stored list, newest first, dropping anything malformed (an old format, a hand edit), never more than the limit. */
+/**
+ * The stored list, newest first, dropping anything malformed (an old format, a hand edit), never
+ * more than the limit.
+ */
 export function parseRecent(raw: string | null): RecentScreen[] {
   try {
     const value: unknown = JSON.parse(raw ?? '[]');
@@ -75,7 +80,10 @@ const storageKey = (viewerId: string) => `${STORAGE_PREFIX}${viewerId}`;
 /** Per account (an impersonating staff member keeps their own list), kept in this browser only. */
 const lists = ref<Record<string, RecentScreen[]>>({});
 
-/** Nobody is signed in (sign-out, or a session that expired while the browser was closed): every account's list goes, so a shared browser keeps no trail of admin pages. */
+/**
+ * Nobody is signed in (sign-out, or a session that expired while the browser was closed): every
+ * account's list goes, so a shared browser keeps no trail of admin pages.
+ */
 export function forgetAllRecentScreens() {
   lists.value = {};
   try {

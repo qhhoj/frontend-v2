@@ -1,18 +1,9 @@
 import type { Locale } from '@/i18n';
 import { INTL_LOCALES } from '@/lib/format';
 
-/*
- * The one module that turns an instant into text (scripts/date-format-calls.mjs bans `toLocale*String` and `Intl.DateTimeFormat` elsewhere).
- * Pick the preset by what the reader needs, never by what looks tidy:
- *   short            08/10      the day in a compact spot; the year comes back (08/10/2025) once it is not the current one
- *   date             08/10/2026 a record's calendar day: lists, profiles, posts
- *   datetime         08/10/2026 20:12     an event: logs, tickets, queues, contest schedules, dashboards
- *   datetimeSeconds  08/10/2026 20:12:09  audit and activity logs only, where the order inside a minute matters
- * The day and month follow the locale (vi day first, en month first); the clock is 24-hour in both. Everything shows in the
- * viewer's own time zone unless `options.timeZone` names another (the admin site zone). Kept apart from the presets, each below:
- * relative times (`formatRelative`, `formatAgo*`), the contest list's day tile (`formatDayTile`), a month's name (`formatMonthName`), the hero's
- * weekday line (`formatWeekdayDate`) and the rating chart's `mm/yy` ticks (`formatMonthYear`).
- */
+/* The one module that turns an instant into text. Times show in the viewer's zone unless
+   `options.timeZone` is set.
+   `short` omits the current year. Use `datetimeSeconds` only in audit and activity logs. */
 export type DatePreset = 'short' | 'date' | 'datetime' | 'datetimeSeconds';
 export type DateInput = string | number | Date;
 export interface DateOptions {
@@ -56,7 +47,10 @@ export function wallClockIn(date: DateInput, timeZone?: string): WallClock {
   };
 }
 
-/** `YYYY-MM-DD` of the calendar day `date` falls on in `timeZone` (the viewer's by default): a key to compare, not a text to show. */
+/**
+ * `YYYY-MM-DD` of the calendar day `date` falls on in `timeZone` (the viewer's by default): a key
+ * to compare, not a text to show.
+ */
 export function formatDayKey(date: DateInput, timeZone?: string): string {
   const { year, month, day } = wallClockIn(date, timeZone);
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -113,7 +107,10 @@ export function formatClock(
   return options.seconds ? `${minuteClock(clock)}:${pad(clock.second)}` : minuteClock(clock);
 }
 
-/** The text of the contest list's day tile: the day number, the short month (`thg 10`) and the year once it is not the current one. */
+/**
+ * The text of the contest list's day tile: the day number, the short month (`thg 10`) and the year
+ * once it is not the current one.
+ */
 export interface DayTile {
   day: string;
   month: string;
@@ -136,14 +133,14 @@ export function formatDayTile(date: string, locale: Locale, now?: number): DayTi
   };
 }
 
-/**
- * `Thứ Năm, 08/10/2026`: the weekday and the date. The contest hero is the only place that spells the weekday (it says which
- * day of the week a one-day contest falls on); every other date stays a plain preset.
- */
+/** `Thứ Năm, 08/10/2026`. Only the contest hero names the weekday. */
 export const formatWeekdayDate = (date: string, locale: Locale) =>
   `${new Intl.DateTimeFormat(INTL_LOCALES[locale], { weekday: 'long' }).format(new Date(date))}, ${formatDate(date, 'date', locale)}`;
 
-/** The month and two-digit year as `09/25` in both locales, for the tick labels of a chart axis that has 44 px a tick. */
+/**
+ * The month and two-digit year as `09/25` in both locales, for the tick labels of a chart axis that
+ * has 44 px a tick.
+ */
 export const formatMonthYear = (date: string) => {
   const clock = wallClockIn(date);
   return `${pad(clock.month)}/${pad(clock.year % 100)}`;
@@ -163,7 +160,10 @@ const COMPACT_UNITS = [
   { unit: 'day', seconds: 86_400 },
 ] as const;
 
-/** A time this far ahead of the clock is skew between the server and the browser (a fresh item), not a future moment. */
+/**
+ * A time this far ahead of the clock is skew between the server and the browser (a fresh item), not
+ * a future moment.
+ */
 const CLOCK_SKEW_SECONDS = 30;
 
 export function formatRelative(date: string, now: number, locale: Locale): string {
@@ -181,7 +181,10 @@ export function formatRelative(date: string, now: number, locale: Locale): strin
   return new Intl.RelativeTimeFormat(INTL_LOCALES[locale], { numeric: 'auto' }).format(value, unit);
 }
 
-/** "5 phút" / "5m", "3 giờ" / "3h" within a week (a table cell under a "when" heading needs no "ago"), the `short` date after. */
+/**
+ * "5 phút" / "5m", "3 giờ" / "3h" within a week (a table cell under a "when" heading needs no
+ * "ago"), the `short` date after.
+ */
 export function formatAgoCompact(date: string, now: number, locale: Locale): string {
   const elapsed = Math.max(0, now - Date.parse(date));
   if (elapsed > WEEK_MS) return formatDate(date, 'short', locale, { now });

@@ -24,8 +24,8 @@ export const canConfirmRejudge = (state: RejudgeCountState): boolean =>
   state.kind === 'ready' && state.allowed && state.count > 0;
 
 /**
- * The dry run behind the confirm. Each `count` replaces the state; an answer that a later `count` or a `reset` has overtaken is
- * dropped, so closing and reopening the dialog never shows the earlier count. `dryRun` sends the counting request for a scope.
+ * A later `count` or `reset` drops an earlier answer, so a reopened dialog never shows an old
+ * count.
  */
 export function useRejudgeCount<Scope>(dryRun: (scope: Scope) => Promise<RejudgeResult>) {
   const state = ref<RejudgeCountState>({ kind: 'idle' });

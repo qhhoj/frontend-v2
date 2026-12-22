@@ -38,7 +38,10 @@ const canEdit = computed(() => Boolean(problem.data.value?.canEdit && problem.da
 const canClone = computed(() => canEdit.value && can('judge.clone_problem'));
 const isCloneOpen = ref(false);
 
-/** The header's status chip: public (or shown to organization members only), a suggestion still under review, or private. */
+/**
+ * The header's status chip: public (or shown to organization members only), a suggestion still
+ * under review, or private.
+ */
 function statusOf(detail: EditableProblem): { key: string; tone: ChipTone; icon: typeof Globe } {
   if (detail.isPublic && detail.isOrganizationPrivate) {
     return { key: 'members', tone: 'success', icon: Users };
@@ -69,7 +72,10 @@ const previousPaddingTop = root.style.scrollPaddingTop;
 onMounted(() => (root.style.scrollPaddingTop = '3.5rem'));
 onBeforeUnmount(() => (root.style.scrollPaddingTop = previousPaddingTop));
 
-/** The trail leads with the nav's group and screen, then the problem's code; below `md` the nearest link is the back link. */
+/**
+ * The trail leads with the nav's group and screen, then the problem's code; below `md` the nearest
+ * link is the back link.
+ */
 const crumbs = computed(() => [...navCrumbsOf(route.path, t), { label: code.value, mono: true }]);
 const back = computed(() => {
   const target = crumbs.value.filter((crumb) => 'to' in crumb && crumb.to).at(-1);

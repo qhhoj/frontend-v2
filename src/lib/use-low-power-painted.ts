@@ -1,7 +1,10 @@
 import { ref } from 'vue';
 import type { Ref } from 'vue';
 
-/** The low-power contract (src/theme/low-power.store.ts writes it, index.html paints it first): present = low-power on. */
+/**
+ * The low-power contract (src/theme/low-power.store.ts writes it, index.html paints it first):
+ * present = low-power on.
+ */
 export const LOW_POWER_ATTRIBUTE = 'data-low-power';
 
 export const isLowPowerPainted = (): boolean =>

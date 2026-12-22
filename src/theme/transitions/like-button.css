@@ -1,5 +1,6 @@
-/* transitions.dev 23 like button (.claude/skills/transitions-dev/23-like-button.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* The pop and the burst are keyframes replayed by toggling `is-bursting` on the control (the caller removes it after `--like-particle-dur`); the fill is a transition on `data-liked`. The recipe's heart colour is the control's own active colours (VoteControl keeps its accent pair), so no `--like-color` literal: particles use `currentColor`. Pop scale lives on an HTML wrapper, never the svg. */
+/* The transitions.dev like button recipe, with the motion tokens of theme/motion.css. */
+/* Toggling `is-bursting` replays the keyframes, and the caller removes it after
+   `--like-particle-dur`. The pop scale goes on an HTML wrapper, never the svg. */
 :root {
   --like-pop: var(--duration-medium);
   --like-pop-ease: cubic-bezier(0.34, 1.96, 0.64, 1);

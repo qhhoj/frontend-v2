@@ -1,6 +1,6 @@
-/* Motion tokens: the transitions.dev scale. Every transition in the app reads these.
-   Pick a token by what the motion does (the usage comment), not by its number. Reduced motion zeroes the durations below; low-power
-   mode turns every animation and transition off (styles.css). A recipe that moves or blurs still ships its own guard. */
+/* Motion tokens for every transition: pick one by what the motion does. Reduced motion zeroes the
+   durations, and low-power mode turns all animation off.
+   A recipe that moves or blurs needs its own guard. */
 :root {
   /* Durations */
   --duration-stagger: 40ms; /* per-item stagger offset */

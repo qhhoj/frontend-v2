@@ -16,7 +16,10 @@ import {
 import type { ColumnKey, ColumnSlot } from './submission-table-cells';
 import { useIsNarrow } from './use-card-compact';
 
-/** Mirrors `SubmissionTable.vue` and `SubmissionCompactList.vue`: keep their card, table, header, cell and row classes in sync. */
+/**
+ * Mirrors `SubmissionTable.vue` and `SubmissionCompactList.vue`: keep their card, table, header,
+ * cell and row classes in sync.
+ */
 const ROW_COUNT = 10;
 const props = withDefaults(
   defineProps<{

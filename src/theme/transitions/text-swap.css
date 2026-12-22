@@ -1,5 +1,6 @@
-/* transitions.dev 04 text states swap (.claude/skills/transitions-dev/04-text-states-swap.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* Reduced form of the three-phase script: the new text is in the DOM at once (assistive tech, tests, layout) and rises in from below with a blur, while the old text stays one beat as an `aria-hidden` copy over it and leaves upward. Both are keyframes (no hidden resting state, so low power shows the text), replayed by re-creating the element: components/ui/TextSwap.vue. */
+/* The transitions.dev text swap recipe, with the motion tokens of theme/motion.css. */
+/* The new text is in the DOM at once, for screen readers and layout, while an `aria-hidden` copy of
+   the old text leaves. components/ui/TextSwap.vue replays it. */
 :root {
   --text-swap-dur: var(--duration-quick);
   --text-swap-translate-y: var(--distance-micro);
@@ -35,7 +36,7 @@
     opacity: 0;
   }
 }
-/* The old copy only exists for the exit: where animations are off it must not sit over the new text. */
+/* Where animations are off, the old copy must not sit over the new text. */
 :root[data-low-power] .t-text-swap-old {
   display: none;
 }

@@ -1,7 +1,6 @@
 /**
- * Bit, the QHHOJ pixel mascot: 16x16 grid data and the pure functions that turn it into frames.
- * The palettes below are sprite colours, not theme tokens: Bit keeps them in every theme, so this is the one source file
- * (besides src/theme/themes/*.css) allowed to hold colour literals; scripts/check-tokens.mjs skips it by name.
+ * Bit, the QHHOJ pixel mascot: 16x16 grid data and pure frame functions.
+ * Bit keeps its colours in every theme, so this file may hold colour literals.
  */
 export const SPRITE_SIZE = 16;
 
@@ -82,7 +81,10 @@ export interface BitPose {
   headgear: BitHeadgear;
   /** Second leg frame; the whole sprite also bobs one pixel down. */
   step?: boolean;
-  /** With `step`: leave the whole sprite where it is (default false: shift it one row down). The renderer then bobs it with a transform. */
+  /**
+   * With `step`: leave the whole sprite where it is (default false: shift it one row down). The
+   * renderer then bobs it with a transform.
+   */
   keepPosition?: boolean;
   /** Eyes closed (also the crying eyes). */
   blinking?: boolean;

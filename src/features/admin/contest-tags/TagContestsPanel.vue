@@ -20,7 +20,10 @@ import { INPUT, buttonClass } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import { checked, MAX_BULK_ROWS, useRowSelection } from '../ui/use-row-selection';
 
-/** A drawer with the contests carrying `tag` that the viewer may edit: add more by key, or take the tag off ticked ones. */
+/**
+ * A drawer with the contests carrying `tag` that the viewer may edit: add more by key, or take the
+ * tag off ticked ones.
+ */
 const props = defineProps<{ tag: ContestTag }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const viewerId = useViewerId();

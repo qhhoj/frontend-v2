@@ -9,7 +9,10 @@ import { failureTextOf } from '@/features/admin/ui/admin-errors';
 import { applyMarkdown } from './markdown-toolbar';
 import type { MarkdownAction } from './markdown-toolbar';
 
-/** The post body: the kit `MarkdownEditor` (write and live preview side by side from 1024 px) with a formatting toolbar over the source. */
+/**
+ * The post body: the kit `MarkdownEditor` (write and live preview side by side from 1024 px) with a
+ * formatting toolbar over the source.
+ */
 const content = defineModel<string>({ required: true });
 const props = defineProps<{ previewStyle: PreviewSource; error?: string }>();
 const root = ref<HTMLElement | null>(null);

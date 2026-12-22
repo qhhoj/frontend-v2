@@ -6,7 +6,10 @@ import {
 } from '@/api/types/comments';
 import { errorMessageKey } from '@/i18n/error-message';
 
-/** The line a refused post or edit shows; `refreshesPage`: the refusal means the page changed (lock, gate, edit elsewhere), so it is fetched again. */
+/**
+ * The line a refused post or edit shows; `refreshesPage`: the refusal means the page changed (lock,
+ * gate, edit elsewhere), so it is fetched again.
+ */
 export interface CommentFailure {
   key: string;
   params: Record<string, number>;
@@ -19,7 +22,10 @@ const failure = (key: string, params: Record<string, number> = {}, refreshesPage
   refreshesPage,
 });
 
-/** 429 the post rate (with the wait when the server sent one), 403 a lock, the reply window or the gate, 409 an edit made meanwhile, 404 a parent gone. */
+/**
+ * 429 the post rate (with the wait when the server sent one), 403 a lock, the reply window or the
+ * gate, 409 an edit made meanwhile, 404 a parent gone.
+ */
 export function commentFailureOf(error: unknown): CommentFailure {
   if (!(error instanceof ApiError)) return failure(errorMessageKey(error));
   const rate = { limit: COMMENT_RATE_LIMIT, minutes: COMMENT_RATE_WINDOW_MINUTES };
@@ -41,7 +47,10 @@ export function commentFailureOf(error: unknown): CommentFailure {
   }
 }
 
-/** The line a refused report shows: already reported (409), too many reports (429), the comment gone (404), one's own (403). */
+/**
+ * The line a refused report shows: already reported (409), too many reports (429), the comment gone
+ * (404), one's own (403).
+ */
 export function reportFailureKey(error: unknown): string {
   if (!(error instanceof ApiError)) return errorMessageKey(error);
   switch (error.code) {

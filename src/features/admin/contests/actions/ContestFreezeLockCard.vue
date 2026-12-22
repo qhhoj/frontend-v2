@@ -22,16 +22,18 @@ import {
 } from '../contest-editing.queries';
 
 /**
- * The ranking freeze and the submission lock as explicit actions over the same fields the General tab edits
- * (`frozenLastMinutes`, `lockedAfter`). Each change is confirmed: a freeze change rescores and re-rates, a lock is copied onto
- * every live submission.
+ * Each change is confirmed: a freeze change rescores and re-rates, and a lock is copied onto every
+ * live submission.
  */
 const props = defineProps<{ contest: EditableContest }>();
 const locale = useLocaleStore();
 const viewer = useViewerId();
 const queryClient = useQueryClient();
 const { can } = usePermissions();
-/** The clock the states are read against, moved on every half minute so a scheduled freeze or lock turns on in place. */
+/**
+ * The clock the states are read against, moved on every half minute so a scheduled freeze or lock
+ * turns on in place.
+ */
 const now = ref(serverNow());
 const clock = setInterval(() => (now.value = serverNow()), 30_000);
 onBeforeUnmount(() => clearInterval(clock));

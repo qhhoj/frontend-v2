@@ -5,7 +5,10 @@ import type { NumberedPageMeta } from '@/api/client';
 import EmptyState from '@/components/EmptyState.vue';
 import { fallbackPageOf, queryWithPage } from '@/lib/paging';
 
-/** What an empty page shows when earlier pages exist: it says the page is past the end and links to a page with rows. Renders nothing on a page that is simply empty. */
+/**
+ * What an empty page shows when earlier pages exist: it says the page is past the end and links to
+ * a page with rows. Renders nothing on a page that is simply empty.
+ */
 const props = withDefaults(
   defineProps<{ meta: NumberedPageMeta; rowCount: number; queryKey?: string }>(),
   { queryKey: 'page' },

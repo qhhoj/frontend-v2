@@ -35,7 +35,10 @@ import {
 import type { ContestFilterPatch, PanelFilter } from './contest-list-filters';
 import { useContestRowMenu } from './use-contest-row-menu';
 
-/** The staff contest list: one filter row (search, phase, "Bộ lọc"), then the table with show/hide in bulk. Everything lives in the address. */
+/**
+ * The staff contest list: one filter row (search, phase, "Bộ lọc"), then the table with show/hide
+ * in bulk. Everything lives in the address.
+ */
 const route = useRoute();
 const router = useRouter();
 const locale = useLocaleStore();
@@ -128,7 +131,10 @@ const editTo = (contest: ContestListItem) => ({
   name: 'admin-contestGeneral',
   params: { key: contest.key },
 });
-/** The row whose clone or delete dialog is open; kept after closing so the dialog's text does not change while it fades. */
+/**
+ * The row whose clone or delete dialog is open; kept after closing so the dialog's text does not
+ * change while it fades.
+ */
 const target = ref<ContestListItem | null>(null);
 const isCloneOpen = ref(false);
 const isDeleteOpen = ref(false);

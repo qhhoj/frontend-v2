@@ -14,7 +14,6 @@ import { CARD } from '../ui/controls';
 import { changeLabelOf, changesOf } from './organization-history';
 import { useOrganizationHistoryQuery } from './organization-history.queries';
 
-/** Legacy `VersionAdmin` history: who created, edited or removed a member, and what changed. */
 const props = defineProps<{ slug: string }>();
 const route = useRoute();
 const locale = useLocaleStore();

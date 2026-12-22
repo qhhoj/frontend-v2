@@ -9,7 +9,10 @@ export interface CheckChipOption<V extends string = string> {
   title?: string;
 }
 
-/** Checkbox pills for a multi-pick filter (verdicts, languages, statuses). `mono` sets codes in the mono face; `#label` draws a label of its own. */
+/**
+ * Checkbox pills for a multi-pick filter (verdicts, languages, statuses). `mono` sets codes in the
+ * mono face; `#label` draws a label of its own.
+ */
 defineProps<{ options: readonly CheckChipOption<Value>[]; name: string; mono?: boolean }>();
 const picked = defineModel<Value[]>({ required: true });
 </script>

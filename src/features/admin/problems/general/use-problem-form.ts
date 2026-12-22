@@ -33,7 +33,8 @@ function useFormSeed(problem: () => EditableProblem, meta: () => ProblemEditingM
     () => Object.keys(changedProblemFields(seed.value, form.value)).length,
   );
   const isDirty = computed(() => dirtyCount.value > 0);
-  // A clean form follows the server: the seed and the form move together, so a later save never sends the old values back.
+  // A clean form follows the server: the seed and the form move together, so a later save never
+  // sends the old values back.
   const { target, reseed } = useSeededDraft(problem, {
     idOf: (stored) => stored.code,
     routeParam: 'code',

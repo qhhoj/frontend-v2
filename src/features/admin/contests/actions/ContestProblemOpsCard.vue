@@ -15,8 +15,8 @@ import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { canConfirmRejudge, useRejudgeCount } from '../../rejudge/use-rejudge-count';
 
 /**
- * Rejudge or rescore one saved problem of the contest. The rejudge dialog first counts the matching submissions (a dry
- * run), so the editor sees how many will be queued and whether the bulk limit allows it, before confirming.
+ * The rejudge dialog does a dry run first, so the editor sees the count and the bulk limit before
+ * confirming.
  */
 const props = defineProps<{ contest: EditableContest }>();
 const locale = useLocaleStore();

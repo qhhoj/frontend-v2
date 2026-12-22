@@ -42,8 +42,8 @@ import CompareWithForm from './CompareWithForm.vue';
 import { submissionShortId } from './submission-short-id';
 
 /**
- * A record page: the score card (verdict, score, staff actions) leads the main column, then the test results, then the
- * source; the facts are the rail (below `lg` they follow the main column). The result summary card shows at every width.
+ * The score card leads, then the test results and the source. Below `lg` the facts follow the main
+ * column.
  */
 
 const route = useRoute();
@@ -69,11 +69,17 @@ const problemQuery = useProblemQuery(
 const problemName = computed(
   () => problemQuery.data.value?.name ?? row.value?.problem?.name ?? null,
 );
-/** A contest submission: the page belongs to "Kỳ thi" and scores in contest points; the next problem and the run minute only for the viewer's own submission in their running run. */
+/**
+ * A contest submission: the page belongs to "Kỳ thi" and scores in contest points; the next problem
+ * and the run minute only for the viewer's own submission in their running run.
+ */
 const inContest = useSubmissionContest(row, isOwn);
 useNavSection(() => (inContest.value ? '/contests' : null));
 const contestScore = useContestScore(row, inContest);
-/** The page title is the problem (with its contest label); the crumbs lead to the list the submission belongs to, the contest or all submissions. */
+/**
+ * The page title is the problem (with its contest label); the crumbs lead to the list the
+ * submission belongs to, the contest or all submissions.
+ */
 const heading = computed(() => {
   const label = inContest.value ? `${inContest.value.problem.label}. ` : '';
   const parent: PageCrumb[] = inContest.value
@@ -106,7 +112,10 @@ usePageTitle(() =>
 );
 const forbiddenKey = computed(() => forbiddenMessageKey(query.error.value));
 
-/** The stream's status leads only while the grading goes on; a final status shows the stored row, which carries the result (PC when partial). */
+/**
+ * The stream's status leads only while the grading goes on; a final status shows the stored row,
+ * which carries the result (PC when partial).
+ */
 const verdict = computed(() => {
   if (!row.value) return null;
   const streamStatus = live.status;

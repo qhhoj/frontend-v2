@@ -14,8 +14,8 @@ import type { SaveRequest } from './organization-save';
 import { useOrganizationSave } from './organization-save';
 
 /**
- * The editor of one organization, or of a new one when `slug()` is null. `slug()` is read once: the page keys the editor by
- * organization, so a create and an edit never share an instance.
+ * The editor of one organization, or of a new one when `slug()` is null. `slug()` is read once: the
+ * page keys the editor by organization, so a create and an edit never share an instance.
  */
 export function useOrganizationEditor(
   slug: () => string | null,
@@ -25,7 +25,10 @@ export function useOrganizationEditor(
   const canEditAll = computed(() => can('judge.edit_all_organization'));
   const isCreate = slug() === null;
   const detail = isCreate ? null : useOrganizationQuery(() => slug() ?? '');
-  /** A loaded organization the viewer neither administers nor may edit as staff: the backend refuses every save with 403. */
+  /**
+   * A loaded organization the viewer neither administers nor may edit as staff: the backend refuses
+   * every save with 403.
+   */
   const isReadOnly = computed(() => {
     const loaded = detail?.data.value;
     return loaded !== undefined && loaded.viewer?.canAdminister !== true;

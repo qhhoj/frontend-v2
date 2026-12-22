@@ -17,7 +17,7 @@ export interface RuleRow {
 
 type RowExtras = Pick<RuleRow, 'paramKeys' | 'suffixKey'>;
 
-/** Backend formats/icpc.ts and vnoj.ts defaults, used when the stored config lacks `penalty`. */
+/** The backend's default penalty minutes, used when the stored config lacks `penalty`. */
 export const DEFAULT_PENALTY_MINUTES: Partial<Record<ContestFormatName, number>> = {
   icpc: 20,
   vnoj: 5,

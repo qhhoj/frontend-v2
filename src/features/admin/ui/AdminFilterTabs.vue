@@ -7,7 +7,10 @@ import type { SegmentOption } from '@/components/ui/SegmentedControl.vue';
 export interface AdminFilterTab {
   key: string;
   label: string;
-  /** A link tab (the view lives in the URL). Without `to` the tab is a button that sets `current` (emits `update:current`). */
+  /**
+   * A link tab (the view lives in the URL). Without `to` the tab is a button that sets `current`
+   * (emits `update:current`).
+   */
   to?: RouteLocationRaw;
   /** A count chip after the label; hidden at 0. */
   count?: number;

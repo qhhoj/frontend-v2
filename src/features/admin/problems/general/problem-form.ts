@@ -200,8 +200,8 @@ const isEmptyValue = (value: unknown) =>
   value === '' || value === null || (Array.isArray(value) && value.length === 0);
 
 /**
- * backend `STAFF_FIELDS` (problem editing): a write that changes one of these needs `judge.edit_all_problem`, so a plain
- * `judge.add_problem` or `judge.suggest_new_problem` account gets a 403 for the whole create if the body carries one.
+ * Mirrors backend `STAFF_FIELDS`. These fields need `judge.edit_all_problem`, and a create that
+ * carries one without it gets a 403.
  */
 export const STAFF_ONLY_FIELDS = [
   'authors',
@@ -230,8 +230,8 @@ const isSentOnCreate = (
 ) => !isStaffOnly(key) || (canEditAll && !isSameValue(form[key], defaults[key]));
 
 /**
- * The POST body: required fields always, optional ones only when filled. A staff-only field is sent only for a viewer who may
- * write it AND only when it differs from `defaults`, so an untouched allowed-languages list leaves the backend default.
+ * Optional fields go only when filled. A staff-only field also needs write access and a change from
+ * `defaults`, so the backend default stays.
  */
 export function toProblemBody(
   form: ProblemForm,
@@ -282,7 +282,10 @@ function languageTimeError(timeLimit: number, canHighTime: boolean): string | un
   return undefined;
 }
 
-/** Per-language limits: each box a number, and a time above the cap needs the same permission as the main one (the backend checks both). */
+/**
+ * Per-language limits: each box a number, and a time above the cap needs the same permission as the
+ * main one (the backend checks both).
+ */
 function languageLimitErrors(form: ProblemForm, can: (permission: string) => boolean): FieldErrors {
   const canHighTime = can('judge.high_problem_timelimit');
   const errors: FieldErrors = {};
@@ -324,7 +327,10 @@ export function checkProblemForm(
   return errors;
 }
 
-/** The errors of the changed fields only: a save sends no others, and an older problem may hold a value outside today's rules. */
+/**
+ * The errors of the changed fields only: a save sends no others, and an older problem may hold a
+ * value outside today's rules.
+ */
 export function checkProblemChanges(
   seed: ProblemForm,
   form: ProblemForm,
@@ -339,8 +345,8 @@ export function checkProblemChanges(
 }
 
 /**
- * A problem keeps at least one language to submit in. Only a viewer who can change the list is stopped by it (the others
- * never send it), and only when the list differs from `seed`: a legacy problem with none can still save other edits.
+ * A problem keeps at least one language. The check applies only when the viewer can change the list
+ * and has changed it, so imported problems with none still save.
  */
 export function checkAllowedLanguages(
   form: ProblemForm,

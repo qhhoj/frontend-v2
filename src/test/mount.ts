@@ -13,7 +13,10 @@ import { useAppearanceStore } from '@/theme/appearance.store';
 import { useLowPowerStore } from '@/theme/low-power.store';
 import { useThemeStore } from '@/theme/theme.store';
 
-/** Mounts the whole app at `path` like main.ts does (memory history unless one is given, no query retries). Mock the API first. */
+/**
+ * Mounts the whole app at `path` like main.ts does (memory history unless one is given, no query
+ * retries). Mock the API first.
+ */
 export async function mountApp(path: string, history: RouterHistory = createMemoryHistory()) {
   const pinia = createPinia();
   setActivePinia(pinia);

@@ -50,18 +50,17 @@ export interface TabItem {
   panelId?: string;
 }
 
-/**
- * A row of tabs. `pill` is the public look; `underline` switches an admin page's sections; `rail` is a vertical side nav
- * from `lg` and the pill row below it. Link tabs mark the open one `aria-current="page"` (the `v-model` key, else the
- * router's exact match); without links the row is a tablist with a roving tabindex and arrow keys. `overflow="menu"`
- * hides a tab that does not fit whole (never the current one) and lists it behind a "⋯ Thêm" button; `scroll` lets the row
- * scroll sideways.
- */
+/** A row of tabs: links mark the open page, and other tabs form a tablist with arrow keys. */
 const props = withDefaults(
   defineProps<{
     items: TabItem[];
     label: string;
+    /**
+     * `pill` is the public look, `underline` switches admin sections and `rail` is a side nav on
+     * wide screens.
+     */
     variant?: TabsVariant;
+    /** `menu` moves tabs that do not fit into a menu; `scroll` lets the row scroll. */
     overflow?: 'scroll' | 'menu';
     /** Pins the row to the top of the page (an editor's header). */
     sticky?: boolean;
@@ -88,15 +87,18 @@ const { hiddenKeys, measure } = useTabsOverflow(scroller, trigger, hasMenu, [
   () => props.items.length,
   () => route.fullPath,
 ]);
-/** The pill look of a tablist slides its active pill (transitions.dev 16); link tabs are separate pages and just switch. */
+/**
+ * The pill look of a tablist slides its active pill (transitions.dev 16); link tabs are separate
+ * pages and just switch.
+ */
 const slides = computed(() => props.variant === 'pill' && isTablist.value);
 useSlidingPill(scroller, pill, '[role="tab"][aria-selected="true"]', [
   selectedKey,
   () => props.items.map((item) => `${item.key}${item.label}${item.count ?? ''}`).join('|'),
 ]);
 /**
- * The underline look slides a 2 px bar under the current tab, for button tabs and link tabs alike (transitions.dev 16). A link tab
- * click usually rebuilds the strip on the next page, so the bar remembers where it was for 2 s and slides from there.
+ * A link tab click rebuilds the strip on the next page, so the bar remembers its place and slides
+ * from there.
  */
 const hasBar = props.variant === 'underline';
 const bar = ref<HTMLElement | null>(null);
@@ -158,7 +160,10 @@ async function onTabKeydown(event: KeyboardEvent, index: number) {
 /** An accent count says something waits for the viewer. */
 const isWaiting = (item: TabItem) => item.countTone === 'accent' && Boolean(item.count);
 
-/** What a hidden tab carries besides its count: unsaved changes, else something to fix, else what its accent count says. */
+/**
+ * What a hidden tab carries besides its count: unsaved changes, else something to fix, else what
+ * its accent count says.
+ */
 function hintOf(item: TabItem): string | undefined {
   if (item.dirty) return t('form.saveBar.unsaved', item.dirty);
   if (item.alertLabel) return item.alertLabel;
@@ -173,7 +178,10 @@ const moreItems = computed<MenuEntry[]>(() =>
     ...(item.to ? { to: item.to } : { run: () => (current.value = item.key) }),
   })),
 );
-/** The strongest state among the hidden tabs, shown on the "⋯" button: something to fix, else unsaved edits, else something waiting (an accent count). */
+/**
+ * The strongest state among the hidden tabs, shown on the "⋯" button: something to fix, else
+ * unsaved edits, else something waiting (an accent count).
+ */
 const hiddenMark = computed(() => {
   const hidden = props.items.filter(isHidden);
   if (hidden.some((item) => item.alertLabel))
@@ -185,7 +193,10 @@ const hiddenMark = computed(() => {
   return null;
 });
 const moreName = computed(() => props.moreLabel ?? t('nav.more'));
-/** The button's own words stay short ("Thêm") so the room the list keeps for it holds in both languages; `moreLabel` names the menu. */
+/**
+ * The button's own words stay short ("Thêm") so the room the list keeps for it holds in both
+ * languages; `moreLabel` names the menu.
+ */
 const triggerWord = computed(() => t('nav.more'));
 const triggerName = computed(() =>
   hiddenMark.value ? `${triggerWord.value}: ${hiddenMark.value.label}` : triggerWord.value,
@@ -262,7 +273,8 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
           </ul>
         </div>
       </div>
-      <!-- Always laid out (hidden while nothing overflows) and over the strip, so its showing never resizes the strip. -->
+      <!-- Always laid out (hidden while nothing overflows) and over the strip, so its showing never
+           resizes the strip. -->
       <span
         v-if="hasMenu"
         ref="trigger"

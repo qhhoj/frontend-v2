@@ -1,10 +1,7 @@
 import { onScopeDispose, watch } from 'vue';
 import { useLoadingStore } from './loading.store';
 
-/**
- * Counts as "waiting on first data" while `isWaiting()` is true; `QueryState` passes its `loading` (`isPending`), never
- * `isFetching`. The end of a wait means the caller now shows its content (or its error): the page has painted.
- */
+/** Pass `isPending`, never `isFetching`: the end of a wait marks the page as painted. */
 export function useWaitingWhile(isWaiting: () => boolean) {
   const loading = useLoadingStore();
   const source = Symbol('waiting');

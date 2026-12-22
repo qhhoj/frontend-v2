@@ -5,10 +5,16 @@ import Card from '@/components/ui/Card.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { useTicketPatch } from './use-ticket-patch';
 
-/** Notes: assignees and staff see and edit them (`can.editNotes`); readers without access get no notes card (the page renders this only when `notes` is non-null). */
+/**
+ * Notes: assignees and staff see and edit them (`can.editNotes`); readers without access get no
+ * notes card (the page renders this only when `notes` is non-null).
+ */
 const props = defineProps<{ ticket: TicketDetail }>();
 const draft = ref(props.ticket.notes ?? '');
-/** Set by typing, cleared once a save of this very text is accepted: a refetch never overwrites text the viewer is still working on. */
+/**
+ * Set by typing, cleared once a save of this very text is accepted: a refetch never overwrites text
+ * the viewer is still working on.
+ */
 const isEdited = ref(false);
 watch(
   () => props.ticket.notes,

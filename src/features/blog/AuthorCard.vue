@@ -10,8 +10,8 @@ import { ratingTier, tierColor } from '@/lib/rating-tiers';
 import { TIER_TEXT_CLASSES } from '@/lib/tier-classes';
 
 /**
- * The author of a post with several authors (a single author is the byline already): avatar, name in the rating tier's colour, the tier written out, and the link to the profile.
- * The name is plain text, not a UserName link, so "Xem hồ sơ" is the card's only link to the profile.
+ * The card for one author of a post with several authors.
+ * The name is plain text, so that the profile button is the card's only link to the profile.
  */
 const props = defineProps<{ username: string }>();
 const { data: user, isPending, error, refetch } = useUserPageQuery(() => props.username);

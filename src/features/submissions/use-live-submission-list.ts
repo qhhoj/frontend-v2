@@ -61,8 +61,8 @@ function useSettledFeed(
 }
 
 /**
- * Keeps the submission list current from the public feed (it only says ids and status, so a pass reads the list).
- * Page 1 takes new rows in place; a later page only learns how many rows arrived above it (`newCount`).
+ * Keeps the list current from the public feed. Page 1 takes new rows in place, and a later page
+ * only counts them in `newCount`.
  */
 export function useLiveSubmissionList(options: LiveSubmissionListOptions) {
   const { filters, rows } = options;

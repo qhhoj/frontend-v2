@@ -11,8 +11,8 @@ import type {
 } from './types/problem-editing';
 
 /**
- * The editor block comes with the detail for editors. The detail's `name` follows the requested language, so the forms read the
- * base-language name from `editor.baseName`; the general form sends `name` only when it was edited.
+ * The detail's `name` follows the requested language. A form reads `editor.baseName` and sends
+ * `name` only when the user edited it.
  */
 export const fetchEditableProblem = (code: string): Promise<EditableProblem> =>
   apiGet('/problems/{code}', { path: { code } });

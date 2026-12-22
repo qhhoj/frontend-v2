@@ -11,9 +11,8 @@ import { buttonClass } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
 /**
- * "Nhận phiếu" / "Trả phiếu": one click makes the viewer the ticket's handler, so two people never answer the same
- * ticket. A ticket someone else handles names them instead; reassigning it is the "Xử lý" section's job. A 409 (someone
- * claimed first, or the ticket closed) reloads the ticket beside its message.
+ * One click makes the viewer the handler, so two people do not answer the same ticket. A 409
+ * reloads the ticket.
  */
 const props = defineProps<{ ticket: TicketDetail }>();
 const queryClient = useQueryClient();

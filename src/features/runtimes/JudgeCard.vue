@@ -4,7 +4,10 @@ import type { RuntimeJudge } from '@/api/types/runtimes';
 import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { uptimeSince } from './runtimes-model';
 
-/** One judge as a row of the judges card: the online dot and name, then load, ping and uptime. An offline judge is asleep, not broken: plain words, never a warning colour. */
+/**
+ * One judge as a row of the judges card: the online dot and name, then load, ping and uptime. An
+ * offline judge is asleep, not broken: plain words, never a warning colour.
+ */
 const props = defineProps<{ judge: RuntimeJudge; now: number }>();
 const uptime = computed(() =>
   props.judge.startedAt ? uptimeSince(props.judge.startedAt, props.now) : null,

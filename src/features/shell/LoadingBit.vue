@@ -16,13 +16,8 @@ import { LOADING_TIMING } from './use-loading-phase';
 import type { LoadingPhase } from './use-loading-phase';
 
 /**
- * The loading swarm: decorative Bits (fixed, aria-hidden, pointer-events none) wandering in the gutters beside the content
- * column, or along the bottom of the viewport where the gutters are too narrow (`loadingLanes`), so they never cover the
- * header or the page. One animation loop steps every Bit and writes its transform straight to the DOM; only the leg frame
- * goes through Vue. The lanes are measured every frame, so a resize or a layout change moves them at once.
- * - walking: the Bits wander, each in its lane (a Bit outside it walks straight back in).
- * - fading: the content has painted; the Bits stop where they stand and the layer fades out.
- * Under reduced motion one Bit stands in the bottom-left corner and nothing moves. A hidden tab pauses the loop.
+ * Decorative Bits that walk beside the content while the page loads. The loop writes transforms
+ * straight to the DOM, outside Vue.
  */
 const props = defineProps<{ phase: LoadingPhase }>();
 

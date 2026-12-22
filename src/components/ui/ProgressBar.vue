@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { Progress } from '@/components/shadcn/progress';
 
-/** `positive`/`negative` are the old names of `success`/`danger`. */
+/** `positive` and `negative` mean the same as `success` and `danger`. */
 export type ProgressTone = 'accent' | 'success' | 'warning' | 'danger' | 'positive' | 'negative';
 
 const props = withDefaults(
@@ -16,8 +16,14 @@ const props = withDefaults(
   { max: 100, tone: 'accent' },
 );
 
-/** shadcn's indicator is `bg-primary`; a tone recolours it through its `data-slot` (a deeper selector than the utility). */
-/** Progress reads its value as a percentage, so the fill is passed as one; the readout keeps the caller's own value and max. */
+/**
+ * shadcn's indicator is `bg-primary`; a tone recolours it through its `data-slot` (a deeper
+ * selector than the utility).
+ */
+/**
+ * Progress reads its value as a percentage, so the fill is passed as one; the readout keeps the
+ * caller's own value and max.
+ */
 const FILLS: Record<ProgressTone, string> = {
   accent: '',
   success: '[&>[data-slot=progress-indicator]]:bg-positive',

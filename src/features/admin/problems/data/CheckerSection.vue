@@ -14,7 +14,8 @@ import { numberBoxValue } from '../../ui/form/number-box';
 import type { DataForm } from './test-cases';
 
 /**
- * The judging settings above the test list. Basic: the checker type and the input/output method. Advanced: the checker's
+ * The judging settings above the test list. Basic: the checker type and the input/output method.
+ * Advanced: the checker's
  * rule and options, how the program runs, then the rarely used output options.
  */
 const form = defineModel<DataForm>({ required: true });

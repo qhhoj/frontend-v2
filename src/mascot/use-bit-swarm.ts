@@ -3,8 +3,8 @@ import { hopOffset, legStep } from './bit-walk';
 import type { Column, Walker } from './bit-walk';
 
 /**
- * The DOM side shared by every swarm of walking Bits (the loading swarm, the roaming Bits): one animation loop, and a placer
- * that writes each Bit's position straight to its element as a transform. Only the leg frame goes through Vue.
+ * The DOM side of walking Bits. Positions go straight to the elements as transforms, and only the
+ * leg frame goes through Vue.
  */
 
 /** The viewport a fixed layer covers: measured without the scrollbar. */
@@ -13,10 +13,7 @@ export const viewportSize = () => ({
   height: document.documentElement.clientHeight,
 });
 
-/**
- * The content column of the page: the content box of the element marked `data-page-column` (the public header, whose edges
- * every page column shares), or null where there is none (admin and sign-in layouts).
- */
+/** The content box of the `data-page-column` element, or null on a layout without one. */
 export function pageColumn(): Column | null {
   const element = document.querySelector<HTMLElement>('[data-page-column]');
   if (!element) return null;
@@ -29,8 +26,8 @@ export function pageColumn(): Column | null {
 }
 
 /**
- * Elements of a swarm (`SwarmBit` roots, bound with `bind(index)`) and the writer of their transforms. `place` moves the box
- * (with its hop) and flips the sprite to face the walker's way; `clear` hands the boxes back to their CSS position.
+ * `place` moves a Bit and turns it to face its way. `clear` returns the boxes to their CSS
+ * position.
  */
 export function useBitPlacement() {
   const legSteps = ref<boolean[]>([]);
@@ -65,8 +62,8 @@ export function useBitPlacement() {
 }
 
 /**
- * One requestAnimationFrame loop calling `tick` with the time since the previous frame (0 on the first one after a start).
- * `start` does nothing while running or while the tab is hidden; `stop` forgets the clock, so a restart never jumps.
+ * `tick` gets 0 on the first frame after a start, and `stop` forgets the clock, so that a restart
+ * never jumps.
  */
 export function useFrameLoop(tick: (frameMs: number) => void) {
   let frameId = 0;

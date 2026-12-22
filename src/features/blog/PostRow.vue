@@ -9,7 +9,10 @@ import PostVote from './PostVote.vue';
 import { summaryExcerpt } from './post-summary';
 import { postStateOf } from './post-state';
 
-/** One post as a row: a two-line title, a muted two-line excerpt, then author, date and comments with the vote at the end of that line, as on a pinned card. */
+/**
+ * One post as a row: a two-line title, a muted two-line excerpt, then author, date and comments
+ * with the vote at the end of that line, as on a pinned card.
+ */
 const props = defineProps<{ post: PostListItem }>();
 const locale = useLocaleStore();
 /** Lists that include unpublished posts (an organization's admins, staff) mark them. */

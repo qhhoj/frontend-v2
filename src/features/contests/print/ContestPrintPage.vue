@@ -18,7 +18,10 @@ import ContestPrintProblem from './ContestPrintProblem.vue';
 import { usePrintPageRules } from './print-page-css';
 import './contest-print.css';
 
-/** `/contests/:key/all`: every statement of the contest on one page, for printing or saving as PDF. Shown only where the problems tab shows its table. */
+/**
+ * `/contests/:key/all`: every statement of the contest on one page, for printing or saving as PDF.
+ * Shown only where the problems tab shows its table.
+ */
 const route = useRoute();
 const { t } = useI18n();
 const locale = useLocaleStore();

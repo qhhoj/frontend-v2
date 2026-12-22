@@ -31,10 +31,7 @@ const original = computed<QuotaForm>(() =>
 const form = ref<QuotaForm>({ credits: '', storageMib: '', unlimited: false });
 const errors = ref<{ credits?: string; storageMib?: string }>({});
 const isLoaded = computed(() => detail.data.value !== undefined);
-/**
- * The form starts from the stored values when the dialog opens, for another organization, or when the first data of one arrives.
- * A refetch of the same data (window focus brings new live counters) must not wipe what staff typed.
- */
+/** A refetch of the same data, for example on window focus, must not wipe what staff typed. */
 watch([visible, () => props.slug, isLoaded], ([isOpen]) => {
   if (isOpen) form.value = { ...original.value };
   errors.value = {};

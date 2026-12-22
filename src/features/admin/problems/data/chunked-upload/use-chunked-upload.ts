@@ -21,7 +21,10 @@ export const FILE_UNREADABLE = 'file_unreadable';
 
 const HASH_SLICE_BYTES = 8 * 1024 * 1024;
 const CHUNK_RETRY = { attempts: 5, baseDelayMs: 1000 };
-/** Complete can outlast Cloudflare's 100 s on a large archive: the retries (409 `busy` while it runs) wait about a minute, and a repeated complete answers the stored data. */
+/**
+ * Complete can outlast Cloudflare's 100 s on a large archive: the retries (409 `busy` while it
+ * runs) wait about a minute, and a repeated complete answers the stored data.
+ */
 const COMPLETE_RETRY = { attempts: 6, baseDelayMs: 2000 };
 /** A chunk that has not arrived in this long is on a dead connection: sent again (48 MiB at about 160 kB/s). */
 const CHUNK_TIMEOUT_MS = 5 * 60 * 1000;
@@ -101,11 +104,9 @@ async function hashFile(file: File, signal: AbortSignal, onRead: (bytes: number)
 }
 
 /**
- * A data archive sent in chunks: hash, create the session, send the chunks the server lacks one at a time (each retried
- * with backoff), complete. An upload stopped by a failure the server allows to retry stays `interrupted` (for the
- * problem it was started on): picking the same file again, or resuming, continues it in this tab. `cancel`, and leaving
- * the page (the tab asks first), stop it and drop the session; once the server is storing it (cancel refused), it is `finishing`: the upload
- * waits for the real outcome instead. After a rename, the same file picked under the new code goes on with the session.
+ * Sends a data archive in chunks. A retryable failure keeps the session, so the same file continues
+ * it, also after a rename of the problem.
+ * Once the server is storing the file, cancel is refused and the upload waits for the outcome.
  */
 export function useChunkedUpload(code: () => string, problemId: () => string) {
   const phase = ref<ChunkedPhase | null>(null);
@@ -171,9 +172,8 @@ export function useChunkedUpload(code: () => string, problemId: () => string) {
   }
 
   /**
-   * Complete with retries. Once `finishing`, rounds of retries go on, with a backoff (or the server's `Retry-After`)
-   * between them, until the server answers the stored data or a refusal; a wait past `FINISHING_MAX_MS` ends the
-   * upload instead (the 429 itself, or `UPLOAD_STILL_PROCESSING`), its session kept.
+   * After a refused cancel (`finishing`), retries go on until the server answers. A wait past
+   * `FINISHING_MAX_MS` ends the upload and keeps its session.
    */
   async function completeStored(current: InterruptedUpload, signal: AbortSignal) {
     let deadline: number | null = null;
@@ -225,7 +225,11 @@ export function useChunkedUpload(code: () => string, problemId: () => string) {
     }
   }
 
-  /** A cancel ends as `UPLOAD_CANCELLED` (dropping a session a create answered meanwhile); a refusal that ends the session drops it; a rename sets it aside for the new code; any other keeps it to resume. */
+  /**
+   * A cancel ends as `UPLOAD_CANCELLED` (dropping a session a create answered meanwhile); a refusal
+   * that ends the session drops it; a rename sets it aside for the new code; any other keeps it to
+   * resume.
+   */
   function settleFailure(error: unknown, signal: AbortSignal): unknown {
     if (signal.aborted) {
       discard();
@@ -239,7 +243,10 @@ export function useChunkedUpload(code: () => string, problemId: () => string) {
     return error;
   }
 
-  /** Forgets the interrupted session and asks the server to drop it, retried while a chunk still holds it (best effort: it expires anyway). */
+  /**
+   * Forgets the interrupted session and asks the server to drop it, retried while a chunk still
+   * holds it (best effort: it expires anyway).
+   */
   function discard() {
     const stopped = interrupted.value;
     interrupted.value = null;
@@ -258,8 +265,8 @@ export function useChunkedUpload(code: () => string, problemId: () => string) {
   }
 
   /**
-   * The server drops the session only if it is not storing it. 409 `busy` (storing now) makes the upload `finishing`;
-   * any other failure leaves it running with Hủy still offered (404: already stored, the complete answers it).
+   * The server drops the session only if it is not storing it. A `busy` answer makes the upload
+   * `finishing`, and any other failure leaves it running.
    */
   async function cancelCompleting() {
     const running = controller;
@@ -278,7 +285,10 @@ export function useChunkedUpload(code: () => string, problemId: () => string) {
     }
   }
 
-  /** Leaving stops everything at once, `finishing` included: the server finishes without us, nobody is shown a result. */
+  /**
+   * Leaving stops everything at once, `finishing` included: the server finishes without us, nobody
+   * is shown a result.
+   */
   onScopeDispose(() => {
     controller?.abort();
     discard();

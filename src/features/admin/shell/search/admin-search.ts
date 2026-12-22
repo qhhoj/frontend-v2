@@ -137,7 +137,10 @@ export const PALETTE_GROUPS: readonly PaletteGroupId[] = [
   ...RECORD_SOURCES.map((source) => source.group),
 ];
 
-/** The option after (`step` 1) or before (`step` -1) the active one, wrapping around; the first one when none is active. */
+/**
+ * The option after (`step` 1) or before (`step` -1) the active one, wrapping around; the first one
+ * when none is active.
+ */
 export function steppedKey(
   entries: readonly PaletteEntry[],
   activeKey: string | null,

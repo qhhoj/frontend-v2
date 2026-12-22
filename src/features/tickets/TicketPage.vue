@@ -38,7 +38,10 @@ const cannedContext = computed(() =>
   ticket.value?.can.assign ? cannedContextOf(ticket.value) : null,
 );
 
-/** The new-ticket page opens this ticket with `ticketSent`. The flag is read once and cleared, so a reload does not greet again. */
+/**
+ * The new-ticket page opens this ticket with `ticketSent`. The flag is read once and cleared, so a
+ * reload does not greet again.
+ */
 function takeSentFlag(current: Router): boolean {
   const sent = current.options.history.state.ticketSent === true;
   if (sent) window.history.replaceState({ ...window.history.state, ticketSent: false }, '');

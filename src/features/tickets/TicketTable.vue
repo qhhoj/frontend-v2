@@ -14,7 +14,10 @@ import TicketLinkChip from './TicketLinkChip.vue';
 import TicketStatusPill from './TicketStatusPill.vue';
 import { shortTicketId } from './ticket-filters';
 
-/** The ticket list: the kit `DataTable`; a row opens the ticket. Below 640 px each row is a card (title, status, facts). */
+/**
+ * The ticket list: the kit `DataTable`; a row opens the ticket. Below 640 px each row is a card
+ * (title, status, facts).
+ */
 defineProps<{
   tickets: TicketListItem[];
   loading?: boolean;

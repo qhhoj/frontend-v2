@@ -3,9 +3,8 @@ import type { Ref } from 'vue';
 import type { Language } from '@/api/types/problems';
 
 /**
- * Keeps the editor filled with the selected text language's template. A new language replaces the content only
- * while it is empty or still the template written last, so the viewer's own code is never lost. A file-only
- * language leaves the content alone for the way back. `isPicked`: the viewer chose a language themselves.
+ * A new language's template replaces the editor content only while it is empty or still a template,
+ * so the viewer's code is never lost.
  */
 export function useSourceTemplate(
   language: Ref<Language | null>,

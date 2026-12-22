@@ -14,7 +14,10 @@ export const usePostsQuery = (feed: MaybeRefOrGetter<PostFeed>, page: MaybeRefOr
   });
 };
 
-/** An empty id (the editor's new post) fetches nothing. The editor passes `staleTime: 0`, so it always reads the stored copy. */
+/**
+ * An empty id (the editor's new post) fetches nothing. The editor passes `staleTime: 0`, so it
+ * always reads the stored copy.
+ */
 export const usePostQuery = (
   id: MaybeRefOrGetter<string>,
   options: { staleTime?: number } = {},

@@ -1,11 +1,5 @@
-// The rules of the raw-element ratchet (scripts/raw-elements.mjs): what each one finds in a file and the kit part to use
-// instead. Three kinds:
-// - raw template elements (`<button>`, `<input>` by type, `<select>`, `<textarea>`, `<table>`, `<details>`, `<dialog>`), in
-//   any letter case (`<BUTTON>` renders a button too) and through `<component :is="'button'">`; a capitalised tag that
-//   names an import (`<Select>` from the kit) is that component, not the element;
-// - imports that bypass the kit (scripts/wrapper-imports.mjs);
-// - class words the standard retires: `uppercase` labels, fixed `size-/h-/min-h-[N px|rem]`, opacity on a
-//   disabled state, and `verdict-*` colours outside the verdict parts.
+// The rules of the raw-element check: raw elements such as `<button>`, imports that bypass the kit,
+// and retired classes. Each rule names the kit part to use instead.
 import { classTokens, COMMENT_LINE, utilityOf } from './class-tokens.mjs';
 import { importUses, isKit } from './wrapper-imports.mjs';
 

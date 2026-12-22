@@ -11,10 +11,7 @@ interface Answer {
   available: boolean;
 }
 
-/**
- * Asks the server about one name at a time, after a pause. Owns the debounce, the abort, the per-name cache and the
- * 429 stop; `current` tells it which text is on screen so an answer about older text is kept only in the cache.
- */
+/** `current` returns the text on screen, so an answer about older text only goes to the cache. */
 function createAvailabilityAsker(current: () => string) {
   const answer = ref<Answer | null>(null);
   const asking = ref<string | null>(null);
@@ -44,7 +41,10 @@ function createAvailabilityAsker(current: () => string) {
     }
   }
 
-  /** Answers from the cache at once, or asks after the pause. Malformed, empty and rate-limited names are never asked. */
+  /**
+   * Answers from the cache at once, or asks after the pause. Malformed, empty and rate-limited
+   * names are never asked.
+   */
   function schedule(name: string) {
     if (rateLimited || name === '' || usernameProblem(name) !== null) return;
     const cached = known.get(name);
@@ -67,10 +67,8 @@ function statusOf(
 }
 
 /**
- * Once the viewer pauses, a well-formed username is asked at `GET /auth/username-available` (30 per 10 minutes
- * per IP). `checking` from the keystroke until the answer, then the confirmed answer for the exact current text;
- * `idle` for a malformed or empty text, after an error, and for good after a 429. Registration stays the authority,
- * so nothing here may block a submit.
+ * The endpoint allows 30 requests per 10 minutes per IP, so a 429 stops asking for good.
+ * Registration is the authority, so the status never blocks a submit.
  */
 export function useUsernameAvailability(username: MaybeRefOrGetter<string>) {
   const asker = createAvailabilityAsker(() => toValue(username));

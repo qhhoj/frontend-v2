@@ -14,8 +14,8 @@ export function useSubmitFullscreenPreference() {
 }
 
 /**
- * While `active`: the page behind does not scroll (the root element: it owns the viewport scrollbar). Entering moves focus to `panel`; leaving returns it to the
- * expand button (not on first render, where the panel was never entered by the viewer).
+ * While `active`, the root element does not scroll. Focus moves to `panel` on entry and back to the
+ * expand button on exit.
  */
 export function useFullscreenEffects(active: Ref<boolean>, panel: Ref<HTMLElement | null>) {
   const root = document.documentElement.style;

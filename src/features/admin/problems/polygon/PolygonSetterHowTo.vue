@@ -2,10 +2,14 @@
 import CopyButton from '@/components/CopyButton.vue';
 
 /**
- * What a problem setter does: share the problem with the account, build a package, paste its link; shared by the settings
- * block and the link step (`headless` there: the fold around it carries the title).
+ * What a problem setter does: share the problem with the account, build a package and paste its
+ * link.
  */
-defineProps<{ accountName: string; headless?: boolean }>();
+defineProps<{
+  accountName: string;
+  /** True inside a fold that already carries the title. */
+  headless?: boolean;
+}>();
 const STEPS = ['access', 'package', 'paste'] as const;
 </script>
 

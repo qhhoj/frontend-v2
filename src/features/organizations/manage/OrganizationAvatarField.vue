@@ -10,10 +10,7 @@ import FormField from '@/components/ui/FormField.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { initialsOf, tileClass } from '../org-visuals';
 
-/**
- * The organization's avatar: a round tile (the image, or initials) that opens the file picker, a "Đổi ảnh" button and a
- * "Dùng URL" link that discloses the URL box. Without upload permission the URL box is always shown.
- */
+/** Without upload permission the URL box is always shown. */
 const logo = defineModel<string>({ required: true });
 /** True while an upload runs, so the form holds its save. */
 const isUploading = defineModel<boolean>('uploading', { default: false });

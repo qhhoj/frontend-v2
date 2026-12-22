@@ -20,7 +20,7 @@ const unavailable = computed(
 
 <template>
   <SettingsLayout>
-    <!-- Export request and download are private data: the backend refuses them to staff (Decision 17), so nothing is asked or offered. -->
+    <!-- An export is private data, so the backend refuses it to staff who view as the user. -->
     <Card
       v-if="session.impersonatorId !== null"
       padding="lg"

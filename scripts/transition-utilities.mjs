@@ -1,6 +1,7 @@
-// Motion is colour, border and opacity only. Tailwind's bare `transition`, `transition-all` and `transition-transform`
-// also animate transform, filter and layout properties, so a hover or focus change slides or blurs. Use `transition-colors` (or `transition-opacity`).
-// Real motion, a thing that moves on purpose, keeps `transition-transform`: list it in ALLOWED with the reason.
+// Refuses bare `transition`, `transition-all` and `transition-transform`, which also animate layout
+// and movement.
+// Fix: use `transition-colors` or `transition-opacity`. Real motion goes in `ALLOWED` with the
+// reason.
 import { classTokens, utilityOf } from './class-tokens.mjs';
 
 const BARE = /^transition(?:-all|-transform)?$/;
@@ -34,7 +35,10 @@ export const ALLOWED = {
   'features/organizations/manage/OrganizationInfoForm.vue': { 'transition-transform': CHEVRON },
 };
 
-/** The bare transition classes in the string literals of one source line, without their variants; comment lines are ignored. */
+/**
+ * The bare transition classes in the string literals of one source line, without their variants;
+ * comment lines are ignored.
+ */
 export const bareTransitions = (line) =>
   classTokens(line)
     .map(utilityOf)

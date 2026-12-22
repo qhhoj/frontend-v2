@@ -14,13 +14,11 @@ import LanguageFilterSelect from '../LanguageFilterSelect.vue';
 import SubmissionProblemPicker from './SubmissionProblemPicker.vue';
 import type { ProblemPickerSource } from './problem-picker-options';
 
-/**
- * "Bộ lọc nâng cao": the filters the chips above the list do not set. The problem box is a typed code for the whole
- * site and a picker of the scope's problems otherwise; `showUser` is off when the scope pins the user.
- */
+/** The filters that the quick chips do not set. */
 const props = defineProps<{
   filters: SubmissionFilters;
   problemSource: ProblemPickerSource;
+  /** False when the scope pins the user. */
   showUser: boolean;
   showStatusGroups: boolean;
   /** The language choice. */
@@ -28,7 +26,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ update: [patch: Partial<SubmissionFilters>]; reset: [] }>();
 
-/** The mock-up's six; a URL may carry any other valid result, the table's empty state then names it. */
+/** The results on offer. A URL may carry any other valid one, and the empty state then names it. */
 const RESULT_CHOICES: readonly SubmissionResult[] = ['AC', 'WA', 'TLE', 'MLE', 'RTE', 'CE'];
 const STATUS_GROUPS: readonly StatusGroup[] = ['grading', 'final'];
 

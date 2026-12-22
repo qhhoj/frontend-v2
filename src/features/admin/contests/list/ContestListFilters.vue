@@ -12,7 +12,10 @@ import {
 } from './contest-list-filters';
 import type { ContestFilterPatch, ContestListFilters } from './contest-list-filters';
 
-/** The "Bộ lọc" panel of the staff contest list: scope, tag, rating, sort and start dates; every change lands in the address. */
+/**
+ * The "Bộ lọc" panel of the staff contest list: scope, tag, rating, sort and start dates; every
+ * change lands in the address.
+ */
 defineProps<{ filters: ContestListFilters }>();
 const emit = defineEmits<{ change: [patch: ContestFilterPatch] }>();
 const { data: tags } = useContestTagsQuery();

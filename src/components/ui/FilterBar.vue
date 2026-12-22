@@ -13,18 +13,16 @@ export interface ActiveFilter {
 }
 
 /**
- * One filter row above a list : a search box applied 250 ms after typing stops, inline
- * selects (`selects` slot), the view switch (`view` slot), a "Bộ lọc (2)" button that opens the
- * `filters` panel, and the result count at the right; the row wraps on narrow screens. Active filters show as removable
- * chips under the row, with "clear all" (`clear-all`) after them. `exact` is an exact code or username match: a
- * "Mở hcmus41c ↵" row appears under the box and Enter opens it. No apply buttons: the consumer writes every change to the
+ * One filter row above a list. It has no apply button, so the caller writes every change to the
  * query string.
  */
 const props = withDefaults(
   defineProps<{
     searchLabel?: string;
     resultText?: string;
+    /** An exact code or username match, shown under the box; Enter opens it. */
     exact?: { label: string; to: RouteLocationRaw } | null;
+    /** The active filters, shown as removable chips. */
     chips?: ActiveFilter[];
     filterCount?: number;
   }>(),
@@ -75,8 +73,8 @@ const cancelAwaited = () => (awaitedText = null);
 onBeforeUnmount(cancelAwaited);
 
 /**
- * Enter opens the exact match for the text in the box. While the pause is still pending, `exact` was made from older text:
- * apply the typed text now and open once `exact` follows it. The wait ends at the next key, the next Enter or unmount.
+ * Enter opens the exact match. If the search delay is still running, `exact` is stale, so the text
+ * applies now and the page opens when `exact` follows.
  */
 function openExact(event: KeyboardEvent) {
   event.preventDefault();

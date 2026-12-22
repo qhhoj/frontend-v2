@@ -7,8 +7,8 @@ import { resetToastHost } from '@/components/ui/use-toast';
 import { takeUnmatchedRequests } from './mock-api';
 
 /**
- * BroadcastChannel reaches every test file running in this process: each file gets its own channel names, and every
- * channel a test opened (the session store's included) is closed after it, so a store never hears another test's tabs.
+ * BroadcastChannel reaches every test file in this process. Each file gets its own channel names,
+ * and its channels close afterwards.
  */
 const openChannels: BroadcastChannel[] = [];
 const channelScope = crypto.randomUUID();
@@ -23,7 +23,7 @@ globalThis.BroadcastChannel = class extends NativeBroadcastChannel {
 beforeEach(() => {
   installFakeEventSource(); // jsdom has no EventSource; pages with a live feed open one on mount
   stubMatchMedia();
-  // A strong device by default: low-power `auto` must stay off unless a spec passes weak hints (src/theme/low-power.ts).
+  // A strong device by default, so that low-power `auto` stays off unless a spec passes weak hints.
   Object.defineProperty(navigator, 'hardwareConcurrency', { value: 8, configurable: true });
   Object.defineProperty(navigator, 'deviceMemory', { value: 8, configurable: true });
   Element.prototype.scrollIntoView = vi.fn(); // jsdom has none; Reka lists scroll the highlighted item into view

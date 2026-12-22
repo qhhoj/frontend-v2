@@ -21,9 +21,8 @@ export const reconnectAnnouncementStream = (key: string): void =>
   reconnectLiveStream(announcementStream(key));
 
 /**
- * The contest's SSE stream (ids only): a new id refetches the list and says the new title once; a resync refetches
- * silently. One stream per contest: the app shell's for the contest the viewer is in, a contest page's for any other
- * running contest; open only while `isStreaming`.
+ * The contest's SSE stream, which sends ids only. A new id refetches the list and speaks the new
+ * title once.
  */
 export function useAnnouncementFeed(key: Ref<string>, isStreaming: Ref<boolean>) {
   const queryClient = useQueryClient();

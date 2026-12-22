@@ -37,7 +37,8 @@ const hasActionRow = computed(() => session.status === 'authenticated');
       class="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-8"
     >
       <div data-skeleton-region="countdown" class="flex items-center gap-3">
-        <!-- The stopwatch Bit box: 32 rows of 3 px on a phone; from md up a running contest's notice-size Bit and timer (98 px). -->
+        <!-- The stopwatch Bit box: 32 rows of 3 px on a phone; from md up a running contest's
+             notice-size Bit and timer (98 px). -->
         <SkeletonBlock round class="size-24 shrink-0 md:size-[98px]" />
         <div class="flex min-w-0 flex-1 flex-col">
           <p class="text-caption"><SkeletonBlock text class="w-20" /></p>

@@ -23,7 +23,10 @@ export interface SubmissionLiveState {
 
 type StoredRow = { status: SubmissionStatus; result: SubmissionResult | null };
 
-/** What a finished grading changes: the list, detail and stats. The source (up to 64 KB) never changes, so it is not refetched. */
+/**
+ * What a finished grading changes: the list, detail and stats. The source (up to 64 KB) never
+ * changes, so it is not refetched.
+ */
 const SUBMISSION_SCOPES_TO_REFRESH: unknown[] = ['list', 'detail', 'stats'];
 const changesWithGrading = (queryKey: readonly unknown[]) =>
   queryKey[0] === 'submissions' && SUBMISSION_SCOPES_TO_REFRESH.includes(queryKey[1]);
@@ -65,7 +68,10 @@ function followSubmission(id: string, state: SubmissionLiveState, hooks: FollowH
     state.stale = false;
     hooks.onFinished();
   }
-  /** The stored row is the truth when events were lost (`resync`) or the stream is gone: then the state is `stale` until a read finds it final. */
+  /**
+   * The stored row is the truth when events were lost (`resync`) or the stream is gone: then the
+   * state is `stale` until a read finds it final.
+   */
   async function rereadRow(streamIsDead: boolean) {
     const row = await fetchSubmission(id).catch(() => null);
     if (!hooks.isCurrent() || isOver) return;
@@ -86,8 +92,9 @@ function followSubmission(id: string, state: SubmissionLiveState, hooks: FollowH
 }
 
 /**
- * Follows one submission over SSE; once finished it reads the stored row (result and points live in REST) and refreshes the list, detail and stats.
- * `viewer` is the account the tab is signed in as: another one reopens the stream, which the server authorised for the previous one.
+ * Follows one submission over SSE and reads the stored row once it finishes, because REST holds the
+ * result and points.
+ * A change of `viewer` reopens the stream, which the server authorised for the old account.
  */
 export function useSubmissionStatus(
   submissionId: Ref<string | null>,

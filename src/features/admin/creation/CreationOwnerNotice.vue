@@ -3,11 +3,12 @@ import AppButton from '@/components/ui/AppButton.vue';
 import Notice from '@/components/ui/Notice.vue';
 import type { CreationKind } from './creation-scope';
 
-/**
- * What the owner picker says when it has nothing to offer. `none`: the viewer may create in organizations but the list came
- * back empty, so the notice says who may create and leads to the organizations; `failed`: the list did not load, retry.
- */
-defineProps<{ kind: CreationKind; reason: 'none' | 'failed' }>();
+/** What the owner picker says when it has no organization to offer. */
+defineProps<{
+  kind: CreationKind;
+  /** `none`: the list is empty. `failed`: the list did not load. */
+  reason: 'none' | 'failed';
+}>();
 defineEmits<{ retry: [] }>();
 </script>
 

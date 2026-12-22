@@ -1,6 +1,6 @@
 /**
- * The segment a pasted link holds after `/<section>/`: `https://host/problems/aplusb?tab=x#y` with section `problems` is
- * `aplusb`. Accepts a full URL or a bare path; any other text is not a link, so null.
+ * The segment after `/<section>/` in a pasted URL or path, such as `aplusb` in
+ * `/problems/aplusb?tab=x`. Null for other text.
  */
 export function pastedLinkSegment(text: string, section: string): string | null {
   const pathname = pathOf(text.trim());

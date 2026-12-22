@@ -14,7 +14,7 @@ export function judgeStatus(judge: Judge): JudgeStatus {
   return judge.online ? 'online' : 'offline';
 }
 
-/** The API gives the ping in seconds; the board shows whole milliseconds. */
+/** The API gives the ping in seconds, and the page shows whole milliseconds. */
 export const pingMs = (ping: number | null) => (ping === null ? null : Math.round(ping * 1000));
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
@@ -39,7 +39,6 @@ export function judgeStats(judges: Judge[]) {
 
 export type JudgeStats = ReturnType<typeof judgeStats>;
 
-/** Legacy changelist order: online first, then by name. */
 export const sortJudges = (judges: Judge[]): Judge[] =>
   [...judges].sort(
     (first, second) =>

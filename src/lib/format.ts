@@ -28,10 +28,7 @@ export const formatNumber = (
     useGrouping,
   }).format(value);
 
-/**
- * The score to print with at most `fractionDigits` decimals out of `max`: a score short of `max` stays short of it once
- * rounded (99.995 of 100 prints 99.99, never 100). Without a known `max` it is the score itself.
- */
+/** Keeps a score below `max` after rounding: 99.995 of 100 prints 99.99, never 100. */
 export const scoreBelowFull = (
   points: number,
   max: number | null | undefined,
@@ -42,15 +39,15 @@ export const scoreBelowFull = (
     : Math.min(points, max - 10 ** -fractionDigits);
 
 /**
- * A score known to fall short of a maximum the caller does not have (its cases did): cut, not rounded, to `fractionDigits`,
- * so it never prints as that maximum (999.999 prints 999.9 at one decimal). The `toFixed` drops float noise first.
+ * Cuts, not rounds, a score known to fall short of an unknown maximum, so that 999.999 never prints
+ * as 1000. `toFixed` removes float noise first.
  */
 export const scoreCut = (points: number, fractionDigits: number): number => {
   const scale = 10 ** fractionDigits;
   return Math.floor(Number((points * scale).toFixed(6))) / scale;
 };
 
-/** A problem's points as the old site showed them: `1500p` when tests score partially, else `1500`. */
+/** A problem's points, with the suffix `p` when tests score partially: `1500p`. */
 export const formatProblemPoints = (points: number, partial: boolean, locale: Locale) =>
   `${formatNumber(points, locale, 2, false)}${partial ? 'p' : ''}`;
 
@@ -80,7 +77,7 @@ export const initials = (name: string) =>
 /** `seconds` with one decimal, two when needed: 1 -> `1.0s`, 0.25 -> `0.25s`. */
 export const formatTimeLimit = (seconds: number) =>
   `${Number.isInteger(seconds * 10) ? seconds.toFixed(1) : seconds.toFixed(2)}s`;
-/** Problem and case memory are KiB (legacy `memory_limit`). */
+/** Problem and case memory is in KiB. */
 export const formatMemoryLimit = (kib: number) => `${Number((kib / 1024).toFixed(1))}MB`;
 export const formatCaseTime = (seconds: number) => `${seconds.toFixed(2)}s`;
 export const formatCaseMemory = (kib: number) =>

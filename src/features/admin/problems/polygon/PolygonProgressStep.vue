@@ -22,12 +22,8 @@ import ImportSummaryTable from './ImportSummaryTable.vue';
 import LocalEditsList from './LocalEditsList.vue';
 
 /**
- * Step 3 (progress option B): the outcome first (header, one segment per step), then its cause and fix or the
- * conversion summary, then its one action: "Thử lại" after a failure that may pass by itself, "Sửa thiết lập" back to the
- * options kept in the wizard (`canEdit`), "Đồng bộ lại" after a post-commit failure or a failed sync that may pass,
- * "Sửa tùy chọn đồng bộ" to the problem's Polygon card when a sync's options failed, "Kiểm tra lại" after polling gave up.
- * A finished sync also says which judging settings it kept as edited on QHHOJ and which it took from the package.
- * A sync answered with the job id already followed (one id per problem and package) is polled again.
+ * Step 3 of the import: the outcome, then its cause or summary, then one next action.
+ * A sync may answer with the job id already followed, and then the job is polled again.
  */
 const props = defineProps<{ jobId: string; body: PolygonImportBody | null; canEdit: boolean }>();
 const emit = defineEmits<{

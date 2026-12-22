@@ -37,8 +37,9 @@ defineExpose({
     </AppButton>
   </header>
   <header v-else>
-    <!-- The drag zone is its own strip: pointer capture on the whole header would swallow the button's click. Dragging only
-         collapses, so the collapsed bar has none and stays one 56 px row. -->
+    <!-- The drag zone is its own strip: pointer capture on the whole header would swallow the
+         button's click. Dragging only collapses, so the collapsed bar has none and stays one 56 px
+         row. -->
     <div
       class="flex h-6 touch-none items-center justify-center"
       @pointerdown="drag.onPointerdown"

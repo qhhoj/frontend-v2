@@ -18,10 +18,8 @@ import type { AdminColumn } from '../ui/table/table-columns';
 import { queueLocation } from './ticket-queue';
 
 /**
- * The rows as the server returned them: the status is the server's filter, so nothing is filtered here. "Xử lý" shows who
- * handles each ticket. With a ticket open beside the list (`narrow`) it shrinks to avatars, the message count
- * steps aside, "Gần nhất" turns relative (the full time in its title), and the status chip goes when the status filter
- * already says it.
+ * The ticket rows as the server returned them. The server filters by status, so nothing is filtered
+ * here.
  */
 const props = defineProps<{
   items: TicketListItem[];
@@ -30,6 +28,7 @@ const props = defineProps<{
   error: unknown;
   filters: TicketListQuery;
   ticketId: string | null;
+  /** True when a ticket is open beside the list. */
   narrow: boolean;
 }>();
 defineEmits<{ retry: [] }>();

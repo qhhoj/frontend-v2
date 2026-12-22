@@ -25,8 +25,8 @@ const REMOVERS: Record<ProblemFileKind, (code: string) => Promise<unknown>> = {
 };
 
 /**
- * One problem upload: the address it returned. A PDF or material changes the stored address the detail shows,
- * so the detail is read again (after an upload or a removal); an image is only ever returned, never listed.
+ * A PDF or material changes a stored address, so the problem is read again. An image upload only
+ * returns an address.
  */
 export function useProblemUpload(kind: ProblemUploadKind, code: () => string) {
   const url = ref('');

@@ -15,9 +15,8 @@ function isTooLarge(source: string) {
 }
 
 /**
- * The source as text nodes and class-only spans, built from the text itself (never parsed as HTML), so
- * concatenating their text gives back exactly `source`. `null` means show it plain: no parser for `ace`,
- * a source too large, or a parser chunk that failed to load.
+ * Builds text nodes and spans and never parses HTML, so their text equals `source`.
+ * `null` means show it plain.
  */
 export async function highlightedNodes(source: string, ace: string | null): Promise<Node[] | null> {
   if (ace === null || isTooLarge(source)) return null;
@@ -44,7 +43,10 @@ export async function highlightedNodes(source: string, ace: string | null): Prom
 const latestCall = new WeakMap<HTMLElement, number>();
 let callCount = 0;
 
-/** Shows `source` in `target` at once as plain text, then swaps in the coloured nodes when they are ready, unless a newer call for `target` has started. */
+/**
+ * Shows `source` in `target` at once as plain text, then swaps in the coloured nodes when they are
+ * ready, unless a newer call for `target` has started.
+ */
 export async function showCode(target: HTMLElement, source: string, ace: string | null) {
   const call = ++callCount;
   latestCall.set(target, call);

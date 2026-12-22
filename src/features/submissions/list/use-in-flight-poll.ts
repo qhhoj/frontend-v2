@@ -13,8 +13,8 @@ interface InFlightPollOptions {
 }
 
 /**
- * The public feed carries no per-test frames, so while shown rows with a strip are judged the page is read again: after
- * 3 s, then 5 s and 10 s while nothing moved, only while the tab is visible, and for at most two minutes per row.
+ * The public feed has no per-test frames, so judged rows with a strip are polled, with growing
+ * delays, while the tab is visible.
  */
 export function useInFlightPoll({ rows, enabled, refetchRows }: InFlightPollOptions) {
   const firstSeen = new Map<string, number>();

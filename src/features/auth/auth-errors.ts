@@ -40,7 +40,10 @@ export function authErrorText(error: unknown): string {
   return translate(errorMessageKey(error));
 }
 
-/** Codes that arrive as the bare constraint name: `PasswordResetRequestDto.email` has no `context.code` (ask A1). */
+/**
+ * Codes that arrive as the bare constraint name, because `PasswordResetRequestDto.email` has no
+ * `context.code`.
+ */
 const ISSUE_ALIASES: Readonly<Record<string, string>> = { 'email.matches': 'email_invalid' };
 
 /** The translated text of an issue code, or null when the interface has none. */
@@ -61,7 +64,10 @@ export const hiddenIssueTexts = (error: unknown, visibleFields: readonly string[
         .flatMap((issue) => knownIssueText(issue) ?? [])
     : [];
 
-/** Field name -> its messages, translated and joined; from `issues`, else from the older `fields` map; empty for other errors. */
+/**
+ * Field name -> its messages, translated and joined; from `issues`, else from the older `fields`
+ * map; empty for other errors.
+ */
 export function fieldErrorTexts(error: unknown): Record<string, string> {
   if (!(error instanceof ApiError)) return {};
   const messages: [string, string][] = error.issues.length
@@ -78,7 +84,10 @@ export function fieldErrorTexts(error: unknown): Record<string, string> {
   return Object.fromEntries(joined);
 }
 
-/** What `/login?error=<code>` may carry after a social sign-in (`SocialService.loginError`); anything else is ignored. */
+/**
+ * What `/login?error=<code>` may carry after a social sign-in (`SocialService.loginError`);
+ * anything else is ignored.
+ */
 const CALLBACK_ERROR_CODES: readonly string[] = [
   'oauth_state',
   'oauth_failed',

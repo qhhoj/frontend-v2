@@ -11,8 +11,8 @@ interface MembershipCommand {
 }
 
 /**
- * Join, leave and request; each refreshes the organization and the viewer's own organization list, then calls `onDone`
- * with what succeeded. `onDone` runs even when the caller left the page meanwhile (a member's menu goes once they leave).
+ * Refreshes the organization and the viewer's data, then calls `onDone`, even when the caller has
+ * left the page meanwhile.
  */
 export function useMembership(
   slug: MaybeRefOrGetter<string>,

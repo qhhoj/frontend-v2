@@ -1,5 +1,8 @@
 <script setup lang="ts">
-/** Set by the staging deploy (`VITE_STAGING=1`, frontend-v2 deploy.yml): staging.qhhoj.com runs on the production api and data. */
+/**
+ * Set by the staging deploy (`VITE_STAGING=1`, frontend-v2 deploy.yml): staging.qhhoj.com runs on
+ * the production api and data.
+ */
 const isStaging = import.meta.env.VITE_STAGING === '1';
 </script>
 

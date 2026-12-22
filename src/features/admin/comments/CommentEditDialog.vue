@@ -8,7 +8,10 @@ import AdminField from '../ui/AdminField.vue';
 import { INPUT } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
-/** A moderator's edit of someone's comment (`judge.change_comment`): the full Markdown is loaded on open, saved as one `edit` revision. */
+/**
+ * A moderator's edit of someone's comment (`judge.change_comment`): the full Markdown is loaded on
+ * open, saved as one `edit` revision.
+ */
 const props = defineProps<{ commentId: string | null }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ saved: [] }>();
@@ -26,7 +29,10 @@ const save = useAdminMutation({
   },
 });
 
-/** Each open starts from the stored text, never a draft left from the last comment; a late answer for an earlier open is dropped. */
+/**
+ * Each open starts from the stored text, never a draft left from the last comment; a late answer
+ * for an earlier open is dropped.
+ */
 let openCount = 0;
 watch(visible, async (isOpen) => {
   const thisOpen = ++openCount;

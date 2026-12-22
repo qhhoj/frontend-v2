@@ -35,7 +35,10 @@ function textOf(value: unknown): string {
   return typeof value === 'string' ? value : JSON.stringify(value);
 }
 
-/** Admin lists show who joined and who left; the about text shows changed lines; other fields their old and new value. */
+/**
+ * Admin lists show who joined and who left; the about text shows changed lines; other fields their
+ * old and new value.
+ */
 function changeOf(
   field: string,
   before: unknown,

@@ -1,6 +1,5 @@
 /**
- * Layout of the ended-contests table, shared with its skeleton so loading and loaded tables have the same columns.
- * Below `lg` the format column goes (the least useful one) so the name, date, count and action fit a tablet.
+ * Layout of the ended-contests table, shared with its skeleton so that both have the same columns.
  */
 export const ENDED_TABLE_CLASS =
   'w-full min-w-[800px] table-fixed border-collapse text-sm lg:min-w-[980px]';

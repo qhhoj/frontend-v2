@@ -13,7 +13,10 @@ const { t } = useI18n();
 const router = useRouter();
 const session = useSessionStore();
 
-/** The session switches to the account; the staff cache is dropped by `useAccountCacheSync`, and the page goes home under the impersonation bar. */
+/**
+ * The session switches to the account; the staff cache is dropped by `useAccountCacheSync`, and the
+ * page goes home under the impersonation bar.
+ */
 const start = useAdminMutation({
   mutate: (userId: string) => session.startImpersonating(userId),
   onDone: () => {
@@ -21,7 +24,10 @@ const start = useAdminMutation({
   },
 });
 
-/** A 403 is the backend's refusal of a superuser target, a banned target or a second impersonation; the text says so. */
+/**
+ * A 403 is the backend's refusal of a superuser target, a banned target or a second impersonation;
+ * the text says so.
+ */
 const refusal = computed(() => {
   const error = start.failure.value;
   if (error === null) return null;

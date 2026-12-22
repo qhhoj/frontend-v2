@@ -2,10 +2,6 @@
 import BitSprite from '@/components/BitSprite.vue';
 import { BIT_PALETTES, PLACEMENT_LOOKS } from '@/mascot/bit-sprite';
 
-/**
- * Bit crying for the 404 page: a bare head with two tears running from the eyes and a puddle beneath. The caller sets the pixel size
- * by class (`[--bit-px:8px]`), which lands on the root. With a `label` the sprite is an image; without one it is decorative.
- */
 defineProps<{ label?: string }>();
 const TEAR = BIT_PALETTES.terracotta;
 /** Where the two tears start, in sprite pixels: just under each eye (columns 5 and 9, row 11) and staggered. */

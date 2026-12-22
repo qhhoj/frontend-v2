@@ -12,7 +12,8 @@ const canGoBack = computed(() => typeof window.history.state?.back === 'string')
 
 <template>
   <section class="page-column [--page-width:var(--qh-page-form)] sm:py-16">
-    <!-- An unknown address is a state panel with one Bit (the crying one), the way an unknown id is on the other pages. -->
+    <!-- An unknown address is a state panel with one Bit (the crying one), the way an unknown id is
+         on the other pages. -->
     <StatePanel
       kind="notFound"
       is-page-heading

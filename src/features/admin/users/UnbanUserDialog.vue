@@ -9,8 +9,8 @@ import { useAdminMutation } from '../ui/use-admin-mutation';
 import { invalidateUserModeration } from './users.queries';
 
 /**
- * Confirms lifting a site ban (`judge.ban_user`), for the user drawer and the profile header alike. Success toasts, refreshes
- * the user's page and lists, and closes; a refusal (409: not banned) stays inside the dialog.
+ * Confirms lifting a site ban (`judge.ban_user`). A refusal, such as 409 for a user who is not
+ * banned, stays in the dialog.
  */
 const props = defineProps<{ username: string }>();
 const visible = defineModel<boolean>('visible', { required: true });

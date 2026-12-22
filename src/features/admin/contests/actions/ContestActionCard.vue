@@ -10,10 +10,7 @@ import { CARD, buttonClass } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { isBusy } from './contest-actions';
 
-/**
- * One background action of the contest: its button, the confirm that guards it, and its live state from the status endpoint.
- * `unavailable` names why the server would refuse the action now; the button is then not offered at all.
- */
+/** One background action of the contest, with its confirm and its live state. */
 const props = defineProps<{
   id: string;
   title: string;
@@ -22,6 +19,7 @@ const props = defineProps<{
   confirmTitle: string;
   confirmLabel: string;
   permission?: string;
+  /** Why the server would refuse the action now. The button is then not offered. */
   unavailable?: string;
   state: ContestActionState;
   run: () => Promise<unknown>;
@@ -43,7 +41,10 @@ const mutation = useAdminMutation({
   },
 });
 
-/** A busy action opens nothing: the backend would queue a second job for the same contest. A refusal from an earlier try is cleared. */
+/**
+ * A busy action opens nothing: the backend would queue a second job for the same contest. A refusal
+ * from an earlier try is cleared.
+ */
 function open() {
   if (isBusyNow.value) return;
   mutation.reset();

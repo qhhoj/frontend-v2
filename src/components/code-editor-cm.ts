@@ -25,9 +25,8 @@ export interface EditorHandle {
 }
 
 /**
- * Themed only through CSS custom properties, so every theme and palette works unchanged.
- * Font, line height and the horizontal paddings equal the textarea fallback (styles.css `.code-editor-*`),
- * so swapping the two does not move a single line; keep them in step.
+ * Font, line height and horizontal padding equal the textarea fallback (`.code-editor-*` in
+ * styles.css), so a swap moves no line. Keep them in step.
  */
 const tokenTheme = EditorView.theme({
   '&': {

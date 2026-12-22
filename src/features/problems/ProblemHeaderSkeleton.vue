@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 
-/** Mirrors `ProblemHeader.vue` (crumbs, title, chips, lead) and the tab row under it: keep its boxes and text classes in sync. */
+/**
+ * Mirrors `ProblemHeader.vue` (crumbs, title, chips, lead) and the tab row under it: keep its boxes
+ * and text classes in sync.
+ */
 const TAB_COUNT = 2;
 const META_CHIPS = 4;
 </script>

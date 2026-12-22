@@ -2,8 +2,7 @@
 import type { SwitcherEntry, SwitcherStatus } from './problem-switcher';
 
 /**
- * The contest's problems beside the statement, while the viewer's participation holds this one. The page decides when
- * it is ready (`useProblemRail`). Below `lg` the contest bar above already names the contest: the strip is the chips alone.
+ * The contest's problems beside the statement. The page decides when to show it (`useProblemRail`).
  */
 const props = defineProps<{
   contestKey: string;

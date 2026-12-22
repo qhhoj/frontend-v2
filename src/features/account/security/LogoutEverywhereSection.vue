@@ -7,7 +7,7 @@ import AppButton from '@/components/ui/AppButton.vue';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 import { useSessionStore } from '@/stores/session.store';
 
-/** Never rendered while viewing as another user: the page leaves it out then (Decision 16). */
+/** Not rendered while viewing as another user. */
 const session = useSessionStore();
 const router = useRouter();
 const confirming = ref(false);

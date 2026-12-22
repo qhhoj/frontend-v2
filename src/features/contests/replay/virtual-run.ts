@@ -2,7 +2,10 @@ import type { CurrentParticipation, ParticipationSummary } from '@/api/types/con
 
 const MS_PER_SECOND = 1000;
 
-/** The viewer's own virtual run of this contest while it lasts; live runs, spectating, other contests and finished runs give null. */
+/**
+ * The viewer's own virtual run of this contest while it lasts; live runs, spectating, other
+ * contests and finished runs give null.
+ */
 export function virtualRunOf(
   current: CurrentParticipation | null | undefined,
   contestKey: string,

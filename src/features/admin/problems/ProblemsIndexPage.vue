@@ -10,7 +10,10 @@ import { ADMIN_SCREENS } from '../admin-screens';
 import ProblemImportMenu from './ProblemImportMenu.vue';
 import ProblemsIndexTabs from './lifecycle/ProblemsIndexTabs.vue';
 
-/** `/admin/problems`: header (create, import) with the list tabs under the title, then the filter bar and table in one card. */
+/**
+ * `/admin/problems`: header (create, import) with the list tabs under the title, then the filter
+ * bar and table in one card.
+ */
 const { canAny } = usePermissions();
 const session = useSessionStore();
 </script>

@@ -34,9 +34,8 @@ function useResultRefresh(submission: ReturnType<typeof useSubmissionQuery>) {
 }
 
 /**
- * The submission row kept up to date while it is judged. The stream is followed only while the stored row is
- * in progress. `useSubmissionStatus` reads the row once more when the stream ends (it invalidates the list, detail and stats),
- * so that final read is not repeated here.
+ * Follows the stream only while the row is in progress. `useSubmissionStatus` does the final read
+ * when the stream ends.
  */
 export function useLiveSubmission(id: Ref<string>) {
   const submission = useSubmissionQuery(id);

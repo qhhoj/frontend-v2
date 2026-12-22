@@ -2,7 +2,10 @@
 import Card from '@/components/ui/Card.vue';
 import Notice from '@/components/ui/Notice.vue';
 
-/** The API sends the judge's message only to the problem's editors (it can quote jury data); everyone else gets null and sees only the neutral line. */
+/**
+ * The API sends the judge's message only to the problem's editors (it can quote jury data);
+ * everyone else gets null and sees only the neutral line.
+ */
 defineProps<{ message: string | null }>();
 </script>
 

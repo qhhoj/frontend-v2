@@ -15,7 +15,10 @@ const props = defineProps<{
 }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ done: [result: BulkDisqualifyResult] }>();
-/** The backend writes the contest's banned-users list too, so the settings are refetched (a stale General save would undo it). */
+/**
+ * The backend writes the contest's banned-users list too, so the settings are refetched (a stale
+ * General save would undo it).
+ */
 const invalidates = (): AdminQueryKey[] => [
   ['admin', 'participations', props.contestKey],
   ['admin', 'contest', props.contestKey],

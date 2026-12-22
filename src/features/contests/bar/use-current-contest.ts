@@ -8,8 +8,8 @@ import { activeParticipation } from './current-contest';
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 
 /**
- * The contest the signed-in viewer is taking part in right now (live, virtual or spectating), or null. Asks the server
- * only while `isAsked` holds; a timer clears it the moment the participation ends. `isPending` is true while unknown.
+ * The viewer's running contest (live, virtual or spectating), or null. A timer clears it when the
+ * participation ends.
  */
 export function useCurrentContest(isAsked: () => boolean = () => true) {
   const session = useSessionStore();

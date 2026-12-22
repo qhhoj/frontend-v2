@@ -6,11 +6,6 @@ import StatGrid from '@/components/ui/StatGrid.vue';
 import type { StatItem } from '@/components/ui/StatGrid.vue';
 import type { OverviewTileSpec } from './overview-tiles';
 
-/**
- * The dashboard's one strip: the figures that come first (what waits for staff, in the settled order), as `StatGrid` tiles
- * with animated numbers. Each figure still links to its filtered list (the number is the link; its link line is read by
- * screen readers), and a figure that needs attention says so in words too, not by colour alone.
- */
 const props = defineProps<{ tiles: readonly OverviewTileSpec[] }>();
 
 const toneOf = (tile: OverviewTileSpec): StatItem['tone'] => {

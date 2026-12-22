@@ -5,8 +5,8 @@ import AdminField from '../../ui/AdminField.vue';
 import { INPUT } from '../../ui/controls';
 
 /**
- * Type-the-code confirm for an irreversible step (delete, purge now): the confirm stays `aria-disabled` and Enter does
- * nothing until the typed text is exactly `code` (no trimming, case counts). A refusal shows inside the dialog.
+ * Confirm stays disabled until the typed text equals `code` exactly, with no trimming and with
+ * case. A refusal shows inside the dialog.
  */
 const props = withDefaults(
   defineProps<{

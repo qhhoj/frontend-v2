@@ -7,8 +7,8 @@ import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { checkAnnouncementDraft } from './announcement-check';
 
 /**
- * The announcement draft and its post, shared by the admin composer and the one on the public Announcements tab. The
- * draft is cleared once posted and kept when the backend refuses it, so the writer can fix it and send again.
+ * The draft is cleared once posted and kept when the backend refuses it, so the writer can fix it
+ * and send again.
  */
 export function useAnnouncementComposer(
   contestKey: Ref<string>,

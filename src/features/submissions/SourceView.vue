@@ -18,9 +18,8 @@ import SourceViewSkeleton from './SourceViewSkeleton.vue';
 import { useSubmissionSourceQuery } from './submissions.queries';
 
 /**
- * The source card. The source is asked for only with `access` granted; otherwise (and on a 401 or 403 from the source
- * endpoint) a notice says why, with "Đăng nhập" for a visitor. The default slot (the compare link) shows with the source.
- * Keep `SourceViewSkeleton.vue` in step: same card, header and line classes.
+ * The source card. The source is requested only when `access` is granted. Keep
+ * `SourceViewSkeleton.vue` in step.
  */
 const props = defineProps<{
   id: string;
@@ -29,7 +28,10 @@ const props = defineProps<{
   languageName: string | null;
 }>();
 const route = useRoute();
-/** "View source" in a submission list links here: the page loads before this card exists, so the hash is applied on mount. */
+/**
+ * "View source" in a submission list links here: the page loads before this card exists, so the
+ * hash is applied on mount.
+ */
 onMounted(() => {
   if (route.hash === '#source') document.getElementById('source')?.scrollIntoView();
 });
@@ -57,7 +59,10 @@ const loginTo = computed(() => ({
   name: 'login',
   query: { redirect: safeRedirect(route.fullPath) },
 }));
-/** A stored source may end its lines in CR alone (a file read before the editor normalized files), which a `<pre>` shows as one line. */
+/**
+ * A stored source may end its lines in CR alone (a file read before the editor normalized files),
+ * which a `<pre>` shows as one line.
+ */
 const source = computed(() => normalizeNewlines(data.value?.source ?? ''));
 /** Plain text first, coloured once the language's parser has loaded; the text itself never changes. */
 const sourceBlock = ref<HTMLElement | null>(null);
@@ -70,9 +75,15 @@ const lineCount = computed(() => sourceLineCount(source.value));
 const lineNumbers = computed(() =>
   Array.from({ length: lineCount.value }, (_unused, index) => index + 1).join('\n'),
 );
-/** A source up to this many lines opens unfolded, since the code is what most readers come for; a longer one opens folded. */
+/**
+ * A source up to this many lines opens unfolded, since the code is what most readers come for; a
+ * longer one opens folded.
+ */
 const UNFOLDED_MAX_LINES = 200;
-/** The reader's own choice, null to follow the length; "View source" links (#source) open the source unfolded whatever its length. */
+/**
+ * The reader's own choice, null to follow the length; "View source" links (#source) open the source
+ * unfolded whatever its length.
+ */
 const choiceFromHash = () => (route.hash === '#source' ? true : null);
 const expandChoice = ref<boolean | null>(choiceFromHash());
 watch(

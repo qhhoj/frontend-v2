@@ -14,7 +14,10 @@ import type { LicenseForm } from './catalog-forms';
 import { LICENSES_ADMIN_KEY, META_KEYS } from './catalogs.queries';
 import { useCatalogEditor } from './use-catalog-editor';
 
-/** The drawer body that creates (`row` null) or edits one license, with a markdown preview; `done` after a save, `cancel` to close. */
+/**
+ * The drawer body that creates (`row` null) or edits one license, with a markdown preview; `done`
+ * after a save, `cancel` to close.
+ */
 const props = defineProps<{ row: LicenseAdmin | null }>();
 const emit = defineEmits<{ done: []; cancel: [] }>();
 const { can } = usePermissions();

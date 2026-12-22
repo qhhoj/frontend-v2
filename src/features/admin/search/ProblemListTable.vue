@@ -19,11 +19,6 @@ import type { AdminColumn } from '../ui/table/table-columns';
 import { GAP_ROUTE, setupGapsOf } from './problem-setup-marks';
 import HighlightedText from './HighlightedText.vue';
 
-/**
- * One page of the staff problem list (`tr[data-code]`, a card per problem on phones): sortable Bài / Điểm / Ngày đăng
- * headers bound to `?sort=`; the title opens the editor and "⋯" holds Xem · Nhân bản… · Xóa… (the admin row contract).
- * Points read as a plain number; the "từng phần" chip sits with the status chips. `toolbar` and `bulk` pass through.
- */
 defineProps<{
   items: ProblemListItem[];
   meta: NumberedPageMeta | undefined;

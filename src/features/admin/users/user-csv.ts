@@ -20,7 +20,7 @@ function splitRecord(line: string): string[] {
   return fields.map((value) => value.trim());
 }
 
-/** Header names accepted per field (legacy `batchadduser` used `username,fullname`). */
+/** The CSV header names accepted for each field. */
 const COLUMNS = {
   username: ['username'],
   fullName: ['fullname', 'full_name', 'name'],
@@ -36,7 +36,10 @@ export interface ParsedUsers {
   problem: 'missingUsername' | null;
 }
 
-/** Rows from a CSV with a header line; blank lines and lines of bare separators (Excel's trailing `,,,,`) are skipped, empty cells are absent fields. Pure. */
+/**
+ * Rows from a CSV with a header line; blank lines and lines of bare separators (Excel's trailing
+ * `,,,,`) are skipped, empty cells are absent fields. Pure.
+ */
 export function parseUserCsv(text: string): ParsedUsers {
   const lines = text
     .replace(/^﻿/, '')
@@ -65,7 +68,7 @@ export function parseUserCsv(text: string): ParsedUsers {
 const quote = (value: string) =>
   /[",\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
 
-/** The results as CSV, for printing the generated passwords (legacy `batchadduser` output). */
+/** The results as CSV, to keep and print the generated passwords. */
 export const resultsCsv = (results: readonly CreatedUser[]): string =>
   [
     'username,status,password,issues',

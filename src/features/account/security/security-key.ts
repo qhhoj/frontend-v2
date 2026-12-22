@@ -13,7 +13,10 @@ export const canRegisterSecurityKey = () =>
   typeof statics()?.parseCreationOptionsFromJSON === 'function' &&
   typeof navigator.credentials?.create === 'function';
 
-/** Options (password checked), the browser's prompt, then verify under `name`. Null when the viewer cancelled the prompt. */
+/**
+ * Options (password checked), the browser's prompt, then verify under `name`. Null when the viewer
+ * cancelled the prompt.
+ */
 export async function addSecurityKey(
   name: string,
   currentPassword: string,

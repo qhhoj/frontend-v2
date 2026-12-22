@@ -2,7 +2,10 @@
 import Card from '@/components/ui/Card.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 
-/** Placeholder rows that take the height of a profile tab's loaded rows: `groups` (solved) or `list` (posts, comments). */
+/**
+ * Placeholder rows that take the height of a profile tab's loaded rows: `groups` (solved) or `list`
+ * (posts, comments).
+ */
 defineProps<{ rows: number; kind: 'groups' | 'list' }>();
 </script>
 

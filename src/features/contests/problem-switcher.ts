@@ -16,7 +16,10 @@ function statusOf(problem: ContestProblem): SwitcherStatus {
   return result.attempts > 0 ? 'tried' : 'untried';
 }
 
-/** The rail's rows in contest order; null when the contest does not list the problem (the switcher is then not shown). */
+/**
+ * The rail's rows in contest order; null when the contest does not list the problem (the switcher
+ * is then not shown).
+ */
 export function switcherEntries(
   problems: ContestProblem[] | null,
   currentCode: string,

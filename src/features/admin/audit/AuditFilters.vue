@@ -10,10 +10,6 @@ import type { ActiveFilter } from '../ui/table/AdminFilterBar.vue';
 import { AUDIT_TYPES, dayOfInstant, dayStartInstant } from './audit';
 import type { AuditFilter, AuditType } from './audit';
 
-/**
- * The log's filter row: the actor (an exact username) is the search box, and the kind and the day range sit in the "Bộ lọc"
- * panel. Every active filter shows as a removable chip. The change is written to the URL by the host; nothing is applied by a button.
- */
 const props = defineProps<{ filter: AuditFilter }>();
 const emit = defineEmits<{ change: [filter: AuditFilter] }>();
 const { t } = useI18n();

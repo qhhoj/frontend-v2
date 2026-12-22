@@ -15,7 +15,10 @@ function isReleasedForThisFreeze(status: FeedKeyStatus, contest: FreezeTimes): b
   return status.releasedAt !== null && from !== null && Date.parse(status.releasedAt) >= from;
 }
 
-/** "Release to resolver" hands frozen results to the feed: an active frozen-until-release key, during a freeze, not yet released for it. */
+/**
+ * "Release to resolver" hands frozen results to the feed: an active frozen-until-release key,
+ * during a freeze, not yet released for it.
+ */
 export function canRelease(status: FeedKeyStatus, contest: FreezeTimes, now: number): boolean {
   if (!status.isActive || status.mode !== 'frozen-until-release') return false;
   return isFrozenAt(contest, now) && !isReleasedForThisFreeze(status, contest);

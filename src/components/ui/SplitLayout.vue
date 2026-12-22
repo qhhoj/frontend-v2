@@ -1,15 +1,20 @@
 <script setup lang="ts">
 /**
- * A record page's two columns: the main column (default slot) and a rail (`#aside`, at most three cards: the action card,
- * facts, links) of `--qh-sidebar-width` from `lg`. Below `lg` it is one column and the rail comes first
- * (`asideFirstBelowLg`, the default: the action card must be in reach), or last when the flag is off. Lists, forms,
- * boards and reading pages do not use it. `asideLabel` names the rail for assistive tech (default "Thông tin thêm").
- * Both columns are flex columns with the page's 24 px gap; `min-w-0` lets a table or code block scroll inside its column.
+ * A record page's main column and `#aside` rail, one column below `lg`. Lists, forms, boards and
+ * reading pages do not use it.
  */
-withDefaults(defineProps<{ asideLabel?: string; asideFirstBelowLg?: boolean }>(), {
-  asideLabel: undefined,
-  asideFirstBelowLg: true,
-});
+withDefaults(
+  defineProps<{
+    /** The accessible name of the rail. */
+    asideLabel?: string;
+    /** Puts the rail above the main column on a narrow screen, so the action card is in reach. */
+    asideFirstBelowLg?: boolean;
+  }>(),
+  {
+    asideLabel: undefined,
+    asideFirstBelowLg: true,
+  },
+);
 defineSlots<{ default?: () => unknown; aside?: () => unknown }>();
 </script>
 

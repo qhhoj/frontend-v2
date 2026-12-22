@@ -2,7 +2,10 @@
 import AppButton from '@/components/ui/AppButton.vue';
 import InlineBit from '@/components/InlineBit.vue';
 
-/** Above the list: the live feed dropped (with a reload button), or rows arrived above the page shown (the "N mới" pill). */
+/**
+ * Above the list: the live feed dropped (with a reload button), or rows arrived above the page
+ * shown (the "N mới" pill).
+ */
 defineProps<{ paused: boolean; newCount: number }>();
 const emit = defineEmits<{ reconnect: []; showNew: [] }>();
 </script>

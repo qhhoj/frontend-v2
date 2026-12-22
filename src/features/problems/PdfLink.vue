@@ -7,8 +7,8 @@ import PdfButton from './PdfButton.vue';
 import { hasTextStatement } from './statement-presence';
 
 /**
- * The problem's one PDF control: the uploaded statement as a link when there is one, else the button that renders the text
- * statement on request. Nothing when the problem has neither.
+ * The problem's one PDF control: the uploaded statement as a link when there is one, else the
+ * button that renders the text statement on request. Nothing when the problem has neither.
  */
 defineProps<{ problem: ProblemDetail }>();
 const locale = useLocaleStore();

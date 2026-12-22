@@ -21,7 +21,10 @@ const settingKey = computed<SettingKey>(() =>
   isSettingKey(route.query.key) ? route.query.key : firstKey,
 );
 
-/** The key's field label where it has one ("URL SMTP"), else the block's title (one-key blocks such as Google sign-in). */
+/**
+ * The key's field label where it has one ("URL SMTP"), else the block's title (one-key blocks such
+ * as Google sign-in).
+ */
 function keyLabel(key: SettingKey, blockId: string): string {
   const field = `admin.settings.fields.${key}`;
   return i18n.te(field) ? t(field) : t(`admin.settings.blocks.${blockId}.title`);

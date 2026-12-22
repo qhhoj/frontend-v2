@@ -22,12 +22,7 @@ export async function lookupOrganization(slug: string): Promise<OrganizationChip
   return { id: organization.id, slug: organization.slug };
 }
 
-/**
- * backend P3: `POST /problems/render-preview` `{ style, markdown }` (`judge.edit_own_problem`); for `'flatpage'`
- * `POST /admin/site/pages/render-preview` `{ content }` (`flatpages.change_flatpage`); for `'organization'`
- * `POST /organizations/render-preview` `{ markdown }` (organization creators, staff and any organization admin); for
- * `'comment'` `POST /comments/preview` (any user who may comment). All answer the sanitised HTML.
- */
+/** Each source has its own preview endpoint and permission. All answer the sanitised HTML. */
 export async function renderPreview(source: PreviewSource, markdown: string): Promise<string> {
   if (source === 'comment') return previewComment(markdown);
   if (source === 'flatpage')

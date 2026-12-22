@@ -6,8 +6,8 @@ import type { MenuEntry } from '@/components/ui/Menu.vue';
 import { NAV_ITEM_CLASS } from './nav-overflow';
 
 /**
- * The "More" button of the nav: a menu listing the items that do not fit in the bar. The trigger keeps the nav item's own
- * shape (`NAV_ITEM_CLASS`, which `AppNav` measures), so it is a plain button, not an `AppButton`.
+ * A plain button, not an `AppButton`, because it must keep the nav item's shape that `AppNav`
+ * measures.
  */
 const props = defineProps<{ items: Array<{ path: string; label: string }> }>();
 const model = computed<MenuEntry[]>(() =>

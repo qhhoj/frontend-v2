@@ -23,9 +23,8 @@ import { setupSteps } from '../setup-steps';
 import { EDIT_ALL_PROBLEM } from './field-lock';
 
 /**
- * "Hiện cho thí sinh", the first card of the Basic view: the status, one button that publishes or hides the saved problem
- * on its own (the form's other edits stay unsaved); the setup steps are the notice under the tabs. Publishing
- * with steps missing asks first (a warning, never a block — external judging and output-only problems are valid).
+ * Publishes or hides the saved problem at once, and other form edits stay unsaved. Missing setup
+ * steps only warn, because some problem kinds are valid without them.
  */
 const props = defineProps<{ problem: EditableProblem }>();
 const { can } = usePermissions();

@@ -6,8 +6,8 @@ import PdfLink from './PdfLink.vue';
 import StatementNote from './StatementNote.vue';
 
 /**
- * An uploaded PDF statement, shown inline like the old site did: a slim toolbar (PDF badge, the translation note, "open in a new tab")
- * above the viewer. Only a path on this site is framed (CSP `frame-src 'self'`); any other URL is just linked.
+ * An uploaded PDF statement. Only a path on this site is framed, because of CSP `frame-src 'self'`.
+ * Any other URL is only linked.
  */
 const props = defineProps<{ problem: ProblemDetail; url: string; untranslated?: boolean }>();
 const isSitePath = computed(() => /^\/(?![/\\])/.test(props.url));

@@ -11,10 +11,6 @@ import DataSourceRow from './DataSourceRow.vue';
 import SourceCheckStatus from './SourceCheckStatus.vue';
 import type { DataForm } from './test-cases';
 
-/**
- * How an output is judged, in the Basic view: match the answer with a built-in rule (the default), or the teacher's own
- * checker (testlib, Themis or DMOJ exit codes) uploaded right here. The rule's options are in the Advanced view.
- */
 const form = defineModel<DataForm>({ required: true });
 defineProps<{ code: string; data: ProblemData }>();
 const { t } = useI18n();

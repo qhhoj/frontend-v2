@@ -6,10 +6,7 @@ import { usePermissions } from '@/stores/use-permissions';
 import { canImpersonate, userLockOf } from './users-list';
 import type { UserSection } from './users-list';
 
-/**
- * What the viewer may do in the drawer of `page`. Nobody edits their own account here, and only a superuser edits a superuser
- * (`lock`). Editing needs `judge.change_profile`; credentials `auth.change_user`; a ban `judge.ban_user` with the staff facts.
- */
+/** Nobody edits their own account here, and only a superuser edits a superuser. */
 export function useUserDrawerAccess(target: MaybeRefOrGetter<UserPage | undefined>) {
   const page = computed(() => toValue(target));
   const { can, isSuperuser } = usePermissions();

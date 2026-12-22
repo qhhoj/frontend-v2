@@ -6,7 +6,10 @@ import TextInput from '@/components/ui/TextInput.vue';
 import { COPIED_FEEDBACK_MS, copyText } from '@/lib/clipboard';
 import { displayShareUrl, shareUrl } from './share-url';
 
-/** A link as text in a read-only field (selected on focus, so a blocked clipboard still works by hand) with its copy button. */
+/**
+ * A link as text in a read-only field (selected on focus, so a blocked clipboard still works by
+ * hand) with its copy button.
+ */
 const props = defineProps<{ code: string }>();
 const url = computed(() => shareUrl(props.code));
 const isCopied = ref(false);

@@ -11,7 +11,10 @@ interface ImageUpload {
   target: StatementSlot;
 }
 
-/** Uploads a picked image and puts its URL into the draft it was picked for (the markdown box is the kit's, so the caret is read from its textarea). */
+/**
+ * Uploads a picked image and puts its URL into the draft it was picked for (the markdown box is the
+ * kit's, so the caret is read from its textarea).
+ */
 export function useImageInsert(
   drafts: Ref<Record<StatementSlot, StatementDraft>>,
   slot: Ref<StatementSlot>,

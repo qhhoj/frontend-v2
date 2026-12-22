@@ -14,9 +14,7 @@ import type { ScoreScale } from './submit-result';
 const SITE_DIGITS = 2;
 
 /**
- * The viewer's latest submission on this problem, followed live for as long as the page lives (closing the dock
- * does not stop it), and what the result strip says about it: "0 / 1000 · WA test 1". `scale` is what the score is out of:
- * the problem's points, or the contest's inside the viewer's contest.
+ * Follows the latest submission live for as long as the page lives, even when the dock is closed.
  */
 export function useSubmitResult(submissionId: Ref<string | null>, scale: Ref<ScoreScale>) {
   const locale = useLocaleStore();

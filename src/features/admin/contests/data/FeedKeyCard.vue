@@ -32,7 +32,10 @@ const actions = useFeedKeyActions(() => props.contest.key);
 const mode = ref<FeedKeyMode>('frozen-until-release');
 const days = ref(DEFAULT_FEED_KEY_DAYS);
 const pending = ref<FeedAction | null>(null);
-/** Minting, revoking and releasing are session-only and refused while viewing as someone else (403): not offered then. */
+/**
+ * Minting, revoking and releasing are session-only and refused while viewing as someone else (403):
+ * not offered then.
+ */
 const isImpersonating = computed(() => session.impersonatorId !== null);
 const mayRelease = computed(() =>
   status.value ? canRelease(status.value, props.contest, now.value) : false,

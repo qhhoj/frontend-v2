@@ -1,4 +1,4 @@
-/* Dark: shadcn neutral (near-black ground, dark grey cards) with the lighter QHHOJ accent as primary. Every text pair is checked by themes.node.spec.ts. */
+/* Dark theme. themes.node.spec.ts checks the contrast of every text pair. */
 :root[data-theme='clay-dark'] {
   color-scheme: dark;
   --qh-ground: #0a0a0a;
@@ -95,7 +95,7 @@
   --qh-on-coin: #1a1816;
 }
 
-/* Accent presets, one rule per id in src/theme/appearance.ts; the clay rule repeats the base above. Checked by themes.node.spec.ts. */
+/* One rule per accent id of src/theme/appearance.ts; the clay rule repeats the base above. */
 :root[data-theme='clay-dark'][data-accent='clay'],
 :root[data-theme='clay-dark'] [data-accent='clay'] {
   --qh-surface-hover: #262626;

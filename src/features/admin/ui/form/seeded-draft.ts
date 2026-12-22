@@ -13,10 +13,8 @@ export interface SeededDraftOptions<Stored> {
 }
 
 /**
- * Which item an editor's draft was filled from, and when it is filled again. Another item always refills it (the leave guard
- * has asked first); a newer copy of the same item refills it only while it is clean, so an edit is never lost.
- * A save goes to `target()`: the seeded item, or `null` while the screen or the route names another one, and the save is
- * then refused, so one item's edits are never written into another.
+ * Another item refills the draft, and a newer copy refills it only while it is clean. `target()` is
+ * null when the route names another item, so the save is refused.
  */
 export function useSeededDraft<Stored>(source: () => Stored, options: SeededDraftOptions<Stored>) {
   const route = useRoute();

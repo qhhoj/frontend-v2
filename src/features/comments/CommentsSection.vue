@@ -34,14 +34,13 @@ import { useCommentPageQuery, useCommentWrites } from './comments.queries';
 import { useCommentJump } from './use-comment-jump';
 
 /**
- * The comments of one page, layout C2 ("flat, with quotes"): one list in time order, a reply quoting the comment it answers,
- * the composer (or why there is none, from the backend's `postBlock`) below; delete, report, and moderators' lock, hide and unhide
- * (moderators also get the hidden comments). `contestKey` links the announcements of the viewer's running contest.
+ * The comments of one page, as one list in time order where a reply quotes the comment it answers.
  */
 const props = withDefaults(
   defineProps<{
     type: CommentPageType;
     pageKey: string;
+    /** The viewer's running contest, to link its announcements. */
     contestKey?: string | null;
     placeholderKey?: string;
     /** A page without comments shows one "Bình luận (0)" row that opens the section (the problem page). */
@@ -107,7 +106,10 @@ const quoteFor = (entry: NumberedComment) =>
 const lastPage = computed(() => (data.value ? lastPageOf(data.value.pagination) : 1));
 const canReplyToEntry = (entry: NumberedComment) =>
   canReplyTo(entry.comment.createdAt, now.value, moderates.value);
-/** Why the arrows of a comment are inert, said in their tooltip; null where they are live or the comment cannot be voted on. */
+/**
+ * Why the arrows of a comment are inert, said in their tooltip; null where they are live or the
+ * comment cannot be voted on.
+ */
 const voteReasonOf = (entry: NumberedComment) =>
   entry.comment.deleted ||
   entry.comment.hidden ||

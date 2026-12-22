@@ -49,7 +49,10 @@ export const deleteDataFile = (code: string, kind: DataFileKind): Promise<Proble
 export type DataUpload = DataOf<'/problems/{code}/data/uploads', 'post'>;
 type DataUploadTarget = { code: string; id: string };
 
-/** `signal` is meant for a timeout only, not a cancel: a create the server ran must still answer its id, so a cancelled upload can delete it. */
+/**
+ * `signal` is meant for a timeout only, not a cancel: a create the server ran must still answer its
+ * id, so a cancelled upload can delete it.
+ */
 export const createDataUpload = (
   code: string,
   file: { name: string; size: number; sha256: string },

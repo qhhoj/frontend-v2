@@ -19,15 +19,17 @@ import OrganizationMenu from './OrganizationMenu.vue';
 import OrganizationTabsNav from './OrganizationTabsNav.vue';
 import { membershipState } from './membership-state';
 
-/**
- * The organization's page header: crumbs (back on a phone), the logo in `#start`, the viewer's standing with the edit pencil
- * and short link, three facts (rank, members, points; how to join, places and the founding date are in the overview's rail),
- * the way in (`MembershipPanel`) or, for a member, the ⋯ menu that holds "Rời tổ chức", and the page's tabs. `rank` is null
- * while unknown.
- */
-const props = defineProps<{ organization: OrganizationDetail; rank: number | null }>();
+/** The organization's page header. */
+const props = defineProps<{
+  organization: OrganizationDetail;
+  /** Null while unknown. */
+  rank: number | null;
+}>();
 const { t } = useI18n();
-/** On a phone the actions drop under the title; the lone ⋯ would take a row of its own, so it joins the chips line instead. */
+/**
+ * On a phone the actions drop under the title; the lone ⋯ would take a row of its own, so it joins
+ * the chips line instead.
+ */
 const isPhone = useMediaQuery(PHONE_QUERY);
 const locale = useLocaleStore();
 const session = useSessionStore();

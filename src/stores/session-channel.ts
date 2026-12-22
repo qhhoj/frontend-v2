@@ -11,9 +11,8 @@ function announcedUserId(message: unknown): string | null | undefined {
 }
 
 /**
- * Tells the other tabs of this browser that the account changed here (signed in, signed out or switched), and calls
- * `onAnnounced` with the account another tab announces (null: signed out): a tab never learns it by itself, because
- * the cookie is HttpOnly and nothing in the tab changes. No-op without BroadcastChannel.
+ * Tells other tabs that the account changed here, because the cookie is HttpOnly and they cannot
+ * see it. No-op without BroadcastChannel.
  */
 export function openSessionChannel(onAnnounced: (userId: string | null) => void) {
   if (typeof BroadcastChannel === 'undefined') return { announce: () => undefined };

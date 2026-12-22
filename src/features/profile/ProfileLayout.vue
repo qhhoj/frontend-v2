@@ -17,7 +17,10 @@ const isMissing = computed(
 );
 usePageTitle(() => user.value?.username);
 
-/** A staff rename keeps the old name answering (backend `previousUsernames`): move the URL to the current name, same tab and query. */
+/**
+ * The old name of a renamed user still answers, so the URL moves to the current name with the same
+ * tab and query.
+ */
 const route = useRoute();
 const router = useRouter();
 watch(user, (shown) => {

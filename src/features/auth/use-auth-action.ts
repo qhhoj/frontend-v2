@@ -3,9 +3,8 @@ import type { Ref } from 'vue';
 import { authErrorText, fieldErrorTexts, hiddenIssueTexts } from './auth-errors';
 
 /**
- * The failure as the form shows it: per-field messages for the inputs and the summary line above the button.
- * `visibleFields` are the field names the form renders; an issue for any other name has no input to sit under, so
- * the summary line explains it (or says "invalid data").
+ * `visibleFields` are the fields that the form renders. The summary line explains an issue on any
+ * other field.
  */
 function useFailureTexts(error: Ref<unknown>, visibleFields: readonly string[]) {
   const dismissed = ref<string[]>([]);

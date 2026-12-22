@@ -2,7 +2,10 @@ import { ApiError } from '@/api/client';
 import type { Ghost } from '@/api/types/contest-ghosts';
 import { translate } from '@/i18n';
 
-/** backend libs/contests ghost-types.ts GHOST_CSV_MAX_BYTES: the CSV body cap; UploadButton refuses larger files locally. */
+/**
+ * backend libs/contests ghost-types.ts GHOST_CSV_MAX_BYTES: the CSV body cap; UploadButton refuses
+ * larger files locally.
+ */
 export const GHOST_CSV_MAX_BYTES = 1_048_576;
 /** A preview of up to 2000 rows shows this many; every unranked row is listed above it anyway. */
 export const PREVIEW_ROW_LIMIT = 50;
@@ -25,8 +28,8 @@ const KNOWN_ROW_CODES = [
 ];
 
 /**
- * One Vietnamese line per refused CSV issue ("Dòng 3: ..."; just the reason when the issue belongs to no row), built from
- * `code` and `row`, never the backend's English message. null when the failure is something else.
+ * One line per refused CSV issue, built from `code` and `row`, never from the backend's English
+ * message. Null for any other failure.
  */
 export function refusedRowsOf(error: unknown): string[] | null {
   if (!(error instanceof ApiError) || error.code !== 'ghost_import_invalid') return null;

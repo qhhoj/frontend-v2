@@ -17,8 +17,8 @@ import { canConfirmRescore, useBulkRescore } from './use-bulk-rescore';
 import { canConfirmRejudge, useRejudgeCount } from './use-rejudge-count';
 
 /**
- * The two batch confirms (rejudge, rescore) over one filter body: each opens by counting with a dry run and confirms only a
- * counted, permitted, non-empty batch. Used by the rejudge screen and by the admin submission list's bulk bar.
+ * The rejudge and rescore confirms. Each opens with a dry run and confirms only a counted,
+ * permitted, non-empty batch.
  */
 const props = defineProps<{
   body: RejudgeBody;

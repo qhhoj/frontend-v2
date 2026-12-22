@@ -3,7 +3,10 @@ import { apiGetPage, apiSend } from './typed';
 import type { JsonBodyOf, QueryOf } from './typed';
 import type { JoinRequestState } from './types/organizations';
 
-/** The write body of `POST /organizations` and `PATCH /organizations/:slug`; the staff fields need `judge.edit_all_organization`. */
+/**
+ * The write body of `POST /organizations` and `PATCH /organizations/:slug`; the staff fields need
+ * `judge.edit_all_organization`.
+ */
 export type OrganizationBody = JsonBodyOf<'/organizations', 'post'>;
 
 export const createOrganization = (body: OrganizationBody) =>
@@ -19,7 +22,11 @@ export const deleteOrganization = (slug: string): Promise<void> =>
 export const kickMember = (slug: string, userId: string) =>
   apiSend('post', '/organizations/{slug}/kick', { path: { slug }, body: { userId } });
 
-/** Backend `OrganizationRequestQueueController` (`judge.edit_all_organization`): every organization's requests, newest first; `search` matches the requester's username or the organization. */
+/**
+ * Backend `OrganizationRequestQueueController` (`judge.edit_all_organization`): every
+ * organization's requests, newest first; `search` matches the requester's username or the
+ * organization.
+ */
 export const fetchAllJoinRequests = (state: JoinRequestState, page: number, search = '') =>
   apiGetPage('/admin/organization-requests', {
     query: { state, page, ...(search ? { search } : {}) },
@@ -27,7 +34,10 @@ export const fetchAllJoinRequests = (state: JoinRequestState, page: number, sear
 
 export type OrganizationListFilters = Pick<QueryOf<'/organizations'>, 'open' | 'unlisted'>;
 
-/** The admin list: the public `GET /organizations` with its state filters, narrowed to the organizations the viewer may administer (all of them with `edit_all_organization`). */
+/**
+ * The admin list: the public `GET /organizations` with its state filters, narrowed to the
+ * organizations the viewer may administer (all of them with `edit_all_organization`).
+ */
 export const fetchAdminOrganizations = (
   page: number,
   search: string,
@@ -40,7 +50,10 @@ export const fetchAdminOrganizations = (
 /** What a create form offers an owner for: `GET /organizations?canCreate=`. */
 export type CreatableKind = NonNullable<QueryOf<'/organizations'>['canCreate']>;
 
-/** Every organization the viewer may create a problem or a contest in; the backend applies the create rules (it needs a signed-in viewer). */
+/**
+ * Every organization the viewer may create a problem or a contest in; the backend applies the
+ * create rules (it needs a signed-in viewer).
+ */
 export const fetchCreationOrganizations = (kind: CreatableKind) =>
   fetchEveryOrganization({ canCreate: kind });
 

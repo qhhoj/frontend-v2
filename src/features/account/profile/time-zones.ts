@@ -1,6 +1,9 @@
 const ZERO_OFFSET_NAMES: ReadonlySet<string> = new Set(['GMT', 'GMT+0']);
 
-/** `UTC+7`, `UTC+5:30`, `UTC-4`, `UTC` for `zone` at `at` (daylight saving moves it). Throws RangeError for an unknown zone. */
+/**
+ * `UTC+7`, `UTC+5:30`, `UTC-4`, `UTC` for `zone` at `at` (daylight saving moves it). Throws
+ * RangeError for an unknown zone.
+ */
 export function utcOffsetLabel(zone: string, at: Date): string {
   const offset = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'shortOffset' })
     .formatToParts(at)
@@ -24,9 +27,8 @@ export interface TimeZoneOption {
 }
 
 /**
- * Every zone the browser lists, with the `pinned` zones first (the site's, the browser's) and the stored one next when the
- * browser does not list it (a legacy alias). Node 22 lists `Asia/Saigon`, not `Asia/Ho_Chi_Minh`, so a pinned or stored
- * zone is always added by name, and every zone appears once.
+ * `pinned` zones and the stored one are added by name, because `Intl` may list only an alias such
+ * as `Asia/Saigon`. Every zone appears once.
  */
 export function timeZoneOptions(
   current: string,

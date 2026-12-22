@@ -25,7 +25,10 @@ const toneOf = (result: string): BlockTone =>
     ? blockToneOf(verdictOf({ status: 'D', result: result as SubmissionResult }))
     : 'sys';
 
-/** Known results in the verdict order (AC first), unknown ones after them by name: the bar keeps the same colours in the same places. */
+/**
+ * Known results in the verdict order (AC first), unknown ones after them by name: the bar keeps the
+ * same colours in the same places.
+ */
 const byVerdictOrder = (left: VerdictCount, right: VerdictCount) => {
   const rank = (result: string) => {
     const index = RESULT_ORDER.indexOf(result);
@@ -46,7 +49,10 @@ function wholePercents(counts: readonly number[], total: number): number[] {
   return floors;
 }
 
-/** Today's verdict counts as the bar's segments: empty results dropped, verdict order, whole percents adding up to 100. Empty when nothing was judged. */
+/**
+ * Today's verdict counts as the bar's segments: empty results dropped, verdict order, whole
+ * percents adding up to 100. Empty when nothing was judged.
+ */
 export function verdictShares(counts: readonly VerdictCount[]): VerdictShare[] {
   const kept = counts.filter(({ count }) => count > 0).sort(byVerdictOrder);
   const total = kept.reduce((sum, { count }) => sum + count, 0);

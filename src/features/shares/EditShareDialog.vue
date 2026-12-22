@@ -11,10 +11,7 @@ import { expiryMessage } from './share-expiry';
 import { shareFailureKey } from './share-failure';
 import { useEditShare } from './shares.queries';
 
-/**
- * "Sửa liên kết": the title and the expiry. A new expiry counts from now, so with none picked the current one stays
- * (the hint says when it is). Saved with the dialog's own footer button; the dialog closes on success.
- */
+/** A new expiry counts from now, so the current one stays when none is picked. */
 const props = defineProps<{ share: ShareListItem }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const id = useId();

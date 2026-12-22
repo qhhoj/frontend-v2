@@ -1,8 +1,5 @@
-/* Toggle (transitions.dev recipe 27). Used by the kit `Switch` (`.t-toggle` on shadcn's switch, `data-on` set by the kit). The thumb travels
-   with an overshoot (past the end, back, settle) while the track colour changes on its own clock. `.is-init` is added on the first
-   interaction, so no switch plays its bounce on load. shadcn's thumb is `[data-slot='switch-thumb']`, there is no class to add;
-   this file is not in a layer, so it wins over the thumb's own translate and transition utilities.
-   Kit change: size, inset and travel come per size from the Switch (`--toggle-thumb`, `--toggle-inset`, `--toggle-travel`). */
+/* The kit `Switch`. `.is-init` comes with the first interaction, so no switch bounces on load. The
+   file has no layer, so that it beats the thumb's utilities. */
 :root {
   --toggle-dur: 350ms;
   --toggle-travel: 14.66px;

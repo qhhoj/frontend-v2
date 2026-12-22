@@ -70,7 +70,10 @@ const isCount = (value: number | null) =>
   value === null || (Number.isSafeInteger(value) && value >= 0);
 const fileNameOk = (name: string) => name.length <= FILE_NAME_MAX_LENGTH && !name.includes('\0');
 
-/** The byte count the backend sums over every row: generator arguments and the JSON of the checker arguments (`null` is 4). */
+/**
+ * The byte count the backend sums over every row: generator arguments and the JSON of the checker
+ * arguments (`null` is 4).
+ */
 export const argsBytes = (cases: KeyedCase[]) =>
   cases.reduce(
     (total, row) =>
@@ -135,7 +138,10 @@ export function parseArgs(text: string): JsonObject | null | undefined {
   }
 }
 
-/** Every refusal the backend would give for this form, keyed by field (`cases.<row>.<field>` for a test row). Shown live. */
+/**
+ * Every refusal the backend would give for this form, keyed by field (`cases.<row>.<field>` for a
+ * test row). Shown live.
+ */
 export function checkDataForm(form: DataForm): FieldErrors {
   const errors: FieldErrors = {};
   for (const field of ['outputPrefix', 'outputLimit'] as const)
@@ -197,7 +203,10 @@ export const removeCase = (cases: KeyedCase[], index: number): KeyedCase[] =>
 export const caseCount = (cases: TestCase[]) =>
   cases.filter((testCase) => testCase.type === 'C').length;
 
-/** Points the judge can award: a batch scores through its `S` row (its cases' own points are ignored), a lone case through itself. */
+/**
+ * Points the judge can award: a batch scores through its `S` row (its cases' own points are
+ * ignored), a lone case through itself.
+ */
 export function scoredCasePoints(cases: readonly TestCase[]): number {
   let isInBatch = false;
   let total = 0;

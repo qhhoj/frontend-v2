@@ -3,9 +3,8 @@ import type { RankingRow } from '@/api/types/contests';
 const PODIUM_LAST_RANK = 3;
 
 /**
- * The podium's rows: live participants only, ranked among themselves. A virtual run never takes a podium place, so on a
- * board with virtual rows each live tie group is re-ranked as 1 + the live rows before it (ties stay ties). Every tied
- * row is kept: the podium shows the first names of a mass tie and counts the rest.
+ * Live participants only, ranked among themselves, because a virtual run never takes a podium
+ * place. Every tied row is kept.
  */
 export const podiumRows = (rows: readonly RankingRow[]): RankingRow[] => {
   const live = rows.filter((row) => row.virtual === 0 && row.rank !== null && !row.isDisqualified);

@@ -13,10 +13,9 @@ import { useOrganizationNames } from '../../ui/use-organization-names';
 import type { ProblemForm } from './problem-form';
 
 /**
- * Moving a problem between organizations, for an editor without `judge.edit_all_problem` (backend
- * `OrganizationProblemRules`): they add and remove only organizations they may create problems for (the owners `canCreate=problem` lists),
- * and leave every organization for the site only with `judge.add_problem`. Joining the first organization makes the problem
- * private to it, leaving the last one makes it a site problem. A move keeps the problem code.
+ * Mirrors backend `OrganizationProblemRules` for editors without `judge.edit_all_problem`. They
+ * change only organizations they may create problems for. Removing the last one needs
+ * `judge.add_problem`.
  */
 const form = defineModel<ProblemForm>({ required: true });
 defineProps<{ error?: string }>();

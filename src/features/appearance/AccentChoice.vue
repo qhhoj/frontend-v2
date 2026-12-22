@@ -5,7 +5,10 @@ import { useAppearanceChoice } from './use-appearance-choice';
 
 defineProps<{ disabled?: boolean }>();
 const { shown, update } = useAppearanceChoice();
-/** With the look off the theme's own preset shows as selected: choosing it turns the look on without changing anything. */
+/**
+ * With the look off the theme's own preset shows as selected: choosing it turns the look on without
+ * changing anything.
+ */
 const isPressed = (accent: string) => shown.value.accent === accent;
 </script>
 

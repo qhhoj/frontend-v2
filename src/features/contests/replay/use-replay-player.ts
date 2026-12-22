@@ -23,8 +23,8 @@ const clamp = (seconds: number, durationSeconds: number) =>
   Math.min(Math.max(seconds, 0), durationSeconds);
 
 /**
- * The replay clock (seconds from each participation's start). Each tick adds `speed` × the wall time since the last one, so
- * a slow frame or a throttled background tab never slows playback. It runs under reduced motion too: only movement is cut.
+ * Each tick adds the real elapsed time, so a throttled tab does not slow playback. It also runs
+ * under reduced motion.
  */
 export function useReplayPlayer(durationSeconds: Ref<number>, startSeconds: number): ReplayPlayer {
   const seconds = ref(clamp(startSeconds, durationSeconds.value));

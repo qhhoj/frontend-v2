@@ -1,6 +1,9 @@
 import { webauthnLoginOptions, webauthnLoginVerify } from '@/api/auth.api';
 
-/** Chromium 129+, Safari 18.4+ and Firefox 119+ parse the backend's JSON options themselves; older browsers hide the button. */
+/**
+ * Chromium 129+, Safari 18.4+ and Firefox 119+ parse the backend's JSON options themselves; older
+ * browsers hide the button.
+ */
 interface PasskeyStatics {
   parseRequestOptionsFromJSON?: (options: object) => PublicKeyCredentialRequestOptions;
 }

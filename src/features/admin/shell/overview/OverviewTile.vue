@@ -4,10 +4,6 @@ import AnimatedNumber from '@/components/ui/AnimatedNumber.vue';
 import Chip from '@/components/ui/Chip.vue';
 import type { OverviewTileSpec } from './overview-tiles';
 
-/**
- * One of the figures after the strip, as a row of the "more figures" card: icon, label, the figure (amber, red or green by its
- * meaning) and an arrow, the whole row a link to its filtered list. A figure that needs attention carries the chip too.
- */
 const props = defineProps<{ tile: OverviewTileSpec }>();
 
 /** Literal classes for Tailwind: amber needs attention, red is failing, green is healthy, none is idle. */

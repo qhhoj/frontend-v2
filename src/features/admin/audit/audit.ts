@@ -87,8 +87,8 @@ export function toAuditRequest(filter: AuditFilter): AuditRequest {
 }
 
 /**
- * Where an entry's object is edited, or `null` when it cannot be opened: it is gone (a deleted page still opens its history), or its kind has no screen
- * (a comment, a batch rejudge, a role). A participation opens its contest's participants.
+ * Where an entry's object opens, or `null` when it is deleted or its kind has no screen. A deleted
+ * page still opens its history.
  */
 export function auditObjectLink(entry: AuditEntry): RouteLocationRaw | null {
   const { label, id, deleted } = entry.object;

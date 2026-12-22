@@ -60,7 +60,8 @@ const MY_IMPORTS_POLL_MS = 15_000;
 export const myImportsKey = (viewer: string) => ['admin', 'imports', 'mine', viewer] as const;
 
 /**
- * The viewer's Polygon imports and syncs of the last day, to return to one after leaving its page (zip uploads left out:
+ * The viewer's Polygon imports and syncs of the last day, to return to one after leaving its page
+ * (zip uploads left out:
  * the wizard cannot show them); refreshed while one still runs.
  */
 export function useMyImportsQuery() {

@@ -1,8 +1,8 @@
 import type { SourceFileKind } from '@/api/types/problem-data';
 
 /**
- * Backend limits the client checks before a request (libs/problems file-sniff, problem-data DTO, core limits, statement text).
- * A check here only saves a round trip: the backend still decides, and its reason is shown when it refuses.
+ * Backend limits, checked before a request to save a round trip. The backend still decides, and its
+ * reason shows when it refuses.
  */
 const KIB = 1024;
 const MIB = 1024 * KIB;
@@ -20,7 +20,7 @@ export const GENERATOR_ARGS_MAX_LENGTH = 1000;
 export const STATEMENT_NAME_MAX_LENGTH = 100;
 export const MARKDOWN_MAX_LENGTH = 200_000;
 
-/** Legacy typographic characters a statement may not contain (backend `DISALLOWED_STATEMENT_CHARACTERS`). */
+/** Characters a statement may not contain. Mirrors backend `DISALLOWED_STATEMENT_CHARACTERS`. */
 export const DISALLOWED_STATEMENT_CHARACTERS: readonly string[] = [
   '“',
   '”',

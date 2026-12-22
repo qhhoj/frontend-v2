@@ -20,7 +20,6 @@ export type SourceFileKind = CallOptions<
   '/problems/{code}/data/files/{kind}',
   'post'
 >['path']['kind'];
-/** Any stored data file, a legacy generator included: each can be deleted. */
 export type DataFileKind = CallOptions<
   '/problems/{code}/data/files/{kind}',
   'delete'

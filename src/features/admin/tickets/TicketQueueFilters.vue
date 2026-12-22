@@ -25,7 +25,8 @@ import type { QueueStatus } from './ticket-queue';
 const QUEUE_STATUSES: QueueStatus[] = ['awaiting', 'open', 'closed', 'all'];
 
 /**
- * The queue's filter row: title or creator search, the "mine" shortcuts, the status switch, and a panel with own tickets and assignee.
+ * The queue's filter row: title or creator search, the "mine" shortcuts, the status switch, and a
+ * panel with own tickets and assignee.
  */
 const props = defineProps<{
   filters: TicketListQuery;
@@ -104,7 +105,10 @@ function removeChip(key: string) {
   else if (key === 'user') void show({ ...props.filters, user: [], page: 1 });
   else void show({ ...props.filters, assignee: [], page: 1 });
 }
-/** Reset returns to the queue's first-visit view (everyone's open tickets, or a setter's own), keeping the open ticket. */
+/**
+ * Reset returns to the queue's first-visit view (everyone's open tickets, or a setter's own),
+ * keeping the open ticket.
+ */
 const reset = () =>
   router.replace({
     query: seedQueueQuery(props.ticketId ? { ticket: props.ticketId } : {}, props.isStaff),

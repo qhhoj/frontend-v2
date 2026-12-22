@@ -1,11 +1,12 @@
-/* transitions.dev 21 accordion (.claude/skills/transitions-dev/21-accordion.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* The transitions.dev accordion recipe, with the motion tokens of theme/motion.css. */
 :root {
   --acc-expand: var(--duration-fast);
   --acc-collapse: var(--duration-fast);
   --acc-chevron: var(--duration-fast);
   --acc-ease: var(--ease-smooth-out);
 }
-/* grid-template-rows 0fr to 1fr gives a clean height animation with no JS measurement; the inner element clips overflow.
+/* grid-template-rows 0fr to 1fr gives a clean height animation with no JS measurement; the inner
+   element clips overflow.
    Padding goes on the inner element, never on the panel. */
 .t-acc-panel {
   display: grid;

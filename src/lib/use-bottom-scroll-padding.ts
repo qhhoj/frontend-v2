@@ -5,11 +5,9 @@ import type { Ref } from 'vue';
 const GAP_PX = 16;
 
 /**
- * Keeps the page's `scroll-padding-bottom` at the height of a bar pinned to the bottom of the screen, so the browser
- * never scrolls a focused field under it. The bar may mount later than the component (behind a `v-if` waiting for
- * data) or be replaced: the size watch follows whichever element the ref holds. `isPinned` is asked on every resize: a
- * bar that is sticky only from some width (a reply box) leaves the padding alone below it. `onFollow` runs after each
- * pinned measure (the save bar keeps the focused field above itself). The page's own padding comes back on unmount.
+ * Keeps the page's `scroll-padding-bottom` at the height of a bar pinned to the bottom, so that the
+ * browser never scrolls a focused field under it.
+ * `isPinned` covers a bar that is sticky only at some widths.
  */
 export function useBottomScrollPadding(
   bar: Readonly<Ref<HTMLElement | null>>,

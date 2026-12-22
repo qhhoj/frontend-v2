@@ -11,9 +11,8 @@ const markKey = (viewerId: string, contestKey: string) => `${viewerId}:${contest
 const newerId = (first: string, second: string) => (first > second ? first : second);
 
 /**
- * The newest announcement id reached per viewer and contest, kept in storage under `prefix`. Storage is the source of
- * truth, re-read by `load` each time a page opens; a mark storage refused (blocked or full) stays in memory, so it holds
- * for the page session. Reactive, so badges and alerts follow `raise`. A mark never moves backwards.
+ * The newest announcement id per viewer and contest. A mark that storage refuses stays in memory,
+ * and a mark never moves backwards.
  */
 function createAnnouncementMarks(prefix: string) {
   const marks = reactive(new Map<string, string>());

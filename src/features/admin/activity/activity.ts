@@ -61,10 +61,16 @@ export function dailyBars(daily: { day: string; count: number }[], width: number
   }));
 }
 
-/** Groups of an IPv6 address kept for display; the first four are the network prefix, the part that tells visitors apart. */
+/**
+ * Groups of an IPv6 address kept for display; the first four are the network prefix, the part that
+ * tells visitors apart.
+ */
 const IPV6_SHOWN_GROUPS = 4;
 
-/** An IPv6 address cut to its first four groups plus `…` (`2405:4802:6efc:f980:…`); IPv4 and short IPv6 are left whole. */
+/**
+ * An IPv6 address cut to its first four groups plus `…` (`2405:4802:6efc:f980:…`); IPv4 and short
+ * IPv6 are left whole.
+ */
 export function shortIp(ip: string): string {
   if (!ip.includes(':')) return ip;
   const groups = ip.split(':');

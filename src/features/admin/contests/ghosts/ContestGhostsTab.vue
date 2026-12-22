@@ -9,7 +9,9 @@ import GhostCurrentCard from './GhostCurrentCard.vue';
 import GhostImportCard from './GhostImportCard.vue';
 import { useGhostsQuery } from './ghosts.queries';
 
-/** Staff ghost rows of a past contest (spec 3.4). Final-submission contests have none: the server answers 409, so nothing is asked. */
+/**
+ * Final-submission contests have no ghost rows: the server answers 409, so the tab asks nothing.
+ */
 const props = defineProps<{ contest: EditableContest }>();
 const key = computed(() => props.contest.key);
 const isSupported = computed(() => props.contest.formatName !== 'final_submission');

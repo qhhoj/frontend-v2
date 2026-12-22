@@ -8,12 +8,13 @@ import type { DataTableColumn } from '@/components/ui/DataTableColumns';
 import { hasVersionDrift } from './languages';
 import type { LanguageRow } from './languages';
 
-/**
- * The languages list: key and name in one cell (the row opens its editor), the extension, and, with the judges loaded
- * (`judgeTotal` not null), one count chip of the judges that run it (warning when one judge carries it, danger when none is
- * online) with the judges behind it. Below 768 px each language is a card.
- */
-const props = defineProps<{ rows: LanguageRow[]; judgeTotal: number | null; canEdit: boolean }>();
+/** The languages list, with the number of judges that run each language. */
+const props = defineProps<{
+  rows: LanguageRow[];
+  /** Null while the judges are not loaded, which hides the judge counts. */
+  judgeTotal: number | null;
+  canEdit: boolean;
+}>();
 const { t } = useI18n();
 
 const columns = computed<DataTableColumn[]>(() => [

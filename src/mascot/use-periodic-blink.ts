@@ -5,7 +5,10 @@ import { useMotionOff } from '@/lib/use-motion-off';
 export const BLINK_EVERY_MS = 4000;
 export const BLINK_LENGTH_MS = 160;
 
-/** True for a moment every few seconds, so a still Bit looks alive. Never true under `prefers-reduced-motion`; no timer runs while `isEnabled` is false. */
+/**
+ * True for a moment every few seconds, so a still Bit looks alive. Never true under
+ * `prefers-reduced-motion`; no timer runs while `isEnabled` is false.
+ */
 export function usePeriodicBlink(isEnabled: WatchSource<boolean>) {
   const isBlinking = ref(false);
   const reducedMotion = useMotionOff();

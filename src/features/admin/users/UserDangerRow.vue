@@ -1,5 +1,8 @@
 <script setup lang="ts">
-/** One danger-zone action: a title, one line of consequence, its controls on the right (below on a phone), then its status. */
+/**
+ * One danger-zone action: a title, one line of consequence, its controls on the right (below on a
+ * phone), then its status.
+ */
 defineProps<{ title: string; text: string }>();
 </script>
 

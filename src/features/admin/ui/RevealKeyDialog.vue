@@ -15,8 +15,8 @@ interface RevealKeyTexts {
 }
 
 /**
- * Shows a secret once. Nothing dismisses it (Escape, the mask, the close button) until "saved" is checked. The dialog stays
- * mounted so focus returns to the opener when it hides; the parent keeps the key only while `visible`.
+ * Shows a secret once, and nothing dismisses it until "saved" is checked. The dialog stays mounted
+ * so focus returns to the opener.
  */
 const props = defineProps<{
   visible: boolean;
@@ -26,7 +26,10 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ close: [] }>();
 const isSaved = ref(false);
-/** Escape and the mask would also reach this setter; the Modal switches them off (`closable` false), so only `close()` gets here. */
+/**
+ * Escape and the mask would also reach this setter; the Modal switches them off (`closable` false),
+ * so only `close()` gets here.
+ */
 const isOpen = computed({
   get: () => props.visible,
   set: (open: boolean) => {
@@ -62,7 +65,8 @@ function close() {
         </div>
       </div>
       <label class="flex items-center gap-2">
-        <!-- Focus starts here (the body's first field), so the key is read and acknowledged before the button is reached. -->
+        <!-- Focus starts here (the body's first field), so the key is read and acknowledged before
+             the button is reached. -->
         <input id="key-saved" v-model="isSaved" type="checkbox" autofocus class="size-5" />
         {{ texts.saved }}
       </label>

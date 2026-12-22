@@ -19,8 +19,8 @@ export function parseRetryAfter(header: string | null, maxMs = MAX_POLL_MS): num
 }
 
 /**
- * Asks the PDF address itself (GET starts the render; HEAD would not): 200 means the file is ready (the body is not read),
- * 202 `{ data: { status: 'rendering' } }` means ask again after `Retry-After`, 503 `pdf_unavailable` and 429 mean stop for `Retry-After`.
+ * Uses GET, because GET starts the render and HEAD does not. 200 means ready, and 202 means ask
+ * again after `Retry-After`. 503 and 429 mean stop for that long.
  */
 export async function probePdf(
   code: string,

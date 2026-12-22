@@ -8,9 +8,8 @@ import { useAdminMutation } from '../ui/use-admin-mutation';
 import { similarityRunsKey } from './similarity.queries';
 
 /**
- * Starts a run of the scope the URL names. A started run refreshes that scope's list; a 409 refreshes it too, because the
- * run that blocks the start may be missing from the cached list (another tab or user started it). A change of scope drops
- * the last outcome, so a 429 for one scope never shows under another.
+ * A 409 also refreshes the list, because the run that blocks the start may be missing from the
+ * cache. A change of scope drops the last outcome.
  */
 export const useStartSimilarityRun = (scope: MaybeRefOrGetter<SimilarityScope | null>) => {
   const queryClient = useQueryClient();

@@ -4,9 +4,8 @@ import type { JsonBodyOf, QueryOf, StreamData } from '../typed';
 export type SubmissionStatus = Schemas['SubmissionStatus'];
 export type SubmissionResult = Schemas['SubmissionResult'];
 /**
- * The phase of every status, so a status the backend adds is a type error until it is placed: `judging` is still being
- * judged; `waiting` (`PD`, a final-only contest) waits for the final judging and emits no events; `finished` never
- * changes again on its own.
+ * A status that the backend adds is a type error until it is placed here. `waiting` waits for the
+ * final judging and emits no events.
  */
 const STATUS_PHASE: Record<SubmissionStatus, 'judging' | 'waiting' | 'finished'> = {
   QU: 'judging',

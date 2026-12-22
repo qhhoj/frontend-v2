@@ -22,9 +22,8 @@ import { draftOf, valueToSend } from './setting-values';
 import { useStoreSettingAnswer } from './settings.queries';
 
 /**
- * One titled block of keys. Each key keeps its own draft; a key's draft is rebuilt only when the stored value of that key
- * changes, so an unsaved edit of another key of the block is never lost. The block validates and saves as a unit, but the
- * page's one save bar drives it: it reports its changed keys (`dirty`) and exposes `save` and `discard`.
+ * A titled block of settings. It reports its changed keys through `dirty` and is saved by the
+ * page's one save bar through `save` and `discard`.
  */
 const props = defineProps<{
   block: ShownBlock;
@@ -87,7 +86,10 @@ function showRefusal(key: SettingKey, message: string) {
   notice.value = { tone: 'refused', text: t('admin.settings.saveFailed', { key, message }) };
 }
 
-/** The block's answer to a refused key: the field's text when the server named one, else the page line of the failure. */
+/**
+ * The block's answer to a refused key: the field's text when the server named one, else the page
+ * line of the failure.
+ */
 function refusalMessage(key: SettingKey, error: unknown): string {
   const ownText = `admin.settings.badValue.${key.split('.').pop()}`;
   if (hasIssueCode(error, 'invalid') && composer.te(ownText)) return t(ownText);

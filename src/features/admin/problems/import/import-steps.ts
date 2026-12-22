@@ -8,7 +8,10 @@ export type RunningStep = Exclude<ImportStepKey, 'done' | 'failed'>;
 /** Where the job comes from: only a Polygon import or sync downloads the package first. */
 export type ImportSource = 'zip' | 'polygon';
 export type StepStatus = 'done' | 'current' | 'pending' | 'failed';
-/** A row before the end: a running step, or `checking` (the checks before the download), which a job never reports as running. */
+/**
+ * A row before the end: a running step, or `checking` (the checks before the download), which a job
+ * never reports as running.
+ */
 export type StepRow = RunningStep | 'checking';
 export interface ShownStep {
   key: StepRow | 'end';
@@ -23,7 +26,10 @@ const ROWS: Record<ImportSource, StepRow[]> = {
 export const isRunningStep = (step: ImportStepKey): step is RunningStep =>
   step !== 'done' && step !== 'failed';
 
-/** The row a failed job's `failedStep` belongs to: the database write and the file moves after it fail the end, every running row having passed. */
+/**
+ * The row a failed job's `failedStep` belongs to: the database write and the file moves after it
+ * fail the end, every running row having passed.
+ */
 const FAILED_ROW: Record<PolygonSyncStep, StepRow | 'end'> = {
   checking: 'checking',
   downloading: 'downloading',
@@ -54,9 +60,8 @@ function failedSteps(rows: StepRow[], failedAt: StepRow | 'end' | null): ShownSt
 }
 
 /**
- * The rows of the progress list for a job's `step`. For a failed job `failedAt` is the row it stopped at (from its
- * `failedStep`, else the last running step this page saw): that row fails and the rows before it are done; unknown, only
- * the end fails.
+ * `failedAt` marks the row where a failed job stopped, and the rows before it show as done. If it
+ * is unknown, only the end fails.
  */
 export function importStepsOf(
   source: ImportSource,

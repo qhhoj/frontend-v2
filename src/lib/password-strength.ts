@@ -1,7 +1,6 @@
 /**
- * A local estimate for the meter only. It mirrors the backend's `passwordProblems` (`libs/auth/src/password/password-policy.ts`:
- * at least 8 characters, not all digits, not containing the username or the email name of 3+ characters), which stays the
- * authority, plus a length-and-variety score. The breached-password check happens on the backend.
+ * A local estimate for the meter only. It mirrors the backend's `passwordProblems`, which stays the
+ * authority and also checks breached passwords.
  */
 export const PASSWORD_MIN_LENGTH = 8;
 export type PasswordScore = 0 | 1 | 2 | 3 | 4;

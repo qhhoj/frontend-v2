@@ -5,8 +5,8 @@ type Commit = () => Promise<boolean>;
 const CHIP_COMMITS: InjectionKey<Set<Commit>> = Symbol('chip-commits');
 
 /**
- * Call once in the component that owns a form's save, and await the result before the save reads its form: it adds the
- * names typed in the chip boxes below. False means one could not be added, so the save must stop.
+ * Call once where a form's save lives, and await the result before the save reads the form. False
+ * means a typed name could not be added, so stop.
  */
 export function provideChipCommits(): Commit {
   const commits = new Set<Commit>();

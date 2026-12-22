@@ -46,7 +46,10 @@ export const useSessionStore = defineStore('session', () => {
   const impersonatorId = ref<string | null>(null);
   /** While the second factor is pending: the account name and the factors it can use. */
   const twoFactor = ref<TwoFactorPending | null>(null);
-  /** Counts the times the session ended or changed without the viewer asking (expired, or another tab signed out or in as someone else): the router re-runs its guards on each. */
+  /**
+   * Counts the times the session ended or changed without the viewer asking (expired, or another
+   * tab signed out or in as someone else): the router re-runs its guards on each.
+   */
   const sessionLostCount = ref(0);
   const isStaff = computed(() => user.value?.isStaff ?? false);
   let loading: Promise<void> | null = null;
@@ -64,8 +67,8 @@ export const useSessionStore = defineStore('session', () => {
   }
 
   /**
-   * A change this tab made (sign-in, sign-out, impersonation, a reload): the other tabs hear the new account, if it is
-   * another one. A session waiting for its second factor is not announced: the other tabs meet that gate themselves.
+   * Announces a changed account to the other tabs. A session that waits for its second factor is
+   * not announced, because they meet that gate themselves.
    */
   function applyOwn(session: SessionResponse | null) {
     const previousId = user.value?.id ?? null;
@@ -90,10 +93,16 @@ export const useSessionStore = defineStore('session', () => {
     await loadSession(applySession);
   }
 
-  /** Reloads after a change the server made for this tab (second factor, password, security keys), and tells the other tabs. */
+  /**
+   * Reloads after a change the server made for this tab (second factor, password, security keys),
+   * and tells the other tabs.
+   */
   const refresh = () => reload(applyOwn);
 
-  /** The first caller loads `/auth/me`; concurrent callers share it; later callers return at once. Nothing changed, so nothing is announced. */
+  /**
+   * The first caller loads `/auth/me`; concurrent callers share it; later callers return at once.
+   * Nothing changed, so nothing is announced.
+   */
   function ensureLoaded(): Promise<void> {
     if (status.value !== 'unknown') return Promise.resolve();
     loading ??= reload().finally(() => (loading = null));
@@ -111,12 +120,15 @@ export const useSessionStore = defineStore('session', () => {
     applyOwn(await completeSocialSignupRequest(body));
   };
 
-  /** The sign-out in flight, shared by a second click; while set, a `csrf_failed` on it is resent by `endServerSession`, never by the client's reload. */
+  /**
+   * The sign-out in flight, shared by a second click; while set, a `csrf_failed` on it is resent by
+   * `endServerSession`, never by the client's reload.
+   */
   let ending: Promise<void> | null = null;
 
   /**
-   * Shows the guest state only once the server ended the session. A failed request (network, 5xx) leaves the viewer signed in,
-   * since the cookie still works, and rejects so the caller can say so and offer a retry. `unauthorized` means it had ended.
+   * Shows the guest state only once the server ended the session. After a network error or a 5xx
+   * the cookie still works, so the viewer stays signed in.
    */
   async function logout() {
     ending ??= endServerSession()
@@ -129,7 +141,10 @@ export const useSessionStore = defineStore('session', () => {
     applyOwn(null);
   }
 
-  /** A stale token (another tab signed in again) is reloaded and the sign-out sent once more: ending this browser's session is what the viewer asked for. */
+  /**
+   * A stale token (another tab signed in again) is reloaded and the sign-out sent once more: ending
+   * this browser's session is what the viewer asked for.
+   */
   async function endServerSession() {
     try {
       await logoutRequest();
@@ -152,7 +167,10 @@ export const useSessionStore = defineStore('session', () => {
   /** The server ended this viewer's session and this tab could not learn it: the guest state, with no request. */
   const forgetSession = () => apply(null);
 
-  /** Every session of the account ends, this one included (the server clears the cookie). Rethrows, so the page can say it failed. */
+  /**
+   * Every session of the account ends, this one included (the server clears the cookie). Rethrows,
+   * so the page can say it failed.
+   */
   async function logoutEverywhere() {
     await logoutAllSessions();
     applyOwn(null);
@@ -161,12 +179,16 @@ export const useSessionStore = defineStore('session', () => {
   /** Back to the staff account that started viewing as this user. */
   const stopImpersonating = async () => applyOwn(await stopImpersonation());
 
-  /** Superuser: view the site as another account; the cache of the staff account is dropped by `useAccountCacheSync` when the user changes. Rethrows, so the caller can say why it was refused. */
+  /**
+   * Superuser: view the site as another account; the cache of the staff account is dropped by
+   * `useAccountCacheSync` when the user changes. Rethrows, so the caller can say why it was
+   * refused.
+   */
   const startImpersonating = async (userId: string) => applyOwn(await startImpersonation(userId));
 
   /**
-   * A write refused with `csrf_failed`: reload the session, and allow the resend only when it still belongs to the account that sent the
-   * write (another tab may have signed in as someone else). A signed-out tab has no one to resend as, and a sign-out retries itself.
+   * Allows a resend after `csrf_failed` only if the session still belongs to the sender's account,
+   * because another tab may have signed in as someone else.
    */
   async function reloadForResend(): Promise<boolean> {
     const senderId = user.value?.id ?? null;
@@ -175,7 +197,10 @@ export const useSessionStore = defineStore('session', () => {
     return user.value?.id === senderId;
   }
 
-  /** Signed out without the viewer asking: forget the session here and let the router move the viewer off a page that needs it. */
+  /**
+   * Signed out without the viewer asking: forget the session here and let the router move the
+   * viewer off a page that needs it.
+   */
   function loseSession() {
     if (status.value !== 'authenticated' && status.value !== 'partial') return;
     apply(null);
@@ -183,9 +208,8 @@ export const useSessionStore = defineStore('session', () => {
   }
 
   /**
-   * Another tab announced its account. Signed out: the cookie is gone, so forget the session at once, with no request.
-   * Another account: re-read who the cookie now belongs to (the answer, not the message, is the truth) and let the
-   * router re-check the page. Not re-announced, so two tabs never echo an old change back at each other.
+   * Another account is read again from the server, not trusted from the message. It is not
+   * announced again, so two tabs never echo changes.
    */
   function followOtherTab(userId: string | null) {
     // First: a tab waiting for its second factor has no user either, and must still drop the session.

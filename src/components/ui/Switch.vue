@@ -6,12 +6,8 @@ import { Switch as ShadcnSwitch } from '@/components/shadcn/switch';
 export type SwitchSize = 'md' | 'lg';
 
 /**
- * An on/off setting that applies at once; inside a form saved later, use a checkbox instead. shadcn's `Switch` (a
- * `role="switch"` button with `aria-checked`), named by its visible `label` (clicking the label toggles too), or by `labelledby`
- * when the page shows the title elsewhere; give one of the two. `description` and the `#note` slot describe it. `md` is a 24 × 40
- * track, `lg` (a settings row on a public page) 44 × 56; both reach 44 px on coarse pointers. `disabled` is `aria-disabled` with
- * the muted pair, never opacity: a click does nothing, and `#note` says why. The thumb moves as in
- * `theme/transitions/toggle.css`.
+ * An on/off setting that applies at once; a form saved later uses a checkbox.
+ * Give `label` or `labelledby`. A disabled switch says why in the `#note` slot.
  */
 const model = defineModel<boolean>({ required: true });
 const props = withDefaults(
@@ -21,6 +17,7 @@ const props = withDefaults(
     /** The id of a title shown elsewhere on the page, instead of `label`. */
     labelledby?: string;
     disabled?: boolean;
+    /** `lg` is for a settings row on a public page. */
     size?: SwitchSize;
   }>(),
   { label: undefined, description: undefined, labelledby: undefined, size: 'md' },

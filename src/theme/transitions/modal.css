@@ -1,8 +1,6 @@
-/* Recipe 06-modal (.claude/skills/transitions-dev/06-modal.md): a modal scales up from the centre and fades in, and dips back out.
-   Differences from the recipe: Reka UI unmounts an overlay once its CSS *animation* ends (a transition gives it no exit), so the
-   open and close states are keyframes on `data-state`, with the recipe's durations, easing and scale, read from the motion tokens
-   (--duration-fast 250 ms open, --duration-quick 150 ms close, --scale-large 0.96). The scale uses the `scale` property so the
-   `translate` that centres the dialog is left alone. The scrim fades on the same timing (the recipe has none). */
+/* Keyframes on `data-state`, because Reka UI unmounts an overlay once its animation ends and a
+   transition gives no exit.
+   The `scale` property leaves the centring `translate` alone. */
 .t-modal[data-state='open'] {
   animation: t-modal-in var(--duration-fast) var(--ease-smooth-out) both;
 }

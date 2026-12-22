@@ -10,7 +10,10 @@ import RemoveSecurityKeyDialog from './RemoveSecurityKeyDialog.vue';
 import { canRegisterSecurityKey } from './security-key';
 import { useSecurityKeysQuery } from './security.queries';
 
-/** The WebAuthn row of "Xác thực hai bước" and its keys (board SetSecurityA). Adding opens a card below (the section owns it). */
+/**
+ * The security-key row of the two-factor section, and its keys. The section owns the card that adds
+ * one.
+ */
 defineProps<{ busy: boolean }>();
 const emit = defineEmits<{ add: []; removed: [key: SecurityKey] }>();
 const keys = useSecurityKeysQuery();

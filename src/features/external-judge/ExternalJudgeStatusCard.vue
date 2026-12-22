@@ -13,7 +13,10 @@ import { useExternalJudgeStatusQuery } from './external-judge.queries';
 const query = useExternalJudgeStatusQuery();
 const locale = useLocaleStore();
 const session = useSessionStore();
-/** Visitors have no use for "not set up" (or a card that may vanish): they see it only once the judge is known to be on; staff always. */
+/**
+ * Visitors have no use for "not set up" (or a card that may vanish): they see it only once the
+ * judge is known to be on; staff always.
+ */
 const isHidden = computed(() => !session.isStaff && query.data.value?.enabled !== true);
 </script>
 

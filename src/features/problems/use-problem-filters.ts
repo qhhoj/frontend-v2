@@ -86,14 +86,20 @@ export function useProblemFilters() {
   const filters = computed(() => parseProblemFilters(route.query));
   /** The resume token: `?page=N`, 1 when absent or unusable. */
   const page = computed(() => pageFromQuery(route.query.page));
-  /** A new history entry per change, so the back button undoes it. Any filter or sort change drops `page`, back to page 1. */
+  /**
+   * A new history entry per change, so the back button undoes it. Any filter or sort change drops
+   * `page`, back to page 1.
+   */
   const update = (patch: Partial<ProblemFilters>) =>
     void router.push({ query: toProblemQuery({ ...filters.value, ...patch }) });
   const clearAll = () => update({ ...NO_FILTERS, sort: filters.value.sort });
   return { filters, page, update, clearAll };
 }
 
-/** How many of the filters behind the "Bộ lọc" button (all but search, the solved choice on the bar and sort) narrow the list; the points range counts once. */
+/**
+ * How many of the filters behind the "Bộ lọc" button (all but search, the solved choice on the bar
+ * and sort) narrow the list; the points range counts once.
+ */
 export function panelFilterCount(filters: ProblemFilters): number {
   return [
     filters.groupId !== null,

@@ -20,9 +20,8 @@ interface DataSave {
 }
 
 /**
- * The data tab's form: seeded from the query, saved as a whole. A clean form follows the server (a Polygon sync, an
- * upload), so a later save never sends the old configuration back; a refetch never overwrites an edit.
- * `saved` is the configuration the form was last seeded from or saved as: the dirty count compares with it.
+ * A clean form follows the server, so a later save never sends the old configuration back. A
+ * refetch never overwrites an edit.
  */
 export function useDataForm(code: () => string) {
   const queryClient = useQueryClient();
@@ -66,7 +65,10 @@ export function useDataForm(code: () => string) {
     saved.value = data;
     form.value = toDataForm(data);
   }
-  /** Whether the server's configuration differs from the one the form was seeded from (row keys and non-form fields aside). */
+  /**
+   * Whether the server's configuration differs from the one the form was seeded from (row keys and
+   * non-form fields aside).
+   */
   const isNewConfig = (data: ProblemData) =>
     !saved.value || countDataChanges(toDataForm(data), toDataForm(saved.value)) > 0;
   /** Nothing typed: no change, and no args box holding text that does not parse. */

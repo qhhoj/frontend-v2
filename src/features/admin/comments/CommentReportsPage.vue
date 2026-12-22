@@ -25,7 +25,10 @@ import {
   useSettleReports,
 } from './comment-reports.queries';
 
-/** The moderators' queue of reported comments (`judge.change_comment`): open reports, newest first, to act on one or many; the settled tab keeps what was decided. */
+/**
+ * The moderators' queue of reported comments (`judge.change_comment`): open reports, newest first,
+ * to act on one or many; the settled tab keeps what was decided.
+ */
 const { t } = useI18n();
 const toast = useAdminToast();
 const route = useRoute();

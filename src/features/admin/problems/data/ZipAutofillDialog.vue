@@ -11,10 +11,7 @@ import { newPairsOnly, pairArchiveFiles, splitPoints, totalPointsOf } from './zi
 
 export type AutofillMode = 'replace' | 'append';
 
-/**
- * "Tạo test từ gói zip": previews the archive's input/output pairs (and the files left over), lets the teacher replace or
- * append and set the total split across them, then hands the new rows back. Nothing is saved here: the rows join the form.
- */
+/** Nothing is saved here: the new test rows join the form. */
 const visible = defineModel<boolean>('visible', { required: true });
 const props = defineProps<{
   archiveFiles: string[];

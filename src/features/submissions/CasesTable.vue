@@ -11,12 +11,7 @@ import { PARTIAL_CODE, caseVerdictOf, type Verdict } from '@/lib/verdicts';
 import { useLocaleStore } from '@/stores/locale.store';
 import { formatCasePoints, pendingPositions } from './test-overview';
 
-/**
- * The result card ("Kết quả chấm"): the compile log, one row per test, then the `footer` slot (the subtasks and the total,
- * `TestOverview.vue`). Keep `CasesTableSkeleton.vue` in step: same card, header cells and row classes. Below `sm` the same rows lay out as cards
- * (test, verdict and points, then time and memory), so each test keeps one `#case-<n>` anchor. From `xl` the card sits in the
- * page's narrow rail beside the source, so its cells tighten there (`xl:px-3`) and the table drops its minimum width.
- */
+/** The test result card. Keep `CasesTableSkeleton.vue` in step. */
 const props = defineProps<{
   cases: SubmissionCase[] | null;
   batches: SubmissionBatch[] | null;
@@ -28,7 +23,10 @@ const props = defineProps<{
   compileError?: string | null;
   /** A compile error whose log this viewer may not read (it quotes the code): said instead of "no test results". */
   compileLogHidden?: boolean;
-  /** Below `xl` a summary card (`ResultSummaryCard.vue`) stands above the source, so this card is titled as the per-test details there. */
+  /**
+   * Below `xl` a summary card (`ResultSummaryCard.vue`) stands above the source, so this card is
+   * titled as the per-test details there.
+   */
   summarized?: boolean;
 }>();
 

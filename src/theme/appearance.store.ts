@@ -30,15 +30,16 @@ function paint(look: Appearance | null) {
 interface LookSources {
   /** This browser's own choice. */
   browser: Appearance | null;
-  /** The signed-in account's look; `null` is "the account has none"; `undefined` is "not signed in (or not known yet)". */
+  /**
+   * The signed-in account's look; `null` is "the account has none"; `undefined` is "not signed in
+   * (or not known yet)".
+   */
   account: Appearance | null | undefined;
   /** True until the account, the browser or a choice speaks: the look the pre-paint script painted stays. */
   holdingPainted: boolean;
 }
 
 export const useAppearanceStore = defineStore('appearance', () => {
-  // Unlike the theme store, no `resolvedBy` marker is needed: a look has no OS-dependent resolution, and a look painted
-  // from this browser always equals `qhhoj.appearance`, so holding any painted look never shows a stale one.
   const paintedLook = readLook(PAINTED_KEY);
   const sources = ref<LookSources>({
     browser: readLook(CHOICE_KEY),

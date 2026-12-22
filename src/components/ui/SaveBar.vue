@@ -11,18 +11,8 @@ import TextSwap from './TextSwap.vue';
 import type { SaveBarProps } from './SaveBar.props';
 
 /**
- * The one save bar of a form: sticky to the bottom of the content column (z-savebar).
- * Left: "3 thay đổi chưa lưu", "Đã lưu lúc 14:02" for 3 s after a save, or why saving is not possible, in a polite live region
- * (the `status` slot replaces it), then `note` (changes elsewhere on the page that the leave guard also counts). "Hủy thay đổi" asks first when more than one change is pending. A page bar with nothing to say (no change, no save running,
- * no error, no note) is not rendered at any width: it slides in on the first change and keeps the focused field above itself.
- * `allowClean` forms always show it.
- * Right: optional extra actions, "Hủy thay đổi" (emits `discard`) and the submit button.
- * The submit button is `type="submit"`: put the bar inside the `<form>`, or pass the form's id as `form`.
- * While there is nothing to save (no change, `pending`, or a `blockedReason`) both buttons are `aria-disabled`, keep focus,
- * and a click does nothing. `allowClean` (create forms) lets a form with no change be saved and hides the discard button.
- * The page's `scroll-padding-bottom` follows the bar's height, so a focused field is never hidden under it.
- * `variant="footer"` is for a dialog or drawer footer, which already pins, pads and rules the row: the bar drops its sticky
- * frame (and the page scroll padding) and just fills the row.
+ * The one save bar of a form. Put it inside the `<form>`, or pass the form's id as `form`.
+ * A page bar with nothing to say is not rendered, unless `allowClean` is set.
  */
 const props = withDefaults(defineProps<SaveBarProps>(), {
   pending: false,
@@ -114,7 +104,10 @@ useBottomScrollPadding(
     keepFocusAbove();
   },
 );
-/** A bar that hides while focus is inside it would drop focus to the page: hand it to the form's first field instead. */
+/**
+ * A bar that hides while focus is inside it would drop focus to the page: hand it to the form's
+ * first field instead.
+ */
 watch(
   isShown,
   (shown) => {
@@ -132,7 +125,10 @@ function focusForm() {
   }
 }
 
-/** A bar that just appeared may sit on the field being typed into: scroll that field above it (the padding is set first). */
+/**
+ * A bar that just appeared may sit on the field being typed into: scroll that field above it (the
+ * padding is set first).
+ */
 function keepFocusAbove() {
   const focused = document.activeElement;
   if (!(focused instanceof HTMLElement) || !bar.value || bar.value.contains(focused)) return;

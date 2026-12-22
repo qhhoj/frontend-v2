@@ -31,9 +31,7 @@ function forbiddenState(error: ApiError, contest: ReplayStateInput['contest']): 
 }
 
 /**
- * The answers that take a shown board away: 403 (frozen or hidden) and 404 (not ready). A 409 (`replay_changed`, a rebuild
- * during the read) is transient and keeps the board; 409 `contest_not_ended`/`replay_unsupported` cannot follow a ready
- * board. 401, 408, 429 and 5xx keep it too.
+ * A 403 or 404 takes a shown board away. A 409 `replay_changed`, a network error or a 5xx keeps it.
  */
 const GATE_STATUSES = [403, 404];
 /** The gate refused this viewer: it outranks a kept board, and polling stops (except for not-ready). */
@@ -47,8 +45,8 @@ function refusalState(error: unknown, contest: ReplayStateInput['contest']): Rep
 }
 
 /**
- * What the replay page shows: the format and the phase are known before any request. A refusal drops a kept board at once
- * (staff hid or re-froze it); only a network or server failure of a background read keeps the last ready board.
+ * A 403 or 404 drops a shown board at once, because staff may have hidden or frozen it. Other
+ * background failures keep the board.
  */
 export function replayViewState(input: ReplayStateInput): ReplayViewState {
   if (input.contest.formatName === 'final_submission') return 'unsupported';

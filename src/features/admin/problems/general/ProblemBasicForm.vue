@@ -5,7 +5,10 @@ import { INPUT } from '../../ui/controls';
 import AdminFormSection from '../../ui/form/AdminFormSection.vue';
 import type { ProblemForm } from './problem-form';
 
-/** The Basic view ("Cơ bản") of the general form: code, name and the three limits ("Công khai" is `ProblemVisibilityCard`). */
+/**
+ * The Basic view ("Cơ bản") of the general form: code, name and the three limits ("Công khai" is
+ * `ProblemVisibilityCard`).
+ */
 const form = defineModel<ProblemForm>({ required: true });
 defineProps<{ errors: FieldErrors }>();
 const KEY = 'admin.problems.general';

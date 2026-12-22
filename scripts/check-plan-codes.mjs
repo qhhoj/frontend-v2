@@ -1,5 +1,6 @@
-// Fails `npm run lint` when a source comment cites a review-plan code (P-04, Q-10 A, Cells A, E4, B21).
-// Scans src/ and README.md. The codes live in notes outside this repo, so a reader cannot look them up.
+// Fails `npm run lint` when a source comment or the readme cites a planning code such as P-04 or
+// E4, which a reader cannot look up.
+// Fix: state the reason instead.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 

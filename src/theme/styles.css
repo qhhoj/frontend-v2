@@ -1,4 +1,5 @@
-/* Classes are read from src/ and index.html only: the checkout also holds scratch copies of the app (agent worktrees) that must not leak classes into the build. */
+/* Classes are read from src/ and index.html only: the checkout also holds scratch copies of the app
+   (agent worktrees) that must not leak classes into the build. */
 @import 'tailwindcss' source(none);
 @source '../../src';
 @source '../../index.html';
@@ -37,14 +38,14 @@
 
 /* Dark mode is the theme attribute (html[data-theme], set before first paint), not shadcn's .dark class. */
 @custom-variant dark (&:where([data-theme$='dark'], [data-theme$='dark'] *));
-/* Phones and touch screens: a coarse pointer, or a viewport up to 640 px (a phone held either way is never wider than that in portrait). */
+/* Phones and touch screens: a coarse pointer, or a viewport up to 640 px (a phone held either way
+   is never wider than that in portrait). */
 @custom-variant touch (@media (pointer: coarse), (max-width: 40rem));
-/* Its opposite, for keyboard hints: a fine pointer that can hover, on a viewport wider than 640 px. Tailwind cannot negate
-   `touch` (`not-touch:` generates no CSS for a media query list). */
+/* Its opposite, for keyboard hints: a fine pointer that can hover, on a viewport wider than 640 px.
+   Tailwind cannot negate `touch` (`not-touch:` generates no CSS for a media query list). */
 @custom-variant no-touch (@media (hover: hover) and (pointer: fine) and (width > 40rem));
 
-/* Only semantic colour and font names exist: Tailwind's palette and fonts are dropped. Radius is shadcn's scale (from --radius);
-   shadows and blurs are Tailwind's own, which the shadcn-vue components use. */
+/* Tailwind's palette and fonts are dropped, so only semantic colour and font names exist. */
 @theme {
   --color-*: initial;
   --font-*: initial;
@@ -93,8 +94,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  /* QHHOJ's additions to that vocabulary: brand-coloured text (4.5:1 on every surface, which the fill colour is not),
-     the brand tint of an active tab or row, the stronger hairline of a menu, and the status roles. */
+  /* QHHOJ's additions to the shadcn names. `primary-text` keeps 4.5:1 on every surface, which the
+     fill colour does not. */
   --color-primary-text: var(--qh-accent-text);
   --color-primary-soft: var(--qh-accent-soft);
   --color-primary-soft-foreground: var(--qh-accent-soft-text);
@@ -244,7 +245,8 @@
   border: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
 }
-/* Loading indicators keep their own durations (--qh-duration is 0 under reduced motion) and switch themselves off there. */
+/* Loading indicators keep their own durations (--qh-duration is 0 under reduced motion) and switch
+   themselves off there. */
 @keyframes qh-bit-sob {
   0%,
   100% {
@@ -313,7 +315,8 @@
     border-color: var(--border);
   }
   html {
-    /* The page's scrollbar track is always reserved, so content does not jump sideways between a short and a long page. */
+    /* The page's scrollbar track is always reserved, so content does not jump sideways between a
+       short and a long page. */
     scrollbar-gutter: stable;
     background-color: var(--qh-ground);
     color: var(--qh-text);
@@ -324,7 +327,8 @@
     font-size: 0.875rem;
     min-height: 100dvh;
   }
-  /* A scroll box is also the containing block of the screen-reader-only text (position: absolute) inside it; otherwise that text escapes the clip and widens the page by a few px. */
+  /* A scroll box is also the containing block of the screen-reader-only text (position: absolute)
+     inside it; otherwise that text escapes the clip and widens the page by a few px. */
   .overflow-x-auto,
   .overflow-auto {
     position: relative;
@@ -333,12 +337,13 @@
     outline: 2px solid var(--qh-focus-ring);
     outline-offset: 2px;
   }
-  /* One placeholder recipe: muted text. Tailwind's preflight draws the content colour at 50 %, about 3.5:1, which fails 4.5:1. */
+  /* One placeholder recipe: muted text. Tailwind's preflight draws the content colour at 50 %,
+     about 3.5:1, which fails 4.5:1. */
   ::placeholder {
     color: var(--qh-text-muted);
     opacity: 1;
   }
-  /* Tailwind 4 preflight no longer gives buttons a pointer: every clickable control gets one here, every disabled one a not-allowed. */
+  /* Tailwind's preflight gives buttons no pointer cursor. */
   button:not(:disabled),
   [role='button'],
   [role='tab'],
@@ -385,7 +390,8 @@
   }
 }
 
-/* iOS Safari zooms the page on focusing a text field under 16px. Unlayered, so it beats text-sm and friends; the code editor's textarea mirrors CodeMirror's font and is exempt. */
+/* iOS Safari zooms the page on focusing a text field under 16px. Unlayered, so it beats text-sm and
+   friends; the code editor's textarea mirrors CodeMirror's font and is exempt. */
 @media (pointer: coarse) {
   textarea:not(.code-editor-textarea),
   select,
@@ -418,8 +424,7 @@
   transition: none !important;
 }
 
-/* Container for backend-sanitized user HTML (UserContent.vue): nothing inside may paint, size, position or stack outside it
-   (layout containment makes it the containing block of every positioned descendant). */
+/* Sanitised user HTML: nothing inside may paint, size, position or stack outside this box. */
 @utility user-content {
   overflow: clip;
   contain: layout paint inline-size;
@@ -447,9 +452,8 @@
   }
 }
 
-/* Typography of rendered Markdown in user content (statements, posts, comments, about texts). Tailwind's preflight strips
-   paragraph margins, heading sizes, list markers, link colour and table borders, which that HTML relies on. `:where` keeps
-   these at element specificity so a page's own classes on the content still win. */
+/* Preflight strips the styles that rendered Markdown relies on. `:where` keeps element specificity,
+   so that a page's own classes still win. */
 .user-content {
   & :where(p, ul, ol, dl, blockquote, pre, details, hr, .h-scrollable-table) {
     margin-block: 0.75em;
@@ -550,7 +554,8 @@
   }
 }
 
-/* Blog post body (PostArticle): authors' headings sit one step up the type scale (h2 20, h3 18, h4 17), bold, with more room above, so a long post shows its structure against 14 px text. */
+/* Blog post body (PostArticle): authors' headings sit one step up the type scale (h2 20, h3 18, h4
+   17), bold, with more room above, so a long post shows its structure against 14 px text. */
 .user-content.post-body {
   & :where(h2, h3, h4) {
     margin-block: 1.75em 0.5em;
@@ -581,7 +586,7 @@
     color: var(--qh-accent-text);
     margin-block: 1.25em 0.4em;
   }
-  /* Legacy statements use h2-h4 inconsistently for the same sections, so all of them look alike. */
+  /* Old statements use h2 to h4 for the same sections, so all of them look alike. */
   & h1,
   & h2,
   & h3,
@@ -609,7 +614,9 @@
   }
 }
 
-/* Sample blocks in a statement are one rounded box: the copy bar is its top edge, the pre its body. The bar's padding keeps the focus ring (2px + 2px offset) inside the clipping user-content box. */
+/* Sample blocks in a statement are one rounded box: the copy bar is its top edge, the pre its body.
+   The bar's padding keeps the focus ring (2px + 2px offset) inside the clipping user-content box.
+*/
 .user-content.statement pre {
   padding: 0.75rem 1rem;
   overflow-x: auto;
@@ -621,7 +628,8 @@
   border: 1px solid var(--qh-line);
   border-radius: var(--qh-radius-cell);
 }
-/* Input and output samples are paired: side by side (equal height) where each half has room for 18rem, stacked below that. */
+/* Input and output samples are paired: side by side (equal height) where each half has room for
+   18rem, stacked below that. */
 .user-content.statement .sample-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -641,7 +649,8 @@
   margin-block: 0;
 }
 
-/* A code block's copy bar takes no row: it is a zero-height anchor and the button floats over the block's top-right corner. The block reserves room for it on the right, so no text is covered. */
+/* A code block's copy bar takes no row: it is a zero-height anchor and the button floats over the
+   block's top-right corner. The block reserves room for it on the right, so no text is covered. */
 @utility copy-bar {
   position: relative;
   z-index: 1;
@@ -660,7 +669,8 @@
   padding-right: 6.5rem;
 }
 
-/* A sample's title row ("Ví dụ vào") is a small muted label with its copy button: one line, no bar above the box. Wins over the section heading rules by specificity. */
+/* A sample's title row ("Ví dụ vào") is a small muted label with its copy button: one line, no bar
+   above the box. Wins over the section heading rules by specificity. */
 .user-content.statement .sample-title {
   display: flex;
   align-items: center;
@@ -680,7 +690,8 @@
 }
 
 /* The copy button itself. */
-/* Compact (28px) so it fits a title row or a one-line block; ::before widens the mouse target; on touch the pill is 44px. */
+/* Compact (28px) so it fits a title row or a one-line block; ::before widens the mouse target; on
+   touch the pill is 44px. */
 @utility copy-block {
   position: relative;
   display: inline-flex;
@@ -715,7 +726,8 @@
   stroke-width: 1.5;
 }
 
-/* Code editor: the CodeMirror host and the textarea fallback share one box, font and line height, so the swap does not jump (code-editor-cm.ts reads the same variables). */
+/* Code editor: the CodeMirror host and the textarea fallback share one box, font and line height,
+   so the swap does not jump (code-editor-cm.ts reads the same variables). */
 .code-editor {
   --code-font-size: 13px;
   --code-line-height: 1.65;

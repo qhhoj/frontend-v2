@@ -15,7 +15,10 @@ import { useSessionStore } from '@/stores/session.store';
 import QrCode from './QrCode.vue';
 import { groupSecret } from './totp-setup';
 
-/** Step 2: QR on wide screens, an app link on phones, the key for typing, and the first code. A wrong code keeps the secret (the backend restores it). */
+/**
+ * Step 2: QR on wide screens, an app link on phones, the key for typing, and the first code. A
+ * wrong code keeps the secret (the backend restores it).
+ */
 const props = defineProps<{ enrollment: TotpEnrollment }>();
 const emit = defineEmits<{ confirmed: [codes: string[]]; cancel: [] }>();
 const session = useSessionStore();

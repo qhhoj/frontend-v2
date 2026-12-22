@@ -31,18 +31,20 @@ import {
 import type { ImportForm, ImportMode } from './import-form';
 
 /**
- * The import options of both imports. The zip import (`withFile`) adds the package drop zone first and shows the fields only once a file is chosen; it types the statement
- * languages. An import from Polygon (`linksPolygon`, configure option A) has no file, starts from `initial` (the code from
- * the Polygon name), puts its own language selects (`languages` slot) and options (`extra` slot) before the QHHOJ catalog
- * fields, which it folds ("sửa được sau"), and adds the update target (`target` slot), its source card on phones
- * (`before-actions` slot) and its back button (`actions` slot).
+ * The options form of the zip import and of the Polygon import. The Polygon import adds its parts
+ * through the slots.
  */
 const props = withDefaults(
   defineProps<{
     isPending: boolean;
     serverErrors: FieldErrors;
+    /**
+     * True for the zip import: the file drop zone comes first and the fields show once a file is
+     * chosen.
+     */
     withFile?: boolean;
     title?: string;
+    /** Starting values of the form. */
     initial?: Partial<ImportForm>;
     /** An import from a Polygon link: its update replaces the problem's link. */
     linksPolygon?: boolean;
@@ -95,7 +97,10 @@ const missingOnSubmit = (mode: ImportMode) =>
 const isWaitingForOwner = computed(
   () => isCreate.value && canUseMode('create') && !isOwnerReady.value,
 );
-/** The message key of why the submit does nothing, shown beside it: no place to create (a file cannot fix that), else no file. */
+/**
+ * The message key of why the submit does nothing, shown beside it: no place to create (a file
+ * cannot fix that), else no file.
+ */
 const submitReason = computed(() => {
   if (isWaitingForOwner.value && isOwnerBlocked.value) return 'admin.creation.owner.blocked';
   return props.withFile && !form.value.file ? 'admin.polygon.form.submitNeedsFile' : null;

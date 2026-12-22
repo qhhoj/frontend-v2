@@ -9,7 +9,7 @@ import { useSessionStore } from '@/stores/session.store';
 import SecondFactorCodeField from './SecondFactorCodeField.vue';
 import { SCRATCH_CODES_REMAINING_KEY } from './security.queries';
 
-/** Board SetSecurityD "Tắt xác thực hai bước?": a code (or backup code) proves the viewer holds the factor. */
+/** A code or a backup code proves that the viewer holds the factor. */
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ disabled: [] }>();
 const session = useSessionStore();

@@ -13,8 +13,8 @@ const STATE_OF_BLOCK: Record<CommentPostBlockReason, ComposerState> = {
 };
 
 /**
- * A signed-in viewer gets the panel the backend's `postBlock` names (the rule posting enforces), or the composer. A signed-out
- * viewer is asked to sign in, unless the page is locked: signing in would not help then.
+ * The backend's `postBlock` decides what a signed-in viewer gets. A signed-out viewer is not asked
+ * to sign in on a locked page, because that would not help.
  */
 export function composerStateOf(
   isSignedIn: boolean,
@@ -24,6 +24,9 @@ export function composerStateOf(
   return page.postBlock ? STATE_OF_BLOCK[page.postBlock.reason] : 'ready';
 }
 
-/** Legacy reply window: a comment older than a year takes replies only from moderators (`judge.change_comment`). */
+/**
+ * A comment older than the reply window takes replies only from moderators
+ * (`judge.change_comment`).
+ */
 export const canReplyTo = (createdAt: string, now: number, moderates: boolean): boolean =>
   moderates || now - Date.parse(createdAt) < COMMENT_REPLY_WINDOW_MS;

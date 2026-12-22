@@ -19,7 +19,10 @@ export const TICKET_STAFF = 'judge.change_ticket';
 const CONTEST_EDIT = ['judge.edit_own_contest', 'judge.edit_all_contest'] as const;
 /** The backend's `canEdit` of a contest needs `edit_own_contest` for every edit, like problems. */
 export const CONTEST_EDIT_OWN = 'judge.edit_own_contest';
-/** Syncing a Polygon-linked problem and changing its link (backend `POLYGON_SYNC_PERMISSION`); importing needs only the rights of the change (create, or edit for an update). */
+/**
+ * Syncing a Polygon-linked problem and changing its link (backend `POLYGON_SYNC_PERMISSION`);
+ * importing needs only the rights of the change (create, or edit for an update).
+ */
 export const SYNC_POLYGON = 'judge.sync_polygon_problem';
 const problemTab = (tab: string): AdminScreen => ({
   path: `/admin/problems/:code/${tab}`,
@@ -30,7 +33,10 @@ const contestTab = (tab: string): AdminScreen => ({
   permission: CONTEST_EDIT,
 });
 
-/** Every admin screen of plans 8f-1 and 8f-2. Ids are camelCase; route names are `admin-<id>`; titles `admin.shell.screens.<id>`. */
+/**
+ * Every admin screen of plans 8f-1 and 8f-2. Ids are camelCase; route names are `admin-<id>`;
+ * titles `admin.shell.screens.<id>`.
+ */
 export const ADMIN_SCREENS = {
   dashboard: { path: '/admin', permission: null },
   problems: { path: '/admin/problems', permission: ['judge.add_problem', PROBLEM_EDIT] },

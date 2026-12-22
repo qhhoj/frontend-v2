@@ -13,12 +13,6 @@ import PolygonMyImports from './PolygonMyImports.vue';
 import PolygonSetterHowTo from './PolygonSetterHowTo.vue';
 import { useLinkCheck } from './use-link-check';
 
-/**
- * Step 1 (link option A): one field. Once the pasted text reads as a problem link the server checks it (the `p…` token
- * against the newest package) and the preview, its cautions or the refusal appear inline; "Tiếp tục" opens the options.
- * The how-to is a closed disclosure under the field; the viewer's recent imports sit under
- * the card.
- */
 const props = defineProps<{ accountName: string; initialLink: string }>();
 const emit = defineEmits<{ resolved: [link: string, problem: PolygonProblem] }>();
 /** A check this slow is downloading the package for the problem's first check. */

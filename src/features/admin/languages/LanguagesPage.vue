@@ -28,7 +28,10 @@ const { data, isPending, error, refetch } = useLanguagesAdminQuery({ enabled: ca
 const judgesQuery = useJudgesQuery({ enabled: canSeeJudges });
 /** Coverage is shown only once the judges have loaded for a viewer who may read them. */
 const judges = computed(() => (canSeeJudges.value ? (judgesQuery.data.value ?? null) : null));
-/** A failed judges request is said out loud: the coverage column then vanishes, which would otherwise look like a missing permission. */
+/**
+ * A failed judges request is said out loud: the coverage column then vanishes, which would
+ * otherwise look like a missing permission.
+ */
 const hasJudgesError = computed(() => judgesQuery.isLoadingError.value);
 const rows = computed(() => withCoverage(data.value ?? [], judges.value));
 const singles = computed(() => singleJudgeLanguages(rows.value));

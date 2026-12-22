@@ -3,8 +3,8 @@ import type { BitMood } from '@/mascot/bit-moods';
 import type { StateKind } from '@/mascot/state-bits';
 
 /**
- * REPLACEABLE HOOK: the Bit of every state of the organization "Bài tập" and "Hạn mức" tabs and of the problem page's
- * archive notice. Page-sized states name a `StateKind` (drawn by StatePanel); inline notices name a kind.
+ * The Bit of each state of the organization's problem and limit tabs and of the archive notice.
+ * Change a placement here.
  */
 export const ORG_BITS = {
   listEmpty: 'empty',

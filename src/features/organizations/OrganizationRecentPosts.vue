@@ -10,11 +10,11 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { useOrganization } from './use-organization';
 import { useOrganizationPostsQuery } from './organizations.queries';
 
-/**
- * The about tab shows the organization's two newest posts; the posts tab lists the rest. Without posts the card is left out
- *, unless `keepsEmpty` (an administrator, who writes them from the posts tab it links to).
- */
-const props = defineProps<{ keepsEmpty: boolean }>();
+/** The two newest posts on the about tab. */
+const props = defineProps<{
+  /** Keeps the card when there are no posts, for an administrator who writes them. */
+  keepsEmpty: boolean;
+}>();
 const RECENT_POST_COUNT = 2;
 const { slug } = useOrganization();
 const locale = useLocaleStore();

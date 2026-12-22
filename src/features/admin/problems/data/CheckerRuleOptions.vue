@@ -20,10 +20,6 @@ import {
 } from './checker-config';
 import type { DataForm } from './test-cases';
 
-/**
- * The Advanced view of the checker: the built-in rule and its options, or a testlib checker's percentage flag. The checker
- * type itself is picked in the Basic view. Every control edits one key of the checker's arguments.
- */
 const form = defineModel<DataForm>({ required: true });
 const props = defineProps<{ errors: FieldErrors }>();
 const { t } = useI18n();

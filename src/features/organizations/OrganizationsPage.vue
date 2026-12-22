@@ -73,7 +73,6 @@ const filters = computed<SegmentOption<Filter>[]>(() =>
   })),
 );
 const isListEmpty = computed(() => ranked.value.length === 0);
-/** Legacy `CreateOrganization` is gated on `judge.add_organization` alone. */
 const { can } = usePermissions();
 const canCreate = computed(() => can('judge.add_organization'));
 const isCreateOpen = ref(false);

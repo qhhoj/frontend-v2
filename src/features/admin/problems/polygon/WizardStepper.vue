@@ -3,7 +3,10 @@ import { Check } from '@lucide/vue';
 import { WIZARD_STEPS, stepStatusOf } from './polygon-wizard';
 import type { WizardStep } from './polygon-wizard';
 
-/** The three steps as an underline strip (state, not links); the current one is `aria-current`, the earlier ones carry a check. */
+/**
+ * The three steps as an underline strip (state, not links); the current one is `aria-current`, the
+ * earlier ones carry a check.
+ */
 defineProps<{ current: WizardStep }>();
 const MARK_CLASS = {
   done: 'bg-verdict-ac-bg text-verdict-ac',

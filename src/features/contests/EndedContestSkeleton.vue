@@ -9,7 +9,10 @@ import {
   ENDED_TABLE_CLASS,
 } from './ended-columns';
 
-/** Mirrors `EndedContestTable.vue`: same table and column classes (`ended-columns.ts`), so the loaded table has the same columns. */
+/**
+ * Mirrors `EndedContestTable.vue`: same table and column classes (`ended-columns.ts`), so the
+ * loaded table has the same columns.
+ */
 const ROW_COUNT = 5;
 </script>
 

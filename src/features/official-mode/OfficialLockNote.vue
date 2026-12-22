@@ -7,7 +7,10 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { useOfficialMode } from './official-mode.queries';
 import { untilText } from './official-until';
 
-/** The reason beside a control the official contest locks ("đến 11:30" when `officialModeEndsAt` is known); the control names it with `aria-describedby`. */
+/**
+ * The reason beside a control the official contest locks ("đến 11:30" when `officialModeEndsAt` is
+ * known); the control names it with `aria-describedby`.
+ */
 defineProps<{ id: string }>();
 const mode = useOfficialMode();
 const locale = useLocaleStore();

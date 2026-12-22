@@ -10,7 +10,10 @@ export interface OverviewTileSpec {
   detail?: string;
   to: RouteLocationRaw;
   needsAttention?: boolean;
-  /** What the figure means: attention amber (the default for `needsAttention`), failing red, healthy green, idle none. */
+  /**
+   * What the figure means: attention amber (the default for `needsAttention`), failing red, healthy
+   * green, idle none.
+   */
   tone?: 'destructive' | 'positive';
   linkText: string;
 }

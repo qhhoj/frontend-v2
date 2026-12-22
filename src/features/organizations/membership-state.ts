@@ -3,7 +3,7 @@ import type { OrganizationDetail } from '@/api/types/organizations';
 export type MembershipState =
   'signedOut' | 'administrator' | 'member' | 'pending' | 'canJoin' | 'canRequest';
 
-/** The one membership panel to show (board OrgStates). */
+/** The one membership panel to show. */
 export function membershipState(
   organization: OrganizationDetail,
   isSignedIn: boolean,

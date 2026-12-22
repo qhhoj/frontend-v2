@@ -2,12 +2,8 @@ import { cn } from 'cn';
 import { buttonVariants } from '@/components/shadcn/button';
 
 /**
- * The one button recipe: shadcn-vue's `buttonVariants` (src/components/shadcn/button) under the kit's own names, for `AppButton`,
- * `IconButton` and `buttonClass()` in `admin/ui/controls.ts`. Tones map to shadcn variants (primary = default, secondary = outline,
- * danger = destructive); the height comes from the control tokens, so the admin scope and touch screens size it (36 px, 32 in
- * admin and rows, 44 on touch). Disabled is `aria-disabled` (the button keeps focus) with the muted pair, never opacity.
- * A button with `aria-pressed` is a toggle and wears the primary-soft pair while pressed. `link` is an inline text action: no
- * box, a 44 px hit area. `row` is a whole list line.
+ * The one button recipe: shadcn's `buttonVariants` under the kit's tone names. A disabled button
+ * uses `aria-disabled`, so it keeps focus.
  */
 export type ButtonTone = 'primary' | 'secondary' | 'ghost' | 'danger' | 'link' | 'row';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -42,14 +38,14 @@ const ICON_WIDTHS: Record<ButtonSize, string> = {
 const PRESSED =
   'aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-soft-foreground aria-pressed:hover:bg-primary-soft';
 
-/**
- * `row`: a button that is a whole line of a list or form (a closed composer, a folded comment, a version in a history): full
- * width, left aligned, regular muted text that wraps, on a hairline row. `pressed` takes the primary-soft pair.
- */
+/** `row` is a button that fills a whole line of a list or form, such as a folded comment. */
 const ROW_CLASSES =
   'inline-flex min-h-(--qh-control) w-full items-center justify-start gap-2 rounded-row border border-border bg-card px-3 py-2 text-left text-sm font-normal text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground';
 
-/** A text action inside a sentence or a card: brand text, underlined on hover; `::after` stretches the hit area to 44 px. */
+/**
+ * A text action inside a sentence or a card: brand text, underlined on hover; `::after` stretches
+ * the hit area to 44 px.
+ */
 const LINK_CLASSES =
   "relative inline-flex items-center gap-1.5 text-sm font-medium text-primary-text underline-offset-4 after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] hover:underline";
 

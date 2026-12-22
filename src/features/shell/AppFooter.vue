@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useSessionStore } from '@/stores/session.store';
 
-/** AGPL-3.0 §13: every visitor is offered the source of the running site (frontend commit; backend and judge in the same org). */
+/** AGPL-3.0 section 13: every visitor is offered the source of the running site. */
 const SOURCE_URL = 'https://github.com/qhhoj';
 const session = useSessionStore();
 </script>

@@ -30,8 +30,8 @@ const comparable = (body: ExternalJudgeLinkBody) => ({
 });
 
 /**
- * The tab's form: the stored link seeds it while nothing is edited; Verify refills the title and the remote languages;
- * Save and Remove write. `dirtyCount` compares what a save would send with what was stored or sent last.
+ * The stored link fills the form while nothing is edited. `dirtyCount` compares what a save would
+ * send with what was stored or sent last.
  */
 export function useExternalJudgeForm(
   code: () => string,

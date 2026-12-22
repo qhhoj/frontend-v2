@@ -4,14 +4,20 @@ import type { QueryOf } from '../typed';
 export type ContestPhase = Schemas['ContestPhase'];
 /** backend: libs/database contest.schema.ts CONTEST_FORMAT_NAMES */
 export type ContestFormatName = Schemas['ContestFormatName'];
-/** backend: contest.schema.ts SCOREBOARD_VISIBILITIES: Visible, Hidden, hidden during the Contest, hidden during the Participation. */
+/**
+ * backend: contest.schema.ts SCOREBOARD_VISIBILITIES: Visible, Hidden, hidden during the Contest,
+ * hidden during the Participation.
+ */
 export type ScoreboardVisibility = Schemas['ScoreboardVisibility'];
 export type LabelStyle = Schemas['ContestLabelStyle'];
 
 /** backend: libs/contests LIVE_STATUSES; the viewer's own live participation in the contest. */
 export type LiveStatus = NonNullable<ContestListViewer['liveStatus']>;
 
-/** backend: contest-list.response.ts ContestListItemResponse without the viewer and the list-only editor block: the fields of every contest view. */
+/**
+ * backend: contest-list.response.ts ContestListItemResponse without the viewer and the list-only
+ * editor block: the fields of every contest view.
+ */
 export type ContestSummary = Omit<ContestListItem, 'viewer' | 'editor'>;
 
 /** backend: contest-list.response.ts ContestListViewerResponse: the signed-in viewer's own state in one contest. */
@@ -51,10 +57,8 @@ export type ContestStats = Schemas['ContestStatsResponse'];
 export type ContestListQuery = QueryOf<'/contests'>;
 
 /**
- * backend: libs/contests/src/formats/format.ts ProblemCell; the keys depend on the contest's `formatName`.
- * - default, ioi, ioi16, ultimate, final_submission: `time`, `points`.
- * - icpc: `time` (s from start), `points`, `tries`, `pending` (boolean, frozen boards only).
- * - vnoj: `time` (s from start), `points`, `penalty` (wrong tries), `pending` (number of pending submissions).
+ * The keys depend on the contest's format. `time` is in seconds in the ICPC and VNOI formats.
+ * `pending` is a boolean for ICPC and a count for VNOI.
  */
 export type ProblemCell = NonNullable<ProblemViewerResult['cell']>;
 

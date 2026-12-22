@@ -16,16 +16,13 @@ import { useUnreadAnnouncementCount } from './announcement-seen';
 import { useContestQuery } from './contests.queries';
 import { useStreamedContest } from './live/use-streamed-contest';
 
-/**
- * `current` names the tab to light up on a page that is not a tab's own route (a problem's best submissions lights `contest`).
- * `inHeader`: the strip sits in the page's `PageHeader #tabs` (underline look, extra tabs behind "⋯ Thêm"); otherwise it is
- * the pill strip above a page that has not moved its tabs yet.
- */
 const { t } = useI18n();
 const props = defineProps<{
   contestKey: string;
   phase?: ContestPhase;
+  /** The tab to light on a page that is not a tab's own route. */
   current?: string;
+  /** True inside `PageHeader #tabs`, where tabs that do not fit go into a menu. */
   inHeader?: boolean;
 }>();
 interface ContestTab {
@@ -46,12 +43,18 @@ const visibleTabs = computed(() =>
   TABS.filter((tab) => !tab.isEndedOnly || props.phase === 'ended'),
 );
 const unread = useUnreadAnnouncementCount(toRef(props, 'contestKey'));
-/** Balloon volunteers and editors of a contest with balloons on get the queue's tab; read from the cached contest answer. */
+/**
+ * Balloon volunteers and editors of a contest with balloons on get the queue's tab; read from the
+ * cached contest answer.
+ */
 const { data: contest } = useContestQuery(() => props.contestKey);
 const canViewBalloons = computed(() => contest.value?.viewer.canViewBalloons ?? false);
 const route = useRoute();
 const session = useSessionStore();
-/** The editor tab that matches a public contest page: the problem list opens Problems, the board opens Ranking; others General. */
+/**
+ * The editor tab that matches a public contest page: the problem list opens Problems, the board
+ * opens Ranking; others General.
+ */
 const EDIT_SCREEN_OF_PAGE: Record<string, ContestEditScreen> = {
   contest: 'contestProblems',
   'contest-announcements': 'contestAnnouncements',
@@ -67,7 +70,10 @@ const manageTarget = computed(() =>
       )
     : null,
 );
-/** This page streams announcements while the contest can still get them, unless the app shell streams it (the viewer is in it). */
+/**
+ * This page streams announcements while the contest can still get them, unless the app shell
+ * streams it (the viewer is in it).
+ */
 const streamed = useStreamedContest();
 const isStreaming = computed(
   () =>

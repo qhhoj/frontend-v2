@@ -2,7 +2,10 @@
 import { MAX_DIFF_PICKS } from './diff-picks';
 import { submissionShortId } from './submission-short-id';
 
-/** The "pick for diff" box of a row. `order` is its place among the picked rows (0 = not picked); a third box is refused (`aria-disabled`) and the click cancelled so it does not tick. */
+/**
+ * The "pick for diff" box of a row. `order` is its place among the picked rows (0 = not picked); a
+ * third box is refused (`aria-disabled`) and the click cancelled so it does not tick.
+ */
 const props = defineProps<{ id: string; order: number; pickedCount: number }>();
 const emit = defineEmits<{ toggle: [id: string] }>();
 const isBlocked = () => props.pickedCount >= MAX_DIFF_PICKS && props.order === 0;

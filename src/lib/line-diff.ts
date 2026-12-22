@@ -2,7 +2,10 @@ import { diffArrays, diffWordsWithSpace } from 'diff';
 
 /** Either side above this many lines is refused before any diff runs. */
 export const MAX_DIFF_LINES = 5000;
-/** Edit distance (added plus removed lines) beyond which the diff gives up: the work grows with size times this, so it stays under about 100 ms. */
+/**
+ * Edit distance (added plus removed lines) beyond which the diff gives up: the work grows with size
+ * times this, so it stays under about 100 ms.
+ */
 export const MAX_EDIT_LINES = 1000;
 /** A line with fewer non-space characters (`}`, `else {`) is never reported as moved: it repeats everywhere. */
 export const MIN_MOVED_LINE_CHARS = 4;
@@ -108,7 +111,10 @@ const unpairedTexts = (rows: DiffRow[], kind: 'removed' | 'added') =>
       .filter((text) => isMovable(text)),
   );
 
-/** `diff` has no move detection: an unpaired removed line whose trimmed text was added elsewhere (or the reverse) is a move. */
+/**
+ * `diff` has no move detection: an unpaired removed line whose trimmed text was added elsewhere (or
+ * the reverse) is a move.
+ */
 function markMoves(rows: DiffRow[]): DiffRow[] {
   const removedTexts = unpairedTexts(rows, 'removed');
   const addedTexts = unpairedTexts(rows, 'added');
@@ -121,7 +127,10 @@ function markMoves(rows: DiffRow[]): DiffRow[] {
   });
 }
 
-/** Side-by-side rows of two sources: equal lines, changed pairs, lone removals and additions, moves flagged. Null when the sources differ by more than `MAX_EDIT_LINES` lines. */
+/**
+ * Side-by-side rows of two sources: equal lines, changed pairs, lone removals and additions, moves
+ * flagged. Null when the sources differ by more than `MAX_EDIT_LINES` lines.
+ */
 export function lineDiff(left: string, right: string): DiffRow[] | null {
   const changes = diffArrays(splitSourceLines(left), splitSourceLines(right), {
     maxEditLength: MAX_EDIT_LINES,

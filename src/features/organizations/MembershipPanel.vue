@@ -18,9 +18,8 @@ import type { MembershipState } from './membership-state';
 import { useMembership } from './use-membership';
 
 /**
- * The header's one way in: sign in, join, or ask to join (the reason in a dialog), and the pending request. A member or
- * an administrator has nothing here: their chip sits by the name and leaving is in the ⋯ menu. Joining says so in a toast; a
- * failure stays here, next to the button.
+ * Sign in, join or ask to join. It is empty for members and administrators, who leave through the ⋯
+ * menu.
  */
 const props = defineProps<{ organization: OrganizationDetail; state: MembershipState }>();
 const { t } = useI18n();

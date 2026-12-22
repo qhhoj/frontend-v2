@@ -3,10 +3,8 @@ import { onBeforeUnmount, ref, watch } from 'vue';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
 
 /**
- * A line of text that swaps in place when `text` changes (transitions.dev 04, text states swap): the new text rises in with a
- * blur while the old one leaves upward as an `aria-hidden` copy. The DOM holds the new text at once, so a screen reader, a test
- * and the layout never wait for the animation; the old copy goes after `--text-swap-dur`. Nothing moves under reduced motion or in
- * low-power mode. Text that is set once on mount does not animate. AppButton, SaveBar and CopyButton use it; a page does not need to.
+ * Text that animates when `text` changes. The DOM holds the new text at once, so screen readers,
+ * tests and layout never wait.
  */
 const props = defineProps<{ text: string }>();
 const motion = useMotionAllowed();
@@ -14,7 +12,10 @@ const old = ref<string | null>(null);
 const run = ref(0);
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-/** `--text-swap-dur` in ms (the copy is removed by a timer, not by animationend, which never fires where animations are off). */
+/**
+ * `--text-swap-dur` in ms (the copy is removed by a timer, not by animationend, which never fires
+ * where animations are off).
+ */
 function swapMs(): number {
   const raw = getComputedStyle(document.documentElement).getPropertyValue('--text-swap-dur');
   const value = parseFloat(raw);

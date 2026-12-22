@@ -8,7 +8,10 @@ export interface BulkHideOutcome {
   refused: number;
 }
 
-/** Hides the posts one after another (a hide is a `visible: false` edit, which skips the write limit for `edit_all_post`); a refused one never stops the rest. */
+/**
+ * Hides the posts one after another (a hide is a `visible: false` edit, which skips the write limit
+ * for `edit_all_post`); a refused one never stops the rest.
+ */
 export function useBulkHidePosts() {
   const queryClient = useQueryClient();
   const isPending = ref(false);

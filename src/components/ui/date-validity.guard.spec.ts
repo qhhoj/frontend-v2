@@ -12,9 +12,8 @@ const sourceOf = (suffix: string) => {
 };
 
 /**
- * Every form that holds a `DateTimeField` must refuse to save while the field holds text that is not a date, or the text
- * is dropped silently (a link with a typo'd expiry becomes permanent). `self` is a host that provides the validity itself;
- * a path names the ancestor that does; `filter` hosts save nothing (the list keeps its last filter and the box says why).
+ * A form with a `DateTimeField` must not save unreadable text, or the text is lost. Each host names
+ * its provider: `self`, an ancestor's path, or `filter`, which saves nothing.
  */
 const PROVIDER: Record<string, string> = {
   'admin/short-links/ShortLinkCreateForm.vue': 'self',

@@ -56,11 +56,14 @@ const filteredTagName = computed(
   () =>
     tagList.value.find((tag) => tag.slug === filters.value.tag)?.name ?? filters.value.tag ?? '',
 );
-/** Codes the admin ticked on the current page (Task 8's bulk bar acts on them). */
+/** Codes that the admin ticked on the current page, for the bulk actions. */
 const selected = ref<string[]>([]);
 const actions = useOrgProblemActions(slug);
 const bulk = useOrgBulk(slug, selected);
-/** A selection belongs to the page and organization it was ticked on: neither a pager link nor a move to another organization keeps it. */
+/**
+ * A selection belongs to the page and organization it was ticked on: neither a pager link nor a
+ * move to another organization keeps it.
+ */
 watch([slug, filters], () => (selected.value = []));
 const listCard = ref<{ $el: HTMLElement } | null>(null);
 const listElement = () => listCard.value?.$el;

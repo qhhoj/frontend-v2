@@ -4,8 +4,8 @@ import { draftOf } from './setting-values';
 import type { OAuthDraft, SecretDraft } from './setting-values';
 
 /**
- * The value that empties each sealed kind through the normal PATCH. A social login is switched off in the same write: the
- * backend refuses an enabled client without a secret, so `{ clientSecret: '' }` alone would be a 400 for an enabled one.
+ * The backend refuses an enabled social login without a secret, so clearing the secret also
+ * switches the login off.
  */
 export function clearValueOf(setting: Setting): unknown {
   const { kind } = SETTING_KINDS[setting.key];

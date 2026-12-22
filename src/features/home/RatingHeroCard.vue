@@ -17,9 +17,8 @@ import { useLocaleStore } from '@/stores/locale.store';
 import ContinueButton from './ContinueButton.vue';
 
 /**
- * The signed-in viewer's top of the home page: a greeting with the one primary ("Tiếp tục"), then one strip of figures
- * (rating, solved, points, rank). The strip is the only place the numbers live; the recent submissions are a card of
- * their own in the page's main column.
+ * The signed-in viewer's greeting and figures at the top of the home page. An unrated user gets no
+ * rating tile.
  */
 const props = defineProps<{ username: string }>();
 const { data: user, isPending, error, refetch } = useUserPageQuery(() => props.username);
@@ -44,7 +43,10 @@ const delta = computed(() =>
 );
 const tier = computed(() => ratingTier(user.value?.rating ?? null));
 const greeting = greetingKey(new Date().getHours());
-/** An unrated student has no rating tile: the strip starts with the problems solved, a number that can grow every day. */
+/**
+ * An unrated student has no rating tile: the strip starts with the problems solved, a number that
+ * can grow every day.
+ */
 const isRated = computed(() => tier.value !== null);
 const RATING_LABEL = translate('home.rating');
 const POINTS_LABEL = translate('home.points');

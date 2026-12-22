@@ -6,12 +6,12 @@ import { ringFraction } from '@/lib/grading';
 import { VERDICT_TONE_VARS, submissionVerdictOf } from '@/lib/verdicts';
 import { isFinished } from '../submission-row';
 
-/**
- * A card's score (40 px in a phone's ledger row, 56 px from md): the share of the problem's points as a ring in the verdict's colour, the percent in the middle. A row still
- * being graded fills with the points judged so far; one with no score (CE, IE, queued) shows its code on an empty ring.
- * `contestMax` (a contest's list) scores the row by its contest points over the contest problem's, as the ranking does.
- */
-const props = defineProps<{ row: SubmissionListItem; contestMax?: number }>();
+/** A card's score as a ring. A row being graded fills with the points judged so far. */
+const props = defineProps<{
+  row: SubmissionListItem;
+  /** Set in a contest's list: the row then scores its contest points over this maximum. */
+  contestMax?: number;
+}>();
 const PERCENT = 100;
 const FULL_TURN_DEGREES = 360;
 const verdict = computed(() => submissionVerdictOf(props.row));

@@ -1,6 +1,6 @@
 /**
- * "Về hàng của tôi": focuses the name cell (`th`, `tabindex="-1"`) of the row `tr[data-row-id]` under `root` and scrolls it
- * to the middle of the screen. False when the row is not rendered (another page, filtered out).
+ * Focuses the name cell of a row and scrolls it into view. False when the row is not rendered, for
+ * example on another page.
  */
 export function focusTableRow(root: HTMLElement | null, rowId: string, smooth: boolean): boolean {
   const rows = [...(root?.querySelectorAll<HTMLElement>('tr[data-row-id]') ?? [])];

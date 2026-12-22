@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { Globe } from '@lucide/vue';
 
-/** The slim "no translation in this language" note above the statement: shown with a PDF toolbar or alone over markdown. */
+/**
+ * The slim "no translation in this language" note above the statement: shown with a PDF toolbar or
+ * alone over markdown.
+ */
 </script>
 
 <template>

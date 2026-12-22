@@ -15,7 +15,6 @@ import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
 import { useCommentLocksQuery, useUnlockPage } from './comment-locks.queries';
 
-/** Legacy `CommentLockAdmin` (`judge.change_comment`): every page whose comments are locked, newest lock first; unlock from here. */
 const { t } = useI18n();
 const toast = useAdminToast();
 const route = useRoute();

@@ -6,11 +6,14 @@ import { frameCells } from '@/mascot/bit-sprite';
 import { useSpriteLoop } from '@/mascot/use-sprite-loop';
 
 /**
- * A Bit that moves: one approved loop from bit-frames.ts, drawn as a CSS grid of filled pixels. The loop's blinks are part of its
- * frames, so no periodic blink runs here. The size of one pixel is the CSS variable `--bit-px` (default 4px). The box is the loop's
- * size, so every frame draws the same box. With a `label` it is an image; without one it is decorative and hidden from assistive technology.
+ * A Bit that plays one loop from bit-frames.ts. The loop holds its own blinks, so no periodic blink
+ * runs here. `--bit-px` sets the pixel size.
  */
-const props = defineProps<{ kind: BitKind; label?: string }>();
+const props = defineProps<{
+  kind: BitKind;
+  /** Makes the sprite a named image; without it the sprite is hidden from assistive tech. */
+  label?: string;
+}>();
 const root = ref<HTMLElement | null>(null);
 const frameIndex = useSpriteLoop(() => BIT_LOOPS[props.kind], root);
 const frames = computed(() => BIT_LOOPS[props.kind].frames);

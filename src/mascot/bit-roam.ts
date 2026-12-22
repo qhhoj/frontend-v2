@@ -14,16 +14,9 @@ import {
 import type { Bounds, Random, Walker } from './bit-walk';
 
 /**
- * Pure movement of the roaming Bits (Settings → Giao diện): the loading swarm's wander (`stepWalker`), run for as long as the
- * page is open, plus rests and two hard rules. No DOM, no clock; randomness is injected so specs are deterministic.
- * - Spacing: two Bits' boxes are never closer than `BIT_GAP` (1.2 body widths, top-left to top-left). A step that would break it
- *   is not taken; the Bit turns away from the other one instead. Bits step one after another against the positions already
- *   moved this frame, so the rule holds after every frame, not just on average.
- * - Pointer: a Bit never steps closer to the mouse pointer once its box is within `POINTER_MARGIN` (one body width) of it; it
- *   turns away instead. It never starts a rest there either. A resting Bit the pointer stays on for `POINTER_REST_MS` walks off,
- *   heading away (the delay leaves time to click it).
- * - Rests: now and then a Bit stands still for 1-2.5 s (and may turn round). Only a resting Bit takes clicks.
- * - Leaving (shooed): the loading exit (`stepLeaver`) with the same two rules; a blocked Bit waits for the way to clear.
+ * Pure movement of the roaming Bits, with no DOM or clock. Two Bits keep `BIT_GAP` apart, and a Bit
+ * never steps closer to a nearby mouse pointer.
+ * Only a resting Bit takes clicks.
  */
 
 export interface Roamer extends Walker {
@@ -52,7 +45,10 @@ export const POINTER_REST_MS = 800;
 export const REST_MS = { min: 1000, max: 2500 } as const;
 const REST_RATE = 0.15; // rests per second of walking
 const TURN_ON_REST = 0.4; // chance a resting Bit turns round
-/** Spread (rad) around "straight away" when a Bit turns from what blocks it, so blocked Bits do not lock into one line. */
+/**
+ * Spread (rad) around "straight away" when a Bit turns from what blocks it, so blocked Bits do not
+ * lock into one line.
+ */
 const AWAY_SPREAD = 1.2;
 const SPAWN_TRIES = 60;
 
@@ -71,8 +67,8 @@ const isNearPointer = (bit: Pick<Walker, 'x' | 'y'>, pointer: Pointer | null) =>
 type Spot = Pick<Walker, 'x' | 'y'>;
 
 /**
- * What stops a move from `from` to `to`, as the point to turn away from, or null when the move is allowed. A move is refused
- * when it ends inside a rule's distance and brings the Bit closer (a Bit already too close may still back off).
+ * The point to turn away from, or null if the move is allowed. A Bit that is already too close may
+ * still back off.
  */
 function blockerOf(from: Spot, to: Spot, others: Spot[], pointer: Pointer | null): Pointer | null {
   for (const other of others) {
@@ -104,8 +100,9 @@ function* gridSpots(bounds: Bounds): Generator<Spot> {
 }
 
 /**
- * `count` Bits: the first of `existing` stay where they are, new ones walk in at random spots `BIT_GAP` from every other Bit and
- * off the pointer. A viewport too small for all of them gets fewer.
+ * `count` Bits: the first of `existing` stay where they are, new ones walk in at random spots
+ * `BIT_GAP` from every other Bit and off the pointer. A viewport too small for all of them gets
+ * fewer.
  */
 export function spawnRoamers(
   count: number,
@@ -152,7 +149,10 @@ export function stepRoamers(
   return next;
 }
 
-/** Stands still (a started hop finishes); walks off, away from the pointer, once it has stayed on the Bit long enough. */
+/**
+ * Stands still (a started hop finishes); walks off, away from the pointer, once it has stayed on
+ * the Bit long enough.
+ */
 function stepResting(
   roamer: Roamer,
   pointer: Pointer | null,
@@ -219,8 +219,8 @@ export const isResting = (roamer: Roamer) => roamer.restMsLeft > 0;
 type Viewport = { width: number; height: number };
 
 /**
- * One frame of leaving (headings already set by `leaveHeading`): straight on at the shared pace, under the same two rules;
- * Bits already out of sight no longer block anyone.
+ * One frame of leaving, under the same two rules as roaming. Bits that are out of sight no longer
+ * block others.
  */
 export function stepLeavers(
   roamers: Roamer[],

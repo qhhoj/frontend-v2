@@ -57,7 +57,10 @@ export const truncatedGroups = (run: SimilarityRun): SimilarityGroup[] =>
 
 export type WaitUnit = 'seconds' | 'minutes' | 'hours';
 
-/** A `Retry-After` in the largest unit that reads as a whole number, rounded up: 2520 s is 42 minutes, 5400 s is 2 hours. */
+/**
+ * A `Retry-After` in the largest unit that reads as a whole number, rounded up: 2520 s is 42
+ * minutes, 5400 s is 2 hours.
+ */
 export function waitParts(seconds: number): { unit: WaitUnit; count: number } {
   if (seconds < SECONDS_PER_MINUTE) return { unit: 'seconds', count: seconds };
   const minutes = Math.ceil(seconds / SECONDS_PER_MINUTE);

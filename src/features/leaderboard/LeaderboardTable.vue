@@ -21,12 +21,13 @@ import { boardColumns, rowAnchor, sortLocation } from './leaderboard-columns';
 import { revealRow } from './reveal-row';
 
 /**
- * The board: the kit `DataTable` (48 px rows). From `lg` up all five number columns show and any heading sorts; below it
- * only the sorted number shows, and a select above the table sorts. A heading sorts one way, highest first.
+ * Below `lg` the table shows only the sorted number column, and a select sorts it. A heading sorts
+ * one way, highest first.
  */
 const props = defineProps<{
   entries: LeaderboardEntry[];
   sort: LeaderboardSort;
+  /** The signed-in username, whose row is highlighted. */
   viewerName: string | null;
   loading: boolean;
   error: unknown;

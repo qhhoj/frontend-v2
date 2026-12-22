@@ -4,7 +4,10 @@ import { valuesOf } from '@/features/problems/use-problem-filters';
 import { pageFromQuery } from '@/lib/paging';
 import { SEARCH_MAX_LENGTH } from './index-search';
 
-/** The segmented status filter of the staff problem list; `suggested` is the review queue (legacy `is_suggesting`); `unfinished` lists editable problems missing a statement or scored tests. */
+/**
+ * `suggested` is the review queue. `unfinished` lists editable problems that miss a statement or
+ * scored tests.
+ */
 export const PROBLEM_STATUS_FILTERS = [
   'all',
   'public',
@@ -14,7 +17,10 @@ export const PROBLEM_STATUS_FILTERS = [
 ] as const;
 export type ProblemStatusFilter = (typeof PROBLEM_STATUS_FILTERS)[number];
 
-/** Sorts the staff list's column headers offer (Bài: name, Điểm, Ngày đăng), newest first by default; `code` stays valid in old links. */
+/**
+ * Sorts the staff list's column headers offer (Bài: name, Điểm, Ngày đăng), newest first by
+ * default; `code` stays valid in old links.
+ */
 export const ADMIN_PROBLEM_SORTS = [
   '-date',
   'date',

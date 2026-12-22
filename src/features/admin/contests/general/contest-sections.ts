@@ -22,7 +22,10 @@ export const contestSectionLabel = (key: ContestSectionKey) =>
 /** Room left above a section for the editor's sticky tabs. */
 const STICKY_TABS_PX = 64;
 
-/** Brings a section into view below the sticky tabs (smoothly unless motion is reduced) and moves focus to its heading. */
+/**
+ * Brings a section into view below the sticky tabs (smoothly unless motion is reduced) and moves
+ * focus to its heading.
+ */
 export function jumpToSection(key: ContestSectionKey) {
   const section = document.getElementById(contestSectionId(key));
   if (!section) return;

@@ -1,6 +1,6 @@
-// Dates and times are formatted in one place, src/lib/format-date.ts: six hand-rolled formats had drifted apart.
-// This bans the platform formatters everywhere else in src/: `toLocaleDateString`, `toLocaleString`, `toLocaleTimeString` and `Intl.DateTimeFormat`
-// (called with or without `new`; the `Intl.DateTimeFormatOptions` type is fine). Specs are not scanned.
+// Bans `toLocaleString`, its date and time forms and `Intl.DateTimeFormat` in src/ outside
+// src/lib/format-date.ts. Specs are not scanned.
+// Fix: call `formatDate`, or add the file to `ALLOWED` if the call shows no date.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -8,7 +8,8 @@ const BANNED = /\.toLocale(?:Date|Time)?String\s*\(|\bIntl\.DateTimeFormat\b/;
 const COMMENT_LINE = /^\s*(?:\/\/|\/\*|\*|<!--)/;
 
 /**
- * Files under src/ that may call a banned formatter, each with the reason. Add an entry only for a call that shows no date to a reader;
+ * Files under src/ that may call a banned formatter, each with the reason. Add an entry only for a
+ * call that shows no date to a reader;
  * a displayed date goes through `formatDate`.
  */
 export const ALLOWED = {

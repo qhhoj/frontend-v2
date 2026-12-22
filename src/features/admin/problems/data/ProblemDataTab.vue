@@ -38,11 +38,7 @@ import { toDataForm } from './test-cases';
 import { useDataForm } from './use-data-form';
 import { pairArchiveFiles } from './zip-autofill';
 
-/**
- * The checker's complaints, the Basic/Advanced switch, then per view: Basic has the archive (upload, tests from the zip,
- * the test count) and the checker type with the input/output method; Advanced has the Polygon link, the full package, the
- * source files, the checker and grader details and the test list. One save bar saves the judging form of both views.
- */
+/** One save bar saves the judging form of both the Basic and the Advanced view. */
 const props = defineProps<{ problem: EditableProblem; meta: ProblemEditingMeta }>();
 const {
   query,
@@ -65,8 +61,8 @@ const chunked = useChunkedUpload(
   () => props.problem.id,
 );
 /**
- * An upload only stores the zip: the tests are made from it next, so that dialog opens at once when the zip has pairs.
- * A zip larger than one request goes in chunks (resumable in this tab); a smaller one in a single request.
+ * An upload only stores the zip, so the dialog that makes tests opens at once. A zip over the
+ * single-request limit goes in chunks.
  */
 const archive = useAdminMutation({
   mutate: (file: File) =>

@@ -11,10 +11,6 @@ import { failureReasonOf } from '../failure-reason';
 import { useProblemUpload } from './use-problem-upload';
 import type { ProblemUploadKind } from './use-problem-upload';
 
-/**
- * One upload row: what it holds now (file name, open link, copy address, remove), then "Tải lên" or "Thay". An image tile
- * holds nothing (each upload only returns an address to paste into the statement). A locked tile names the permission instead.
- */
 const props = defineProps<{
   kind: ProblemUploadKind;
   code: string;

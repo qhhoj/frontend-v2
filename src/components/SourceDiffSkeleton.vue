@@ -2,7 +2,10 @@
 import Card from '@/components/ui/Card.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 
-/** Mirrors `SourceDiff.vue`: the same card, summary row (three pills, short on a phone) and line font, so nothing jumps when the rows arrive. */
+/**
+ * Mirrors `SourceDiff.vue`: the same card, summary row (three pills, short on a phone) and line
+ * font, so nothing jumps when the rows arrive.
+ */
 const LINE_COUNT = 12;
 const LINE_WIDTHS = ['w-1/3', 'w-1/2', 'w-2/5', 'w-3/5', 'w-1/4'] as const;
 </script>

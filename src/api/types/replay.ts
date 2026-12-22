@@ -1,7 +1,10 @@
 import type { Schemas } from '../schemas';
 import type { ProblemCell } from './contests';
 
-/** backend: contests/replay/dto/replay.dto.ts (ReplayResponse). `state: 'building'` arrives with HTTP 202 and empty lists. */
+/**
+ * backend: contests/replay/dto/replay.dto.ts (ReplayResponse). `state: 'building'` arrives with
+ * HTTP 202 and empty lists.
+ */
 export type ReplayChunk = Schemas['ReplayResponse'];
 /** backend: ReplayParticipantResponse; at the position of its `participantIndex`. */
 export type ReplayParticipant = Schemas['ReplayParticipantResponse'];

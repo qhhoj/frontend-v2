@@ -70,8 +70,8 @@ export function useProblemTagsQuery(
 export const ARCHIVED_IN_KEY = ['problems', 'archived-in'] as const;
 
 /**
- * Signed-in viewers only (the route is authenticated: an anonymous request would fire the session-expired hook), and only
- * for a problem that lists an organization (no other problem can be archived anywhere).
+ * Asked only when signed in, because an anonymous request fires the session-expired hook. A problem
+ * with no organization cannot be archived.
  */
 export function useArchivedInQuery(
   code: MaybeRefOrGetter<string>,

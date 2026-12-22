@@ -33,7 +33,10 @@ const activeFragment = ref<number | null>(null);
 const leftFragmentOf = computed(() => fragmentOfLine(detail.value?.fragments ?? [], 'left'));
 const rightFragmentOf = computed(() => fragmentOfLine(detail.value?.fragments ?? [], 'right'));
 const count = (value: number) => formatNumber(value, locale.locale);
-/** A similarity this high is near-certain copying: its chip turns red (the percent is in the chip, so colour never stands alone). */
+/**
+ * A similarity this high is near-certain copying: its chip turns red (the percent is in the chip,
+ * so colour never stands alone).
+ */
 const COPY_THRESHOLD = 0.9;
 const facts = computed<StatItem[]>(() => {
   const pairDetail = detail.value;

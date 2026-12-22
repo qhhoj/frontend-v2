@@ -26,9 +26,8 @@ import { shareFailureKey } from './share-failure';
 import { useCreatePasteShare } from './shares.queries';
 
 /**
- * `/paste` ("Dán mã"): one row with language, title, expiry and the create button, then the editor. A visitor sees a
- * sign-in notice above the editor and can type at once: the draft is kept in this browser (`paste-draft.ts`) across the
- * sign-in, and removed once the link exists. Creating lands on the new share's page.
+ * A visitor can type before signing in: the browser keeps the draft across the sign-in and removes
+ * it once the link exists.
  */
 const route = useRoute();
 const router = useRouter();

@@ -16,8 +16,8 @@ export interface ApiCall {
 export type MockHandler = MockResponse | ((call: ApiCall) => MockResponse);
 
 /**
- * The shell's own reads on every signed-in page (bell, high-priority banner, official mode, ticket alerts, admin badges). A test that does
- * not route them gets these answers, and the calls are not recorded, so `calls` stays the page's own; route one to test it.
+ * Default answers for the shell's own requests. These calls are not recorded, so `calls` holds only
+ * the page's own. Route one to test it.
  */
 export const SHELL_DEFAULTS: Readonly<Record<string, MockResponse>> = {
   'GET /site': {
@@ -62,7 +62,10 @@ export const takeUnmatchedRequests = () => {
   return taken;
 };
 
-/** Stubs `fetch` with routes keyed `"<METHOD> <path>"`, path without `/api/internal` and query. Returns the calls in order. */
+/**
+ * Stubs `fetch` with routes keyed `"<METHOD> <path>"`, path without `/api/internal` and query.
+ * Returns the calls in order.
+ */
 export function mockApi(routes: Record<string, MockHandler>): ApiCall[] {
   const calls: ApiCall[] = [];
   vi.stubGlobal(

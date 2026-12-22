@@ -4,7 +4,10 @@ import { useRoute } from 'vue-router';
 import AdminTabs from '../ui/AdminTabs.vue';
 import type { AdminTab } from '../ui/AdminTabs.vue';
 
-/** `hasHistory` is false for a page not saved yet; `historyTotal` is null while the count is unknown (loading or failed). */
+/**
+ * `hasHistory` is false for a page not saved yet; `historyTotal` is null while the count is unknown
+ * (loading or failed).
+ */
 const props = defineProps<{
   active: 'edit' | 'history';
   hasHistory: boolean;

@@ -1,7 +1,5 @@
-/*
- * Admin layout sizes. The density tokens (--qa-row, --qa-control) live in theme/tokens.css so they exist
- * before this lazy chunk loads; this file keeps what only the admin shell needs.
- */
+/* Sizes that only the admin shell needs. The density tokens live in `theme/tokens.css`, so they
+   exist without this lazy chunk. */
 :root {
   --qa-sidebar: 248px;
   /* The content column's side padding; a sticky bar bleeds to the edges with -mx-(--qa-gutter) px-(--qa-gutter). */

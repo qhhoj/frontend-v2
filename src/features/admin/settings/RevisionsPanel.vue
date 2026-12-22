@@ -32,7 +32,10 @@ watch(
   () => (page.value = 1),
 );
 
-/** Brings the panel into view and moves focus to its heading, so a phone user sees it open and a screen reader hears it. */
+/**
+ * Brings the panel into view and moves focus to its heading, so a phone user sees it open and a
+ * screen reader hears it.
+ */
 function revealPanel() {
   root.value?.scrollIntoView({ block: 'start' });
   heading.value?.focus();

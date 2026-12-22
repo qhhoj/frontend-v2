@@ -64,8 +64,8 @@ const changedFields = (draft: StatementDraft, saved: StatementDraft) =>
   Number(draft.name !== saved.name) + Number(draft.description !== saved.description);
 
 /**
- * The one count of unsaved changes, per slot. The save bar counts the slot on screen (one slot saves at a time) and names the
- * other slots' changes (`otherUnsaved`); the leave guard counts them all, so it never reports a change the bar hid.
+ * The save bar counts the slot on screen and names the others (`otherUnsaved`), while the leave
+ * guard counts all of them.
  */
 function useSlotChanges(drafts: Ref<Drafts>, saved: Ref<Drafts>, slot: Ref<StatementSlot>) {
   const changesBySlot = computed(
@@ -87,8 +87,8 @@ function useSlotChanges(drafts: Ref<Drafts>, saved: Ref<Drafts>, slot: Ref<State
 }
 
 /**
- * Whether saving the slot would write its description: the original always does (it is the description), a translation does
- * when the text changed or the translation is new. A full-markup problem's description needs the full-markup permission.
+ * Whether saving the slot writes its description, which on a full-markup problem needs the
+ * full-markup permission.
  */
 const isDescriptionWrite = (target: StatementSlot, drafts: Drafts, saved: Drafts) =>
   target === 'original' ||
@@ -102,7 +102,10 @@ function recordSaved(drafts: Ref<Drafts>, saved: Ref<Drafts>, { target, sent }: 
   saved.value[target] = { ...sent, ...stored };
 }
 
-/** The statements tab: one draft per slot for the page's life, saved one slot at a time, with the last saved text as the baseline. */
+/**
+ * The statements tab: one draft per slot for the page's life, saved one slot at a time, with the
+ * last saved text as the baseline.
+ */
 export function useStatementDrafts(problem: () => EditableProblem) {
   const { can } = usePermissions();
   const slot = ref<StatementSlot>(initialSlotOf(problem()));
@@ -185,7 +188,10 @@ export function useStatementDrafts(problem: () => EditableProblem) {
       saved.value[target].isMarkupTrusted = isTrusted;
     },
   });
-  /** A holder may set the trust of a saved slot with no unsaved change: the trust then covers exactly the text shown. */
+  /**
+   * A holder may set the trust of a saved slot with no unsaved change: the trust then covers
+   * exactly the text shown.
+   */
   const canSetTrust = computed(
     () => canFullMarkup.value && current.value.exists && dirtyCount.value === 0,
   );

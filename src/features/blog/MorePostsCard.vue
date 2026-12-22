@@ -4,7 +4,10 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import Card from '@/components/ui/Card.vue';
 import { useUserPostsQuery } from '@/features/users/users.queries';
 
-/** Up to three other posts of one author, as title links; the post on screen is left out. With none (or a failed read) the card is not drawn. */
+/**
+ * Up to three other posts of one author, as title links; the post on screen is left out. With none
+ * (or a failed read) the card is not drawn.
+ */
 const MORE_POSTS_COUNT = 3;
 const props = defineProps<{ username: string; excludeId: string }>();
 const { data, isPending } = useUserPostsQuery(() => props.username, 1);

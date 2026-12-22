@@ -4,11 +4,7 @@ import { renderPreview } from '@/api/admin-common.api';
 import type { PreviewSource } from '@/api/types/admin-common';
 import { failureTextOf } from './admin-errors';
 
-/**
- * The staff Markdown box: the kit `MarkdownEditor` previewing through `POST /problems/render-preview` in the style of
- * `previewStyle` (a problem style, or `'flatpage'`). `layout="tabs"` shows one pane at a time; the default `split` puts write and
- * preview side by side from 1024 px.
- */
+/** The staff Markdown editor, with a server preview in the style of `previewStyle`. */
 const text = defineModel<string>({ required: true });
 const props = defineProps<{
   label: string;

@@ -1,8 +1,8 @@
 import { computed, useAttrs } from 'vue';
 
 /**
- * For a part whose root is a frame around an input (`inheritAttrs: false`): `class` and `style` belong to the frame
- * (width, margins), every other attribute (`type`, `maxlength`, `@keydown`) to the input inside it.
+ * For a part with a frame around an input: `class` and `style` go to the frame, and every other
+ * attribute goes to the input.
  */
 export function useSplitAttrs() {
   const attrs = useAttrs();

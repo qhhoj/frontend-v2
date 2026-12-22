@@ -17,7 +17,10 @@ export const editComment = (id: string, body: string) =>
 const REVISIONS_PAGE_SIZE = 100;
 /** Stops the loop if a backend ignores `page` and keeps answering full pages. */
 const REVISIONS_MAX_PAGES = 100;
-/** Every revision, newest first: pages until a short one comes back (a past-100-edits comment keeps its true original). */
+/**
+ * Every revision, newest first: pages until a short one comes back (a past-100-edits comment keeps
+ * its true original).
+ */
 export async function fetchRevisions(id: string) {
   const revisions = [];
   for (let page = 1; page <= REVISIONS_MAX_PAGES; page++) {
@@ -41,7 +44,10 @@ export const deleteComment = (id: string) => apiSend('delete', '/comments/{id}',
 export const reportComment = (id: string, report: CommentReportDraft) =>
   apiSend('post', '/comments/{id}/reports', { path: { id }, body: report });
 export const locateComment = (id: string) => apiGet('/comments/{id}/location', { path: { id } });
-/** `open`: comments with open reports, newest report first; `settled`: resolved or dismissed ones, newest settlement first. */
+/**
+ * `open`: comments with open reports, newest report first; `settled`: resolved or dismissed ones,
+ * newest settlement first.
+ */
 export const fetchCommentReports = (page: number, status: CommentReportQueue = 'open') =>
   apiGetPage('/comments/reports', { query: { page, status } });
 export const settleCommentReports = (id: string, outcome: CommentReportOutcome) =>

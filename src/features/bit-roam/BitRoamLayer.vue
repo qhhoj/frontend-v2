@@ -16,13 +16,9 @@ import PixelHearts from './PixelHearts.vue';
 import { useInLiveContest } from './use-in-live-contest';
 
 /**
- * The roaming Bits (Settings → Giao diện): the loading Bits wandering over the page for as long as it is open, under the rules
- * of `mascot/bit-roam.ts` (never closer than 1.2 body widths, never onto the mouse pointer). One animation loop, transforms
- * only. The layer is fixed, aria-hidden and takes no clicks; a resting Bit's own box does: a tap makes it hop with hearts, a
- * double click or a 0.5 s hold shoos every Bit for the browser session (a toast offers "Gọi lại").
- * Not on admin pages, inside a live contest, or while the loading swarm is out. Under reduced motion or low power one Bit
- * stands still in the bottom-left corner and takes no clicks. A hidden tab pauses the loop. A Bit never rests on a link,
- * button or field, so it never takes a click meant for one.
+ * The roaming Bits that wander over the page. A resting Bit takes clicks: a tap makes it hop, and a
+ * double click or a hold shoos every Bit.
+ * A Bit never rests on a control, so it never takes a click meant for one.
  */
 const HOLD_MS = 500;
 /** The shooed Bits that have not left by then are dropped (a pointer resting in their way can hold them up). */
@@ -60,11 +56,17 @@ let pointer: Pointer | null = null;
 let leaving = false;
 let exitTimer: ReturnType<typeof setTimeout> | undefined;
 
-/** What a resting Bit's box must not cover: it would take the click meant for the control (the layer sits above the header). */
+/**
+ * What a resting Bit's box must not cover: it would take the click meant for the control (the layer
+ * sits above the header).
+ */
 const CONTROLS =
   'a, button, input, select, textarea, label, summary, [role="button"], [role="link"], [tabindex]:not([tabindex="-1"])';
 const INSET = LOADING_BIT_SIZE / 4;
-/** True when a control lies under the box (read once, when a Bit is about to rest; walking Bits take no pointer events). */
+/**
+ * True when a control lies under the box (read once, when a Bit is about to rest; walking Bits take
+ * no pointer events).
+ */
 function isOverControl(roamer: Roamer) {
   const far = LOADING_BIT_SIZE - INSET;
   return [

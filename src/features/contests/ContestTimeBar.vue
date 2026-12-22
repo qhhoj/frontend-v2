@@ -13,7 +13,10 @@ const freezePercent = computed(() => {
   const fraction = freezeFraction(props.contest);
   return fraction === null ? null : fraction * 100;
 });
-/** Closer than this share of the bar to the end, the centred freeze label would run past the bar's right edge: it sits flush right instead. */
+/**
+ * Closer than this share of the bar to the end, the centred freeze label would run past the bar's
+ * right edge: it sits flush right instead.
+ */
 const NEAR_END_PERCENT = 10;
 const isFreezeNearEnd = computed(
   () => freezePercent.value !== null && 100 - freezePercent.value < NEAR_END_PERCENT,

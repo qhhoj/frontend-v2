@@ -21,7 +21,10 @@ import {
   useUserAccessQuery,
 } from './users.queries';
 
-/** Roles, staff/superuser flags and direct permissions. Anyone who opens the dialog reads them; only a superuser (never on their own account) changes them. */
+/**
+ * Roles, staff/superuser flags and direct permissions. Anyone who opens the dialog reads them; only
+ * a superuser (never on their own account) changes them.
+ */
 const props = defineProps<{ username: string }>();
 const { t } = useI18n();
 const FORM_ID = 'user-edit-access';
@@ -31,7 +34,10 @@ const catalogQuery = usePermissionCatalogQuery();
 const access = computed(() => accessQuery.data.value);
 const roles = computed(() => rolesQuery.data.value ?? []);
 const queryClient = useQueryClient();
-/** The access the form started from: a refetch never wipes unsaved ticks, and the change sent is form minus this (the backend applies it on top of the stored access). */
+/**
+ * The access the form started from: a refetch never wipes unsaved ticks, and the change sent is
+ * form minus this (the backend applies it on top of the stored access).
+ */
 const basis = ref<UserAccess | null>(null);
 const form = ref<AccessForm | null>(null);
 const seed = (loaded: UserAccess) => {

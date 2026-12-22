@@ -7,7 +7,10 @@ import ToolbarSelect from '@/components/ToolbarSelect.vue';
 import { translate } from '@/i18n';
 import type { SubmissionFilters } from './use-submission-filters';
 
-/** The one-language filter: "Mọi ngôn ngữ" or one of `languages`. In the chip row from sm, in the filter panel on a phone. */
+/**
+ * The one-language filter: "Mọi ngôn ngữ" or one of `languages`. In the chip row from sm, in the
+ * filter panel on a phone.
+ */
 const props = defineProps<{ filters: SubmissionFilters; languages: Language[] }>();
 const emit = defineEmits<{ update: [patch: Partial<SubmissionFilters>] }>();
 const ANY_LANGUAGE = '';

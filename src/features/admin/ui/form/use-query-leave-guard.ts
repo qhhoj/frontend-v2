@@ -4,10 +4,8 @@ import { onBeforeRouteUpdate, useRouter } from 'vue-router';
 import type { RouteLocationNormalized } from 'vue-router';
 
 /**
- * The query-string twin of `useDirtyGuard`: the organization editor lives on one route, and opening another organization or
- * another tab only changes the query, which `onBeforeRouteLeave` never sees. `leaves(to, from)` says whether that change
- * unmounts the form; a dirty form then asks first (`AdminLeaveDialog`), and Leave repeats the navigation once.
- * A drawer also passes `close`, and closes itself through `requestClose`, which asks the same way.
+ * A leave guard for changes of the query, which `onBeforeRouteLeave` does not see. `leaves` says
+ * whether a change unmounts the form, and a drawer also passes `close`.
  */
 export function useQueryLeaveGuard(
   isDirty: MaybeRefOrGetter<boolean>,

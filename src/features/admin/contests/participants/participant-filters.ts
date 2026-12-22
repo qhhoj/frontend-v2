@@ -11,7 +11,10 @@ export const SEARCH_MAX = 30;
 const pick = <Value extends string>(options: readonly Value[], raw: unknown): Value =>
   options.find((option) => option === raw) ?? options[0]!;
 
-/** The list request from the URL (`?search=&user=&kind=&status=&sort=&page=`); unknown values fall back to no filter. */
+/**
+ * The list request from the URL (`?search=&user=&kind=&status=&sort=&page=`); unknown values fall
+ * back to no filter.
+ */
 export function participationQueryOf(query: LocationQuery): ParticipationQuery {
   const kind = pick(KIND_FILTERS, query.kind);
   const status = pick(STATUS_FILTERS, query.status);

@@ -9,11 +9,12 @@ import { useOrgProblemsQuery } from '@/features/organizations/problems/org-probl
 import { pickerOptions } from './problem-picker-options';
 import type { ProblemPickerSource } from './problem-picker-options';
 
-/**
- * The filter's problem box for a list scoped to a set of problems: a contest's (searched here) or an organization's
- * (archived ones too, searched on the server as the viewer types). `code` is '' for every problem.
- */
-const props = defineProps<{ source: ProblemPickerSource; code: string }>();
+/** The problem picker for a list scoped to a contest or an organization. */
+const props = defineProps<{
+  source: ProblemPickerSource;
+  /** Empty for every problem. */
+  code: string;
+}>();
 const emit = defineEmits<{ pick: [code: string] }>();
 const locale = useLocaleStore();
 /** Select shows its placeholder for null, not for ''. */

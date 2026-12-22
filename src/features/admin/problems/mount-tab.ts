@@ -34,7 +34,7 @@ export async function mountTab(tab: Component, props: Record<string, unknown> = 
   return { wrapper, router, queryClient };
 }
 
-/** A tab that only runs `setup`, for a composable's spec. */
+/** A tab that only runs `setup`, to test a composable. */
 export async function mountSetup<Result>(setup: () => Result) {
   let result!: Result;
   const mounted = await mountTab(

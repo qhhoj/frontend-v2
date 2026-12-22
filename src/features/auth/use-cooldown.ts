@@ -21,7 +21,7 @@ export function useCooldown(seconds = RESEND_COOLDOWN_SECONDS) {
   }
 
   const coolingDown = computed(() => remaining.value > 0);
-  /** `0:42`, as on the boards. */
+  /** For example `0:42`. */
   const remainingText = computed(() => {
     const minutes = Math.floor(remaining.value / SECONDS_PER_MINUTE);
     const secondsPart = String(remaining.value % SECONDS_PER_MINUTE).padStart(2, '0');

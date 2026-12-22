@@ -11,17 +11,20 @@ import {
 import { GROUP_CLASSES, GROUP_INPUT_CLASSES } from './FormField.control';
 import { useSplitAttrs } from './split-attrs';
 
-/**
- * The search box of a list (shadcn `InputGroup`): magnifier at the left, 16 px text on touch, a control tall (44 px on touch;
- * 36 px, 32 in admin), and a clear button once there is text (`clearable`, on by default). Clearing empties the box at once
- * while a copy of the old text flies down and fades (transitions.dev 13, reduced form: no per-word glow). `label` is the
- * accessible name; `class` goes to the frame, other attributes (`maxlength`, `@keydown`) to the input.
- */
+/** The search box of a list. `class` goes to the frame and other attributes go to the input. */
 defineOptions({ inheritAttrs: false });
-withDefaults(defineProps<{ label: string; placeholder?: string; clearable?: boolean }>(), {
-  placeholder: undefined,
-  clearable: true,
-});
+withDefaults(
+  defineProps<{
+    /** The accessible name of the box. */
+    label: string;
+    placeholder?: string;
+    clearable?: boolean;
+  }>(),
+  {
+    placeholder: undefined,
+    clearable: true,
+  },
+);
 const model = defineModel<string>({ default: '' });
 const { frame, input } = useSplitAttrs();
 const field = useTemplateRef<{ $el: HTMLInputElement }>('field');

@@ -13,7 +13,10 @@ const weeks = computed(() => {
   const { days, since, timezone } = props.activity;
   return heatmapWeeks(days, dayIn(timezone, Date.parse(since)), dayIn(timezone, Date.now()));
 });
-/** A month label is dropped when it would touch the previous one (the first, partial month is followed closely by the next). */
+/**
+ * A month label is dropped when it would touch the previous one (the first, partial month is
+ * followed closely by the next).
+ */
 const months = computed(() =>
   monthStarts(weeks.value).filter(
     (mark, index, all) => index === 0 || mark.column - all[index - 1]!.column >= MIN_LABEL_COLUMNS,

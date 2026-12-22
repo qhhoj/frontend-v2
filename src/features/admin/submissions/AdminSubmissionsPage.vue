@@ -57,8 +57,8 @@ function showOutcome(next: RejudgeOutcome) {
 const applyFilters = (next: AdminSubmissionFilters) => router.push({ query: queryOfFilters(next) });
 
 /**
- * "Every match" is offered once the whole page is ticked and more rows match than it shows. It is off while the list filters on
- * the judging state, which a batch cannot, so "every match" would reach more rows than the list shows.
+ * "Every match" is off while the list filters on the judging state, because a batch cannot, and it
+ * would reach more rows than shown.
  */
 const canSelectAll = computed(
   () =>

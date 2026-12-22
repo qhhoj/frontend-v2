@@ -19,8 +19,8 @@ export const isOneDay = (times: ContestTimes): boolean =>
   localDayOffset(times.startTime, times.endTime) === 0;
 
 /**
- * The two ends of a timeline: clocks when the contest starts and ends on one day, else the full datetime of each end
- * (`15/10/2026 11:27` ─── `15/11/2026 11:27`), so two equal clocks on different days never read as one instant.
+ * Clocks when the contest starts and ends on one day. Otherwise full dates, so that equal clocks on
+ * two days are not confused.
  */
 export function timelineLabels(
   times: ContestTimes,

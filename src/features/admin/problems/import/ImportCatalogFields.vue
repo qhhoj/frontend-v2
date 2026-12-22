@@ -11,9 +11,8 @@ import { POINTS_MIN } from './import-form';
 import type { ImportForm } from './import-form';
 
 /**
- * The QHHOJ catalog fields of an import: group, points, types, authors and curators. Each hint says what an empty field
- * means: the defaults on create, the stored value on update (the server leaves an absent field as it is). Points is a text
- * input with a numeric keyboard: `type="number"` would make `v-model` store a number in the string field.
+ * On update, an empty field keeps the stored value. Points is a text input, because `type="number"`
+ * makes `v-model` put a number in the string field.
  */
 const form = defineModel<ImportForm>('form', { required: true });
 defineProps<{ errorOf: (field: string) => string | undefined }>();

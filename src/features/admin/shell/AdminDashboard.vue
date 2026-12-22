@@ -18,11 +18,6 @@ import OverviewTiles from './overview/OverviewTiles.vue';
 import { useOverviewTiles } from './overview/use-overview-tiles';
 import RecentScreens from './recent/RecentScreens.vue';
 
-/**
- * The admin home (pages/admin.md, "Dashboard"): the greeting with the one staff Bit and one primary action (the other create
- * actions sit in the "Thêm" menu), one strip of the figures that wait for staff, then the newest changes with this account's
- * shortcuts; the figures past the strip are a short card beside them. The sidebar lists every screen, so this page does not.
- */
 const STRIP_SIZE = 4;
 const { t } = useI18n();
 const session = useSessionStore();

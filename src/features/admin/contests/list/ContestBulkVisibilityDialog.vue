@@ -7,7 +7,10 @@ import { translate } from '@/i18n';
 import { CONTEST_INDEX_KEY, PUBLIC_CONTESTS_KEY } from '../contest-editing.queries';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 
-/** Confirms showing (`isVisible`) or hiding `keys`; hiding is reversible, so neither is a danger action. `done` hands the per-key results to the list. */
+/**
+ * Confirms showing (`isVisible`) or hiding `keys`; hiding is reversible, so neither is a danger
+ * action. `done` hands the per-key results to the list.
+ */
 const props = defineProps<{ keys: string[]; isVisible: boolean }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ done: [result: BulkContestResult] }>();

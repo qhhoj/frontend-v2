@@ -1,10 +1,7 @@
 import type { BitKind } from '@/mascot/bit-frames';
 import type { BitMood } from '@/mascot/bit-moods';
 
-/**
- * Where this plan's public screens show an inline Bit (spec rule: Bit wherever it fits). Page-sized states go through
- * `StatePanel` kinds (`forbidden`, `notFound`, `error`); empty lists through `EmptyState`. Change a placement here, never at a call site.
- */
+/** The inline Bit of each public contest screen. Change a placement here, not at the call site. */
 export type ExtrasBitPlacement =
   | 'tagNotice'
   | 'rulesHeading'

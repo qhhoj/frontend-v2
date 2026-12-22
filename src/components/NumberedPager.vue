@@ -9,8 +9,8 @@ import { PaginationLink } from '@/components/shadcn/pagination';
 import { lastPageOf, pageWindow, queryWithPage } from '@/lib/paging';
 
 /**
- * Numbered page links (`?page=`, or the given `queryKey`), keeping every other query key; hidden when one page holds
- * everything. Cells are the control height: 44 px, or `compact` 36 px (44 px on touch) under an admin table.
+ * Numbered page links that keep every other query key. They are hidden when one page holds
+ * everything.
  */
 const props = withDefaults(
   defineProps<{
@@ -32,8 +32,8 @@ const hasPrevious = computed(() => props.meta.page > 1);
 const hasNext = computed(() => props.meta.page < last.value);
 const linkTo = (page: number) => ({ query: queryWithPage(route.query, props.queryKey, page) });
 /**
- * shadcn's Pagination look: ghost cells, the current page outlined (`PaginationLink`, button recipe). Cells are `size-auto` at the
- * control height instead of its fixed 36 px square.
+ * shadcn's Pagination look: ghost cells, the current page outlined (`PaginationLink`, button
+ * recipe). Cells are `size-auto` at the control height instead of its fixed 36 px square.
  */
 const CELL = computed(() =>
   props.compact

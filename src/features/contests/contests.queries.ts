@@ -98,7 +98,10 @@ export const useContestStatsQuery = (key: Ref<string>) => {
   });
 };
 
-/** A ranking's key: `['contests', 'ranking', viewerId, contestKey, { virtual }]`. Read it only through `contestOfRankingKey`. */
+/**
+ * A ranking's key: `['contests', 'ranking', viewerId, contestKey, { virtual }]`. Read it only
+ * through `contestOfRankingKey`.
+ */
 const rankingKey = (viewerId: string, contestKey: string, virtual: boolean) =>
   ['contests', 'ranking', viewerId, contestKey, { virtual }] as const;
 const RANKING_KEY_CONTEST_INDEX = 3;

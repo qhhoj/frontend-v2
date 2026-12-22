@@ -23,7 +23,10 @@ export function tagChipOf(slug: string, catalogue: ReadonlyMap<string, ContestTa
 
 export type TagFilterState = 'none' | 'applied' | 'unknown';
 
-/** What the list does with the address's tag: nothing, send it, or show everything because the catalogue has no such tag. Without a catalogue (still loading or failed) the tag is sent. */
+/**
+ * What the list does with the address's tag: nothing, send it, or show everything because the
+ * catalogue has no such tag. Without a catalogue (still loading or failed) the tag is sent.
+ */
 export function tagFilterState(
   tag: string | null,
   catalogue: ReadonlyMap<string, ContestTag> | undefined,
