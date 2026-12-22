@@ -10,7 +10,6 @@ export default defineConfigWithVueTs(
     ignores: [
       'dist/',
       'coverage/',
-      'docs/',
       'src/api/generated/',
       'src/components/shadcn/',
       '.superpowers/',
@@ -28,7 +27,7 @@ export default defineConfigWithVueTs(
       'vue/multi-word-component-names': ['error', { ignores: ['App'] }],
     },
   },
-  // Old wrappers: a file may keep the imports its raw-element baseline counts (docs/wrapper-migration.md).
+  // Old wrappers: a file may keep the imports its raw-element baseline counts.
   ...eslintImportBlocks(readBaselines().merged),
   skipFormatting,
 );

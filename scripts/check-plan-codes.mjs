@@ -1,6 +1,5 @@
 // Fails `npm run lint` when a source comment cites a review-plan code (P-04, Q-10 A, Cells A, E4, B21).
-// Scans src/ and README.md. docs/decisions.md is exempt: it is a dated log and keeps its old lines.
-// The codes live in notes outside this repo; say the reason, or point at the docs/decisions.md line.
+// Scans src/ and README.md. The codes live in notes outside this repo, so a reader cannot look them up.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -28,8 +27,6 @@ const offences = [...sourceFiles(srcDir), readme].flatMap((path) =>
 );
 
 if (offences.length) {
-  console.error(
-    `Plan codes in source (state the reason, or cite docs/decisions.md):\n${offences.join('\n')}`,
-  );
+  console.error(`Plan codes in source (state the reason instead):\n${offences.join('\n')}`);
   process.exit(1);
 }

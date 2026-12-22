@@ -12,10 +12,15 @@ export interface ThemeDefinition {
 }
 
 /**
- * The single source of themes; the first theme of a scheme is that scheme's default. Add a theme: a CSS file in themes/, its import in styles.css, an entry here, its label in both locale files.
- * A new theme also goes into `grounds` in the pre-paint script of index.html; as the default for its scheme it is also listed first here and replaces the fallback id there.
- * A new theme's CSS file also defines every accent preset, and its entry names its own preset in `accent` (see CONTRIBUTING, Add a theme).
- * The ids keep the `clay-` prefix because accounts and browsers store them.
+ * Every theme. The first one of a scheme is that scheme's default. Accounts and browsers store the ids, so an id never changes.
+ *
+ * To add a theme:
+ * 1. Copy `themes/clay-light.css` to `themes/<id>.css`, keep only the `:root[data-theme='<id>']` selectors, and change the colours.
+ *    The file holds the base colours and one rule for each accent in `ACCENTS`.
+ * 2. Import it in `styles.css`, add it here, and add its label to both language files.
+ * 3. Add its ground colour to `grounds` in the inline script of `index.html`. That changes the script's hash (see CLAUDE.md).
+ *
+ * `npm test` finds a missing token, accent, import or ground, and text with too little contrast.
  */
 export const THEMES: readonly ThemeDefinition[] = [
   { id: 'clay-light', labelKey: 'theme.light', scheme: 'light', accent: 'clay' },

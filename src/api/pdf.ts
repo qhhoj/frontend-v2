@@ -7,7 +7,7 @@ export type PdfProbe =
   | { state: 'rendering'; retryAfterMs: number }
   | { state: 'unavailable'; reason: 'pdf_unavailable' | 'rate_limited'; retryAfterMs: number };
 
-/** The backend asks clients to poll no faster than every 3 s (CONTRIBUTING, error codes: `pdf_unavailable`). */
+/** The backend asks clients to poll no faster than every 3 s (`pdf_unavailable`). */
 export const MIN_POLL_MS = 3000;
 export const MAX_POLL_MS = 10_000;
 export const MAX_WAIT_MS = 300_000;

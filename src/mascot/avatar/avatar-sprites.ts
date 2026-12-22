@@ -1,5 +1,5 @@
 /**
- * Avatar-only sprite data (scheme C of the avatar design board; design-system/qhhoj/mascot.md, Avatar).
+ * Avatar-only sprite data.
  * Hats, palettes, tiles, patterns and eye styles exist only for avatars; the body rows and the outline rule are
  * shared with bit-sprite.ts. The order of each list is the digit order of the hash, so never reorder or insert.
  * Colour literals here are sprite data, not theme tokens; scripts/check-tokens.mjs skips this file by name.

@@ -44,7 +44,7 @@ const perLine = (find) => (source, rel) =>
 /** Each check reads a whole file and answers `{ line, text }` offences; the first group that has any is reported. */
 const CHECKS = [
   {
-    message: `Arbitrary size/radius/z-index classes, z-50, accent-[var(...)] and h-[var(--qa-...)] (use text-tiny|caption|meta|sm|base|title|subtitle|section|display|page|stat|hero|score, rounded-<role>, z-<layer>; docs/design-language.md):`,
+    message: `Arbitrary size/radius/z-index classes, z-50, accent-[var(...)] and h-[var(--qa-...)] (use text-tiny|caption|meta|sm|base|title|subtitle|section|display|page|stat|hero|score, rounded-<role>, z-<layer>):`,
     find: perLine((line, rel) =>
       arbitraryUtilities(line).filter((name) => !(ALLOWED[rel] ?? []).includes(name)),
     ),
@@ -54,7 +54,7 @@ const CHECKS = [
     find: perLine(stockUtilities),
   },
   {
-    message: `Retired classes. Radius roles rounded-tile and rounded-panel: use rounded-row, rounded-cell or rounded-card. Pre-shadcn colour names (text-content, bg-surface, border-line, bg-accent-soft, ring-focus, text-negative ...): use text-foreground, bg-card, border-border, bg-primary-soft, ring-ring, text-destructive (scripts/retired-utilities.mjs, docs/design-language.md):`,
+    message: `Retired classes. Radius roles rounded-tile and rounded-panel: use rounded-row, rounded-cell or rounded-card. Pre-shadcn colour names (text-content, bg-surface, border-line, bg-accent-soft, ring-focus, text-negative ...): use text-foreground, bg-card, border-border, bg-primary-soft, ring-ring, text-destructive (scripts/retired-utilities.mjs):`,
     find: perLine(retiredUtilities),
   },
   {
@@ -66,23 +66,23 @@ const CHECKS = [
     find: perLine((line, rel) => bareTransitions(line).filter((name) => !MOTION[rel]?.[name])),
   },
   {
-    message: `Uppercase table header (a header is sentence case, muted, 13 px: text-meta text-muted-foreground, the DataTable recipe; docs/design-language.md):`,
+    message: `Uppercase table header (a header is sentence case, muted, 13 px: text-meta text-muted-foreground, the DataTable recipe):`,
     find: tableHeaderUppercase,
   },
   {
-    message: `Hairline border on a form control (an input, select or textarea, or a wrapper that shows its focus or checked state, takes border-input, the one control border; the web-style skill, Tokens):`,
+    message: `Hairline border on a form control (an input, select or textarea, or a wrapper that shows its focus or checked state, takes border-input, the one control border):`,
     find: hairlineControlBorders,
   },
   {
-    message: `Raw <h1> (a page title is the kit PageHeader, one size; a page that cannot use it goes in ALLOWED in scripts/page-headings.mjs with its reason and still takes page-title; docs/design-language.md):`,
+    message: `Raw <h1> (a page title is the kit PageHeader, one size; a page that cannot use it goes in ALLOWED in scripts/page-headings.mjs with its reason and still takes page-title):`,
     find: rawHeadings,
   },
   {
-    message: `EmptyState without a next step (fill its #action slot: "Xóa bộ lọc", "Tạo <đối tượng>" or a way on; a listed file in scripts/empty-actions.mjs leaves the list when it gains one; docs/design-language.md):`,
+    message: `EmptyState without a next step (fill its #action slot: "Xóa bộ lọc", "Tạo <đối tượng>" or a way on; a listed file in scripts/empty-actions.mjs leaves the list when it gains one):`,
     find: emptyStateOffences,
   },
   {
-    message: `Raw elements, old wrappers and retired classes above the file's count in scripts/raw-element-baseline/<area>.json (a file never gains one: use the kit part named on each line; a fixed file's lower count is no failure, npm run prepush lowers it; docs/wrapper-migration.md):`,
+    message: `Raw elements, old wrappers and retired classes above the file's count in scripts/raw-element-baseline/<area>.json (a file never gains one: use the kit part named on each line; a fixed file's lower count is no failure, npm run prepush lowers it):`,
     find: (source, rel) => rawElementOffences(source, rel, baselines.merged[rel]),
   },
   {

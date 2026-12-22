@@ -4,7 +4,7 @@ import { CARD_VARIANTS } from '@/components/ui/Card.variants';
 import { INPUT_LOOK } from '@/components/ui/FormField.control';
 
 /**
- * Admin control classes (design-system/qhhoj/pages/admin.md). Heights follow `--qh-control`: 44 px on public pages, and inside `.qh-admin` the small step
+ * Admin control classes. Heights follow `--qh-control`: 44 px on public pages, and inside `.qh-admin` the small step
  * (36 px on a fine pointer, 44 px on a coarse one). Controls are `rounded-cell`; pills
  * are only for chips, segmented filters and status. A disabled control keeps focus (`aria-disabled`) and wears muted token
  * pairs, never opacity.

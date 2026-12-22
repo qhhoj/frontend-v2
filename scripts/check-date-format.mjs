@@ -6,7 +6,7 @@ const root = process.argv[2] ?? new URL('../src/', import.meta.url).pathname;
 const offences = dateFormatOffences(root);
 if (offences.length) {
   console.error(
-    `Date and time formatters outside src/lib/format-date.ts (use formatDate(date, 'short' | 'date' | 'datetime', locale) or formatClock; docs/decisions.md):\n${offences.join('\n')}`,
+    `Date and time formatters outside src/lib/format-date.ts (use formatDate(date, 'short' | 'date' | 'datetime', locale) or formatClock):\n${offences.join('\n')}`,
   );
   process.exit(1);
 }

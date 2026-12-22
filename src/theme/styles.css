@@ -1,4 +1,4 @@
-/* Classes are read from src/ and index.html only: the checkout also holds scratch copies of the app (.batch/, agent worktrees) that must not leak classes into the build. */
+/* Classes are read from src/ and index.html only: the checkout also holds scratch copies of the app (agent worktrees) that must not leak classes into the build. */
 @import 'tailwindcss' source(none);
 @source '../../src';
 @source '../../index.html';
@@ -49,7 +49,7 @@
 @theme {
   --color-*: initial;
   --font-*: initial;
-  /* Named type scale (docs/design-language.md); sm 14 and base 16 are Tailwind's own. Font size only: the
+  /* Named type scale; sm 14 and base 16 are Tailwind's own. Font size only: the
      recommended leading lives with the primitives, so swapping an exact arbitrary size for its step changes nothing. */
   --text-tiny: 11px;
   --text-caption: 12px;

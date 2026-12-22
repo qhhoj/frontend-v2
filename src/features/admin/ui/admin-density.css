@@ -15,7 +15,7 @@
 }
 
 /*
- * Admin scope for the shared control tokens (docs/design-language.md): 12 px control corners and the small control height.
+ * Admin scope for the shared control tokens: 12 px control corners and the small control height.
  * AdminShell puts the class on <html> while it is mounted, so teleported dialogs are inside the scope.
  */
 .qh-admin {

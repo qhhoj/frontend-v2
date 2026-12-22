@@ -1,4 +1,4 @@
-// The Vietnamese copy convention (docs/decisions.md), checked by scripts/check-vi-copy.mjs over every src/i18n/**/vi.json:
+// The Vietnamese copy convention, checked by scripts/check-vi-copy.mjs over every src/i18n/**/vi.json:
 // - In an open oa/oe/uy syllable the tone mark sits on the main vowel: hóa, hòa, xóa, khỏe, hủy, tùy, thủy (never hoá, hoà, xoá, khoẻ, huỷ, tuỳ, thuỷ).
 //   The pattern needs the pair at the end of the word, so a syllable with a final consonant (hoàn, toán, thuyền) keeps its mark on the second
 //   vowel, and it never matches after q, so qu- syllables (quý, quỳ, quả) keep theirs too.

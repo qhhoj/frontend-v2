@@ -9,7 +9,7 @@ import type { ButtonSize, ButtonTone } from './button-classes';
 import TextSwap from './TextSwap.vue';
 
 /**
- * The site button (docs/design-language.md). `to` renders a RouterLink, `href` a plain link, otherwise a `<button>`. Disabled and
+ * The site button. `to` renders a RouterLink, `href` a plain link, otherwise a `<button>`. Disabled and
  * loading keep focus (`aria-disabled`, never the native attribute) and swallow the click; loading shows a spinner in place of the
  * icon and keeps the label. `iconOnly` is IconButton's square shape. `pressed` makes it a toggle (`aria-pressed`, the accent-soft
  * pair while on). `tone="link"` is an inline text action with a 44 px hit area. `disabledReason` shows, beside a disabled button,

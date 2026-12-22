@@ -1,4 +1,4 @@
-// Dates and times are formatted in one place, src/lib/format-date.ts (docs/decisions.md, "One formatDate"): six hand-rolled formats had drifted apart.
+// Dates and times are formatted in one place, src/lib/format-date.ts: six hand-rolled formats had drifted apart.
 // This bans the platform formatters everywhere else in src/: `toLocaleDateString`, `toLocaleString`, `toLocaleTimeString` and `Intl.DateTimeFormat`
 // (called with or without `new`; the `Intl.DateTimeFormatOptions` type is fine). Specs are not scanned.
 import { readdirSync, readFileSync } from 'node:fs';

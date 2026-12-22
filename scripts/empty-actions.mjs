@@ -1,4 +1,4 @@
-// An empty state offers one next step (docs/design-language.md, Rules): every `<EmptyState>` fills its `#action` slot (a
+// An empty state offers one next step: every `<EmptyState>` fills its `#action` slot (a
 // filtered list: "Xóa bộ lọc"; a list the viewer can add to: "Tạo <đối tượng>"; else a way on, such as "Xem tất cả").
 // BASELINE counts, per file, the empty states that had none when the rule was added (2026-11-07): a file may not go above
 // its count, and scripts/empty-actions.spec.ts fails when a count is higher than the file's real number (lower it) or when

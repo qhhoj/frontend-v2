@@ -1,4 +1,4 @@
-<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
+<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role. -->
 <script setup lang="ts">
 import { cn } from 'cn';
 import { computed, useAttrs } from 'vue';

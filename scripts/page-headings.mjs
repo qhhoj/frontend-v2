@@ -1,4 +1,4 @@
-// A page's h1 is the kit `PageHeader` (one size, the `page-title` step; docs/design-language.md, Rules). So no raw `<h1` in a .vue file outside
+// A page's h1 is the kit `PageHeader` (one size, the `page-title` step). So no raw `<h1` in a .vue file outside
 // PageHeader. A page that cannot use the header (a centred error state, the auth card, a print sheet) is listed in ALLOWED with the reason, and its
 // h1 still takes the `page-title` class: the size stays one. A dynamic `<component :is="... 'h1' ...">` is an h1 too.
 import { classTokens } from './class-tokens.mjs';
