@@ -3,6 +3,7 @@ import type { OrganizationDetail } from '@/api/types/organizations';
 import { useOrganizationQuery } from '@/features/organizations/organizations.queries';
 import { usePermissions } from '@/stores/use-permissions';
 import type { FieldErrors } from '../ui/admin-errors';
+import { cloneValue } from '../ui/form/dirty-form';
 import {
   changedOrganizationFields,
   checkOrganizationForm,
@@ -29,8 +30,9 @@ export function useOrganizationEditor(
     const loaded = detail?.data.value;
     return loaded !== undefined && loaded.viewer?.canAdminister !== true;
   });
-  const { baseline, form, seed } = useOrganizationFormState(() => detail?.data.value);
-  const write = useOrganizationSave(seed, onSaved);
+  const state = useOrganizationFormState(() => detail?.data.value);
+  const { baseline, form, seed } = state;
+  const write = useOrganizationSave(state, onSaved);
   const clientErrors = ref<FieldErrors>({});
   /** The fields a save would send: the save bar's "3 thay đổi chưa lưu". */
   const dirtyCount = computed(
@@ -43,7 +45,7 @@ export function useOrganizationEditor(
     const patch = changedOrganizationFields(baseline.value, form, canEditAll.value);
     if (Object.keys(patch).length === 0) return null;
     const loadedAdminIds = baseline.value.admins.map((admin) => admin.id);
-    return { kind: 'edit', slug: slug() ?? '', patch, loadedAdminIds };
+    return { kind: 'edit', slug: slug() ?? '', patch, loadedAdminIds, sent: cloneValue(form) };
   }
 
   /** Checks the form first; a failed check sends nothing and shows its field texts. */

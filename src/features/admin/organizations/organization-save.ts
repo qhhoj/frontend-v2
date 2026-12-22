@@ -6,6 +6,7 @@ import { applyListEdit } from '../ui/form/list-edit';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import { toOrganizationForm } from './organization-form';
 import type { OrganizationForm } from './organization-form';
+import type { OrganizationFormState } from './organization-form-state';
 
 /** One write the editor sends: a create with its whole body, or an edit with the fields that changed. */
 export type SaveRequest =
@@ -16,6 +17,8 @@ export type SaveRequest =
       patch: Partial<OrganizationBody>;
       /** The admins the form was filled with. */
       loadedAdminIds: string[];
+      /** The whole form at the time of the save. */
+      sent: OrganizationForm;
     };
 
 /** The API replaces the whole admin list, so the edit is applied to the list as it is now. */
@@ -34,13 +37,16 @@ async function sendSave(request: SaveRequest): Promise<OrganizationDetail> {
  * replaces the page (and the editor) before it could move.
  */
 export function useOrganizationSave(
-  seed: (next: OrganizationForm) => void,
+  { seed, adoptSaved }: Pick<OrganizationFormState, 'seed' | 'adoptSaved'>,
   onSaved: (saved: OrganizationDetail) => unknown,
 ) {
   return useAdminMutation({
     mutate: async (request: SaveRequest) => {
       const saved = await sendSave(request);
-      seed(toOrganizationForm(saved));
+      // A new slug moves the page, which would ask about text still unsaved: only an editor that stays keeps it.
+      if (request.kind === 'edit' && saved.slug === request.slug)
+        adoptSaved(toOrganizationForm(saved), request.sent);
+      else seed(toOrganizationForm(saved));
       await onSaved(saved);
       return saved;
     },
