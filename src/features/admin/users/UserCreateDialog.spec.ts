@@ -91,7 +91,7 @@ describe('generated passwords', () => {
       'POST /admin/users': (call) =>
         (requests += 1) === 2 ? fail(429, 'rate_limited') : created(call),
     });
-    const names = Array.from({ length: 101 }, (_, index) => `user_${index}`);
+    const names = Array.from({ length: 101 }, (_unused, index) => `user_${index}`);
     find<HTMLInputElement>('input[value=csv]').click();
     await flushPromises();
     await type('#create-csv', ['username', ...names].join('\n'));

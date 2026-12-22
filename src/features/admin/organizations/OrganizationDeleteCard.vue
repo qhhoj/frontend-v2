@@ -8,7 +8,6 @@ import { translate } from '@/i18n';
 import AdminField from '../ui/AdminField.vue';
 import AdminRefusal from '../ui/AdminRefusal.vue';
 import { CARD, INPUT, buttonClass } from '../ui/controls';
-import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
@@ -23,20 +22,23 @@ const detail = useOrganizationQuery(() => props.slug);
 const isConfirmOpen = ref(false);
 const typedSlug = ref('');
 const isSlugTyped = computed(() => typedSlug.value.trim() === props.slug);
-const toast = useAdminToast();
+
+/** The delete also unlinks problems, contests and posts, releases members and leaves the quota overview. */
+async function leaveThenRefresh() {
+  await props.onDeleted();
+  await Promise.all(
+    ['organizations', 'admin', 'problems', 'contests', 'users', 'posts'].map((root) =>
+      queryClient.invalidateQueries({ queryKey: [root] }),
+    ),
+  );
+}
 
 const remove = useAdminMutation({
   mutate: deleteOrganization,
-  onDone: async () => {
+  successText: () => translate('admin.organizations.delete.done', { slug: props.slug }),
+  onDone: () => {
     isConfirmOpen.value = false;
-    toast.show({ text: translate('admin.organizations.delete.done', { slug: props.slug }) });
-    await props.onDeleted();
-    // The delete also unlinks problems, contests and posts, releases members and leaves the quota overview.
-    await Promise.all(
-      ['organizations', 'admin', 'problems', 'contests', 'users', 'posts'].map((root) =>
-        queryClient.invalidateQueries({ queryKey: [root] }),
-      ),
-    );
+    void leaveThenRefresh();
   },
 });
 
