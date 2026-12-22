@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, useSlots } from 'vue';
 import {
-  CARD_HEADER_BLEED,
   CARD_INTERACTIVE,
   CARD_PADDING,
   CARD_VARIANTS,
@@ -16,8 +15,6 @@ const props = withDefaults(
     padding?: CardPadding;
     title?: string;
     lead?: string;
-    /** A rule between the header and the body, edge to edge when `padding` is set. */
-    divided?: boolean;
     /** The whole card is a link or opens something: it lifts on hover. Default: on when `as="a"`. */
     interactive?: boolean;
   }>(),
@@ -27,7 +24,6 @@ const props = withDefaults(
     padding: undefined,
     title: undefined,
     lead: undefined,
-    divided: false,
     interactive: undefined,
   },
 );
@@ -36,13 +32,6 @@ defineOptions({ name: 'UiCard' });
 
 const slots = useSlots();
 const hasHeader = computed(() => Boolean(props.title || props.lead || slots.actions));
-const headerClass = computed(() =>
-  props.divided
-    ? ['mb-4 border-b border-border pb-3', props.padding && CARD_HEADER_BLEED[props.padding]]
-    : props.variant === 'plain'
-      ? 'mb-3'
-      : 'mb-4',
-);
 const cardClass = computed(() => [
   CARD_VARIANTS[props.variant],
   props.padding && CARD_PADDING[props.padding],
@@ -55,7 +44,7 @@ const cardClass = computed(() => [
     <header
       v-if="hasHeader"
       class="flex flex-wrap items-start justify-between gap-2"
-      :class="headerClass"
+      :class="variant === 'plain' ? 'mb-3' : 'mb-4'"
     >
       <div class="min-w-0">
         <h2 v-if="title" class="text-base leading-snug font-semibold">{{ title }}</h2>

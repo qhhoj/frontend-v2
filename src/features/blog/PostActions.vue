@@ -61,14 +61,13 @@ const menuItems = computed<MenuEntry[]>(() => [
 <template>
   <div v-if="menuItems.length" class="flex flex-wrap items-center gap-2">
     <Menu :items="menuItems" :label="$t('blogPost.actions')">
-      <template #trigger="{ toggle, open, setOpener }">
+      <template #trigger="{ open, setOpener }">
         <IconButton
           :ref="(el) => setOpener((el as { $el?: HTMLElement } | null)?.$el ?? null)"
           tone="secondary"
           :label="$t('blogPost.actions')"
           aria-haspopup="menu"
           :aria-expanded="open"
-          @click="toggle"
         >
           <EllipsisVertical aria-hidden="true" class="size-4" />
         </IconButton>

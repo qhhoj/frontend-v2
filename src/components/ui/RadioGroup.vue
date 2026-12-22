@@ -7,7 +7,7 @@ import { CHOICE_ROW, RADIO_DISABLED } from './choice-classes';
 /**
  * One choice among a few short options: a fieldset around shadcn's `RadioGroup`, each option in a 44 px row on touch. Options carry
  * an optional one-line `description`; `inline` lays them side by side. For options that need a sentence each, use `ChoiceCards`.
- * `legend` names the group (visually hidden with `legendHidden`). `name` posts the chosen value with a form.
+ * `legend` names the group. `name` posts the chosen value with a form.
  */
 /** Null while nothing is chosen. */
 const model = defineModel<T | null>({ required: true });
@@ -16,13 +16,12 @@ defineProps<{
   name: string;
   options: { value: T; label: string; description?: string; disabled?: boolean }[];
   inline?: boolean;
-  legendHidden?: boolean;
 }>();
 </script>
 
 <template>
   <FieldSet class="m-0 min-w-0 gap-1.5 border-0 p-0">
-    <FieldLegend variant="label" class="mb-0 font-semibold" :class="{ 'sr-only': legendHidden }">
+    <FieldLegend variant="label" class="mb-0 font-semibold">
       {{ legend }}
     </FieldLegend>
     <ShadcnRadioGroup

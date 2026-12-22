@@ -13,18 +13,16 @@ export interface ActiveFilter {
 }
 
 /**
- * One filter row above a list (pages/admin.md, "Filter bar"): a search box applied 250 ms after typing stops, inline
- * selects (`selects` slot), the view switch (`view` slot, an `AdminFilterTabs`), a "Bộ lọc (2)" button that opens the
+ * One filter row above a list : a search box applied 250 ms after typing stops, inline
+ * selects (`selects` slot), the view switch (`view` slot), a "Bộ lọc (2)" button that opens the
  * `filters` panel, and the result count at the right; the row wraps on narrow screens. Active filters show as removable
  * chips under the row, with "clear all" (`clear-all`) after them. `exact` is an exact code or username match: a
- * "Mở hcmus41c ↵" row appears under the box and Enter opens it. `:has-search="false"` drops the box for a bar of selects and a view switch. No apply buttons: the consumer writes every change to the
+ * "Mở hcmus41c ↵" row appears under the box and Enter opens it. No apply buttons: the consumer writes every change to the
  * query string.
  */
 const props = withDefaults(
   defineProps<{
     searchLabel?: string;
-    /** False for a bar of selects and a view switch only (no search box); `searchLabel` is then not needed. */
-    hasSearch?: boolean;
     resultText?: string;
     exact?: { label: string; to: RouteLocationRaw } | null;
     chips?: ActiveFilter[];
@@ -32,7 +30,6 @@ const props = withDefaults(
   }>(),
   {
     searchLabel: '',
-    hasSearch: true,
     resultText: undefined,
     exact: null,
     chips: () => [],
@@ -105,7 +102,7 @@ function clearAll() {
 <template>
   <div class="flex flex-col gap-2">
     <div class="flex flex-wrap items-center gap-2">
-      <div v-if="hasSearch" class="relative min-w-0 flex-1 basis-56">
+      <div class="relative min-w-0 flex-1 basis-56">
         <SearchInput
           :model-value="typed"
           :label="searchLabel"

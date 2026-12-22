@@ -17,7 +17,7 @@ const model = computed<MenuEntry[]>(() =>
 
 <template>
   <Menu :items="model" :label="$t('nav.more')">
-    <template #trigger="{ toggle, open, setOpener }">
+    <template #trigger="{ open, setOpener }">
       <button
         :ref="(el) => setOpener(el as HTMLElement | null)"
         type="button"
@@ -25,7 +25,6 @@ const model = computed<MenuEntry[]>(() =>
         :class="[NAV_ITEM_CLASS, 'gap-1 text-muted-foreground hover:text-foreground']"
         aria-haspopup="menu"
         :aria-expanded="open"
-        @click="toggle"
       >
         {{ $t('nav.more') }}
         <ChevronDown aria-hidden="true" class="size-4" />
