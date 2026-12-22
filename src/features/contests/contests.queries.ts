@@ -32,11 +32,12 @@ const SETTLING_POLL_MS = MINUTE_MS;
 const JUDGING_ENDS_AFTER_MS = 10 * MINUTE_MS;
 const UNFREEZE_WAIT_MS = 180 * MINUTE_MS;
 
-/** The slow re-read of an ended contest's board, until nothing more is expected; false before the end. */
+/** The slow re-read of an ended contest's board, until nothing more is expected. */
 const settlingPollMs = (endTime: string, isFrozen: boolean): number | false => {
   const sinceEnd = serverNow() - Date.parse(endTime);
   const waitMs = isFrozen ? UNFREEZE_WAIT_MS : JUDGING_ENDS_AFTER_MS;
-  return sinceEnd >= 0 && sinceEnd < waitMs ? SETTLING_POLL_MS : false;
+  // A clock slightly behind the server's still counts as ended.
+  return sinceEnd > -SETTLING_POLL_MS && sinceEnd < waitMs ? SETTLING_POLL_MS : false;
 };
 
 /** A page of contests per viewer: after backend 4c every row carries the viewer's own state. */
