@@ -18,9 +18,18 @@ export const isPasskeySupported = () =>
 export type PasskeyOutcome = 'verified' | 'not-needed' | 'cancelled';
 const CANCELLED_PROMPTS = ['NotAllowedError', 'AbortError'];
 
-/** The viewer closed the browser's prompt or let it time out: not an error. */
-export const isPromptCancelled = (error: unknown) =>
-  error instanceof DOMException && CANCELLED_PROMPTS.includes(error.name);
+/** The browser's prompt; the credential as JSON, or null when the viewer closed it or let it time out. */
+export async function promptCredential(
+  prompt: () => Promise<Credential | null>,
+): Promise<Record<string, unknown> | null> {
+  try {
+    const credential = await prompt();
+    return (credential as { toJSON(): Record<string, unknown> } | null)?.toJSON() ?? null;
+  } catch (error) {
+    if (error instanceof DOMException && CANCELLED_PROMPTS.includes(error.name)) return null;
+    throw error;
+  }
+}
 
 /**
  * Second factor through the browser's WebAuthn API: the backend issues the challenge (stored in the session), the
@@ -30,16 +39,8 @@ export async function signInWithPasskey(): Promise<PasskeyOutcome> {
   const options = await webauthnLoginOptions();
   if (!options) return 'not-needed'; // the session already passed its second factor
   const publicKey = statics()!.parseRequestOptionsFromJSON!(options);
-  let credential: Credential | null;
-  try {
-    credential = await navigator.credentials.get({ publicKey });
-  } catch (error) {
-    if (isPromptCancelled(error)) return 'cancelled';
-    throw error;
-  }
+  const credential = await promptCredential(() => navigator.credentials.get({ publicKey }));
   if (!credential) return 'cancelled';
-  await webauthnLoginVerify(
-    (credential as unknown as { toJSON(): Record<string, unknown> }).toJSON(),
-  );
+  await webauthnLoginVerify(credential);
   return 'verified';
 }
