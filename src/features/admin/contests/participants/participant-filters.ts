@@ -1,5 +1,6 @@
 import type { LocationQuery } from 'vue-router';
 import type { ParticipationQuery } from '@/api/contest-editing.api';
+import { pageFromQuery } from '@/lib/paging';
 
 export const KIND_FILTERS = ['', 'live', 'virtual', 'spectate'] as const;
 export const STATUS_FILTERS = ['', 'valid', 'disqualified'] as const;
@@ -16,7 +17,7 @@ export function participationQueryOf(query: LocationQuery): ParticipationQuery {
   const status = pick(STATUS_FILTERS, query.status);
   const sort = pick(SORTS, query.sort);
   return {
-    page: Math.max(1, Number(query.page) || 1),
+    page: pageFromQuery(query.page),
     user: String(query.user ?? ''),
     search: String(query.search ?? '')
       .trim()
