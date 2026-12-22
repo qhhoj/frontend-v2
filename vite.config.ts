@@ -3,7 +3,7 @@ import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vitest/config';
-import { exemptFromRocketLoader } from './scripts/exempt-rocket-loader';
+import { exemptFromRocketLoader } from './scripts/exempt-rocket-loader.ts';
 
 /**
  * The api the dev server proxies `/api` to; same origin keeps the session cookie and the Origin
