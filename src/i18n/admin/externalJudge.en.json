@@ -27,7 +27,8 @@
     "site": "Site language",
     "pick": "Site language for {name}",
     "unused": "Not used",
-    "duplicate": "A site language can be used for one remote language only."
+    "duplicate": "A site language can be used for one remote language only.",
+    "required": "An active link needs at least one mapped language. Press “Verify” to get the list."
   },
   "saved": "Saved. The allowed languages of this problem are now exactly the mapped ones.",
   "remove": {
