@@ -14,6 +14,7 @@ import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AdminStatus from '../ui/AdminStatus.vue';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { failureTextOf } from '../ui/admin-errors';
 import { BUTTON, INPUT } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
@@ -95,7 +96,7 @@ const failure = computed(() => writer.failure.value ?? tester.failure.value);
       :kind="notice.kind"
       :text="$t(notice.key, { event: $t(`admin.settings.webhooks.events.${notice.event}`) })"
     />
-    <AdminStatus v-if="failure && !editing" kind="refused" :text="failureTextOf(failure)" />
+    <AdminRefusal v-if="!editing" :failure="failure" />
     <QueryState
       :loading="query.isPending.value"
       :error="query.error.value"
