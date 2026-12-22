@@ -1,4 +1,4 @@
-import { onScopeDispose, ref, shallowRef, watch } from 'vue';
+import { onScopeDispose, ref, shallowRef } from 'vue';
 import { ApiError } from '@/api/client';
 import {
   cancelDataUpload,
@@ -100,7 +100,7 @@ async function hashFile(file: File, signal: AbortSignal, onRead: (bytes: number)
  * A data archive sent in chunks: hash, create the session, send the chunks the server lacks one at a time (each retried
  * with backoff), complete. An upload stopped by a failure the server allows to retry stays `interrupted` (for the
  * problem it was started on): picking the same file again, or resuming, continues it in this tab. `cancel`, and leaving
- * the page, stop it and drop the session; once the server is storing it (cancel refused), it is `finishing`: the upload
+ * the page (the tab asks first), stop it and drop the session; once the server is storing it (cancel refused), it is `finishing`: the upload
  * waits for the real outcome instead.
  */
 export function useChunkedUpload(code: () => string) {
@@ -246,15 +246,8 @@ export function useChunkedUpload(code: () => string) {
     }
   }
 
-  /** The browser asks before a reload or close drops a running upload. */
-  const confirmLeave = (event: BeforeUnloadEvent) => event.preventDefault();
-  watch(phase, (running) => {
-    if (running) window.addEventListener('beforeunload', confirmLeave);
-    else window.removeEventListener('beforeunload', confirmLeave);
-  });
   /** Leaving stops everything at once, `finishing` included: the server finishes without us, nobody is shown a result. */
   onScopeDispose(() => {
-    window.removeEventListener('beforeunload', confirmLeave);
     controller?.abort();
     discard();
   });

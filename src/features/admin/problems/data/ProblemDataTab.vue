@@ -12,8 +12,9 @@ import StatusMark from '@/components/ui/StatusMark.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import AdminLeaveGuard from '../../ui/form/AdminLeaveGuard.vue';
+import AdminLeaveDialog from '../../ui/form/AdminLeaveDialog.vue';
 import AdminSaveBar from '../../ui/form/AdminSaveBar.vue';
+import { useDirtyGuard } from '../../ui/form/use-dirty-guard';
 import { useEditorView } from '../../ui/form/use-editor-view';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import { UPLOAD_LIMITS } from '../../ui/upload-limits';
@@ -83,6 +84,10 @@ const archiveFailure = computed(() =>
 /** Only the upload started on this problem is offered to resume here. */
 const interruptedHere = computed(() =>
   chunked.interrupted.value?.code === props.problem.code ? chunked.interrupted.value : null,
+);
+/** Leaving drops a chunked upload, running or kept to resume, so it is asked about like an unsaved change. */
+const { isLeaveOpen, leaveAnyway } = useDirtyGuard(
+  () => dirtyCount.value > 0 || chunked.phase.value !== null || chunked.interrupted.value !== null,
 );
 function resumeArchive() {
   const file = interruptedHere.value?.file;
@@ -274,5 +279,5 @@ async function submit() {
       />
     </div>
   </QueryState>
-  <AdminLeaveGuard :dirty-count="dirtyCount" />
+  <AdminLeaveDialog v-model:visible="isLeaveOpen" :count="dirtyCount" @leave="leaveAnyway" />
 </template>
