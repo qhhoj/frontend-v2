@@ -16,7 +16,7 @@ import { useUserDrawerAccess } from './use-user-drawer-access';
  * The Tài khoản tab: the account's facts and rename, then the danger zone (deactivate, ban, impersonate). `edit` is
  * loaded only for an editor; without it the tab holds what `judge.ban_user` allows.
  */
-const props = defineProps<{ page: UserPage; edit?: UserEdit }>();
+const props = defineProps<{ page: UserPage; edit?: UserEdit; hasUnsavedEdits: boolean }>();
 const emit = defineEmits<{ renamed: [username: string] }>();
 const access = useUserDrawerAccess(() => props.page);
 const isImpersonateOpen = ref(false);
@@ -59,6 +59,7 @@ const isImpersonateOpen = ref(false);
     <UserRenameForm
       v-if="edit && access.canCredentials.value"
       :username="edit.username"
+      :has-unsaved-edits="hasUnsavedEdits"
       @renamed="(name) => emit('renamed', name)"
     />
     <section
