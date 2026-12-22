@@ -4,14 +4,11 @@ import type { Segment } from '@/lib/line-diff';
 /** One line of code in `SourceDiff.vue`: the changed words marked, then what else is true of the line. */
 defineProps<{
   segments: Segment[];
-  side: 'left' | 'right';
+  /** The classes of a changed word on this line's side. */
+  wordClass: string;
   isMoved: boolean;
   isWhitespaceOnly: boolean;
 }>();
-const WORD = {
-  left: 'rounded-cell bg-verdict-wa-bg font-bold text-verdict-wa',
-  right: 'rounded-cell bg-verdict-ac-bg font-bold text-verdict-ac',
-};
 </script>
 
 <template>
@@ -19,7 +16,7 @@ const WORD = {
     v-for="(part, partIndex) in segments"
     :key="partIndex"
     :data-word="part.isChanged ? 'changed' : undefined"
-    :class="part.isChanged ? WORD[side] : ''"
+    :class="part.isChanged ? wordClass : ''"
     >{{ part.text }}</span
   ><span
     v-if="isMoved"

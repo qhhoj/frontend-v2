@@ -35,6 +35,10 @@ const TONE = {
   left: 'bg-verdict-wa-bg text-verdict-wa',
   right: 'bg-verdict-ac-bg text-verdict-ac',
 };
+const WORD = {
+  left: 'rounded-cell bg-verdict-wa-bg font-bold text-verdict-wa',
+  right: 'rounded-cell bg-verdict-ac-bg font-bold text-verdict-ac',
+};
 const toneOf = (row: DiffRow, side: Side) =>
   isChangedOn(row, side) ? TONE[side] : 'text-muted-foreground';
 const signOf = (row: DiffRow, side: Side) =>
@@ -196,7 +200,7 @@ const phoneToneOf = (line: PhoneLine) =>
                 >
                   <SourceDiffCode
                     :segments="segmentsOf(row, side)"
-                    :side="side"
+                    :word-class="WORD[side]"
                     :is-moved="row.isMoved && row[side] !== null"
                     :is-whitespace-only="row.isWhitespaceOnly && side === 'right'"
                   />
@@ -261,7 +265,7 @@ const phoneToneOf = (line: PhoneLine) =>
               <td class="px-2 align-top break-all whitespace-pre-wrap text-foreground">
                 <SourceDiffCode
                   :segments="line.segments"
-                  :side="line.side"
+                  :word-class="WORD[line.side]"
                   :is-moved="line.isMoved"
                   :is-whitespace-only="line.isWhitespaceOnly"
                 />
