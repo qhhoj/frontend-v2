@@ -188,12 +188,16 @@ const signOut = useLogout(() => router.push({ name: 'login' }));
         <template #icon><Fingerprint aria-hidden="true" class="size-4" /></template>
         {{ $t('auth.twoFactor.useKey') }}
       </AppButton>
+      <AppButton v-if="view !== 'app'" tone="link" class="font-semibold" @click="switchTo('app')">
+        {{ $t('auth.twoFactor.useApp') }}
+      </AppButton>
       <AppButton
+        v-if="view !== 'backup'"
         tone="link"
         class="font-semibold"
-        @click="switchTo(view === 'backup' ? 'app' : 'backup')"
+        @click="switchTo('backup')"
       >
-        {{ view === 'backup' ? $t('auth.twoFactor.useApp') : $t('auth.twoFactor.useBackup') }}
+        {{ $t('auth.twoFactor.useBackup') }}
       </AppButton>
     </div>
     <template #after>
