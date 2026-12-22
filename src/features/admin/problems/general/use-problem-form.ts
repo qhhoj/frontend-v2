@@ -18,7 +18,7 @@ import {
 import {
   changedProblemFields,
   checkAllowedLanguages,
-  checkProblemForm,
+  checkProblemChanges,
   cloneForm,
   toProblemForm,
 } from './problem-form';
@@ -88,7 +88,7 @@ export function useProblemForm(problem: () => EditableProblem, meta: () => Probl
 
   async function save() {
     localErrors.value = {
-      ...checkProblemForm(form.value, can),
+      ...checkProblemChanges(seed.value, form.value, can),
       ...checkAllowedLanguages(form.value, can, seed.value),
     };
     // The PATCH goes to the problem the form was filled from, and nowhere while the page shows another one.
