@@ -34,7 +34,12 @@ const now = useNow(60_000);
 const columns = computed<DataTableColumn[]>(() => [
   { key: 'title', label: t('tickets.columns.title'), priority: 'primary' },
   { key: 'status', label: t('tickets.columns.status'), priority: 'badge' },
-  { key: 'assignees', label: t('tickets.columns.assignees'), hideBelow: 'md' },
+  {
+    key: 'assignees',
+    label: t('tickets.columns.assignees'),
+    hideBelow: 'md',
+    cellClass: 'min-w-36',
+  },
   { key: 'messages', label: t('tickets.columns.messages'), align: 'end', hideBelow: 'md' },
   { key: 'updated', label: t('tickets.columns.updated'), cellClass: 'whitespace-nowrap' },
 ]);
