@@ -19,8 +19,11 @@ import {
 } from './settings.queries';
 
 /** One key's history, newest first. Restoring asks first; the server does the restoring and writes a new revision. */
-/** `closable`: the settings page shows a Đóng button that hands focus back to the "Lịch sử" button that opened it. */
-const props = defineProps<{ settingKey: SettingKey; closable?: boolean }>();
+const props = defineProps<{
+  settingKey: SettingKey;
+  /** Shows a close button; the page then gives focus back to the button that opened the panel. */
+  closable?: boolean;
+}>();
 const emit = defineEmits<{ close: [] }>();
 const root = ref<HTMLElement | null>(null);
 const heading = ref<HTMLElement | null>(null);

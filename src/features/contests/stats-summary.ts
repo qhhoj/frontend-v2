@@ -17,7 +17,6 @@ export const RESULT_ORDER = [
   'RJ',
 ] as const satisfies readonly (keyof ContestProblemResults)[];
 export type ResultCode = (typeof RESULT_ORDER)[number];
-/** ERR groups the runtime-ish results, RJ the rejected ones; both reuse existing verdict tones. */
 /** Each result takes its verdict's tone; ERR groups MLE, OLE, IR, RTE, AB and IE, so it takes RTE's. */
 export const RESULT_TONES: Record<ResultCode, VerdictTone> = {
   AC: VERDICT_TONES.AC,

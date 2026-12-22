@@ -11,13 +11,13 @@ import { useLocaleStore } from '@/stores/locale.store';
 /** One comment in a list of recent comments; `now` is the list's one clock, so every row ages together. */
 const props = defineProps<{ comment: RecentComment; now: number }>();
 const locale = useLocaleStore();
-/** The page's screen with the comment's anchor; null for a tag problem, which has no screen. */
 /**
  * A comment's preview is one plain line of words, so a `#include` or a code block never renders as
  * a heading or in a big type.
  */
 const EXCERPT_LENGTH = 200;
 const excerpt = computed(() => htmlPlainText(props.comment.bodyHtml, EXCERPT_LENGTH));
+/** The page's screen with the comment's anchor; null for a tag problem, which has no screen. */
 const target = computed(() => commentRoute(props.comment.page, props.comment.id));
 </script>
 

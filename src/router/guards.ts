@@ -7,16 +7,13 @@ import { safeRedirect } from './safe-redirect';
 type SessionStore = ReturnType<typeof useSessionStore>;
 
 /**
- * `redirect` is always an in-app path from `safeRedirect`. A request refused by an API gate runs
- * these rules again through `onGateRequired`.
- */
-/**
  * A link credential is never copied into `redirect`, so that the key stays out of query strings,
  * history and pages without `no-referrer`.
  */
 const LINK_CREDENTIAL_ROUTES = new Set<unknown>(['activate', 'reset-password', 'register-social']);
 /** By matched route name, not by path: the router also matches other letter cases and a trailing slash. */
 const isLinkCredential = (to: RouteLocationNormalized) => LINK_CREDENTIAL_ROUTES.has(to.name);
+/** `redirect` is always an in-app path from `safeRedirect`. */
 const withRedirect = (to: RouteLocationNormalized) =>
   isLinkCredential(to) ? {} : { redirect: safeRedirect(to.fullPath) };
 const toLogin = (to: RouteLocationNormalized): RouteLocationRaw => ({
@@ -95,7 +92,10 @@ const RULES: readonly Rule[] = [
   accessRule,
 ];
 
-/** Session-dependent routing rules. Their order matters. */
+/**
+ * Runs the rules that depend on the session, in their order. A request that an API gate refuses
+ * runs them again through `onGateRequired`.
+ */
 export async function resolveNavigation(
   to: RouteLocationNormalized,
   session: SessionStore,

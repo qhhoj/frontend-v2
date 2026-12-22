@@ -1,11 +1,11 @@
 import { badgeVariants } from '@/components/shadcn/badge';
 
+/** The badge's fixed 12 px text size, which the chips replace with the caption and meta steps. */
+const TEXT_SIZE = ['text', 'xs'].join('-');
 /**
  * What `Chip` and `VerdictBadge` set themselves, so no class of the recipe competes with one of
  * theirs (utility order in the stylesheet, not class order, would decide).
  */
-/** The badge's fixed 12 px text size, which the chips replace with the caption and meta steps. */
-const TEXT_SIZE = ['text', 'xs'].join('-');
 const OWN = new Set([
   'h-5',
   'px-2',
