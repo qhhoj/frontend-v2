@@ -6,6 +6,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
@@ -63,7 +64,8 @@ async function confirm() {
   else await MUTATIONS[action].run(undefined);
   if (!MUTATIONS[action].failure.value) pending.value = null;
 }
-const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.locale) : '—');
+const at = (date: string | null) =>
+  date ? formatDate(date, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE }) : '—';
 </script>
 
 <template>

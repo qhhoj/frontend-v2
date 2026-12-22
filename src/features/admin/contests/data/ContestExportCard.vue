@@ -8,6 +8,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
 import { formatFileSize } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
@@ -78,7 +79,11 @@ const isReady = computed(() => status.value?.state === 'ready');
           {{
             $t('admin.contestData.export.ready', {
               size: formatFileSize(status.size),
-              readyAt: status.readyAt ? formatDate(status.readyAt, 'datetime', locale.locale) : '',
+              readyAt: status.readyAt
+                ? formatDate(status.readyAt, 'datetime', locale.locale, {
+                    timeZone: SITE_TIME_ZONE,
+                  })
+                : '',
             })
           }}
         </p>
@@ -108,7 +113,9 @@ const isReady = computed(() => status.value?.state === 'ready');
         >
           {{
             $t('admin.contestData.export.waitUntil', {
-              time: formatDate(status.nextPrepareAt, 'datetime', locale.locale),
+              time: formatDate(status.nextPrepareAt, 'datetime', locale.locale, {
+                timeZone: SITE_TIME_ZONE,
+              }),
             })
           }}
         </p>

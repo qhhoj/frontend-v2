@@ -2,6 +2,7 @@ import type { RankingLinkPatch } from '@/api/types/contest-editing';
 import { translate } from '@/i18n';
 import type { Locale } from '@/i18n';
 import { formatClock, formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 
 export const OFFICIAL_CSV_MAX_BYTES = 1024 * 1024;
 /** Backend `RankingLinkDto.expiryAmount` `@Max`. */
@@ -38,7 +39,10 @@ export function toLinkPatch(form: LinkForm): RankingLinkPatch | { error: string 
 const MINUTE_MS = 60_000;
 const DAY_MS = 86_400_000;
 
-/** What the link will expire at, counted from the link's last regeneration (as the backend does), in words and the viewer's zone and locale; null for the modes without an amount. */
+/**
+ * When the link will expire, in words: counted from its last regeneration (as the backend does), in the site's zone.
+ * Null for the modes without an amount.
+ */
 export function expiryPreview(form: LinkForm, regeneratedAt: Date, locale: Locale): string | null {
   if ((form.expiryMode !== 'M' && form.expiryMode !== 'D') || !isWholeAmount(form.expiryAmount))
     return null;
@@ -46,8 +50,8 @@ export function expiryPreview(form: LinkForm, regeneratedAt: Date, locale: Local
   const until = new Date(regeneratedAt.getTime() + form.expiryAmount * step);
   const when = {
     amount: form.expiryAmount,
-    date: formatDate(until, 'date', locale),
-    time: formatClock(until),
+    date: formatDate(until, 'date', locale, { timeZone: SITE_TIME_ZONE }),
+    time: formatClock(until, { timeZone: SITE_TIME_ZONE }),
   };
   return translate(`admin.contests.ranking.link.preview.${form.expiryMode}`, when, { locale });
 }

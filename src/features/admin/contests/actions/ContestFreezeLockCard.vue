@@ -8,6 +8,7 @@ import type { ContestPatch, EditableContest } from '@/api/types/contest-editing'
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
@@ -73,16 +74,24 @@ const freezeLine = computed(() => {
   const state = freeze.value;
   const key = `admin.contestOps.freezeLock.freezeState.${state.kind}`;
   if (state.kind === 'scheduled')
-    return translate(key, { time: formatDate(state.at.toISOString(), 'datetime', locale.locale) });
+    return translate(key, {
+      time: formatDate(state.at.toISOString(), 'datetime', locale.locale, {
+        timeZone: SITE_TIME_ZONE,
+      }),
+    });
   if (state.kind === 'frozen')
     return translate(key, {
-      time: formatDate(state.since.toISOString(), 'datetime', locale.locale),
+      time: formatDate(state.since.toISOString(), 'datetime', locale.locale, {
+        timeZone: SITE_TIME_ZONE,
+      }),
     });
   return translate(key);
 });
 const lockLine = computed(() => {
   if (lockedAfter.value === null) return translate('admin.contestOps.freezeLock.lockState.off');
-  const time = formatDate(lockedAfter.value, 'datetime', locale.locale);
+  const time = formatDate(lockedAfter.value, 'datetime', locale.locale, {
+    timeZone: SITE_TIME_ZONE,
+  });
   return translate(
     `admin.contestOps.freezeLock.lockState.${isLocked.value ? 'locked' : 'scheduled'}`,
     { time },

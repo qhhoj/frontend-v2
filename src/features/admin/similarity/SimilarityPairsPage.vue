@@ -8,6 +8,7 @@ import AppButton from '@/components/ui/AppButton.vue';
 import { translate } from '@/i18n';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import { shortId } from '../ui/short-id';
@@ -58,7 +59,7 @@ const lead = computed(() => {
   return finishedAt
     ? translate('admin.similarity.pairs.lead', {
         id: shortId(runId.value),
-        finishedAt: formatDate(finishedAt, 'datetime', locale.locale),
+        finishedAt: formatDate(finishedAt, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE }),
       })
     : shortId(runId.value);
 });

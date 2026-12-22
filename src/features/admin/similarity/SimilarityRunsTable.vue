@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import type { RunStatus, SimilarityRun, SimilarityScope } from '@/api/types/similarity';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminChip from '../ui/AdminChip.vue';
 import type { ChipTone } from '../ui/AdminChip.vue';
@@ -69,7 +70,7 @@ const detailTo = (run: SimilarityRun) => ({
       </template>
       <template #cell-createdAt="{ row }">
         <span class="whitespace-nowrap">{{
-          formatDate(row.createdAt, 'datetime', locale.locale)
+          formatDate(row.createdAt, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE })
         }}</span>
       </template>
       <template #cell-duration="{ row }">{{ runDurationText(row) }}</template>

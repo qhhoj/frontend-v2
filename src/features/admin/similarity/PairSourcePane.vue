@@ -7,6 +7,7 @@ import { shortId } from '../ui/short-id';
 import VerdictBadge from '@/components/VerdictBadge.vue';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import type { PairDetailSide } from '@/api/types/similarity';
 import { isDeletedSide, lineIdOf, sourceLines, verdictOfResult } from './similarity-pairs';
@@ -36,7 +37,9 @@ const factsText = computed(() => {
     );
   }
   if (props.source.date !== null)
-    parts.push(formatDate(props.source.date, 'datetime', locale.locale));
+    parts.push(
+      formatDate(props.source.date, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE }),
+    );
   return parts.join(' · ');
 });
 /** Fragments alternate between two background tokens, so neighbours read apart without colour alone. */
