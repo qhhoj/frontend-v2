@@ -7,6 +7,7 @@ import type { PublishOptions, PublishProblemsResult } from '@/api/types/contest-
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AdminStatus from '../../ui/AdminStatus.vue';
@@ -67,7 +68,7 @@ const autoOutcome = computed(() => props.actions?.autoPublish ?? null);
 const autoText = computed(() => {
   const outcome = autoOutcome.value;
   if (!outcome) return null;
-  const at = formatDate(outcome.at, 'datetime', locale.locale);
+  const at = formatDate(outcome.at, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE });
   if (outcome.status === 'published') {
     return translate('admin.contestPublish.auto.published', { ...outcome, at });
   }

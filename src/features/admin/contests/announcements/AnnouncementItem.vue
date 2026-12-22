@@ -6,6 +6,7 @@ import type { Announcement } from '@/api/types/contest-editing';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import UserContent from '@/components/UserContent.vue';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { translate } from '@/i18n';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminStatus from '../../ui/AdminStatus.vue';
@@ -32,7 +33,9 @@ const listKey = (): AdminQueryKey => ['admin', 'contest-announcements', props.co
 const when = computed(() =>
   props.isJustPosted
     ? translate('admin.contests.announcements.justPosted')
-    : formatDate(props.announcement.createdAt, 'datetime', locale.locale),
+    : formatDate(props.announcement.createdAt, 'datetime', locale.locale, {
+        timeZone: SITE_TIME_ZONE,
+      }),
 );
 
 const resend = useAdminMutation({
