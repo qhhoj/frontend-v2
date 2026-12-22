@@ -22,6 +22,6 @@ export function useAdminSubmissionListQuery(
     queryKey: computed(() => ['submissions', 'list', viewer.value, toValue(query)] as const),
     queryFn: () => fetchSubmissions(toValue(query)),
     placeholderData: computed(() => keepPreviousForSameViewer(2, viewer.value)),
-    refetchInterval: options.pollMs,
+    refetchInterval: (list) => (list.state.data?.meta.total === 0 ? false : options.pollMs),
   });
 }
