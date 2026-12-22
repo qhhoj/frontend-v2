@@ -3,35 +3,22 @@ import { useViewerKeyed } from '@/features/contests/use-viewer-keyed';
 import { computed, toValue } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
 import {
+  fetchEveryOrganization,
   fetchJoinRequest,
   fetchJoinRequests,
   fetchMembers,
   fetchOrganization,
   fetchOrganizationPosts,
-  fetchOrganizations,
 } from '@/api/organizations.api';
 import type { JoinRequestState, MemberSort } from '@/api/types/organizations';
 import { useViewerId } from '@/stores/use-viewer-id';
-import { keepPreviousForSameViewer } from '@/features/contests/keep-previous-for-viewer';
 
-/** The search term joins the key only when it is set, so the plain list keeps its key. */
-export const useOrganizationsQuery = (
-  page: MaybeRefOrGetter<number>,
-  search?: MaybeRefOrGetter<string | undefined>,
-  enabled: MaybeRefOrGetter<boolean> = true,
-) => {
+/** Every organization, not one page: the API sorts by name, and a rank by points needs them all. */
+export const useOrganizationsQuery = (enabled: MaybeRefOrGetter<boolean> = true) => {
   const viewer = useViewerId();
-  const term = () => (search === undefined ? '' : (toValue(search) ?? '').trim());
   return useQuery({
-    queryKey: computed(() => [
-      'organizations',
-      'list',
-      toValue(page),
-      viewer.value,
-      ...(term() ? [term()] : []),
-    ]),
-    queryFn: () => fetchOrganizations(toValue(page), term()),
-    placeholderData: computed(() => keepPreviousForSameViewer(3, viewer.value)),
+    queryKey: computed(() => ['organizations', 'list', viewer.value]),
+    queryFn: () => fetchEveryOrganization(),
     enabled: () => toValue(enabled),
   });
 };

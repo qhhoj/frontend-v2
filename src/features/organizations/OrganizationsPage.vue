@@ -3,14 +3,11 @@ import PageHeader from '@/components/ui/PageHeader.vue';
 import { Plus } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
-import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
 import InlineBit from '@/components/InlineBit.vue';
 import FilterBar from '@/components/ui/FilterBar.vue';
 import { staggerOnMount } from '@/lib/use-stagger';
 import StatePanel from '@/components/StatePanel.vue';
-import { pageFromQuery } from '@/lib/paging';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
@@ -28,13 +25,10 @@ import { rankByPoints } from './org-visuals';
 type Filter = 'all' | 'mine' | 'open';
 const FILTERS: Filter[] = ['all', 'mine', 'open'];
 
-const route = useRoute();
 const { t } = useI18n();
 const session = useSessionStore();
 const locale = useLocaleStore();
-const page = computed(() => pageFromQuery(route.query.page));
-const list = useOrganizationsQuery(page);
-const filter = ref<Filter>('all');
+const list = useOrganizationsQuery();
 
 /** Anonymous visitors send no profile request: the username is empty and the query stays idle. */
 const viewerUsername = computed(() => session.user?.username ?? '');
@@ -43,9 +37,15 @@ const myIds = computed(
   () => new Set((viewerPage.value?.organizations ?? []).map((entry) => entry.id)),
 );
 const isSignedIn = computed(() => session.user !== null);
+const picked = ref<Filter>('all');
+/** Signing out here takes the "mine" segment away, so the list goes back to all. */
+const filter = computed<Filter>({
+  get: () => (picked.value === 'mine' && !isSignedIn.value ? 'all' : picked.value),
+  set: (next) => (picked.value = next),
+});
 
-/** The API orders by name; the rank is the place by performance points among the organizations loaded. */
-const ranked = computed(() => rankByPoints(list.data.value?.items ?? []));
+/** The API orders by name; the rank is the place by performance points. */
+const ranked = computed(() => rankByPoints(list.data.value ?? []));
 const predicates: Record<Filter, (entry: (typeof ranked.value)[number]) => boolean> = {
   all: () => true,
   mine: ({ item }) => myIds.value.has(item.id),
@@ -137,6 +137,5 @@ const isCreateOpen = ref(false);
         />
       </div>
     </QueryState>
-    <NumberedPager v-if="list.data.value" :meta="list.data.value.meta" :label="$t('orgs.pager')" />
   </div>
 </template>

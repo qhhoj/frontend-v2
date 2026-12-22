@@ -16,15 +16,15 @@ export function useOrganization() {
 export const isNotFoundError = (error: unknown) =>
   error instanceof ApiError && error.status === 404;
 
-/** The organization's place by performance points among the first list page; null until it loads or when it is not listed. */
+/** The organization's place by performance points among all of them; null until it loads or when it is not listed. */
 export function useOrganizationRank(
   slug: MaybeRefOrGetter<string>,
   enabled: MaybeRefOrGetter<boolean>,
 ) {
-  const list = useOrganizationsQuery(1, undefined, enabled);
+  const list = useOrganizationsQuery(enabled);
   return computed(
     () =>
-      rankByPoints(list.data.value?.items ?? []).find(({ item }) => item.slug === toValue(slug))
-        ?.rank ?? null,
+      rankByPoints(list.data.value ?? []).find(({ item }) => item.slug === toValue(slug))?.rank ??
+      null,
   );
 }
