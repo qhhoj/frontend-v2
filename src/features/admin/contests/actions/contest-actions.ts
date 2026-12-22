@@ -1,7 +1,5 @@
 import type { ContestActionState } from '@/api/types/contest-editing';
 
-export { isBoardFrozen } from '@/lib/board-freeze';
-
 /** The prepare-again rule of both data cards (contest data, submissions export): they share these two members. */
 export function canPrepareAgain<T extends { state: string; nextPrepareAt: string | null }>(
   status: T,

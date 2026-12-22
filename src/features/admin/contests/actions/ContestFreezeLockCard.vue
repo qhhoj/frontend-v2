@@ -15,7 +15,7 @@ import { useViewerId } from '@/stores/use-viewer-id';
 import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, INPUT, buttonClass } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
-import { freezeStateOf, isLockedNow } from '../contest-admin';
+import { freezeStateOf, isLockedNow } from '../contest-scoring-state';
 import {
   CONTEST_INDEX_KEY,
   editableContestKey,

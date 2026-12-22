@@ -1,3 +1,4 @@
+import type { ContestPatch } from '@/api/types/contest-editing';
 import type { ContestFormatName } from '@/api/types/contests';
 import { freezesInFormat } from '@/lib/board-freeze';
 
@@ -12,14 +13,11 @@ const SCORING_FIELDS = [
   'problems',
 ] as const;
 
-interface TimeLimited {
-  timeLimit?: number | null;
-}
 /**
  * Whether saving this PATCH over the saved contest queues a full contest rescore.
  * The backend counts a time limit only when it is added or removed.
  */
-export const rescoresOn = (patch: TimeLimited, saved: TimeLimited): boolean =>
+export const rescoresOn = (patch: ContestPatch, saved: { timeLimit: number | null }): boolean =>
   SCORING_FIELDS.some((field) => field in patch) ||
   (patch.timeLimit !== undefined && (patch.timeLimit === null) !== (saved.timeLimit === null));
 
