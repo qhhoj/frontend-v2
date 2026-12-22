@@ -180,7 +180,7 @@ const TABLE =
   'w-full caption-bottom border-collapse text-sm [&_tbody_tr:last-child]:border-b-0 [&_tbody_tr:last-child_td]:border-b-0';
 const SORT_BUTTON =
   'inline-flex min-h-6 items-center gap-1 rounded-cell hover:text-foreground touch:min-h-11';
-const FRAME = computed(() => CARD_VARIANTS[isCompact.value ? 'flat' : 'glass']);
+const FRAME = computed(() => CARD_VARIANTS[isCompact.value ? 'flat' : 'card']);
 const frameStyle = computed(() => (props.maxHeight ? { maxHeight: props.maxHeight } : undefined));
 
 const range = computed(() => {

@@ -1,6 +1,6 @@
-/* Motion tokens: the transitions.dev scale (.claude/skills/transitions-dev, _root.css). Every transition in the app reads these.
-   Pick a token by what the motion does (the usage comment), not by its number. Reduced motion and low-power mode zero the
-   durations below, so a recipe needs no guard of its own for timing; a recipe that moves or blurs still ships its own. */
+/* Motion tokens: the transitions.dev scale. Every transition in the app reads these.
+   Pick a token by what the motion does (the usage comment), not by its number. Reduced motion zeroes the durations below; low-power
+   mode turns every animation and transition off (styles.css). A recipe that moves or blurs still ships its own guard. */
 :root {
   /* Durations */
   --duration-stagger: 40ms; /* per-item stagger offset */

@@ -20,7 +20,7 @@ const problems = computed(() => (home.value?.newProblems ?? []).slice(0, props.l
 
 <template>
   <Card
-    :variant="embedded ? 'plain' : 'glass'"
+    :variant="embedded ? 'plain' : 'card'"
     :padding="embedded ? undefined : 'lg'"
     :title="$t('blog.newProblems')"
   >

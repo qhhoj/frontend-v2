@@ -60,7 +60,7 @@ const compactFacts = (contest: ContestListItem) => {
   <div
     v-if="isCompact"
     data-testid="ended-contests"
-    :class="[CARD_VARIANTS.glass, 'overflow-hidden']"
+    :class="[CARD_VARIANTS.card, 'overflow-hidden']"
   >
     <ul :aria-label="$t('contests.phase.ended')" class="m-0 list-none p-0">
       <CompactListRow
@@ -86,7 +86,7 @@ const compactFacts = (contest: ContestListItem) => {
     v-else
     data-testid="ended-contests"
     :label="$t('contests.list.endedRegion')"
-    :class="[CARD_VARIANTS.glass, 'overflow-hidden']"
+    :class="[CARD_VARIANTS.card, 'overflow-hidden']"
   >
     <table :class="ENDED_TABLE_CLASS">
       <caption class="sr-only">

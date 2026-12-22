@@ -1,10 +1,10 @@
 /**
- * Card recipes. `glass` (the old name of the page card) is shadcn-vue's card: card colour, hairline, the smallest shadow.
+ * Card recipes. `card`, the page card, is shadcn-vue's card: card colour, hairline, the smallest shadow.
  * `inset` is a grey tile inside a card. `flat` is a card without the shadow (admin forms and tables). `plain` has no chrome: one
  * section inside a card that another part draws (the blog rail).
  */
 export const CARD_VARIANTS = {
-  glass: 'glass rounded-card text-card-foreground',
+  card: 'card-surface rounded-card text-card-foreground',
   inset: 'rounded-row bg-muted',
   flat: 'rounded-card border border-border bg-card text-card-foreground',
   plain: '',

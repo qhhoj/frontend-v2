@@ -5,7 +5,7 @@ import type { RouteLocationRaw } from 'vue-router';
 import { useRoute } from 'vue-router';
 import Tabs from '@/components/ui/Tabs.vue';
 import type { TabItem } from '@/components/ui/Tabs.vue';
-import type { TabsVariant } from '@/components/ui/Tabs.classes';
+import type { TabsVariant } from '@/components/ui/tabs-classes';
 
 /** A `Tabs` item with its label as an i18n key and a required link: `count`, `countLabel`, `countTone`, `dirty`, `alertLabel`, `icon` and the rest of `TabItem` pass through. */
 export type AdminTab = Omit<TabItem, 'label' | 'to'> & { labelKey: string; to: RouteLocationRaw };

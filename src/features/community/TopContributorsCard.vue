@@ -19,7 +19,7 @@ const contributors = computed(() => (home.value?.topContributors ?? []).slice(0,
 
 <template>
   <Card
-    :variant="embedded ? 'plain' : 'glass'"
+    :variant="embedded ? 'plain' : 'card'"
     :padding="embedded ? undefined : 'lg'"
     :title="$t('blog.topContributors')"
   >

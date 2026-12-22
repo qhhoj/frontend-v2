@@ -238,8 +238,8 @@
   letter-spacing: -0.025em;
   line-height: 1.75rem;
 }
-/* The page card (the name is from the old Glass look, retired 2026-11-30): shadcn's card surface, hairline and smallest shadow. */
-@utility glass {
+/* The page card: shadcn's card surface, hairline and smallest shadow. */
+@utility card-surface {
   background-color: var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
@@ -404,7 +404,7 @@
   }
 }
 
-/* Low-power mode (src/theme/low-power.store.ts and the pre-paint script write `data-low-power` on <html>; F2's replay reads it too):
+/* Low-power mode (src/theme/low-power.store.ts and the pre-paint script write `data-low-power` on <html>):
    no motion. `[data-theme]` keeps this above the theme files' own values. */
 :root[data-low-power],
 :root[data-low-power][data-theme] {
