@@ -5,9 +5,11 @@ import type { CreatedUser, NewUserRow } from '@/api/types/users-admin';
 import { createUsers, USER_CREATE_BATCH } from '@/api/users-admin.api';
 import { failureTextOf } from '../ui/admin-errors';
 import { provideChipCommits } from '../ui/chip-commits';
+import { useDirtyGuard } from '../ui/form/use-dirty-guard';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import AdminStatus from '../ui/AdminStatus.vue';
 import OrganizationChips from '../ui/OrganizationChips.vue';
+import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import Modal from '@/components/ui/Modal.vue';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import { BUTTON } from '../ui/controls';
@@ -22,8 +24,16 @@ const single = ref<NewUserRow>({ username: '' });
 const csvText = ref('');
 const organization = ref<OrganizationChip[]>([]);
 const results = ref<CreatedUser[]>([]);
+/** A generated password is shown only here: true from its arrival until the results are downloaded. */
+const hasUnsavedPasswords = ref(false);
+const created = computed(() => results.value.filter((row) => row.status === 'created'));
 const parsed = computed(() => parseUserCsv(csvText.value));
-const rows = computed(() => (mode.value === 'single' ? [single.value] : parsed.value.rows));
+/** The file's rows without an account yet, so sending the file again only sends what is missing. */
+const csvRows = computed(() => {
+  const done = new Set(created.value.map((row) => row.username));
+  return parsed.value.rows.filter((row) => !done.has(row.username));
+});
+const rows = computed(() => (mode.value === 'single' ? [single.value] : csvRows.value));
 const canSubmit = computed(
   () => rows.value.length > 0 && rows.value.every((row) => row.username.trim() !== ''),
 );
@@ -31,21 +41,20 @@ const canSubmit = computed(
 /** Requests run one after another, so the results keep the file's order; each batch shows as it lands, so a later failure never hides passwords already generated. */
 async function sendAll(all: NewUserRow[]): Promise<void> {
   const organizationId = organization.value[0]?.id;
-  results.value = [];
-  for (let start = 0; start < all.length; start += USER_CREATE_BATCH)
-    results.value.push(
-      ...(await createUsers({
-        users: all.slice(start, start + USER_CREATE_BATCH),
-        organizationId,
-      })),
-    );
+  results.value = created.value;
+  for (let start = 0; start < all.length; start += USER_CREATE_BATCH) {
+    const users = all.slice(start, start + USER_CREATE_BATCH);
+    const answers = await createUsers({ users, organizationId });
+    results.value.push(...answers);
+    if (answers.some((row) => row.generatedPassword)) hasUnsavedPasswords.value = true;
+  }
 }
 const create = useAdminMutation({
   mutate: sendAll,
   invalidates: () => [['admin', 'users']],
   onSuccess: () => {
     // A refused row stays in the form so its one wrong field can be fixed.
-    if (mode.value === 'single' && results.value[0]?.status === 'created')
+    if (mode.value === 'single' && results.value.at(-1)?.status === 'created')
       single.value = { username: '' };
   },
 });
@@ -54,7 +63,6 @@ async function submit() {
   if (canSubmit.value && (await commitChips())) await create.run(rows.value);
 }
 const refusal = computed(() => (create.failure.value ? failureTextOf(create.failure.value) : null));
-const createdCount = computed(() => results.value.filter((row) => row.status === 'created').length);
 
 const readFile = async (file: File) => {
   csvText.value = await file.text();
@@ -65,11 +73,28 @@ function download() {
   link.click();
   // Revoked on the next tick: Safari aborts a download whose URL dies in the same tick.
   setTimeout(() => URL.revokeObjectURL(url), 0);
+  hasUnsavedPasswords.value = false;
+}
+
+const guard = useDirtyGuard(() => hasUnsavedPasswords.value || create.isPending.value);
+function requestClose() {
+  if (hasUnsavedPasswords.value) guard.isLeaveOpen.value = true;
+  else visible.value = false;
+}
+function closeAnyway() {
+  guard.leaveAnyway();
+  visible.value = false;
 }
 </script>
 
 <template>
-  <Modal v-model:visible="visible" size="lg" :title="$t('admin.users.create.title')">
+  <Modal
+    :visible="visible"
+    size="lg"
+    :title="$t('admin.users.create.title')"
+    :closable="!create.isPending.value"
+    @update:visible="(open) => open || requestClose()"
+  >
     <form class="flex flex-col gap-5" @submit.prevent="submit">
       <fieldset class="flex flex-wrap gap-2">
         <legend class="sr-only">{{ $t('admin.users.create.mode') }}</legend>
@@ -105,7 +130,7 @@ function download() {
           {{
             parsed.problem
               ? $t('admin.users.create.missingUsername')
-              : $t('admin.users.create.rowCount', { count: parsed.rows.length })
+              : $t('admin.users.create.rowCount', { count: rows.length })
           }}
         </p>
       </div>
@@ -133,7 +158,10 @@ function download() {
       <AdminStatus
         kind="security"
         :text="
-          $t('admin.users.create.results.summary', { created: createdCount, total: results.length })
+          $t('admin.users.create.results.summary', {
+            created: created.length,
+            total: results.length,
+          })
         "
       />
       <CreatedUsersTable :results="results" />
@@ -142,4 +170,13 @@ function download() {
       </button>
     </section>
   </Modal>
+  <ConfirmDialog
+    :visible="guard.isLeaveOpen.value"
+    tone="danger"
+    :title="$t('admin.users.create.results.closeTitle')"
+    :body="$t('admin.users.create.results.closeBody')"
+    :confirm-label="$t('common.close')"
+    @update:visible="(open) => open || guard.stay()"
+    @confirm="closeAnyway"
+  />
 </template>

@@ -151,6 +151,7 @@ const openRenamed = (username: string) =>
           v-show="current === 'account'"
           :page="page"
           :edit="user"
+          :has-unsaved-edits="dirtyCount > 0"
           @renamed="openRenamed"
         />
       </div>

@@ -160,6 +160,7 @@
       },
       "rename": "Tên đăng nhập",
       "renameHint": "Chữ, số và dấu gạch dưới, tối đa 30 ký tự. Tên cũ vẫn mở được trang hồ sơ.",
+      "renameUnsaved": "Lưu hoặc bỏ thay đổi ở Hồ sơ và Quyền trước khi đổi tên.",
       "renameSubmit": "Đổi tên",
       "twoFactor": "Đặt lại xác thực hai bước",
       "twoFactorNote": "Dành cho người dùng mất ứng dụng xác thực hoặc khóa bảo mật.",
@@ -219,7 +220,9 @@
       "rejected": "Bị từ chối",
       "invited": "Đã gửi lời mời",
       "summary": "Đã tạo {created}/{total}. Mật khẩu tạo tự động chỉ hiện lúc này: hãy tải xuống hoặc in trước khi đóng.",
-      "download": "Tải kết quả (CSV)"
+      "download": "Tải kết quả (CSV)",
+      "closeTitle": "Đóng khi chưa tải kết quả?",
+      "closeBody": "Mật khẩu tạo tự động sẽ không xem lại được."
     }
   },
   "access": {
