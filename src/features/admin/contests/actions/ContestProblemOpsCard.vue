@@ -12,6 +12,7 @@ import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, INPUT, buttonClass } from '../../ui/controls';
 import { needsPermissionText } from '../../ui/permission-text';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
+import { canConfirmRejudge, useRejudgeCount } from '../../rejudge/use-rejudge-count';
 
 /**
  * Rejudge or rescore one saved problem of the contest. The rejudge dialog first counts the matching submissions (a dry
@@ -27,26 +28,14 @@ const isRejudgeOpen = ref(false);
 const canRejudge = computed(() => can('judge.rejudge_submission'));
 const selected = computed(() => problems.value.find((entry) => entry.code === selectedCode.value));
 
-/** The last dry run's answer, with the `force` it was counted for: how many would be queued and whether the bulk limit lets this editor do it. */
-const lastPreview = ref<{ count: number; allowed: boolean; force: boolean } | null>(null);
 const rejudgedCount = ref(0);
-const preview = useAdminMutation({
-  mutate: async () => {
-    const force = includeLocked.value;
-    const result = await rejudgeContestProblem(props.contest.key, selectedCode.value, {
-      dryRun: true,
-      force,
-    });
-    return { ...result, force };
-  },
-  onSuccess: (result) => {
-    lastPreview.value = result;
-  },
-  // A toggle while counting is dropped by the pending run: count again for the box's current state.
-  onDone: (result) => {
-    if (isRejudgeOpen.value && result.force !== includeLocked.value) void preview.run(undefined);
-  },
-});
+const {
+  state: countState,
+  count: countMatching,
+  reset: resetCount,
+} = useRejudgeCount((scope: { code: string; force: boolean }) =>
+  rejudgeContestProblem(props.contest.key, scope.code, { dryRun: true, force: scope.force }),
+);
 const rejudge = useAdminMutation({
   mutate: () =>
     rejudgeContestProblem(props.contest.key, selectedCode.value, { force: includeLocked.value }),
@@ -58,12 +47,6 @@ const rejudge = useAdminMutation({
     isRejudgeOpen.value = false;
   },
 });
-const canConfirmRejudge = computed(
-  () =>
-    !preview.isPending.value &&
-    lastPreview.value?.force === includeLocked.value &&
-    lastPreview.value.allowed,
-);
 const rescore = useAdminMutation({
   mutate: () => rescoreContestProblem(props.contest.key, selectedCode.value),
   invalidates: () => [['admin', 'contest-actions', props.contest.key]],
@@ -72,21 +55,29 @@ const rescore = useAdminMutation({
 /** A dry run per open dialog, and again when the editor toggles locked submissions. */
 function openRejudge() {
   rejudge.reset();
-  lastPreview.value = null;
   isRejudgeOpen.value = true;
-  void preview.run(undefined);
+  countSelected();
 }
-watch(includeLocked, () => isRejudgeOpen.value && void preview.run(undefined));
+function countSelected() {
+  void countMatching({ code: selectedCode.value, force: includeLocked.value });
+}
+watch(includeLocked, () => isRejudgeOpen.value && countSelected());
+watch(isRejudgeOpen, (isOpen) => !isOpen && resetCount());
 /** A save on this tab can remove the selected problem or add the first one. */
 watch(problems, (listed) => {
   if (!listed.some((entry) => entry.code === selectedCode.value))
     selectedCode.value = listed[0]?.code ?? '';
 });
 watch(selectedCode, () => {
+  isRejudgeOpen.value = false;
   rejudge.reset();
   rescore.reset();
 });
 
+const rejudgeFailure = computed(() => {
+  if (rejudge.failure.value) return failureTextOf(rejudge.failure.value);
+  return countState.value.kind === 'failed' ? countState.value.text : '';
+});
 const count = (value: number) => formatNumber(value, locale.locale);
 </script>
 
@@ -158,23 +149,23 @@ const count = (value: number) => formatNumber(value, locale.locale);
       :confirm-label="$t('common.rejudge')"
       tone="neutral"
       :busy="rejudge.isPending.value"
-      :can-confirm="canConfirmRejudge"
+      :can-confirm="canConfirmRejudge(countState)"
       @confirm="rejudge.run(undefined)"
     >
       <p class="text-muted-foreground" aria-live="polite">
-        <template v-if="preview.isPending.value">
+        <template v-if="countState.kind === 'counting'">
           {{ $t('admin.contestOps.problemOps.counting') }}
         </template>
-        <template v-else-if="lastPreview">
+        <template v-else-if="countState.kind === 'ready'">
           {{
             $t('admin.contestOps.problemOps.willRejudge', {
-              count: count(lastPreview.count),
+              count: count(countState.count),
               code: selectedCode,
             })
           }}
         </template>
       </p>
-      <p v-if="lastPreview && !lastPreview.allowed" class="text-sm text-destructive">
+      <p v-if="countState.kind === 'ready' && !countState.allowed" class="text-sm text-destructive">
         {{ needsPermissionText('judge.rejudge_submission_lot') }}
       </p>
       <label class="flex min-h-(--qh-control) items-center gap-2 text-sm">
@@ -182,12 +173,8 @@ const count = (value: number) => formatNumber(value, locale.locale);
         {{ $t('admin.contestOps.problemOps.includeLocked') }}
       </label>
       <template #error>
-        <p
-          v-if="rejudge.failure.value || preview.failure.value"
-          role="alert"
-          class="text-sm text-destructive"
-        >
-          {{ failureTextOf((rejudge.failure.value ?? preview.failure.value)!) }}
+        <p v-if="rejudgeFailure" role="alert" class="text-sm text-destructive">
+          {{ rejudgeFailure }}
         </p>
       </template>
     </ConfirmDialog>
