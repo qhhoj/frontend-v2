@@ -41,8 +41,9 @@ function filterItems() {
     return
   }
 
-  // Reset the groups
+  // Reset the groups and the scores, which may name items that are gone
   filterState.filtered.groups = new Set()
+  filterState.filtered.items = new Map()
   let itemCount = 0
 
   // Check which items should be included
@@ -69,6 +70,8 @@ function filterItems() {
 watch(() => filterState.search, () => {
   filterItems()
 })
+// Rows that arrive after the text was typed are scored too, once each has joined its group on mount.
+watch(allItems, filterItems, { deep: true, flush: 'post' })
 
 provideCommandContext({
   allItems,
