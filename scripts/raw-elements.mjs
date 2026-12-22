@@ -1,4 +1,4 @@
-// The raw-element ratchet (docs/wrapper-migration.md). The kit (src/components/ui/) has a part for every raw element,
+// The raw-element ratchet. The kit (src/components/ui/) has a part for every raw element,
 // old wrapper and retired class the rules in scripts/raw-element-rules.mjs count. Each area of the app (one M lane of
 // the UX plan) has a baseline, scripts/raw-element-baseline/<area>.json: `{ "<path under src>": { "<rule>": count } }`,
 // the uses each file had on 2026-11-10. `npm run lint:tokens` fails when a file has more uses of a rule than its count

@@ -1,5 +1,5 @@
 /**
- * The user avatar: a Bit generated from the username (scheme C, design-system/qhhoj/mascot.md, Avatar).
+ * The user avatar: a Bit generated from the username.
  * Pure functions only: hash, digit picks, the 16x16 pixel grid, and its scaling to a pixel size.
  * The body rows and the outline rule come from bit-sprite.ts; the avatar-only data from avatar-sprites.ts.
  */

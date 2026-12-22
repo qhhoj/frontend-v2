@@ -1,4 +1,4 @@
-// Tailwind's stock utilities that bypass the named scales (docs/design-language.md).
+// Tailwind's stock utilities that bypass the named scales.
 // Radius: app code names the role (`rounded-control`, `rounded-cell`, `rounded-row`, `rounded-card`, `rounded-pill`), which sits on shadcn's
 // scale; the stock steps (`rounded-md`, `rounded-lg`) belong to the generated components in src/components/shadcn/ only.
 // Type size: `text-xs` and `text-lg` ... `text-9xl` still render, but the scale is text-tiny|caption|meta|sm|base|title|subtitle|section|display|page|stat|hero|score.

@@ -1,4 +1,4 @@
-// Motion is colour, border and opacity only (docs/design-language.md, Motion). Tailwind's bare `transition`, `transition-all` and `transition-transform`
+// Motion is colour, border and opacity only. Tailwind's bare `transition`, `transition-all` and `transition-transform`
 // also animate transform, filter and layout properties, so a hover or focus change slides or blurs. Use `transition-colors` (or `transition-opacity`).
 // Real motion, a thing that moves on purpose, keeps `transition-transform`: list it in ALLOWED with the reason.
 import { classTokens, utilityOf } from './class-tokens.mjs';

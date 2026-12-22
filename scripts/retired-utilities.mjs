@@ -1,4 +1,4 @@
-// Class names retired from the scales (docs/design-language.md).
+// Class names retired from the scales.
 // Radius: `rounded-tile` (20 px) and `rounded-panel` (28 px) sat between the roles.
 // Colour: the pre-shadcn names (`text-content`, `bg-surface`, `border-line`, `ring-focus` ...) generate no CSS any more; the shadcn-vue
 // vocabulary replaced them on 2026-11-30 (`text-foreground`, `bg-card`, `border-border`, `ring-ring`; table in theme/shadcn.css and the web-style skill).

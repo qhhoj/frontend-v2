@@ -1,5 +1,5 @@
 /**
- * Bit, the QHHOJ pixel mascot (design-system/qhhoj/mascot.md): 16x16 grid data and the pure functions that turn it into frames.
+ * Bit, the QHHOJ pixel mascot: 16x16 grid data and the pure functions that turn it into frames.
  * The palettes below are sprite colours, not theme tokens: Bit keeps them in every theme, so this is the one source file
  * (besides src/theme/themes/*.css) allowed to hold colour literals; scripts/check-tokens.mjs skips it by name.
  */
@@ -33,7 +33,7 @@ export const BIT_LOOKS: readonly BitLook[] = [
   { headgear: 'none', palette: 'terracotta' },
 ];
 
-/** Where Bit appears (mascot.md, Variants); eyes are closed or blinking per placement, not part of the look. */
+/** Where Bit appears; eyes are closed or blinking per placement, not part of the look. */
 export const PLACEMENT_LOOKS = {
   hero: { headgear: 'cap', palette: 'terracotta' },
   accepted: { headgear: 'crown', palette: 'terracotta' },

@@ -65,7 +65,7 @@ export default defineConfig({
     env: { TZ: 'UTC' },
     restoreMocks: true,
     unstubGlobals: true,
-    // Unit tests only for time, score/rating math, verdict mapping and the submit path (docs/decisions.md).
+    // Unit tests only for time, score/rating math, verdict mapping and the submit path.
     projects: [
       // No DOM and no setup.ts: about three times faster per file than jsdom.
       {

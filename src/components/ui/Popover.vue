@@ -1,4 +1,4 @@
-<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
+<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role. -->
 <script setup lang="ts">
 import { ref, shallowRef, useTemplateRef, watch } from 'vue';
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/shadcn/popover';

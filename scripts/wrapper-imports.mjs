@@ -1,4 +1,4 @@
-// Imports that bypass the src/components/ui/ kit (docs/wrapper-migration.md): the thin wrappers kept for old call sites. Each is a rule of the raw-element ratchet (scripts/raw-elements.mjs): a file may keep the
+// Imports that bypass the src/components/ui/ kit: the thin wrappers kept for old call sites. Each is a rule of the raw-element ratchet (scripts/raw-elements.mjs): a file may keep the
 // imports its area baseline (scripts/raw-element-baseline/<area>.json) counts, and gains none. eslint.config.js turns the
 // same rules into `no-restricted-imports` so the editor flags a new import as it is typed; a file listed for one wrapper
 // is still refused the others. Specs are not checked; the kit may import no wrapper.
@@ -151,7 +151,7 @@ const restricted = (rules) => [
   {
     patterns: rules.map(({ regex, use }) => ({
       regex,
-      message: `Use ${use} instead (src/components/ui; docs/wrapper-migration.md).`,
+      message: `Use ${use} instead (src/components/ui).`,
     })),
   },
 ];
