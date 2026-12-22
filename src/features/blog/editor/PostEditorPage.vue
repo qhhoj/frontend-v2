@@ -11,6 +11,7 @@ import FormField from '@/components/ui/FormField.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { provideDateValidity } from '@/components/ui/date-validity';
 import PageHeader from '@/components/ui/PageHeader.vue';
+import { provideChipCommits } from '@/features/admin/ui/chip-commits';
 import AdminLeaveGuard from '@/features/admin/ui/form/AdminLeaveGuard.vue';
 import { hasPermission } from '@/lib/permissions';
 import { PHONE_QUERY, useMediaQuery } from '@/lib/use-media-query';
@@ -44,7 +45,9 @@ const errors = computed<FieldErrors>(() => ({
     ? { publishOn: t('admin.form.dateTime.invalid') }
     : {}),
 }));
-function save(intent: Parameters<typeof editor.save>[0]) {
+const commitChips = provideChipCommits();
+async function save(intent: Parameters<typeof editor.save>[0]) {
+  if (!(await commitChips())) return;
   isSaveRefused.value = hasUnreadableDate.value;
   if (!isSaveRefused.value) editor.save(intent);
 }

@@ -7,6 +7,7 @@ import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
 import type { FieldErrors } from '../../ui/admin-errors';
+import { provideChipCommits } from '../../ui/chip-commits';
 import { provideDateValidity } from '@/components/ui/date-validity';
 import { useSeededDraft } from '../../ui/form/seeded-draft';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
@@ -86,7 +87,9 @@ export function useProblemForm(problem: () => EditableProblem, meta: () => Probl
     resetDates();
   }
 
+  const commitChips = provideChipCommits();
   async function save() {
+    if (!(await commitChips())) return;
     localErrors.value = {
       ...checkProblemChanges(seed.value, form.value, can),
       ...checkAllowedLanguages(form.value, can, seed.value),

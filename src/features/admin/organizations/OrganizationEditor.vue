@@ -7,6 +7,7 @@ import AdminField from '../ui/AdminField.vue';
 import AdminRefusal from '../ui/AdminRefusal.vue';
 import MarkdownField from '../ui/MarkdownField.vue';
 import UsernameChips from '../ui/UsernameChips.vue';
+import { provideChipCommits } from '../ui/chip-commits';
 import { CARD, INPUT } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
@@ -56,9 +57,11 @@ const leavesForm = (to: RouteLocationNormalized, from: RouteLocationNormalized) 
 const queryGuard = useQueryLeaveGuard(() => dirtyCount.value > 0, leavesForm);
 
 /** The save bar's button is a submit: a clean edit or a running upload sends nothing. */
-function submit() {
+const commitChips = provideChipCommits();
+async function submit() {
+  if (!(await commitChips())) return;
   if (isLogoUploading.value || (!isCreate && dirtyCount.value === 0)) return;
-  void editor.save();
+  await editor.save();
 }
 const fieldAttrs = (invalid: unknown, describedBy: string | undefined) => ({
   'aria-describedby': describedBy,
