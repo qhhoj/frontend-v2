@@ -23,10 +23,10 @@ import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { PROBLEM_INDEX_KEY, PUBLIC_PROBLEMS_KEY } from '../problem-editing.queries';
 import { EDIT_ALL_PROBLEM } from './field-lock';
 import ProblemCodeField from './ProblemCodeField.vue';
+import { cloneValue } from '../../ui/form/dirty-form';
 import {
   checkAllowedLanguages,
   checkProblemForm,
-  cloneForm,
   emptyProblemForm,
   toProblemBody,
 } from './problem-form';
@@ -43,7 +43,7 @@ const { scope } = useCreationScope('problem');
 const defaults = emptyProblemForm(props.meta);
 const uncategorized = props.meta.types.find((type) => type.name === 'uncategorized');
 const form = ref<ProblemForm>({
-  ...cloneForm(defaults),
+  ...cloneValue(defaults),
   typeIds: uncategorized ? [uncategorized.id] : [],
 });
 const owner = ref<CreationOwner | null>(null);
