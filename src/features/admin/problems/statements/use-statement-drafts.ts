@@ -22,11 +22,14 @@ import type { StatementDraft, StatementSlot } from './statement-drafts';
 export const FULL_MARKUP_PERMISSION = 'judge.problem_full_markup';
 
 type Drafts = Record<StatementSlot, StatementDraft>;
-/** One slot's save, to the problem the drafts were filled from. */
-interface SlotSave {
+/** One slot of the problem the drafts were filled from. */
+interface SlotTarget {
   code: string;
   target: StatementSlot;
 }
+/** A slot's save, with a copy of the draft as it was sent: the box stays editable meanwhile. */
+type SlotSave = SlotTarget & { sent: StatementDraft };
+type SlotTrust = SlotTarget & { isTrusted: boolean };
 
 const seedDrafts = (problem: EditableProblem): Drafts =>
   Object.fromEntries(
@@ -92,11 +95,11 @@ const isDescriptionWrite = (target: StatementSlot, drafts: Drafts, saved: Drafts
   !saved[target].exists ||
   drafts[target].description !== saved[target].description;
 
-/** After a save the slot's saved text is what was just written, and it is no longer missing. */
-function recordSaved(drafts: Ref<Drafts>, saved: Ref<Drafts>, target: StatementSlot) {
-  drafts.value[target].exists = true;
-  drafts.value[target].storedDescription = sentDescription(drafts.value[target]);
-  saved.value[target] = { ...drafts.value[target] };
+/** After a save the slot's saved text is what was sent, and it is no longer missing; text typed since stays unsaved. */
+function recordSaved(drafts: Ref<Drafts>, saved: Ref<Drafts>, { target, sent }: SlotSave) {
+  const stored = { exists: true, storedDescription: sentDescription(sent) };
+  Object.assign(drafts.value[target], stored);
+  saved.value[target] = { ...sent, ...stored };
 }
 
 /** The statements tab: one draft per slot for the page's life, saved one slot at a time, with the last saved text as the baseline. */
@@ -144,16 +147,17 @@ export function useStatementDrafts(problem: () => EditableProblem) {
   });
 
   const saveMutation = useAdminMutation({
-    mutate: ({ code, target }: SlotSave) => saveSlot(code, target, drafts.value[target]),
+    mutate: ({ code, target, sent }: SlotSave) => saveSlot(code, target, sent),
     invalidates: ({ code }: SlotSave) => [['admin', 'problem', code], PUBLIC_PROBLEMS_KEY],
     successText: (_saved: unknown, { target }: SlotSave) =>
       translate('admin.problems.statements.savedToast', {
         slot: translate(`admin.problems.statements.slots.${target}`),
       }),
-    onSuccess: () => (savedAt.value = new Date()),
-    onDone: (_saved: unknown, { target }: SlotSave) => {
-      recordSaved(drafts, saved, target);
-      triedSlots.value.delete(target);
+    onSuccess: (_saved: unknown, slotSave: SlotSave) => {
+      if (seededCode() !== slotSave.code) return;
+      savedAt.value = new Date();
+      recordSaved(drafts, saved, slotSave);
+      triedSlots.value.delete(slotSave.target);
     },
   });
 
@@ -163,20 +167,20 @@ export function useStatementDrafts(problem: () => EditableProblem) {
     // The slot goes to the problem it was filled from, and nowhere while the page shows another one.
     const code = seededCode();
     if (dirtyCount.value === 0 || !code) return;
-    await saveMutation.run({ code, target: slot.value });
+    await saveMutation.run({ code, target: slot.value, sent: { ...current.value } });
   }
 
   const trustMutation = useAdminMutation({
-    mutate: ({ code, target, isTrusted }: SlotSave & { isTrusted: boolean }) =>
+    mutate: ({ code, target, isTrusted }: SlotTrust) =>
       saveSlotTrust(code, target, { saved: saved.value[target], isTrusted }),
-    invalidates: ({ code }: SlotSave) => [['admin', 'problem', code], PUBLIC_PROBLEMS_KEY],
-    successText: (_saved: unknown, { isTrusted }: { isTrusted: boolean }) =>
+    invalidates: ({ code }: SlotTrust) => [['admin', 'problem', code], PUBLIC_PROBLEMS_KEY],
+    successText: (_saved: unknown, { isTrusted }: SlotTrust) =>
       translate(
         isTrusted
           ? 'admin.problems.statements.trust.trustedToast'
           : 'admin.problems.statements.trust.untrustedToast',
       ),
-    onSuccess: (_saved: unknown, { target, isTrusted }: SlotSave & { isTrusted: boolean }) => {
+    onSuccess: (_saved: unknown, { target, isTrusted }: SlotTrust) => {
       drafts.value[target].isMarkupTrusted = isTrusted;
       saved.value[target].isMarkupTrusted = isTrusted;
     },
