@@ -180,7 +180,6 @@
       "rankingCodeSet": "A code is set. Type a new one to replace it; leave empty to keep it.",
       "ogImage": "Shown when the contest link is shared (Discord, Facebook). An http(s) address or a path starting with /. Empty: the site image.",
       "logoOverrideImage": "Shown beside the contest name at the top of the contest page. An http(s) address or a path starting with /. Empty: no logo.",
-      "siteZone": "Vietnam time (UTC+7).",
       "optionalTime": "Optional.",
       "lockedAfter": "Submissions after this time are not rejudged.",
       "frozenLastMinutes": "0 means no freeze.",

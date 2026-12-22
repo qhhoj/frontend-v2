@@ -180,7 +180,6 @@
       "rankingCodeSet": "Đã đặt mã. Nhập mã mới để thay; để trống để giữ.",
       "ogImage": "Ảnh hiện khi chia sẻ liên kết kỳ thi (Discord, Facebook). Địa chỉ http(s) hoặc đường dẫn bắt đầu bằng /. Để trống: ảnh chung của trang.",
       "logoOverrideImage": "Hiện cạnh tên kỳ thi ở đầu trang kỳ thi. Địa chỉ http(s) hoặc đường dẫn bắt đầu bằng /. Để trống: không có logo.",
-      "siteZone": "Giờ Việt Nam (UTC+7).",
       "optionalTime": "Không bắt buộc.",
       "lockedAfter": "Bài nộp sau mốc này không được chấm lại.",
       "frozenLastMinutes": "0 là không đóng băng.",

@@ -147,8 +147,6 @@
     "pane": {
       "points": "{points} points",
       "deleted": "This submission was deleted",
-      "oddFragment": "Odd fragment",
-      "evenFragment": "Even fragment",
       "left": "Left",
       "right": "Right",
       "code": "Source code, {side} side"

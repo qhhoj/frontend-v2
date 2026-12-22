@@ -60,6 +60,5 @@
     "deleteTitle": "Delete {count} ghosts?",
     "deleteBody": "Ghosts leave the replay once it is rebuilt. Download the CSV first to keep it.",
     "deleted": "The ghost set was deleted."
-  },
-  "title": "Ghosts"
+  }
 }
