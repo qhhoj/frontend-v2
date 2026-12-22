@@ -18,7 +18,7 @@ import type { ShownBlock } from './setting-blocks';
 import { checkBlock, sendKeysInOrder } from './setting-save';
 import type { BlockSaveOutcome } from './settings-page';
 import type { Drafts } from './setting-save';
-import { draftOf } from './setting-values';
+import { draftOf, valueToSend } from './setting-values';
 import { useStoreSettingAnswer } from './settings.queries';
 
 /**
@@ -66,11 +66,11 @@ function seedChangedDrafts(settings: Setting[]) {
 }
 watch(() => props.block.settings, seedChangedDrafts, { immediate: true });
 
-/** Keys whose draft differs from the stored value. */
+/** Keys a save would send. */
 const dirtyCount = computed(
   () =>
     props.block.settings.filter(
-      (setting) => drafts[setting.key] && !isSameValue(drafts[setting.key], draftOf(setting)),
+      (setting) => drafts[setting.key] && valueToSend(setting, drafts[setting.key]!) !== null,
     ).length,
 );
 watch(dirtyCount, (count) => emit('dirty', count), { immediate: true });
@@ -79,7 +79,6 @@ watch(dirtyCount, (count) => {
 });
 
 function discardEdits() {
-  if (dirtyCount.value === 0) return;
   for (const setting of props.block.settings) drafts[setting.key] = draftOf(setting);
   notice.value = null;
 }
