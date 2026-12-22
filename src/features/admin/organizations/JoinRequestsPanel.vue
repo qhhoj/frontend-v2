@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import type { JoinRequestState } from '@/api/types/organizations';
 import {
   useJoinRequestsQuery,
@@ -16,9 +16,16 @@ import JoinRequestTable from './JoinRequestTable.vue';
 const STATES: JoinRequestState[] = ['P', 'A', 'R'];
 const props = defineProps<{ slug: string }>();
 const route = useRoute();
+const router = useRouter();
 const { t } = useI18n();
 const state = ref<JoinRequestState>('P');
 const page = computed(() => pageFromQuery(route.query.requests));
+/** Another state's list starts on its first page. */
+async function showState(next: JoinRequestState) {
+  if (route.query.requests)
+    await router.replace({ query: { ...route.query, requests: undefined } });
+  state.value = next;
+}
 const requests = useJoinRequestsQuery(() => props.slug, state, page, true);
 const pendingCount = useJoinRequestsQuery(() => props.slug, 'P', 1, true);
 const pendingTotal = computed(() => pendingCount.data.value?.meta.total ?? 0);
@@ -70,7 +77,7 @@ const seatsText = computed(() => {
           :tabs="stateTabs"
           :current="state"
           :label="$t('admin.organizations.queue.states.label')"
-          @update:current="state = $event as JoinRequestState"
+          @update:current="showState($event as JoinRequestState)"
         />
       </template>
     </JoinRequestTable>
