@@ -194,7 +194,6 @@ function loadDroppedFile(event: DragEvent) {
         v-if="isTopRow"
         type="submit"
         tone="primary"
-        @keydown="blockHeldEnter"
         v-bind="classes.submit"
         :disabled="!state.canSubmit"
         :loading="state.submitting"
@@ -202,6 +201,7 @@ function loadDroppedFile(event: DragEvent) {
         class="shrink-0"
         :class="REGION_ORDER.submitTopRow"
         aria-keyshortcuts="Control+Enter Meta+Enter"
+        @keydown="blockHeldEnter"
         >{{ $t(submitLabelKey) }}<KeyHint :keys="shortcutHint"
       /></AppButton>
     </div>
@@ -302,13 +302,13 @@ function loadDroppedFile(event: DragEvent) {
       v-if="!isTopRow"
       type="submit"
       tone="primary"
-      @keydown="blockHeldEnter"
       v-bind="classes.submit"
       :disabled="!state.canSubmit"
       :loading="state.submitting"
       :aria-describedby="submitDescribedBy"
       class="shrink-0"
       :class="REGION_ORDER.submit"
+      @keydown="blockHeldEnter"
       >{{ $t(submitLabelKey) }}</AppButton
     >
   </form>

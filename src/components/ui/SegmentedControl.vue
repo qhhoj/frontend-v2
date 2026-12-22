@@ -120,7 +120,7 @@ const segments = computed(() => props.options.map((option) => ({ option, dot: do
     :aria-label="label"
     :class="FRAME[size]"
   >
-    <span aria-hidden="true" class="t-tabs-pill rounded-control bg-muted" ref="pill" />
+    <span ref="pill" aria-hidden="true" class="t-tabs-pill rounded-control bg-muted" />
     <component
       :is="option.to ? RouterLink : 'button'"
       v-for="{ option, dot } in segments"
