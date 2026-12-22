@@ -22,7 +22,7 @@ const organization = (index: number, performancePoints: number): OrganizationLis
   slots: null,
 });
 /** The API sorts by name; the strongest organization is the last, on the second page. */
-const all = Array.from({ length: 101 }, (_, index) => organization(index, index));
+const all = Array.from({ length: 101 }, (_item, index) => organization(index, index));
 const strongest = all[100]!;
 
 const routes = {

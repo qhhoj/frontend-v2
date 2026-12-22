@@ -20,7 +20,7 @@ const organization = (id: string): ProfileOrganization => ({
   isAdmin: false,
   isOpen: true,
 });
-const [A, B, C] = ['A', 'B', 'C'].map(organization) as [
+const [orgA, orgB, orgC] = ['A', 'B', 'C'].map(organization) as [
   ProfileOrganization,
   ProfileOrganization,
   ProfileOrganization,
@@ -52,25 +52,25 @@ const rowNames = (wrapper: VueWrapper) =>
 
 describe('profile settings: organizations', () => {
   it('keeps an organization joined since the page read the profile', async () => {
-    let server = [A, B];
+    let server = [orgA, orgB];
     const { wrapper, patches } = await openSettings({
       'GET /profile': () => ok(profile({ organizations: server })),
-      'PATCH /profile': () => ok(profile({ organizations: [B, A, C] })),
+      'PATCH /profile': () => ok(profile({ organizations: [orgB, orgA, orgC] })),
     });
-    server = [A, B, C];
+    server = [orgA, orgB, orgC];
     await press(wrapper, 'Chuyển Tổ chức B lên');
     await save(wrapper);
     expect(patches()).toEqual([{ organizations: ['B', 'A', 'C'] }]);
-    expect(rowNames(wrapper)).toEqual([B.name, A.name, C.name]);
+    expect(rowNames(wrapper)).toEqual([orgB.name, orgA.name, orgC.name]);
   });
 
   it('leaves only what the viewer removed', async () => {
-    let server = [A, B];
+    let server = [orgA, orgB];
     const { wrapper, patches } = await openSettings({
       'GET /profile': () => ok(profile({ organizations: server })),
-      'PATCH /profile': () => ok(profile({ organizations: [B, C] })),
+      'PATCH /profile': () => ok(profile({ organizations: [orgB, orgC] })),
     });
-    server = [A, B, C];
+    server = [orgA, orgB, orgC];
     await press(wrapper, 'Rời Tổ chức A');
     await save(wrapper);
     expect(patches()).toEqual([{ organizations: ['B', 'C'] }]);
@@ -78,16 +78,16 @@ describe('profile settings: organizations', () => {
 
   it('shows a newly joined organization when a newer profile arrives, and keeps the typing', async () => {
     const { wrapper, queryClient, patches } = await openSettings({
-      'GET /profile': ok(profile({ organizations: [A, B] })),
+      'GET /profile': ok(profile({ organizations: [orgA, orgB] })),
     });
     await wrapper.get(NAME).setValue('Lan');
     await press(wrapper, 'Rời Tổ chức B');
     queryClient.setQueryData(
       profileKey(sessionUser().id),
-      profile({ firstName: 'Mai', organizations: [A, B, C] }),
+      profile({ firstName: 'Mai', organizations: [orgA, orgB, orgC] }),
     );
     await flushPromises();
-    expect(rowNames(wrapper)).toEqual([A.name, C.name]);
+    expect(rowNames(wrapper)).toEqual([orgA.name, orgC.name]);
     expect(wrapper.get<HTMLInputElement>(NAME).element.value).toBe('Lan');
     expect(patches()).toEqual([]);
   });
@@ -96,7 +96,7 @@ describe('profile settings: organizations', () => {
     let isDown = false;
     const { wrapper, patches } = await openSettings({
       'GET /profile': () =>
-        isDown ? fail(500, 'internal') : ok(profile({ organizations: [A, B] })),
+        isDown ? fail(500, 'internal') : ok(profile({ organizations: [orgA, orgB] })),
     });
     isDown = true;
     await wrapper.get(NAME).setValue('Lan');
@@ -104,7 +104,7 @@ describe('profile settings: organizations', () => {
     await save(wrapper);
     expect(patches()).toEqual([]);
     expect(wrapper.get<HTMLInputElement>(NAME).element.value).toBe('Lan');
-    expect(rowNames(wrapper)).toEqual([B.name, A.name]);
+    expect(rowNames(wrapper)).toEqual([orgB.name, orgA.name]);
     expect(wrapper.find('form [role="alert"]').exists()).toBe(true);
   });
 });
