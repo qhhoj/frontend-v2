@@ -37,7 +37,7 @@
     "logoHint": "An http(s) URL or a site path; the preview is on the left.",
     "logoBroken": "This image does not load. Check the path before saving.",
     "logoPreview": "Avatar preview",
-    "adminsHint": "New admins become members and join the Org Admin group. A person may administer at most 3 organizations.",
+    "adminsHint": "New admins become members. A person may administer at most 3 organizations.",
     "createNote": "New organizations start closed and hidden from the list until staff list them. You are the first administrator.",
     "createNoteStaff": "New organizations default to closed and hidden; untick \"Hidden\" to list it now. You are the first administrator.",
     "logoUpload": "Upload image",

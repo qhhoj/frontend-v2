@@ -37,7 +37,7 @@
     "logoHint": "URL http(s) hoặc đường dẫn trên trang; ảnh xem trước nằm bên trái.",
     "logoBroken": "Không tải được ảnh này. Kiểm tra lại đường dẫn trước khi lưu.",
     "logoPreview": "Xem trước ảnh đại diện",
-    "adminsHint": "Quản trị viên mới tự thành thành viên và được thêm vào nhóm Org Admin. Mỗi người quản trị tối đa 3 tổ chức.",
+    "adminsHint": "Quản trị viên mới tự thành thành viên. Mỗi người quản trị tối đa 3 tổ chức.",
     "createNote": "Tổ chức mới được tạo ở trạng thái đóng và ẩn khỏi danh sách cho đến khi nhân viên hiển thị nó. Bạn là quản trị viên đầu tiên.",
     "createNoteStaff": "Mặc định tổ chức mới đóng và ẩn khỏi danh sách; bỏ chọn “Ẩn” để hiển thị ngay. Bạn là quản trị viên đầu tiên.",
     "logoUpload": "Tải ảnh lên",
