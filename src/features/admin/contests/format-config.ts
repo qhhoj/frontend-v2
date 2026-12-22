@@ -11,14 +11,17 @@ const field = (name: string, kind: FormatField['kind']): FormatField => ({
   labelKey: `admin.contests.format.fields.${name}`,
 });
 
-/** Mirrors the backend's contest formats in `libs/contests/src/formats`. */
+/**
+ * Mirrors the backend's contest formats in `libs/contests/src/formats`, without the `cumtime` of
+ * ioi16, which has no effect.
+ */
 export const FORMAT_FIELDS: Record<ContestFormatName, FormatField[]> = {
   default: [],
   ultimate: [],
   icpc: [field('penalty', 'minutes')],
   vnoj: [field('penalty', 'minutes'), field('lso', 'flag')],
   ioi: [field('cumtime', 'flag'), field('lastScoreAltering', 'flag')],
-  ioi16: [field('cumtime', 'flag')],
+  ioi16: [],
   final_submission: [field('autoJudge', 'flag')],
 };
 
@@ -28,7 +31,7 @@ export const FORMAT_DEFAULTS: Record<ContestFormatName, Record<string, number | 
   icpc: { penalty: 20 },
   vnoj: { penalty: 5, lso: false },
   ioi: { cumtime: false, lastScoreAltering: false },
-  ioi16: { cumtime: false },
+  ioi16: {},
   final_submission: { autoJudge: true },
 };
 
