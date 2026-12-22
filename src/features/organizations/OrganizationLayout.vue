@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { loadErrorOf } from '@/api/load-error';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -11,7 +12,7 @@ import { isNotFoundError, useOrganization, useOrganizationRank } from './use-org
 const { slug, query } = useOrganization();
 const organization = computed(() => query.data.value);
 const rank = useOrganizationRank(slug, () => organization.value !== undefined);
-const isNotFound = computed(() => isNotFoundError(query.error.value));
+const isNotFound = computed(() => isNotFoundError(loadErrorOf(query)));
 usePageTitle(() => organization.value?.name);
 </script>
 

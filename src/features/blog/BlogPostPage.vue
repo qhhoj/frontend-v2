@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ApiError } from '@/api/client';
+import { loadErrorOf } from '@/api/load-error';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -16,7 +17,10 @@ import { usePostQuery } from './blog.queries';
 const route = useRoute();
 const id = computed(() => String(route.params.id));
 const { data: post, isPending, error, refetch } = usePostQuery(id);
-const isNotFound = computed(() => error.value instanceof ApiError && error.value.status === 404);
+const isNotFound = computed(() => {
+  const failure = loadErrorOf({ data: post, error });
+  return failure instanceof ApiError && failure.status === 404;
+});
 const author = computed(() => post.value?.authors[0] ?? null);
 /** The byline names a single author; the author card is for a post written by several. */
 const showsAuthorCard = computed(() => (post.value?.authors.length ?? 0) > 1);

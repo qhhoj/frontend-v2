@@ -2,6 +2,7 @@
 import { computed, ref, toRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
+import { loadErrorOf } from '@/api/load-error';
 import QueryState from '@/components/QueryState.vue';
 import SplitLayout from '@/components/ui/SplitLayout.vue';
 import ContestProblemSwitcher from '@/features/contests/ContestProblemSwitcher.vue';
@@ -45,9 +46,11 @@ const isReadOnlyContest = computed(() => liveContestKey.value === null);
 /** A problem of a contest (live or opened from an ended one) belongs to "Kỳ thi" in the nav. */
 useNavSection(() => (contest.value && railEntries.value ? '/contests' : null));
 
-const isNotFound = computed(
-  () => error.value instanceof ApiError && error.value.code === 'not_found',
-);
+/** A problem already open stays, with the code typed beside it, when a refresh no longer finds it. */
+const isNotFound = computed(() => {
+  const failure = loadErrorOf({ data: problem, error });
+  return failure instanceof ApiError && failure.code === 'not_found';
+});
 
 usePageTitle(() => (isNotFound.value ? translate('pages.notFound') : problem.value?.name));
 

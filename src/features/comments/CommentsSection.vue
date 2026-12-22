@@ -4,6 +4,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { ApiError } from '@/api/client';
+import { loadErrorOf } from '@/api/load-error';
 import type { CommentPageType } from '@/api/types/comments';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -69,10 +70,13 @@ const writes = useCommentWrites(
 
 const isSignedIn = computed(() => session.user !== null);
 const moderates = computed(() => hasPermission(session.user, MODERATE_PERMISSION));
-const isOfficialClosed = computed(
-  () => error.value instanceof ApiError && error.value.code === 'forbidden',
-);
-const isUnreadable = computed(() => error.value instanceof ApiError && error.value.status === 404);
+/** Comments already on screen stay, with the draft, when a refresh is refused. */
+const refusal = computed(() => {
+  const failure = loadErrorOf({ data, error });
+  return failure instanceof ApiError ? failure : null;
+});
+const isOfficialClosed = computed(() => refusal.value?.code === 'forbidden');
+const isUnreadable = computed(() => refusal.value?.status === 404);
 const isContestHidden = computed(() => data.value?.postBlock?.reason === 'contest');
 const composerState = computed(() => data.value && composerStateOf(isSignedIn.value, data.value));
 

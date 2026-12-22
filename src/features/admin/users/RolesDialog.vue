@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { loadErrorOf } from '@/api/load-error';
 import type { Role } from '@/api/types/users-admin';
 import QueryState from '@/components/QueryState.vue';
 import Modal from '@/components/ui/Modal.vue';
@@ -29,7 +30,7 @@ const labelOf = (code: string) =>
   <Modal v-model:visible="visible" size="lg" :title="$t('admin.users.roles.title')">
     <QueryState
       :loading="rolesQuery.isPending.value || catalogQuery.isPending.value"
-      :error="rolesQuery.error.value ?? catalogQuery.error.value"
+      :error="loadErrorOf(rolesQuery, catalogQuery)"
       @retry="retry"
     >
       <RoleEditor

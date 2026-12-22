@@ -2,6 +2,7 @@
 import { SlidersHorizontal, X } from 'lucide-vue-next';
 import { computed, ref, useId } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { loadErrorOf } from '@/api/load-error';
 import { NOTIFICATION_STATES } from '@/api/types/notifications';
 import EmptyState from '@/components/EmptyState.vue';
 import InlineBit from '@/components/InlineBit.vue';
@@ -36,6 +37,7 @@ const query = computed(() => ({
   ...(group.value === null ? {} : { kind: kindsOfGroup(group.value) }),
 }));
 const listQuery = useNotificationsQuery(query);
+const loadError = computed(() => loadErrorOf(listQuery));
 const countQuery = useUnreadCountQuery();
 /** The board's rail counts: all (the drawer's own read, shared), unread (the poll), read = all - unread. */
 const allQuery = useNotificationsQuery(DRAWER_QUERY);
@@ -148,11 +150,7 @@ const stateOptions = computed(() =>
       class="p-4 sm:p-6"
       :aria-label="$t('notifications.title')"
     >
-      <NotificationLoadError
-        v-if="listQuery.error.value"
-        :error="listQuery.error.value"
-        @retry="listQuery.refetch()"
-      />
+      <NotificationLoadError v-if="loadError" :error="loadError" @retry="listQuery.refetch()" />
       <QueryState
         v-else
         :loading="listQuery.isLoading.value"

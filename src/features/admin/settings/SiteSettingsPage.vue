@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { loadErrorOf } from '@/api/load-error';
 import { useRoute, useRouter } from 'vue-router';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
@@ -56,7 +57,7 @@ const activeTab = computed(() => {
 });
 /** The page waits for the settings only; the notice block loads on its own, so a `/site` failure never hides a setting. */
 const isLoading = computed(() => canSettings.value && settings.isPending.value);
-const loadError = computed(() => (canSettings.value ? settings.error.value : null));
+const loadError = computed(() => (canSettings.value ? loadErrorOf(settings) : null));
 const isNoticeLoaded = computed(() => canNotice.value && site.data.value !== undefined);
 const notice = computed(() => site.data.value?.config[SITE_NOTICE_KEY] ?? null);
 

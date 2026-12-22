@@ -17,7 +17,7 @@ const props = defineProps<{
 }>();
 const locale = useLocaleStore();
 const code = computed(() => props.problem.code);
-const { data: statement, isError } = useProblemQuery(
+const { data: statement, isLoadingError } = useProblemQuery(
   code,
   computed(() => locale.locale),
 );
@@ -43,7 +43,7 @@ const pointsText = computed(() =>
         $t('contests.print.points', { points: pointsText })
       }}</span>
     </p>
-    <p v-if="isError" class="mt-4 text-muted-foreground">
+    <p v-if="isLoadingError" class="mt-4 text-muted-foreground">
       {{ $t('contests.print.statementFailed') }}
     </p>
     <template v-else-if="statement">

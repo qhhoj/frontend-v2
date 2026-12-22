@@ -105,7 +105,7 @@ export function useEditableProblemCounts(isEnabled: () => boolean) {
   /** The count, `—` when the request failed (the tile still links to the list), null while loading. */
   const totalOf = (query: typeof unpublished) =>
     computed(() => {
-      if (query.isError.value) return '—';
+      if (query.isLoadingError.value) return '—';
       const meta = query.data.value?.meta;
       return meta && 'total' in meta ? meta.total : null;
     });
