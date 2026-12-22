@@ -88,15 +88,13 @@
   },
   "features/admin/organizations/OrganizationContext.vue": {
     "button": 1,
-    "controls": 2,
-    "use-admin-toast": 1
+    "controls": 2
   },
   "features/admin/organizations/OrganizationDeleteCard.vue": {
     "AdminField": 1,
     "button": 1,
     "controls": 4,
-    "input": 1,
-    "use-admin-toast": 1
+    "input": 1
   },
   "features/admin/organizations/OrganizationDetail.vue": {
     "AdminChip": 2,

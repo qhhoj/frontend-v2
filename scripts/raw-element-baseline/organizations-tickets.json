@@ -8,9 +8,6 @@
   "features/organizations/OrganizationLogo.vue": {
     "fixed-size": 1
   },
-  "features/organizations/problems/OrgBulkResult.vue": {
-    "SettingsNotice": 1
-  },
   "features/organizations/problems/OrgBulkTagDialog.vue": {
     "radio": 3
   },
@@ -24,7 +21,6 @@
     "checkbox": 1
   },
   "features/organizations/problems/OrgProblemsPage.vue": {
-    "SettingsNotice": 1,
     "button": 1
   },
   "features/organizations/problems/OrgSelectBox.vue": {
@@ -33,17 +29,11 @@
   "features/organizations/problems/OrgTagDialog.vue": {
     "radio": 1
   },
-  "features/organizations/problems/ProblemArchivedNotice.vue": {
-    "SettingsNotice": 1
-  },
   "features/organizations/quota/CreditLedger.vue": {
     "table": 1
   },
   "features/organizations/quota/OrgQuotaPage.vue": {
     "fixed-size": 4
-  },
-  "features/organizations/quota/QuotaNotice.vue": {
-    "SettingsNotice": 1
   },
   "features/tickets/NewTicketPage.vue": {
     "radio": 1

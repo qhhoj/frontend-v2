@@ -18,7 +18,6 @@ export const WRAPPERS = [
   wrapper('AdminDataTable', 'features/admin/ui/table/AdminDataTable.vue', 'DataTable'),
   wrapper('AdminPageHeader', 'features/admin/ui/AdminPageHeader.vue', 'PageHeader'),
   wrapper('AdminNotice', 'features/admin/ui/feedback/AdminNotice.vue', 'Notice'),
-  wrapper('GlassCard', 'components/GlassCard.vue', 'Card'),
   wrapper('AdminDrawer', 'features/admin/ui/AdminDrawer.vue', 'Drawer'),
   wrapper('AdminRowMenu', 'features/admin/ui/table/AdminRowMenu.vue', 'RowMenu'),
   wrapper(
@@ -39,7 +38,6 @@ export const WRAPPERS = [
     'features/admin/ui/feedback/use-admin-toast.ts',
     'useToast (components/ui/use-toast)',
   ),
-  wrapper('PillTabs', 'components/PillTabs.vue', 'Tabs'),
   wrapper('SubmissionPager', 'features/submissions/SubmissionPager.vue', 'NumberedPager'),
   wrapper('AuthField', 'features/auth/AuthField.vue', 'FormField with TextInput or PasswordInput'),
   wrapper('SettingsCard', 'features/account/settings/SettingsCard.vue', 'Card'),
