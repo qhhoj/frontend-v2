@@ -60,6 +60,5 @@
     "deleteTitle": "Xóa {count} ghost?",
     "deleteBody": "Ghost biến mất khỏi phát lại sau khi dựng lại. Tải CSV trước nếu cần giữ lại.",
     "deleted": "Đã xóa bộ ghost."
-  },
-  "title": "Ghost"
+  }
 }

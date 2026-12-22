@@ -147,8 +147,6 @@
     "pane": {
       "points": "{points} điểm",
       "deleted": "Bài nộp đã bị xóa",
-      "oddFragment": "Đoạn lẻ",
-      "evenFragment": "Đoạn chẵn",
       "left": "Trái",
       "right": "Phải",
       "code": "Mã nguồn bên {side}"
