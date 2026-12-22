@@ -4,7 +4,6 @@ import type { Participation } from '@/api/types/contest-editing';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import { formatInZone } from '@/lib/site-time';
-import { failureTextOf } from '../../ui/admin-errors';
 import { provideDateValidity } from '@/components/ui/date-validity';
 import AdminDateTimeField from '../../ui/form/AdminDateTimeField.vue';
 import { participationKindKey } from './participations';
@@ -59,6 +58,7 @@ const statusCell = () =>
     :busy="moveStart.isPending.value"
     :can-confirm="Boolean(start) && !hasUnreadableDate"
     size="sm"
+    :error="moveStart.refusal.value?.line"
     @confirm="row && start && !hasUnreadableDate && moveStart.run({ row, start })"
   >
     <div class="flex flex-col gap-4">
@@ -72,11 +72,6 @@ const statusCell = () =>
         :label="$t('admin.contestOps.participants.startLabel')"
       />
     </div>
-    <template #error>
-      <p v-if="moveStart.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(moveStart.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 
   <ConfirmDialog
@@ -92,14 +87,9 @@ const statusCell = () =>
     :confirm-label="$t('admin.contests.participants.disqualify')"
     tone="danger"
     :busy="disqualify.isPending.value"
+    :error="disqualify.refusal.value?.line"
     @confirm="row && disqualify.run(row)"
-  >
-    <template #error>
-      <p v-if="disqualify.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(disqualify.failure.value) }}
-      </p>
-    </template>
-  </ConfirmDialog>
+  />
 
   <ConfirmDialog
     v-model:visible="isRestoreOpen"
@@ -108,14 +98,9 @@ const statusCell = () =>
     :body="$t('admin.contests.participants.restoreBody', { kind: kindText, time: startText })"
     :confirm-label="$t('admin.contests.participants.restore')"
     :busy="restore.isPending.value"
+    :error="restore.refusal.value?.line"
     @confirm="row && restore.run(row)"
-  >
-    <template #error>
-      <p v-if="restore.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(restore.failure.value) }}
-      </p>
-    </template>
-  </ConfirmDialog>
+  />
 
   <ConfirmDialog
     v-model:visible="isDeleteOpen"
@@ -124,12 +109,7 @@ const statusCell = () =>
     :confirm-label="$t('admin.contestOps.participants.deleteConfirm')"
     tone="danger"
     :busy="remove.isPending.value"
+    :error="remove.refusal.value?.line"
     @confirm="row && remove.run(row)"
-  >
-    <template #error>
-      <p v-if="remove.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(remove.failure.value) }}
-      </p>
-    </template>
-  </ConfirmDialog>
+  />
 </template>

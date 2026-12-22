@@ -11,8 +11,6 @@ import Chip from '@/components/ui/Chip.vue';
 import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
-import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { needsPermissionText } from '../../ui/permission-text';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { useProblemDataQuery } from '../data/problem-data.queries';
@@ -129,6 +127,7 @@ function openDialog() {
         )
       "
       :busy="mutation.isPending.value"
+      :error="mutation.refusal.value?.line"
       @confirm="mutation.run(!isPublic)"
     >
       <template v-if="isPublic">
@@ -153,13 +152,6 @@ function openDialog() {
           <input v-model="isDateNow" type="checkbox" class="size-5 accent-primary" />
           {{ $t(`${KEY}.publish.dateNow`) }}
         </label>
-      </template>
-      <template #error>
-        <AdminStatus
-          v-if="mutation.failure.value"
-          kind="refused"
-          :text="failureTextOf(mutation.failure.value)"
-        />
       </template>
     </ConfirmDialog>
   </Card>

@@ -150,6 +150,7 @@ const count = (value: number) => formatNumber(value, locale.locale);
       tone="neutral"
       :busy="rejudge.isPending.value"
       :can-confirm="canConfirmRejudge(countState)"
+      :error="rejudgeFailure"
       @confirm="rejudge.run(undefined)"
     >
       <p class="text-muted-foreground" aria-live="polite">
@@ -172,11 +173,6 @@ const count = (value: number) => formatNumber(value, locale.locale);
         <input v-model="includeLocked" type="checkbox" class="size-5" />
         {{ $t('admin.contestOps.problemOps.includeLocked') }}
       </label>
-      <template #error>
-        <p v-if="rejudgeFailure" role="alert" class="text-sm text-destructive">
-          {{ rejudgeFailure }}
-        </p>
-      </template>
     </ConfirmDialog>
   </section>
 </template>

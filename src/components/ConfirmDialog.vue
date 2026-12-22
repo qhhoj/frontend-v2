@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, useId, watch } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import Notice from '@/components/ui/Notice.vue';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -27,7 +28,7 @@ import { cn } from 'cn';
  * each emit once. Focus starts on the first field of the body (else Cancel) and returns to the element that opened it when the dialog hides.
  * `returnFocusTo` names where focus lands when the dialog closes after a confirm (not after Cancel, Escape or the close button):
  * pass it when the opener row disappears with the confirmed action, so there is nothing to return focus to.
- * The body is `body` or the default slot; the `error` slot shows a failed confirm inside the dialog.
+ * The body is `body` or the default slot. `error` is the text of a failed confirm; the `error` slot takes one that needs more than a line.
  * `size` (sm 480, md 640, lg 760 px; lg is full screen on a phone) widens the dialog past the default 448 px, for a body with a form.
  * `blockedReason` says under the body why the confirm is blocked while `canConfirm` is false ("Nhập đúng mã để xác nhận").
  * A `<button>` in the body needs `type="button"`, or it submits the form and confirms.
@@ -44,6 +45,7 @@ const props = withDefaults(
     blockedReason?: string;
     canConfirm?: boolean;
     returnFocusTo?: () => HTMLElement | null | undefined;
+    error?: string | null;
   }>(),
   {
     body: undefined,
@@ -55,6 +57,7 @@ const props = withDefaults(
     blockedReason: undefined,
     canConfirm: true,
     returnFocusTo: undefined,
+    error: undefined,
   },
 );
 const visible = defineModel<boolean>('visible', { required: true });
@@ -113,7 +116,9 @@ const describedBy = computed(() => (props.body ? {} : { 'aria-describedby': unde
             body
           }}</AlertDialogDescription>
           <slot />
-          <slot name="error" />
+          <slot name="error">
+            <Notice v-if="error" tone="danger" inline>{{ error }}</Notice>
+          </slot>
           <p v-if="showReason" :id="reasonId" class="m-0 text-sm text-muted-foreground">
             {{ blockedReason }}
           </p>

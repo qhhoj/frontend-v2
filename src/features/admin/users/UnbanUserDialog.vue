@@ -42,10 +42,7 @@ const refusal = computed(() => {
     :body="$t('admin.users.moderation.unbanDialog.body')"
     :confirm-label="$t('admin.users.moderation.banned.unban')"
     :busy="unban.isPending.value"
+    :error="refusal"
     @confirm="unban.run(props.username)"
-  >
-    <template #error>
-      <p v-if="refusal" role="alert" class="text-sm text-destructive">{{ refusal }}</p>
-    </template>
-  </ConfirmDialog>
+  />
 </template>

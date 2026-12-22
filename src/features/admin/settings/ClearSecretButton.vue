@@ -5,7 +5,6 @@ import { Trash2 } from '@lucide/vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { updateSetting } from '@/api/settings-admin.api';
 import type { Setting } from '@/api/types/settings-admin';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import { clearConsequences, clearValueOf } from './setting-clear';
@@ -45,6 +44,7 @@ function open() {
         : t('admin.settings.clear.confirm', { name })
     "
     :busy="clearing.isPending.value"
+    :error="clearing.refusal.value?.line"
     @confirm="clearing.run()"
   >
     <p>{{ t('admin.settings.clear.lead', { key: setting.key }) }}</p>
@@ -53,8 +53,5 @@ function open() {
         {{ t(`admin.settings.clear.consequences.${id}`) }}
       </li>
     </ul>
-    <template #error>
-      <AdminRefusal :failure="clearing.failure.value" />
-    </template>
   </ConfirmDialog>
 </template>

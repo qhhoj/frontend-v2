@@ -5,8 +5,6 @@ import { COMMENT_MAX_LENGTH } from '@/api/types/comments';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../ui/AdminField.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import { INPUT } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
@@ -66,6 +64,7 @@ function submit() {
     :busy="save.isPending.value"
     :can-confirm="!isLoading && !loadError"
     size="md"
+    :error="loadError ?? save.refusal.value?.line"
     @confirm="submit"
   >
     <p v-if="isLoading" class="text-sm text-muted-foreground" aria-live="polite">
@@ -88,9 +87,5 @@ function submit() {
         :aria-invalid="localError ? 'true' : undefined"
       />
     </AdminField>
-    <template #error>
-      <AdminStatus v-if="loadError" kind="refused" :text="loadError" />
-      <AdminRefusal :failure="save.failure.value" />
-    </template>
   </ConfirmDialog>
 </template>

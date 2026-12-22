@@ -6,7 +6,6 @@ import { banUser } from '@/api/users.api';
 import { BAN_REASON_MAX_LENGTH } from '@/api/types/users';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import FormField from '@/components/ui/FormField.vue';
-import Notice from '@/components/ui/Notice.vue';
 import TextArea from '@/components/ui/TextArea.vue';
 import { errorMessageKey } from '@/i18n/error-message';
 
@@ -49,15 +48,11 @@ function confirm() {
     tone="danger"
     :busy="ban.isPending.value"
     :can-confirm="canConfirm"
+    :error="ban.isError.value ? $t(errorMessageKey(ban.error.value)) : null"
     @confirm="confirm"
   >
     <FormField :label="$t('profile.ban.reason')" required>
       <TextArea v-model="reason" :maxlength="BAN_REASON_MAX_LENGTH" rows="4" />
     </FormField>
-    <template #error>
-      <Notice v-if="ban.isError.value" tone="danger" inline>
-        {{ $t(errorMessageKey(ban.error.value)) }}
-      </Notice>
-    </template>
   </ConfirmDialog>
 </template>

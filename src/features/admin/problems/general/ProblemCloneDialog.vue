@@ -5,7 +5,6 @@ import { cloneProblem } from '@/api/problem-editing.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../../ui/AdminField.vue';
-import AdminStatus from '../../ui/AdminStatus.vue';
 import { failureTextOf } from '../../ui/admin-errors';
 import { INPUT } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
@@ -62,6 +61,7 @@ function submit() {
     :confirm-label="$t('admin.problems.clone.submit')"
     :busy="clone.isPending.value"
     :can-confirm="newCode.length > 0"
+    :error="pageFailure"
     @confirm="submit"
   >
     <AdminField
@@ -82,8 +82,5 @@ function submit() {
         spellcheck="false"
       />
     </AdminField>
-    <template #error>
-      <AdminStatus v-if="pageFailure" kind="refused" :text="pageFailure" />
-    </template>
   </ConfirmDialog>
 </template>

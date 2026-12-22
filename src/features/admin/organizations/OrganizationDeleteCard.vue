@@ -6,7 +6,6 @@ import { useOrganizationQuery } from '@/features/organizations/organizations.que
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../ui/AdminField.vue';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import { CARD, INPUT, buttonClass } from '../ui/controls';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
@@ -86,6 +85,7 @@ function open() {
       :busy="remove.isPending.value"
       :can-confirm="isSlugTyped"
       :return-focus-to="listFocusTarget"
+      :error="remove.refusal.value?.line"
       @confirm="remove.run(slug)"
     >
       <AdminField
@@ -102,9 +102,6 @@ function open() {
           />
         </template>
       </AdminField>
-      <template #error>
-        <AdminRefusal :failure="remove.failure.value" />
-      </template>
     </ConfirmDialog>
   </div>
 </template>

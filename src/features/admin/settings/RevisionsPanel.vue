@@ -150,13 +150,8 @@ function restoreFailureText(failure: ApiError): string {
       :body="t('admin.settings.revisions.confirmBody')"
       :confirm-label="t('admin.settings.revisions.restore')"
       :busy="restore.isPending.value"
+      :error="restore.failure.value ? restoreFailureText(restore.failure.value) : null"
       @confirm="restoreTarget && restore.run(restoreTarget)"
-    >
-      <template #error>
-        <p v-if="restore.failure.value" role="alert" class="text-sm text-destructive">
-          {{ restoreFailureText(restore.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

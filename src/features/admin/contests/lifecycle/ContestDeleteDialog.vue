@@ -5,7 +5,6 @@ import { deleteContest } from '@/api/contest-admin.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../../ui/AdminField.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { INPUT } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { CONTEST_INDEX_KEY } from '../contest-editing.queries';
@@ -51,6 +50,7 @@ watch(visible, (isOpen) => {
     tone="danger"
     :busy="mutation.isPending.value"
     :can-confirm="typedKey.trim() === contestKey"
+    :error="mutation.refusal.value?.line"
     @confirm="mutation.run(undefined)"
   >
     <p class="text-muted-foreground">{{ $t(`${KEY}.confirmBody`) }}</p>
@@ -66,10 +66,5 @@ watch(visible, (isOpen) => {
         />
       </template>
     </AdminField>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

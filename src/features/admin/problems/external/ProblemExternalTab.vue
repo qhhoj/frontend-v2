@@ -151,11 +151,8 @@ async function confirmRemove() {
     :confirm-label="$t('admin.externalJudge.remove.confirm')"
     tone="danger"
     :busy="remove.isPending.value"
+    :error="remove.refusal.value?.line"
     @confirm="confirmRemove"
-  >
-    <template #error>
-      <AdminRefusal :failure="remove.failure.value" />
-    </template>
-  </ConfirmDialog>
+  />
   <AdminLeaveGuard :dirty-count="dirtyCount" />
 </template>

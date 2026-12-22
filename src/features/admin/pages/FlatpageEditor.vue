@@ -205,11 +205,8 @@ defineExpose({ loadOldValues, focusTitle });
       :body="t('admin.pages.delete.body')"
       :confirm-label="t('admin.pages.delete.confirm')"
       :busy="remover.isPending.value"
+      :error="remover.refusal.value?.line"
       @confirm="removePage"
-    >
-      <template #error>
-        <AdminRefusal :failure="remover.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
   </QueryState>
 </template>

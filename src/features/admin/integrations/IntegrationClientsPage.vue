@@ -11,7 +11,6 @@ import { useSessionStore } from '@/stores/session.store';
 import AdminBit from '../shell/AdminBit.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import AdminDrawer from '../ui/AdminDrawer.vue';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import RevealKeyDialog from '../ui/RevealKeyDialog.vue';
@@ -137,12 +136,9 @@ function onDrawerHidden() {
       :confirm-label="$t('admin.integrations.confirm.confirm')"
       :busy="revoke.isPending.value"
       :return-focus-to="tableRegion"
+      :error="revoke.refusal.value?.line"
       @confirm="confirmRevoke"
-    >
-      <template #error>
-        <AdminRefusal :failure="revoke.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
     <RevealKeyDialog
       :visible="revealed !== null"
       :header="$t('admin.integrations.key.title', { name: revealed?.name ?? '' })"

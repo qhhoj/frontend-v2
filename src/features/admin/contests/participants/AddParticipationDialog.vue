@@ -56,6 +56,11 @@ watch(visible, (isOpen) => {
     :busy="mutation.isPending.value"
     :can-confirm="username.trim().length > 0 && !hasUnreadableDate"
     size="sm"
+    :error="
+      mutation.failure.value && !fieldErrorsOf(mutation.failure.value).user
+        ? failureTextOf(mutation.failure.value)
+        : null
+    "
     @confirm="mutation.run(undefined)"
   >
     <div class="flex flex-col gap-4">
@@ -96,14 +101,5 @@ watch(visible, (isOpen) => {
         :hint="$t('admin.contestOps.participants.startHint')"
       />
     </div>
-    <template #error>
-      <p
-        v-if="mutation.failure.value && !fieldErrorsOf(mutation.failure.value).user"
-        role="alert"
-        class="text-sm text-destructive"
-      >
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

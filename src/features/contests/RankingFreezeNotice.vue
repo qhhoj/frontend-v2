@@ -81,12 +81,7 @@ const ask = () => {
     :body="$t('ranking.awaitingPublish.confirmBody')"
     :confirm-label="$t('ranking.awaitingPublish.button')"
     :busy="publish.isPending.value"
+    :error="publish.error.value ? $t(errorMessageKey(publish.error.value)) : null"
     @confirm="publish.mutate()"
-  >
-    <template #error>
-      <p v-if="publish.error.value" role="alert" class="text-sm text-destructive">
-        {{ $t(errorMessageKey(publish.error.value)) }}
-      </p>
-    </template>
-  </ConfirmDialog>
+  />
 </template>

@@ -83,13 +83,8 @@ const menuItems = computed<MenuEntry[]>(() => [
       :body="$t('blogPost.delete.body', { title: post.title })"
       :confirm-label="$t('blogPost.delete.confirm')"
       :busy="remover.isPending.value"
+      :error="remover.refusal.value?.line"
       @confirm="remover.run(undefined)"
-    >
-      <template #error>
-        <Notice v-if="remover.failure.value" tone="danger">
-          {{ failureTextOf(remover.failure.value) }}
-        </Notice>
-      </template>
-    </ConfirmDialog>
+    />
   </div>
 </template>

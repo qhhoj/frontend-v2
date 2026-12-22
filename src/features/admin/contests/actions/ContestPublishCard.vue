@@ -164,13 +164,8 @@ const summaryText = computed(() =>
       :confirm-label="$t('admin.contestPublish.publish')"
       tone="neutral"
       :busy="run.isPending.value"
+      :error="run.refusal.value?.line"
       @confirm="runReal"
-    >
-      <template #error>
-        <p v-if="run.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(run.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

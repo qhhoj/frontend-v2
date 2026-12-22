@@ -12,7 +12,6 @@ import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
-import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, INPUT, buttonClass } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { freezeStateOf, isLockedNow } from '../contest-scoring-state';
@@ -179,13 +178,8 @@ const isFreezeValid = computed(
       :confirm-label="pending?.label ?? ''"
       tone="neutral"
       :busy="mutation.isPending.value"
+      :error="mutation.refusal.value?.line"
       @confirm="pending && mutation.run(pending.patch)"
-    >
-      <template #error>
-        <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(mutation.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

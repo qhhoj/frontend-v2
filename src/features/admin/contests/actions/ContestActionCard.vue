@@ -6,7 +6,6 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, buttonClass } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { isBusy } from './contest-actions';
@@ -78,14 +77,10 @@ function open() {
       :confirm-label="confirmLabel"
       tone="neutral"
       :busy="mutation.isPending.value"
+      :error="mutation.refusal.value?.line"
       @confirm="mutation.run(undefined)"
     >
       <slot name="confirm-body" />
-      <template #error>
-        <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(mutation.failure.value) }}
-        </p>
-      </template>
     </ConfirmDialog>
   </article>
 </template>
