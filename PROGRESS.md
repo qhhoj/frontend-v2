@@ -8,9 +8,8 @@
 
 ## Before `staging` becomes `main`
 
-1. Check that the fixes of #513, #522 and #523 are on `staging`.
-2. Look at the redesign in dark mode, in Safari and Firefox, on a real phone, and with a screen reader.
-3. Look at the states that the test data lacks: upcoming, ended and virtual contests, unread notifications, contest tags.
+1. Look at the redesign in dark mode, in Safari and Firefox, on a real phone, and with a screen reader.
+2. Look at the states that the test data lacks: upcoming, ended and virtual contests, unread notifications, contest tags.
 
 ## Later
 
