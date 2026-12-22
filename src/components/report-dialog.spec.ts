@@ -28,7 +28,7 @@ it.each<[string, Component, Record<string, string>, string, string]>([
     [route]: { status: 409, body: { error: { code: 'conflict', message: '' } } },
   });
   const wrapper = mountComponent(dialog, { props: { ...props, visible: false } });
-  await wrapper.setProps({ visible: true });
+  await wrapper.setProps({ visible: true } as object);
   await flushPromises();
   const form = document.querySelector('form')!;
   form.querySelector<HTMLElement>('[role="radio"]')!.click();
