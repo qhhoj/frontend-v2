@@ -86,7 +86,7 @@ async function save() {
   await mutation.run({ code, body });
   if (!mutation.isDone.value) return;
   storedContent = content;
-  commit(sent);
+  commit({ ...sent, publishOn: body.publishOn });
 }
 </script>
 
