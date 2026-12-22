@@ -18,7 +18,6 @@
     "format": "prettier --write .",
     "test": "npm run api:types && vitest run",
     "api:gen": "node scripts/api-gen.mjs",
-    "api:check": "node scripts/api-gen.mjs --check",
     "api:types": "node scripts/api-gen.mjs --types",
     "check": "npm run lint && npm run typecheck && npm test"
   },

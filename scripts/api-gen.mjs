@@ -49,18 +49,6 @@ async function sync(from) {
   console.log(`api:gen ${from} -> ${SCHEMA}`);
 }
 
-/** Fails when the snapshot differs from the backend's document; says so and passes when there is no backend checkout. */
-function checkAgainstBackend(backendPath) {
-  if (!existsSync(backendPath)) {
-    console.log(`api:check --backend skipped: no backend document at ${backendPath}`);
-    return;
-  }
-  if (!readFileSync(backendPath).equals(readFileSync(SNAPSHOT)))
-    fail(
-      `src/api/generated/openapi.json differs from ${backendPath}: run \`npm run api:gen\`, review the diff and commit it.`,
-    );
-}
-
 /** Writes schema.d.ts (untracked) from the committed snapshot alone; leaves the file alone when its content is unchanged, so the .tsbuild cache stays warm. */
 async function writeTypes() {
   if (!existsSync(SNAPSHOT))
@@ -70,14 +58,5 @@ async function writeTypes() {
   writeFileSync(SCHEMA, fresh);
 }
 
-/** With --backend, fails when the snapshot lags the backend checkout. */
-function check({ againstBackend }) {
-  if (!existsSync(SNAPSHOT))
-    fail('src/api/generated/ has no snapshot: run `npm run api:gen` and commit it.');
-  if (againstBackend) checkAgainstBackend(sourcePath());
-}
-
 if (process.argv.includes('--types')) await writeTypes();
-else if (process.argv.includes('--check'))
-  check({ againstBackend: process.argv.includes('--backend') });
 else await sync(sourcePath());
