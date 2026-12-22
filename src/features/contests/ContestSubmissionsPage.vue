@@ -42,7 +42,7 @@ const isMissing = computed(
   () => contestError.value instanceof ApiError && contestError.value.status === 404,
 );
 usePageTitle(() => contest.value?.name);
-/** The empty list's next step (M-20): the filtered problem's statement, else the first one; the slot asks only when there is one. */
+/** The empty list's next step: the filtered problem's statement, else the first one; the slot asks only when there is one. */
 const emptyNextOf = (code: string): ContestProblem => {
   const problems = contest.value?.problems ?? [];
   return problems.find((problem) => problem.code === code) ?? problems[0]!;

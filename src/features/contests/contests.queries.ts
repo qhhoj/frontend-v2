@@ -40,7 +40,7 @@ const settlingPollMs = (endTime: string, isFrozen: boolean): number | false => {
   return sinceEnd > -SETTLING_POLL_MS && sinceEnd < waitMs ? SETTLING_POLL_MS : false;
 };
 
-/** A page of contests per viewer: after backend 4c every row carries the viewer's own state. */
+/** A page of contests per viewer: every row carries the viewer's own state. */
 export const useContestListQuery = (query: Ref<ContestListQuery>) => {
   const viewerId = useViewerId();
   return useQuery({

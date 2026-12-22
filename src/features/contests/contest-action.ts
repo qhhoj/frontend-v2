@@ -167,7 +167,7 @@ export function listCallToAction(item: ContestListItem, now: number): ListCallTo
   });
   return {
     labelKey: LIST_LABELS[kind],
-    // One primary per view (M-14): only the viewer's current contest; joining or re-entering another stays outline.
+    // One primary per view: only the viewer's current contest; joining or re-entering another stays outline.
     isPrimary: item.viewer?.isCurrent ?? false,
     badgeKey: LIST_BADGES[kind] ?? null,
   };
