@@ -5,20 +5,15 @@ import { computed, ref } from 'vue';
 import { banUser } from '@/api/users.api';
 import { BAN_REASON_MAX_LENGTH } from '@/api/types/users';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import StatePanel from '@/components/StatePanel.vue';
 import FormField from '@/components/ui/FormField.vue';
 import Notice from '@/components/ui/Notice.vue';
 import TextArea from '@/components/ui/TextArea.vue';
 import { errorMessageKey } from '@/i18n/error-message';
 
-/**
- * Staff ban: a required reason, then the crowned success line in place of the opener.
- * The parent keys it by username, so a ban on one profile never shows on the next.
- */
+/** Staff ban with a required reason. Once the page is read again, its header shows the ban and offers the unban. */
 const props = defineProps<{ username: string }>();
 const visible = ref(false);
 const reason = ref('');
-const isBanned = ref(false);
 const canConfirm = computed(() => reason.value.trim().length > 0);
 const queryClient = useQueryClient();
 
@@ -26,8 +21,8 @@ const ban = useMutation({
   mutationFn: () => banUser(props.username, reason.value.trim()),
   onSuccess: () => {
     visible.value = false;
-    isBanned.value = true;
-    void queryClient.invalidateQueries({ queryKey: ['users'] });
+    // Pending until the page shows the ban, so the opener cannot offer a second one meanwhile.
+    return queryClient.invalidateQueries({ queryKey: ['users'] });
   },
 });
 
@@ -42,15 +37,9 @@ function confirm() {
 </script>
 
 <template>
-  <AppButton v-if="!isBanned" tone="danger" data-testid="ban-open" @click="open">
+  <AppButton tone="danger" data-testid="ban-open" :disabled="ban.isPending.value" @click="open">
     {{ $t('profile.ban.open') }}
   </AppButton>
-  <StatePanel
-    v-else
-    kind="success"
-    :title="$t('profile.ban.done', { username })"
-    :body="$t('profile.ban.doneBody')"
-  />
   <ConfirmDialog
     v-model:visible="visible"
     :title="$t('profile.ban.title', { username })"

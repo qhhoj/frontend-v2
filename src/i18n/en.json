@@ -1731,8 +1731,6 @@
       "reason": "Reason (up to 4096 characters)",
       "submit": "Ban {username}",
       "reasonRequired": "Enter a reason to ban.",
-      "done": "{username} is banned",
-      "doneBody": "The account can no longer sign in and left the leaderboards.",
       "bannedWithReason": "This account is banned. Reason: {reason}",
       "banned": "This account is banned.",
       "unban": "Unban"
@@ -1790,7 +1788,6 @@
     "admins": "Administrators",
     "topMembers": "Top members by performance points",
     "allMembers": "See all members",
-    "pager": "Organization pages",
     "notFoundTitle": "Organization not found",
     "notFoundBody": "The link is wrong or the organization was removed.",
     "backToList": "See all organizations",
