@@ -32,7 +32,7 @@ jobs:
           fetch-depth: 0
       - id: diff
         env:
-          CI_LIGHT_PATHS: '^(.*[.]md|docs/.*|scripts/deploy/.*)$'
+          CI_LIGHT_PATHS: '^(.*[.]md|scripts/deploy/.*)$'
         run: bash scripts/deploy/code-changed.sh "$BASE" >> "$GITHUB_OUTPUT"
 
   # Deploy-script tests, always.
@@ -71,7 +71,7 @@ jobs:
           LINT_SHARD: ${{ matrix.shard }}/4
         run: bash scripts/lint-changed.sh "$([ "$DIFF_ONLY" = true ] && echo "$BASE")"
 
-  # The repo's own lint rules (lint:tokens, palette, copy, dates, plan-codes), in parallel with ESLint.
+  # The repo's own lint rules (scripts/lint-rules.sh), in parallel with ESLint.
   lint-rules:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -142,9 +142,9 @@ jobs:
           sparse-checkout: deploy/nginx
       - run: node scripts/deploy/check-csp-hash.mjs dist/index.html backend/deploy/nginx/qhhoj.conf
 
-  # The required status check: green when lint, lint-rules, typecheck, test and csp passed or were skipped.
+  # The required status check: green when every job above passed or was skipped.
   check:
-    needs: [changes, lint, lint-rules, typecheck, test, csp]
+    needs: [changes, scripts, lint, lint-rules, typecheck, test, csp]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
