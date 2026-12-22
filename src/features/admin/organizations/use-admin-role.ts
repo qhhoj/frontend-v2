@@ -4,7 +4,7 @@ import { fetchOrganization } from '@/api/organizations.api';
 import type { OrganizationDetail, OrganizationMember } from '@/api/types/organizations';
 import { useOrganizationQuery } from '@/features/organizations/organizations.queries';
 import { organizationHistoryKey } from './organization-history.queries';
-import { useOrganizationWrite } from './organization-write';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 
 export interface RoleChange {
   member: OrganizationMember;
@@ -12,8 +12,8 @@ export interface RoleChange {
 }
 
 /**
- * Legacy `OrganizationForm.admins` edited one member at a time: the PATCH sends the whole new admin list (the backend admits
- * a new admin, grants the Org Admin role and applies the three-organization cap, issue `admin_cap`).
+ * Makes one member an administrator of the organization, or takes that away. The PATCH takes the
+ * whole admin list; the site-wide Org Admin role goes only to creators, not to a promoted member.
  */
 export function useAdminRole(slug: () => string) {
   const detail = useOrganizationQuery(slug);
@@ -26,7 +26,7 @@ export function useAdminRole(slug: () => string) {
       : current.filter((adminId) => adminId !== member.id);
     return updateOrganization(slug(), { adminIds: next });
   }
-  const write = useOrganizationWrite<RoleChange, OrganizationDetail>({
+  const write = useAdminMutation({
     mutate: changeRole,
     invalidates: () => [
       ['organizations', 'detail', slug()],

@@ -47,11 +47,11 @@ export function useOrganizationEditor(
   }
 
   /** Checks the form first; a failed check sends nothing and shows its field texts. */
-  function save(): Promise<boolean> {
+  async function save(): Promise<boolean> {
     clientErrors.value = checkOrganizationForm(form, canEditAll.value, isCreate);
-    if (Object.keys(clientErrors.value).length > 0) return Promise.resolve(false);
+    if (Object.keys(clientErrors.value).length > 0) return false;
     const request = requestOf();
-    return request ? write.run(request) : Promise.resolve(false);
+    return request !== null && (await write.run(request)) !== undefined;
   }
 
   /** Back to the last saved state (an unsaved create goes back to the empty form). */

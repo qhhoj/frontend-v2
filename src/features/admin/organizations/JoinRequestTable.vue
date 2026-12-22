@@ -16,13 +16,14 @@ import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 import { useBulkDecisions } from './join-request-bulk';
 import {
   decisionFailureText,
   invalidateAfterDecision,
   isAlreadyDecided,
+  staleAfterDecision,
 } from './join-request-decision';
-import { useOrganizationWrite } from './organization-write';
 
 type Decision = 'A' | 'R';
 
@@ -54,19 +55,19 @@ const toast = useAdminToast();
 const bulk = useBulkDecisions(() => props.rows);
 const failedId = ref<string | null>(null);
 
-const decision = useOrganizationWrite<{ request: JoinRequest; next: Decision }, JoinRequest>({
-  mutate: ({ request, next }) => decideJoinRequest(request.organizationSlug, request.id, next),
-  onDone: (_result, { request, next }) => {
-    toast.show({ text: t(`admin.organizations.queue.toast.${next}`, { name: request.username }) });
-    return invalidateAfterDecision(queryClient, request.organizationSlug);
-  },
+const decision = useAdminMutation({
+  mutate: ({ request, next }: { request: JoinRequest; next: Decision }) =>
+    decideJoinRequest(request.organizationSlug, request.id, next),
+  successText: (_result, { request, next }) =>
+    t(`admin.organizations.queue.toast.${next}`, { name: request.username }),
+  invalidates: ({ request }) => staleAfterDecision(request.organizationSlug),
 });
 
 async function decide(request: JoinRequest, next: Decision) {
   if (decision.isPending.value || bulk.isBusy.value) return;
   failedId.value = request.id;
-  const done = await decision.run({ request, next });
-  if (!done && isAlreadyDecided(decision.failure.value))
+  await decision.run({ request, next });
+  if (isAlreadyDecided(decision.failure.value))
     await invalidateAfterDecision(queryClient, request.organizationSlug);
 }
 
