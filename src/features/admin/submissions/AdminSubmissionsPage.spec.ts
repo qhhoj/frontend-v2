@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { problemMeta, signedOut, submissionItem } from '@/test/fixtures';
-import { holdRequests } from '@/test/admin-fixtures/hold-requests';
+import { holdRequest } from '@/test/hold-request';
 import { mockApi, ok, page } from '@/test/mock-api';
 import type { ApiCall } from '@/test/mock-api';
 import { mountComponent } from '@/test/mount';
@@ -81,11 +81,11 @@ describe('AdminSubmissionsPage', () => {
 
   it('drops rows of the old filter that were ticked while the new list loaded', async () => {
     const { wrapper, tick, press } = await openPage();
-    const list = holdRequests('/submissions?');
+    const releaseList = holdRequest('GET', '/submissions?');
     await wrapper.vm.$router.push({ query: { user: 'other' } });
     await flushPromises();
     await tick(1);
-    await list.release();
+    await releaseList();
     await tick(2);
     await press('Tính lại điểm');
     expect(batches.map((call) => call.body)).toEqual([{ ids: ['other-2'], dryRun: true }]);

@@ -61,7 +61,7 @@ it('puts a refused link beside its field, and a sent ticket opens without a ques
   await wrapper.get('form:has(textarea[name="body"])').trigger('submit');
   await flushPromises();
   expect(wrapper.get('textarea[name="body"]').attributes('readonly')).toBeDefined();
-  release();
+  await release();
   await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('ticket'), LAZY);
 });
 
@@ -72,8 +72,7 @@ it('keeps a reply typed while the last one is being sent', async () => {
   await wrapper.get('textarea').setValue('one');
   await wrapper.get('form').trigger('submit');
   await wrapper.get('textarea').setValue('one and two');
-  release();
-  await flushPromises();
+  await release();
   expect(wrapper.get('textarea').element.value).toBe('one and two');
 });
 
@@ -87,8 +86,7 @@ it.each([
   await wrapper.get(field).setValue('a');
   await wrapper.get('form').trigger('submit');
   await wrapper.get(field).setValue('a b');
-  release();
-  await flushPromises();
+  await release();
   await wrapper.setProps({ ticket: { ...ticket, ...saved } } as object);
   expect(wrapper.get<HTMLInputElement>(field).element.value).toBe('a b');
 });

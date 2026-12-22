@@ -1,8 +1,8 @@
 import { flushPromises } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { editableContest } from '@/test/admin-fixtures/contests';
-import { holdRequests } from '@/test/admin-fixtures/hold-requests';
 import { sessionUser, signedIn } from '@/test/fixtures';
+import { holdRequest } from '@/test/hold-request';
 import { mockApi, ok } from '@/test/mock-api';
 import { mountComponent } from '@/test/mount';
 import ContestProblemOpsCard from './ContestProblemOpsCard.vue';
@@ -32,13 +32,13 @@ describe('ContestProblemOpsCard', () => {
       'POST /contests/r42/problems/r42b/rejudge': counted(500),
     });
     const { wrapper, openRejudge } = await openCard();
-    const first = holdRequests('/r42a/rejudge');
+    const releaseFirst = holdRequest('POST', '/r42a/rejudge');
     await openRejudge();
     dialog()!.querySelector<HTMLElement>('button:not([type="submit"])')!.click();
     await flushPromises();
     await wrapper.get('select').setValue('r42b');
     await openRejudge();
-    await first.release();
+    await releaseFirst();
     expect(dialog()!.textContent).toContain('500 bài nộp của r42b');
     confirmButton().click();
     await flushPromises();

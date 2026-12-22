@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { holdRequests } from '@/test/admin-fixtures/hold-requests';
 import { signedOut } from '@/test/fixtures';
+import { holdRequest } from '@/test/hold-request';
 import { mockApi, ok } from '@/test/mock-api';
 import { mountComponent } from '@/test/mount';
 import GhostImportCard from './GhostImportCard.vue';
@@ -23,10 +23,10 @@ describe('GhostImportCard', () => {
     });
     await picker.trigger('change');
     await flushPromises();
-    const preview = holdRequests('/ghosts');
+    const releasePreview = holdRequest('POST', '/ghosts');
     await button('Xem trước').trigger('click');
     await wrapper.get('[role="switch"]').trigger('click');
-    await preview.release();
+    await releasePreview();
     await button('Thay thế bộ ghost').trigger('click');
     await flushPromises();
     expect(calls.filter((call) => call.method === 'PUT')).toHaveLength(1);
