@@ -1,5 +1,4 @@
-import { useQueryClient } from '@tanstack/vue-query';
-import { computed, watch } from 'vue';
+import { computed } from 'vue';
 import type { Ref } from 'vue';
 import { FINISHED_STATUSES, IN_PROGRESS_STATUSES } from '@/api/types/submissions';
 import { useLiveSubmission } from '@/features/submissions/use-live-submission';
@@ -21,7 +20,6 @@ const SITE_DIGITS = 2;
  */
 export function useSubmitResult(submissionId: Ref<string | null>, scale: Ref<ScoreScale>) {
   const locale = useLocaleStore();
-  const queryClient = useQueryClient();
   const id = computed(() => submissionId.value ?? '');
   const { submission, live } = useLiveSubmission(id);
   const row = computed(() => (id.value ? submission.data.value : undefined));
@@ -78,12 +76,6 @@ export function useSubmitResult(submissionId: Ref<string | null>, scale: Ref<Sco
     if (!isFinished.value) return '';
     const label = translate(verdict.value.labelKey);
     return text.value === label ? label : `${label} · ${text.value}`;
-  });
-
-  // A finished grading can change the viewer's status on the problem and its solver count.
-  watch(isFinished, (finished, before) => {
-    if (finished && before === false)
-      void queryClient.invalidateQueries({ queryKey: ['problems', 'detail'] });
   });
 
   return {

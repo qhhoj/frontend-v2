@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/vue-query';
 import type { QueryClient } from '@tanstack/vue-query';
-import { reactive, readonly, watch } from 'vue';
+import { onScopeDispose, reactive, readonly, watch } from 'vue';
 import type { Ref } from 'vue';
 import { useLiveStream } from './events';
 import { fetchSubmission } from './submissions.api';
@@ -17,7 +17,7 @@ export interface SubmissionLiveState {
   result: SubmissionResult | null;
   currentTestcase: number;
   done: boolean;
-  /** The stream closed for good and the final row could not be confirmed: the shown status may be outdated, ask the user to reload. */
+  /** The stream closed for good before the final row: the shown status may be outdated until a later read finds it. */
   stale: boolean;
 }
 
@@ -31,6 +31,9 @@ const refreshGraded = (queryClient: QueryClient) =>
   void queryClient.invalidateQueries({ predicate: ({ queryKey }) => changesWithGrading(queryKey) });
 const PROGRESS_EVENTS = ['queued', 'processing', 'grading-begin', 'test-case', 'done'] as const;
 
+/** How often the stored row is read once the stream is gone for good. */
+const STALE_POLL_MS = 8000;
+
 const idle = (): SubmissionLiveState => ({
   status: null,
   result: null,
@@ -40,7 +43,7 @@ const idle = (): SubmissionLiveState => ({
 });
 
 interface FollowHooks {
-  /** Closes the stream: the stored row is read or the stream is given up. */
+  /** Closes the stream: the stored row is final or the stream is given up. */
   endStream: () => void;
   /** False once the followed id changed, so a late answer is dropped even when the id is back. */
   isCurrent: () => boolean;
@@ -49,7 +52,7 @@ interface FollowHooks {
 
 /** What the frames of one followed submission do to `state`. */
 function followSubmission(id: string, state: SubmissionLiveState, hooks: FollowHooks) {
-  /** Set once the stored row is read or the stream is given up, so a late frame does not finish twice. */
+  /** Set once the final row is read, so a late frame or a slow poll does not finish twice. */
   let isOver = false;
   /** Reads the stored row once and ends the stream; `known` is a row already fetched. */
   async function finish(known?: StoredRow) {
@@ -59,9 +62,10 @@ function followSubmission(id: string, state: SubmissionLiveState, hooks: FollowH
     if (!hooks.isCurrent()) return;
     if (row) Object.assign(state, { status: row.status, result: row.result });
     state.done = true;
+    state.stale = false;
     hooks.onFinished();
   }
-  /** The stored row is the truth when events were lost (`resync`) or the stream is gone. A gone stream whose final row cannot be confirmed leaves the state `stale`. */
+  /** The stored row is the truth when events were lost (`resync`) or the stream is gone: then the state is `stale` until a read finds it final. */
   async function rereadRow(streamIsDead: boolean) {
     const row = await fetchSubmission(id).catch(() => null);
     if (!hooks.isCurrent() || isOver) return;
@@ -70,7 +74,6 @@ function followSubmission(id: string, state: SubmissionLiveState, hooks: FollowH
       if (FINISHED_STATUSES.includes(row.status)) return void finish(row);
     }
     if (!streamIsDead) return;
-    isOver = true;
     hooks.endStream();
     state.stale = true;
   }
@@ -126,5 +129,17 @@ export function useSubmissionStatus(
     },
     onGiveUp: () => void followed?.rereadRow(true),
   });
+  let pollTimer: ReturnType<typeof setInterval> | undefined;
+  const pollWhileVisible = () => {
+    if (!document.hidden) void followed?.rereadRow(true);
+  };
+  watch(
+    () => state.stale,
+    (isStale) => {
+      clearInterval(pollTimer);
+      if (isStale) pollTimer = setInterval(pollWhileVisible, STALE_POLL_MS);
+    },
+  );
+  onScopeDispose(() => clearInterval(pollTimer));
   return readonly(state);
 }

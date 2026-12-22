@@ -1,7 +1,8 @@
+import { useQueryClient } from '@tanstack/vue-query';
 import { computed, nextTick, onScopeDispose, ref, watch } from 'vue';
 import type { Ref } from 'vue';
 import { useSubmissionStatus } from '@/api/use-submission-status';
-import { IN_PROGRESS_STATUSES } from '@/api/types/submissions';
+import { FINISHED_STATUSES, IN_PROGRESS_STATUSES } from '@/api/types/submissions';
 import { useViewerId } from '@/stores/use-viewer-id';
 import { useSubmissionQuery } from './submissions.queries';
 
@@ -9,6 +10,28 @@ import { useSubmissionQuery } from './submissions.queries';
 const ROW_REFETCH_DEBOUNCE_MS = 250;
 /** A judge faster than the debounce would otherwise never let the rows move until the end. */
 const ROW_REFETCH_MAX_WAIT_MS = 2000;
+/** The server counts a verdict into the problem and the contest in a job after it: one more read then. */
+const RESULTS_COUNTED_AFTER_MS = 3000;
+
+/** A finished grading changes the viewer's status on the problem, and in a contest their result and the board. */
+function useResultRefresh(submission: ReturnType<typeof useSubmissionQuery>) {
+  const queryClient = useQueryClient();
+  const refresh = (isContest: boolean) => {
+    const queryKeys = [['problems', 'detail']];
+    if (isContest) queryKeys.push(['contests', 'detail'], ['contests', 'ranking']);
+    for (const queryKey of queryKeys) void queryClient.invalidateQueries({ queryKey });
+  };
+  watch(
+    () => submission.data.value && FINISHED_STATUSES.includes(submission.data.value.status),
+    (isFinished, before) => {
+      if (!isFinished || before !== false) return;
+      const isContest = Boolean(submission.data.value?.contest);
+      refresh(isContest);
+      // Not cancelled on leaving: the next page then finds these reads marked old.
+      setTimeout(refresh, RESULTS_COUNTED_AFTER_MS, isContest);
+    },
+  );
+}
 
 /**
  * The submission row kept up to date while it is judged. The stream is followed only while the stored row is
@@ -17,6 +40,7 @@ const ROW_REFETCH_MAX_WAIT_MS = 2000;
  */
 export function useLiveSubmission(id: Ref<string>) {
   const submission = useSubmissionQuery(id);
+  useResultRefresh(submission);
   /** Set for one tick by `refollow`: a followed id that stays the same would not reopen the stream. */
   const isPausedForRefollow = ref(false);
   const followedId = computed(() => {
