@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import UserContent from '@/components/UserContent.vue';
 import { errorMessageKey } from '@/i18n/error-message';
 import { useDebouncedPreview } from '@/lib/use-debounced-preview';
+import { useMediaQuery, WIDE_QUERY } from '@/lib/use-media-query';
 import { InputGroup, InputGroupAddon, InputGroupTextarea } from '@/components/shadcn/input-group';
 import { TEXTAREA_CLASSES } from './FormField.control';
 import Tabs from './Tabs.vue';
@@ -50,12 +51,13 @@ const generatedId = useId();
 const id = props.inputId ?? generatedId;
 const { t } = useI18n();
 const tab = ref<'write' | 'preview'>('write');
+const isWide = useMediaQuery(WIDE_QUERY);
 const rendered = useDebouncedPreview(
   () => text.value,
   (markdown) => props.preview(markdown),
   {
     // A hidden preview pane sends nothing (a one-pane editor on its Write tab); the split view shows both from `lg`.
-    isActive: () => props.split || tab.value === 'preview',
+    isActive: () => (props.split && isWide.value) || tab.value === 'preview',
     alsoWatch: [() => props.previewKey],
   },
 );
@@ -71,9 +73,7 @@ const failureLine = computed(() => {
   if (!failure) return '';
   return props.failureText ? props.failureText(failure) : t(errorMessageKey(failure));
 });
-const describedBy = computed(() =>
-  props.error ? `${id}-error` : props.hint ? `${id}-hint` : undefined,
-);
+const describedBy = computed(() => (props.error ? `${id}-error` : `${id}-hint`));
 const writeClass = computed(() => [
   tab.value === 'write' ? 'flex' : 'hidden',
   props.split && 'lg:flex',
