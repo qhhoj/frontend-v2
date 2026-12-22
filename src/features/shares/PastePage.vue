@@ -22,7 +22,7 @@ import { clearDraft, loadDraft, saveDraft } from './paste-draft';
 import { counterText, pasteSize } from './paste-size';
 import { PASTE_DEFAULT_EXPIRY, SHARE_EXPIRIES } from './share-expiry';
 import ShareFailureNotice from './ShareFailureNotice.vue';
-import { shareFailureOf } from './share-failure';
+import { shareFailureKey } from './share-failure';
 import { useCreatePasteShare } from './shares.queries';
 
 /**
@@ -63,10 +63,13 @@ const blockedReason = computed(() => {
   return language.value ? null : 'share.paste.noLanguage';
 });
 
-/** Typing saves after a short pause, and leaving saves what is typed: a 64 KiB write per keystroke is not needed. */
+/** Typing saves after a short pause (a write can be 64 KiB), and leaving saves what is not stored yet. */
 const SAVE_DELAY_MS = 300;
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
-const saveNow = () =>
+let hasUnsaved = false;
+const saveNow = () => {
+  clearTimeout(saveTimer);
+  hasUnsaved = false;
   saveDraft({
     source: source.value,
     title: title.value,
@@ -74,13 +77,18 @@ const saveNow = () =>
     expiry: expiry.value,
     userId: session.user?.id ?? null,
   });
+};
+/** Text typed while a link is being made is not in that link: its draft stays. */
+let isChangedSinceSent = false;
 watch([source, title, expiry, pickedLanguageId], () => {
   clearTimeout(saveTimer);
+  hasUnsaved = true;
+  isChangedSinceSent = true;
   saveTimer = setTimeout(saveNow, SAVE_DELAY_MS);
 });
 onBeforeUnmount(() => {
   clearTimeout(saveTimer);
-  if (!create.isSuccess.value) saveNow();
+  if (hasUnsaved) saveNow();
 });
 
 const canReadClipboard = typeof navigator !== 'undefined' && !!navigator.clipboard?.readText;
@@ -109,6 +117,8 @@ function replaceWithClipboard() {
 async function submit() {
   if (blockedReason.value || !language.value) return;
   failureKey.value = null;
+  saveNow();
+  isChangedSinceSent = false;
   try {
     const share = await create.mutateAsync({
       languageId: language.value.id,
@@ -116,11 +126,10 @@ async function submit() {
       expiry: expiry.value,
       ...(title.value.trim() ? { title: title.value.trim() } : {}),
     });
-    clearDraft();
+    if (!isChangedSinceSent) clearDraft();
     await router.push({ name: 'share', params: { code: share.code } });
   } catch (error) {
-    const failure = shareFailureOf(error);
-    failureKey.value = failure.kind === 'other' ? failure.key : 'errors.generic';
+    failureKey.value = shareFailureKey(error);
   }
 }
 const loginTo = computed(() => ({
