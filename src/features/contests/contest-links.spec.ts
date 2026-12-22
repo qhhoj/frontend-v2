@@ -10,7 +10,7 @@ afterEach(() => app?.unmount());
 const contest = contestDetail({
   phase: 'ended',
   frozenLastMinutes: 0,
-  problems: [contestProblem({ code: 'tong', label: 'A' })],
+  problems: [contestProblem(0, { code: 'tong' })],
 });
 
 it('opens the problem inside its contest from an empty contest submission list', async () => {
