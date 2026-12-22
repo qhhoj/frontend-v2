@@ -112,8 +112,8 @@ const fixedAuthor = computed(() =>
     />
     <QueryState
       v-else
-      :loading="postId !== null && editor.query.isPending.value"
-      :error="postId ? editor.query.error.value : null"
+      :loading="!editor.isFilled.value && !editor.query.error.value"
+      :error="editor.isFilled.value ? null : editor.query.error.value"
       @retry="editor.query.refetch()"
     >
       <template #skeleton><SkeletonBlock class="h-96 w-full" /></template>

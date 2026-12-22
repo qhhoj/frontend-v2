@@ -31,32 +31,43 @@ function usePostFieldRights() {
   }));
 }
 
+const copyOf = (form: PostForm): PostForm => JSON.parse(JSON.stringify(form)) as PostForm;
+const isSame = (first: unknown, second: unknown) =>
+  JSON.stringify(first) === JSON.stringify(second);
+
 /**
- * The form follows the post on screen: blank for a new post, filled once per post id from the loaded copy (the router
- * reuses this page between `/blog/new` and each `/blog/:id/edit`). `baseline` is what the server holds, so a save sends
- * only the changes.
+ * The form follows the post on screen: blank for a new post, filled once per post id (the router reuses this page between
+ * `/blog/new` and each `/blog/:id/edit`). `baseline` is what the server holds, so a save sends only the changes.
  */
 function usePostFormState(postId: () => string | null, post: () => PostDetail | undefined) {
   const form = reactive<PostForm>(emptyPostForm());
   const baseline = ref<PostForm | null>(null);
-  let filledFor: string | null | undefined;
-  const reset = (loaded: PostDetail) => {
-    filledFor = loaded.id;
-    baseline.value = postFormOf(loaded);
-    Object.assign(form, postFormOf(loaded));
+  const filledFor = ref<string | null>();
+  /** Takes the server's copy; with `sent`, a field changed since it was sent keeps what was typed. */
+  const fill = (loaded: PostDetail, sent?: PostForm) => {
+    const stored = postFormOf(loaded);
+    const typed = sent
+      ? Object.entries(copyOf(form)).filter(
+          ([field, value]) => !isSame(value, sent[field as keyof PostForm]),
+        )
+      : [];
+    filledFor.value = loaded.id;
+    baseline.value = stored;
+    Object.assign(form, postFormOf(loaded), Object.fromEntries(typed));
   };
   watch(
     [postId, post],
     ([id, loaded]) => {
-      if (id === null && filledFor !== null) {
-        filledFor = null;
+      if (id === null && filledFor.value !== null) {
+        filledFor.value = null;
         baseline.value = null;
         Object.assign(form, emptyPostForm());
-      } else if (id !== null && loaded?.id === id && filledFor !== id) reset(loaded);
+      } else if (id !== null && loaded?.id === id && filledFor.value !== id) fill(loaded);
     },
     { immediate: true },
   );
-  return { form, baseline, reset };
+  const isFilled = computed(() => filledFor.value === postId());
+  return { form, baseline, fill, isFilled };
 }
 
 /** `draft` saves as a draft; `publish` makes a draft public now and keeps a chosen schedule; `keep` saves the visibility as chosen. */
@@ -71,12 +82,12 @@ const targetModeOf = (intent: SaveIntent, current: PublishMode): PublishMode => 
 };
 
 /**
- * The visibility radio: an explicit choice (editing the time never flips it), read again from each saved copy. A live
+ * The visibility radio: an explicit choice (editing the time never flips it), read again after each save. A live
  * post made public again keeps the time it went live.
  */
 function usePublishMode(form: PostForm, baseline: Ref<PostForm | null>, isPostLive: Ref<boolean>) {
   const chosen = ref<PublishMode>('draft');
-  watch(baseline, (saved) => (chosen.value = saved ? publishModeOf(saved) : 'draft'), {
+  watch(baseline, (saved) => (chosen.value = saved ? publishModeOf(form) : 'draft'), {
     immediate: true,
   });
   const fieldsFor = (next: PublishMode) =>
@@ -91,38 +102,40 @@ function usePublishMode(form: PostForm, baseline: Ref<PostForm | null>, isPostLi
   return { mode, fieldsFor };
 }
 
-/** The create or edit request; a save that leaves the post live opens it, a draft or scheduled one stays in the editor. */
+/**
+ * The create or edit request; a save that leaves the post live opens it. A draft or scheduled one stays in the editor, and so
+ * does one with text typed since it was sent.
+ */
 function usePostWriter(
   postId: () => string | null,
-  { form, baseline, reset }: ReturnType<typeof usePostFormState>,
+  { form, baseline, fill }: ReturnType<typeof usePostFormState>,
   body: () => PostCreateBody,
-  isLeavingAfterSave: Ref<boolean>,
+  isDirty: () => boolean,
+  isOpeningEditor: Ref<boolean>,
 ) {
   const router = useRouter();
   const queryClient = useQueryClient();
-  /**
-   * The navigation a save causes is no loss: the leave guard stays quiet from the save until the saved post is loaded as the
-   * new baseline (`usePostEditor` clears it), or until the navigation is refused.
-   */
-  const navigate = (go: () => Promise<unknown>) => {
-    isLeavingAfterSave.value = true;
-    void go().then((failure) => {
-      if (failure) isLeavingAfterSave.value = false;
-    });
+  let sent = copyOf(form);
+  /** A new post moves to its own address with the form as it is, so the leave guard stays quiet. */
+  const openEditor = (id: string) => {
+    isOpeningEditor.value = true;
+    void router
+      .replace({ name: 'post-edit', params: { id } })
+      .finally(() => (isOpeningEditor.value = false));
   };
   return useAdminMutation({
     mutate: () => {
       const id = postId();
+      sent = copyOf(form);
       return id === null ? createPost(body()) : updatePost(id, patchOf(baseline.value!, form));
     },
     invalidates: () => [['admin', 'posts']],
     onDone: (saved: PostDetail) => {
       void queryClient.invalidateQueries({ queryKey: ['posts'] });
       void queryClient.invalidateQueries({ queryKey: ['organizations', 'posts'] });
-      if (isLive(saved)) navigate(() => router.push({ name: 'post', params: { id: saved.id } }));
-      else if (postId() === null)
-        navigate(() => router.replace({ name: 'post-edit', params: { id: saved.id } }));
-      else reset(saved);
+      fill(saved, sent);
+      if (isLive(saved) && !isDirty()) void router.push({ name: 'post', params: { id: saved.id } });
+      else if (postId() === null) openEditor(saved.id);
     },
   });
 }
@@ -133,23 +146,31 @@ function usePostWriter(
  */
 export function usePostEditor(postId: () => string | null, organization: Ref<string | null>) {
   const rights = usePostFieldRights();
-  const query = usePostQuery(() => postId() ?? '');
-  const post = computed(() => (postId() ? query.data.value : undefined));
+  const query = usePostQuery(() => postId() ?? '', { staleTime: 0 });
+  /** Only a copy read since the editor opened: an older one would put back text already replaced. */
+  const post = computed(() =>
+    postId() && query.isFetchedAfterMount.value && !query.isError.value
+      ? query.data.value
+      : undefined,
+  );
   const state = usePostFormState(postId, () => post.value);
   const { form, baseline } = state;
   const isPostLive = computed(() => (post.value ? isLive(post.value) : false));
   const { mode, fieldsFor } = usePublishMode(form, baseline, isPostLive);
-  const isLeavingAfterSave = ref(false);
-  watch(baseline, () => (isLeavingAfterSave.value = false));
+  const hasChanges = () => !baseline.value || Object.keys(patchOf(baseline.value, form)).length > 0;
+  const isDirty = computed(() =>
+    baseline.value ? hasChanges() : form.title !== '' || form.content !== '',
+  );
+  const isOpeningEditor = ref(false);
   const writer = usePostWriter(
     postId,
     state,
     () => createBodyOf(form, rights.value, organization.value),
-    isLeavingAfterSave,
+    () => isDirty.value,
+    isOpeningEditor,
   );
   const clientErrors = ref<FieldErrors>({});
   const isNothingToSave = ref(false);
-  const hasChanges = () => !baseline.value || Object.keys(patchOf(baseline.value, form)).length > 0;
 
   /** Checks the form as it would be saved before changing the radio, so a refused save leaves the choice alone. */
   function save(intent: SaveIntent) {
@@ -163,14 +184,12 @@ export function usePostEditor(postId: () => string | null, organization: Ref<str
     else isNothingToSave.value = true;
   }
 
-  const isDirty = computed(() =>
-    baseline.value ? hasChanges() : form.title !== '' || form.content !== '',
-  );
-  /** What the leave guard asks about: unsaved text, except while a save navigates away. */
-  const hasUnsavedChanges = computed(() => isDirty.value && !isLeavingAfterSave.value);
+  /** What the leave guard asks about: unsaved text, except while a new post moves to its own address. */
+  const hasUnsavedChanges = computed(() => isDirty.value && !isOpeningEditor.value);
   const errors = computed(() => ({ ...writer.fieldErrors.value, ...clientErrors.value }));
   return {
     query,
+    isFilled: state.isFilled,
     post,
     form,
     mode,
