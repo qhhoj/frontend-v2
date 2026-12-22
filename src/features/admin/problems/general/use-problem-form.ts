@@ -15,11 +15,11 @@ import {
   PROBLEM_INDEX_KEY,
   PUBLIC_PROBLEMS_KEY,
 } from '../problem-editing.queries';
+import { cloneValue } from '../../ui/form/dirty-form';
 import {
   changedProblemFields,
   checkAllowedLanguages,
   checkProblemChanges,
-  cloneForm,
   toProblemForm,
 } from './problem-form';
 import type { ProblemForm } from './problem-form';
@@ -27,7 +27,7 @@ import type { ProblemForm } from './problem-form';
 /** The form the user edits, and the seed it is compared with: what the server last said. */
 function useFormSeed(problem: () => EditableProblem, meta: () => ProblemEditingMeta) {
   const seed = ref<ProblemForm>(toProblemForm(problem(), meta()));
-  const form = ref<ProblemForm>(cloneForm(seed.value));
+  const form = ref<ProblemForm>(cloneValue(seed.value));
   const dirtyCount = computed(
     () => Object.keys(changedProblemFields(seed.value, form.value)).length,
   );
@@ -39,7 +39,7 @@ function useFormSeed(problem: () => EditableProblem, meta: () => ProblemEditingM
     isDirty: () => isDirty.value,
     refill: (stored) => {
       seed.value = toProblemForm(stored, meta());
-      form.value = cloneForm(seed.value);
+      form.value = cloneValue(seed.value);
     },
   });
   return { seed, form, dirtyCount, isDirty, target, reseed };
@@ -81,7 +81,7 @@ export function useProblemForm(problem: () => EditableProblem, meta: () => Probl
 
   /** Puts the form back to what the server last said. */
   function discard() {
-    form.value = cloneForm(seed.value);
+    form.value = cloneValue(seed.value);
     changeMessage.value = '';
     resetDates();
   }

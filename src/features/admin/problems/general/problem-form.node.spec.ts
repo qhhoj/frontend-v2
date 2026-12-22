@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { editableProblem, problemEditingMeta } from '@/test/admin-fixtures/problems';
-import { checkProblemChanges, cloneForm, toProblemForm } from './problem-form';
+import { cloneValue } from '../../ui/form/dirty-form';
+import { checkProblemChanges, toProblemForm } from './problem-form';
 import type { ProblemForm } from './problem-form';
 
 const nobody = () => false;
@@ -16,7 +17,7 @@ const legacy = () =>
   );
 const errorsAfter = (change: (form: ProblemForm) => void) => {
   const seed = legacy();
-  const form = cloneForm(seed);
+  const form = cloneValue(seed);
   change(form);
   return Object.keys(checkProblemChanges(seed, form, nobody));
 };

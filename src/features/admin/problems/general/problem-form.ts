@@ -13,6 +13,7 @@ import type {
 } from '@/api/types/problem-editing';
 import { translate } from '@/i18n';
 import type { FieldErrors } from '../../ui/admin-errors';
+import { isSameValue } from '../../ui/form/dirty-form';
 import { PROBLEM_CODE_PATTERN } from '../problem-code';
 import { EDIT_ALL_PROBLEM } from './field-lock';
 
@@ -169,10 +170,6 @@ export function emptyProblemForm(meta: ProblemEditingMeta): ProblemForm {
   };
 }
 
-/** A plain copy of the form: `structuredClone` cannot copy the reactive proxy a ref holds. The form is JSON data. */
-export const cloneForm = (form: ProblemForm): ProblemForm =>
-  JSON.parse(JSON.stringify(form)) as ProblemForm;
-
 const idsOf = (chips: unknown) => (chips as { id: string }[]).map((chip) => chip.id);
 
 /** How each form field becomes a DTO value: user chips become ids. */
@@ -187,13 +184,12 @@ const toSent = (key: keyof ProblemForm, value: unknown): unknown => {
   const convert = SEND[key];
   return convert ? convert(value) : value;
 };
-const sameJson = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
 
 /** The PATCH body: only fields whose value changed (omitted = unchanged on the backend). */
 export function changedProblemFields(before: ProblemForm, after: ProblemForm): ProblemPatch {
   const patch: ProblemPatch = {};
   for (const key of Object.keys(after) as (keyof ProblemForm)[]) {
-    if (sameJson(before[key], after[key])) continue;
+    if (isSameValue(before[key], after[key])) continue;
     const sent = toSent(key, after[key]);
     Object.assign(patch, { [key]: sent });
   }
@@ -231,7 +227,7 @@ const isSentOnCreate = (
   form: ProblemForm,
   defaults: ProblemForm,
   canEditAll: boolean,
-) => !isStaffOnly(key) || (canEditAll && !sameJson(form[key], defaults[key]));
+) => !isStaffOnly(key) || (canEditAll && !isSameValue(form[key], defaults[key]));
 
 /**
  * The POST body: required fields always, optional ones only when filled. A staff-only field is sent only for a viewer who may
@@ -351,7 +347,7 @@ export function checkAllowedLanguages(
   can: (permission: string) => boolean,
   seed?: ProblemForm,
 ): FieldErrors {
-  const isChanged = !seed || !sameJson(form.allowedLanguages, seed.allowedLanguages);
+  const isChanged = !seed || !isSameValue(form.allowedLanguages, seed.allowedLanguages);
   return can(EDIT_ALL_PROBLEM) && isChanged && form.allowedLanguages.length === 0
     ? { allowedLanguages: translate('admin.problems.general.errors.languages') }
     : {};
