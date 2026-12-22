@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Search, X } from 'lucide-vue-next';
-import { onBeforeUnmount, ref, useTemplateRef, watch } from 'vue';
+import { onBeforeUnmount, ref, useTemplateRef } from 'vue';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import {
   InputGroup,
@@ -13,38 +13,21 @@ import { useSplitAttrs } from './split-attrs';
 
 /**
  * The search box of a list (shadcn `InputGroup`): magnifier at the left, 16 px text on touch, a control tall (44 px on touch;
- * 36 px, 32 in admin), and a clear button once there is text (`clearable`, on by default). `debounce` (ms) delays `v-model`
- * after typing stops; without it every keystroke updates it. Clearing applies to `v-model` at once; the typed text then flies down
- * and fades (transitions.dev 13, reduced form: no mirror layer or per-word glow, `t-clear-out` on the input) before the box empties. `label` is the accessible name; `class`
- * goes to the frame, other attributes (`maxlength`, `@keydown`) to the input.
+ * 36 px, 32 in admin), and a clear button once there is text (`clearable`, on by default). Clearing empties the box at once
+ * while a copy of the old text flies down and fades (transitions.dev 13, reduced form: no per-word glow). `label` is the
+ * accessible name; `class` goes to the frame, other attributes (`maxlength`, `@keydown`) to the input.
  */
 defineOptions({ inheritAttrs: false });
-const props = withDefaults(
-  defineProps<{ label: string; placeholder?: string; debounce?: number; clearable?: boolean }>(),
-  { placeholder: undefined, debounce: 0, clearable: true },
-);
+withDefaults(defineProps<{ label: string; placeholder?: string; clearable?: boolean }>(), {
+  placeholder: undefined,
+  clearable: true,
+});
 const model = defineModel<string>({ default: '' });
 const { frame, input } = useSplitAttrs();
-const typed = ref(model.value);
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-watch(typed, (text) => {
-  clearTimeout(timer);
-  if (!props.debounce || text === '') return commit(text);
-  timer = setTimeout(() => commit(text), props.debounce);
-});
-watch(model, (text) => {
-  if (timer === undefined && !clearing.value && text !== typed.value) typed.value = text;
-});
-onBeforeUnmount(() => clearTimeout(timer));
-
-function commit(text: string) {
-  timer = undefined;
-  if (text !== model.value) model.value = text;
-}
-const field = useTemplateRef<{ $el: HTMLElement }>('field');
+const field = useTemplateRef<{ $el: HTMLInputElement }>('field');
 const motion = useMotionAllowed();
-const clearing = ref(false);
+/** The cleared text while it animates out, and where it stood in the frame. */
+const leaving = ref<{ text: string; left: string } | null>(null);
 let clearTimer: ReturnType<typeof setTimeout> | undefined;
 onBeforeUnmount(() => clearTimeout(clearTimer));
 
@@ -56,20 +39,17 @@ function clearMs(): number {
 }
 /** The clear button goes away with the text, so focus moves back to the box (it would otherwise fall to the page). */
 function clear() {
-  if (clearing.value) return;
-  field.value?.$el.focus();
-  if (!motion.value) {
-    typed.value = '';
-    return;
+  const box = field.value?.$el;
+  box?.focus();
+  if (box && motion.value) {
+    leaving.value = {
+      text: model.value,
+      left: `${box.offsetLeft + parseFloat(getComputedStyle(box).paddingLeft || '0')}px`,
+    };
+    clearTimeout(clearTimer);
+    clearTimer = setTimeout(() => (leaving.value = null), clearMs());
   }
-  clearing.value = true;
-  const was = typed.value;
-  clearTimeout(timer);
-  commit('');
-  clearTimer = setTimeout(() => {
-    clearing.value = false;
-    if (typed.value === was) typed.value = '';
-  }, clearMs());
+  model.value = '';
 }
 </script>
 
@@ -81,17 +61,24 @@ function clear() {
     <InputGroupInput
       ref="field"
       v-bind="input"
-      v-model="typed"
+      v-model="model"
       type="search"
       :aria-label="label"
       :placeholder="placeholder ?? label"
       :class="[
         GROUP_INPUT_CLASSES,
         'appearance-none [&::-webkit-search-cancel-button]:hidden',
-        clearing && 't-clear-out',
+        leaving && 'placeholder:text-transparent',
       ]"
     />
-    <InputGroupAddon v-if="clearable && typed && !clearing" align="inline-end" class="py-0">
+    <span
+      v-if="leaving && !model"
+      aria-hidden="true"
+      class="t-clear-out pointer-events-none absolute right-2.5 truncate text-base md:text-sm"
+      :style="{ left: leaving.left }"
+      >{{ leaving.text }}</span
+    >
+    <InputGroupAddon v-if="clearable && model" align="inline-end" class="py-0">
       <InputGroupButton
         size="icon-sm"
         class="touch:size-11"
