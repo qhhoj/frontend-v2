@@ -29,7 +29,7 @@ const router = useRouter();
 const locale = useLocaleStore();
 /** The filter lives in the URL: every change in the filter bar is written there, and the list reads it back. */
 const applied = computed(() => filtersFromQuery(route.query));
-const { data, isPending, error, refetch } = useAdminSubmissionListQuery(() =>
+const { data, isPending, isPlaceholderData, error, refetch } = useAdminSubmissionListQuery(() =>
   listQueryOf(applied.value),
 );
 const metaQuery = useProblemMetaQuery();
@@ -41,11 +41,10 @@ const allMatching = ref(false);
 const outcome = ref<RejudgeOutcome | null>(null);
 const dialogs = useTemplateRef('dialogs');
 
-/** A new filter or page starts a new selection: ids from another filter must not ride along. */
-watch(applied, () => clearSelection());
-watch(selected, (ids) => {
-  if (ids.size === 0) allMatching.value = false;
-});
+/** A new filter or page starts a new selection, and again once its rows replace the old ones still on screen. */
+watch([applied, isPlaceholderData], () => clearSelection());
+/** Ticking or unticking a row after "every match" means these rows, not every match. */
+watch(selected, () => (allMatching.value = false));
 function clearSelection() {
   selected.value = new Set();
   allMatching.value = false;
@@ -65,7 +64,7 @@ const canSelectAll = computed(
   () =>
     applied.value.statuses.length === 0 &&
     !allMatching.value &&
-    selected.value.size >= items.value.length &&
+    items.value.every((item) => selected.value.has(item.id)) &&
     total.value > items.value.length,
 );
 const body = computed(() =>
