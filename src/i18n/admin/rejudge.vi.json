@@ -10,7 +10,7 @@
     "resultsHint": "Bỏ trống là mọi kết quả.",
     "force": "Cả bài nộp đã bị khóa",
     "forceHint": "Mặc định bỏ qua bài nộp đã qua thời điểm khóa chấm.",
-    "lockedNote": "Luôn bỏ qua bài nộp đang được máy chấm giữ và bài nộp chờ chấm lần cuối của kỳ thi.",
+    "lockedNote": "Luôn bỏ qua bài nộp đang được máy chấm giữ, bài nộp chờ chấm lần cuối của kỳ thi và bài nộp bị từ chối (RJ).",
     "reset": "Đặt lại",
     "submit": "Chấm lại các bài nộp này",
     "contest": "Mã kỳ thi",

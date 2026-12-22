@@ -33,11 +33,14 @@ export const emptyRejudgeFilter = (): RejudgeFilter => ({
   force: false,
 });
 
+/** The verdicts a batch can reach: it leaves rejected submissions alone. */
+export const BATCH_RESULT_CODES = SUBMISSION_RESULT_CODES.filter((code) => code !== 'RJ');
+
 /** One-click verdict sets for the usual cleanups after a judge or compiler fix. */
 export const RESULT_PRESETS = {
   internalErrors: ['IE'],
   compileErrors: ['CE'],
-  notAccepted: SUBMISSION_RESULT_CODES.filter((code) => code !== 'AC'),
+  notAccepted: BATCH_RESULT_CODES.filter((code) => code !== 'AC'),
 } as const satisfies Record<string, readonly SubmissionResult[]>;
 export type ResultPreset = keyof typeof RESULT_PRESETS;
 

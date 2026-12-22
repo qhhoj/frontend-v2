@@ -10,7 +10,7 @@
     "resultsHint": "Leave empty for every result.",
     "force": "Include locked submissions",
     "forceHint": "By default submissions past their lock time are skipped.",
-    "lockedNote": "Submissions still held by a judge and the final-judging submissions of a contest are always skipped.",
+    "lockedNote": "Submissions still held by a judge, the final-judging submissions of a contest and rejected submissions (RJ) are always skipped.",
     "reset": "Reset",
     "submit": "Rejudge these submissions",
     "contest": "Contest key",

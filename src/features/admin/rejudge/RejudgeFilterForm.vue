@@ -3,7 +3,6 @@ import { computed } from 'vue';
 import type { Language } from '@/api/types/problems';
 import LanguageLabel from '@/components/language/LanguageLabel.vue';
 import { languageById } from '@/components/language/language-by-id';
-import { SUBMISSION_RESULT_CODES } from '@/api/types/submissions';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
 import Chip from '@/components/ui/Chip.vue';
@@ -14,7 +13,7 @@ import AdminDateTimeField from '../ui/form/AdminDateTimeField.vue';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import { needsPermissionText } from '../ui/permission-text';
 import type { FieldErrors } from '../ui/admin-errors';
-import { RESULT_PRESETS, isSiteWide } from './rejudge-filter';
+import { BATCH_RESULT_CODES, RESULT_PRESETS, isSiteWide } from './rejudge-filter';
 import type { RejudgeFilter, ResultPreset } from './rejudge-filter';
 
 const props = defineProps<{ languages: Language[]; errors: FieldErrors }>();
@@ -125,7 +124,7 @@ function toggle<Item>(list: Item[], value: Item) {
             :aria-label="$t('admin.rejudge.filter.results')"
           >
             <Chip
-              v-for="code in SUBMISSION_RESULT_CODES"
+              v-for="code in BATCH_RESULT_CODES"
               :key="code"
               size="md"
               class="font-mono"
