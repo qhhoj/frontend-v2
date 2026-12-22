@@ -16,7 +16,7 @@ import ShareLinkBox from './ShareLinkBox.vue';
 import TakedownDialog from './TakedownDialog.vue';
 import { expiryMessage } from './share-expiry';
 import { sizeText } from './paste-size';
-import { shareFailureOf } from './share-failure';
+import { shareFailureKey } from './share-failure';
 import { useDeleteShare, useRestoreShare } from './shares.queries';
 
 /**
@@ -43,8 +43,7 @@ async function run(action: () => Promise<unknown>) {
     await action();
     return true;
   } catch (error) {
-    const failure = shareFailureOf(error);
-    failureKey.value = failure.kind === 'other' ? failure.key : 'errors.generic';
+    failureKey.value = shareFailureKey(error);
     return false;
   }
 }

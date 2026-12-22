@@ -9,7 +9,6 @@ import {
   fetchShare,
   fetchShareReports,
   fetchShares,
-  reportShare,
   restoreShare,
   settleShareReports,
   takedownShare,
@@ -79,18 +78,6 @@ export const useTakedownShare = () =>
     takedownShare(code, reason),
   );
 export const useRestoreShare = () => useSharesMutation(restoreShare);
-export const useReportShare = () =>
-  useMutation({
-    mutationFn: ({
-      code,
-      reason,
-      note,
-    }: {
-      code: string;
-      reason: Parameters<typeof reportShare>[1];
-      note: string;
-    }) => reportShare(code, reason, note),
-  });
 
 /** The staff queue (`judge.manage_share`); `isEnabled` false keeps it idle. */
 export const useShareReportsQuery = (
