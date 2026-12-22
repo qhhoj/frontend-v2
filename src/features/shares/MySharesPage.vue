@@ -20,7 +20,7 @@ import { useLocaleStore } from '@/stores/locale.store';
 import SettingsLayout from '@/features/account/settings/SettingsLayout.vue';
 import EditShareDialog from './EditShareDialog.vue';
 import { expiryMessage } from './share-expiry';
-import { shareFailureOf } from './share-failure';
+import { shareFailureKey } from './share-failure';
 import { shareUrl } from './share-url';
 import { useDeleteShare, useMySharesQuery } from './shares.queries';
 
@@ -89,8 +89,7 @@ async function removeShare() {
     await remove.mutateAsync(deleting.value.code);
     toast.show({ text: translate('share.delete.done') });
   } catch (failure) {
-    const reason = shareFailureOf(failure);
-    failureKey.value = reason.kind === 'other' ? reason.key : 'errors.generic';
+    failureKey.value = shareFailureKey(failure);
   }
   deleting.value = null;
 }
