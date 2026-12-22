@@ -1,6 +1,5 @@
 {
   "tab": "Ghost",
-  "lead": "Thứ hạng lịch sử của một kỳ thi thật, hiện như dòng ghost trong phát lại và bảng ảo.",
   "unsupported": "Thể thức nộp bài cuối không hỗ trợ ghost: điểm chỉ có sau khi chấm lần cuối.",
   "import": {
     "title": "Nhập ghost từ CSV",
