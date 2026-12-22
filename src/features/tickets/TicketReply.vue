@@ -33,8 +33,9 @@ const canSend = computed(
 );
 const { isPending, error, mutate } = useMutation({
   mutationFn: (body: string) => postTicketMessage(props.ticketId, body),
-  onSuccess: () => {
-    draft.value = '';
+  onSuccess: (_answer, sent) => {
+    // What was typed while the reply was being sent stays.
+    if (text.value === sent) draft.value = '';
     insertedText.value = '';
     emit('sent');
     return client.invalidateQueries({ queryKey: ['tickets'] });
