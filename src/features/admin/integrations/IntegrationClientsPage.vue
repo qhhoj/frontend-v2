@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useTemplateRef } from 'vue';
 import { openWhileSet } from '@/lib/open-while-set';
 import { onBeforeRouteLeave, useRoute } from 'vue-router';
 import { revokeIntegrationClient } from '@/api/integration-clients.api';
@@ -28,8 +28,13 @@ const { data, isPending, error, refetch } = useIntegrationClientsQuery(page);
 const clients = computed(() => data.value?.items ?? []);
 /** The key shown once lives here, outside QueryState, so a refetch cannot unmount it; dropped on close and on leave. */
 const revealed = ref<CreatedIntegrationClient | null>(null);
+const createForm = useTemplateRef<InstanceType<typeof IntegrationClientForm>>('createForm');
+/** The key is shown once, by this page: neither the drawer nor the page closes while it is being minted. */
+const isMinting = computed(() => createForm.value?.isPending ?? false);
 onBeforeRouteLeave(() => {
+  if (isMinting.value) return false;
   revealed.value = null;
+  return true;
 });
 const keyTexts = computed(() => ({
   warning: translate('admin.integrations.key.warning'),
@@ -59,6 +64,9 @@ const tableRegion = () => document.getElementById('integration-table');
  * drawer's focus return does not pull focus out of the dialog.
  */
 const isCreateOpen = ref(false);
+const closeCreate = () => {
+  if (!isMinting.value) isCreateOpen.value = false;
+};
 let minted: CreatedIntegrationClient | null = null;
 function onCreated(client: CreatedIntegrationClient) {
   minted = client;
@@ -108,14 +116,16 @@ function onDrawerHidden() {
       </template>
     </IntegrationClientsTable>
     <AdminDrawer
-      v-model:visible="isCreateOpen"
+      :visible="isCreateOpen"
       :title="$t('admin.integrations.form.title')"
+      @update:visible="(open) => open || closeCreate()"
       @hide="onDrawerHidden"
     >
       <IntegrationClientForm
+        ref="createForm"
         :is-locked="isLocked"
         @created="onCreated"
-        @cancel="isCreateOpen = false"
+        @cancel="closeCreate"
       />
     </AdminDrawer>
     <ConfirmDialog
