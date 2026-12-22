@@ -34,6 +34,8 @@ it('refreshes the language lists of the problem forms after a save', async () =>
   language.form.name = 'C++20 (GCC 14)';
   await language.submit();
   expect(language.errors.value).toEqual({});
-  const refreshed = invalidate.mock.calls.map(([filter]) => filter?.queryKey);
+  const refreshed = invalidate.mock.calls.map(
+    ([filter]) => (filter as { queryKey?: unknown } | undefined)?.queryKey,
+  );
   expect(refreshed).toEqual(expect.arrayContaining(META_KEYS));
 });
