@@ -18,28 +18,27 @@ const SEND = 'POST /comments/pages/problem/aplusb';
 const viewer = sessionUser();
 const author = (id: string) => ({ id, username: `u-${id}`, displayName: '', rating: null });
 
-const comment = (id: string, overrides: Partial<Comment> = {}): Comment =>
-  ({
-    id,
-    author: author('other'),
-    body: `body ${id}`,
-    bodyHtml: `<p>body ${id}</p>`,
-    canDelete: false,
-    canEdit: false,
-    collapsed: false,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    deleted: false,
-    depth: 0,
-    hidden: false,
-    hiddenBy: null,
-    number: null,
-    parentId: null,
-    revisions: 0,
-    score: 3,
-    viewerVote: 0,
-    ...overrides,
-  }) as Comment;
+const comment = (id: string, overrides: Partial<Comment> = {}): Comment => ({
+  id,
+  author: author('other'),
+  body: `body ${id}`,
+  bodyHtml: `<p>body ${id}</p>`,
+  canDelete: false,
+  canEdit: false,
+  collapsed: false,
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+  deleted: false,
+  depth: 0,
+  hidden: false,
+  hiddenBy: null,
+  number: null,
+  parentId: null,
+  revisions: 0,
+  score: 3,
+  viewerVote: 0,
+  ...overrides,
+});
 
 const threadPage = (comments: Comment[], overrides: Partial<CommentThreadPage> = {}) =>
   ({
@@ -75,7 +74,7 @@ const composerText = (wrapper: VueWrapper) =>
 
 beforeEach(() => {
   isShown.value = true;
-  vi.mocked(Element.prototype.scrollIntoView).mockClear();
+  vi.spyOn(Element.prototype, 'scrollIntoView').mockClear();
 });
 
 it('scrolls to a linked comment once, not again when the list is read again', async () => {
@@ -86,12 +85,12 @@ it('scrolls to a linked comment once, not again when the list is read again', as
     },
     '/#comment-b',
   );
-  expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+  expect(vi.spyOn(Element.prototype, 'scrollIntoView')).toHaveBeenCalledTimes(1);
   const before = calls.length;
   await queryClient.invalidateQueries();
   await flushPromises();
   expect(calls.length).toBeGreaterThan(before);
-  expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+  expect(vi.spyOn(Element.prototype, 'scrollIntoView')).toHaveBeenCalledTimes(1);
 });
 
 it('keeps what is typed while a comment is being sent', async () => {
@@ -175,7 +174,7 @@ it('goes to the page that holds the comment just sent', async () => {
   await vi.waitFor(() => expect(router.currentRoute.value.query.commentPage).toBeUndefined());
   await flushPromises();
   expect(wrapper.text()).toContain('body new');
-  expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+  expect(vi.spyOn(Element.prototype, 'scrollIntoView')).toHaveBeenCalledTimes(1);
 });
 
 it('says a reply was sent when its long thread does not show it', async () => {

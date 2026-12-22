@@ -19,10 +19,14 @@ const ticket = {
   can: { assign: true, editNotes: true, markGood: true },
 } as unknown as TicketDetail;
 
+/** The first visit of a page loads its chunk. */
+const LAZY = { timeout: 10_000 };
+vi.setConfig({ testTimeout: 20_000 });
+
 const openNewTicket = async (routes: Record<string, MockHandler> = {}) => {
   mockApi({ 'GET /auth/me': signedIn(), 'GET /profile': ok(profile()), ...routes });
   const app = await mountApp('/tickets/new');
-  await vi.waitFor(() => app.wrapper.get('textarea[name="body"]'));
+  await vi.waitFor(() => app.wrapper.get('textarea[name="body"]'), LAZY);
   return app;
 };
 
@@ -58,7 +62,7 @@ it('puts a refused link beside its field, and a sent ticket opens without a ques
   await flushPromises();
   expect(wrapper.get('textarea[name="body"]').attributes('readonly')).toBeDefined();
   release();
-  await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('ticket'));
+  await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('ticket'), LAZY);
 });
 
 it('keeps a reply typed while the last one is being sent', async () => {
@@ -85,7 +89,7 @@ it.each([
   await wrapper.get(field).setValue('a b');
   release();
   await flushPromises();
-  await wrapper.setProps({ ticket: { ...ticket, ...saved } });
+  await wrapper.setProps({ ticket: { ...ticket, ...saved } } as object);
   expect(wrapper.get<HTMLInputElement>(field).element.value).toBe('a b');
 });
 

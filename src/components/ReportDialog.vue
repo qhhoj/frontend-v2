@@ -41,7 +41,7 @@ async function submit() {
   isBusy.value = true;
   failureKey.value = null;
   try {
-    await props.send(reason.value as Reason, note.value.trim());
+    await props.send(reason.value, note.value.trim());
     visible.value = false;
     emit('sent');
   } catch (error) {
