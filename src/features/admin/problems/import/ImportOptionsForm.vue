@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRight, FileArchive } from 'lucide-vue-next';
+import { ChevronRight, FileArchive } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import type { ImportOptions } from '@/api/types/problem-imports';
 import { formatFileSize } from '@/lib/format';

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import PageHeader from '@/components/ui/PageHeader.vue';
-import { FilePen, Pencil, Rss } from 'lucide-vue-next';
+import { FilePen, Pencil, Rss } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import NumberedPager from '@/components/NumberedPager.vue';

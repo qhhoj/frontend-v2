@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pencil, Send, Trash2 } from 'lucide-vue-next';
+import { Pencil, Send, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { deleteAnnouncement, resendAnnouncement } from '@/api/contest-editing.api';
 import type { Announcement } from '@/api/types/contest-editing';

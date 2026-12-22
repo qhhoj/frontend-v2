@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, Ellipsis } from 'lucide-vue-next';
+import { ChevronLeft, Ellipsis } from '@lucide/vue';
 import { useSlots } from 'vue';
 import { staggerOnMount } from '@/lib/use-stagger';
 import type { RouteLocationRaw } from 'vue-router';

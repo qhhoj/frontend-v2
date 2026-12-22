@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, ChevronUp, Maximize2 } from 'lucide-vue-next';
+import { ChevronDown, ChevronUp, Maximize2 } from '@lucide/vue';
 import { ref } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import IconButton from '@/components/ui/IconButton.vue';

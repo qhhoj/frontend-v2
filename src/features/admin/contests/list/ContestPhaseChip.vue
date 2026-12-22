@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarClock, CircleCheck, CirclePlay } from 'lucide-vue-next';
+import { CalendarClock, CircleCheck, CirclePlay } from '@lucide/vue';
 import type { ContestPhase } from '@/api/types/contests';
 import AdminChip from '../../ui/AdminChip.vue';
 import type { ChipTone } from '../../ui/AdminChip.vue';

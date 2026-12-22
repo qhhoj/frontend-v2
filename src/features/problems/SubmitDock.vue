@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Maximize2, Minimize2, X } from 'lucide-vue-next';
+import { Maximize2, Minimize2, X } from '@lucide/vue';
 import { computed, nextTick, ref } from 'vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import type { ProblemDetail } from '@/api/types/problems';

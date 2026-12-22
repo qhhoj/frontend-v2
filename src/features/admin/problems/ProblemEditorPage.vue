@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { ArrowUpRight, Check, Copy, Globe, Lightbulb, Lock, Minus, Users } from 'lucide-vue-next';
+import { ArrowUpRight, Check, Copy, Globe, Lightbulb, Lock, Minus, Users } from '@lucide/vue';
 import { loadErrorOf } from '@/api/load-error';
 import type { EditableProblem } from '@/api/types/problem-editing';
 import QueryState from '@/components/QueryState.vue';

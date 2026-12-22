@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Send } from 'lucide-vue-next';
+import { Send } from '@lucide/vue';
 import { nextTick, onBeforeUnmount, onMounted } from 'vue';
 import Card from '@/components/ui/Card.vue';
 import AppButton from '@/components/ui/AppButton.vue';

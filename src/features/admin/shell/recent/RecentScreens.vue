@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { History } from 'lucide-vue-next';
+import { History } from '@lucide/vue';
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useSessionStore } from '@/stores/session.store';

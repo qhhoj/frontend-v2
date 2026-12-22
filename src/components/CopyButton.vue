@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue';
-import { Check, Copy } from 'lucide-vue-next';
+import { Check, Copy } from '@lucide/vue';
 import { buttonClasses } from '@/components/ui/button-classes';
 import TextSwap from '@/components/ui/TextSwap.vue';
 import { COPIED_FEEDBACK_MS, clipboardAvailable, copyText } from '@/lib/clipboard';

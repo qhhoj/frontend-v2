@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Fingerprint, LoaderCircle, LogOut } from 'lucide-vue-next';
+import { Fingerprint, LoaderCircle, LogOut } from '@lucide/vue';
 import { computed, nextTick, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { verifyTotp } from '@/api/auth.api';

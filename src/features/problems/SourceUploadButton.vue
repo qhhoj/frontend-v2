@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Upload } from 'lucide-vue-next';
+import { Upload } from '@lucide/vue';
 import { computed, useId } from 'vue';
 import { buttonClasses } from '@/components/ui/button-classes';
 

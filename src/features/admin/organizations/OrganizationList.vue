@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EyeOff } from 'lucide-vue-next';
+import { EyeOff } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, LayoutDashboard } from 'lucide-vue-next';
+import { ChevronDown, LayoutDashboard } from '@lucide/vue';
 import { computed, useId } from 'vue';
 import { useRoute } from 'vue-router';
 import { useSessionStore } from '@/stores/session.store';

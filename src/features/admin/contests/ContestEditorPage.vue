@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { formatLabel } from '@/lib/contest-format';
-import { ArrowUpRight, Copy, Trash2, Users } from 'lucide-vue-next';
+import { ArrowUpRight, Copy, Trash2, Users } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { computed } from 'vue';
 import Menu from '@/components/ui/Menu.vue';
 import type { MenuEntry } from '@/components/ui/Menu.vue';

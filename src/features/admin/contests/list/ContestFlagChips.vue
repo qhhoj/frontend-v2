@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { serverNow } from '@/lib/server-clock';
-import { Building2, EyeOff, Hourglass, Lock, LockKeyhole, TrendingUp } from 'lucide-vue-next';
+import { Building2, EyeOff, Hourglass, Lock, LockKeyhole, TrendingUp } from '@lucide/vue';
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import type { ContestListItem } from '@/api/types/contests';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Plus, Tags } from 'lucide-vue-next';
+import { Plus, Tags } from '@lucide/vue';
 import { openWhileSet } from '@/lib/open-while-set';
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';

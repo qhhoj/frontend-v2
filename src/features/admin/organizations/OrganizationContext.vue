@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ExternalLink, RefreshCw } from 'lucide-vue-next';
+import { ExternalLink, RefreshCw } from '@lucide/vue';
 import { computed } from 'vue';
 import { recalculateOrganization } from '@/api/organizations-admin.api';
 import type { OrganizationDetail } from '@/api/types/organizations';

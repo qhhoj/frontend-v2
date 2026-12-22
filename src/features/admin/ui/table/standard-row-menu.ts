@@ -1,4 +1,4 @@
-import { Copy, ExternalLink, Trash2 } from 'lucide-vue-next';
+import { Copy, ExternalLink, Trash2 } from '@lucide/vue';
 import type { RouteLocationRaw } from 'vue-router';
 import { translate } from '@/i18n';
 import type { RowMenuItem } from './AdminRowMenu.vue';

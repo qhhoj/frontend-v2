@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleCheck, CircleX, Clock, LoaderCircle, TriangleAlert } from 'lucide-vue-next';
+import { CircleCheck, CircleX, Clock, LoaderCircle, TriangleAlert } from '@lucide/vue';
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import { formatAgoCompact } from '@/lib/format-date';

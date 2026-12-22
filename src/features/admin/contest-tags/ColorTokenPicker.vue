@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check } from 'lucide-vue-next';
+import { Check } from '@lucide/vue';
 import { useId } from 'vue';
 import type { TagColor } from '@/api/types/tag-color';
 import { TAG_COLOR_CLASSES, TAG_COLORS } from '@/features/contests/tag-colors';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Award, Check, Clock, Cpu } from 'lucide-vue-next';
+import { Award, Check, Clock, Cpu } from '@lucide/vue';
 import { computed } from 'vue';
 import type { ContestDetail } from '@/api/types/contests';
 import type { ProblemDetail } from '@/api/types/problems';

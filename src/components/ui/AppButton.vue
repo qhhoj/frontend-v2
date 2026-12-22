@@ -3,7 +3,7 @@ import { Comment, Text, computed, h, ref, useAttrs, useId, useSlots } from 'vue'
 import type { VNode } from 'vue';
 import { RouterLink } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
-import { LoaderCircle } from 'lucide-vue-next';
+import { LoaderCircle } from '@lucide/vue';
 import { buttonClasses } from './button-classes';
 import type { ButtonSize, ButtonTone } from './button-classes';
 import TextSwap from './TextSwap.vue';

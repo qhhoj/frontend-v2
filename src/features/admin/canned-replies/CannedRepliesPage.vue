@@ -2,7 +2,7 @@
 import { useQueryClient } from '@tanstack/vue-query';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Pencil, Trash2 } from 'lucide-vue-next';
+import { Pencil, Trash2 } from '@lucide/vue';
 import { deleteCannedReply } from '@/api/ticket-canned-replies.api';
 import type { CannedReply } from '@/api/types/tickets';
 import { CANNED_REPLIES_MAX } from '@/api/types/tickets';

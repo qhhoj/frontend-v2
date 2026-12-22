@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Card from '@/components/ui/Card.vue';
 import { computed } from 'vue';
-import { ChevronRight, Plus } from 'lucide-vue-next';
+import { ChevronRight, Plus } from '@lucide/vue';
 import InlineBit from '@/components/InlineBit.vue';
 import type { OrganizationDetail } from '@/api/types/organizations';
 import AppButton from '@/components/ui/AppButton.vue';

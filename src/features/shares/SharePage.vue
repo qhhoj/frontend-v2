@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Flag } from 'lucide-vue-next';
+import { Flag } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { ApiError } from '@/api/client';

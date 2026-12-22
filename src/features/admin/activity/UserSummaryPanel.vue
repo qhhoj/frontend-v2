@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query';
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import { computed, ref, useTemplateRef } from 'vue';
 import { deleteUserActivity, fetchActivitySummary } from '@/api/activity-admin.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';

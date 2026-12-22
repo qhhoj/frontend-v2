@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link2, Pencil, Plus, Trash2 } from 'lucide-vue-next';
+import { Link2, Pencil, Plus, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CONTEST_TAG_PAGE_SIZE, deleteContestTag } from '@/api/contest-tags.api';

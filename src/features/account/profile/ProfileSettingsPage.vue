@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Notice from '@/components/ui/Notice.vue';
-import { UserRound } from 'lucide-vue-next';
+import { UserRound } from '@lucide/vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
 import { computed, nextTick, ref } from 'vue';

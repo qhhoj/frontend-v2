@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { problemTypeLabel } from './problem-type-label';
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { CatalogItem } from '@/api/types/problems';
 import { toolbarControlClass } from '@/components/toolbar-classes';

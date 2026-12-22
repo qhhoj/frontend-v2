@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleHelp, Star } from 'lucide-vue-next';
+import { CircleHelp, Star } from '@lucide/vue';
 import { ref, useId } from 'vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import { TOGGLE } from '../ui/controls';

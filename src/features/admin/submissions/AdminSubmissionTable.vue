@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Copy, ExternalLink } from 'lucide-vue-next';
+import { Copy, ExternalLink } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { NumberedPageMeta } from '@/api/client';

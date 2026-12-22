@@ -2,7 +2,7 @@
 import SegmentedControl from '@/components/ui/SegmentedControl.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
-import { Pause, Play } from 'lucide-vue-next';
+import { Pause, Play } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { formatDuration } from '@/lib/format';
 import type { SolveMark } from './replay-timeline';

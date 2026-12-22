@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Smartphone } from 'lucide-vue-next';
+import { Smartphone } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';

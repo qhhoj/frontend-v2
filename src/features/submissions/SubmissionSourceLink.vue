@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Code } from 'lucide-vue-next';
+import { Code } from '@lucide/vue';
 
 /** The code icon that opens the submission at its source. */
 defineProps<{ id: string }>();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Plus, X } from 'lucide-vue-next';
+import { Plus, X } from '@lucide/vue';
 import type { LanguageOption } from '@/api/types/problem-editing';
 import LanguageLabel from '@/components/language/LanguageLabel.vue';
 import { languageById } from '@/components/language/language-by-id';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { History, Info, RotateCcw } from 'lucide-vue-next';
+import { History, Info, RotateCcw } from '@lucide/vue';
 import { ref } from 'vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import Popover from '@/components/ui/Popover.vue';

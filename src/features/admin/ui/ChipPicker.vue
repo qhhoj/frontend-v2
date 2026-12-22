@@ -3,7 +3,7 @@ import { computed, ref, useId } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { failureTextOf, isNotFound } from './admin-errors';
 import { needsPermissionText } from './permission-text';
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { registerChipBox } from './chip-commits';
 import { useChipSuggestions } from './use-chip-suggestions';

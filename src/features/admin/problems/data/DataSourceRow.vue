@@ -7,7 +7,7 @@ import AdminStatus from '../../ui/AdminStatus.vue';
 import { failureReasonOf } from '../failure-reason';
 import { acceptOfExtensions, SOURCE_EXTENSIONS, SOURCE_MAX_BYTES } from '../limits';
 import type { UploadableSource } from '../limits';
-import { Trash2 } from 'lucide-vue-next';
+import { Trash2 } from '@lucide/vue';
 import { iconButtonClass } from '../../ui/controls';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import { useAdminMutation } from '../../ui/use-admin-mutation';

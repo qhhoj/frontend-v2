@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends object">
-import { Check, ChevronDown, LoaderCircle, X } from 'lucide-vue-next';
+import { Check, ChevronDown, LoaderCircle, X } from '@lucide/vue';
 import { computed, ref, useAttrs, watch } from 'vue';
 import {
   Command,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
+import { Pencil, Plus, Trash2 } from '@lucide/vue';
 import { computed, ref, toRef } from 'vue';
 import type { ProblemTag } from '@/api/types/organization-problems';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';

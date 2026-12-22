@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue';
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import Chip from '@/components/ui/Chip.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { translate } from '@/i18n';

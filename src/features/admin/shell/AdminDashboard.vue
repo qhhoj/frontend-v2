@@ -6,7 +6,7 @@ import SplitLayout from '@/components/ui/SplitLayout.vue';
 import type { MenuEntry } from '@/components/ui/Menu.vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CloudDownload, Plus, Trophy } from 'lucide-vue-next';
+import { CloudDownload, Plus, Trophy } from '@lucide/vue';
 import { useSessionStore } from '@/stores/session.store';
 import { canUseAdmin } from '../admin-access';
 import { ADMIN_SCREENS, adminRouteName } from '../admin-screens';

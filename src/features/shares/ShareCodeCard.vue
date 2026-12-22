@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Download, ExternalLink } from 'lucide-vue-next';
+import { Download, ExternalLink } from '@lucide/vue';
 import { computed, ref, watchEffect } from 'vue';
 import { API_BASE } from '@/api/client';
 import type { ShareView } from '@/api/types/shares';

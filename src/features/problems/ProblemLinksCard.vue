@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BookOpen, ExternalLink, Flag, ListChecks, Trophy } from 'lucide-vue-next';
+import { BookOpen, ExternalLink, Flag, ListChecks, Trophy } from '@lucide/vue';
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';

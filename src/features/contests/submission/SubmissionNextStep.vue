@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRight } from 'lucide-vue-next';
+import { ChevronRight } from '@lucide/vue';
 import type { ContestProblem } from '@/api/types/contests';
 
 /** Under the result in the viewer's running contest: the next problem one click away. */

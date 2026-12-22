@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useQueryClient } from '@tanstack/vue-query';
-import { Globe, Lightbulb, Lock } from 'lucide-vue-next';
+import { Globe, Lightbulb, Lock } from '@lucide/vue';
 import { updateProblem } from '@/api/problem-editing.api';
 import type { EditableProblem } from '@/api/types/problem-editing';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';

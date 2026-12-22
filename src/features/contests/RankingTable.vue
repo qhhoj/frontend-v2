@@ -2,7 +2,7 @@
 import Chip from '@/components/ui/Chip.vue';
 import UserLink from '@/components/UserLink.vue';
 import RankColumnHeader from '@/components/RankColumnHeader.vue';
-import { Star } from 'lucide-vue-next';
+import { Star } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { focusTableRow } from '@/lib/focus-table-row';
 import { medalClass } from '@/lib/medal';

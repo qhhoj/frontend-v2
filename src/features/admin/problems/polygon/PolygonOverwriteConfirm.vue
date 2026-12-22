@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { ArrowRight } from 'lucide-vue-next';
+import { ArrowRight } from '@lucide/vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import type { PolygonProblem } from '@/api/types/polygon';
 import { packageRevisionOf } from './polygon-preview';

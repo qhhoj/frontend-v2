@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RotateCw } from 'lucide-vue-next';
+import { RotateCw } from '@lucide/vue';
 import { computed } from 'vue';
 import type { Language } from '@/api/types/problems';
 import AppButton from '@/components/ui/AppButton.vue';

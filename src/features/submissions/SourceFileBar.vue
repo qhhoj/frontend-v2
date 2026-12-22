@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Download, ExternalLink } from 'lucide-vue-next';
+import { Download, ExternalLink } from '@lucide/vue';
 import { computed } from 'vue';
 import { API_BASE } from '@/api/client';
 import CopyButton from '@/components/CopyButton.vue';

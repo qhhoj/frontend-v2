@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** Only for a viewer whose password is in a breach list: the guard sends them here from every page until it is changed. The voluntary change lives in the security settings. */
 import Notice from '@/components/ui/Notice.vue';
-import { LogOut } from 'lucide-vue-next';
+import { LogOut } from '@lucide/vue';
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import AppButton from '@/components/ui/AppButton.vue';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bell } from 'lucide-vue-next';
+import { Bell } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { NotificationItem } from '@/api/types/notifications';
 import EmptyState from '@/components/EmptyState.vue';

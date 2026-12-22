@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CornerDownLeft, SlidersHorizontal, X } from 'lucide-vue-next';
+import { CornerDownLeft, SlidersHorizontal, X } from '@lucide/vue';
 import { onBeforeUnmount, ref, useId, watch } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
 import { useRouter } from 'vue-router';

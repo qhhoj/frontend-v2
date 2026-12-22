@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheck, LoaderCircle } from 'lucide-vue-next';
+import { BadgeCheck, LoaderCircle } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import Disclosure from '@/components/ui/Disclosure.vue';
 import Notice from '@/components/ui/Notice.vue';

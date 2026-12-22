@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef, toRaw } from 'vue';
-import { FileArchive } from 'lucide-vue-next';
+import { FileArchive } from '@lucide/vue';
 import { translate } from '@/i18n';
 import AdminStatus from '../../ui/AdminStatus.vue';
 import { buttonClass } from '../../ui/controls';

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Chip from '@/components/ui/Chip.vue';
-import { Check } from 'lucide-vue-next';
+import { Check } from '@lucide/vue';
 import { computed } from 'vue';
 import type { NotificationItem } from '@/api/types/notifications';
 import IconButton from '@/components/ui/IconButton.vue';

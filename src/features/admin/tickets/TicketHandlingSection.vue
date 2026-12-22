@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQueryClient } from '@tanstack/vue-query';
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { computed, reactive, watch } from 'vue';
 import { updateTicket } from '@/api/tickets.api';
 import type { TicketDetail, TicketPatch } from '@/api/types/tickets';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, ChevronUp } from 'lucide-vue-next';
+import { ChevronDown, ChevronUp } from '@lucide/vue';
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import type { VoteResponse, VoteScore } from '@/api/types/votes';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FileText } from 'lucide-vue-next';
+import { FileText } from '@lucide/vue';
 import type { ProblemDetail } from '@/api/types/problems';
 import AppButton from '@/components/ui/AppButton.vue';
 import { useLocaleStore } from '@/stores/locale.store';

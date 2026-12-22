@@ -1,4 +1,4 @@
-import { Cpu, FileArchive, FileCode2, FileText } from 'lucide-vue-next';
+import { Cpu, FileArchive, FileCode2, FileText } from '@lucide/vue';
 import type { Component } from 'vue';
 
 /**

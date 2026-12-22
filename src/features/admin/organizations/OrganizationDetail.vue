@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, EyeOff, X } from 'lucide-vue-next';
+import { ChevronLeft, EyeOff, X } from '@lucide/vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { loadErrorOf } from '@/api/load-error';

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMutation, useQueryClient } from '@tanstack/vue-query';
-import { Sparkles } from 'lucide-vue-next';
+import { Sparkles } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { updateContest } from '@/api/contest-editing.api';
 import type { ContestDetail } from '@/api/types/contests';

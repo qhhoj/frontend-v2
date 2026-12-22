@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Activity } from 'lucide-vue-next';
+import { Activity } from '@lucide/vue';
 import { testPolygonConnection } from '@/api/polygon.api';
 import type { PolygonTestResult } from '@/api/types/polygon';
 import type { Setting } from '@/api/types/settings-admin';

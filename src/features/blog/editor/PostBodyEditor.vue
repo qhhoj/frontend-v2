@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bold, Code, Italic, Link, List, ListOrdered, Sigma } from 'lucide-vue-next';
+import { Bold, Code, Italic, Link, List, ListOrdered, Sigma } from '@lucide/vue';
 import { nextTick, ref } from 'vue';
 import { renderPreview } from '@/api/admin-common.api';
 import type { PreviewSource } from '@/api/types/admin-common';

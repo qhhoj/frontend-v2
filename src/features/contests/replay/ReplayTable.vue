@@ -2,7 +2,7 @@
 import Chip from '@/components/ui/Chip.vue';
 import RankColumnHeader from '@/components/RankColumnHeader.vue';
 import RankingProblemHeader from '../RankingProblemHeader.vue';
-import { Ghost } from 'lucide-vue-next';
+import { Ghost } from '@lucide/vue';
 import { computed, ref, toRef, TransitionGroup } from 'vue';
 import UserName from '@/components/UserName.vue';
 import UserAvatar from '@/mascot/avatar/UserAvatar.vue';

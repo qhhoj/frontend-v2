@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ClipboardPaste } from 'lucide-vue-next';
+import { ClipboardPaste } from '@lucide/vue';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import CodeEditor from '@/components/CodeEditor.vue';

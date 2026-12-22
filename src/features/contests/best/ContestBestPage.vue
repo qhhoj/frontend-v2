@@ -2,7 +2,7 @@
 import Tabs from '@/components/ui/Tabs.vue';
 import type { TabItem } from '@/components/ui/Tabs.vue';
 import AppButton from '@/components/ui/AppButton.vue';
-import { Info, TriangleAlert } from 'lucide-vue-next';
+import { Info, TriangleAlert } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';

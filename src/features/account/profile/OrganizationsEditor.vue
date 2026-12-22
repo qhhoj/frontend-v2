@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Card from '@/components/ui/Card.vue';
-import { ArrowDown, ArrowUp, Building2, X } from 'lucide-vue-next';
+import { ArrowDown, ArrowUp, Building2, X } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { ProfileOrganization } from '@/api/types/profile';
 import Chip from '@/components/ui/Chip.vue';

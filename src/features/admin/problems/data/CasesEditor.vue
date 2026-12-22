@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { translate } from '@/i18n';
 import type { ProblemData } from '@/api/types/problem-data';
-import { Plus } from 'lucide-vue-next';
+import { Plus } from '@lucide/vue';
 import ScrollRegion from '@/components/ScrollRegion.vue';
 import { buttonClass } from '../../ui/controls';
 import AdminFormSection from '../../ui/form/AdminFormSection.vue';

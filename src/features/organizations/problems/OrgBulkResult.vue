@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, X } from 'lucide-vue-next';
+import { Check, X } from '@lucide/vue';
 import { computed } from 'vue';
 import type { BulkBody, BulkProblemsResult } from '@/api/types/organization-problems';
 import IconButton from '@/components/ui/IconButton.vue';

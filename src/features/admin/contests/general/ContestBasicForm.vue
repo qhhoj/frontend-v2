@@ -2,7 +2,7 @@
 import { formatLabel } from '@/lib/contest-format';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import type { ContestFormatName } from '@/api/types/contest-editing';
 import type { CreationOwner } from '../../creation/creation-owners';
 import AdminField from '../../ui/AdminField.vue';

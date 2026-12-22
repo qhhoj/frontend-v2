@@ -1,4 +1,4 @@
-import { Fingerprint, KeyRound, ShieldAlert, ShieldCheck, TriangleAlert } from 'lucide-vue-next';
+import { Fingerprint, KeyRound, ShieldAlert, ShieldCheck, TriangleAlert } from '@lucide/vue';
 import type { SecondFactorMethod } from '@/api/types/auth';
 
 /** What the viewer chose to use; the page starts on the app code when the account has one. */

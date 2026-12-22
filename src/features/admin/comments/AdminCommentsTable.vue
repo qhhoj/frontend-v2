@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Eye, EyeOff, Pencil } from 'lucide-vue-next';
+import { Eye, EyeOff, Pencil } from '@lucide/vue';
 import type { NumberedPageMeta } from '@/api/client';
 import type { AdminCommentItem } from '@/api/types/comments';
 import { formatDate } from '@/lib/format-date';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Minus } from 'lucide-vue-next';
+import { Minus } from '@lucide/vue';
 import { Checkbox } from '@/components/shadcn/checkbox';
 import CheckDraw from './CheckDraw.vue';
 

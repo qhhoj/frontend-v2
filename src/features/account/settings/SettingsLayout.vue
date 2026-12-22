@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Download, Link, Palette, ShieldCheck, UserRound } from 'lucide-vue-next';
+import { Download, Link, Palette, ShieldCheck, UserRound } from '@lucide/vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import PageHeader from '@/components/ui/PageHeader.vue';

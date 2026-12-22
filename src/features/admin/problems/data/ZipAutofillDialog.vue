@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TriangleAlert } from 'lucide-vue-next';
+import { TriangleAlert } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import Modal from '@/components/ui/Modal.vue';
 import AdminChip from '../../ui/AdminChip.vue';

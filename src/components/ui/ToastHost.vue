@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleAlert, CircleCheck, Info, X } from 'lucide-vue-next';
+import { CircleAlert, CircleCheck, Info, X } from '@lucide/vue';
 import { translate } from '@/i18n';
 import AppButton from './AppButton.vue';
 import IconButton from './IconButton.vue';

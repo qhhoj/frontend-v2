@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { ArrowDownWideNarrow, Info, Sigma } from 'lucide-vue-next';
+import { ArrowDownWideNarrow, Info, Sigma } from '@lucide/vue';
 import type { SubmissionBatch, SubmissionCase } from '@/api/types/submissions';
 import ScrollRegion from '@/components/ScrollRegion.vue';
 import { translate } from '@/i18n';

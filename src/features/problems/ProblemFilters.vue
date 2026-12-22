@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SlidersHorizontal } from 'lucide-vue-next';
+import { SlidersHorizontal } from '@lucide/vue';
 import { computed, ref, useId, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { isProblemSort } from '@/api/types/problems';

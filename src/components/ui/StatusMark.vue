@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleAlert } from 'lucide-vue-next';
+import { CircleAlert } from '@lucide/vue';
 
 /**
  * The small mark after a tab or segment label. Shape, not only colour, tells the two apart: `accent` (unsaved edits) is

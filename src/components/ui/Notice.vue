@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-vue-next';
+import { ChevronDown, CircleAlert, CircleCheck, Info, TriangleAlert, X } from '@lucide/vue';
 import { computed, ref, useId, useSlots } from 'vue';
 import { Alert } from '@/components/shadcn/alert';
 import InlineBit from '@/components/InlineBit.vue';
