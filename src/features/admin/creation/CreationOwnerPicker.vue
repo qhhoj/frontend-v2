@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useId, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import OrganizationLogo from '@/features/organizations/OrganizationLogo.vue';
 import { INPUT } from '../ui/controls';
 import CreationOwnerNotice from './CreationOwnerNotice.vue';

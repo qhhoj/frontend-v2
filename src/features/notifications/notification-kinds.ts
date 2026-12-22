@@ -1,4 +1,4 @@
-import { Bell, Building2, LifeBuoy, Trophy } from 'lucide-vue-next';
+import { Bell, Building2, LifeBuoy, Trophy } from '@lucide/vue';
 import type { Component } from 'vue';
 import type { NotificationListQuery } from '@/api/types/notifications';
 

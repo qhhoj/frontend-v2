@@ -1,4 +1,4 @@
-import { TrendingUp, Trophy } from 'lucide-vue-next';
+import { TrendingUp, Trophy } from '@lucide/vue';
 import { useI18n } from 'vue-i18n';
 import type { ContestListItem } from '@/api/types/contests';
 import { usePermissions } from '@/stores/use-permissions';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ban, CircleCheck, CircleDashed } from 'lucide-vue-next';
+import { Ban, CircleCheck, CircleDashed } from '@lucide/vue';
 import AdminChip from '../ui/AdminChip.vue';
 import type { ChipTone } from '../ui/AdminChip.vue';
 import type { UserStatus } from './users-list';

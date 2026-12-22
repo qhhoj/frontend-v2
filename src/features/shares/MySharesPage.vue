@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Copy, Pencil, Trash2 } from 'lucide-vue-next';
+import { Copy, Pencil, Trash2 } from '@lucide/vue';
 import { computed, nextTick, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import type { ShareListItem } from '@/api/types/shares';

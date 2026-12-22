@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TrendingDown, TrendingUp } from 'lucide-vue-next';
+import { TrendingDown, TrendingUp } from '@lucide/vue';
 import { computed } from 'vue';
 import { loadErrorOf } from '@/api/load-error';
 import BitMascot from '@/components/BitMascot.vue';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SlidersHorizontal, X } from 'lucide-vue-next';
+import { SlidersHorizontal, X } from '@lucide/vue';
 import { computed, ref, useId } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loadErrorOf } from '@/api/load-error';

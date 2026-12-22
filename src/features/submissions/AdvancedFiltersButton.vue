@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SlidersHorizontal } from 'lucide-vue-next';
+import { SlidersHorizontal } from '@lucide/vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Chip from '@/components/ui/Chip.vue';
 

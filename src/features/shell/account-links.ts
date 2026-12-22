@@ -1,4 +1,4 @@
-import { ClipboardPaste, LifeBuoy, Settings, Shield, UserRound } from 'lucide-vue-next';
+import { ClipboardPaste, LifeBuoy, Settings, Shield, UserRound } from '@lucide/vue';
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';

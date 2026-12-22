@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pencil } from 'lucide-vue-next';
+import { Pencil } from '@lucide/vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import Card from '@/components/ui/Card.vue';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Share2 } from 'lucide-vue-next';
+import { Share2 } from '@lucide/vue';
 import { nextTick, ref, watch } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import ShareDialog from './ShareDialog.vue';

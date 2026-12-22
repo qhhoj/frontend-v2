@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, CircleAlert, LoaderCircle } from 'lucide-vue-next';
+import { Check, CircleAlert, LoaderCircle } from '@lucide/vue';
 import { computed, useId } from 'vue';
 import { translate } from '@/i18n';
 import { usernameProblem } from '@/lib/username';

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { checked } from '../../ui/use-row-selection';
-import { ArrowDown, ArrowUp, SlidersHorizontal, X } from 'lucide-vue-next';
+import { ArrowDown, ArrowUp, SlidersHorizontal, X } from '@lucide/vue';
 import { ref } from 'vue';
 import Drawer from '@/components/ui/Drawer.vue';
 import Chip from '@/components/ui/Chip.vue';

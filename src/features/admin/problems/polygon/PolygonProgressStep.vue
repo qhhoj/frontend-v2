@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRight, ExternalLink, Pencil, RefreshCw, RotateCcw } from 'lucide-vue-next';
+import { ChevronRight, ExternalLink, Pencil, RefreshCw, RotateCcw } from '@lucide/vue';
 import { computed, ref, toRef, watch } from 'vue';
 import { startPolygonLinkImport, syncPolygonLink } from '@/api/polygon.api';
 import type { PolygonImportBody } from '@/api/types/polygon';

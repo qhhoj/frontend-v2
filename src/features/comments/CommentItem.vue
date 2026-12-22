@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRight, EyeOff } from 'lucide-vue-next';
+import { ChevronRight, EyeOff } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { VoteScore } from '@/api/types/votes';

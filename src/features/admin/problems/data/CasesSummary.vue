@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { ListChecks } from 'lucide-vue-next';
+import { ListChecks } from '@lucide/vue';
 import { caseCount, scoredCasePoints } from './test-cases';
 import type { KeyedCase } from './test-cases';
 

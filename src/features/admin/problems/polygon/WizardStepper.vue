@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check } from 'lucide-vue-next';
+import { Check } from '@lucide/vue';
 import { WIZARD_STEPS, stepStatusOf } from './polygon-wizard';
 import type { WizardStep } from './polygon-wizard';
 

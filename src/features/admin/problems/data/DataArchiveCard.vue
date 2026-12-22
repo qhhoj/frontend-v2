@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { problemDataFileUrl } from '@/api/problem-data.api';
 import type { ProblemData } from '@/api/types/problem-data';
-import { Eye } from 'lucide-vue-next';
+import { Eye } from '@lucide/vue';
 import { buttonClass } from '../../ui/controls';
 import AdminChip from '../../ui/AdminChip.vue';
 import AdminFormSection from '../../ui/form/AdminFormSection.vue';

@@ -1,4 +1,4 @@
-import { BookOpen, Building2, House, ListChecks, Medal, Newspaper, Trophy } from 'lucide-vue-next';
+import { BookOpen, Building2, House, ListChecks, Medal, Newspaper, Trophy } from '@lucide/vue';
 import type { Component } from 'vue';
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, Lock, LockOpen } from 'lucide-vue-next';
+import { ChevronDown, Lock, LockOpen } from '@lucide/vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';

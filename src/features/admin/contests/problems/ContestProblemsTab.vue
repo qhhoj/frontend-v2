@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue';
-import { Copy } from 'lucide-vue-next';
+import { Copy } from '@lucide/vue';
 import type { EditableContest } from '@/api/types/contest-editing';
 import BulkBar from '@/components/ui/BulkBar.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';

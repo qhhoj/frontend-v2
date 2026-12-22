@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { KeyRound } from 'lucide-vue-next';
+import { KeyRound } from '@lucide/vue';
 import { ref } from 'vue';
 import type { SecurityKey } from '@/api/types/account';
 import EmptyState from '@/components/EmptyState.vue';

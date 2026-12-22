@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { ChevronLeft, ChevronRight } from '@lucide/vue';
 import { cn } from 'cn';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Lock, LockOpen, Star, StarOff, UserMinus, UserPlus } from 'lucide-vue-next';
+import { Lock, LockOpen, Star, StarOff, UserMinus, UserPlus } from '@lucide/vue';
 import { computed } from 'vue';
 import type { Component } from 'vue';
 import type { TicketTimelineEvent, TicketTimelineType } from '@/api/types/tickets';

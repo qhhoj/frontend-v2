@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Search, X } from 'lucide-vue-next';
+import { Search, X } from '@lucide/vue';
 import { onBeforeUnmount, ref, useTemplateRef } from 'vue';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ShieldAlert, ShieldCheck, Trash2 } from 'lucide-vue-next';
+import { ShieldAlert, ShieldCheck, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { ShareView } from '@/api/types/shares';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';

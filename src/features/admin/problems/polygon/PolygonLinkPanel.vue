@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useQueryClient } from '@tanstack/vue-query';
-import { ChevronRight, Link2, Unlink } from 'lucide-vue-next';
+import { ChevronRight, Link2, Unlink } from '@lucide/vue';
 import { ApiError } from '@/api/client';
 import { unlinkPolygon, updatePolygonLink } from '@/api/polygon.api';
 import type { PolygonLink } from '@/api/types/polygon';

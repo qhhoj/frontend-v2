@@ -1,4 +1,4 @@
-import { Ban, CalendarClock, RefreshCw, RotateCcw, Trash2 } from 'lucide-vue-next';
+import { Ban, CalendarClock, RefreshCw, RotateCcw, Trash2 } from '@lucide/vue';
 import { ref } from 'vue';
 import {
   deleteParticipation,

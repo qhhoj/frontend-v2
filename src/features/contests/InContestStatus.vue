@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Trophy } from 'lucide-vue-next';
+import { Trophy } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import type { ContestDetail } from '@/api/types/contests';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';

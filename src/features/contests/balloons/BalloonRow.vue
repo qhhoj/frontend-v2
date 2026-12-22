@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import AppButton from '@/components/ui/AppButton.vue';
 import Chip from '@/components/ui/Chip.vue';
-import { Star } from 'lucide-vue-next';
+import { Star } from '@lucide/vue';
 import type { Balloon } from '@/api/types/contest-ops';
 import { ratingTextClass } from '@/lib/tier-classes';
 import { formatClock } from '@/lib/format-date';

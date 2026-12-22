@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Send } from 'lucide-vue-next';
+import { Send } from '@lucide/vue';
 import { computed } from 'vue';
 import type { ContestDetail } from '@/api/types/contests';
 import AppButton from '@/components/ui/AppButton.vue';

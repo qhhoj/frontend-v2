@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { CaseChecker } from '@/api/types/problem-data';
-import { ArrowDown, ArrowUp, X } from 'lucide-vue-next';
+import { ArrowDown, ArrowUp, X } from '@lucide/vue';
 import { INPUT, iconButtonClass } from '../../ui/controls';
 import { numberBoxValue } from '../../ui/form/number-box';
 import { argsText, parseArgs } from './test-cases';

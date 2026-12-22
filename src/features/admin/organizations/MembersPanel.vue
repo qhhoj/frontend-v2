@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ShieldCheck, ShieldOff, UserMinus, UserRound } from 'lucide-vue-next';
+import { ShieldCheck, ShieldOff, UserMinus, UserRound } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';

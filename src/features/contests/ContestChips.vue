@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { formatLabel } from '@/lib/contest-format';
-import { Lock, TrendingUp } from 'lucide-vue-next';
+import { Lock, TrendingUp } from '@lucide/vue';
 import { computed } from 'vue';
 import type { ContestSummary } from '@/api/types/contests';
 import Chip from '@/components/ui/Chip.vue';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Lock, LogIn } from 'lucide-vue-next';
+import { Lock, LogIn } from '@lucide/vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { INTERACT_MIN_PROBLEM_COUNT } from '@/api/types/comments';

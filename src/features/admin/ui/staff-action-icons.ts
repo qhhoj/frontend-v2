@@ -1,4 +1,4 @@
-import { Ban, Lock, LockOpen, RotateCw, Square } from 'lucide-vue-next';
+import { Ban, Lock, LockOpen, RotateCw, Square } from '@lucide/vue';
 
 /** One icon per staff action, so every button that rejudges, rejects, aborts or locks wears the same one. */
 export const STAFF_ICONS = {

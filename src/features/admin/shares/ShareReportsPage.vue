@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
-import { Check, Eye, X } from 'lucide-vue-next';
+import { Check, Eye, X } from '@lucide/vue';
 import type { ShareReport, ShareReportOutcome, ShareReportQueue } from '@/api/types/shares';
 import type { ChipTone } from '@/components/ui/Chip.vue';
 import UserLink from '@/components/UserLink.vue';

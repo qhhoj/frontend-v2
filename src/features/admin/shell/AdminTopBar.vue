@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Search, ShieldCheck } from 'lucide-vue-next';
+import { Menu, Search, ShieldCheck } from '@lucide/vue';
 import BrandWordmark from '@/components/ui/BrandWordmark.vue';
 import LocaleToggle from '@/features/shell/LocaleToggle.vue';
 import UserMenu from '@/features/shell/UserMenu.vue';

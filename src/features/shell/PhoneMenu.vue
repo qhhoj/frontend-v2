@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogOut, Menu } from 'lucide-vue-next';
+import { LogOut, Menu } from '@lucide/vue';
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import AppButton from '@/components/ui/AppButton.vue';

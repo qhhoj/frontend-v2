@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LocateFixed } from 'lucide-vue-next';
+import { LocateFixed } from '@lucide/vue';
 import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';

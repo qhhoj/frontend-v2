@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ExternalLink, FileText } from 'lucide-vue-next';
+import { ExternalLink, FileText } from '@lucide/vue';
 import { computed, onScopeDispose, ref, toRef, watch } from 'vue';
 import { problemPdfUrl } from '@/api/problems.api';
 import type { StatementLanguage } from '@/api/types/problems';

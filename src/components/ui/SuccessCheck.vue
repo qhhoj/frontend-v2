@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check } from 'lucide-vue-next';
+import { Check } from '@lucide/vue';
 
 /**
  * An animated tick for a moment that went well: "accepted", "saved", "sent" (transitions.dev 10, success check). It fades in,

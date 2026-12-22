@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { ApiError } from '@/api/client';
 import { createShortLink } from '@/api/short-links.api';
 import type { CreatedShortLink } from '@/api/types/short-links';
-import { CircleCheck } from 'lucide-vue-next';
+import { CircleCheck } from '@lucide/vue';
 import CopyButton from '@/components/CopyButton.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import DateTimeField from '@/components/ui/DateTimeField.vue';

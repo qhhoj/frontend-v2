@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UserRoundPlus } from 'lucide-vue-next';
+import { UserRoundPlus } from '@lucide/vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';

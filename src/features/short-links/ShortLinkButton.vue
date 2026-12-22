@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Link } from 'lucide-vue-next';
+import { Check, Link } from '@lucide/vue';
 import { computed } from 'vue';
 import { SHORT_LINK_DAILY_LIMIT } from '@/api/types/short-links';
 import InlineBit from '@/components/InlineBit.vue';

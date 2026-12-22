@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role. -->
 <script setup lang="ts">
-import { Ellipsis } from 'lucide-vue-next';
+import { Ellipsis } from '@lucide/vue';
 import IconButton from './IconButton.vue';
 import Menu from './Menu.vue';
 import type { MenuEntry } from './Menu.vue';

@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="Row">
-import { ArrowDown, ArrowUp, ChevronDown, ChevronsUpDown } from 'lucide-vue-next';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronsUpDown } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
 import type { NumberedPageMeta } from '@/api/client';

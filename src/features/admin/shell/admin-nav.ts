@@ -24,7 +24,7 @@ import {
   Tags,
   Trophy,
   Users,
-} from 'lucide-vue-next';
+} from '@lucide/vue';
 import { canUseAdmin } from '../admin-access';
 import type { AdminAccess, AdminViewer } from '../admin-access';
 import { ADMIN_SCREENS, adminRouteName } from '../admin-screens';

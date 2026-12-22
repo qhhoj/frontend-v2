@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CheckCheck, Eye, EyeOff, X } from 'lucide-vue-next';
+import { CheckCheck, Eye, EyeOff, X } from '@lucide/vue';
 import type { TotalPageMeta } from '@/api/client';
 import type { CommentReportOutcome, CommentReportQueueItem } from '@/api/types/comments';
 import EmptyState from '@/components/EmptyState.vue';

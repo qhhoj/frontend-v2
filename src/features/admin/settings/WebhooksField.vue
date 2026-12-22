@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import DiscordWebhooksTable from './DiscordWebhooksTable.vue';
 
 /** The webhook URLs are secrets: each event shows only a masked target and is set, removed or tested on its own row. */

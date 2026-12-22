@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { ExternalLink, FileText, Image, Package, Trash2 } from 'lucide-vue-next';
+import { ExternalLink, FileText, Image, Package, Trash2 } from '@lucide/vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import CopyButton from '@/components/CopyButton.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Card from '@/components/ui/Card.vue';
-import { Ghost } from 'lucide-vue-next';
+import { Ghost } from '@lucide/vue';
 import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ReplayProblem } from '@/api/types/replay';

@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
-import { LockOpen } from 'lucide-vue-next';
+import { LockOpen } from '@lucide/vue';
 import type { CommentPageLink } from '@/api/types/comments';
 import { commentPageRoute } from '@/lib/comment-links';
 import { pageFromQuery } from '@/lib/paging';

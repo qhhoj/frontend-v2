@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pencil, RefreshCw } from 'lucide-vue-next';
+import { Pencil, RefreshCw } from '@lucide/vue';
 import { computed } from 'vue';
 import type { PolygonLinkState } from '@/api/types/polygon';
 import type { ImportJob } from '@/api/types/problem-imports';

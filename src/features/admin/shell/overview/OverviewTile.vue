@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight } from 'lucide-vue-next';
+import { ArrowRight } from '@lucide/vue';
 import AnimatedNumber from '@/components/ui/AnimatedNumber.vue';
 import Chip from '@/components/ui/Chip.vue';
 import type { OverviewTileSpec } from './overview-tiles';

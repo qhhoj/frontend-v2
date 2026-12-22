@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { toRef } from 'vue';
-import { Zap } from 'lucide-vue-next';
+import { Zap } from '@lucide/vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import type { ProblemFilters } from './use-problem-filters';
 import { useRandomProblem } from './use-random-problem';

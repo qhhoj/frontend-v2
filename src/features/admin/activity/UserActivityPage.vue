@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Download, Trash2 } from 'lucide-vue-next';
+import { Download, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { activityExportUrl, deleteAnonymousActivity } from '@/api/activity-admin.api';

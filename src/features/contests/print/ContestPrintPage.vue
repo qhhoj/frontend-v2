@@ -2,7 +2,7 @@
 import AppButton from '@/components/ui/AppButton.vue';
 import Checkbox from '@/components/ui/Checkbox.vue';
 import { useIsFetching } from '@tanstack/vue-query';
-import { ArrowLeft, Printer } from 'lucide-vue-next';
+import { ArrowLeft, Printer } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';

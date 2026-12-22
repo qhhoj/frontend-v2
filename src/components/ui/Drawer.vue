@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role. -->
 <script setup lang="ts">
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import { computed, useSlots, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {

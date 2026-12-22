@@ -10,7 +10,7 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import DiffSelectionBar from '../DiffSelectionBar.vue';
 import LiveToggle from '../LiveToggle.vue';
-import { GitCompareArrows } from 'lucide-vue-next';
+import { GitCompareArrows } from '@lucide/vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import SubmissionQuickFilters from '../SubmissionQuickFilters.vue';
 import SubmissionStatsStrip from '../SubmissionStatsStrip.vue';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleCheck, CircleX } from 'lucide-vue-next';
+import { CircleCheck, CircleX } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
