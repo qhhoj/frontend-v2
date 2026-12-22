@@ -17,7 +17,10 @@ const tag: ContestTag = {
 
 describe('TagContestsPanel', () => {
   it('reaches the contests past the first hundred', async () => {
-    const contests = Array.from({ length: 101 }, (_, n) => ({ key: `c${n + 1}`, name: '' }));
+    const contests = Array.from({ length: 101 }, (_item, index) => ({
+      key: `c${index + 1}`,
+      name: '',
+    }));
     mockApi({
       'GET /auth/me': signedOut,
       'GET /contests': ({ query }) => {
