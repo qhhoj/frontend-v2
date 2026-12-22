@@ -19,9 +19,11 @@ import ContestBasicTime from './ContestBasicTime.vue';
  * only key, name and time; "Hiển thị" is the summary's switch, not a field.
  */
 const form = defineModel<ContestForm>({ required: true });
-defineProps<{
+const props = defineProps<{
   errors: FieldErrors;
   isCreate: boolean;
+  /** The last saved form; none while creating. */
+  saved?: ContestForm;
   owner?: CreationOwner | null;
 }>();
 const { t } = useI18n();
@@ -40,7 +42,7 @@ const isCommonFormat = computed(() =>
 );
 const format = computed<ContestFormatName>({
   get: () => form.value.formatName,
-  set: (name) => chooseFormat(form.value, name),
+  set: (name) => chooseFormat(form.value, name, props.saved),
 });
 </script>
 

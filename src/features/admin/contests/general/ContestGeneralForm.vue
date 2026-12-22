@@ -50,7 +50,7 @@ const isAdvanced = computed({
 <template>
   <div class="flex min-w-0 flex-col gap-2">
     <Card as="div" variant="flat" class="flex min-w-0 flex-col">
-      <ContestBasicForm v-model="form" :errors="errors" :is-create="isCreate" :owner="owner" />
+      <ContestBasicForm v-model="form" :errors="errors" :is-create="false" :saved="saved" />
     </Card>
     <Disclosure
       v-model:open="isAdvanced"
@@ -79,7 +79,7 @@ const isAdvanced = computed({
           <ContestInfoSection v-model="form" :errors="errors" />
           <ContestPeopleSection v-model="form" />
           <ContestTimeSection v-model="form" :errors="errors" />
-          <ContestFormatSection v-model="form" :errors="errors" />
+          <ContestFormatSection v-model="form" :errors="errors" :saved="saved" />
           <ContestAccessSection
             v-model="form"
             :errors="errors"

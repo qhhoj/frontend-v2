@@ -32,6 +32,11 @@ export const FORMAT_DEFAULTS: Record<ContestFormatName, Record<string, number | 
   final_submission: { autoJudge: true },
 };
 
+interface FormatChoice {
+  formatName: ContestFormatName;
+  formatConfig: Record<string, number | boolean>;
+}
+
 /** The backend refuses unknown keys, so only the format's own keys survive. */
 export function configFor(
   formatName: ContestFormatName,
@@ -45,13 +50,19 @@ export function configFor(
   return config;
 }
 
-/** Changing the format puts the new format's own defaults in its config (the backend refuses keys it does not know). */
+/**
+ * Changing the format puts that format's defaults in the config (the backend refuses keys it does not know).
+ * Going back to the saved format puts its saved config back.
+ */
 export function chooseFormat(
-  form: { formatName: ContestFormatName; formatConfig: Record<string, number | boolean> },
+  form: FormatChoice,
   name: ContestFormatName,
+  saved?: FormatChoice,
 ): void {
   form.formatName = name;
-  form.formatConfig = { ...FORMAT_DEFAULTS[name] };
+  form.formatConfig = {
+    ...(name === saved?.formatName ? saved.formatConfig : FORMAT_DEFAULTS[name]),
+  };
 }
 
 /** The formats the Basic view offers as cards; the others are picked in the Advanced view. */
