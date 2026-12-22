@@ -32,7 +32,7 @@ const editor = useFlatpageEditor({
   onDeleted: () => emit('deleted'),
 });
 const localeStore = useLocaleStore();
-const { form, saved, writer, remover, fieldErrors, dirtyCount } = editor;
+const { form, saved, writer, remover, fieldErrors, dirtyCount, savedAt } = editor;
 const isConfirmOpen = ref(false);
 /**
  * Picking another page (or a deleted one) from the list only changes the query; it replaces this form's content. The
@@ -57,23 +57,7 @@ const loadedNote = computed(() =>
       })
     : '',
 );
-/** "Đã lưu lúc 14:02" in the save bar, for the page on screen (kept when a new page opens at its id after its create). */
-const savedAt = ref<Date | null>(null);
-watch(
-  () => props.pageId,
-  (_id, previousId) => {
-    loadedAt.value = null;
-    if (previousId !== null) savedAt.value = null;
-  },
-);
-watch(
-  () => writer.isDone.value,
-  (isDone) => {
-    if (!isDone) return;
-    loadedAt.value = null;
-    savedAt.value = new Date();
-  },
-);
+watch([() => props.pageId, savedAt], () => (loadedAt.value = null));
 const canDelete = computed(() => props.pageId !== null && can('flatpages.delete_flatpage'));
 const isLoading = computed(() => props.pageId !== null && editor.pageQuery.isPending.value);
 

@@ -16,13 +16,13 @@ import {
 } from './flatpage-form';
 import { flatpageKey, PUBLIC_FLATPAGES_KEY, useFlatpageQuery } from './flatpages.queries';
 
-export const BLANK_FORM: FlatpageBody = {
+const BLANK_FORM: FlatpageBody = {
   url: '',
   title: '',
   content: '',
   registrationRequired: false,
 };
-export const bodyOf = (page: FlatpageAdmin): FlatpageBody => ({
+const bodyOf = (page: FlatpageAdmin): FlatpageBody => ({
   url: page.url,
   title: page.title,
   content: page.content,
@@ -30,51 +30,57 @@ export const bodyOf = (page: FlatpageAdmin): FlatpageBody => ({
 });
 
 interface SaveRequest {
+  /** Null creates a page. */
   id: string | null;
-  body: FlatpageBody;
   patch: Partial<FlatpageBody>;
+  /** The form as it was sent: what has been typed since is not saved yet. */
+  sent: FlatpageBody;
 }
 
 /**
- * The form follows the page on screen: blank for a new page, the saved copy once it has loaded, blank again for a page not loaded yet.
- * A clean form (it still equals the copy it was last filled from) also follows a newer saved copy, so a later save never sends old text back.
+ * The form of the page on screen and the `baseline` it was filled from. Changes are counted and sent against the baseline,
+ * so a copy that arrives while something is typed never sends the other fields' old text back; a clean form follows it.
  */
-function useFollowingForm(pageId: () => string | null, page: Ref<FlatpageAdmin | undefined>) {
+function useFollowingForm(pageId: () => string | null, page: Ref<FlatpageAdmin | null>) {
   const form = reactive<FlatpageBody>({ ...BLANK_FORM });
-  let syncedId: string | null = null;
+  const baseline = ref<FlatpageBody>({ ...BLANK_FORM });
+  /** The page the form holds. A page just created is held here before the route moves from "new" to its id. */
+  const heldId = ref<string | null>(null);
+  const changes = computed(() => changedFlatpageFields(baseline.value, form));
+  const isClean = () => Object.keys(changes.value).length === 0;
 
   function fillForm(body: FlatpageBody, id: string | null) {
-    syncedId = id;
+    heldId.value = id;
+    baseline.value = { ...body };
     Object.assign(form, body);
   }
-  const isCleanAgainst = (previous: FlatpageAdmin | undefined, id: string) =>
-    previous?.id === id && Object.keys(changedFlatpageFields(bodyOf(previous), form)).length === 0;
 
-  watch([pageId, page], ([id, loaded], [, previous]) => {
-    if (id === null) return fillForm(BLANK_FORM, null);
-    if (loaded?.id === id && syncedId !== id) return fillForm(bodyOf(loaded), id);
-    if (syncedId !== id) return void Object.assign(form, BLANK_FORM);
-    if (loaded?.id === id && isCleanAgainst(previous, id)) fillForm(bodyOf(loaded), id);
-  });
+  /** A saved page is the new baseline; a field typed in while the save ran keeps its text. */
+  function adoptSaved(stored: FlatpageAdmin, sent: FlatpageBody) {
+    const next = bodyOf(stored);
+    const typedSince = Object.fromEntries(
+      Object.entries(form).filter(([key, value]) => value !== sent[key as keyof FlatpageBody]),
+    );
+    fillForm(next, stored.id);
+    Object.assign(form, typedSince);
+  }
 
-  return form;
-}
+  watch(
+    [pageId, page],
+    ([id, loaded]) => {
+      const isLoaded = id !== null && loaded?.id === id;
+      if (isLoaded && (heldId.value !== id || isClean())) return fillForm(bodyOf(loaded), id);
+      if (id === null || heldId.value !== id) fillForm(BLANK_FORM, null);
+    },
+    { immediate: true },
+  );
 
-/**
- * The page this editor has just created. It is set before the route replace resolves, so a save in that window
- * updates the new page instead of creating a second one. It is dropped once the page on screen changes.
- */
-function useCreatedPage(pageId: () => string | null) {
-  const createdPage = ref<FlatpageAdmin | null>(null);
-  watch(pageId, () => (createdPage.value = null));
-  return createdPage;
+  return { form, baseline, heldId, changes, fillForm, adoptSaved };
 }
 
 interface WriteOptions {
   pageId: () => string | null;
-  saved: Ref<FlatpageAdmin | null>;
-  createdPage: Ref<FlatpageAdmin | null>;
-  form: FlatpageBody;
+  state: ReturnType<typeof useFollowingForm>;
   onCreated: (id: string) => void;
 }
 
@@ -85,48 +91,48 @@ function keysToRefreshAfterSave(id: string | null): AdminQueryKey[] {
 }
 
 /** The save: a new page is created, a saved one gets only its changed fields; the URL is sent canonical. */
-function useFlatpageSave({ pageId, saved, createdPage, form, onCreated }: WriteOptions) {
+function useFlatpageSave({ pageId, state, onCreated }: WriteOptions) {
+  const { form, heldId, changes, adoptSaved } = state;
   const queryClient = useQueryClient();
   const viewer = useViewerId();
   const clientErrors = ref<FieldErrors>({});
-  const isNothingToSave = ref(false);
+  /** When the page on screen was last saved; kept when a new page opens at its id after its create. */
+  const savedAt = ref<Date | null>(null);
+  /** False when the user opened another page while the save ran: its answer must not touch that page's form. */
+  const isStillShown = (id: string | null) => heldId.value === id && (pageId() ?? id) === id;
 
   const writer = useAdminMutation<SaveRequest, FlatpageAdmin>({
-    mutate: ({ id, body, patch }) =>
-      id === null ? createFlatpage(body) : updateFlatpage(id, patch),
+    mutate: ({ id, patch, sent }) =>
+      id === null
+        ? createFlatpage({ ...sent, url: canonicalUrl(sent.url) ?? sent.url })
+        : updateFlatpage(id, patch),
     invalidates: ({ id }) => keysToRefreshAfterSave(id),
     successText: () => translate('admin.pages.saved'),
-    onDone: (page, { id }) => {
-      queryClient.setQueryData(flatpageKey(page.id, viewer.value), page);
-      isNothingToSave.value = false;
-      if (id === null) {
-        createdPage.value = page;
-        onCreated(page.id);
+    onSuccess: (page, { id, sent }) => {
+      if (isStillShown(id)) {
+        adoptSaved(page, sent);
+        savedAt.value = new Date();
       }
+      queryClient.setQueryData(flatpageKey(page.id, viewer.value), page);
+    },
+    onDone: (page, { id }) => {
+      if (id === null && pageId() === null && heldId.value === page.id) onCreated(page.id);
     },
   });
 
-  /** What a save sends, or null when a saved page has no changed field. */
-  function requestOf(): SaveRequest | null {
-    const id = pageId() ?? createdPage.value?.id ?? null;
-    const body = { ...form, url: canonicalUrl(form.url) ?? form.url };
-    if (id === null) return { id, body, patch: body };
-    const baseline = saved.value ?? createdPage.value;
-    const patch = baseline ? changedFlatpageFields(bodyOf(baseline), form) : {};
-    return Object.keys(patch).length > 0 ? { id, body, patch } : null;
-  }
-
   function save() {
+    // A page still loading has no form yet: a save now would create a second page.
+    if (pageId() !== null && heldId.value !== pageId()) return;
     writer.reset();
-    isNothingToSave.value = false;
     clientErrors.value = checkFlatpageForm(form);
     if (Object.keys(clientErrors.value).length > 0) return;
-    const request = requestOf();
-    if (request) void writer.run(request);
-    else isNothingToSave.value = true;
+    const id = heldId.value;
+    const patch = changes.value;
+    if (id === null || Object.keys(patch).length > 0)
+      void writer.run({ id, patch, sent: { ...form } });
   }
 
-  return { writer, clientErrors, isNothingToSave, save };
+  return { writer, clientErrors, savedAt, save };
 }
 
 interface EditorOptions {
@@ -139,29 +145,41 @@ interface EditorOptions {
 export function useFlatpageEditor({ pageId, onCreated, onDeleted }: EditorOptions) {
   const pageQuery = useFlatpageQuery(pageId);
   const saved = computed(() => pageQuery.data.value ?? null);
-  const form = useFollowingForm(
-    pageId,
-    computed(() => pageQuery.data.value),
-  );
-  const createdPage = useCreatedPage(pageId);
-  const save = useFlatpageSave({ pageId, saved, createdPage, form, onCreated });
+  const state = useFollowingForm(pageId, saved);
+  const { form, baseline, heldId, changes, fillForm } = state;
+  const save = useFlatpageSave({ pageId, state, onCreated });
   const queryClient = useQueryClient();
   const viewer = useViewerId();
   const remover = useAdminMutation<string, void>({
     mutate: (id) => deleteFlatpage(id),
-    invalidates: () => [['admin', 'flatpages'], PUBLIC_FLATPAGES_KEY],
+    invalidates: () => [
+      ['admin', 'flatpages'],
+      ['admin', 'flatpages-deleted'],
+      PUBLIC_FLATPAGES_KEY,
+    ],
     successText: () => translate('admin.pages.deletedToast'),
     onDone: (_result, id) => {
+      // Nothing is left to save, so leaving the page must not ask about unsaved changes.
+      fillForm(BLANK_FORM, null);
       queryClient.removeQueries({ queryKey: flatpageKey(id, viewer.value) });
       queryClient.removeQueries({ queryKey: ['admin', 'flatpage-revisions', id] });
       onDeleted();
     },
   });
 
-  function discard() {
+  function clearFailures() {
     save.writer.reset();
     save.clientErrors.value = {};
-    Object.assign(form, saved.value ? bodyOf(saved.value) : BLANK_FORM);
+    remover.reset();
+  }
+  watch(pageId, (_id, previousId) => {
+    clearFailures();
+    if (previousId !== null) save.savedAt.value = null;
+  });
+
+  function discard() {
+    clearFailures();
+    fillForm(saved.value ? bodyOf(saved.value) : baseline.value, heldId.value);
   }
 
   /** The URL error wins over the English backend text: the server's own refusal is re-worded under the box. */
@@ -177,11 +195,7 @@ export function useFlatpageEditor({ pageId, onCreated, onDeleted }: EditorOption
   });
 
   /** Fields that differ from the saved page (or from a blank form for a new one): the save bar's count. */
-  const dirtyCount = computed(() => {
-    const baseline = saved.value ?? createdPage.value;
-    return Object.keys(changedFlatpageFields(baseline ? bodyOf(baseline) : BLANK_FORM, form))
-      .length;
-  });
+  const dirtyCount = computed(() => Object.keys(changes.value).length);
 
   return { form, saved, pageQuery, ...save, remover, fieldErrors, discard, dirtyCount };
 }
