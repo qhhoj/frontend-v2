@@ -30,5 +30,3 @@ export type FeedKeyMode = Schemas['FeedKeyMode'];
 /** backend: feed-key.dto.ts (MintFeedKeyDto) */
 export type MintFeedKeyBody = JsonBodyOf<'/contests/{key}/feed-key', 'post'>;
 
-/** backend: contests/export/dto (ContestExportStatusResponse) */
-export type ContestExportStatus = Schemas['ContestExportStatusResponse'];

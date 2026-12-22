@@ -7,9 +7,6 @@ export type UserPage = Schemas['UserPageResponse'];
 /** backend: apps/api/src/modules/users/moderation/dto/ban.dto.ts (BAN_REASON_MAX_LENGTH) */
 export const BAN_REASON_MAX_LENGTH = 4096;
 
-/** backend: user-page.response.ts (UserPageStaffResponse) */
-export type UserPageStaff = Schemas['UserPageStaffResponse'];
-
 export type LeaderboardSort = NonNullable<QueryOf<'/users'>['sort']>;
 /** The board's columns: backend USER_SORTS (users/leaderboards/dto/leaderboard.dto.ts), the same list: every sort is a board column. */
 export const LEADERBOARD_SORTS = [
@@ -25,8 +22,6 @@ export const LEADERBOARD_PAGE_SIZE = 100;
 export type RankField = NonNullable<QueryOf<'/users/{username}/rank'>['sort']>;
 /** backend: leaderboard.response.ts (RankResponse); `page` counts pages of `pageSize` (100). */
 export type RankResponse = Schemas['RankResponse'];
-/** backend: users/pages/dto/user-page.response.ts (RatingSummaryResponse) */
-export type RatingSummary = Schemas['RatingSummaryResponse'];
 
 /** backend: user-page.response.ts (RatingHistoryEntryResponse) */
 export type RatingHistoryEntry = Schemas['RatingHistoryEntryResponse'];
@@ -37,8 +32,6 @@ export type LeaderboardEntry = Schemas['LeaderboardEntryResponse'];
 /** backend: users/leaderboards/dto/leaderboard.dto.ts */
 export type LeaderboardQuery = QueryOf<'/users'>;
 
-/** backend: user-page.response.ts (SolvedProblemResponse): `points` earned of `total`. */
-export type SolvedProblem = Schemas['SolvedProblemResponse'];
 export type SolvedGroup = Schemas['SolvedGroupResponse'];
 export type SolvedResponse = Schemas['SolvedResponse'];
 /** backend: user-page.response.ts (PpSubmissionResponse) */

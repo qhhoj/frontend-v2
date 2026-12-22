@@ -13,7 +13,6 @@ import type {
   SubmissionCase,
   SubmissionDetail,
   SubmissionListItem,
-  SubmissionStats,
 } from '../api/types/submissions';
 import type { RatingHistoryEntry, UserPage } from '../api/types/users';
 import type { SessionResponse, SessionUser } from '../api/types/auth';
@@ -441,28 +440,3 @@ export const submissionDetail = (overrides: Partial<SubmissionDetail> = {}): Sub
   waitingReason: null,
   ...overrides,
 });
-
-export const submissionStats = (overrides: Partial<SubmissionStats> = {}): SubmissionStats => ({
-  judgedToday: 1284,
-  acceptedToday: 526,
-  verdictsToday: [
-    { result: 'AC', count: 526 },
-    { result: 'WA', count: 470 },
-    { result: 'TLE', count: 160 },
-    { result: 'RTE', count: 80 },
-    { result: 'CE', count: 48 },
-  ],
-  queueLength: 3,
-  judgesOnline: 4,
-  judgesTotal: 4,
-  ...overrides,
-});
-
-/** What `GET /home` counts for the login screen's counts line. */
-export const HOME_COUNTS = {
-  users: 905,
-  problems: 412,
-  submissions: 90210,
-  contests: 7,
-  languages: 12,
-};

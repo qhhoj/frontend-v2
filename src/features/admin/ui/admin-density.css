@@ -1,5 +1,5 @@
 /*
- * Admin layout sizes. The density tokens (--qa-row, --qa-control, --qa-chip, --qa-gap) live in theme/tokens.css so they exist
+ * Admin layout sizes. The density tokens (--qa-row, --qa-control) live in theme/tokens.css so they exist
  * before this lazy chunk loads; this file keeps what only the admin shell needs.
  */
 :root {

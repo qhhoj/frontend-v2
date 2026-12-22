@@ -1,12 +1,8 @@
 import type { Schemas } from '../schemas';
 import type { QueryOf } from '../typed';
 
-/** backend: apps/api/src/modules/organizations/core/dto/organization.response.ts (OrganizationSummaryResponse) */
-export type OrganizationSummary = Schemas['OrganizationSummaryResponse'];
 /** backend: organization.response.ts (OrganizationListItemResponse) */
 export type OrganizationListItem = Schemas['OrganizationListItemResponse'];
-/** backend: organization.response.ts (OrganizationViewerResponse) */
-export type OrganizationViewer = Schemas['OrganizationViewerResponse'];
 /** backend: organization.response.ts (OrganizationDetailResponse) */
 export type OrganizationDetail = Schemas['OrganizationDetailResponse'];
 export type MemberSort = NonNullable<QueryOf<'/organizations/{slug}/members'>['sort']>;
