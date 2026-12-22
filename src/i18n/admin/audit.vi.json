@@ -41,7 +41,11 @@
     "blogPost": "Bài viết",
     "comment": "Bình luận",
     "flatpage": "Trang tĩnh",
-    "setting": "Cài đặt"
+    "setting": "Cài đặt",
+    "judge": "Máy chấm",
+    "share": "Liên kết chia sẻ",
+    "ticket": "Phiếu hỗ trợ",
+    "miscConfig": "Đoạn nội dung trang"
   },
   "actions": {
     "create": "Tạo",
@@ -70,7 +74,26 @@
     "staff_rename": "Đổi tên",
     "staff_set_password": "Đặt mật khẩu",
     "staff_send_reset_link": "Gửi liên kết đặt lại mật khẩu",
-    "staff_set_access": "Đổi quyền"
+    "staff_set_access": "Đổi quyền",
+    "suggest": "Đề xuất",
+    "takedown": "Gỡ xuống",
+    "override_score": "Sửa điểm",
+    "kick": "Xóa thành viên",
+    "rename": "Đổi tên",
+    "block": "Chặn",
+    "unblock": "Bỏ chặn",
+    "disable": "Tắt",
+    "enable": "Bật",
+    "rotate_key": "Đổi khóa",
+    "disconnect": "Ngắt kết nối",
+    "force_disconnect": "Buộc ngắt kết nối",
+    "ban": "Cấm",
+    "unban": "Bỏ cấm",
+    "impersonate_start": "Bắt đầu đóng vai",
+    "impersonate_stop": "Ngừng đóng vai",
+    "delete_activity": "Xóa hoạt động",
+    "delete_anonymous_activity": "Xóa hoạt động ẩn danh",
+    "staff_remove_social_links": "Gỡ liên kết mạng xã hội"
   },
   "loadFailed": "Không tải được phần tiếp theo. Hãy thử lại.",
   "verbs": {
@@ -100,7 +123,26 @@
     "staff_rename": "đã đổi tên",
     "staff_set_password": "đã đặt mật khẩu cho",
     "staff_send_reset_link": "đã gửi liên kết đặt lại mật khẩu cho",
-    "staff_set_access": "đã đổi quyền của"
+    "staff_set_access": "đã đổi quyền của",
+    "suggest": "đã đề xuất",
+    "takedown": "đã gỡ",
+    "override_score": "đã sửa điểm của",
+    "kick": "đã xóa thành viên khỏi",
+    "rename": "đã đổi tên",
+    "block": "đã chặn",
+    "unblock": "đã bỏ chặn",
+    "disable": "đã tắt",
+    "enable": "đã bật",
+    "rotate_key": "đã đổi khóa của",
+    "disconnect": "đã ngắt kết nối",
+    "force_disconnect": "đã buộc ngắt kết nối",
+    "ban": "đã cấm",
+    "unban": "đã bỏ cấm",
+    "impersonate_start": "đã đóng vai",
+    "impersonate_stop": "đã ngừng đóng vai",
+    "delete_activity": "đã xóa hoạt động của",
+    "delete_anonymous_activity": "đã xóa hoạt động ẩn danh với tư cách",
+    "staff_remove_social_links": "đã gỡ liên kết mạng xã hội của"
   },
   "nouns": {
     "problem": "bài tập",
@@ -118,7 +160,11 @@
     "blogPost": "bài viết",
     "comment": "bình luận",
     "flatpage": "trang tĩnh",
-    "setting": "cài đặt"
+    "setting": "cài đặt",
+    "judge": "máy chấm",
+    "share": "liên kết chia sẻ",
+    "ticket": "phiếu hỗ trợ",
+    "miscConfig": "đoạn nội dung trang"
   },
   "sentence": "{actor} {verb} {noun} {object}"
 }

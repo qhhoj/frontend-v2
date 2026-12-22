@@ -22,6 +22,8 @@ export const AUDIT_TYPES = [
   'blogPost',
   'comment',
   'flatpage',
+  'judge',
+  'share',
   'setting',
 ] as const satisfies readonly NonNullable<AuditRequest['type']>[];
 export type AuditType = (typeof AUDIT_TYPES)[number];
