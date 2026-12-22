@@ -12,19 +12,18 @@ const remote = (remoteId: string, languageId: string) => ({
   remoteId,
   remoteName: `Remote ${remoteId}`,
 });
-const linked = (link: object = {}): ExternalJudgeLinkState =>
-  ({
-    connected: true,
-    link: {
-      isActive: true,
-      oj: 'HDU',
-      problemId: '1000',
-      title: 'A + B',
-      languages: [remote('1', LANG_CPP20)],
-      verifiedAt: null,
-      ...link,
-    },
-  }) as ExternalJudgeLinkState;
+const linked = (link: object = {}): ExternalJudgeLinkState => ({
+  connected: true,
+  link: {
+    isActive: true,
+    oj: 'HDU',
+    problemId: '1000',
+    title: 'A + B',
+    languages: [remote('1', LANG_CPP20)],
+    verifiedAt: null,
+    ...link,
+  },
+});
 const LINK = '/problems/hcmus41c/external-judge';
 
 async function openForm(state = linked()) {

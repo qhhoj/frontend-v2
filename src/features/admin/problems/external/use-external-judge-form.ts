@@ -26,7 +26,7 @@ interface RemoteLanguage {
 /** The body with its rows in one order: Verify may list the same languages in another. */
 const comparable = (body: ExternalJudgeLinkBody) => ({
   ...body,
-  languages: [...body.languages].sort((a, b) => a.remoteId.localeCompare(b.remoteId)),
+  languages: [...body.languages].sort((left, right) => left.remoteId.localeCompare(right.remoteId)),
 });
 
 /**

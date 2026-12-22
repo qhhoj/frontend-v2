@@ -4,12 +4,13 @@ import UploadButton from '@/components/ui/UploadButton.vue';
 import { editableProblem, problemData, problemEditingMeta } from '@/test/admin-fixtures/problems';
 import { mockApi, ok } from '@/test/mock-api';
 import AdminLeaveDialog from '../../ui/form/AdminLeaveDialog.vue';
+import type * as ChunkPlan from './chunked-upload/chunk-plan';
 import { mountTab } from '../mount-tab';
 import ProblemDataTab from './ProblemDataTab.vue';
 
 // Every archive goes in chunks here, so a small file shows the long upload.
 vi.mock('./chunked-upload/chunk-plan', async (load) => ({
-  ...(await load<typeof import('./chunked-upload/chunk-plan')>()),
+  ...(await load<typeof ChunkPlan>()),
   SINGLE_UPLOAD_MAX_BYTES: 0,
 }));
 
