@@ -9,6 +9,7 @@ import Chip from '@/components/ui/Chip.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import SubmissionPager from '@/features/submissions/SubmissionPager.vue';
+import { pageFromQuery } from '@/lib/paging';
 import { usePageTitle } from '@/router/page-title';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AnnouncementItem from './AnnouncementItem.vue';
@@ -28,7 +29,7 @@ const route = useRoute();
 const router = useRouter();
 const viewerId = useViewerId();
 const key = computed(() => String(route.params.key));
-const page = computed(() => Math.max(1, Number(route.query.page) || 1));
+const page = computed(() => pageFromQuery(route.query.page));
 const { data: contest, error: contestError } = useContestQuery(key);
 const {
   data: list,

@@ -3,6 +3,7 @@ import { useRoute, useRouter } from 'vue-router';
 import type { LocationQuery, LocationQueryRaw } from 'vue-router';
 import type { ContestListQuery, ContestPhase } from '@/api/types/contests';
 import { valuesOf } from '@/features/problems/use-problem-filters';
+import { pageFromQuery } from '@/lib/paging';
 import { isTagSlug } from './tag-chips';
 
 export interface ContestListFilters {
@@ -33,17 +34,10 @@ export const PHASE_PAGE_SIZE = 20;
 const MAX_SEARCH_LENGTH = 100;
 /** Counted in code points, so a cut never splits an emoji or another surrogate pair. */
 const capSearch = (text: string) => Array.from(text).slice(0, MAX_SEARCH_LENGTH).join('');
-const MAX_PAGE = 10_000;
 const RATED_ONLY = '1';
 
 const isPhase = (value: string | undefined): value is ContestPhase =>
   PHASE_ORDER.includes(value as ContestPhase);
-
-function pageOf(query: LocationQuery): number {
-  const text = valuesOf(query.page)[0] ?? '';
-  const page = /^\d{1,5}$/.test(text) ? Number(text) : 1;
-  return page >= 1 && page <= MAX_PAGE ? page : 1;
-}
 
 function tagOf(query: LocationQuery): string | null {
   const text = valuesOf(query.tag)[0] ?? '';
@@ -56,7 +50,7 @@ export function parseContestListFilters(query: LocationQuery): ContestListFilter
     search: capSearch(valuesOf(query.search)[0] ?? ''),
     isRatedOnly: valuesOf(query.rated)[0] === RATED_ONLY,
     phase: isPhase(phase) ? phase : null,
-    page: pageOf(query),
+    page: pageFromQuery(query.page),
     tag: tagOf(query),
   };
 }
