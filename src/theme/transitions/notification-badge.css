@@ -3,7 +3,6 @@
 :root {
   --badge-slide-dur: var(--duration-fast);
   --badge-pop-dur: var(--duration-very-slow);
-  --badge-fade-dur: var(--duration-slow);
   --badge-blur: var(--blur-small);
   --badge-offset-x: -8.2px;
   --badge-offset-y: 12.4px;

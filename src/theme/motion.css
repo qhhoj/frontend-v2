@@ -21,10 +21,8 @@
   --ease-out: ease-out; /* tooltip open / close */
   --ease-linear: linear; /* shimmer, skeleton pulse, spinner */
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1); /* badge pop open */
-  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1); /* bouncy hover-out (avatar return) */
   /* Distances */
   --distance-micro: 4px; /* text swap */
-  --distance-small: 6px; /* error shake (small segment) */
   --distance-base: 8px; /* badge diagonal reveal, page slide, error shake (large segment) */
   --distance-medium: 12px; /* text reveal */
   --distance-large: 30px; /* check badge appear */

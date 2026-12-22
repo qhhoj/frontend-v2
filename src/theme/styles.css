@@ -93,19 +93,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
   /* QHHOJ's additions to that vocabulary: brand-coloured text (4.5:1 on every surface, which the fill colour is not),
      the brand tint of an active tab or row, the stronger hairline of a menu, and the status roles. */
   --color-primary-text: var(--qh-accent-text);
@@ -207,7 +194,6 @@
   --radius-skeleton: var(--qh-radius-skeleton);
   --radius-control: var(--qh-radius-control);
   --shadow-float: var(--qh-shadow-float);
-  --ease-standard: var(--qh-ease);
   --default-transition-duration: var(--qh-duration-fast);
   --default-transition-timing-function: var(--qh-ease);
 }
@@ -311,17 +297,8 @@
 @utility bg-first-solve {
   background-image: linear-gradient(90deg, var(--qh-first-solve-bg), var(--qh-first-solve-bg-2));
 }
-@utility coin-1 {
-  background-image: var(--qh-coin-1);
-}
-@utility coin-2 {
-  background-image: var(--qh-coin-2);
-}
 @utility coin-3 {
   background-image: var(--qh-coin-3);
-}
-@utility coin-4 {
-  background-image: var(--qh-coin-4);
 }
 @utility coin-5 {
   background-image: var(--qh-coin-5);

@@ -11,7 +11,6 @@ export type Language = Schemas['LanguageResponse'];
 export type ProblemMeta = Schemas['ProblemMetaResponse'];
 export type ProblemListItem = Schemas['ProblemListItemResponse'];
 export type ViewerStatus = ProblemListItem['viewerStatus'];
-export type ProblemContest = Schemas['ProblemContestResponse'];
 export type ProblemDetail = Schemas['ProblemDetailResponse'];
 export type ProblemEditorial = Schemas['EditorialResponse'];
 

@@ -25,17 +25,4 @@
   --border: var(--qh-line);
   --input: var(--qh-line-control);
   --ring: var(--qh-focus-ring);
-  --chart-1: var(--qh-accent);
-  --chart-2: var(--qh-tag-5);
-  --chart-3: var(--qh-tag-3);
-  --chart-4: var(--qh-tag-6);
-  --chart-5: var(--qh-tag-8);
-  --sidebar: var(--qh-surface-strong);
-  --sidebar-foreground: var(--qh-text);
-  --sidebar-primary: var(--qh-accent);
-  --sidebar-primary-foreground: var(--qh-on-accent);
-  --sidebar-accent: var(--qh-surface-hover);
-  --sidebar-accent-foreground: var(--qh-text);
-  --sidebar-border: var(--qh-line);
-  --sidebar-ring: var(--qh-focus-ring);
 }

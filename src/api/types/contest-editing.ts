@@ -8,19 +8,11 @@ export type { ContestFormatName, ContestPhase, LabelStyle, ScoreboardVisibility 
 /** backend: `UserSummaryResponse` (id and username). */
 export type UserSummaryView = UserSummary;
 
-/** backend: `ContestProblemResponse` as an editor reads it. */
-export type EditableContestProblem = Schemas['ContestProblemResponse'];
-
-/** backend: `ContestProblemOutputPrefixResponse`; null is the judge default. */
-export type ContestOutputPrefix = Schemas['ContestProblemOutputPrefixResponse'];
-
 /**
  * backend: `ContestSettingsResponse` (editors only). The id lists are user, organization or judge ids; `users` names the users.
  * The access codes are hashed and never returned: `hasRankingAccessCode` says one is set.
  */
 export type ContestSettings = Schemas['ContestSettingsResponse'];
-
-export type EditableContestViewer = Schemas['ContestViewerResponse'];
 
 /** backend: `ContestDetailResponse` as the editor reads it. `settings` is null for a viewer who may not edit. */
 export type EditableContest = Schemas['ContestDetailResponse'];
@@ -36,8 +28,6 @@ export type ContestPatch = JsonBodyOf<'/contests/{key}', 'patch'>;
 
 /** backend: `AnnouncementResponse`. */
 export type Announcement = Schemas['AnnouncementResponse'];
-
-export type OfficialRankingRow = Schemas['OfficialRankingRowResponse'];
 
 /** backend: `OfficialRankingResponse`: the stored official table, or 404 when none is stored (read as null). */
 export type OfficialRanking = Schemas['OfficialRankingResponse'];
@@ -63,9 +53,6 @@ export const CONTEST_ACTION_NAMES: readonly ContestActionName[] = [
   'replay',
 ];
 
-/** backend: `ContestDataStatusResponse`: the submissions export (a zip) and when it may be prepared again. */
-export type ContestDataStatus = Schemas['ContestDataStatusResponse'];
-
 /** backend: `ParticipationSummaryResponse`: what a disqualify answers (no user, no score). */
 export type ParticipationSummary = Schemas['ParticipationSummaryResponse'];
 
@@ -79,5 +66,3 @@ export type PrepareDataBody = JsonBodyOf<'/contests/{key}/data', 'post'>;
 export type BulkContestResult = Schemas['BulkContestResponse'];
 /** backend: participation.response.ts BulkDisqualifyResponse: per-id outcomes of a bulk disqualify. */
 export type BulkDisqualifyResult = Schemas['BulkDisqualifyResponse'];
-/** backend: contest-list.response.ts ContestListEditorResponse: what only editors see on a list row. */
-export type ContestListEditor = Schemas['ContestListEditorResponse'];

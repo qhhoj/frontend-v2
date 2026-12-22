@@ -1,8 +1,5 @@
 import type { Schemas } from '../schemas';
-import type { DataOf, JsonBodyOf } from '../typed';
-
-/** backend: apps/api/src/modules/users/profile/dto/profile.response.ts (AppearanceResponse); 8g reads it. */
-export type SessionAppearance = Schemas['AppearanceResponse'];
+import type { JsonBodyOf } from '../typed';
 
 /** backend: apps/api/src/modules/auth/core/dto/session.response.ts (UserResponse) */
 export type SessionUser = Schemas['UserResponse'];
@@ -26,9 +23,6 @@ export type UsernameAvailableResponse = Schemas['UsernameAvailableResponse'];
 
 /** backend: auth/social/dto/social-providers.response.ts (SocialProvidersResponse); slugs are `google`, `facebook`, `github`. */
 export type SocialProvidersResponse = Schemas['SocialProvidersResponse'];
-
-/** backend: auth/two-factor/webauthn.controller.ts returns @simplewebauthn/server `PublicKeyCredentialRequestOptionsJSON`; the browser parses it. */
-export type PasskeyRequestOptions = NonNullable<DataOf<'/auth/2fa/webauthn/login/options', 'post'>>;
 
 /** backend: auth/password-reset/dto/password-reset.dto.ts (PasswordResetConfirmDto) */
 export type PasswordResetBody = Schemas['PasswordResetConfirmDto'];
