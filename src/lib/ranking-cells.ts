@@ -247,7 +247,7 @@ export function rankingCell(
   context: RankingContext,
 ): RankingCellView {
   if (!cell) return EMPTY;
-  // A first solve needs a time to be first by; ioi16 can name one with time 0.
+  // A first solve needs a time to be first by.
   const isFirst = problem.firstSolve === participationId && context.showsTime;
   return isPenaltyFormat(context.formatName)
     ? penaltyCell(cell, problem, isFirst, context)
