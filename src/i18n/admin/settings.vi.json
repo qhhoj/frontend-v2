@@ -72,7 +72,7 @@
     },
     "organization": {
       "title": "Vai trò quản trị tổ chức",
-      "help": "Vai trò được gán cho mỗi quản trị viên tổ chức khi trở thành quản trị viên (không bao giờ bị thu hồi). Để trống thì dùng vai trò tên “Org Admin”."
+      "help": "Vai trò được gán cho người tạo tổ chức, thu hồi khi họ không còn quản trị tổ chức nào. Để trống thì dùng vai trò tên “Org Admin”."
     }
   },
   "fields": {
