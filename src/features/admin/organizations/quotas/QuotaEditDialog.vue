@@ -39,6 +39,7 @@ const isLoaded = computed(() => detail.data.value !== undefined);
 watch([visible, () => props.slug, isLoaded], ([isOpen]) => {
   if (isOpen) form.value = { ...original.value };
   errors.value = {};
+  save.reset();
 });
 /** A newer stored value reaches a form nobody has edited; an edited form keeps what was typed. */
 watch(original, (next, previous) => {
