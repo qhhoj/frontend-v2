@@ -5,7 +5,7 @@ import type { Grader, ProblemData } from '@/api/types/problem-data';
 import AdminStatus from '../../ui/AdminStatus.vue';
 import AdminCheckbox from '../../ui/form/AdminCheckbox.vue';
 import AdminFormSection from '../../ui/form/AdminFormSection.vue';
-import { argsOf, setGrader, withArg } from './checker-config';
+import { setArg, setGrader } from './checker-config';
 import ChoiceCards from '../../ui/form/ChoiceCards.vue';
 import DataSourceRow from './DataSourceRow.vue';
 import SourceCheckStatus from './SourceCheckStatus.vue';
@@ -33,14 +33,9 @@ const graderOptions = computed(() =>
     description: t(`${key}.grader.${value}.description`),
   })),
 );
-const args = computed(() => argsOf(form.value.graderArgsText));
-const setArg = (name: string, value: unknown) => {
-  form.value.graderArgsText = withArg(form.value.graderArgsText, name, value);
-};
-
 const allowMain = computed({
-  get: () => args.value.allow_main === true,
-  set: (on: boolean) => setArg('allow_main', on ? true : undefined),
+  get: () => form.value.graderArgs.allow_main === true,
+  set: (on: boolean) => setArg(form.value, 'graderArgs', 'allow_main', on ? true : undefined),
 });
 </script>
 

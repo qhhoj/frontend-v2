@@ -236,7 +236,6 @@
     "savedToast": "Editorial saved."
   },
   "data": {
-    "badJson": "Invalid JSON.",
     "archive": {
       "title": "Data archive",
       "lead": "The zip, init.yml and the files inside it.",

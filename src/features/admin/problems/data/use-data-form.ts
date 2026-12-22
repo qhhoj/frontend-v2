@@ -96,9 +96,7 @@ export function useDataForm(code: () => string) {
     )
       return;
     if (dirtyCount.value === 0) return;
-    const result = toDataBody(form.value);
-    if ('errors' in result) return;
-    void mutation.run({ to, body: result.body });
+    void mutation.run({ to, body: toDataBody(form.value) });
   }
 
   return {
