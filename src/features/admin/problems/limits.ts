@@ -1,3 +1,5 @@
+import type { SourceFileKind } from '@/api/types/problem-data';
+
 /**
  * Backend limits the client checks before a request (libs/problems file-sniff, problem-data DTO, core limits, statement text).
  * A check here only saves a round trip: the backend still decides, and its reason is shown when it refuses.
@@ -33,11 +35,9 @@ export const DISALLOWED_STATEMENT_CHARACTERS: readonly string[] = [
 ];
 
 /** The extensions the backend takes per uploaded source kind (`SOURCE_EXTENSIONS`); a generator is never uploaded. */
-export const SOURCE_EXTENSIONS: Record<
-  'customChecker' | 'customGrader' | 'customHeader',
-  readonly string[]
-> = {
+export const SOURCE_EXTENSIONS = {
   customChecker: ['cpp', 'pas', 'java'],
   customGrader: ['cpp'],
   customHeader: ['h'],
-};
+} as const satisfies Partial<Record<SourceFileKind, readonly string[]>>;
+export type UploadableSource = keyof typeof SOURCE_EXTENSIONS;

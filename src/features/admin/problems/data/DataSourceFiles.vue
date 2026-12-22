@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { ProblemData, SourceFileKind } from '@/api/types/problem-data';
+import type { DataFileKind, ProblemData } from '@/api/types/problem-data';
 import { CARD } from '../../ui/controls';
 import DataSourceRow from './DataSourceRow.vue';
 
 const props = defineProps<{ code: string; data: ProblemData }>();
 
 /** The checker, interactor, grader and header are uploaded beside the setting that uses them (CheckerSection). */
-const SOURCES: { kind: SourceFileKind; labelKey: string }[] = [
+const SOURCES: { kind: Exclude<DataFileKind, 'archive'>; labelKey: string }[] = [
   { kind: 'generator', labelKey: 'admin.problems.uploads.sources.generator' },
 ];
 /** The judge refuses test generators, so a slot is offered only for a file already stored: it can be deleted, not replaced. */
