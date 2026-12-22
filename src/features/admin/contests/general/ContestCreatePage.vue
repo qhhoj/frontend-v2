@@ -23,7 +23,6 @@ import {
   emptyContestForm,
   toContestBody,
 } from '../contest-form';
-import { usePermissions } from '@/stores/use-permissions';
 import ContestBasicForm from './ContestBasicForm.vue';
 
 /**
@@ -37,7 +36,6 @@ const crumbs = computed(() => [
   ...navCrumbsOf(route.path, t),
   { label: t('admin.contests.create.title') },
 ]);
-const { can } = usePermissions();
 const form = ref(emptyContestForm());
 /**
  * Mock-up 2C: an owning organization makes the contest its members-only one; the server sets those fields. Every new
@@ -77,11 +75,11 @@ const shownErrors = computed(() => ({
   ...mutation.fieldErrors.value,
 }));
 
-/** Nothing is sent while a local check fails; the create body keeps out every group the account may not set. */
+/** Nothing is sent while a local check fails. */
 async function create() {
   hasTried.value = true;
   if (Object.keys(localErrors.value).length === 0 && !hasUnreadableDate.value && isOwnerReady.value)
-    await mutation.run(toContestBody(form.value, can, Boolean(owner.value)));
+    await mutation.run(toContestBody(form.value));
 }
 </script>
 
