@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue';
 import { ghostsCsvUrl, importGhosts } from '@/api/contest-ghosts.api';
-import type { GhostImport } from '@/api/types/contest-ghosts';
+import type { GhostImport, ImportGhostsBody } from '@/api/types/contest-ghosts';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { formatFileSize } from '@/lib/format';
 import { useViewerId } from '@/stores/use-viewer-id';
@@ -37,14 +37,17 @@ const isConfirmOpen = ref(false);
 const storedCount = ref<number | null>(null);
 watch([csv, isAnonymized], () => (preview.value = null));
 
-const bodyOf = (isDryRun: boolean) => ({
+const bodyOf = (isDryRun: boolean): ImportGhostsBody => ({
   csv: csv.value,
   anonymize: isAnonymized.value,
   dryRun: isDryRun,
 });
 const previewing = useAdminMutation({
-  mutate: () => importGhosts(props.contestKey, bodyOf(true)),
-  onDone: (result: GhostImport) => (preview.value = result),
+  mutate: (body: ImportGhostsBody) => importGhosts(props.contestKey, body),
+  onDone: (result: GhostImport, body) => {
+    const isCurrent = body.csv === csv.value && body.anonymize === isAnonymized.value;
+    if (isCurrent) preview.value = result;
+  },
 });
 const replacing = useAdminMutation({
   mutate: () => importGhosts(props.contestKey, bodyOf(false)),
@@ -75,7 +78,7 @@ async function onPicked(file: File) {
 }
 function startPreview() {
   replacing.reset();
-  void previewing.run(undefined);
+  void previewing.run(bodyOf(true));
 }
 function startReplace() {
   if (!preview.value) return; // aria-disabled keeps the button focusable, so the click is refused here
