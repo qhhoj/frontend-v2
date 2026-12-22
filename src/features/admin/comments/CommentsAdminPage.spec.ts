@@ -1,12 +1,12 @@
 import { flushPromises } from '@vue/test-utils';
 import { expect, it } from 'vitest';
-import { signedIn } from '@/test/fixtures';
+import { sessionUser, signedIn } from '@/test/fixtures';
 import { mockApi, page } from '@/test/mock-api';
 import { mountComponent } from '@/test/mount';
 import CommentReportsPage from './CommentReportsPage.vue';
 import CommentsAdminPage from './CommentsAdminPage.vue';
 
-const SUPERUSER = signedIn({ user: { ...signedIn().body.data.user, isSuperuser: true } });
+const SUPERUSER = signedIn({ user: sessionUser({ isSuperuser: true }) });
 const row = (id: string, deleted = false) => ({
   comment: { id, author: null, excerpt: id, hidden: false, deleted },
   page: { type: 'blog', key: '1', title: 'Post' },
