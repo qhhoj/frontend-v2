@@ -6,11 +6,11 @@ import type { CreationOwner } from '../../creation/creation-owners';
 import type { CreationScope } from '../../creation/creation-scope';
 import { SYNC_POLYGON } from '../../admin-screens';
 import type { FieldErrors } from '../../ui/admin-errors';
+import { PROBLEM_LIMITS } from '../general/problem-form';
 import { parseLanguageMap } from './import-job';
 
-/** Backend `PROBLEM_LIMITS.points` and the `MaxLength(30)` of the two language names in `PolygonImportQueryDto`. */
-export const POINTS_MIN = 800;
-export const POINTS_MAX = 3500;
+export const { min: POINTS_MIN, max: POINTS_MAX } = PROBLEM_LIMITS.points;
+/** Backend `MaxLength(30)` of the two language names in `PolygonImportQueryDto`. */
 export const LANGUAGE_NAME_MAX = 30;
 
 export const IMPORT_MODES = ['create', 'update'] as const;

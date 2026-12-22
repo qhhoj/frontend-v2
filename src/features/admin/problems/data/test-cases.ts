@@ -197,6 +197,19 @@ export const removeCase = (cases: KeyedCase[], index: number): KeyedCase[] =>
 export const caseCount = (cases: TestCase[]) =>
   cases.filter((testCase) => testCase.type === 'C').length;
 
+/** Points the judge can award: a batch scores through its `S` row (its cases' own points are ignored), a lone case through itself. */
+export function scoredCasePoints(cases: readonly TestCase[]): number {
+  let isInBatch = false;
+  let total = 0;
+  for (const testCase of cases) {
+    if (testCase.type === 'S') isInBatch = true;
+    if (testCase.type === 'S' || (testCase.type === 'C' && !isInBatch))
+      total += testCase.points ?? 0;
+    if (testCase.type === 'E') isInBatch = false;
+  }
+  return total;
+}
+
 /** Batch structure: an `E` with no open `S` is stray, an `S` still open at the end is unclosed. */
 function batchWarnings(cases: TestCase[]): ListWarning[] {
   const warnings: ListWarning[] = [];

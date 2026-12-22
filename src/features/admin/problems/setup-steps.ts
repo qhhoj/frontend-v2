@@ -1,6 +1,6 @@
 import type { EditableProblem } from '@/api/types/problem-editing';
 import type { TestCase } from '@/api/types/problem-data';
-import { scoredCasePoints } from './general/publish-readiness';
+import { scoredCasePoints } from './data/test-cases';
 
 export type SetupStepId = 'info' | 'statement' | 'tests' | 'scoring' | 'trial' | 'publish';
 
