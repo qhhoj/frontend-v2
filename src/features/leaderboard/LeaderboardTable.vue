@@ -79,10 +79,12 @@ const valueOf = (entry: LeaderboardEntry, key: string) => {
   return value === null ? '—' : formatNumber(value, locale.locale);
 };
 
-/** A hash on the URL (find my rank) brings its row into view once the rows are there. */
+/** A hash on the URL (find my rank) brings its row into view once: a later refetch leaves the reader where they are. */
+let revealedHash = '';
 const scrollToTarget = async () => {
   await nextTick();
-  if (route.hash) revealRow(route.hash.slice(1));
+  if (route.hash === revealedHash) return;
+  revealedHash = route.hash && revealRow(route.hash.slice(1)) ? route.hash : '';
 };
 watch(() => [props.entries, route.hash], scrollToTarget, { immediate: true });
 </script>
