@@ -2,7 +2,7 @@
 import { ref, useId } from 'vue';
 import Card from '@/components/ui/Card.vue';
 
-/** One titled settings card on the shared glass surface. */
+/** One titled settings card on the shared card surface. */
 defineProps<{ title: string; lead?: string }>();
 const headingId = useId();
 const headingElement = ref<HTMLElement | null>(null);

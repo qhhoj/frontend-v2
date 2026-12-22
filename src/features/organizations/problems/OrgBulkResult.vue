@@ -17,7 +17,7 @@ const isFull = computed(() => isFullSuccess(props.result));
   <section
     data-testid="org-bulk-result"
     aria-labelledby="org-bulk-result-title"
-    class="glass flex flex-col gap-3 rounded-card p-5"
+    class="card-surface flex flex-col gap-3 rounded-card p-5"
   >
     <div class="flex items-start justify-between gap-3">
       <h2 id="org-bulk-result-title" class="text-base font-semibold tracking-tight">

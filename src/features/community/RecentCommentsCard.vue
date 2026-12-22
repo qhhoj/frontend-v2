@@ -16,7 +16,7 @@ const comments = computed(() => (home.value?.recentComments ?? []).slice(0, prop
 
 <template>
   <Card
-    :variant="embedded ? 'plain' : 'glass'"
+    :variant="embedded ? 'plain' : 'card'"
     :padding="embedded ? undefined : 'lg'"
     :title="$t('blog.recentComments')"
   >

@@ -20,9 +20,9 @@ import {
   tabsList,
   tabsRoom,
   tabsScroller,
-} from './Tabs.classes';
-import type { TabsVariant } from './Tabs.classes';
-import { useTabsOverflow } from './TabsOverflow';
+} from './tabs-classes';
+import type { TabsVariant } from './tabs-classes';
+import { useTabsOverflow } from './use-tabs-overflow';
 import { useSlidingPill } from './use-sliding-pill';
 
 export interface TabItem {

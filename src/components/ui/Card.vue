@@ -20,7 +20,7 @@ const props = withDefaults(
   }>(),
   {
     as: 'section',
-    variant: 'glass',
+    variant: 'card',
     padding: undefined,
     title: undefined,
     lead: undefined,

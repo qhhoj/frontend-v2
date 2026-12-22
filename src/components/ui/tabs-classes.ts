@@ -11,7 +11,7 @@ export type TabsVariant = 'pill' | 'underline' | 'rail';
 export const TABS_FRAME: Record<TabsVariant, string> = {
   pill: 'group/tabs flex',
   underline: 'group/tabs relative flex items-end border-b border-border',
-  rail: 'group/tabs flex lg:glass lg:w-60 lg:shrink-0 lg:rounded-card lg:p-2.5',
+  rail: 'group/tabs flex lg:card-surface lg:w-60 lg:shrink-0 lg:rounded-card lg:p-2.5',
 };
 
 /**
