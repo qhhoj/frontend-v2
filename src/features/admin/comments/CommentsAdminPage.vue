@@ -100,12 +100,14 @@ async function setHidden(ids: string[], hidden: boolean) {
   selected.value = new Set();
 }
 /** A deleted comment has nothing to hide or show: it is left out of a bulk run. */
-const selectedLive = () =>
+const selectedLive = computed(() =>
   items.value
     .filter((item) => selected.value.has(item.comment.id) && !item.comment.deleted)
-    .map((item) => item.comment.id);
+    .map((item) => item.comment.id),
+);
+const isBulkBlocked = computed(() => bulk.isPending.value || selectedLive.value.length === 0);
 const runBulk = (hidden: boolean) => {
-  if (!bulk.isPending.value) void setHidden(selectedLive(), hidden);
+  if (!isBulkBlocked.value) void setHidden(selectedLive.value, hidden);
 };
 
 const editingId = ref<string | null>(null);
@@ -212,7 +214,7 @@ const resultText = computed(() => {
         <button
           type="button"
           :class="buttonClass('secondary', 'sm')"
-          :aria-disabled="bulk.isPending.value || undefined"
+          :aria-disabled="isBulkBlocked || undefined"
           @click="runBulk(true)"
         >
           {{ $t('admin.comments.all.bulk.hide') }}
@@ -220,7 +222,7 @@ const resultText = computed(() => {
         <button
           type="button"
           :class="buttonClass('secondary', 'sm')"
-          :aria-disabled="bulk.isPending.value || undefined"
+          :aria-disabled="isBulkBlocked || undefined"
           @click="runBulk(false)"
         >
           {{ $t('admin.comments.all.bulk.show') }}

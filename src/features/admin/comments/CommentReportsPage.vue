@@ -82,15 +82,9 @@ async function settleSelected(outcome: CommentReportOutcome) {
 }
 
 const hider = useReportedCommentHide();
-const hidingId = ref<string | null>(null);
 /** Hide (and maybe resolve) or show the comment from its card, without opening its page. */
 async function changeHidden(item: CommentReportQueueItem, hidden: boolean, resolve: boolean) {
-  hidingId.value = item.comment.id;
-  try {
-    await hider.run({ id: item.comment.id, hidden, resolve });
-  } finally {
-    hidingId.value = null;
-  }
+  await hider.run({ id: item.comment.id, hidden, resolve });
   if (!hider.isDone.value) return;
   const key = resolve ? 'hiddenResolved' : hidden ? 'hidden' : 'shown';
   toast.show({ text: t(`admin.comments.${key}`) });
@@ -98,8 +92,8 @@ async function changeHidden(item: CommentReportQueueItem, hidden: boolean, resol
 const isSettling = (item: CommentReportQueueItem) =>
   bulk.isPending.value ||
   (settle.isPending.value && settle.variables.value?.id === item.comment.id);
-const isBusy = (item: CommentReportQueueItem) =>
-  isSettling(item) || hidingId.value === item.comment.id;
+/** One hide runs at a time, so every card's button waits for it. */
+const isBusy = (item: CommentReportQueueItem) => isSettling(item) || hider.isPending.value;
 </script>
 
 <template>
