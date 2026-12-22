@@ -3,10 +3,12 @@ import { useQueryClient } from '@tanstack/vue-query';
 import { syncPolygonLink } from '@/api/polygon.api';
 import type { Schemas } from '@/api/schemas';
 import type { PolygonLinkState } from '@/api/types/polygon';
+import { useViewerId } from '@/stores/use-viewer-id';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { isFinal } from '../import/import-job';
 import { useImportJob } from '../import/use-import-job';
 import { PUBLIC_PROBLEMS_KEY } from '../problem-editing.queries';
+import { polygonLinkKey } from './polygon.queries';
 
 /** The sync of a linked problem: starting one, and following it (or the one the server reports) until it ends. */
 export function usePolygonSync(
@@ -15,6 +17,7 @@ export function usePolygonSync(
   onStarted: () => void,
 ) {
   const queryClient = useQueryClient();
+  const viewer = useViewerId();
   /** The sync started here, else the one the server reports, until it ends (the link is read again then). */
   const startedJobId = ref<string | null>(null);
   const endedJobId = ref<string | null>(null);
@@ -46,6 +49,10 @@ export function usePolygonSync(
       // One job id per problem and package: the same id as the one followed is polled again.
       if (jobId === runningJobId.value) recheck();
       startedJobId.value = jobId;
+      // The cached link names the job too: the panel opened again from the cache goes on following it.
+      queryClient.setQueryData(polygonLinkKey(code(), viewer.value), (link?: PolygonLinkState) =>
+        link ? { ...link, runningJobId: jobId } : undefined,
+      );
     },
   });
   return { sync, job, isRunning, lastLocalEdits };
