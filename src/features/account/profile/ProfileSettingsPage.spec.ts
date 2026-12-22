@@ -18,6 +18,7 @@ const organization = (id: string): ProfileOrganization => ({
   shortName: id,
   slug: id.toLowerCase(),
   isAdmin: false,
+  isOpen: true,
 });
 const [A, B, C] = ['A', 'B', 'C'].map(organization) as [
   ProfileOrganization,
@@ -156,7 +157,11 @@ describe('profile settings: public page', () => {
       'GET /profile': ok(profile({ firstName: 'Lan' })),
       'GET /users/user_01': () => ok(userPage({ aboutHtml })),
       'GET /users/user_01/ratings': ok([]),
-      'GET /users/user_01/activity': ok({ since: '2025-03-15T12:00:00Z', timezone: 'UTC', days: {} }),
+      'GET /users/user_01/activity': ok({
+        since: '2025-03-15T12:00:00Z',
+        timezone: 'UTC',
+        days: {},
+      }),
       'PATCH /profile': () => {
         aboutHtml = '<p>Lời mới</p>';
         return ok(profile({ firstName: 'Mai' }));
