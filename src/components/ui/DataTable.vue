@@ -285,7 +285,7 @@ const offset = computed(() => (props.selectable ? 1 : 0));
             <span v-if="secondary.length"><SkeletonBlock text class="w-32" /></span>
           </li>
         </ul>
-        <table :class="TABLE">
+        <table v-else :class="TABLE">
           <TableHeader class="text-meta">
             <TableRow>
               <TableHead v-if="selectable" scope="col" :class="[HEAD_CELL, 'w-10']" />
