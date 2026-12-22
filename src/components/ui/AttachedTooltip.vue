@@ -1,3 +1,8 @@
+<script lang="ts">
+/** Shared by every tooltip, so the next one along a toolbar knows the last one just closed. */
+let lastClosedAt = 0;
+</script>
+
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue';
 import {
@@ -21,7 +26,6 @@ const props = withDefaults(
 const HOVER_DELAY_MS = 300;
 /** A tooltip closed this recently lets the next one open at once, as when moving along a toolbar. */
 const SKIP_DELAY_MS = 400;
-let lastClosedAt = 0;
 
 const provided = inject(TOOLTIP_PROVIDED, false);
 const noHover = useMediaQuery('(hover: none)');
