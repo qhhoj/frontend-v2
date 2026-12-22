@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { getCurrentInstance, nextTick, watch } from 'vue';
+import { useQueryClient } from '@tanstack/vue-query';
+import { computed, getCurrentInstance, nextTick, watch } from 'vue';
 import { errorMessageKey } from '@/i18n/error-message';
 import { useWaitingWhile } from '@/stores/use-waiting-while';
 import InlineBit from './InlineBit.vue';
@@ -13,6 +14,13 @@ const props = withDefaults(
   },
 );
 defineEmits<{ retry: [] }>();
+const queryCache = useQueryClient().getQueryCache();
+/** A failed refetch keeps the query's data beside its error: that content, and text typed in it, stays on screen. */
+const blockingError = computed(() => {
+  if (!props.error) return null;
+  const failed = queryCache.find({ predicate: (query) => query.state.error === props.error });
+  return failed?.state.data === undefined ? props.error : null;
+});
 // `loading` is the query's isPending: first data only. Background refetches and kept data never register.
 // `registersWait` is false for data beside a form the viewer can already use (the signup pickers): no Bit.
 useWaitingWhile(() => props.loading && props.registersWait);
@@ -46,13 +54,13 @@ watch(
     <slot name="skeleton"><SkeletonBlock class="h-24 w-full" /></slot>
   </div>
   <div
-    v-else-if="error"
+    v-else-if="blockingError"
     role="alert"
     class="flex flex-wrap items-center justify-center gap-3 py-6 text-center"
   >
     <!-- The message beside it says what happened, so the sweating Bit is decoration. -->
     <InlineBit kind="sweat" data-testid="bit" />
-    <span>{{ $t(errorMessageKey(error)) }}</span>
+    <span>{{ $t(errorMessageKey(blockingError)) }}</span>
     <AppButton @click="$emit('retry')">{{ $t('common.retry') }}</AppButton>
   </div>
   <slot v-else />
