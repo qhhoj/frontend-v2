@@ -8,15 +8,6 @@
     "participants": "Thí sinh",
     "data": "Dữ liệu"
   },
-  "leads": {
-    "general": "Thông tin kỳ thi, thời gian, thể thức, quyền xem, rating.",
-    "problems": "Thứ tự, điểm và cách tính từng bài.",
-    "announcements": "Đăng, gửi lại và xóa thông báo.",
-    "ranking": "Bảng chính thức và liên kết công khai.",
-    "actions": "Tính lại điểm, chấm lần cuối, rating, xuất dữ liệu, nhân bản.",
-    "participants": "Lượt tham gia và loại khỏi bảng.",
-    "data": "Xuất bài nộp và khóa nguồn sự kiện cho công cụ công bố kết quả."
-  },
   "view": "Xem kỳ thi",
   "tabsLabel": "Các phần của kỳ thi",
   "notFound": "Không có kỳ thi {key}.",

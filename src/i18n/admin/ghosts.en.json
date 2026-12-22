@@ -1,6 +1,5 @@
 {
   "tab": "Ghosts",
-  "lead": "Historical standings of a real contest, shown as ghost rows in the replay and the virtual board.",
   "unsupported": "Final-submission contests do not support ghosts: scores exist only after the final judging.",
   "import": {
     "title": "Import ghosts from CSV",
