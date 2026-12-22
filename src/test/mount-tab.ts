@@ -6,9 +6,9 @@ import { createMemoryHistory, createRouter, RouterView } from 'vue-router';
 import { appPlugins } from '@/app-plugins';
 import { createQueryClient } from '@/api/query-client';
 import { useSessionStore } from '@/stores/session.store';
-import { sessionUser } from '@/test/fixtures';
+import { sessionUser } from './fixtures';
 
-/** Specs only: one editor tab on a `:code` route, signed in as a superuser, with a second page to leave for. */
+/** One editor tab on a `:code` route, signed in as a superuser, with a second page to leave for. */
 export async function mountTab(tab: Component, props: Record<string, unknown> = {}) {
   const pinia = createPinia();
   setActivePinia(pinia);

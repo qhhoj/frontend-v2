@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import type { PolygonLinkState } from '@/api/types/polygon';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { mockApi, ok } from '@/test/mock-api';
-import { mountTab } from '../mount-tab';
+import { mountTab } from '@/test/mount-tab';
 import PolygonLinkBanner from './PolygonLinkBanner.vue';
 import PolygonLinkPanel from './PolygonLinkPanel.vue';
 

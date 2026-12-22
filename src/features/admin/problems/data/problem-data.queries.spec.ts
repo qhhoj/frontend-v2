@@ -2,7 +2,7 @@ import { flushPromises } from '@vue/test-utils';
 import { expect, it } from 'vitest';
 import { ref } from 'vue';
 import { mockApi } from '@/test/mock-api';
-import { mountSetup } from '../mount-tab';
+import { mountSetup } from '@/test/mount-tab';
 import { useInitYamlQuery } from './problem-data.queries';
 
 it('reads the file again each time the dialog opens', async () => {

@@ -3,7 +3,7 @@ import { shallowRef } from 'vue';
 import { expect, it } from 'vitest';
 import { editableProblem } from '@/test/admin-fixtures/problems';
 import { mockApi, ok } from '@/test/mock-api';
-import { mountSetup } from '../mount-tab';
+import { mountSetup } from '@/test/mount-tab';
 import { useStatementDrafts } from './use-statement-drafts';
 
 const SAVE = 'PUT /problems/hcmus41c/translations/vi';

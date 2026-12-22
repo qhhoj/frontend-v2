@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import type { ExternalJudgeLinkState } from '@/api/types/external-judge';
 import { LANG_CPP20, LANG_PY3 } from '@/test/admin-fixtures/problems';
 import { mockApi, ok } from '@/test/mock-api';
-import { mountSetup } from '../mount-tab';
+import { mountSetup } from '@/test/mount-tab';
 import { useExternalJudgeForm } from './use-external-judge-form';
 
 const remote = (remoteId: string, languageId: string) => ({

@@ -2,7 +2,7 @@ import { flushPromises } from '@vue/test-utils';
 import { expect, it } from 'vitest';
 import { editableProblem, problemEditingMeta } from '@/test/admin-fixtures/problems';
 import { mockApi, ok } from '@/test/mock-api';
-import { mountTab } from '../mount-tab';
+import { mountTab } from '@/test/mount-tab';
 import ProblemEditorialTab from './ProblemEditorialTab.vue';
 
 it('keeps the release time it was first saved with on the next save', async () => {
