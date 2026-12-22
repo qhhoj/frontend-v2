@@ -29,6 +29,7 @@ import RankingTable from './RankingTable.vue';
 import { useContestQuery, useCurrentParticipationQuery, useRankingQuery } from './contests.queries';
 import VirtualOverlay from './replay/VirtualOverlay.vue';
 import { virtualRunOf } from './replay/virtual-run';
+import { lagsClock, usePhaseCatchUp } from './use-phase-catch-up';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -42,6 +43,10 @@ const {
   refetch: refetchContest,
 } = useContestQuery(key);
 const now = useNow();
+const onCountdownElapsed = usePhaseCatchUp(
+  () => lagsClock(contest.value),
+  () => refetchContest(),
+);
 const isSignedIn = computed(() => session.user !== null);
 /** Only an ended contest can have a virtual run to compare with, so a running contest never asks. */
 const needsCurrent = computed(
@@ -83,6 +88,7 @@ const {
   withVirtual,
   // The virtual row moves while the run lasts, so its board is re-read like a running one.
   computed(() => running.value || (withVirtual.value && virtualRun.value !== null)),
+  computed(() => contest.value?.endTime),
 );
 
 /** The backend says the full board is closed to this viewer: it answers 403 or shows only their row. */
@@ -227,7 +233,7 @@ async function goToMyRow() {
               :key="ownEndTime(contest.endTime, liveRun)"
               :until="ownEndTime(contest.endTime, liveRun)"
               class="font-mono font-semibold tabular-nums"
-              @elapsed="refetchContest()"
+              @elapsed="onCountdownElapsed"
             />
           </p>
           <RankingFreezeNotice :contest="contest" :is-board-frozen="ranking?.frozen ?? false" />

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { serverNow } from '@/lib/server-clock';
-import { computed, onBeforeUnmount } from 'vue';
+import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ApiError } from '@/api/client';
 import QueryState from '@/components/QueryState.vue';
@@ -8,7 +7,6 @@ import SplitLayout from '@/components/ui/SplitLayout.vue';
 import CommentsSection from '@/features/comments/CommentsSection.vue';
 import ShortLinkButton from '@/features/short-links/ShortLinkButton.vue';
 import { shortLinkPath } from '@/features/short-links/short-link-path';
-import { phaseAt } from '@/lib/contest-time';
 import { usePageTitle } from '@/router/page-title';
 import ContestActions from './ContestActions.vue';
 import { useCurrentContest } from './bar/use-current-contest';
@@ -22,9 +20,7 @@ import ContestProblemsTable from './ContestProblemsTable.vue';
 import ContestRulesCard from './ContestRulesCard.vue';
 import { acceptanceOf } from './join-rules';
 import { useContestQuery } from './contests.queries';
-
-/** The countdown can fire up to a second before the server's clock agrees with it: one later refetch closes that gap. */
-const SERVER_CATCH_UP_MS = 1500;
+import { lagsClock, usePhaseCatchUp } from './use-phase-catch-up';
 
 const route = useRoute();
 const key = computed(() => String(route.params.key));
@@ -45,19 +41,10 @@ const isUnderway = computed(
 /** A contest that does not exist (or is hidden) is a dead end, not a failure to retry: the crying Bit says so. */
 const isMissing = computed(() => error.value instanceof ApiError && error.value.status === 404);
 
-let catchUpTimer: ReturnType<typeof setTimeout> | undefined;
-/** The server still reports the phase the clock has left behind. */
-const serverLagsClock = () =>
-  contest.value !== undefined && phaseAt(contest.value, serverNow()) !== contest.value.phase;
-
-function onCountdownElapsed() {
-  void refetch();
-  clearTimeout(catchUpTimer);
-  catchUpTimer = setTimeout(() => {
-    if (serverLagsClock()) void refetch();
-  }, SERVER_CATCH_UP_MS);
-}
-onBeforeUnmount(() => clearTimeout(catchUpTimer));
+const onCountdownElapsed = usePhaseCatchUp(
+  () => lagsClock(contest.value),
+  () => refetch(),
+);
 </script>
 
 <template>
