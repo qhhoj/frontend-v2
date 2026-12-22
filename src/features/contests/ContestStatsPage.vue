@@ -80,7 +80,7 @@ const tiles = computed(() =>
         <template v-if="stats">
           <StatGrid data-testid="stats-tiles" :items="tiles" :cols="4" mode="stat" animated />
           <ProblemResultsTable :problems="stats.problems" :solver-counts="solverCounts" />
-          <LanguageStatsTable :languages="stats.languages" />
+          <LanguageStatsTable v-if="stats.languages.length" :languages="stats.languages" />
         </template>
       </QueryState>
     </template>
