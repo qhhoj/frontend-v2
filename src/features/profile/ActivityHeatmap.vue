@@ -1,24 +1,25 @@
 <script setup lang="ts">
 import { computed, onMounted, useTemplateRef } from 'vue';
 import type { ActivityResponse } from '@/api/types/users';
-import { heatmapWeeks, monthStarts, todayIn, totalSubmissions } from '@/lib/activity-heatmap';
+import { dayIn, heatmapWeeks, monthStarts, totalSubmissions } from '@/lib/activity-heatmap';
 import type { HeatmapLevel } from '@/lib/activity-heatmap';
 
 /**
- * The last 53 weeks of submissions, one square per day. Days are the activity's own zone's calendar days (`todayIn`), so a
- * contestant in Hanoi and one in Los Angeles see the same grid. Scales to the card width, never scrolls the page.
+ * The last 53 weeks of submissions, one square per calendar day of the zone the answer names (the viewer's own).
+ * Scales to the card width, never scrolls the page.
  */
 const props = defineProps<{ activity: ActivityResponse }>();
-const weeks = computed(() =>
-  heatmapWeeks(props.activity.days, todayIn(props.activity.timezone, Date.now())),
-);
+const weeks = computed(() => {
+  const { days, since, timezone } = props.activity;
+  return heatmapWeeks(days, dayIn(timezone, Date.parse(since)), dayIn(timezone, Date.now()));
+});
 /** A month label is dropped when it would touch the previous one (the first, partial month is followed closely by the next). */
 const months = computed(() =>
   monthStarts(weeks.value).filter(
     (mark, index, all) => index === 0 || mark.column - all[index - 1]!.column >= MIN_LABEL_COLUMNS,
   ),
 );
-const total = computed(() => totalSubmissions(props.activity.days));
+const total = computed(() => totalSubmissions(weeks.value));
 /** On a phone the grid is wider than the card: open on the newest week, the one that matters. */
 const scroller = useTemplateRef<HTMLElement>('scroller');
 onMounted(() => {
