@@ -100,7 +100,11 @@ export function useSubmitForm(
     source.value = earlier.source;
     if (earlier.languageId) languageState.setLanguage(earlier.languageId, false);
   }
-  const { resubmitUnavailable } = useResubmitPrefill(resubmitId, prefill);
+  const { resubmitUnavailable } = useResubmitPrefill(
+    resubmitId,
+    { source, hasViewerCode },
+    prefill,
+  );
   watch(source, () => (resubmitUnavailable.value = false));
 
   return {
