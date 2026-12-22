@@ -6,6 +6,7 @@ import type { UserEdit } from '@/api/types/users-admin';
 import { updateUserByStaff } from '@/api/users-admin.api';
 import { failureTextOf } from '../ui/admin-errors';
 import type { FieldErrors } from '../ui/admin-errors';
+import { provideChipCommits } from '../ui/chip-commits';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import AdminField from '../ui/AdminField.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
@@ -69,9 +70,11 @@ const refusal = computed(() =>
 watch(adminPassword, (typed) => {
   if (typed !== '') missingPassword.value = false;
 });
-function submit() {
+const commitChips = provideChipCommits();
+async function submit() {
+  if (!(await commitChips())) return;
   missingPassword.value = isEmailChanged.value && adminPassword.value === '';
-  if (dirtyCount.value > 0 && !missingPassword.value) void save.run(undefined);
+  if (dirtyCount.value > 0 && !missingPassword.value) await save.run(undefined);
 }
 function discardAll() {
   discard();

@@ -4,6 +4,7 @@ import type { OrganizationChip } from '@/api/types/admin-common';
 import type { CreatedUser, NewUserRow } from '@/api/types/users-admin';
 import { createUsers, USER_CREATE_BATCH } from '@/api/users-admin.api';
 import { failureTextOf } from '../ui/admin-errors';
+import { provideChipCommits } from '../ui/chip-commits';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import AdminStatus from '../ui/AdminStatus.vue';
 import OrganizationChips from '../ui/OrganizationChips.vue';
@@ -48,6 +49,10 @@ const create = useAdminMutation({
       single.value = { username: '' };
   },
 });
+const commitChips = provideChipCommits();
+async function submit() {
+  if (canSubmit.value && (await commitChips())) await create.run(rows.value);
+}
 const refusal = computed(() => (create.failure.value ? failureTextOf(create.failure.value) : null));
 const createdCount = computed(() => results.value.filter((row) => row.status === 'created').length);
 
@@ -65,7 +70,7 @@ function download() {
 
 <template>
   <Modal v-model:visible="visible" size="lg" :title="$t('admin.users.create.title')">
-    <form class="flex flex-col gap-5" @submit.prevent="canSubmit && create.run(rows)">
+    <form class="flex flex-col gap-5" @submit.prevent="submit">
       <fieldset class="flex flex-wrap gap-2">
         <legend class="sr-only">{{ $t('admin.users.create.mode') }}</legend>
         <label

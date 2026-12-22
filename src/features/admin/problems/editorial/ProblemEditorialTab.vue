@@ -10,6 +10,7 @@ import type {
 import { translate } from '@/i18n';
 import AdminStatus from '../../ui/AdminStatus.vue';
 import Card from '@/components/ui/Card.vue';
+import { provideChipCommits } from '../../ui/chip-commits';
 import AdminCheckbox from '../../ui/form/AdminCheckbox.vue';
 import AdminDateTimeField from '../../ui/form/AdminDateTimeField.vue';
 import { provideDateValidity } from '@/components/ui/date-validity';
@@ -71,8 +72,10 @@ const mutation = useAdminMutation({
   onSuccess: () => (savedAt.value = new Date()),
 });
 
+const commitChips = provideChipCommits();
 /** The editorial goes to the problem the form was filled from, and nowhere while the page shows another one. */
 async function save() {
+  if (!(await commitChips())) return;
   const code = target();
   if (!code || contentError.value || hasUnreadableDate.value || dirtyCount.value === 0) return;
   const sent = { ...draft.value, authors: [...draft.value.authors] };

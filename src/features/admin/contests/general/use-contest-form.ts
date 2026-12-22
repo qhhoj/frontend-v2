@@ -5,6 +5,7 @@ import type { ContestPatch, EditableContest } from '@/api/types/contest-editing'
 import { translate } from '@/i18n';
 import { useViewerId } from '@/stores/use-viewer-id';
 import { provideDateValidity } from '@/components/ui/date-validity';
+import { provideChipCommits } from '../../ui/chip-commits';
 import { cloneValue } from '../../ui/form/dirty-form';
 import { useSeededDraft } from '../../ui/form/seeded-draft';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
@@ -59,8 +60,10 @@ export function useContestForm(contest: () => EditableContest) {
     },
   });
 
+  const commitChips = provideChipCommits();
   /** The PATCH goes to the contest the form was filled from, and nowhere while the page shows another one. */
   async function save() {
+    if (!(await commitChips())) return;
     const key = target();
     if (!key || hasKeys(localErrors.value) || hasUnreadableDate.value) return;
     const patch = changedContestFields(seed.value, form.value);

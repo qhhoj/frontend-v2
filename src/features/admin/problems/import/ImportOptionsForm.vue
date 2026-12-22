@@ -12,6 +12,7 @@ import { SYNC_POLYGON } from '../../admin-screens';
 import AdminField from '../../ui/AdminField.vue';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import type { FieldErrors } from '../../ui/admin-errors';
+import { provideChipCommits } from '../../ui/chip-commits';
 import { CARD, INPUT, buttonClass } from '../../ui/controls';
 import { needsPermissionText } from '../../ui/permission-text';
 import { UPLOAD_LIMITS, tooLargeFor } from '../../ui/upload-limits';
@@ -128,7 +129,9 @@ function onDrop(event: DragEvent) {
   if (file) chooseFile(file);
 }
 
-function submit() {
+const commitChips = provideChipCommits();
+async function submit() {
+  if (!(await commitChips())) return;
   if (props.isPending || isWaitingForOwner.value) return;
   localErrors.value = importFormErrors(form.value, missingOnSubmit, { needsFile: props.withFile });
   if (Object.keys(localErrors.value).length > 0) return;
