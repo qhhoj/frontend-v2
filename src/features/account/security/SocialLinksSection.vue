@@ -4,56 +4,38 @@ import { useQueryClient } from '@tanstack/vue-query';
 import { computed, ref } from 'vue';
 import { removeSocialLink } from '@/api/account.api';
 import { ApiError } from '@/api/client';
-import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Notice from '@/components/ui/Notice.vue';
-import AuthError from '@/features/auth/AuthError.vue';
-import AuthField from '@/features/auth/AuthField.vue';
 import { SOCIAL_PROVIDER_LABELS } from '@/features/auth/social-providers';
-import { useAuthAction } from '@/features/auth/use-auth-action';
 import { translate } from '@/i18n';
+import PasswordConfirmDialog from './PasswordConfirmDialog.vue';
 import { SOCIAL_LINKS_KEY, useSocialLinksQuery } from './security.queries';
 
 /** The social accounts that sign in to this account, each with "Gỡ liên kết". Left out while there is none. */
 const links = useSocialLinksQuery();
 const queryClient = useQueryClient();
 const providers = computed(() => links.data.value?.providers ?? []);
-const removing = ref<string | null>(null);
+const removing = ref('');
 const confirming = ref(false);
-const password = ref('');
 const done = ref<string | null>(null);
-const fieldsElement = ref<HTMLElement | null>(null);
-const { pending, fieldErrors, summary, error, run, dismiss, reset } = useAuthAction(fieldsElement, [
-  'currentPassword',
-]);
 
 /** A provider the build has no label for keeps its stored name. */
 const providerName = (slug: string): string =>
   (SOCIAL_PROVIDER_LABELS as Record<string, string>)[slug] ?? slug;
 
 /** The backend refuses with a 409 `password_unusable` issue when the account has no password to fall back on. */
-const isPasswordUnusable = computed(
-  () =>
-    error.value instanceof ApiError &&
-    error.value.issues.some((issue) => issue.code === 'password_unusable'),
-);
-const errorText = computed(() =>
-  isPasswordUnusable.value ? translate('settings.social.passwordUnusable') : summary.value,
-);
+const errorText = (error: unknown) =>
+  error instanceof ApiError && error.issues.some((issue) => issue.code === 'password_unusable')
+    ? translate('settings.social.passwordUnusable')
+    : null;
 
 function askToRemove(slug: string) {
   removing.value = slug;
-  password.value = '';
-  reset();
   confirming.value = true;
 }
-
-async function remove() {
-  const slug = removing.value;
-  if (!slug) return;
-  if (!(await run(() => removeSocialLink(slug, password.value)))) return;
-  confirming.value = false;
-  done.value = translate('settings.social.removed', { name: providerName(slug) });
+const remove = (password: string) => removeSocialLink(removing.value, password);
+async function removed() {
+  done.value = translate('settings.social.removed', { name: providerName(removing.value) });
   await queryClient.invalidateQueries({ queryKey: SOCIAL_LINKS_KEY });
 }
 </script>
@@ -84,28 +66,15 @@ async function remove() {
         </AppButton>
       </li>
     </ul>
-    <ConfirmDialog
+    <PasswordConfirmDialog
       v-model:visible="confirming"
       tone="danger"
-      :title="$t('settings.social.removeTitle', { name: providerName(removing ?? '') })"
-      :body="$t('settings.social.removeBody', { name: providerName(removing ?? '') })"
+      :title="$t('settings.social.removeTitle', { name: providerName(removing) })"
+      :body="$t('settings.social.removeBody', { name: providerName(removing) })"
       :confirm-label="$t('settings.social.remove')"
-      :busy="pending"
-      :can-confirm="password !== ''"
-      @confirm="remove"
-    >
-      <div ref="fieldsElement">
-        <AuthField
-          v-model="password"
-          type="password"
-          name="removeSocialPassword"
-          autocomplete="current-password"
-          :label="$t('auth.changePassword.currentPassword')"
-          :error="fieldErrors.currentPassword"
-          @input="dismiss('currentPassword')"
-        />
-      </div>
-      <template #error><AuthError :text="errorText" /></template>
-    </ConfirmDialog>
+      :action="remove"
+      :error-text="errorText"
+      @done="removed"
+    />
   </Card>
 </template>
