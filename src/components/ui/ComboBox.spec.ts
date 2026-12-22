@@ -25,7 +25,7 @@ async function openAndSearch(options: { value: string; label: string }[], text: 
 it('shows the rows a server search brings after the text was typed', async () => {
   const wrapper = await openAndSearch([option('aa'), option('bb')], 'zz');
   expect(shownOptions()).toEqual([]);
-  await wrapper.setProps({ options: [option('zz 1'), option('zz 2')] });
+  await wrapper.setProps({ options: [option('zz 1'), option('zz 2')] } as object);
   await flushPromises();
   expect(shownOptions()).toEqual(['zz 1', 'zz 2']);
   expect(document.body.textContent).not.toContain('Không có');
@@ -34,7 +34,7 @@ it('shows the rows a server search brings after the text was typed', async () =>
 it('says nothing was found once the new rows do not match either', async () => {
   const wrapper = await openAndSearch([option('zz 1'), option('bb')], 'zz');
   expect(shownOptions()).toEqual(['zz 1']);
-  await wrapper.setProps({ options: [option('cc'), option('dd')] });
+  await wrapper.setProps({ options: [option('cc'), option('dd')] } as object);
   await flushPromises();
   expect(shownOptions()).toEqual([]);
   expect(document.body.textContent).toContain('Không có');

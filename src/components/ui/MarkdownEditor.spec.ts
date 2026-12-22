@@ -18,7 +18,7 @@ it('describes the box with the hint on screen, or with the error', async () => {
   const description = () =>
     wrapper.find(`[id="${wrapper.find('textarea').attributes('aria-describedby')}"]`).text();
   expect(description()).toContain('Markdown');
-  await wrapper.setProps({ error: 'Bắt buộc' });
+  await wrapper.setProps({ error: 'Bắt buộc' } as object);
   expect(description()).toBe('Bắt buộc');
 });
 
