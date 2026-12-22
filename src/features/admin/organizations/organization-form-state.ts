@@ -1,14 +1,12 @@
-import { computed, reactive, ref, toRaw, watch } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 import type { OrganizationDetail } from '@/api/types/organizations';
+import { changedSince, cloneValue } from '../ui/form/dirty-form';
 import {
   changedOrganizationFields,
   emptyOrganizationForm,
   toOrganizationForm,
 } from './organization-form';
 import type { OrganizationForm } from './organization-form';
-
-/** A reactive proxy (the baseline on a reset) cannot be structured-cloned, so the copy is of the raw object. */
-const copyOf = (form: OrganizationForm): OrganizationForm => structuredClone(toRaw(form));
 
 /**
  * The form and the last saved state it is compared with. A loaded organization seeds both; a refetch seeds them again only
@@ -22,8 +20,15 @@ export function useOrganizationFormState(loaded: () => OrganizationDetail | unde
   );
 
   function seed(next: OrganizationForm) {
-    baseline.value = copyOf(next);
-    Object.assign(form, copyOf(next));
+    baseline.value = cloneValue(next);
+    Object.assign(form, cloneValue(next));
+  }
+
+  /** The answer to a save that sent `sent`: the new baseline; what was typed meanwhile stays in the form. */
+  function adoptSaved(saved: OrganizationForm, sent: OrganizationForm) {
+    const typedSince = changedSince<OrganizationForm>(form, sent);
+    seed(saved);
+    Object.assign(form, typedSince);
   }
 
   watch(
@@ -34,5 +39,7 @@ export function useOrganizationFormState(loaded: () => OrganizationDetail | unde
     { immediate: true },
   );
 
-  return { baseline, form, isDirty, seed };
+  return { baseline, form, seed, adoptSaved };
 }
+
+export type OrganizationFormState = ReturnType<typeof useOrganizationFormState>;
