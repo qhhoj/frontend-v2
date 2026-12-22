@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
+import Notice from '@/components/ui/Notice.vue';
 import { useArchivedInQuery } from './org-problems.queries';
 
 /** The notice above a problem one of the viewer's organizations archived; archiving never hides it from them. */
@@ -15,7 +15,7 @@ const names = computed(() =>
 </script>
 
 <template>
-  <SettingsNotice v-if="names" data-testid="archived-notice" tone="info">
+  <Notice v-if="names" data-testid="archived-notice" tone="info">
     {{ $t('problemArchive.notice', { names }) }}
-  </SettingsNotice>
+  </Notice>
 </template>

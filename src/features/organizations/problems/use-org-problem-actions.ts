@@ -41,5 +41,5 @@ export function useOrgProblemActions(slug: Ref<string>) {
   const failureText = computed(() =>
     archiveMutation.error.value ? orgFailureText(archiveMutation.error.value) : '',
   );
-  return { tagsMutation, toggleArchive, busyCode, failureText, invalidateLists };
+  return { tagsMutation, toggleArchive, busyCode, failureText };
 }

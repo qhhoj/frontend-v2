@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { OrganizationUsage } from '@/api/types/organization-usage';
-import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
+import Notice from '@/components/ui/Notice.vue';
 import { monthLabel, nextMonthStart } from '@/lib/quota';
 import { translate } from '@/i18n';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -11,7 +11,7 @@ import { quotaNoticeOf } from './quota-text';
 const props = defineProps<{ usage: OrganizationUsage }>();
 const state = computed(() => quotaNoticeOf(props.usage));
 const locale = useLocaleStore();
-const TONES = { healthy: 'info', near: 'warning', blocked: 'error' } as const;
+const TONES = { healthy: 'info', near: 'warning', blocked: 'danger' } as const;
 const modeText = computed(() =>
   translate(props.usage.enforcing ? 'orgQuota.enforceMode' : 'orgQuota.warnMode'),
 );
@@ -40,11 +40,11 @@ const detail = computed(() => {
 </script>
 
 <template>
-  <SettingsNotice
+  <Notice
     data-testid="quota-notice"
     :tone="TONES[state.kind]"
     :role="state.kind === 'blocked' ? 'alert' : 'status'"
   >
     <strong>{{ headline }}</strong> {{ detail }}
-  </SettingsNotice>
+  </Notice>
 </template>

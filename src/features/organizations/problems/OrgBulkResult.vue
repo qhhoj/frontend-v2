@@ -3,7 +3,7 @@ import { Check, X } from 'lucide-vue-next';
 import { computed } from 'vue';
 import type { BulkBody, BulkProblemsResult } from '@/api/types/organization-problems';
 import IconButton from '@/components/ui/IconButton.vue';
-import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
+import Notice from '@/components/ui/Notice.vue';
 import { isFullSuccess, rowTextKey } from './bulk-outcome';
 
 /** The result card: one line per code and the n/m summary, announced once; "Đóng" removes it. */
@@ -47,8 +47,8 @@ const isFull = computed(() => isFullSuccess(props.result));
         {{ $t(rowTextKey(row), { code: row.code }) }}
       </li>
     </ul>
-    <SettingsNotice role="status" :tone="isFull ? 'success' : 'warning'">
+    <Notice role="status" :tone="isFull ? 'success' : 'warning'">
       {{ $t('orgProblems.bulk.summary', { done: result.done, total }) }}
-    </SettingsNotice>
+    </Notice>
   </section>
 </template>
