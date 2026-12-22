@@ -34,7 +34,6 @@
     "slug": "Key",
     "order": "Order",
     "description": "Description",
-    "actions": "Actions",
     "contests": "Contests"
   },
   "remove": "Delete tag",
@@ -44,7 +43,6 @@
   "manageContests": "Assign contests",
   "contests": {
     "title": "Contests tagged {name}",
-    "close": "Close",
     "addLabel": "Tag contests (keys, separated by spaces or commas)",
     "addPlaceholder": "e.g. hcmus-w41 hcmus-w42",
     "add": "Tag them",

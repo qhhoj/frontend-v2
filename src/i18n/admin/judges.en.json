@@ -5,7 +5,6 @@
     "empty": "No judges yet.",
     "emptyAdd": "Create judge",
     "search": "Find a judge",
-    "searchPlaceholder": "Name or IP",
     "all": "All",
     "count": "{count} judge | {count} judges",
     "shown": "Showing {count}",

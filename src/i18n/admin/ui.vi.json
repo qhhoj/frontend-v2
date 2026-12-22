@@ -21,7 +21,6 @@
     "hoursMinutes": "{hours} giờ {minutes} phút"
   },
   "tooLarge": "Tệp quá lớn (tối đa {max}).",
-  "preview": "Xem trước",
   "previewHint": "Cập nhật sau khi ngừng gõ 0,5 giây; kết quả đã lọc an toàn.",
   "previewRateLimited": "Xem trước tạm dừng: quá 60 lần mỗi phút. Bản xem trước cũ được giữ lại.",
   "issues": {
@@ -136,18 +135,5 @@
     "chunks_missing": "Còn phần tệp chưa gửi xong.",
     "upload_sessions_full": "Bạn đang có 2 lượt tải gói test chưa xong; hãy hủy bớt hoặc đợi chúng hết hạn."
   },
-  "uploading": "Đang tải lên…",
-  "uploadBusy": "Đang tải lên. Hãy chọn lại tệp sau khi xong.",
-  "maxReached": "Đã đủ {max} mục.",
-  "markdownPane": {
-    "write": "Soạn",
-    "preview": "Xem trước"
-  },
-  "markdownPanes": "Soạn hoặc xem trước",
-  "markdownTab": {
-    "write": "Viết",
-    "preview": "Xem trước"
-  },
-  "markdownSupported": "Hỗ trợ Markdown",
-  "charCount": "{count} ký tự"
+  "maxReached": "Đã đủ {max} mục."
 }

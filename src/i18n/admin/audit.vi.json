@@ -8,7 +8,6 @@
   "filters": {
     "label": "Lọc nhật ký",
     "actor": "Người sửa",
-    "actorPlaceholder": "Tên đăng nhập chính xác",
     "type": "Loại đối tượng",
     "anyType": "Mọi loại",
     "from": "Từ ngày",

@@ -65,7 +65,6 @@
     "problem": "problem",
     "checking": "Checking the link…",
     "verified": "Link verified",
-    "packageValue": "r{revision}, package #{id}, built {time}",
     "notLinked": "Not linked to any QHHOJ problem yet.",
     "checkAgain": "Check again",
     "next": "Continue",

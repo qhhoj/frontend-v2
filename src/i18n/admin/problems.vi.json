@@ -19,9 +19,6 @@
   },
   "notFound": "Không tìm thấy bài {code}.",
   "cannotEdit": "Tài khoản này không sửa được bài {code}.",
-  "indexLead": "Mở thẳng theo mã hoặc tìm trong danh sách bài.",
-  "lookupLabel": "Mã bài",
-  "lookupSubmit": "Mở bài",
   "lookupHint": "Dán mã là mở thẳng trình sửa, không qua danh sách.",
   "general": {
     "create": {
@@ -161,7 +158,6 @@
   },
   "status": {
     "title": "Trạng thái",
-    "public": "Công khai",
     "manual": "Quản lý thủ công",
     "fullMarkup": "Cho phép markup đầy đủ",
     "fullMarkupHint": "HTML không được lọc."
@@ -259,10 +255,6 @@
     },
     "checker": {
       "title": "Checker và grader",
-      "checkerLabel": "Checker",
-      "graderLabel": "Grader",
-      "checkerArgs": "Tham số checker (JSON)",
-      "graderArgs": "Tham số grader (JSON)",
       "outputLimit": "Giới hạn output",
       "outputPrefix": "Cắt output (prefix)",
       "unicode": "Chấp nhận Unicode",
@@ -277,12 +269,6 @@
       "floatsrel": "Số thực, sai số tương đối",
       "identical": "Giống hệt",
       "linecount": "Theo số dòng"
-    },
-    "graders": {
-      "standard": "Chuẩn",
-      "interactive": "Tương tác",
-      "signature": "Chữ ký hàm",
-      "output_only": "Chỉ output"
     },
     "cases": {
       "title": "Danh sách test",
@@ -530,9 +516,6 @@
     "sources": {
       "title": "Tệp nguồn kèm theo",
       "generator": "Bộ sinh test (generator)",
-      "customChecker": "Checker tùy chỉnh",
-      "customGrader": "Grader tùy chỉnh",
-      "customHeader": "Header tùy chỉnh",
       "none": "Chưa có",
       "upload": "Tải lên",
       "replace": "Tải lại",

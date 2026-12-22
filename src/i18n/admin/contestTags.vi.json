@@ -34,7 +34,6 @@
     "slug": "Mã",
     "order": "Thứ tự",
     "description": "Mô tả",
-    "actions": "Thao tác",
     "contests": "Kỳ thi"
   },
   "remove": "Xóa thẻ",
@@ -44,7 +43,6 @@
   "manageContests": "Gắn kỳ thi",
   "contests": {
     "title": "Kỳ thi gắn thẻ {name}",
-    "close": "Đóng",
     "addLabel": "Gắn thẻ cho kỳ thi (mã, cách nhau bởi dấu cách hoặc phẩy)",
     "addPlaceholder": "vd. hcmus-w41 hcmus-w42",
     "add": "Gắn thẻ",

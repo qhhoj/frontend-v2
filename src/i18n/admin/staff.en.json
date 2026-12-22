@@ -1,5 +1,4 @@
 {
-  "chip": "Staff",
   "title": "Staff actions",
   "state": {
     "finished": "Rejudging needs the rejudge permission on this problem. Rejecting sets the result to RJ once judging is over.",
