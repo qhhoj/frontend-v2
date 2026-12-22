@@ -2,6 +2,7 @@ import type { OrganizationBody } from '@/api/organizations-admin.api';
 import type { UserChip } from '@/api/types/admin-common';
 import type { OrganizationDetail } from '@/api/types/organizations';
 import { translate } from '@/i18n';
+import { foldText } from '@/lib/matches-search';
 import type { FieldErrors } from '../ui/admin-errors';
 
 export const ORGANIZATION_SLUG_PATTERN = /^[A-Za-z][\w-]{0,127}$/;
@@ -62,11 +63,7 @@ const RESERVED_SLUGS = ['usage'];
  * prefix, because the slug pattern needs a letter.
  */
 export function slugFromName(name: string): string {
-  const plain = name
-    .normalize('NFD')
-    .replace(/\p{M}+/gu, '')
-    .replace(/[đĐ]/g, 'd')
-    .toLowerCase()
+  const plain = foldText(name)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   if (!plain) return '';

@@ -14,6 +14,7 @@ import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { rankingSummary } from './ranking-summary';
 import { ownEndTime } from '@/lib/contest-time';
+import { matchesSearch } from '@/lib/matches-search';
 import { isPenaltyFormat, showsCellTime, showsCumtime } from '@/lib/ranking-cells';
 import type { RankingContext } from '@/lib/ranking-cells';
 import { useNow } from '@/lib/use-now';
@@ -118,11 +119,9 @@ const rankingContext = computed<RankingContext>(() => ({
     ? showsCellTime(contest.value.formatName, contest.value.formatConfig)
     : false,
 }));
-const rows = computed(() => {
-  const needle = search.value.trim().toLocaleLowerCase();
-  const all = ranking.value?.rows ?? [];
-  return needle ? all.filter((row) => row.user.username.toLocaleLowerCase().includes(needle)) : all;
-});
+const rows = computed(() =>
+  (ranking.value?.rows ?? []).filter((row) => matchesSearch(search.value, row.user.username)),
+);
 const PODIUM_SKELETON_CELLS = 3;
 /**
  * The board's own problem list once it is known (a cached board), else the contest's: the skeleton

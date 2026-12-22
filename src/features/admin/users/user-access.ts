@@ -5,6 +5,7 @@ import type {
   UserAccess,
   UserAccessChange,
 } from '@/api/types/users-admin';
+import { matchesSearch } from '@/lib/matches-search';
 
 /** The access form: role ids, direct codenames and the two flags. */
 export interface AccessForm {
@@ -80,13 +81,7 @@ export function checklistGroups(
       .filter((code) => !known.has(code))
       .map((codename) => ({ codename, label: codename, category: 'other' as const })),
   ];
-  const needle = search.trim().toLowerCase();
-  const shown = needle
-    ? items.filter(
-        (item) =>
-          item.label.toLowerCase().includes(needle) || item.codename.toLowerCase().includes(needle),
-      )
-    : items;
+  const shown = items.filter((item) => matchesSearch(search, item.label, item.codename));
   const groups = new Map<ChecklistItem['category'], ChecklistItem[]>();
   for (const item of shown) groups.set(item.category, [...(groups.get(item.category) ?? []), item]);
   return [...groups].map(([category, grouped]) => ({ category, items: grouped }));

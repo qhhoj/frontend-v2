@@ -1,4 +1,5 @@
 import type { LocationQuery, LocationQueryRaw } from 'vue-router';
+import { foldText } from '@/lib/matches-search';
 
 export const INDEX_PAGE_SIZE = 20;
 /** The longest search text the address keeps. */
@@ -12,10 +13,10 @@ export interface TextPart {
   isHit: boolean;
 }
 
-/** One code point, lower-cased when that keeps it one code point; otherwise unchanged, so positions never shift. */
+/** One code point without case and accents; unchanged if that would shift the positions after it. */
 const foldChar = (char: string): string => {
-  const lower = char.toLowerCase();
-  return Array.from(lower).length === 1 ? lower : char;
+  const plain = foldText(char);
+  return Array.from(plain).length === 1 ? plain : char;
 };
 
 /** The text as NFC code points, so decomposed Vietnamese (NFD) and composed (NFC) compare equal. */
@@ -33,8 +34,8 @@ function indexOfRun(haystack: string[], needle: string[], from: number): number 
 }
 
 /**
- * `text` (NFC) cut at every case-insensitive occurrence of `query` (NFC). Matching runs on code points, so the
- * case fold cannot move a position; the query is read literally, never as a pattern.
+ * `text` (NFC) cut at every occurrence of `query`, ignoring case and accents. Matching runs on code
+ * points, so no position moves; the query is read literally, never as a pattern.
  */
 export function highlightParts(text: string, query: string): TextPart[] {
   const chars = codePointsOf(text);
