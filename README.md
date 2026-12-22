@@ -72,9 +72,9 @@ The API types come from `src/api/generated/openapi.json`, a copy of the backend'
 
 | Command             | What it does                                                                              |
 | ------------------- | ----------------------------------------------------------------------------------------- |
-| `npm run check`     | Everything CI checks: lint, types, unit tests                                             |
+| `npm run check`     | Lint, types and unit tests. CI also builds the site and checks its script hash            |
 | `npm run prepush`   | Fixes and lints only the files you changed                                                |
-| `npm test`          | Unit tests: dates, scores, verdicts, the submit path                                      |
+| `npm test`          | Unit tests                                                                                |
 | `npm run build`     | Type check and production build in `dist/`                                                |
 | `npm run api:gen`   | Copies `../backend-v2/openapi.json` here and writes the types; commit the copy            |
 | `npm run api:types` | Writes the types from the committed copy, for a bare `vitest` or `vue-tsc` in a new clone |

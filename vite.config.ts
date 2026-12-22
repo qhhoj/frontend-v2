@@ -65,7 +65,6 @@ export default defineConfig({
     env: { TZ: 'UTC' },
     restoreMocks: true,
     unstubGlobals: true,
-    // Unit tests only for time, score/rating math, verdict mapping and the submit path.
     projects: [
       // No DOM and no setup.ts: about three times faster per file than jsdom.
       {
@@ -77,6 +76,8 @@ export default defineConfig({
         test: {
           name: 'dom',
           environment: 'jsdom',
+          // The first test of a file also loads the page's lazy parts, which takes over 5 s on a busy machine.
+          testTimeout: 20_000,
           setupFiles: ['src/test/setup.ts'],
           include: ['src/**/*.spec.ts'],
           exclude: ['src/**/*.node.spec.ts'],
