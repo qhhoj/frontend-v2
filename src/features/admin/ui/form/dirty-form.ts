@@ -39,6 +39,12 @@ export function countChanges(current: object, baseline: object): number {
   return [...keys].filter((key) => !isSameValue(now[key], then[key])).length;
 }
 
+/** The fields edited after `sent` was taken: the answer to that save must not overwrite them. */
+export const changedSince = <T extends object>(now: T, sent: T): Partial<T> =>
+  Object.fromEntries(
+    Object.entries(now).filter(([key, value]) => !isSameValue(value, sent[key as keyof T])),
+  ) as Partial<T>;
+
 /** A deep copy of a form value that is safe on Vue proxies (structuredClone refuses them). */
 export function cloneValue<T>(value: T): T {
   const raw = toRaw(value) as unknown;

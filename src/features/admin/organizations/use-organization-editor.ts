@@ -41,7 +41,9 @@ export function useOrganizationEditor(
   function requestOf(): SaveRequest | null {
     if (isCreate) return { kind: 'create', body: toOrganizationBody(form, canEditAll.value) };
     const patch = changedOrganizationFields(baseline.value, form, canEditAll.value);
-    return Object.keys(patch).length === 0 ? null : { kind: 'edit', slug: slug() ?? '', patch };
+    if (Object.keys(patch).length === 0) return null;
+    const loadedAdminIds = baseline.value.admins.map((admin) => admin.id);
+    return { kind: 'edit', slug: slug() ?? '', patch, loadedAdminIds };
   }
 
   /** Checks the form first; a failed check sends nothing and shows its field texts. */

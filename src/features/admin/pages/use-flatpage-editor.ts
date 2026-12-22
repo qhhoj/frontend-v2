@@ -8,6 +8,7 @@ import { useViewerId } from '@/stores/use-viewer-id';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import type { AdminQueryKey } from '../ui/use-admin-mutation';
 import type { FieldErrors } from '../ui/admin-errors';
+import { changedSince } from '../ui/form/dirty-form';
 import {
   canonicalUrl,
   changedFlatpageFields,
@@ -58,9 +59,7 @@ function useFollowingForm(pageId: () => string | null, page: Ref<FlatpageAdmin |
   /** A saved page is the new baseline; a field typed in while the save ran keeps its text. */
   function adoptSaved(stored: FlatpageAdmin, sent: FlatpageBody) {
     const next = bodyOf(stored);
-    const typedSince = Object.fromEntries(
-      Object.entries(form).filter(([key, value]) => value !== sent[key as keyof FlatpageBody]),
-    );
+    const typedSince = changedSince<FlatpageBody>(form, sent);
     fillForm(next, stored.id);
     Object.assign(form, typedSince);
   }

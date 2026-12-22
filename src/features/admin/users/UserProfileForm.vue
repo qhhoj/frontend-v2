@@ -2,8 +2,8 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useQueryClient } from '@tanstack/vue-query';
-import type { UserEdit } from '@/api/types/users-admin';
-import { updateUserByStaff } from '@/api/users-admin.api';
+import type { UserEdit, UserEditBody } from '@/api/types/users-admin';
+import { fetchUserForEdit, updateUserByStaff } from '@/api/users-admin.api';
 import { failureTextOf } from '../ui/admin-errors';
 import type { FieldErrors } from '../ui/admin-errors';
 import { provideChipCommits } from '../ui/chip-commits';
@@ -13,9 +13,11 @@ import AdminStatus from '../ui/AdminStatus.vue';
 import AdminSwitch from '../ui/AdminSwitch.vue';
 import OrganizationChips from '../ui/OrganizationChips.vue';
 import { INPUT } from '../ui/controls';
-import { useDirtyForm } from '../ui/form/dirty-form';
+import { changedSince, cloneValue, useDirtyForm } from '../ui/form/dirty-form';
+import { applyListEdit } from '../ui/form/list-edit';
 import { needsPermissionText } from '../ui/permission-text';
 import { changedUserFields, STAFF_DISPLAY_RANKS, userEditFormOf } from './user-edit';
+import type { UserEditForm } from './user-edit';
 import { displayRankLabel } from './display-rank';
 import { invalidateUserModeration } from './users.queries';
 
@@ -23,6 +25,11 @@ import { invalidateUserModeration } from './users.queries';
 const props = defineProps<{ user: UserEdit; canEditEmail: boolean }>();
 const { t } = useI18n();
 const queryClient = useQueryClient();
+interface SaveRequest {
+  body: UserEditBody;
+  /** The form as it was sent: what is typed while the save runs is not saved yet. */
+  sent: UserEditForm;
+}
 const FORM_ID = 'user-edit-profile';
 /** The stored row the draft is compared with: the loaded user, then each saved answer. */
 const basis = ref(props.user);
@@ -34,19 +41,25 @@ const changes = computed(() => changedUserFields(basis.value, form.value));
 const isEmailChanged = computed(() => changes.value.email !== undefined);
 const dirtyCount = computed(() => Object.keys(changes.value).length);
 
+const idsOf = (user: UserEdit) => user.organizations.map((organization) => organization.id);
+/** The API replaces the whole organization list, so the edit is applied to the list as it is now. */
+async function send({ body }: SaveRequest) {
+  const { username } = props.user;
+  if (!body.organizations) return updateUserByStaff(username, body);
+  const loaded = idsOf(basis.value);
+  const stored = idsOf(await fetchUserForEdit(username));
+  const organizations = applyListEdit(loaded, body.organizations, stored);
+  return updateUserByStaff(username, { ...body, organizations });
+}
 const save = useAdminMutation({
-  mutate: () =>
-    updateUserByStaff(
-      props.user.username,
-      isEmailChanged.value
-        ? { ...changes.value, currentPassword: adminPassword.value }
-        : changes.value,
-    ),
+  mutate: send,
   successText: () => t('admin.users.edit.profile.saved'),
   // Re-seeded from the stored row: the backend normalises the e-mail, and `leaveCurrentContest` is a one-off action.
-  onSuccess: (saved) => {
+  onSuccess: (saved, { sent }) => {
+    const typedSince = changedSince(form.value, sent);
     basis.value = saved;
     commit(userEditFormOf(saved));
+    Object.assign(form.value, typedSince);
     adminPassword.value = '';
     savedAt.value = new Date();
   },
@@ -55,6 +68,15 @@ const save = useAdminMutation({
     void invalidateUserModeration(queryClient, props.user.username);
   },
 });
+/** A clean form follows a newer copy of the account; an edited one keeps its edits. */
+watch(
+  () => props.user,
+  (loaded) => {
+    if (dirtyCount.value > 0 || save.isPending.value) return;
+    basis.value = loaded;
+    commit(userEditFormOf(loaded));
+  },
+);
 /** Set by `submit` when the admin's own password is missing: the round trip would only answer "too short". */
 const missingPassword = ref(false);
 const errors = computed<FieldErrors>(() => ({
@@ -74,7 +96,11 @@ const commitChips = provideChipCommits();
 async function submit() {
   if (!(await commitChips())) return;
   missingPassword.value = isEmailChanged.value && adminPassword.value === '';
-  if (dirtyCount.value > 0 && !missingPassword.value) await save.run(undefined);
+  if (dirtyCount.value === 0 || missingPassword.value) return;
+  const body: UserEditBody = isEmailChanged.value
+    ? { ...changes.value, currentPassword: adminPassword.value }
+    : changes.value;
+  await save.run({ body, sent: cloneValue(form.value) });
 }
 function discardAll() {
   discard();
