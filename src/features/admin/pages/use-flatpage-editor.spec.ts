@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/vue-query';
 import type { QueryClient } from '@tanstack/vue-query';
 import { flushPromises } from '@vue/test-utils';
-import { defineComponent } from 'vue';
+import { defineComponent, ref } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
 import { signedIn } from '@/test/fixtures';
 import type { ApiCall, MockHandler } from '@/test/mock-api';
@@ -19,24 +19,28 @@ const PAGE = {
 };
 const OTHER = { ...PAGE, id: 'page-2', url: '/rules', title: 'Rules' };
 
-async function openEditor(pageId: string | null, routes: Record<string, MockHandler>) {
+async function openEditor(openedId: string | null, routes: Record<string, MockHandler>) {
   const calls = mockApi({ 'GET /auth/me': signedIn(), ...routes });
   let editor!: ReturnType<typeof useFlatpageEditor>;
   let queryClient!: QueryClient;
   const onCreated = vi.fn();
   const onDeleted = vi.fn();
+  const pageId = ref(openedId);
   const Host = defineComponent({
-    props: { pageId: { type: String, default: null } },
-    setup(props) {
+    setup() {
       queryClient = useQueryClient();
-      editor = useFlatpageEditor({ pageId: () => props.pageId, onCreated, onDeleted });
+      editor = useFlatpageEditor({ pageId: () => pageId.value, onCreated, onDeleted });
       return () => null;
     },
   });
-  const wrapper = mountComponent(Host, { props: { pageId } });
+  mountComponent(Host);
   await flushPromises();
+  const showPage = async (id: string) => {
+    pageId.value = id;
+    await flushPromises();
+  };
   const sent = (method: string) => calls.filter((call) => call.method === method);
-  return { editor, queryClient, wrapper, sent, onCreated, onDeleted };
+  return { editor, queryClient, showPage, sent, onCreated, onDeleted };
 }
 
 /** A PATCH answer: the stored page with the sent fields. */
@@ -75,7 +79,7 @@ describe('text typed while a save runs', () => {
   });
 
   it('stays after a create, and the next save updates the created page', async () => {
-    const { editor, wrapper, sent, onCreated } = await openEditor(null, {
+    const { editor, showPage, sent, onCreated } = await openEditor(null, {
       'POST /admin/site/pages': ok(PAGE),
       'GET /admin/site/pages/page-1': ok(PAGE),
       'PATCH /admin/site/pages/page-1': patched,
@@ -85,8 +89,7 @@ describe('text typed while a save runs', () => {
     editor.form.content = 'Typed since';
     await flushPromises();
     expect(onCreated).toHaveBeenCalledWith('page-1');
-    await wrapper.setProps({ pageId: 'page-1' });
-    await flushPromises();
+    await showPage('page-1');
     expect(editor.form.content).toBe('Typed since');
     editor.save();
     await flushPromises();
@@ -96,7 +99,7 @@ describe('text typed while a save runs', () => {
 });
 
 it('leaves a refused save and a refused delete on their own page', async () => {
-  const { editor, wrapper } = await openEditor('page-1', {
+  const { editor, showPage } = await openEditor('page-1', {
     'GET /admin/site/pages/page-1': ok(PAGE),
     'GET /admin/site/pages/page-2': ok(OTHER),
     'PATCH /admin/site/pages/page-1': fail(500, 'internal'),
@@ -106,8 +109,7 @@ it('leaves a refused save and a refused delete on their own page', async () => {
   editor.save();
   await editor.remover.run('page-1');
   await flushPromises();
-  await wrapper.setProps({ pageId: 'page-2' });
-  await flushPromises();
+  await showPage('page-2');
   expect(editor.form.title).toBe('Rules');
   expect(editor.writer.failure.value).toBeNull();
   expect(editor.remover.failure.value).toBeNull();
