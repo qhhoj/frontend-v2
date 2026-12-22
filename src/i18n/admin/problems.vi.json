@@ -236,7 +236,6 @@
     "savedToast": "Đã lưu lời giải."
   },
   "data": {
-    "badJson": "JSON chưa hợp lệ.",
     "archive": {
       "title": "Gói dữ liệu",
       "lead": "Gói zip, init.yml và các tệp trong gói.",
