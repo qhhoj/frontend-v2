@@ -5,7 +5,7 @@ import { Trash2 } from 'lucide-vue-next';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { updateSetting } from '@/api/settings-admin.api';
 import type { Setting } from '@/api/types/settings-admin';
-import { failureTextOf } from '../ui/admin-errors';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import { clearConsequences, clearValueOf } from './setting-clear';
@@ -54,9 +54,7 @@ function open() {
       </li>
     </ul>
     <template #error>
-      <p v-if="clearing.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(clearing.failure.value) }}
-      </p>
+      <AdminRefusal :failure="clearing.failure.value" />
     </template>
   </ConfirmDialog>
 </template>

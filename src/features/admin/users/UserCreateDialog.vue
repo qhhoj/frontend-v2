@@ -3,10 +3,10 @@ import { computed, ref } from 'vue';
 import type { OrganizationChip } from '@/api/types/admin-common';
 import type { CreatedUser, NewUserRow } from '@/api/types/users-admin';
 import { createUsers, USER_CREATE_BATCH } from '@/api/users-admin.api';
-import { failureTextOf } from '../ui/admin-errors';
 import { provideChipCommits } from '../ui/chip-commits';
 import { useDirtyGuard } from '../ui/form/use-dirty-guard';
 import { useAdminMutation } from '../ui/use-admin-mutation';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
 import OrganizationChips from '../ui/OrganizationChips.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -62,7 +62,6 @@ const commitChips = provideChipCommits();
 async function submit() {
   if (canSubmit.value && (await commitChips())) await create.run(rows.value);
 }
-const refusal = computed(() => (create.failure.value ? failureTextOf(create.failure.value) : null));
 
 const readFile = async (file: File) => {
   csvText.value = await file.text();
@@ -148,7 +147,7 @@ function closeAnyway() {
       >
         {{ $t('admin.users.create.submit', { count: rows.length }) }}
       </button>
-      <AdminStatus v-if="refusal" kind="refused" :text="refusal" />
+      <AdminRefusal :failure="create.failure.value" />
     </form>
     <section
       v-if="results.length"

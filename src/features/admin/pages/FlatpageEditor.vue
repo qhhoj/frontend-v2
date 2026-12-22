@@ -9,7 +9,7 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import type { FlatpageRevision } from '@/api/types/flatpages-admin';
 import AdminField from '../ui/AdminField.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON, CARD, INPUT } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
@@ -17,7 +17,6 @@ import AdminLeaveDialog from '../ui/form/AdminLeaveDialog.vue';
 import AdminLeaveGuard from '../ui/form/AdminLeaveGuard.vue';
 import AdminSaveBar from '../ui/form/AdminSaveBar.vue';
 import { useQueryLeaveGuard } from '../ui/form/use-query-leave-guard';
-import { failureTextOf } from '../ui/admin-errors';
 import FlatpagePreview from './FlatpagePreview.vue';
 import { prefillOf } from './flatpage-history';
 import { useFlatpageEditor } from './use-flatpage-editor';
@@ -161,11 +160,7 @@ defineExpose({ loadOldValues, focusTitle });
       </div>
 
       <AdminNotice v-if="loadedNote" :title="loadedNote" />
-      <AdminStatus
-        v-if="writer.failure.value && !fieldErrors.url"
-        kind="refused"
-        :text="failureTextOf(writer.failure.value)"
-      />
+      <AdminRefusal v-if="!fieldErrors.url" :failure="writer.failure.value" />
 
       <AdminSaveBar
         class="mx-0! rounded-b-row px-4!"
@@ -213,9 +208,7 @@ defineExpose({ loadOldValues, focusTitle });
       @confirm="removePage"
     >
       <template #error>
-        <p v-if="remover.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(remover.failure.value) }}
-        </p>
+        <AdminRefusal :failure="remover.failure.value" />
       </template>
     </ConfirmDialog>
   </QueryState>

@@ -6,6 +6,7 @@ import { revokeIntegrationClient } from '@/api/integration-clients.api';
 import type { CreatedIntegrationClient, IntegrationClient } from '@/api/types/integration-clients';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
+import { pageFromQuery } from '@/lib/paging';
 import { useSessionStore } from '@/stores/session.store';
 import AdminBit from '../shell/AdminBit.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
@@ -23,7 +24,7 @@ const route = useRoute();
 const session = useSessionStore();
 /** Minting is session-only and never impersonated (backend `@NoImpersonation()`): lock the screen's writes. */
 const isLocked = computed(() => session.impersonatorId !== null);
-const page = computed(() => Math.max(1, Number(route.query.page) || 1));
+const page = computed(() => pageFromQuery(route.query.page));
 const { data, isPending, error, refetch } = useIntegrationClientsQuery(page);
 const clients = computed(() => data.value?.items ?? []);
 /** The key shown once lives here, outside QueryState, so a refetch cannot unmount it; dropped on close and on leave. */

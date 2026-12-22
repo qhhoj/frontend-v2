@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/vue-query';
 import { useRoute } from 'vue-router';
 import { deleteShortLink } from '@/api/short-links.api';
 import { translate } from '@/i18n';
+import { pageFromQuery } from '@/lib/paging';
 import type { ShortLink } from '@/api/types/short-links';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AdminBit from '../shell/AdminBit.vue';
@@ -19,7 +20,7 @@ import { shortLinksKey, useAdminShortLinksQuery } from './short-links.queries';
 
 const route = useRoute();
 const isCreateOpen = ref(false);
-const page = computed(() => Math.max(1, Number(route.query.page) || 1));
+const page = computed(() => pageFromQuery(route.query.page));
 const { data, isPending, error, refetch } = useAdminShortLinksQuery(page);
 const links = computed(() => data.value?.items ?? []);
 /** The link waiting for "Xóa liên kết"; null closes the dialog. */
