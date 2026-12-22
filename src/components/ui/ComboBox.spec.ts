@@ -9,9 +9,13 @@ const shownOptions = () =>
     .filter((item) => !item.closest('[hidden]'))
     .map((item) => item.textContent?.trim());
 
-async function openAndSearch(options: { value: string; label: string }[], text: string) {
+async function openAndSearch(
+  options: { value: string; label: string }[],
+  text: string,
+  emptyFilterMessage?: string,
+) {
   const wrapper = mountComponent(ComboBox, {
-    props: { options, filter: true, emptyFilterMessage: 'Không có' },
+    props: { options, filter: true, emptyFilterMessage },
   });
   await wrapper.find('button').trigger('click');
   await flushPromises();
@@ -23,7 +27,7 @@ async function openAndSearch(options: { value: string; label: string }[], text: 
 }
 
 it('shows the rows a server search brings after the text was typed', async () => {
-  const wrapper = await openAndSearch([option('aa'), option('bb')], 'zz');
+  const wrapper = await openAndSearch([option('aa'), option('bb')], 'zz', 'Không có');
   expect(shownOptions()).toEqual([]);
   await wrapper.setProps({ options: [option('zz 1'), option('zz 2')] } as object);
   await flushPromises();
@@ -32,10 +36,17 @@ it('shows the rows a server search brings after the text was typed', async () =>
 });
 
 it('says nothing was found once the new rows do not match either', async () => {
-  const wrapper = await openAndSearch([option('zz 1'), option('bb')], 'zz');
+  const wrapper = await openAndSearch([option('zz 1'), option('bb')], 'zz', 'Không có');
   expect(shownOptions()).toEqual(['zz 1']);
   await wrapper.setProps({ options: [option('cc'), option('dd')] } as object);
   await flushPromises();
   expect(shownOptions()).toEqual([]);
   expect(document.body.textContent).toContain('Không có');
+});
+
+it('says that nothing matches when its caller gives no text, but not while it still loads', async () => {
+  const wrapper = await openAndSearch([option('aa')], 'zz');
+  expect(document.body.textContent).toContain('Không có kết quả nào khớp');
+  await wrapper.setProps({ loading: true } as object);
+  expect(document.body.textContent).not.toContain('Không có kết quả nào khớp');
 });

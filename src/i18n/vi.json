@@ -966,6 +966,7 @@
   "common": {
     "clearSearch": "Xóa từ khóa",
     "clearChoice": "Bỏ lựa chọn",
+    "noMatch": "Không có kết quả nào khớp",
     "scrollHint": "Vuốt ngang để xem thêm cột →",
     "retry": "Thử lại",
     "loading": "Đang tải…",
