@@ -40,7 +40,7 @@ const timeLeftOf = (contest: ContestListItem) =>
     :title="$t('home.anon.running')"
   >
     <template #actions>
-      <Chip size="md" class="tabular-nums">{{ contests.length }}</Chip>
+      <Chip size="md" class="tabular-nums">{{ data?.meta.total ?? 0 }}</Chip>
       <SeeAllLink :to="{ name: 'contests' }">{{ $t('home.anon.allContests') }}</SeeAllLink>
     </template>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">
