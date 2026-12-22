@@ -2,7 +2,6 @@
 import { computed, ref, watch } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AdminField from '../../ui/AdminField.vue';
-import AdminStatus from '../../ui/AdminStatus.vue';
 import { INPUT } from '../../ui/controls';
 
 /**
@@ -38,6 +37,7 @@ watch(visible, (isOpen) => {
     tone="danger"
     :busy="busy"
     :can-confirm="isExact"
+    :error="failureText"
     @confirm="emit('confirm', typed)"
   >
     <AdminField
@@ -55,8 +55,5 @@ watch(visible, (isOpen) => {
         spellcheck="false"
       />
     </AdminField>
-    <template #error>
-      <AdminStatus v-if="failureText" kind="refused" :text="failureText" />
-    </template>
   </ConfirmDialog>
 </template>

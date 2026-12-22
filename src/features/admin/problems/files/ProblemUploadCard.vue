@@ -122,15 +122,8 @@ const buttonKey = computed(() =>
       :confirm-label="$t('admin.problems.files.removeConfirm')"
       tone="danger"
       :busy="removal.isPending.value"
+      :error="removal.failure.value ? failureReasonOf(removal.failure.value) : null"
       @confirm="removeFile"
-    >
-      <template #error>
-        <AdminStatus
-          v-if="removal.failure.value"
-          kind="refused"
-          :text="failureReasonOf(removal.failure.value)"
-        />
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

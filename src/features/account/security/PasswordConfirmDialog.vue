@@ -3,7 +3,6 @@ import { ref, watch } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import FormField from '@/components/ui/FormField.vue';
 import PasswordInput from '@/components/ui/PasswordInput.vue';
-import AuthError from '@/features/auth/AuthError.vue';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 
 /** A confirm step that asks for the current password. It closes, then emits `done`, once `action` succeeds. */
@@ -46,6 +45,7 @@ async function confirm() {
     :confirm-label="confirmLabel"
     :busy="pending"
     :can-confirm="password !== ''"
+    :error="errorText?.(error) ?? summary"
     @confirm="confirm"
   >
     <div ref="fieldsElement">
@@ -61,6 +61,5 @@ async function confirm() {
         />
       </FormField>
     </div>
-    <template #error><AuthError :text="errorText?.(error) ?? summary" /></template>
   </ConfirmDialog>
 </template>

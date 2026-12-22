@@ -244,13 +244,8 @@ async function saveLink() {
       :confirm-label="$t('admin.contests.ranking.link.regenerateConfirm')"
       tone="danger"
       :busy="regenerate.isPending.value"
+      :error="regenerate.refusal.value?.line"
       @confirm="regenerate.run(undefined)"
-    >
-      <template #error>
-        <p v-if="regenerate.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(regenerate.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

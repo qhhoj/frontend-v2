@@ -127,13 +127,8 @@ function confirmDelete() {
       :body="$t('orgProblems.tags.deleteBody')"
       :confirm-label="$t('orgProblems.tags.deleteConfirm')"
       :busy="remove.isPending.value"
+      :error="removeFailure"
       @confirm="confirmDelete"
-    >
-      <template #error>
-        <p v-if="removeFailure" role="alert" class="text-sm text-destructive">
-          {{ removeFailure }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

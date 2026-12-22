@@ -6,7 +6,6 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { useSessionStore } from '@/stores/session.store';
 import { failureTextOf } from '../ui/admin-errors';
 import { useAdminMutation } from '../ui/use-admin-mutation';
-import AdminStatus from '../ui/AdminStatus.vue';
 
 const props = defineProps<{ username: string; userId: string }>();
 const visible = defineModel<boolean>('visible', { required: true });
@@ -44,14 +43,12 @@ async function confirmStart() {
     :confirm-label="t('admin.users.impersonate.dialog.confirm')"
     tone="danger"
     :busy="start.isPending.value"
+    :error="refusal"
     @confirm="confirmStart"
   >
     <ul class="list-disc pl-5 text-sm text-muted-foreground">
       <li>{{ t('admin.users.impersonate.dialog.nested') }}</li>
       <li>{{ t('admin.users.impersonate.dialog.lastLogin') }}</li>
     </ul>
-    <template #error>
-      <AdminStatus v-if="refusal" kind="refused" :text="refusal" />
-    </template>
   </ConfirmDialog>
 </template>

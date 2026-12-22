@@ -13,7 +13,6 @@ import { pageFromQuery } from '@/lib/paging';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import AdminChip from '../ui/AdminChip.vue';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import AdminUserLabel from '../ui/AdminUserLabel.vue';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
@@ -250,12 +249,9 @@ function confirmKick() {
       :confirm-label="$t('admin.organizations.members.kick')"
       tone="danger"
       :busy="kick.isPending.value"
+      :error="kick.refusal.value?.line"
       @confirm="confirmKick"
-    >
-      <template #error>
-        <AdminRefusal :failure="kick.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
     <ConfirmDialog
       v-model:visible="isRoleDialogOpen"
       :return-focus-to="focusPanel"
@@ -263,11 +259,8 @@ function confirmKick() {
       :body="roleText.body"
       :confirm-label="roleText.confirm"
       :busy="role.write.isPending.value"
+      :error="role.write.refusal.value?.line"
       @confirm="confirmRole"
-    >
-      <template #error>
-        <AdminRefusal :failure="role.write.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

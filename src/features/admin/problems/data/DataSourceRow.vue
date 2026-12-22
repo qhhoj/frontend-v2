@@ -94,15 +94,8 @@ const remove = useAdminMutation({
       :body="$t('admin.problems.uploads.sources.removeBody')"
       tone="danger"
       :busy="remove.isPending.value"
+      :error="remove.failure.value ? failureReasonOf(remove.failure.value) : null"
       @confirm="remove.run(kind)"
-    >
-      <template #error>
-        <AdminStatus
-          v-if="remove.failure.value"
-          kind="refused"
-          :text="failureReasonOf(remove.failure.value)"
-        />
-      </template>
-    </ConfirmDialog>
+    />
   </li>
 </template>

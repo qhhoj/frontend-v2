@@ -12,7 +12,6 @@ import AdminBit from '../shell/AdminBit.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Drawer from '@/components/ui/Drawer.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import ShortLinkCreateForm from './ShortLinkCreateForm.vue';
 import ShortLinksTable from './ShortLinksTable.vue';
@@ -84,11 +83,8 @@ const tableRegion = () => document.getElementById('short-links-table');
       :confirm-label="$t('admin.shortlinks.confirm.confirm')"
       :busy="remove.isPending.value"
       :return-focus-to="tableRegion"
+      :error="remove.refusal.value?.line"
       @confirm="confirmRemove"
-    >
-      <template #error>
-        <AdminRefusal :failure="remove.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
   </div>
 </template>

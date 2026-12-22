@@ -5,7 +5,6 @@ import type { PrepareDataBody } from '@/api/types/contest-editing';
 import { SUBMISSION_RESULT_CODES } from '@/api/types/submissions';
 import type { SubmissionResult } from '@/api/types/submissions';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { INPUT } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 
@@ -38,6 +37,7 @@ function submit() {
     :title="$t('admin.contests.actions.data.prepareTitle')"
     :confirm-label="$t('admin.contests.actions.data.prepareConfirm')"
     :busy="mutation.isPending.value"
+    :error="mutation.refusal.value?.line"
     @confirm="submit"
   >
     <div class="flex flex-col gap-2">
@@ -72,10 +72,5 @@ function submit() {
         </label>
       </div>
     </fieldset>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

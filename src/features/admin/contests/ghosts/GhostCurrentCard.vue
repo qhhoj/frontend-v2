@@ -7,7 +7,6 @@ import EmptyState from '@/components/EmptyState.vue';
 import { useViewerId } from '@/stores/use-viewer-id';
 import { ADMIN_BIT_KINDS } from '../../shell/admin-bit';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, buttonClass } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import GhostPreviewTable from './GhostPreviewTable.vue';
@@ -65,13 +64,8 @@ const removing = useAdminMutation({
       :body="$t('admin.ghosts.current.deleteBody')"
       tone="danger"
       :busy="removing.isPending.value"
+      :error="removing.refusal.value?.line"
       @confirm="removing.run(undefined)"
-    >
-      <template #error>
-        <p v-if="removing.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(removing.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

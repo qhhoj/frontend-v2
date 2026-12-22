@@ -3,7 +3,6 @@ import { computed, watch } from 'vue';
 import { disqualifyParticipations } from '@/api/contest-admin.api';
 import type { BulkDisqualifyResult } from '@/api/types/contest-editing';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import type { AdminQueryKey } from '../../ui/use-admin-mutation';
 
@@ -42,6 +41,7 @@ const verb = computed(() => (props.disqualified ? 'disqualify' : 'reinstate'));
     :tone="disqualified ? 'danger' : 'neutral'"
     :busy="mutation.isPending.value"
     size="sm"
+    :error="mutation.refusal.value?.line"
     @confirm="mutation.run(undefined)"
   >
     <div class="flex flex-col gap-3 text-sm">
@@ -50,10 +50,5 @@ const verb = computed(() => (props.disqualified ? 'disqualify' : 'reinstate'));
         {{ usernames.join(', ') }}
       </p>
     </div>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

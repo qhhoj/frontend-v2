@@ -7,7 +7,6 @@ import { formatNumber } from '@/lib/format';
 import { formatMebibytes } from '@/lib/quota';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminField from '../../ui/AdminField.vue';
-import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { INPUT } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import {
@@ -82,6 +81,7 @@ function submit() {
     :confirm-label="$t('common.save')"
     :busy="save.isPending.value"
     :can-confirm="isLoaded"
+    :error="save.refusal.value?.line"
     @confirm="submit"
   >
     <AdminField
@@ -129,8 +129,5 @@ function submit() {
         <span class="block text-muted-foreground">{{ $t('admin.quota.unlimitedHint') }}</span>
       </span>
     </label>
-    <template #error>
-      <AdminRefusal :failure="save.failure.value" />
-    </template>
   </ConfirmDialog>
 </template>

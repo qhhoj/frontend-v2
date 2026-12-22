@@ -438,12 +438,9 @@ useCommentJump({
       :body="$t('comments.hide.body')"
       :confirm-label="$t('comments.hide.confirm')"
       :busy="writes.hide.isPending.value"
+      :error="hideFailed ? $t('comments.hide.failed') : null"
       @confirm="confirmHide"
-    >
-      <template #error>
-        <Notice v-if="hideFailed" tone="danger" inline>{{ $t('comments.hide.failed') }}</Notice>
-      </template>
-    </ConfirmDialog>
+    />
     <ConfirmDialog
       v-model:visible="isDeleteOpen"
       tone="danger"
@@ -451,12 +448,9 @@ useCommentJump({
       :body="$t('comments.delete.body')"
       :confirm-label="$t('comments.delete.confirm')"
       :busy="writes.remove.isPending.value"
+      :error="deleteFailed ? $t('comments.delete.failed') : null"
       @confirm="confirmDelete"
-    >
-      <template #error>
-        <Notice v-if="deleteFailed" tone="danger" inline>{{ $t('comments.delete.failed') }}</Notice>
-      </template>
-    </ConfirmDialog>
+    />
     <CommentReportDialog
       v-if="reportTarget"
       v-model:visible="isReportOpen"

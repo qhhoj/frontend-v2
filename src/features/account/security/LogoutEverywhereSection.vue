@@ -4,7 +4,6 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';
-import AuthError from '@/features/auth/AuthError.vue';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 import { useSessionStore } from '@/stores/session.store';
 
@@ -44,9 +43,8 @@ async function logoutEverywhere() {
       :body="$t('settings.logoutAll.confirmBody')"
       :confirm-label="$t('settings.logoutAll.action')"
       :busy="pending"
+      :error="summary"
       @confirm="logoutEverywhere"
-    >
-      <template #error><AuthError :text="summary" /></template>
-    </ConfirmDialog>
+    />
   </Card>
 </template>

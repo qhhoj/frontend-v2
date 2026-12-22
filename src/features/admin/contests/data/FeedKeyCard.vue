@@ -183,14 +183,9 @@ const at = (date: string | null) =>
       :confirm-label="pending ? $t(`admin.contestData.feed.confirm.${pending}.label`) : ''"
       :tone="pending === 'mint' ? 'neutral' : 'danger'"
       :busy="pending ? MUTATIONS[pending].isPending.value : false"
+      :error="failure ? failureTextOf(failure) : null"
       @confirm="confirm"
-    >
-      <template #error>
-        <p v-if="failure" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(failure) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
     <FeedKeyRevealDialog
       v-if="actions.minted.value"
       v-model:visible="isRevealOpen"

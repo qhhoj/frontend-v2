@@ -248,6 +248,7 @@ const isHistoryOpen = ref(false);
       :title="$t('admin.polygonLink.panel.syncConfirm.title', { code })"
       :confirm-label="$t('admin.polygonLink.panel.syncConfirm.confirm')"
       :busy="sync.isPending.value"
+      :error="sync.failure.value ? importRefusalText(sync.failure.value) : null"
       @confirm="sync.run(isOverwrite)"
     >
       <div class="flex flex-col gap-2 text-sm">
@@ -274,13 +275,6 @@ const isHistoryOpen = ref(false);
           :description="$t('admin.polygonLink.panel.syncConfirm.overwriteLocal.consequence')"
         />
       </div>
-      <template #error>
-        <AdminStatus
-          v-if="sync.failure.value"
-          kind="refused"
-          :text="importRefusalText(sync.failure.value)"
-        />
-      </template>
     </ConfirmDialog>
     <ConfirmDialog
       v-model:visible="isUnlinkOpen"
@@ -289,15 +283,8 @@ const isHistoryOpen = ref(false);
       :body="$t('admin.polygonLink.panel.unlinkConfirm.body')"
       :confirm-label="$t('admin.polygonLink.panel.unlinkConfirm.confirm')"
       :busy="unlink.isPending.value"
+      :error="unlink.refusal.value?.line"
       @confirm="unlink.run(undefined)"
-    >
-      <template #error>
-        <AdminStatus
-          v-if="unlink.failure.value"
-          kind="refused"
-          :text="failureTextOf(unlink.failure.value)"
-        />
-      </template>
-    </ConfirmDialog>
+    />
   </SettingsCard>
 </template>

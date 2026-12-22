@@ -24,6 +24,7 @@ const authors = computed(() => props.post.authors.map((author) => author.usernam
       $t(plan.scheduled ? 'admin.posts.unhide.confirmScheduled' : 'admin.posts.unhide.confirm')
     "
     :busy="busy"
+    :error="failure"
     @confirm="$emit('confirm')"
   >
     <div class="rounded-row bg-accent px-3.5 py-3" data-testid="unhide-post">
@@ -43,8 +44,5 @@ const authors = computed(() => props.post.authors.map((author) => author.usernam
       {{ $t('admin.posts.unhide.ahead', { time: publishTime }) }}
     </Notice>
     <p v-else class="text-muted-foreground">{{ $t('admin.posts.unhide.now') }}</p>
-    <template #error>
-      <Notice v-if="failure" tone="danger">{{ failure }}</Notice>
-    </template>
   </ConfirmDialog>
 </template>
