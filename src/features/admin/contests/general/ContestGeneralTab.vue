@@ -53,7 +53,6 @@ const pageFailure = computed(() =>
         <ContestGeneralForm
           v-model="form"
           :errors="errors"
-          :is-create="false"
           :has-codes="hasCodes"
           :view="view"
           :error-views="errorViews"
