@@ -25,7 +25,6 @@
   },
   "view": {
     "label": "Chế độ xem biểu mẫu",
-    "basic": "Cơ bản",
     "advanced": "Nâng cao",
     "changedCount": "{count} tùy chọn nâng cao khác mặc định hoặc chưa lưu | {count} tùy chọn nâng cao khác mặc định hoặc chưa lưu",
     "hasErrors": "Có lỗi cần sửa ở đây"

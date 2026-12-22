@@ -19,9 +19,6 @@
   },
   "notFound": "Problem {code} not found.",
   "cannotEdit": "This account cannot edit problem {code}.",
-  "indexLead": "Open by code or search the list.",
-  "lookupLabel": "Problem code",
-  "lookupSubmit": "Open",
   "lookupHint": "Paste a code to open the editor directly, without the list.",
   "general": {
     "create": {
@@ -161,7 +158,6 @@
   },
   "status": {
     "title": "Status",
-    "public": "Public",
     "manual": "Managed manually",
     "fullMarkup": "Allow full markup",
     "fullMarkupHint": "HTML is not filtered."
@@ -259,10 +255,6 @@
     },
     "checker": {
       "title": "Checker and grader",
-      "checkerLabel": "Checker",
-      "graderLabel": "Grader",
-      "checkerArgs": "Checker arguments (JSON)",
-      "graderArgs": "Grader arguments (JSON)",
       "outputLimit": "Output limit",
       "outputPrefix": "Output prefix",
       "unicode": "Accept Unicode",
@@ -277,12 +269,6 @@
       "floatsrel": "Floats, relative error",
       "identical": "Identical",
       "linecount": "By line count"
-    },
-    "graders": {
-      "standard": "Standard",
-      "interactive": "Interactive",
-      "signature": "Function signature",
-      "output_only": "Output only"
     },
     "cases": {
       "title": "Test list",
@@ -530,9 +516,6 @@
     "sources": {
       "title": "Attached source files",
       "generator": "Test generator",
-      "customChecker": "Custom checker",
-      "customGrader": "Custom grader",
-      "customHeader": "Custom header",
       "none": "None yet",
       "upload": "Upload",
       "replace": "Replace",

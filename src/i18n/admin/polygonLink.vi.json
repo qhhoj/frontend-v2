@@ -65,7 +65,6 @@
     "problem": "bài",
     "checking": "Đang kiểm tra liên kết…",
     "verified": "Đã xác minh liên kết",
-    "packageValue": "r{revision}, gói #{id}, dựng lúc {time}",
     "notLinked": "Chưa liên kết với bài nào trên QHHOJ.",
     "checkAgain": "Kiểm tra lại",
     "next": "Tiếp tục",

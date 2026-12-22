@@ -37,8 +37,7 @@
       "createdAt": "Tạo lúc",
       "duration": "Thời gian chạy",
       "groups": "Nhóm",
-      "pairs": "Cặp",
-      "detail": "Chi tiết"
+      "pairs": "Cặp"
     },
     "duration": "{minutes} phút {seconds} giây",
     "running": "đang chạy",
@@ -97,7 +96,6 @@
     "lead": "Lượt chạy {id} · hoàn tất lúc {finishedAt}",
     "backToSummary": "Tóm tắt lượt chạy",
     "filters": {
-      "heading": "Bộ lọc",
       "problem": "Bài",
       "allProblems": "Tất cả ({count})",
       "language": "Họ ngôn ngữ",

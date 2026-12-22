@@ -5,7 +5,6 @@
     "empty": "Chưa có máy chấm nào.",
     "emptyAdd": "Tạo máy chấm",
     "search": "Tìm máy chấm",
-    "searchPlaceholder": "Tên hoặc IP",
     "all": "Tất cả",
     "count": "{count} máy chấm | {count} máy chấm",
     "shown": "Hiện {count} máy",

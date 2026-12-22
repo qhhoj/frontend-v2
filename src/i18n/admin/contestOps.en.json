@@ -1,5 +1,4 @@
 {
-  "unsaved": "Unsaved changes.",
   "general": {
     "rescoreNotice": "Saving these changes rescores every participation in the background, and re-rates the contest if it has ratings.",
     "rescoreTitle": "Saving will rescore"

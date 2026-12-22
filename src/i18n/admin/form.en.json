@@ -25,7 +25,6 @@
   },
   "view": {
     "label": "Form view",
-    "basic": "Basic",
     "advanced": "Advanced",
     "changedCount": "{count} advanced option differs from the default or is unsaved | {count} advanced options differ from the default or are unsaved",
     "hasErrors": "Has something to fix"

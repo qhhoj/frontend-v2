@@ -8,7 +8,6 @@
   "filters": {
     "label": "Filter the log",
     "actor": "Changed by",
-    "actorPlaceholder": "Exact username",
     "type": "Object type",
     "anyType": "Any type",
     "from": "From",

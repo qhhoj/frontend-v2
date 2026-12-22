@@ -7,10 +7,7 @@
     "single": "Only one judge runs {keys}: submissions will wait if it is turned off or blocked."
   },
   "table": {
-    "key": "Key",
-    "name": "Name",
     "extension": "Extension",
-    "inProblem": "New problems",
     "coverage": "Judges",
     "judgesCount": "{count} / {total}",
     "showJudges": "Show judges",
@@ -65,7 +62,6 @@
     "sealed": "Fixed",
     "required": "Fields marked * are required. The key cannot change after creation.",
     "create": "Create language",
-    "saved": "Saved.",
     "savedToast": "Saved language {key}.",
     "createdToast": "Created language {key}.",
     "errors": {

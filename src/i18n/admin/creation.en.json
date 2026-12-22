@@ -71,13 +71,10 @@
       "hint": "Turn on “Public” when the problem is ready.",
       "action": "Publish"
     },
-    "showSteps": "Show steps",
-    "hideSteps": "Hide steps",
     "progress": "{done} of {total} steps done",
     "ready": "The problem is ready"
   },
   "contest": {
     "ownerAccess": "Only members of {name} see this contest (fixed when created in an organization)."
-  },
-  "publishToMembers": "An organization-private problem: turned on, only the organization's members see it."
+  }
 }

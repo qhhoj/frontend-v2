@@ -30,9 +30,7 @@
   },
   "table": {
     "caption": "Các hệ thống ngoài",
-    "region": "Bảng hệ thống ngoài",
     "name": "Tên",
-    "key": "Khóa",
     "scopes": "Quyền",
     "cidrs": "Địa chỉ",
     "actsAsUser": "Dưới tên {username}",
@@ -45,7 +43,6 @@
     "never": "Chưa dùng",
     "noExpiry": "Không",
     "revoke": "Thu hồi",
-    "revokeLabel": "Thu hồi khóa của {name}",
     "empty": "Chưa có hệ thống ngoài nào.",
     "pager": "Trang hệ thống ngoài"
   },
