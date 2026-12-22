@@ -345,6 +345,15 @@ describe('resubmit prefill', () => {
     expect(form.languageId.value).toBe(PY3_ID);
     expect(form.source.value).toBe('print(42)\n'); // not replaced by Python's template
   });
+  it('leaves code typed while the earlier submission was loading', async () => {
+    mockApi(resubmitRoutes(PY3_ID));
+    const { form } = mountForm(problemDetail(), 'sub-1');
+    form.source.value = 'int typed;';
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    await flushPromises();
+    expect(form.source.value).toBe('int typed;');
+    expect(form.languageId.value).toBe(CPP17_ID);
+  });
   it('keeps the default language when the old one is no longer allowed, and still shows the code', async () => {
     mockApi(resubmitRoutes('0192a000-0000-7000-8000-0000000000aa'));
     const { form } = mountForm(problemDetail(), 'sub-1');
