@@ -8,22 +8,13 @@
   "features/account/security/AddSecurityKeyForm.vue": {
     "AuthField": 2
   },
-  "features/account/security/ApiTokenSection.vue": {
-    "AuthField": 1
-  },
   "features/account/security/EnrollPasswordStep.vue": {
-    "AuthField": 1
-  },
-  "features/account/security/RemoveSecurityKeyDialog.vue": {
     "AuthField": 1
   },
   "features/account/security/ScratchCodesPanel.vue": {
     "button": 1
   },
   "features/account/security/SecondFactorCodeField.vue": {
-    "AuthField": 1
-  },
-  "features/account/security/SocialLinksSection.vue": {
     "AuthField": 1
   },
   "features/account/security/TotpEnrollWizard.vue": {
@@ -33,7 +24,7 @@
     "verdict-tone": 1
   },
   "features/auth/AuthBadge.vue": {
-    "verdict-tone": 6
+    "verdict-tone": 4
   },
   "features/auth/ChangePasswordForm.vue": {
     "AuthField": 1,

@@ -2,10 +2,6 @@
   "features/problems/FileDropzone.vue": {
     "file": 1
   },
-  "features/problems/FilterToggle.vue": {
-    "button": 1,
-    "disabled-opacity": 1
-  },
   "features/problems/ProblemPointsPicker.vue": {
     "button": 1
   },
