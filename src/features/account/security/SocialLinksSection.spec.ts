@@ -47,7 +47,7 @@ it('keeps the dialog with the reason when refused, and closes it once the link i
   await submit('secret');
   expect(page().find('[role=alertdialog]').exists()).toBe(false);
   expect(wrapper.find('[data-social-link]').exists()).toBe(false);
-  expect(calls.findLast((call) => call.method === 'DELETE')?.body).toEqual({
+  expect(calls.filter((call) => call.method === 'DELETE').at(-1)?.body).toEqual({
     currentPassword: 'secret',
   });
 });

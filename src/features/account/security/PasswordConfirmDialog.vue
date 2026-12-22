@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import FormField from '@/components/ui/FormField.vue';
+import PasswordInput from '@/components/ui/PasswordInput.vue';
 import AuthError from '@/features/auth/AuthError.vue';
-import AuthField from '@/features/auth/AuthField.vue';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 
 /** A confirm step that asks for the current password. It closes, then emits `done`, once `action` succeeds. */
@@ -48,15 +49,17 @@ async function confirm() {
     @confirm="confirm"
   >
     <div ref="fieldsElement">
-      <AuthField
-        v-model="password"
-        type="password"
-        name="currentPassword"
-        autocomplete="current-password"
+      <FormField
         :label="$t('auth.changePassword.currentPassword')"
         :error="fieldErrors.currentPassword"
-        @input="dismiss('currentPassword')"
-      />
+      >
+        <PasswordInput
+          v-model="password"
+          name="currentPassword"
+          autocomplete="current-password"
+          @input="dismiss('currentPassword')"
+        />
+      </FormField>
     </div>
     <template #error><AuthError :text="errorText?.(error) ?? summary" /></template>
   </ConfirmDialog>

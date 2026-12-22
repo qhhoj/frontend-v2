@@ -45,7 +45,7 @@ describe('profile header: banning', () => {
     reason.dispatchEvent(new Event('input'));
     await flushPromises();
     [...dialog.querySelectorAll('button')]
-      .find((button) => button.textContent!.includes('Cấm user_02'))!
+      .find((button) => button.textContent.includes('Cấm user_02'))!
       .click();
     await flushPromises();
     await flushPromises();
