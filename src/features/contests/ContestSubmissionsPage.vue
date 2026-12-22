@@ -91,7 +91,11 @@ const emptyNextOf = (code: string): ContestProblem => {
         <template v-if="contest?.problems?.length" #emptyAction="{ filters }">
           <AppButton
             tone="secondary"
-            :to="{ name: 'problem', params: { code: emptyNextOf(filters.problem).code } }"
+            :to="{
+              name: 'problem',
+              params: { code: emptyNextOf(filters.problem).code },
+              query: { contest: key },
+            }"
           >
             {{
               $t('contests.submissions.openProblem', { label: emptyNextOf(filters.problem).label })
