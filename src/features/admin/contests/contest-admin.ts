@@ -12,9 +12,16 @@ const SCORING_FIELDS = [
   'problems',
 ] as const;
 
-/** Whether saving this PATCH queues a full contest rescore. */
-export const rescoresOn = (patch: object): boolean =>
-  SCORING_FIELDS.some((field) => field in patch);
+interface TimeLimited {
+  timeLimit?: number | null;
+}
+/**
+ * Whether saving this PATCH over the saved contest queues a full contest rescore.
+ * The backend counts a time limit only when it is added or removed.
+ */
+export const rescoresOn = (patch: TimeLimited, saved: TimeLimited): boolean =>
+  SCORING_FIELDS.some((field) => field in patch) ||
+  (patch.timeLimit !== undefined && (patch.timeLimit === null) !== (saved.timeLimit === null));
 
 export type FreezeState =
   | { kind: 'unsupported' }
