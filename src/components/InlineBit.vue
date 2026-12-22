@@ -6,11 +6,7 @@ import type { BitKind } from '@/mascot/bit-frames';
 import { BIT_MOODS } from '@/mascot/bit-moods';
 import type { BitMood } from '@/mascot/bit-moods';
 
-/**
- * Bit beside a short notice, always decorative (the words next to it say it all). The still moods come from BIT_MOODS: sweat for a
- * problem, crown for a success, asleep (nightcap) for "nothing here yet". The moving kinds are BitLoop's. One size
- * (48 px) so every notice row looks alike.
- */
+/** Bit beside a short notice. It is always decorative, because the words next to it say it all. */
 const props = defineProps<{ kind: BitMood | BitKind }>();
 const isLoop = (kind: string): kind is BitKind => kind in BIT_LOOPS;
 </script>

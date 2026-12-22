@@ -10,8 +10,8 @@ import { useJudgeWrites } from './judges.mutations';
 import { JUDGE_SEARCH_ID, useJudgesCache } from './judges.queries';
 
 /**
- * The confirm dialogs of the judges board, one open at a time (`open`). They stay mounted, so focus can return to
- * the ⋯ button that opened them; `judge` is kept after a close so the title does not blank while the dialog fades.
+ * The dialogs stay mounted so focus can return to the button that opened them. `judge` is kept
+ * after a close so the title does not blank during the fade.
  */
 const props = defineProps<{ judge: Judge | null }>();
 const open = defineModel<JudgeDialog | null>('open', { required: true });

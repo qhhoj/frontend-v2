@@ -15,7 +15,10 @@ import { useAuthAction } from './use-auth-action';
 import { AUTH_LINK } from './auth-link';
 import { useNoReferrer } from './use-no-referrer';
 
-/** After a dead-link answer the address is replaced by this word: the token leaves the address bar and history, and a reload shows the dead card. */
+/**
+ * After a dead-link answer the address is replaced by this word: the token leaves the address bar
+ * and history, and a reload shows the dead card.
+ */
 const DEAD_LINK_KEY = 'expired';
 
 // Set before the reset request below, so that request already carries no Referer.
@@ -39,7 +42,8 @@ const passwordsMatch = computed(() => form.newPassword === form.confirmation);
 
 async function resetPassword() {
   await confirmPasswordReset({ token: String(route.params.token), newPassword: form.newPassword });
-  // The server ended every session of the account, this browser's included: learn that before the guards read a stale one.
+  // The server ended every session of the account, this browser's included: learn that before the
+  // guards read a stale one.
   await session.refresh().catch(() => session.forgetSession());
   await router.replace({ name: 'login', query: { notice: 'password-reset' } });
 }

@@ -14,8 +14,8 @@ import type { FieldErrors } from '@/features/admin/ui/admin-errors';
 import type { PostFieldRights, PublishMode } from './post-form';
 
 /**
- * The editor's settings column: who the post is written as (fixed once created), visibility and time, the summary
- * (`edit_all_post` only, as legacy) and the pin and newsfeed flags for those who hold them.
+ * The editor's settings column. The author is fixed once the post exists. Only holders of
+ * `edit_all_post` can edit the summary.
  */
 const props = defineProps<{
   options: PostComposeOptions | undefined;

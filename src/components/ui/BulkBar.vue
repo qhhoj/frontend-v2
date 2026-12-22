@@ -2,15 +2,19 @@
 import { X } from '@lucide/vue';
 import AppButton from './AppButton.vue';
 
-/**
- * Shown only while rows are selected: "3 đã chọn", a "Bỏ chọn" button and the bulk actions (default slot, small buttons). A flat
- * `surface-strong` band in a table's toolbar place; `sticky` makes it a bordered bar that stays at the top of the page.
- * The count is announced politely.
- */
-withDefaults(defineProps<{ count: number; label?: string; sticky?: boolean }>(), {
-  label: undefined,
-  sticky: false,
-});
+/** Shown only while rows are selected. The bulk actions go in the default slot. */
+withDefaults(
+  defineProps<{
+    count: number;
+    label?: string;
+    /** Stays at the top of the page while it scrolls. */
+    sticky?: boolean;
+  }>(),
+  {
+    label: undefined,
+    sticky: false,
+  },
+);
 defineEmits<{ clear: [] }>();
 defineOptions({ name: 'UiBulkBar' });
 </script>

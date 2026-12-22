@@ -23,7 +23,8 @@ describe('server clock', () => {
 
   it('keeps a correct device clock: the header is whole seconds, read at the midpoint of the round trip', () => {
     vi.useFakeTimers();
-    // Written at 10:00:00.850 and sent as "10:00:00"; asked at .800, handled 600 ms later (round trip and a busy main thread).
+    // Written at 10:00:00.850 and sent as "10:00:00"; asked at .800, handled 600 ms later (round
+    // trip and a busy main thread).
     vi.setSystemTime(at(1_400));
     syncServerClock(answer({ Date: SERVER_TIME }), 'no-store', at(800));
     expect(serverNow()).toBe(Date.now());

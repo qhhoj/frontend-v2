@@ -1,7 +1,6 @@
-// Imports that bypass the src/components/ui/ kit: the thin wrappers kept for old call sites. Each is a rule of the raw-element ratchet (scripts/raw-elements.mjs): a file may keep the
-// imports its area baseline (scripts/raw-element-baseline/<area>.json) counts, and gains none. eslint.config.js turns the
-// same rules into `no-restricted-imports` so the editor flags a new import as it is typed; a file listed for one wrapper
-// is still refused the others. Specs are not checked; the kit may import no wrapper.
+// Imports of old wrappers that bypass the kit in src/components/ui/. A file keeps only the imports
+// that its baseline counts, and the kit imports none.
+// Fix: use the kit part named in the rule.
 
 /** A wrapper rule: the wrapper's file under src/, and the kit part that replaces it. */
 const wrapper = (id, file, use, eslintTail) => ({ id, file, use, eslintTail });
@@ -97,8 +96,8 @@ const kebab = (name) => name.replace(/(?<=[a-z0-9])([A-Z])/g, '-$1').toLowerCase
 const escapeName = (name) => name.replace(/\$/g, '\\$');
 
 /**
- * Where a file uses the names an import binds, outside the import: a reference or opening tag (`<Badge`, and
- * `<badge-name` for a PascalCase name); a closing tag, a property (`x.Name`) or a path (`/Name.vue`) does not count.
+ * Finds the uses of imported names outside the import. A closing tag, a property such as `x.Name`
+ * or a path does not count.
  */
 function nameUses(code, names) {
   return names.flatMap((name) => {
@@ -155,8 +154,8 @@ const restricted = (rules) => [
 ];
 
 /**
- * ESLint flat-config blocks: every app file is refused every import rule, and a file whose baseline counts some imports
- * is refused all the others. A later block replaces the rule's options, so each file gets exactly one list.
+ * A later flat-config block replaces the rule's options, so each file must get exactly one list of
+ * refused imports.
  * `baseline` is `{ '<path under src>': { '<rule id>': count } }`.
  */
 export function eslintImportBlocks(baseline) {

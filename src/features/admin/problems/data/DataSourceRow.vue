@@ -13,7 +13,10 @@ import UploadButton from '@/components/ui/UploadButton.vue';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { useKeepDataAnswer } from './problem-data.queries';
 
-/** A source file of the problem (checker, interactor, grader, header): upload or replace it, see its stored name, delete it. A generator can only be deleted: the judge runs none. */
+/**
+ * A source file of the problem (checker, interactor, grader, header): upload or replace it, see its
+ * stored name, delete it. A generator can only be deleted: the judge runs none.
+ */
 const props = defineProps<{
   code: string;
   kind: DataFileKind;

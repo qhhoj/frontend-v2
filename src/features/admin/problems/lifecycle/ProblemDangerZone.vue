@@ -5,7 +5,10 @@ import { CARD, buttonClass } from '../../ui/controls';
 import AdminFormSection from '../../ui/form/AdminFormSection.vue';
 import DeleteProblemDialog from './DeleteProblemDialog.vue';
 
-/** The General tab's last card (danger section): delete the problem after typing its code; the editor then shows the deleted list. */
+/**
+ * The General tab's last card (danger section): delete the problem after typing its code; the
+ * editor then shows the deleted list.
+ */
 defineProps<{ code: string }>();
 const router = useRouter();
 const isOpen = ref(false);

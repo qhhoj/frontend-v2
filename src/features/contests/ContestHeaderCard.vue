@@ -20,20 +20,25 @@ import ContestTabs from './ContestTabs.vue';
 import ContestTimeBar from './ContestTimeBar.vue';
 import PhasePill from './PhasePill.vue';
 
-/** Running: a light green tint; upcoming: blue; ended: none (neutral). No side bar: the pill in the header names the phase in words. */
+/**
+ * Running: a light green tint; upcoming: blue; ended: none (neutral). No side bar: the pill in the
+ * header names the phase in words.
+ */
 const PHASE_TINT = {
   running: 'bg-positive/5',
   upcoming: 'bg-info/5',
   ended: '',
 } as const;
 
-/**
- * The contest page's header: breadcrumb, title, phase and format chips, the actions (`#actions`, the primary right-most) and
- * the tabs under them; then one time strip (the clock beside the bar, the dates under it).
- * `run`: the viewer's running participation here. The contest bar then carries the clock, so a phone drops the big
- * countdown; a run's countdown counts the run's own time (a virtual run, or a live window shorter than the contest).
- */
-const props = defineProps<{ contest: ContestDetail; run?: ParticipationSummary | null }>();
+/** The header and time strip of the contest page. */
+const props = defineProps<{
+  contest: ContestDetail;
+  /**
+   * The viewer's running participation here. The contest bar then carries the clock, so a phone
+   * hides the countdown.
+   */
+  run?: ParticipationSummary | null;
+}>();
 const virtualRun = computed(() => (props.run && props.run.virtual > 0 ? props.run : null));
 const liveRun = computed(() => (props.run && props.run.virtual === 0 ? props.run : null));
 /** The header colours its tags: read the catalogue only when the contest has tags. */
@@ -68,7 +73,10 @@ const crumbs = computed(() => [
   { label: props.contest.name },
 ]);
 const back = computed(() => ({ to: listTo, label: t('contests.title') }));
-/** With a run, the contest bar carries the clock on a phone: the strip's first column then has nothing to show there. */
+/**
+ * With a run, the contest bar carries the clock on a phone: the strip's first column then has
+ * nothing to show there.
+ */
 const hidesClockOnPhone = computed(() => props.run && !ratingChange.value);
 </script>
 

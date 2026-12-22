@@ -22,9 +22,8 @@ import {
 } from './test-overview';
 
 /**
- * The result summary above the full table, below `xl` only (from `xl` the table alone has room to stand first): one
- * numbered tile per test, grouped by subtask, and the tests that lost points opened with their judge text. A tile opens or
- * closes its test inside this card, so the reader never jumps past the code; the full table (`#cases`) keeps times and memory.
+ * The test summary above the full table, below `xl` only. A tile opens its test inside the card, so
+ * the reader never jumps past the code.
  */
 const props = defineProps<{
   cases: SubmissionCase[];
@@ -61,7 +60,10 @@ const closedLossCount = computed(
 const testCount = computed(() => props.totalCases ?? props.cases.length);
 const passedCount = computed(() => props.cases.filter(isFullCase).length);
 const pending = computed(() => pendingPositions(props.cases, props.totalCases, props.running));
-/** A subtask's name, the name of the tests outside any subtask beside subtasks, or none for a plain problem's one row. */
+/**
+ * A subtask's name, the name of the tests outside any subtask beside subtasks, or none for a plain
+ * problem's one row.
+ */
 function groupLabel(row: OverviewRow): string | null {
   if (row.batch !== null) return translate('submission.overview.subtask', { number: row.batch });
   return row.key === PLAIN_ROW_KEY ? translate('submission.overview.plainTests') : null;
@@ -91,8 +93,10 @@ const caseFacts = (testCase: SubmissionCase) =>
     formatCaseMemory(testCase.memory),
     formatCasePoints(testCase.points, testCase.total, locale.locale),
   ].join(' · ');
-/** The one line of an all-correct result: nothing to open, so its slowest time and largest memory. Only when every one of
- * the problem's tests passed, so it never says "all" beside a header that counts fewer. */
+/**
+ * Shown only when every test of the problem passed, so it never says "all" beside a header that
+ * counts fewer.
+ */
 const allCorrectLine = computed(() => {
   if (props.running || props.cases.length === 0 || passedCount.value < testCount.value) return null;
   return translate('submission.summary.allCorrect', {

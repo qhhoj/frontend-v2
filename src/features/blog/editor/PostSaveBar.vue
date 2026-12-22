@@ -7,8 +7,8 @@ import { failureTextOf } from '@/features/admin/ui/admin-errors';
 import type { PublishMode } from './post-form';
 
 /**
- * The editor's save bar: the save state, "save draft" and "publish" until the post is public, then "update" (saves the chosen
- * visibility as it is). The submit button publishes through the form's submit; saving is never gated on a change.
+ * The editor's save bar. A live post gets “update” in place of “save draft” and “publish”. Saving
+ * does not depend on a change.
  */
 const props = defineProps<{
   mode: PublishMode;

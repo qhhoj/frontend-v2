@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import AppButton from '@/components/ui/AppButton.vue';
 
-/**
- * `compact`: the button inside a row (the ended-contest table's "Xem", the end of a phone row on a phone): small, 44 px on
- * touch, and above the row's whole-row link (`relative`). The cards keep the wide button.
- */
 defineProps<{
   contestKey: string;
   contestName: string;
   labelKey: string;
   isPrimary: boolean;
+  /** The small button inside a table or phone row, placed above the row's whole-row link. */
   compact?: boolean;
 }>();
 </script>

@@ -7,7 +7,10 @@ import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
 import type { JudgeStats } from './judge-stats';
 
-/** One strip of figures: judges online, mean load, blocked and disabled (the list's status filter sits in its filter bar). */
+/**
+ * One strip of figures: judges online, mean load, blocked and disabled (the list's status filter
+ * sits in its filter bar).
+ */
 const props = defineProps<{ stats: JudgeStats }>();
 const { t } = useI18n();
 const locale = useLocaleStore();

@@ -51,7 +51,10 @@ export const syntaxClasses = tagHighlighter(
   SYNTAX_RULES.map((rule) => ({ tag: rule.tags, class: syntaxClass(rule.token) })),
 );
 
-/** Six colours from the theme's `--qh-syntax-*` tokens, so a theme recolours code with CSS only; comments are italic. */
+/**
+ * Six colours from the theme's `--qh-syntax-*` tokens, so a theme recolours code with CSS only;
+ * comments are italic.
+ */
 export const syntaxStyle = HighlightStyle.define(
   SYNTAX_RULES.map((rule) => ({
     tag: rule.tags,

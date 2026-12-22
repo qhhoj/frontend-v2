@@ -28,10 +28,8 @@ import { dirtyByTab, saveDirtyBlocks, tabFromQuery } from './settings-page';
 import { useSettingsQuery } from './settings.queries';
 
 /**
- * Site settings: one tab per topic (`?tab=`), every block of every tab mounted so a tab switch keeps unsaved edits, and one
- * save bar for the page. Its "Lưu" saves each changed block in page order; a refused block keeps its alert and the page
- * opens that block's tab. Each tab counts its unsaved keys. A search shows the matching rows of every tab at once; the
- * "Văn bản công khai" tab holds the site notice (formerly "Cấu hình thô"), for viewers who may change it.
+ * Every block of every tab stays mounted, so a tab switch keeps unsaved edits and one save bar
+ * saves them all. A refused block opens its tab.
  */
 const i18n = useI18n();
 const { t } = i18n;
@@ -55,7 +53,10 @@ const activeTab = computed(() => {
   const tab = tabFromQuery(route.query.tab);
   return tabsShown.value.includes(tab) ? tab : (tabsShown.value[0] ?? tab);
 });
-/** The page waits for the settings only; the notice block loads on its own, so a `/site` failure never hides a setting. */
+/**
+ * The page waits for the settings only; the notice block loads on its own, so a `/site` failure
+ * never hides a setting.
+ */
 const isLoading = computed(() => canSettings.value && settings.isPending.value);
 const loadError = computed(() => (canSettings.value ? loadErrorOf(settings) : null));
 const isNoticeLoaded = computed(() => canNotice.value && site.data.value !== undefined);
@@ -208,7 +209,8 @@ const SAVE_FORM_ID = 'site-settings-save';
       :placeholder="t('admin.settings.search.placeholder')"
       :maxlength="100"
     />
-    <!-- Always mounted and never `display: none`, so a screen reader announces the first count, not only the later ones; `empty:sr-only` takes it out of the layout while there is no text. -->
+    <!-- Always mounted and never `display: none`, so a screen reader announces the first count, not
+         only the later ones; `empty:sr-only` takes it out of the layout while there is no text. -->
     <p
       role="status"
       data-testid="settings-search-status"

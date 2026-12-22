@@ -7,7 +7,7 @@ import CopyButton from '@/components/CopyButton.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import PasswordConfirmDialog from './PasswordConfirmDialog.vue';
 
-/** The new token lives in this component only: leaving the page drops it for good (board SetSecurityA). */
+/** The new token lives in this component only: leaving the page drops it for good. */
 const token = ref<string | null>(null);
 const confirming = ref(false);
 

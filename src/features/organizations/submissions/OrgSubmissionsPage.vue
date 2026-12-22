@@ -7,11 +7,16 @@ import type { SubmissionScope } from '@/features/submissions/list/submission-sco
 import { usePermissions } from '@/stores/use-permissions';
 import { useOrganization } from '../use-organization';
 
-/** Legacy `SubmissionListOrganization`: the site's submission list, narrowed to the members' rows. The stats strip counts the whole site, so it stays out. */
+/**
+ * The submission list of the members only. It hides the stats strip, which counts the whole site.
+ */
 const { slug, query: organizationQuery } = useOrganization();
 const { can } = usePermissions();
 const viewer = computed(() => organizationQuery.data.value?.viewer ?? null);
-/** Members and administrators pick from the organization's problems; the bypass permission alone does not open that list. */
+/**
+ * Members and administrators pick from the organization's problems; the bypass permission alone
+ * does not open that list.
+ */
 const isInside = computed(() => Boolean(viewer.value?.isMember || viewer.value?.canAdminister));
 const canRead = computed(() => isInside.value || can('judge.view_all_submission'));
 const scope = computed<SubmissionScope>(() => ({ kind: 'organization', slug: slug.value }));

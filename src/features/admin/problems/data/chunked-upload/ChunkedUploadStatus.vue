@@ -7,7 +7,10 @@ import { translate } from '@/i18n';
 import { formatFileSize } from '@/lib/format';
 import type { ChunkedPhase } from './use-chunked-upload';
 
-/** A large archive's progress while it runs (phase, percent, bytes, chunk, Hủy), or, once it stopped, what is kept and how to go on. */
+/**
+ * A large archive's progress while it runs (phase, percent, bytes, chunk, Hủy), or, once it
+ * stopped, what is kept and how to go on.
+ */
 const props = defineProps<{
   phase: ChunkedPhase | null;
   doneBytes: number;

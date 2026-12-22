@@ -7,9 +7,8 @@ import { acceptOfExtensions, IMAGE_ACCEPT, IMAGE_MAX_BYTES } from '../limits';
 import ProblemUploadCard from './ProblemUploadCard.vue';
 
 /**
- * One card, three rows: images for the statement (address only), the PDF statement, the material for contestants.
- * The server decides who may upload the PDF and material (the global permission, or administering the problem's
- * organizations); a tile it refuses names the global permission.
+ * The server decides who may upload the PDF and the material: the global permission, or an
+ * administrator of the problem's organizations.
  */
 const props = defineProps<{ problem: EditableProblem; meta: ProblemEditingMeta }>();
 const pdfLock = computed(() =>

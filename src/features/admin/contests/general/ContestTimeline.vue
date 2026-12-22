@@ -4,10 +4,6 @@ import { formatInZone } from '@/lib/site-time';
 import { timelineOf } from './contest-timeline';
 import type { TimelineInput, TimelineKey } from './contest-timeline';
 
-/**
- * The time section's overview: a bar from the earliest to the latest moment with the run and the frozen stretch, then
- * every moment as a dot, a name and its site-zone time. The legend carries the meaning; the bar only repeats it.
- */
 const props = defineProps<{ times: TimelineInput }>();
 const timeline = computed(() => timelineOf(props.times));
 const DOT: Record<TimelineKey, string> = {

@@ -16,8 +16,8 @@ import { CONTEST_INDEX_KEY, PUBLIC_CONTESTS_KEY } from '../contest-editing.queri
 import { cloneEnd, defaultCloneStart } from './contest-clone';
 
 /**
- * "Nhân bản kỳ thi…" from the row menu, the editor header and the Actions tab: a new key and a start (the source's one
- * week later), with the end that follows. The copy keeps problems and settings, has no participants, and opens at once.
+ * The default start is the source's start moved forward by whole weeks, at least one, until it is
+ * not in the past.
  */
 const props = defineProps<{ source: { key: string; startTime: string; endTime: string } }>();
 const visible = defineModel<boolean>('visible', { required: true });
@@ -67,8 +67,8 @@ watch(newKey, () => {
 });
 
 /**
- * An empty key or start is said here (a cleared start would silently keep the source's times); any other key goes to the
- * backend, which judges the taken or malformed ones.
+ * An empty key or start is said here (a cleared start would silently keep the source's times); any
+ * other key goes to the backend, which judges the taken or malformed ones.
  */
 function confirm() {
   const required = translate('admin.contests.general.errors.required');

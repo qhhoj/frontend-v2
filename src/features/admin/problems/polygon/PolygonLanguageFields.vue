@@ -11,13 +11,12 @@ import {
 import type { LanguageChoice, SiteLanguageChoice } from './polygon-languages';
 
 /**
- * The statement languages of the package (configure option A): the main statement, what each other statement becomes
- * (a translation or skipped) and, when two or more count, which tutorial is the editorial. Every change is settled, so the
- * choice always fits the statements; an empty main or tutorial (a refused save in the link drawer) shows "Chọn một đề"
- * until picked. `errors` holds `main`, `tutorial`, `others` and `other:<language>`.
+ * Picks the main statement, what each other statement becomes, and the editorial's tutorial. Every
+ * change is settled, so the choice always fits the statements.
  */
 const props = defineProps<{
   statements: PolygonProblem['statements'];
+  /** Keyed by `main`, `tutorial`, `others` and `other:<language>`. */
   errors: Record<string, string>;
   /** False hides the tutorial choice: no tutorial is imported, so none is asked for. */
   importTutorial?: boolean;

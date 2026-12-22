@@ -5,7 +5,10 @@ import { useSessionStore } from '@/stores/session.store';
 import { parseBitRoam, useBitRoamStore } from './bit-roam.store';
 import type { BitRoamChoice } from './bit-roam.store';
 
-/** The one way the UI changes the roaming Bits: `apply` shows a change at once, `save` sends what is shown to the account. */
+/**
+ * The one way the UI changes the roaming Bits: `apply` shows a change at once, `save` sends what is
+ * shown to the account.
+ */
 export function useBitRoamChoice() {
   const store = useBitRoamStore();
   const saveProfile = useProfileSave();
@@ -19,8 +22,8 @@ export function useBitRoamChoice() {
 }
 
 /**
- * A signed-in viewer's saved choice outranks this browser's; signing out, or a required password change, hands this browser's
- * choice back. A profile that is loading or failed keeps what is shown. Call once, in the shell.
+ * A signed-in viewer's saved choice outranks this browser's, and signing out hands the browser's
+ * choice back. A loading or failed profile keeps what is shown. Call once, in the shell.
  */
 export function useAccountBitRoamSync() {
   const store = useBitRoamStore();

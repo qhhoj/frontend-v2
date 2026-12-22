@@ -68,7 +68,10 @@ const fieldIssuesOf = (
   ...(failure?.kind === 'field' ? [failure.issue] : []),
 ];
 
-/** The new-ticket form: the draft (prefilled from `?problem=`), its problem lookup, and the submit that opens the new ticket. */
+/**
+ * The new-ticket form: the draft (prefilled from `?problem=`), its problem lookup, and the submit
+ * that opens the new ticket.
+ */
 export function useNewTicket(form: Ref<HTMLFormElement | null>) {
   const route = useRoute();
   const draft = reactive<TicketDraft>(draftFromRoute(route.query));

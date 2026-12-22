@@ -21,8 +21,8 @@ import type { WizardEvent } from './polygon-wizard';
 import { usePolygonStatusQuery } from './polygon.queries';
 
 /**
- * Board I2 with step 1 as board W1: paste a problem link, configure it, follow the import. The job id rides in `?job=`, so a reload (or a link)
- * reopens the progress step.
+ * Paste a problem link, configure it, follow the import. The job id is in `?job=`, so a reload or a
+ * link opens the progress step again.
  */
 const route = useRoute();
 const router = useRouter();
@@ -30,7 +30,10 @@ const status = usePolygonStatusQuery();
 const queryJob = typeof route.query.job === 'string' ? route.query.job : null;
 const state = ref(initialWizardState(queryJob));
 const accountName = computed(() => status.data.value?.accountName ?? '');
-/** Every problem's history names every problem, so the server asks for `judge.edit_all_problem`; asked for once opened. */
+/**
+ * Every problem's history names every problem, so the server asks for `judge.edit_all_problem`;
+ * asked for once opened.
+ */
 const { can } = usePermissions();
 const session = useSessionStore();
 const canImportZip = computed(() => canUseAdmin(session.user, ADMIN_SCREENS.problemImport));

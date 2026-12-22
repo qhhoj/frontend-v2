@@ -1,5 +1,6 @@
-/* transitions.dev 10 success check (.claude/skills/transitions-dev/10-success-check.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* The wrapper has no hidden resting state (the recipe's `opacity: 0` plus dash offset would stay hidden under low power, where animations are off): the keyframes start from hidden and end in the resting look. The stroke length is the Lucide `check` path (`M20 6 9 17l-5-5`, about 24 units), set as `--success-len`. */
+/* The transitions.dev success check recipe, with the motion tokens of theme/motion.css. */
+/* The keyframes start hidden and end at the resting look, so nothing stays hidden under low power.
+   `--success-len` is the length of the Lucide `check` path. */
 :root {
   --check-opacity-dur: var(--duration-very-slow);
   --check-rotate-dur: var(--duration-very-slow);

@@ -32,9 +32,15 @@ import { useParticipation } from './use-participation';
 const ACCESS_CODE_REQUIRED: ParticipationRefusal = 'access_code_required';
 /** A stale detail may not know the contest has rules now: the backend's refusal opens the rules dialog instead. */
 const RULES_NOT_ACCEPTED: ParticipationRefusal = 'rules_not_accepted';
-/** The rules were saved after the dialog opened: the dialog stays open on the new text and the viewer reads it again. */
+/**
+ * The rules were saved after the dialog opened: the dialog stays open on the new text and the
+ * viewer reads it again.
+ */
 const RULES_CHANGED: ParticipationRefusal = 'rules_changed';
-/** The text each kind shows: a button label, or the notice itself when the kind has no request. Exhaustive, so a new kind fails to compile here. */
+/**
+ * The text each kind shows: a button label, or the notice itself when the kind has no request.
+ * Exhaustive, so a new kind fails to compile here.
+ */
 const TEXT_KEYS: Record<ContestActionKind, string> = {
   signIn: 'contests.actions.signIn',
   join: 'contests.actions.join',
@@ -73,8 +79,8 @@ const ownRun = computed(() =>
   props.current?.contest.key === props.contest.key ? props.current.participation : null,
 );
 /**
- * How the viewer takes part here. Until `/contests/current` answers, the phase decides: only a virtual run is
- * possible once the contest has ended, so the stronger "end the run" wording is never replaced by the live one.
+ * Until `/contests/current` answers, the phase decides. Only a virtual run is possible after the
+ * end, so the wording never changes from "live" to "virtual".
  */
 const ownKind = computed<ParticipationKind>(() => {
   if (ownRun.value) return participationKind(ownRun.value.virtual);
@@ -113,9 +119,15 @@ const hasButton = computed(() => isLocked.value || commandOf(chosen.value.kind) 
 
 const queryClient = useQueryClient();
 const isRulesOpen = ref(false);
-/** The detail is being read again after `rules_not_accepted` or `rules_changed`: its rules text may still be the old, empty one. */
+/**
+ * The detail is being read again after `rules_not_accepted` or `rules_changed`: its rules text may
+ * still be the old, empty one.
+ */
 const isRulesRefreshing = ref(false);
-/** The rules revision the viewer ticked in this attempt; sent with the request and dropped when a new attempt starts. */
+/**
+ * The rules revision the viewer ticked in this attempt; sent with the request and dropped when a
+ * new attempt starts.
+ */
 const acceptance = ref<RulesAcceptance | null>(null);
 const needsRules = computed(
   () =>
@@ -135,7 +147,10 @@ const previousAcceptance = computed(() => acceptanceOf(props.contest.viewer.live
 const isRefusedWith = (failure: unknown, code: ParticipationRefusal) =>
   failure instanceof ApiError && failure.code === code;
 
-/** A refusal one of the dialogs answers (the code, or the rules the page did not know about); anything else stays in the bar. */
+/**
+ * A refusal one of the dialogs answers (the code, or the rules the page did not know about);
+ * anything else stays in the bar.
+ */
 function openDialogFor(failure: unknown): boolean {
   if (isRefusedWith(failure, ACCESS_CODE_REQUIRED)) {
     reset();

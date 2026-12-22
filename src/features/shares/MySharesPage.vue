@@ -24,7 +24,10 @@ import { shareFailureKey } from './share-failure';
 import { shareUrl } from './share-url';
 import { useDeleteShare, useMySharesQuery } from './shares.queries';
 
-/** `/settings/shares` ("Liên kết của tôi"): the viewer's links, newest first; the row opens the share, "Sửa" (in the row menu) changes title and expiry. */
+/**
+ * `/settings/shares` ("Liên kết của tôi"): the viewer's links, newest first; the row opens the
+ * share, "Sửa" (in the row menu) changes title and expiry.
+ */
 const route = useRoute();
 const locale = useLocaleStore();
 const toast = useToast();
@@ -32,7 +35,10 @@ const page = computed(() => pageFromQuery(route.query.page));
 const { data, isPending, error, refetch } = useMySharesQuery(page);
 const rows = computed(() => data.value?.items ?? []);
 const editing = ref<ShareListItem | null>(null);
-/** The row menu button that led to the dialog: it takes focus back when the dialog closes (the dialog is unmounted by then). */
+/**
+ * The row menu button that led to the dialog: it takes focus back when the dialog closes (the
+ * dialog is unmounted by then).
+ */
 let editOpener: HTMLElement | null = null;
 function openEdit(share: ShareListItem) {
   editOpener = document.querySelector<HTMLElement>(

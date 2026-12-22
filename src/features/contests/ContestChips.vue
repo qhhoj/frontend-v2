@@ -22,7 +22,10 @@ const tagChips = computed(() => {
   const bySlug = catalogueBySlug(catalogue.value ?? []);
   return props.contest.tags.map((slug) => tagChipOf(slug, bySlug));
 });
-/** The restricting organizations lead the tags; the plain "organization only" chip stands in where they are not shown. */
+/**
+ * The restricting organizations lead the tags; the plain "organization only" chip stands in where
+ * they are not shown.
+ */
 const showOrganizations = computed(() => props.withTags && props.contest.organizations.length > 0);
 </script>
 

@@ -9,10 +9,8 @@ const DAYS_PER_WEEK = 7;
 /** `YYYY-MM-DD` of the moment `at` (epoch ms) in `timezone`. */
 export const dayIn = (timezone: string, at: number) => formatDayKey(at, timezone);
 
-/*
- * Day keys are calendar dates. All arithmetic is in UTC milliseconds of each day's midnight: `new Date('YYYY-MM-DD')` is UTC, but
- * local getters or a local constructor would shift the grid by one day in any zone east or west of UTC.
- */
+/* Day keys are calendar dates, so all arithmetic uses UTC midnight. Local getters or constructors
+   would shift the grid by one day. */
 const keyToUtc = (key: string) =>
   Date.UTC(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, Number(key.slice(8, 10)));
 const utcToKey = (time: number) => new Date(time).toISOString().slice(0, 10);

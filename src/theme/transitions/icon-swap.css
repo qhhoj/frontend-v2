@@ -1,4 +1,4 @@
-/* transitions.dev 09 icon swap (.claude/skills/transitions-dev/09-icon-swap.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* The transitions.dev icon swap recipe, with the motion tokens of theme/motion.css. */
 :root {
   --icon-swap-dur: var(--duration-fast);
   --icon-swap-blur: var(--blur-small);

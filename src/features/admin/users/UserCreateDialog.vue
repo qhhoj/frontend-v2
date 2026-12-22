@@ -17,7 +17,6 @@ import CreatedUsersTable from './CreatedUsersTable.vue';
 import NewUserFields from './NewUserFields.vue';
 import { parseUserCsv, resultsCsv } from './user-csv';
 
-/** Legacy admin "add user" and `batchadduser`: one account, or a CSV sent in requests of 100 rows. */
 const visible = defineModel<boolean>('visible', { required: true });
 const mode = ref<'single' | 'csv'>('single');
 const single = ref<NewUserRow>({ username: '' });
@@ -38,7 +37,10 @@ const canSubmit = computed(
   () => rows.value.length > 0 && rows.value.every((row) => row.username.trim() !== ''),
 );
 
-/** Requests run one after another, so the results keep the file's order; each batch shows as it lands, so a later failure never hides passwords already generated. */
+/**
+ * Requests run one after another, so the results keep the file's order; each batch shows as it
+ * lands, so a later failure never hides passwords already generated.
+ */
 async function sendAll(all: NewUserRow[]): Promise<void> {
   const organizationId = organization.value[0]?.id;
   results.value = created.value;

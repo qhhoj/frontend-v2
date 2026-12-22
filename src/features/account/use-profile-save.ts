@@ -19,7 +19,10 @@ function refreshPublicPages(client: QueryClient, patch: ProfilePatch) {
   if (organizations) void client.invalidateQueries({ queryKey: ['organizations'] });
 }
 
-/** Saves part of the signed-in viewer's profile, caches the answer unless a newer save or another account moved on, and returns it. Throws the failure. */
+/**
+ * Saves part of the signed-in viewer's profile, caches the answer unless a newer save or another
+ * account moved on, and returns it. Throws the failure.
+ */
 export function useProfileUpdate() {
   const session = useSessionStore();
   const queryClient = useQueryClient();
@@ -41,7 +44,10 @@ export function useProfileUpdate() {
   };
 }
 
-/** The theme and look savers: anonymous visitors send nothing, and a failure is swallowed (this browser keeps the choice). */
+/**
+ * The theme and look savers: anonymous visitors send nothing, and a failure is swallowed (this
+ * browser keeps the choice).
+ */
 export function useProfileSave() {
   const session = useSessionStore();
   const update = useProfileUpdate();

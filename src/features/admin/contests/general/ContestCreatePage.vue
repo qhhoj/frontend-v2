@@ -38,13 +38,16 @@ const crumbs = computed(() => [
 ]);
 const form = ref(emptyContestForm());
 /**
- * Mock-up 2C: an owning organization makes the contest its members-only one; the server sets those fields. Every new
- * contest starts hidden, also for members: it is shown from the summary's switch once its problems are in.
+ * An owning organization makes the contest its members-only one, and the server sets those fields.
+ * Every new contest starts hidden.
  */
 const owner = ref<CreationOwner | null>(null);
 const isOwnerReady = ref(false);
 const isOwnerBlocked = ref(false);
-/** The picker is not ready while it loads and while there is nowhere to create; the save bar says which instead of doing nothing. */
+/**
+ * The picker is not ready while it loads and while there is nowhere to create; the save bar says
+ * which instead of doing nothing.
+ */
 const ownerBlockedText = computed(() => {
   if (isOwnerReady.value) return undefined;
   return translate(

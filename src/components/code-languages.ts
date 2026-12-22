@@ -9,7 +9,7 @@ const PACKS: Record<string, () => Promise<LanguageSupport>> = {
   golang: async () => (await import('@codemirror/lang-go')).go(),
 };
 
-/** `null` means plain text: no pack for this language (Pascal, `text` and others) or its chunk failed to load. The keys are the legacy ace modes; the backend test fixtures confirm `c_cpp`, `python`, `text`, the rest is checked against `/problems/meta` at cutover. */
+/** `null` means plain text: there is no pack for this ace mode, or its chunk failed to load. */
 export async function loadLanguagePack(ace: string): Promise<LanguageSupport | null> {
   if (!Object.hasOwn(PACKS, ace)) return null;
   try {

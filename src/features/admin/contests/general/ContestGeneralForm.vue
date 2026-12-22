@@ -20,9 +20,8 @@ import { contestAdvancedCount } from './contest-views';
 import SectionJumpSelect from './SectionJumpSelect.vue';
 
 /**
- * The general form: the basics in one card, and the rest ("Nâng cao") in a disclosure under it, closed by default and bound
- * to `?view=advanced` by the parent (`view`, `show-view`). Open, "Đi tới mục" sits above the sections, except from 1280 px
- * when `hasRail` (the tab's side rail lists the sections instead).
+ * The contest's general form: the basics first, then the advanced fields, which the parent shows
+ * through `view`.
  */
 const form = defineModel<ContestForm>({ required: true });
 const props = defineProps<{
@@ -32,6 +31,10 @@ const props = defineProps<{
   errorViews: readonly EditorView[];
   /** The last saved form: the Advanced badge counts what differs from it. */
   saved: ContestForm;
+  /**
+   * True when the tab's side rail lists the sections, so the form hides its jump select on wide
+   * screens.
+   */
   hasRail?: boolean;
 }>();
 const emit = defineEmits<{ showView: [view: EditorView] }>();

@@ -4,14 +4,15 @@ import { ref, shallowRef, useTemplateRef, watch } from 'vue';
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/shadcn/popover';
 
 /**
- * The one popover: shadcn-vue's Popover (Reka UI), behaving like `Modal`, opening with the menu-dropdown recipe. It opens from
- * `toggle($event)` of its opener (no trigger component: the opener is the anchor); focus moves to its first control (else the
- * popover itself) and Tab stays inside. Escape closes it and focus returns to the opener; so does `hide()`, for a popover closed
- * from one of its own buttons, unless the action sent focus somewhere else (a link that navigates, a field it opens). An outside
- * click closes it and leaves focus where it was clicked; a click on the opener only toggles. Name it with `label`, or
- * `labelledby` (the id of a title inside). `show` and `hide` fire on open and close.
+ * A popover that the opener controls with `toggle($event)`, with focus kept inside.
+ * `hide()` returns focus to the opener, unless the action moved focus elsewhere.
  */
-const props = defineProps<{ label?: string; labelledby?: string }>();
+const props = defineProps<{
+  /** The popover's accessible name. */
+  label?: string;
+  /** The id of a title inside the popover, used in place of `label`. */
+  labelledby?: string;
+}>();
 const emit = defineEmits<{ show: []; hide: [] }>();
 
 const FOCUSABLE =
@@ -48,7 +49,10 @@ function returnFocus() {
   if (opener.value?.isConnected) opener.value.focus();
 }
 
-/** Reka hands focus back to its trigger, which this popover does not have: the opener takes it unless the user clicked elsewhere. */
+/**
+ * Reka hands focus back to its trigger, which this popover does not have: the opener takes it
+ * unless the user clicked elsewhere.
+ */
 function onCloseAutoFocus(event: Event) {
   event.preventDefault();
   if (!interactedOutside && isFocusLost()) returnFocus();

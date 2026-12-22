@@ -47,7 +47,10 @@ const create = useAdminMutation<void, CreatedIntegrationClient>({
     expires.value = null;
   },
 });
-/** The backend raises `invalid` with an English message: the SPA text by (field, code); other codes go through `adminIssueText` (`fieldErrors`). */
+/**
+ * The backend raises `invalid` with an English message: the SPA text by (field, code); other codes
+ * go through `adminIssueText` (`fieldErrors`).
+ */
 function refusedText(field: string, refusedKey: string): string | undefined {
   const failure = create.failure.value;
   const isRefused =

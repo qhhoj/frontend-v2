@@ -1,6 +1,9 @@
 import { pastedLinkSegment } from '@/lib/pasted-link';
 
-/** What an Enter in the search box means: a pasted problem link names its problem; anything else is searched as typed. */
+/**
+ * What an Enter in the search box means: a pasted problem link names its problem; anything else is
+ * searched as typed.
+ */
 export function problemSearchIntent(text: string): { code: string; isLink: boolean } {
   const linked = pastedLinkSegment(text, 'problems');
   return linked === null ? { code: text.trim(), isLink: false } : { code: linked, isLink: true };

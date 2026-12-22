@@ -9,8 +9,8 @@ import type { SubmissionFilters } from '../use-submission-filters';
 export const SUBMISSION_PAGE_SIZE = 50;
 
 /**
- * Which submissions a list shows: the whole site, one organization's members, or one contest. All three endpoints take
- * the same query and answer the same page, so a scope only picks the endpoint, its cache key and the fixed filters.
+ * The three list endpoints share the query and the page shape, so a scope only picks the endpoint,
+ * cache key and fixed filters.
  */
 export type SubmissionScope =
   | { kind: 'global' }
@@ -43,8 +43,8 @@ export const scopeApiQuery = (
 });
 
 /**
- * One cache entry per scope, viewer and query (what a viewer may see depends on who asks). The global key shares the
- * `['submissions', 'list']` prefix with Home's recent submissions, so a finished submission refreshes both.
+ * One cache entry per scope, viewer and query. The global key shares a prefix with Home's recent
+ * submissions, so both refresh together.
  */
 export const scopeQueryKey = (
   scope: SubmissionScope,
@@ -88,8 +88,8 @@ export const fetchScopePage = (
 };
 
 /**
- * Whether the previous list may stay on screen while `nextKey` loads: only the same scope and viewer, and in a contest
- * only the same user, so a switch to the own-only list never shows the all-users rows.
+ * Keeps old rows only for the same scope and viewer. In a contest the user must match too, so the
+ * own-only list never shows others' rows.
  */
 export const keepsPreviousRows = (
   previousKey: readonly unknown[] | undefined,

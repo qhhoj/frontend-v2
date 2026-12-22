@@ -27,11 +27,8 @@ import type { OptionsFailure } from './polygon-link-options';
 import { optionsFailureOf, optionsFieldOf, optionsRefusalOf } from './polygon-options-refusal';
 
 /**
- * "Sửa" on the link panel (option C): the saved sync options in a 560 px drawer. The statements come from the saved
- * options, the last sync's failure and every refusal of a save here (no preview without the link's token); a statement a
- * refusal adds gets its select at once, so the refusal shows under it. The last sync's fix shows under its field while the
- * choice does not answer it yet. A refusal whose field is still not drawn shows on the page line. Saving replaces the
- * options for the next sync; the server checks them against Polygon as it is now.
+ * Edits the saved sync options, which apply at the next sync. A preview needs the link's token, so
+ * the statements come from the saved options and the failures.
  */
 const props = defineProps<{ code: string; link: PolygonLink; error: ImportErrorText }>();
 const visible = defineModel<boolean>('visible', { required: true });

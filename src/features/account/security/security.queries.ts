@@ -6,7 +6,10 @@ import { useSessionStore } from '@/stores/session.store';
 export const SCRATCH_CODES_REMAINING_KEY = ['account', 'scratch-codes-remaining'] as const;
 export const SECURITY_KEYS_KEY = ['account', 'security-keys'] as const;
 
-/** Asked only when the app is on and the viewer is the account owner (the backend answers 403 while viewing as someone). */
+/**
+ * Asked only when the app is on and the viewer is the account owner (the backend answers 403 while
+ * viewing as someone).
+ */
 export function useScratchCodesRemainingQuery() {
   const session = useSessionStore();
   return useQuery({

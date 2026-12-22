@@ -22,9 +22,8 @@ interface SubmitRequestInput {
 }
 
 /**
- * The submit request (JSON for text, multipart for a file) and what follows: the viewer stays on the problem
- * and `lastSubmissionId` names the new submission for the live result strip, or the error shows. A new
- * submission also marks the user pages stale, so the profile's "Bài nộp" count (`submissionCount`) includes it.
+ * Submits and keeps the viewer on the problem. It marks the user pages stale, so the profile's
+ * submission count includes the new one.
  */
 export function useSubmitRequest(input: SubmitRequestInput) {
   const queryClient = useQueryClient();

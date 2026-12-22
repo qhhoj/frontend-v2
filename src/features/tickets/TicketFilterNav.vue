@@ -13,9 +13,8 @@ import StaffTicketFilters from './StaffTicketFilters.vue';
 import { routeQueryFromFilters } from './ticket-filters';
 
 /**
- * The filter bar of the ticket list: a search of the title or creator, whose tickets (own or every one the viewer may
- * see), their state (all, open, closed), and, for holders of `judge.change_ticket`, a "Bộ lọc" panel with the creator and
- * assignee. Filters that came in through a link (awaiting, about my problems, people) show as removable chips.
+ * The filter bar of the ticket list. Only holders of `judge.change_ticket` can filter by creator
+ * and assignee. Filters that arrive through a link show as removable chips.
  */
 const props = defineProps<{ filters: TicketListQuery; resultText?: string }>();
 const { t } = useI18n();
@@ -103,7 +102,8 @@ const clearAll = () =>
       />
     </template>
     <template v-if="canFilterByPeople" #filters>
-      <!-- Keyed by the whole URL: a Back or Forward to other filters remounts the inputs, so they never keep text from another query. -->
+      <!-- Keyed by the whole URL: a Back or Forward to other filters remounts the inputs, so they
+           never keep text from another query. -->
       <StaffTicketFilters :key="route.fullPath" :filters="filters" />
     </template>
   </FilterBar>

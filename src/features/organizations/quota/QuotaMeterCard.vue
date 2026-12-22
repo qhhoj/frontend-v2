@@ -5,7 +5,10 @@ import ProgressBar from '@/components/ui/ProgressBar.vue';
 import type { ProgressTone } from '@/components/ui/ProgressBar.vue';
 import { meterPercent } from '@/lib/quota';
 
-/** One meter (a block inside the quota card, not a card of its own): the numbers, the percentage and a bar; colour follows the state but the numbers say it all. */
+/**
+ * One meter (a block inside the quota card, not a card of its own): the numbers, the percentage and
+ * a bar; colour follows the state but the numbers say it all.
+ */
 const props = defineProps<{
   label: string;
   meter: QuotaMeter;

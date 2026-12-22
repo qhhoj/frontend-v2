@@ -6,9 +6,8 @@ import { useAppearanceStore } from '@/theme/appearance.store';
 import { forgetSentLook, isSupersededAnswer } from './use-appearance-choice';
 
 /**
- * A signed-in viewer's saved look outranks this browser's (and `null` there means the site look); signing out, or a
- * required password change (the profile is not read then), hands the browser's own look back. A profile that is
- * loading or failed keeps the look already painted. Call once, in the shell.
+ * A signed-in viewer's saved look outranks the browser's, and signing out hands the browser's look
+ * back. A loading or failed profile keeps the painted look. Call once, in the shell.
  */
 export function useAccountAppearanceSync() {
   const appearance = useAppearanceStore();

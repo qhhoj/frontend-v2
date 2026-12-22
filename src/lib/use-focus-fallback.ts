@@ -1,9 +1,8 @@
 import { nextTick, watch } from 'vue';
 
 /**
- * Keyboard focus must not fall to `<body>` when the focused control is removed (a bulk bar that closes, a row that leaves the list).
- * When `count` shrinks and nothing holds focus any more, focus moves to `target` (a container with `tabindex="-1"`).
- * Growth, the first value and a focus that is still somewhere are left alone.
+ * Moves focus to `target` when `count` shrinks and nothing holds focus, so that focus does not fall
+ * to `<body>`. `target` needs `tabindex="-1"`.
  */
 export function useFocusFallback(
   count: () => number | undefined,

@@ -15,13 +15,19 @@ const POINT_FRACTION_DIGITS = 2;
 
 export const isFinished = (row: SubmissionListItem) => FINISHED_STATUSES.includes(row.status);
 
-/** The row's state tint: amber while it is still queued or judging, none once finished (the verdict chip names the verdict). */
+/**
+ * The row's state tint: amber while it is still queued or judging, none once finished (the verdict
+ * chip names the verdict).
+ */
 export const pendingTintOf = (row: SubmissionListItem, forced = false): string => {
   if (isFinished(row)) return '';
   return forced ? 'bg-warning-bg/40!' : 'bg-warning-bg/40';
 };
 
-/** "738.46 / 1000" ("738.46/1000" when `tight`), or just the score where the problem's max points are unknown (an older backend). Empty when the row has no score. */
+/**
+ * "738.46 / 1000" ("738.46/1000" when `tight`), or just the score where the problem's max points
+ * are unknown (an older backend). Empty when the row has no score.
+ */
 export function scoreText(row: SubmissionListItem, locale: Locale, tight = false): string {
   if (row.points === null) return '';
   const max: number | undefined = row.problem?.points;

@@ -3,8 +3,8 @@ import type { RouteLocationNormalized, RouteLocationRaw, Router } from 'vue-rout
 type LazyComponent = () => Promise<unknown>;
 
 /**
- * Starts downloading the lazy page components of a route without waiting for them. The module system caches the import, so
- * the router's own load later reuses it; a failed preload is ignored, the router reports a failure when it loads the page.
+ * Starts the lazy page chunks without waiting. The router reuses the cached import and reports a
+ * failure itself.
  */
 export function preloadRouteComponents(route: Pick<RouteLocationNormalized, 'matched'>): void {
   for (const record of route.matched)

@@ -7,9 +7,8 @@ import { LETTERED_CELLS_MAX, cellColourVar, stripCells, stripCounts } from './te
 import type { StripCell, TestSummary } from './test-strip';
 
 /**
- * One cell per test (or subtask) in judging order, coloured by verdict, with a text line under it ("18/20 test đúng · 2 WA")
- * so colour is never the only cue: failed cells also carry their verdict letter (or a hatch once there are too many to letter).
- * Hovering a cell, or focusing the strip and moving with the arrow keys, names that test in the text line.
+ * One cell per test or subtask. The text line and the verdict letters or hatch mean that colour is
+ * never the only cue.
  */
 const props = defineProps<{ summary: TestSummary; isGrading: boolean }>();
 const locale = useLocaleStore();

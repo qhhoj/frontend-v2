@@ -9,8 +9,8 @@ import { INPUT, buttonClass, iconButtonClass } from '../../ui/controls';
 import type { LanguageLimitForm } from './problem-form';
 
 /**
- * Per-language limits as rows "Python 3 · 4.5 s · 256 MB · ×". From `sm` the columns share one header; on a phone each row
- * stacks with its own labels.
+ * Per-language limits as rows "Python 3 · 4.5 s · 256 MB · ×". From `sm` the columns share one
+ * header; on a phone each row stacks with its own labels.
  */
 const limits = defineModel<LanguageLimitForm[]>({ required: true });
 const props = defineProps<{

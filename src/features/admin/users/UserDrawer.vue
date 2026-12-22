@@ -24,8 +24,8 @@ import { userSectionOf } from './users-list';
 import { useUserEditQuery } from './users.queries';
 
 /**
- * The staff editor of one account (pages/admin.md, "Users and the edit drawer"), open while `?user=` names it. Tabs Hồ sơ,
- * Quyền, Bảo mật and Tài khoản (`?section=`) stay mounted, so a draft survives a tab switch; the footer saves the open tab.
+ * The staff editor of one account, open while `?user=` names it. The tabs stay mounted, so a draft
+ * survives a tab switch.
  */
 const props = defineProps<{ username: string }>();
 const route = useRoute();

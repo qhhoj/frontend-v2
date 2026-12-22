@@ -18,7 +18,10 @@ export interface OAuthDraft {
   isReplacing: boolean;
   secret: string;
 }
-/** The webhooks are edited one event at a time by their own table (`DiscordWebhooksTable`), never through the block's save. */
+/**
+ * The webhooks are edited one event at a time by their own table (`DiscordWebhooksTable`), never
+ * through the block's save.
+ */
 export interface WebhooksDraft {
   isSet: boolean;
 }
@@ -57,8 +60,8 @@ function oauthToSend(setting: Setting, draft: OAuthDraft) {
 }
 
 /**
- * `null` = nothing to send. A sealed part is sent only when the user chose to replace it and typed something: an empty
- * box keeps the stored secret, so "Thay thế" with nothing typed never wipes it (clearing is `ClearSecretButton`).
+ * Null means nothing to send. An empty secret box keeps the stored secret, so only
+ * `ClearSecretButton` wipes it.
  */
 export function valueToSend(setting: Setting, draft: SettingDraft): { value: unknown } | null {
   const { kind } = SETTING_KINDS[setting.key];

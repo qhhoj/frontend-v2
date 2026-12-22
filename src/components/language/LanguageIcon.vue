@@ -3,12 +3,14 @@ import { computed } from 'vue';
 import { languageIconOf } from './language-icons';
 import type { LanguageIconSize } from './language-icons';
 
-/**
- * A language's mark in the text colour (a mask filled with `currentColor`): 16 px inline (`sm`), or a 32 px tile (`md`).
- * Decorative beside the language name; give `label` only where the icon stands alone.
- */
+/** A language's mark in the text colour, inline (`sm`) or as a tile (`md`). */
 const props = withDefaults(
-  defineProps<{ languageKey: string | null; size?: LanguageIconSize; label?: string }>(),
+  defineProps<{
+    languageKey: string | null;
+    size?: LanguageIconSize;
+    /** Only for an icon that stands alone; beside the language name the icon is decorative. */
+    label?: string;
+  }>(),
   { size: 'sm', label: undefined },
 );
 const icon = computed(() => languageIconOf(props.languageKey, props.size));

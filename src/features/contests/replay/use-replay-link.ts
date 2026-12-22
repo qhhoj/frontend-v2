@@ -4,10 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { parseReplaySeconds } from './replay-seconds';
 import type { ReplayPlayer } from './use-replay-player';
 
-/**
- * `?t=` (whole seconds) both ways: read once when the replay's length is known; written with `replace` (never a new history
- * entry) when playback pauses or ends, and on a seek while paused. Never while playing.
- */
+/** Syncs `?t=` with the player. It writes with `replace` and never during playback. */
 export function useReplayLink(player: ReplayPlayer, durationSeconds: Ref<number>) {
   const route = useRoute();
   const router = useRouter();

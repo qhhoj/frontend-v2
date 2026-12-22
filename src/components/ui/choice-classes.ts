@@ -1,6 +1,6 @@
 /**
- * What the kit adds to shadcn's `Checkbox` and `RadioGroupItem` (the 16 px box and dot): the disabled pair instead of shadcn's 50 %
- * opacity, and the row they sit in.
+ * What the kit adds to shadcn's `Checkbox` and `RadioGroupItem` (the 16 px box and dot): the
+ * disabled pair instead of shadcn's 50 % opacity, and the row they sit in.
  */
 export const CHECKBOX_DISABLED =
   'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground disabled:[opacity:1]! disabled:data-checked:bg-primary-soft disabled:data-checked:text-primary-soft-foreground';

@@ -14,11 +14,7 @@ import LocaleToggle from './LocaleToggle.vue';
 import PhoneMenu from './PhoneMenu.vue';
 import UserMenu from './UserMenu.vue';
 
-/**
- * One row at every width. On a phone it is 56 px: the logo, then sign-in for a visitor or the bell for a member, and
- * a menu button whose sheet lists the sections, the account, the language and the mode. The header owns the
- * notification stream and announcements for both layouts.
- */
+/** The header owns the notification stream and announcements for both layouts. */
 const isPhone = useMediaQuery(PHONE_QUERY);
 const session = useSessionStore();
 const route = useRoute();

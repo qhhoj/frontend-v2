@@ -5,14 +5,20 @@ import { translate } from '@/i18n';
 import { failureTextOf } from '../ui/admin-errors';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
-/** `done` is the queued count; `refused` is the text of the page's line. `query` filters the admin list to what the run queued. */
+/**
+ * `done` is the queued count; `refused` is the text of the page's line. `query` filters the admin
+ * list to what the run queued.
+ */
 export interface RejudgeOutcome {
   kind: 'done' | 'refused';
   text: string;
   query?: Record<string, string>;
 }
 
-/** One bulk rejudge: the request, and the line the page shows for its answer. Never throws; the filter is never cleared here. */
+/**
+ * One bulk rejudge: the request, and the line the page shows for its answer. Never throws; the
+ * filter is never cleared here.
+ */
 export function useBulkRejudge() {
   const outcome = ref<RejudgeOutcome | null>(null);
   const mutation = useAdminMutation<RejudgeBody, RejudgeResult>({

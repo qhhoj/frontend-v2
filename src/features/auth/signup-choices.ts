@@ -1,15 +1,14 @@
 import type { Language } from '@/api/types/problems';
 
 /**
- * The optional ids of a signup: `''` is no school chosen; `undefined` is a language not set yet (the languages have not
- * loaded). The backend must not see either (UUID validation), so only real ids are sent.
+ * `''` means no school and `undefined` means the languages are not loaded yet. The backend rejects
+ * both, so only real ids are sent.
  */
 export interface SignupChoiceIds {
   organizationId?: string;
   languageId?: string;
 }
 
-/** The language a new account starts with (ruling 2026-10-08). */
 export const DEFAULT_LANGUAGE_KEY = 'CPP17';
 
 /** The id a new account starts with, or `''` (none is sent) when the list has no default language. */

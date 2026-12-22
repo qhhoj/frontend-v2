@@ -61,8 +61,8 @@ function createPackagePoller(code: () => string, hooks: PollerHooks) {
 }
 
 /**
- * One POST per click (the rate-limited call), then GET probes at the server's `Retry-After` pace until the zip is ready,
- * the build fails, or `PACKAGE_GIVE_UP_MS` passes. Leaving the tab (scope dispose) stops the timer and the probe in flight.
+ * One rate-limited POST per click, then GET probes at the server's `Retry-After` pace until the zip
+ * is ready or fails. Leaving the tab stops them.
  */
 export function useProblemPackage(code: MaybeRefOrGetter<string>) {
   const phase = ref<PackagePhase>('idle');

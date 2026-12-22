@@ -59,8 +59,8 @@ const hintId = useId();
         :class="[line.colour, status === 'checking' && 'motion-safe:animate-spin']"
       />
     </template>
-    <!-- One line under the field, so it is as tall as its neighbour in the two-column form: the format hint
-         until there is an answer, then the answer. The live region is always rendered, so only answers are announced. -->
+    <!-- The hint and the answer share one line. The live region is always rendered, so only answers
+         are announced. -->
     <div class="grid min-h-5 text-meta">
       <p
         :id="availabilityId"

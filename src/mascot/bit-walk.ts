@@ -1,12 +1,8 @@
 import { SPRITE_SIZE } from './bit-sprite';
 
 /**
- * Pure movement of the loading Bits (no DOM, no clock; randomness is injected so specs are deterministic).
- * - `stepWalker`: wander inside the walk bounds at a drifting speed, bouncing off the edges; a walker found outside the bounds
- *   (its lane moved) heads straight for their centre instead, with no wobble and no jump, and wanders again once inside.
- * - `loadingLanes`: where the loading swarm may walk (the gutters beside the content column, else a band along the bottom).
- * - `leaveHeading`, `stepLeaver`, `isGone`: the exit of shooed roaming Bits. The heading to the nearest viewport edge is chosen
- *   once; the Bit then keeps its own speed in a straight line, legs stepping, until its whole sprite box is outside the viewport.
+ * Pure movement of the loading Bits, with no DOM or clock. Randomness is injected, so that specs
+ * are deterministic.
  */
 
 /** Random numbers in [0, 1); `Math.random` in the app, a seeded generator in specs. */
@@ -96,8 +92,8 @@ export interface Column {
 const LANE_WIDTH_IN_BITS = 1.5;
 
 /**
- * Where the loading Bits walk, one lane per Bit in turn: the two gutters beside the content column when each is wide
- * enough, else a band along the bottom of the viewport (the footer's place), so they never cross the header or the content.
+ * One lane per Bit: the gutters beside the content column, else a band along the bottom, so that
+ * Bits never cross the header or the content.
  */
 export const loadingLanes = (viewport: Viewport, size: number, column: Column | null): Bounds[] => {
   const whole = walkBounds(viewport, size);

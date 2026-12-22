@@ -8,12 +8,12 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { gradingPercent, isFinished, scoreText } from './submission-row';
 import { NO_VALUE } from '@/lib/format';
 
-/**
- * The left block of a submission row: the verdict code on a solid fill over the score ("738.46 / 1000"). A row still being
- * judged shows its status and, while grading, the share judged so far, with the judging Bit (decorative, still under reduced
- * motion and low power) in the block's free corner; the block's size never depends on it. `compact` is the phone's narrower block.
- */
-const props = defineProps<{ row: SubmissionListItem; compact?: boolean }>();
+/** The verdict and score block of a submission row. */
+const props = defineProps<{
+  row: SubmissionListItem;
+  /** The narrower block for a phone. */
+  compact?: boolean;
+}>();
 const locale = useLocaleStore();
 const verdict = computed(() => submissionVerdictOf(props.row));
 const label = computed(() =>

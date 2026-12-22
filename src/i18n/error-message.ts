@@ -5,7 +5,10 @@ const PAYLOAD_TOO_LARGE_STATUS = 413;
 
 const hasText = (key: string) => i18n.global.te(key, DEFAULT_LOCALE);
 
-/** The code that names the refusal: a 403 `forbidden` is told apart by its issue (`board_frozen`, `board_hidden`), a 413 by its status. */
+/**
+ * The code that names the refusal: a 403 `forbidden` is told apart by its issue (`board_frozen`,
+ * `board_hidden`), a 413 by its status.
+ */
 function refusalCode(error: ApiError): string {
   if (error.status === PAYLOAD_TOO_LARGE_STATUS && !hasText(`errors.${error.code}`))
     return 'payload_too_large';

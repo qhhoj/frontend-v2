@@ -23,7 +23,10 @@ import AdminFilterTabs from '../ui/AdminFilterTabs.vue';
 import type { AdminFilterTab } from '../ui/AdminFilterTabs.vue';
 import { adminRouteName } from '../admin-screens';
 
-/** The queue of reported shares (`judge.manage_share`): open reports newest first; a report is settled as acted on or dismissed. */
+/**
+ * The queue of reported shares (`judge.manage_share`): open reports newest first; a report is
+ * settled as acted on or dismissed.
+ */
 const { t } = useI18n();
 const route = useRoute();
 const locale = useLocaleStore();

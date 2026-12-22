@@ -9,8 +9,8 @@ import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { safeRedirect } from '@/router/safe-redirect';
 
 /**
- * Why there is no composer, in the composer's place: sign in, too few solved problems (with the progress), a muted account,
- * a locked page, the viewer's running contest, official contest mode.
+ * Why there is no composer, in the composer's place: sign in, too few solved problems (with the
+ * progress), a muted account, a locked page, the viewer's running contest, official contest mode.
  */
 const props = withDefaults(
   defineProps<{

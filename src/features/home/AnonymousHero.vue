@@ -12,10 +12,9 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { useHomeQuery } from '@/features/community/community.queries';
 
 /**
- * The visitor's top of the home page, shaped like the signed-in one: the pitch beside one Bit and the one primary
- * ("Đăng ký tài khoản", "Đăng nhập" next to it), then one strip of the site's counts. The strip never blocks the pitch: its
- * tiles show a skeleton while `GET /home` loads and the strip is hidden when it fails. On phones the strip and the sign-in
- * button are hidden (the top bar has the sign-in) so the running contest and the first post are on the first screen.
+ * The strip of counts never blocks the pitch and is hidden when `GET /home` fails.
+ * Phones hide it and the sign-in button, so that the running contest and first post fit on the
+ * first screen.
  */
 const locale = useLocaleStore();
 const { data: home, isPending, isLoadingError } = useHomeQuery();

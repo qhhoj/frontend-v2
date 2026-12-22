@@ -79,8 +79,9 @@ const chips = computed(() =>
 );
 const isFiltered = computed(() => query.value.search !== '' || activeFilters.value.length > 0);
 /**
- * The result line. Unfiltered it also splits the total into the contest's own counts (live and virtual), the numbers the
- * header, the tab chip and the summary show, so the four places read as one.
+ * The result line. Unfiltered it also splits the total into the contest's own counts (live and
+ * virtual), the numbers the header, the tab chip and the summary show, so the four places read as
+ * one.
  */
 const resultText = computed(() => {
   const number = (value: number) => formatNumber(value, locale.locale);

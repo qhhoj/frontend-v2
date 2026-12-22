@@ -26,7 +26,10 @@ const panelFor = (error: unknown): SubmitFailure => {
   return { kind: 'panel', titleKey: FAILED_TITLE, bodyKey: errorMessageKey(error) };
 };
 
-/** 403 is a muted account; 404 on a problem ticket is the problem code; a refused link is its field; a 429 names its wait; anything else shows the error's own message. */
+/**
+ * 403 is a muted account; 404 on a problem ticket is the problem code; a refused link is its field;
+ * a 429 names its wait; anything else shows the error's own message.
+ */
 export function submitFailureOf(error: unknown, kind: TicketDraft['kind']): SubmitFailure {
   if (error instanceof ApiError && error.status === 403) return MUTED_ACCOUNT;
   if (error instanceof ApiError && error.status === 404 && kind === 'problem')

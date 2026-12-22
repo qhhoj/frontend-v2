@@ -2,10 +2,9 @@ import { defineStore } from 'pinia';
 import { computed, reactive } from 'vue';
 
 /**
- * Client state only: which parts of the app are waiting on their first data right now. Once the page has painted content
- * (`paint`), a wait that begins later (a section below it, a query that needs the first answer) is not counted, so the
- * mascots never stay over content: that section shows its own skeleton. Each navigation starts a new page (`beginPage`),
- * whose first waits count again.
+ * Which parts wait for their first data. Once a page has painted, later waits are not counted, so
+ * that the mascots never cover content.
+ * Each navigation starts a new page.
  */
 export const useLoadingStore = defineStore('loading', () => {
   const sources = reactive(new Set<symbol>());

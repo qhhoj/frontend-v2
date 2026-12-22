@@ -12,7 +12,10 @@ import { numberBoxValue, requiredNumberValue } from '../../ui/form/number-box';
 import { timeModel } from './input-values';
 import { usePermissionLocks } from './permission-locks';
 
-/** When the contest runs: a timeline over the start, end, registration, freeze and judging lock, all in the site zone. */
+/**
+ * When the contest runs: a timeline over the start, end, registration, freeze and judging lock, all
+ * in the site zone.
+ */
 const form = defineModel<ContestForm>({ required: true });
 defineProps<{ errors: FieldErrors }>();
 const { lockedBy, hintOf } = usePermissionLocks();

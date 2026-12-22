@@ -7,7 +7,10 @@ import type { DataForm } from './test-cases';
 /** Error keys shown in the Basic view: the file names of file input/output (`graderArgs.io_input_file`). */
 export const DATA_BASIC_FIELDS = ['graderArgs'] as const;
 
-/** The checker and grader argument keys the Advanced view edits; others (a custom checker's `type`, file I/O) are Basic or hidden. */
+/**
+ * The checker and grader argument keys the Advanced view edits; others (a custom checker's `type`,
+ * file I/O) are Basic or hidden.
+ */
 const CHECKER_OPTION_KEYS = [
   'precision',
   'split_on',

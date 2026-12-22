@@ -1,4 +1,7 @@
-/** Difficulty tier of a problem by its points: 1 easiest. Drawn as a colour square beside the number, never as colour alone. */
+/**
+ * Difficulty tier of a problem by its points: 1 easiest. Drawn as a colour square beside the
+ * number, never as colour alone.
+ */
 export type ProblemTier = 1 | 2 | 3 | 4;
 
 const TIER_FLOORS = [

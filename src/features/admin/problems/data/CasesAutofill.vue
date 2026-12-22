@@ -9,8 +9,9 @@ import ZipAutofillDialog from './ZipAutofillDialog.vue';
 import type { AutofillMode } from './ZipAutofillDialog.vue';
 
 /**
- * "Tạo test từ gói zip": the button, its dialog, and the "added N tests, now save" line. Laid out as part of the parent's
- * button row (`display: contents`): the line takes a full row above the buttons.
+ * "Tạo test từ gói zip": the button, its dialog, and the "added N tests, now save" line. Laid out
+ * as part of the parent's button row (`display: contents`): the line takes a full row above the
+ * buttons.
  */
 const cases = defineModel<KeyedCase[]>({ required: true });
 const props = defineProps<{
@@ -19,12 +20,15 @@ const props = defineProps<{
   problemPoints: number | null;
 }>();
 const emit = defineEmits<{ invalid: [key: number, isInvalid: boolean] }>();
-/** The dialog; the data tab opens it itself right after a zip upload, where its dismiss reads "Bỏ qua, tự thêm test". */
+/**
+ * The dialog; the data tab opens it itself right after a zip upload, where its dismiss reads "Bỏ
+ * qua, tự thêm test".
+ */
 const isShown = defineModel<boolean>('open', { default: false });
 const isAfterUpload = defineModel<boolean>('afterUpload', { default: false });
 /**
- * Shown inline (a toast would sit over the save bar it points to) while the list is still the one the autofill made; any
- * later change, a save or a discard replaces the list and hides it.
+ * Shown inline (a toast would sit over the save bar it points to) while the list is still the one
+ * the autofill made; any later change, a save or a discard replaces the list and hides it.
  */
 const applied = shallowRef<{ list: KeyedCase[]; count: number; mode: AutofillMode } | null>(null);
 const appliedText = computed(() =>

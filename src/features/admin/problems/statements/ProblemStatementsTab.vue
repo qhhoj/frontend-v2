@@ -19,7 +19,10 @@ import { STATEMENT_SLOTS } from './statement-drafts';
 import { useImageInsert } from './use-image-insert';
 import { FULL_MARKUP_PERMISSION, useStatementDrafts } from './use-statement-drafts';
 
-/** One language at a time (segmented control), name + Markdown with a live preview, and a per-language save in the bar. */
+/**
+ * One language at a time (segmented control), name + Markdown with a live preview, and a
+ * per-language save in the bar.
+ */
 const props = defineProps<{ problem: EditableProblem; meta: ProblemEditingMeta }>();
 const root = ref<HTMLElement>();
 const { t } = useI18n();

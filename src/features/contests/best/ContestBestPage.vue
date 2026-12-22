@@ -25,7 +25,10 @@ import ContestNotFound from '../ContestNotFound.vue';
 import ContestCompactHeader from '../ContestCompactHeader.vue';
 import { useContestQuery } from '../contests.queries';
 
-/** `/contests/:key/problems/:code/best`: the best submission of each user on one contest problem, A-E chips to switch problem. */
+/**
+ * `/contests/:key/problems/:code/best`: the best submission of each user on one contest problem,
+ * A-E chips to switch problem.
+ */
 const route = useRoute();
 const { t } = useI18n();
 const locale = useLocaleStore();
@@ -44,8 +47,8 @@ const heading = computed(() =>
 );
 usePageTitle(() => (contest.value ? `${heading.value} · ${contest.value.name}` : null));
 /**
- * The rows score in the contest's points: the score is the row's contest points over the contest problem's maximum.
- * A row with no contest points (the problem left the contest) keeps the problem's own scale.
+ * Rows score in contest points over the contest problem's maximum. A row without contest points
+ * keeps the problem's own scale.
  */
 const rows = computed(() =>
   (list.value?.items ?? []).map((row) =>

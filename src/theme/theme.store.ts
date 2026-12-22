@@ -7,7 +7,10 @@ import type { ColorScheme } from './registry';
 const PREFERENCE_KEY = 'qhhoj.theme';
 /** The theme last painted, whatever chose it. Read by the pre-paint script in index.html to avoid a flash. */
 const RESOLVED_KEY = 'qhhoj.resolvedTheme';
-/** Who painted it: `account` (an adopted `siteTheme`) or `local` (the browser preference and the OS). Only account paints are held at start-up. */
+/**
+ * Who painted it: `account` (an adopted `siteTheme`) or `local` (the browser preference and the
+ * OS). Only account paints are held at start-up.
+ */
 const RESOLVED_BY_KEY = 'qhhoj.resolvedBy';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 

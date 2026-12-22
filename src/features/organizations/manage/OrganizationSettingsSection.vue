@@ -1,5 +1,8 @@
 <script setup lang="ts">
-/** One section of the settings card: title and one short line on the left, the controls on the right; one column under 640 px. */
+/**
+ * One section of the settings card: title and one short line on the left, the controls on the
+ * right; one column under 640 px.
+ */
 defineProps<{ title: string; description: string }>();
 </script>
 

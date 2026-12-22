@@ -21,9 +21,8 @@ import { organizationPanelOf } from './organization-search';
 import type { OrganizationPanel } from './organization-search';
 
 /**
- * One organization beside the list (or alone below 1280 px): its name and state, then the tabs Thông tin · Thành viên ·
- * Yêu cầu · Lịch sử (`?panel=`). A create (`slug` null) is the form alone. Members, requests and history are administrators'
- * views: the backend answers others with 403, so their tabs are left out.
+ * Members, requests and history are only for administrators: the backend answers others with 403,
+ * so their tabs are left out.
  */
 const props = defineProps<{
   slug: string | null;

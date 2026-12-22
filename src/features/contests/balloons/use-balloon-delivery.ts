@@ -6,8 +6,8 @@ import { useViewerId } from '@/stores/use-viewer-id';
 import { balloonRowId, isDelivered } from './balloon-queue';
 
 /**
- * Deliver or undo one balloon. One write at a time (a double click sends one request); after any answer, success or refusal
- * (`already_delivered` by another volunteer, `balloon_not_found` after a rescore), the queue is read again.
+ * Sends one write at a time. The queue is read again after any answer, because a refusal also means
+ * that it changed.
  */
 export function useBalloonDelivery(contestKey: () => string) {
   const queryClient = useQueryClient();

@@ -115,7 +115,10 @@ async function confirmBulkHide() {
 }
 const feedNav = ref<HTMLElement | null>(null);
 
-/** A moderated post leaves its row (the dialog's opener); the open feed's tab is the stable place left. A refused change keeps its row and the usual return. */
+/**
+ * A moderated post leaves its row (the dialog's opener); the open feed's tab is the stable place
+ * left. A refused change keeps its row and the usual return.
+ */
 const focusCurrentFeed = () =>
   rowFailure.value === null
     ? feedNav.value?.querySelector<HTMLElement>('[aria-current="page"]')

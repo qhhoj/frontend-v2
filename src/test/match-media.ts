@@ -2,7 +2,10 @@ import { vi } from 'vitest';
 
 type MediaListener = (event: { matches: boolean }) => void;
 
-/** jsdom has no matchMedia. `prefers-color-scheme: dark` and `prefers-reduced-motion: reduce` answer from the options, any query told to `setQuery` answers as told, every other does not match. */
+/**
+ * jsdom has no matchMedia. `prefers-color-scheme: dark` and `prefers-reduced-motion: reduce` answer
+ * from the options, any query told to `setQuery` answers as told, every other does not match.
+ */
 export function stubMatchMedia({ dark = false, reducedMotion = false } = {}) {
   let isDark = dark;
   let isReduced = reducedMotion;

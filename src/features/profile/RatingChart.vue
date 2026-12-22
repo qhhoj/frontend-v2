@@ -25,10 +25,7 @@ import { TIER_FILL_CLASSES, TIER_STROKE_CLASSES } from '@/lib/tier-classes';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useElementWidth } from './use-element-width';
 
-/**
- * Rating over the contests a viewer may see: the latest change, then faint tier bands behind a line with a hollow dot per contest.
- * Hovering or focusing a contest shows its name, date, place, rating change and tier. Draws nothing without a rated contest.
- */
+/** Draws nothing without a rated contest. */
 const props = defineProps<{ history: RatingHistoryEntry[] }>();
 const locale = useLocaleStore();
 const root = ref<HTMLElement | null>(null);

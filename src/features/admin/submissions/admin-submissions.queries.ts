@@ -10,8 +10,8 @@ import { keepPreviousForSameViewer } from '@/features/contests/keep-previous-for
 export const QUEUE_POLL_MS = 5_000;
 
 /**
- * One page of the public list with staff filters. It shares the `['submissions', 'list']` prefix, so bulk actions (which
- * invalidate `['submissions']`) refresh it.
+ * One page of the public list with staff filters. It shares the `['submissions', 'list']` prefix,
+ * so bulk actions (which invalidate `['submissions']`) refresh it.
  */
 export function useAdminSubmissionListQuery(
   query: MaybeRefOrGetter<SubmissionListQuery>,

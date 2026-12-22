@@ -16,8 +16,8 @@ const OWNER = /^[A-Za-z0-9_.-]{1,24}$/;
 const NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
 /**
- * A pasted link as the server's https-only parser expects it: surrounding spaces, a trailing "." and wrapping `<>`
- * (how chat apps and sentences deliver a link) are dropped, and `http://` or no scheme becomes `https://`.
+ * Cleans a pasted link for the server's https-only parser: chat apps and sentences add spaces, a
+ * final "." or `<>`.
  */
 function withHttps(text: string): string {
   const unwrapped = text
@@ -54,7 +54,10 @@ export function parsePolygonLink(text: string): PolygonProblemLink | null {
   return { token, owner, name };
 }
 
-/** Polygon's working pages carry the editing session (`?ccid=…&session=…`) or the numeric id (`edit-start?problemId=…`). */
+/**
+ * Polygon's working pages carry the editing session (`?ccid=…&session=…`) or the numeric id
+ * (`edit-start?problemId=…`).
+ */
 const EDITING_PARAMS = ['ccid', 'session', 'problemId'];
 
 /** A polygon.codeforces.com address of a working page (an editing session), not the problem's share link. */

@@ -55,8 +55,8 @@ async function failureOf(response: Response): Promise<PackageProbe> {
 }
 
 /**
- * Asks the download address itself, like `probePdf`: 200 with a zip is ready (the body is cancelled, never read), 202 is
- * still building (ask again after `Retry-After`), anything else is a failure named by the error code.
+ * Asks the download address itself. 200 with a zip is ready, 202 is still building, and anything
+ * else is a failure. The body is never read.
  */
 export async function probePackage(code: string, signal?: AbortSignal): Promise<PackageProbe> {
   const response = await fetchProbe(code, signal);

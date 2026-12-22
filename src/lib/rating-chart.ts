@@ -2,7 +2,10 @@ import type { RatingHistoryEntry } from '@/api/types/users';
 import { RATING_TIERS, TIER_LOWER_BOUNDS, tierColor } from './rating-tiers';
 import type { TierColor } from './rating-tiers';
 
-/** The drawing area: the plot is the rectangle left of `width - right`, between `top` and `height - bottom`; the margins hold the axis labels. */
+/**
+ * The drawing area: the plot is the rectangle left of `width - right`, between `top` and
+ * `height - bottom`; the margins hold the axis labels.
+ */
 export interface ChartBox {
   width: number;
   height: number;
@@ -45,7 +48,10 @@ export const ratingRange = (ratings: number[]): RatingRange => ({
 });
 
 const LABEL_STEPS = [100, 200, 500, 1000, 2000];
-/** Rating labels and grid lines: multiples of the smallest step that keeps them `minGap` units apart, so 2 200 rating points do not stack into one smear. */
+/**
+ * Rating labels and grid lines: multiples of the smallest step that keeps them `minGap` units
+ * apart, so 2 200 rating points do not stack into one smear.
+ */
 export function ratingLabelTicks({ low, high }: RatingRange, plotHeight: number, minGap = 18) {
   const step =
     LABEL_STEPS.find((candidate) => ((high - low) / candidate) * minGap <= plotHeight) ??
@@ -57,7 +63,10 @@ export function ratingLabelTicks({ low, high }: RatingRange, plotHeight: number,
   );
 }
 
-/** Indices of the contests that get an x label: the last one and every `ceil(minGap / spacing)`-th before it, so neighbouring labels stay `minGap` apart and the current contest is always named. */
+/**
+ * Indices of the contests that get an x label: the last one and every `ceil(minGap / spacing)`-th
+ * before it, so neighbouring labels stay `minGap` apart and the current contest is always named.
+ */
 export function labelledIndices(count: number, spacing: number, minGap: number): number[] {
   const every = spacing > 0 ? Math.max(1, Math.ceil(minGap / spacing)) : 1;
   const indices: number[] = [];
@@ -80,7 +89,10 @@ export const ratingY = (rating: number, range: RatingRange, box: ChartBox) =>
 const POINT_INSET = 14;
 const MAX_POINT_SPACING = 150;
 
-/** Distance between neighbouring contests: even across the plot, at most `MAX_POINT_SPACING` so a few contests huddle in the middle instead of spreading thin. */
+/**
+ * Distance between neighbouring contests: even across the plot, at most `MAX_POINT_SPACING` so a
+ * few contests huddle in the middle instead of spreading thin.
+ */
 export const pointSpacing = (count: number, box: ChartBox) =>
   count < 2
     ? 0
@@ -89,7 +101,10 @@ export const pointSpacing = (count: number, box: ChartBox) =>
         (box.width - box.left - box.right - 2 * POINT_INSET) / (count - 1),
       );
 
-/** Points for the rated entries, one per contest, evenly spaced and centred in the plot (one contest sits in the middle). */
+/**
+ * Points for the rated entries, one per contest, evenly spaced and centred in the plot (one contest
+ * sits in the middle).
+ */
 export function chartPoints(entries: RatingHistoryEntry[], box: ChartBox): ChartPoint[] {
   const rated = ratedHistory(entries);
   const range = ratingRange(rated.map((entry) => entry.rating ?? 0));
@@ -126,7 +141,10 @@ export const bandGeometry = (band: TierBand, range: RatingRange, box: ChartBox) 
 export const labelledBands = <Band extends { height: number }>(bands: Band[], minHeight = 14) =>
   bands.filter((band) => band.height >= minHeight);
 
-/** Where a tooltip of `size` goes: right of the point, flipped left when it would pass the plot's right edge, and kept inside the box vertically. */
+/**
+ * Where a tooltip of `size` goes: right of the point, flipped left when it would pass the plot's
+ * right edge, and kept inside the box vertically.
+ */
 export function tooltipPosition(
   point: { x: number; y: number },
   size: { width: number; height: number },

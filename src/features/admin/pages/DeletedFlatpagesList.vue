@@ -12,7 +12,10 @@ const props = defineProps<{ openedId: string | null }>();
 const emit = defineEmits<{ open: [id: string] }>();
 const route = useRoute();
 const locale = useLocaleStore();
-/** Closed until asked for (open at once on a deep link to a deleted page or its list page): most staff never look for a deleted page, so the list is not fetched on every visit. */
+/**
+ * Closed until asked for (open at once on a deep link to a deleted page or its list page): most
+ * staff never look for a deleted page, so the list is not fetched on every visit.
+ */
 const isShown = ref(props.openedId !== null || route.query.dp !== undefined);
 const query = useDeletedFlatpagesQuery(
   computed(() => pageFromQuery(route.query.dp)),

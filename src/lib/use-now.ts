@@ -1,7 +1,10 @@
 import { onScopeDispose, ref } from 'vue';
 import { serverNow } from './server-clock';
 
-/** The server's time (`serverNow()`) refreshed every `intervalMs` while the calling component lives; it stands still while the tab is hidden. */
+/**
+ * The server's time (`serverNow()`) refreshed every `intervalMs` while the calling component lives;
+ * it stands still while the tab is hidden.
+ */
 export function useNow(intervalMs = 1000) {
   const now = ref(serverNow());
   let timer: ReturnType<typeof setInterval> | undefined;

@@ -5,7 +5,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import openapiTS, { astToString } from 'openapi-typescript';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-/** Where the snapshot and the types live; the override exists for the script's own spec. */
 const GENERATED_DIR = resolve(process.env.API_GEN_DIR ?? resolve(root, 'src/api/generated'));
 const SNAPSHOT = resolve(GENERATED_DIR, 'openapi.json');
 const SCHEMA = resolve(GENERATED_DIR, 'schema.d.ts');
@@ -28,7 +27,10 @@ function fail(message) {
 
 const gitOutput = (cwd, args) => spawnSync('git', args, { cwd, encoding: 'utf8' });
 
-/** The backend commit the document at `specPath` belongs to: `<sha>`, `<sha>-dirty` when the file has uncommitted changes, `unknown` outside git. */
+/**
+ * The backend commit the document at `specPath` belongs to: `<sha>`, `<sha>-dirty` when the file
+ * has uncommitted changes, `unknown` outside git.
+ */
 function sourceRevision(specPath) {
   if (process.env.OPENAPI_SOURCE_SHA) return process.env.OPENAPI_SOURCE_SHA;
   const cwd = dirname(specPath);
@@ -38,7 +40,10 @@ function sourceRevision(specPath) {
   return head.stdout.trim() + (changes.stdout.trim() ? '-dirty' : '');
 }
 
-/** Copies the backend's document next to the types, records where it came from, then generates the (untracked) types from the copy. */
+/**
+ * Copies the backend's document next to the types, records where it came from, then generates the
+ * (untracked) types from the copy.
+ */
 async function sync(from) {
   if (!existsSync(from))
     fail(`No OpenAPI document at ${from}: set OPENAPI_SPEC to the backend's openapi.json.`);
@@ -49,7 +54,10 @@ async function sync(from) {
   console.log(`api:gen ${from} -> ${SCHEMA}`);
 }
 
-/** Writes schema.d.ts (untracked) from the committed snapshot alone; leaves the file alone when its content is unchanged, so the .tsbuild cache stays warm. */
+/**
+ * Writes schema.d.ts (untracked) from the committed snapshot alone; leaves the file alone when its
+ * content is unchanged, so the .tsbuild cache stays warm.
+ */
 async function writeTypes() {
   if (!existsSync(SNAPSHOT))
     fail(`No snapshot at ${SNAPSHOT}: run \`npm run api:gen\` and commit it.`);

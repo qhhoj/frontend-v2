@@ -2,11 +2,7 @@
 import type { RouteLocationRaw } from 'vue-router';
 import { buttonClasses } from './button-classes';
 
-/**
- * The "see all" link of a card: always in the card header, right side, one style (the button recipe's `link` tone: brand text,
- * underlined on hover, a 44 px hit area that does not grow the header). Its chevron opens into an arrow on hover
- * (transitions.dev 24, learn more hover).
- */
+/** The "see all" link in the right side of a card header. */
 defineProps<{ to: RouteLocationRaw }>();
 const LINK = buttonClasses({ tone: 'link' });
 </script>

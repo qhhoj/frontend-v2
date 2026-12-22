@@ -16,9 +16,8 @@ const normalised = (name: string): string =>
   name.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
 
 /**
- * The stable tag tone of a kind with no order (a problem type, an organisation, a contest format, a language family):
- * its name hashed (FNV-1a) onto `tag-1`..`tag-8`, so "Quy hoạch động" wears one colour on every page. Pass the canonical
- * name, not a translated label. The result is a `Chip` tone; `TAG_TEXT_CLASSES` holds the matching literal text class.
+ * A stable tag colour for a kind with no order, from a hash of its name. Pass the canonical name,
+ * not a translation.
  */
 export function tagToneOf(name: string): TagColor {
   let hash = 0x811c9dc5;

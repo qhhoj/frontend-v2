@@ -21,8 +21,8 @@ const props = defineProps<{
   problem: ProblemDetail;
   form: ReturnType<typeof useSubmitForm>;
   /**
-   * `dock` is the desktop strip (a wrapping row); `sheet` the phone's column that fills the sheet's height; `full` the
-   * full-screen panel: a header row (title, language, upload, actions, submit) over an editor that fills the rest.
+   * `dock` is the desktop strip, `sheet` is the phone's column, and `full` is the full-screen
+   * panel.
    */
   layout: 'dock' | 'sheet' | 'full';
 }>();
@@ -49,9 +49,8 @@ const submitLabelKey = computed(() => {
 });
 
 /**
- * Where each region sits, top to bottom (dock: left to right, wrapping). The dock and the full-screen panel keep the
- * actions and the submit button in their top row beside the language, so it stays short: actions right-aligned, then a
- * 16 px gap and the submit button last, so a dismiss button is never next to it; the sheet puts the button below the editor.
+ * The order of each region. The submit button comes after the actions with a gap, so that a dismiss
+ * button is never next to it.
  */
 const REGION_ORDER = {
   languageRow: 'order-1',
@@ -118,7 +117,10 @@ const hasFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files
 function allowFileDrop(event: DragEvent) {
   if (hasFiles(event)) event.preventDefault();
 }
-/** A dropped file goes through the same check as the upload button; captured so CodeMirror does not insert it itself. */
+/**
+ * A dropped file goes through the same check as the upload button; captured so CodeMirror does not
+ * insert it itself.
+ */
 function loadDroppedFile(event: DragEvent) {
   const file = event.dataTransfer?.files[0];
   if (!file) return;

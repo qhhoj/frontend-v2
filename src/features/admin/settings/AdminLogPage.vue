@@ -9,7 +9,10 @@ import type { AdminTab } from '../ui/AdminTabs.vue';
 import { adminRouteName } from '../admin-screens';
 import SettingsLogPanel from './SettingsLogPanel.vue';
 
-/** Two views: every recorded change (default), and one setting's history with restore (`?view=settings`, or any `?key=`). */
+/**
+ * Two views: every recorded change (default), and one setting's history with restore
+ * (`?view=settings`, or any `?key=`).
+ */
 const route = useRoute();
 const { t } = useI18n();
 const view = computed(() =>

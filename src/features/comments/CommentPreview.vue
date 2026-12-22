@@ -3,7 +3,10 @@ import { previewComment } from '@/api/comments.api';
 import UserContent from '@/components/UserContent.vue';
 import { useDebouncedPreview } from '@/lib/use-debounced-preview';
 
-/** The composer's "Preview" panel: the text rendered by the backend exactly as posting would, 0.5 s after the last key, only while shown. */
+/**
+ * The composer's "Preview" panel: the text rendered by the backend exactly as posting would, 0.5 s
+ * after the last key, only while shown.
+ */
 const props = defineProps<{ text: string; isActive: boolean }>();
 const preview = useDebouncedPreview(() => props.text, previewComment, {
   isActive: () => props.isActive,

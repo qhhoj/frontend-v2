@@ -67,7 +67,10 @@ const countText = computed(() => {
     ? translate('problems.results', { n: count }, total)
     : translate('problems.count', { n: count }, total);
 });
-/** The legend sits under the list on desktop only, so a phone keeps the list on its first screen; status marks only mean something to a signed-in viewer. */
+/**
+ * The legend sits under the list on desktop only, so a phone keeps the list on its first screen;
+ * status marks only mean something to a signed-in viewer.
+ */
 const partialSample = computed(() => formatProblemPoints(800, true, locale.locale));
 const LEGEND_MARKS = [
   { status: 'solved', labelKey: 'problems.solved' },

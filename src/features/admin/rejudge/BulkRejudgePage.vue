@@ -35,7 +35,10 @@ const confirmLine = computed(() => {
   return translate('admin.rejudge.confirm.line', { ...text });
 });
 
-/** A filter with errors or an unreadable date box opens no dialog and sends nothing; a good one opens the dialog, which counts at once (a dry run). */
+/**
+ * A filter with errors or an unreadable date box opens no dialog and sends nothing; a good one
+ * opens the dialog, which counts at once (a dry run).
+ */
 function ask(action: 'rejudge' | 'rescore') {
   if (hasUnreadableDate.value) return;
   errors.value = checkRejudgeFilter(filter.value);

@@ -17,10 +17,8 @@ import { membershipErrorCopy } from './membership-errors';
 import { useMembership } from './use-membership';
 
 /**
- * The member's ⋯ menu in the organization header: "Rời tổ chức", a rare and destructive step, behind a confirm dialog. A failure
- * stays in the dialog; leaving closes it and says so in a toast. An administrator may leave too while another one remains; the
- * dialog says the rights go with it, and the last one's refusal (`last_admin`) asks them to hand over first. An administrator who
- * leaves from "Quản lý" lands on the about tab, since that tab is no longer theirs.
+ * "Leave organization" behind a confirm dialog. The backend refuses the last administrator
+ * (`last_admin`).
  */
 const props = defineProps<{ organization: OrganizationDetail }>();
 const { t } = useI18n();

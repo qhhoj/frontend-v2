@@ -6,7 +6,10 @@ import ChangePasswordForm from '@/features/auth/ChangePasswordForm.vue';
 import { useSessionStore } from '@/stores/session.store';
 import { focusCardHeading } from './focus-card-heading';
 
-/** The change is accepted before the reload, so "changed" shows at once; a failed reload swaps it for the retry hint. A finished change remounts the form clean (`formKey`). */
+/**
+ * The change is accepted before the reload, so "changed" shows at once; a failed reload swaps it
+ * for the retry hint. A finished change remounts the form clean (`formKey`).
+ */
 const session = useSessionStore();
 const changed = ref(false);
 const reloadFailed = ref(false);

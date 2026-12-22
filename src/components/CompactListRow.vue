@@ -2,10 +2,8 @@
 import type { RouteLocationRaw } from 'vue-router';
 
 /**
- * One row of a public list on a phone (below `sm`), where the desktop table would scroll sideways. A list is a `<ul>`
- * of these inside one card: an optional `lead` column (solved mark, rank), the title on up to two lines with a `meta` line
- * under it (a `FactLine`, which wraps between facts), and a `trail` column on the right (points, a small button). The title link covers the whole row; a control in `trail`
- * takes `relative` to stay clickable above it.
+ * One row of a public list on a phone, inside a `<ul>`.
+ * The title link covers the whole row, so a control in `trail` needs `relative` to stay clickable.
  */
 defineProps<{ to: RouteLocationRaw; title: string }>();
 </script>

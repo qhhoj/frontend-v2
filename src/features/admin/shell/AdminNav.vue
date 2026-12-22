@@ -15,7 +15,10 @@ const route = useRoute();
 const session = useSessionStore();
 const groups = computed(() => visibleNav(ADMIN_NAV, session.user));
 const { isOpen, toggle } = useNavCollapse();
-/** The shell renders two copies of this nav (side column and phone sheet): ids are per instance, never repeated in the DOM. */
+/**
+ * The shell renders two copies of this nav (side column and phone sheet): ids are per instance,
+ * never repeated in the DOM.
+ */
 const idPrefix = useId();
 
 const isCurrent = (item: AdminNavItem) => isCurrentItem(item, route.path);

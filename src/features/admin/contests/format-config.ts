@@ -11,7 +11,7 @@ const field = (name: string, kind: FormatField['kind']): FormatField => ({
   labelKey: `admin.contests.format.fields.${name}`,
 });
 
-/** From `libs/contests/src/formats` (2026-10-08). The board's "Hệ số tính thời gian" and CE counting do not exist there. */
+/** Mirrors the backend's contest formats in `libs/contests/src/formats`. */
 export const FORMAT_FIELDS: Record<ContestFormatName, FormatField[]> = {
   default: [],
   ultimate: [],

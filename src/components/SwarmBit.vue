@@ -4,8 +4,8 @@ import { LOADING_BIT_SIZE, LOADING_PIXEL } from '@/mascot/bit-walk';
 import type { BitLook } from '@/mascot/bit-sprite';
 
 /**
- * One Bit of a swarm: a 64 px box (4 px per sprite pixel) that `useBitPlacement` moves by transform, and an inner flipper it
- * turns to face the walking direction. Position, pointer events and extra content (slot) come from the swarm.
+ * One Bit of a swarm. The swarm moves the box with `useBitPlacement`, and the inner element flips
+ * to face the walking direction.
  */
 defineProps<{ look: BitLook; step?: boolean }>();
 </script>

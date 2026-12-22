@@ -34,7 +34,10 @@ const isOwn = computed(() => props.user.username === session.user?.username);
 const banReason = computed(() => props.user.staff?.banReason ?? null);
 const isBanned = computed(() => isBannedPage(props.user));
 const canModerate = computed(() => hasPermission(session.user, 'judge.ban_user') && !isOwn.value);
-/** The backend refuses to ban a superuser, an account already banned (409) or oneself: offer the action only where it can work. */
+/**
+ * The backend refuses to ban a superuser, an account already banned (409) or oneself: offer the
+ * action only where it can work.
+ */
 const canBan = computed(
   () => canModerate.value && !props.user.staff?.isSuperuser && !isBanned.value,
 );

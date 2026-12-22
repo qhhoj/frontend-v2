@@ -90,7 +90,10 @@ export const isPlainFileName = (name: string) =>
 export const usesFileIo = (form: Pick<DataForm, 'grader' | 'graderArgs'>) =>
   form.grader === 'standard' && form.graderArgs.io_method === 'file';
 
-/** Switching grader drops arguments the new one does not read (file I/O belongs to `standard`, `allow_main` to `signature`). */
+/**
+ * Switching grader drops arguments the new one does not read (file I/O belongs to `standard`,
+ * `allow_main` to `signature`).
+ */
 export function setGrader(form: DataForm, grader: Grader): void {
   if (grader === form.grader) return;
   form.grader = grader;

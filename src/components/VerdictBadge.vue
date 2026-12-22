@@ -3,7 +3,10 @@ import type { Verdict } from '@/lib/verdicts';
 import { VERDICT_TONE_CLASSES } from '@/lib/verdicts';
 import { BADGE_CLASSES } from '@/components/ui/badge-classes';
 
-/** The verdict's code in a shadcn Badge (the `Chip` recipe), round for `md` and a pill for `sm`, on the verdict's own colour pair. */
+/**
+ * The verdict's code in a shadcn Badge (the `Chip` recipe), round for `md` and a pill for `sm`, on
+ * the verdict's own colour pair.
+ */
 withDefaults(defineProps<{ verdict: Verdict; size?: 'md' | 'sm' }>(), { size: 'md' });
 </script>
 

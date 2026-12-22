@@ -1,6 +1,9 @@
 import type { Profile, ProfilePatch } from '@/api/types/profile';
 
-/** backend `FIRST_NAME_MAX_LENGTH` and `ABOUT_MAX_LENGTH`; both are checked with `storedLength`, like the backend's `@MaxLength`. */
+/**
+ * backend `FIRST_NAME_MAX_LENGTH` and `ABOUT_MAX_LENGTH`; both are checked with `storedLength`,
+ * like the backend's `@MaxLength`.
+ */
 export const FIRST_NAME_MAX_LENGTH = 30;
 export const ABOUT_MAX_LENGTH = 65_536;
 
@@ -27,9 +30,8 @@ const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.st
 
 /** The text as the backend stores it: NFC, so an accented letter is one unit whichever way the keyboard typed it. */
 export const toNfc = (text: string): string => text.normalize('NFC');
-// The rule of validator's `isLength`, which class-validator's `@MaxLength` calls (backend-v2 node_modules/validator/lib/
-// isLength.js; the DTO is apps/api/src/modules/users/profile/dto/profile.dto.ts): a surrogate pair counts 1, and so does a
-// character followed by a variation selector (U+FE0E or U+FE0F), so an emoji counts 1.
+// Mirrors how the backend's `@MaxLength` counts: a surrogate pair counts 1, and a variation
+// selector (U+FE0E, U+FE0F) counts 0.
 const PRESENTATION_SEQUENCE = /[^\uFE0F\uFE0E][\uFE0F\uFE0E]/g;
 const SURROGATE_PAIR = /[\uD800-\uDBFF][\uDC00-\uDFFF]/g;
 
@@ -77,7 +79,10 @@ export const lengthProblems = (draft: ProfileDraft): LengthProblem[] =>
     max,
   }));
 
-/** After a save: a field untouched since sending takes the stored value (the backend trims the name); newer typing stays. */
+/**
+ * After a save: a field untouched since sending takes the stored value (the backend trims the
+ * name); newer typing stays.
+ */
 export function settleAfterSave(
   current: ProfileDraft,
   sent: ProfileDraft,
@@ -95,11 +100,9 @@ export function settleAfterSave(
 }
 
 /**
- * The draft ids rebased onto the server's list after a 409. The viewer's order holds for the organizations both still
- * list; an organization another device added is appended in server order. An organization the server dropped leaves.
- * An organization the viewer removed comes back while the server still lists it: the failed save refused the removal
- * (an admin cannot leave), so the server's answer stands. A removal the server agrees with stays gone, because the
- * server no longer lists the organization.
+ * Rebases the draft on the server's list after a 409. The viewer's order stays and new
+ * organizations go to the end.
+ * A removal that the server still lists is undone, because the failed save refused it.
  */
 export function rebaseOrganizationIds(
   draftIds: readonly string[],
@@ -122,8 +125,8 @@ export const withRebasedOrganizations = (draft: ProfileDraft, profile: Profile):
 });
 
 /**
- * The draft ids over a newer server list: the viewer's order and the removals made since `baseIds` stay, an
- * organization joined elsewhere is added and one left elsewhere goes. An untouched draft takes the server's order.
+ * Keeps the viewer's order and removals since `baseIds`, and takes joins and leaves made elsewhere.
+ * An untouched draft takes the server's order.
  */
 export function mergedOrganizationIds(
   draftIds: readonly string[],

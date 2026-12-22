@@ -12,7 +12,10 @@ import { checkTaxonForm, emptyTaxonForm, taxonFormOf } from './catalog-forms';
 import { META_KEYS, taxaKey } from './catalogs.queries';
 import { useCatalogEditor } from './use-catalog-editor';
 
-/** The drawer body that creates (`row` null) or edits one problem type or group; `done` after a save, `cancel` to close. */
+/**
+ * The drawer body that creates (`row` null) or edits one problem type or group; `done` after a
+ * save, `cancel` to close.
+ */
 const props = defineProps<{ kind: TaxonKind; row: TaxonAdmin | null }>();
 const emit = defineEmits<{ done: []; cancel: [] }>();
 const { can } = usePermissions();

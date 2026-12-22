@@ -3,8 +3,8 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import Card from '@/components/ui/Card.vue';
 
 /**
- * The page skeleton of the optimistic shell (D-08), shown while the first navigation waits for the session: a `PageHeader`
- * title and meta line over a card of list rows, the shape most pages open with. The page then mounts with its own skeleton.
+ * Shown while the first navigation waits for the session. It copies the shape that most pages open
+ * with.
  */
 const ROW_COUNT = 6;
 </script>

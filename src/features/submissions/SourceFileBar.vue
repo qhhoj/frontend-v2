@@ -8,7 +8,10 @@ import AppButton from '@/components/ui/AppButton.vue';
 import { formatFileSize } from '@/lib/format';
 import { sourceLineCount } from '@/lib/source';
 
-/** The file under the code (kept when the code is folded): its name, language, size and the three things to do with the file. */
+/**
+ * The file under the code (kept when the code is folded): its name, language, size and the three
+ * things to do with the file.
+ */
 const props = defineProps<{
   /** The submission whose source this is. */
   id: string;

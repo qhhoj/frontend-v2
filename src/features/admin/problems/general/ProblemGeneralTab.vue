@@ -20,12 +20,7 @@ import { PROBLEM_SECTION_IDS, problemSections } from './problem-sections';
 import { problemAdvancedCount, PROBLEM_BASIC_FIELDS } from './problem-views';
 import { useProblemForm } from './use-problem-form';
 
-/**
- * One form, one save bar. The basics (code, name, limits) are a card of their own under "Hiện cho thí sinh", which saves on
- * its own. The rest ("Nâng cao") sits in a disclosure under it, closed by default and bound to `?view=advanced`; open, it adds
- * the danger zone and a section rail from 1280 px ("Đi tới mục" below). Attachments live on the Files tab, Polygon on the Data
- * tab, clone in the header's "Thêm" menu.
- */
+/** One save bar for the whole form, except the visibility card, which saves on its own. */
 const props = defineProps<{ problem: EditableProblem; meta: ProblemEditingMeta }>();
 const { form, seed, dirtyCount, savedAt, save, discard, errors, mutation, changeMessage } =
   useProblemForm(

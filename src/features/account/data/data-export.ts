@@ -26,7 +26,7 @@ export type RequestRule =
   | { kind: 'wait'; until: string }
   | { kind: 'dailyLimit' };
 
-/** Why a request is not possible now. The backend only says `canPrepare` and the once-a-day time (Decision 11). */
+/** Why a request is not possible now. The backend says only `canPrepare` and `nextPrepareAt`. */
 export function requestRuleOf(status: DataExportStatus): RequestRule {
   if (status.canPrepare) return { kind: 'allowed' };
   if (status.state === 'preparing') return { kind: 'preparing' };

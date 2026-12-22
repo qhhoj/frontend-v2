@@ -11,7 +11,7 @@ import { usePermissionLabel } from './use-permission-label';
 import { usePermissionCatalogQuery, useRolesQuery } from './users.queries';
 import AdminChip from '../ui/AdminChip.vue';
 
-/** Roles (legacy groups): everyone with the users screen reads them; a superuser creates and edits them. */
+/** Everyone with the users screen reads the roles, and only a superuser creates and edits them. */
 const visible = defineModel<boolean>('visible', { required: true });
 const { isSuperuser } = usePermissions();
 const rolesQuery = useRolesQuery();

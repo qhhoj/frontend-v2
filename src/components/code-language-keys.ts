@@ -1,4 +1,7 @@
-/** Maps submission language keys and Markdown fence names to the legacy ace modes `loadLanguagePack` knows. Unknown is `null` (plain text). */
+/**
+ * Maps submission language keys and Markdown fence names to the ace modes that `loadLanguagePack`
+ * takes. An unknown name gives `null`.
+ */
 const C_CPP = 'c_cpp';
 const FENCE_NAMES: Record<string, string> = {
   c: C_CPP,

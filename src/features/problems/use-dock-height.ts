@@ -4,9 +4,8 @@ import type { Ref } from 'vue';
 const DOCK_HEIGHT_PROPERTY = '--dock-height';
 
 /**
- * Publishes the height of the element the page must leave room for as `--dock-height` on the page root, so
- * the footer (`AppFooter`) can clear it. Follows the element as it comes and goes: while there is none the last height
- * stays (the phone sheet is open and overlays the page), unless `clearWhenGone()` (the desktop dock, closed away).
+ * Publishes the dock's height as `--dock-height`, so that the footer can clear it.
+ * When the dock goes, the last height stays unless `clearWhenGone()` holds.
  */
 export const useDockHeight = (dock: Ref<HTMLElement | null>, clearWhenGone = () => false) =>
   usePublishedHeight(dock, DOCK_HEIGHT_PROPERTY, clearWhenGone);

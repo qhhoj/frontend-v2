@@ -6,8 +6,8 @@ import { CARD_VARIANTS } from './Card.variants';
 import type { TierColor } from '@/lib/rating-tiers';
 
 /**
- * `tone` colours the value; the palette is kept small on purpose: the status vocabulary of Chip and Notice, or a rating
- * tier (a rating or a title). `positive`/`negative` are the old names of `success`/`danger`.
+ * `tone` colours the value: a status tone or a rating tier. `positive` and `negative` mean the same
+ * as `success` and `danger`.
  */
 export type StatTone =
   'accent' | 'success' | 'danger' | 'warning' | 'info' | 'positive' | 'negative' | TierColor;
@@ -26,7 +26,10 @@ const props = withDefaults(
     cols?: 2 | 3 | 4;
     /** `fact`: plain label/value pairs. `stat`: big mono numbers in tinted tiles. */
     mode?: 'fact' | 'stat';
-    /** Numeric values go through `AnimatedNumber` (subtle): a figure that changes while the page is open is seen changing. Text values stay text. */
+    /**
+     * Numeric values go through `AnimatedNumber` (subtle): a figure that changes while the page is
+     * open is seen changing. Text values stay text.
+     */
     animated?: boolean;
   }>(),
   { cols: undefined, mode: 'fact', animated: false },
@@ -70,7 +73,8 @@ const look = computed(() => MODES[props.mode]);
     <div v-for="item in items" :key="item.label" :class="look.item">
       <dt class="text-meta leading-4.5 text-muted-foreground">{{ item.label }}</dt>
       <dd class="m-0" :class="[look.value, item.tone && TONES[item.tone]]">
-        <!-- A rich value (a rating with its delta chip): the slot replaces the plain text, the tone still colours it. -->
+        <!-- A rich value (a rating with its delta chip): the slot replaces the plain text, the tone
+             still colours it. -->
         <slot name="value" :item="item">
           <AnimatedNumber v-if="animated && typeof item.value === 'number'" :value="item.value" />
           <template v-else>{{ item.value }}</template>

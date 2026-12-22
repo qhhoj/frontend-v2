@@ -10,8 +10,8 @@ import { useAdminMutation } from '@/features/admin/ui/use-admin-mutation';
 import { useViewerId } from '@/stores/use-viewer-id';
 
 /**
- * Legacy `locked_after`: a lock keeps a finished submission out of rejudges; unlocking (also a contest's scheduled lock) lets it
- * be rejudged. Any lock, current or scheduled, offers Unlock, so the button never depends on the client's clock. Reversible, so no confirm.
+ * A lock keeps a submission out of rejudges. A scheduled lock also offers Unlock, so the button
+ * does not depend on the client's clock.
  */
 const props = defineProps<{ submission: SubmissionDetail }>();
 const isLocked = computed(() => props.submission.lockedAfter !== null);

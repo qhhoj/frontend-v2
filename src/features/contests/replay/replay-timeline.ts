@@ -73,7 +73,10 @@ function solvesOf(
   return solves;
 }
 
-/** Who solved each problem first among real rows (ghosts never take the star); an earlier participant wins a same-second tie. */
+/**
+ * Who solved each problem first among real rows (ghosts never take the star); an earlier
+ * participant wins a same-second tie.
+ */
 export function firstSolvesUntil(
   index: ReplayIndex,
   seconds: number,

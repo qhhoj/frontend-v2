@@ -22,24 +22,8 @@ import type { DataTableColumn } from './DataTableColumns';
 import { NO_VALUE } from '@/lib/format';
 
 /**
- * The list table: a card with an optional toolbar, sortable headers, optional row selection with the bulk bar in place of
- * the toolbar, row actions at the end, loading (a skeleton shaped from the columns, header row included), error, empty and
- * filtered-empty states, and a footer (the `pager` range and NumberedPager, or the `footer` slot).
- *
- * `stack="card"`: below `stackBelow` px each row is a card instead (see `DataTableColumns.ts`, or the `card` slot for a
- * row of your own: an `<li>`); only one of the two is rendered, so row hooks such as `data-code` (`rowAttrs`) exist once.
- * `stack="scroll"`: always the table, scrolling sideways inside its card with the first `stickyColumns` columns pinned and a
- * shade beside them once scrolled.
- * `density="compact"` is the admin look (40 px rows, flat card, small pager); `comfortable` the public one (48 px rows, the
- * page card, the regular pager). A row is at least that tall: cells carry no vertical padding, so a two-line cell (a name
- * over its code) fits the 48 px. Both draw the header the same way: `text-meta text-muted-foreground`, sentence case.
- * `rowTo` makes a row open a page on click (Ctrl/Cmd or middle click: a new tab; never at the end of a text selection);
- * the primary cell is the link, so keyboard and screen readers use that.
- *
- * Slots: `toolbar`, `bulk` (actions while rows are selected), `cell-<key>` ({ row }), `actions` ({ row }), `card` ({ row },
- * a stacked row), `emptyAction` (the next step under the empty text, e.g. "Tạo thẻ"; a `filtered` list offers "Xóa bộ lọc"
- * itself), `empty` (replaces the whole empty state), `footer`.
- * Models: `sort` (the `?sort=` value), `selected` (row keys). `selectable` adds the checkbox column.
+ * The list table with its toolbar, selection, loading, error, empty and pager states.
+ * Cells come from `cell-<key>` slots, and row buttons from `actions`.
  */
 const props = withDefaults(
   defineProps<{
@@ -49,7 +33,9 @@ const props = withDefaults(
     /** The table's caption, for screen readers. */
     label: string;
     rowLabel?: (row: Row) => string;
+    /** Extra attributes of a row, such as `data-code`. */
     rowAttrs?: (row: Row) => Record<string, string | undefined>;
+    /** A click on the row opens this page; the primary cell is the link for keyboard users. */
     rowTo?: (row: Row) => RouteLocationRaw;
     selectable?: boolean;
     loading?: boolean;
@@ -60,7 +46,12 @@ const props = withDefaults(
     emptyText?: string;
     /** Caps the card's height so the header sticks while the rows scroll (a CSS length). */
     maxHeight?: string;
+    /** `compact` is the admin look, `comfortable` the public one. */
     density?: 'compact' | 'comfortable';
+    /**
+     * `card` turns rows into cards below `stackBelow`; `scroll` keeps the table and scrolls it
+     * sideways.
+     */
     stack?: 'card' | 'scroll';
     /** `stack="card"`: the viewport width (px) below which rows become cards. */
     stackBelow?: number;
@@ -149,11 +140,9 @@ const cellText = (row: Row, key: string) => {
     : NO_VALUE;
 };
 /**
- * Numbers and `mono` values stay on one line, so their column is as wide as the value. A text column may break anywhere
- * (`overflow-wrap: anywhere`, so one long username cannot widen the table past its card), but that also lowers its
- * min-content width to one letter and the growing column would squeeze it to a letter per line: it keeps 5rem at least
- * (badges are chips that never break, icon columns are as wide as their icon, the growing one yields on purpose).
- * `:where()` keeps the floor at zero specificity for a column's own `cellClass`.
+ * Text columns may break anywhere, so a minimum width stops the growing column from squeezing them
+ * to one letter per line.
+ * `:where()` lets `cellClass` override it.
  */
 const alignClass = (column: DataTableColumn) => {
   if (column.align === 'end') return 'text-right font-mono tabular-nums whitespace-nowrap';
@@ -162,20 +151,26 @@ const alignClass = (column: DataTableColumn) => {
   return hasFloor ? 'text-left [:where(&)]:min-w-20' : 'text-left';
 };
 /**
- * `max-w-0` + `w-full` is the auto-layout idiom for "all the leftover width, never more": the content wraps or truncates
- * inside it. The column marked `grow` gets it, else the primary one: the name is what yields when the others need room.
+ * `w-full` with `max-w-0` gives a column all the leftover width and no more. The `grow` column gets
+ * it, else the primary one.
  */
 const growsOf = (column: DataTableColumn) =>
   column.grow ?? (!props.columns.some((other) => other.grow) && column === primary.value);
 const growClass = (column: DataTableColumn) => growsOf(column) && 'w-full max-w-0';
 const CELL_BASE =
   'border-b border-border px-3 align-middle [overflow-wrap:anywhere] [:where(&)]:max-w-64';
-/** A body cell is the row's minimum height (admin 40 px, public 48 px); a header cell is as tall as an admin row, or 40 px. */
+/**
+ * A body cell is the row's minimum height (admin 40 px, public 48 px); a header cell is as tall as
+ * an admin row, or 40 px.
+ */
 const CELL = computed(() => `${isCompact.value ? 'h-(--qa-row)' : 'h-12'} ${CELL_BASE}`);
 const HEAD_CELL = computed(() => `${isCompact.value ? 'h-(--qa-row)' : 'h-10'} ${CELL_BASE}`);
 /** The head's 13 px comes from the `TableHeader` (`text-meta` on a cell would be merged away with its text colour). */
 const HEAD_TEXT = 'font-semibold whitespace-nowrap text-muted-foreground';
-/** shadcn's Table recipe (`w-full caption-bottom text-sm`); not its `Table` component, whose own scroll box would be the sticky ancestor. */
+/**
+ * shadcn's Table recipe (`w-full caption-bottom text-sm`); not its `Table` component, whose own
+ * scroll box would be the sticky ancestor.
+ */
 const TABLE =
   'w-full caption-bottom border-collapse text-sm [&_tbody_tr:last-child]:border-b-0 [&_tbody_tr:last-child_td]:border-b-0';
 const SORT_BUTTON =
@@ -188,7 +183,10 @@ const range = computed(() => {
   if (!pageMeta || !('total' in pageMeta)) return null;
   return rangeOf(pageMeta.page, pageMeta.pageSize, props.rows.length, pageMeta.total);
 });
-/** An empty page although earlier ones exist (an old or edited `?page=`): the empty text must not claim the list is empty. */
+/**
+ * An empty page although earlier ones exist (an old or edited `?page=`): the empty text must not
+ * claim the list is empty.
+ */
 const isPastLastPage = computed(
   () => !!props.pager && fallbackPageOf(props.pager.meta, props.rows.length) !== null,
 );
@@ -255,7 +253,10 @@ const bodyPin = (index: number) => {
   const pin = pinOf(index);
   return pin && { class: ['z-1', pin.class], style: pin.style };
 };
-/** A row that opens a page keeps shadcn's hover tint and eases it with the motion tokens (card rows tint the same way). */
+/**
+ * A row that opens a page keeps shadcn's hover tint and eases it with the motion tokens (card rows
+ * tint the same way).
+ */
 const ROW_OPENS =
   'cursor-pointer transition-colors duration-(--duration-quick) ease-(--ease-smooth-out) hover:bg-muted/50';
 const offset = computed(() => (props.selectable ? 1 : 0));

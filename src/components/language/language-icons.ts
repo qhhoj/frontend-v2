@@ -2,9 +2,9 @@ import { Cpu, FileArchive, FileCode2, FileText } from '@lucide/vue';
 import type { Component } from 'vue';
 
 /**
- * Judge language key → icon. Every version and compiler of a language shares its family's icon; the name next to it
- * carries the version. A family has a mono logo (`src/assets/languages/<family>.svg`, sources and licences in `LICENSES.md`
- * there), a Lucide icon, or only a short glyph; an unknown key gets the generic file icon until it is mapped here.
+ * Judge language key to icon. All versions of a language share one icon, and an unknown key gets a
+ * file icon.
+ * Logo sources and licences are in `src/assets/languages/LICENSES.md`.
  */
 export type LanguageIconSize = 'sm' | 'md';
 export type LanguageIcon =

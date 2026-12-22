@@ -8,7 +8,10 @@ export type UserPage = Schemas['UserPageResponse'];
 export const BAN_REASON_MAX_LENGTH = 4096;
 
 export type LeaderboardSort = NonNullable<QueryOf<'/users'>['sort']>;
-/** The board's columns: backend USER_SORTS (users/leaderboards/dto/leaderboard.dto.ts), the same list: every sort is a board column. */
+/**
+ * The board's columns: backend USER_SORTS (users/leaderboards/dto/leaderboard.dto.ts), the same
+ * list: every sort is a board column.
+ */
 export const LEADERBOARD_SORTS = [
   'rating',
   'performancePoints',

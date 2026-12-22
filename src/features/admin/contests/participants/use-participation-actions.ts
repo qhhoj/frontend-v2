@@ -16,9 +16,8 @@ import type { AdminQueryKey } from '../../ui/use-admin-mutation';
 export type ParticipationDialog = 'moveStart' | 'disqualify' | 'restore' | 'delete';
 
 /**
- * A participation's row actions: recompute runs at once; moving the start, disqualifying, restoring and deleting open a
- * dialog (`open`). The backend writes the contest's banned-users list on a (re)disqualify, so the contest settings are
- * refetched too: a later General save must not send the stale list and un-ban the user.
+ * A disqualify or restore makes the backend write the contest's banned users, so the settings are
+ * refetched. A later General save must not un-ban the user.
  */
 export function useParticipationActions(contestKey: () => string) {
   const open = ref<{ dialog: ParticipationDialog; row: Participation } | null>(null);

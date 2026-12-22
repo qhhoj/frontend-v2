@@ -49,7 +49,10 @@ export interface ContestForm {
   scoreboardVisibility: ScoreboardVisibility;
   scoreboardCacheTimeout: number;
   viewContestScoreboard: UserChip[];
-  /** Hashed, never returned (`requiresAccessCode` and `settings.hasRankingAccessCode` only say one is set): '' keeps the stored code; `remove…` sends '' (removes it). */
+  /**
+   * Hashed, never returned (`requiresAccessCode` and `settings.hasRankingAccessCode` only say one
+   * is set): '' keeps the stored code; `remove…` sends '' (removes it).
+   */
   accessCode: string;
   removeAccessCode: boolean;
   rankingAccessCode: string;
@@ -123,7 +126,10 @@ function requireSettings(contest: EditableContest): ContestSettings {
   return contest.settings;
 }
 
-/** An API instant in one spelling (`…T06:00:00.000Z`), so a retyped time equal to the stored one is no change; null is ''. */
+/**
+ * An API instant in one spelling (`…T06:00:00.000Z`), so a retyped time equal to the stored one is
+ * no change; null is ''.
+ */
 const instantOf = (iso: string | null): string => (iso ? new Date(iso).toISOString() : '');
 
 export function toContestForm(contest: EditableContest): ContestForm {
@@ -183,7 +189,10 @@ export function toContestForm(contest: EditableContest): ContestForm {
   };
 }
 
-/** A new contest as this form starts it. Lettered problems and two decimals are the form's choice, not the backend's defaults. */
+/**
+ * A new contest as this form starts it. Lettered problems and two decimals are the form's choice,
+ * not the backend's defaults.
+ */
 export const emptyContestForm = (): ContestForm => ({
   key: '',
   name: '',
@@ -263,7 +272,10 @@ function specialFields(before: ContestForm, after: ContestForm): ContestPatch {
   return patch;
 }
 
-/** Only the changed members, with the PATCH meaning of null (a cleared nullable field) and never a null for a field that refuses it. */
+/**
+ * Only the changed members, with the PATCH meaning of null (a cleared nullable field) and never a
+ * null for a field that refuses it.
+ */
 export function changedContestFields(before: ContestForm, after: ContestForm): ContestPatch {
   const patch: Record<string, unknown> = { ...specialFields(before, after) };
   for (const key of Object.keys(after) as (keyof ContestForm)[]) {
@@ -275,8 +287,8 @@ export function changedContestFields(before: ContestForm, after: ContestForm): C
 }
 
 /**
- * Mirrors the backend: `judge.change_contest_visibility` shows any contest; `judge.create_private_contest` only a private
- * or organization-private one.
+ * Mirrors the backend: `judge.change_contest_visibility` shows any contest;
+ * `judge.create_private_contest` only a private or organization-private one.
  */
 export function canSetVisible(
   form: Pick<ContestForm, 'isPrivate' | 'isOrganizationPrivate'>,
@@ -287,7 +299,10 @@ export function canSetVisible(
   return isPrivately && can('judge.create_private_contest');
 }
 
-/** The POST body: what the create page asks. The other settings start at the server's defaults and are edited afterwards. */
+/**
+ * The POST body: what the create page asks. The other settings start at the server's defaults and
+ * are edited afterwards.
+ */
 export const toContestBody = (form: ContestForm): ContestBody => ({
   key: form.key,
   name: form.name.trim(),

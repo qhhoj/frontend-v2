@@ -80,7 +80,10 @@ onMounted(() => {
     if (element) observer.observe(element);
 });
 onBeforeUnmount(() => observer?.disconnect());
-/** The route can settle after the header mounts, so the bar is measured again on each path change (the current item never goes into the menu). */
+/**
+ * The route can settle after the header mounts, so the bar is measured again on each path change
+ * (the current item never goes into the menu).
+ */
 watch(() => route.path, refresh, { flush: 'post' });
 </script>
 

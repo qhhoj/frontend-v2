@@ -13,8 +13,8 @@ import { useSlugFromName } from '@/features/admin/organizations/use-slug-from-na
 import JoinModeField from '../manage/JoinModeField.vue';
 
 /**
- * Legacy `CreateOrganization` (`judge.add_organization`) as the mock-up's dialog on /organizations. The backend makes the
- * creator its first admin and adds them to the Org Admin role; the three-organization cap answers 403 `admin_cap`.
+ * The backend makes the creator the first admin and adds the Org Admin role. Above the
+ * three-organization cap it answers 403 `admin_cap`.
  */
 const visible = defineModel<boolean>('visible', { required: true });
 const router = useRouter();

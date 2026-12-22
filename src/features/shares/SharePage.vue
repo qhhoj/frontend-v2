@@ -28,11 +28,9 @@ import { useNoIndex } from './use-no-index';
 import { useShareQuery } from './shares.queries';
 
 /**
- * `/c/:code`, the public page of a share (no sign-in, `noindex`). Two columns from `lg` (`SplitLayout`): the main column holds the
- * result (a copy), the code and the tests; the rail holds the details. Below that one column in that order. A paste has only
- * the details in its rail. The API answers 404 alike for an unknown, expired and taken-down link, and 403 for a copy whose
- * problem sits in a contest that is not over (or whose source the setter now hides), so each answer gets one panel; the
- * owner and staff get the copy with a notice instead (`hiddenReason`, `takenDown`).
+ * The public page of a share, with no sign-in. The API answers 404 for an unknown, expired or
+ * taken-down link, and 403 for a copy that it must hide.
+ * The owner and staff get the copy with a notice.
  */
 const route = useRoute();
 useNoIndex();

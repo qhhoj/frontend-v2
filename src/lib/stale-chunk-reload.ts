@@ -8,18 +8,20 @@ export const isDynamicImportFailure = (error: unknown): boolean =>
   error instanceof Error && DYNAMIC_IMPORT_FAILURE.test(error.message);
 
 export interface StaleChunkReloader {
-  /** Loads `target` from the server once per build and target; false when it already did, or cannot remember that it did. */
+  /**
+   * Loads `target` from the server once per build and target; false when it already did, or cannot
+   * remember that it did.
+   */
   reload(target: string): boolean;
 }
 
 /**
- * A tab opened before a deploy asks for chunks the new release no longer holds. One full page load of the target
- * fetches the new index.html and its chunks. The attempt is remembered in the storage per build commit and target,
- * so a chunk that stays missing after the reload shows the normal error instead of reloading forever. Without a
- * usable storage nothing can be remembered, so nothing reloads.
+ * A tab from before a deploy asks for chunks that are gone, and one full load fixes it. The attempt
+ * is stored per commit and target, to prevent a reload loop.
  */
 export function createStaleChunkReloader(
-  getStorage: () => Pick<Storage, 'getItem' | 'setItem'>, // a getter: merely touching sessionStorage throws when site data is blocked
+  // a getter: merely touching sessionStorage throws when site data is blocked
+  getStorage: () => Pick<Storage, 'getItem' | 'setItem'>,
   commit: string,
   load: (target: string) => void,
 ): StaleChunkReloader {
@@ -50,9 +52,8 @@ function sameOriginUrl(href: string): string | null {
 }
 
 /**
- * A failed navigation reloads its destination (the router error carries it), only when it stays on this site.
- * A failed preload outside a navigation reloads the current page; it runs one task later, so the navigation error
- * of the same failure wins.
+ * A failed preload reloads one task later, so that a navigation error of the same failure wins and
+ * reloads its destination.
  */
 export function installStaleChunkReload(router: Router, reloader: StaleChunkReloader): void {
   router.onError((error, to) => {

@@ -18,13 +18,9 @@ import {
 } from '@/lib/site-time';
 
 /**
- * A date and time (a `TextInput` with the calendar button inside its `InputGroup` frame) typed and shown in the site's time zone as `dd/mm/yyyy hh:mm`, a calendar button that opens the browser's picker
- * (set to the site's wall clock, not the viewer's) and a "Bây giờ" shortcut. The zone ("GMT+7") is the hint under the box, so the
- * box needs only its text. The box fills its container; the box and calendar button stay together and "Bây giờ" wraps under
- * them first. The model is an ISO instant (UTC) or null, the value the API sends and takes.
- * With `dateOnly` the box takes `dd/mm/yyyy` alone (the model is the instant that day starts, and there is no "Bây giờ").
- * Text that does not read as a date leaves the model alone, says so when the box loses focus (or Enter is pressed), and tells
- * the form above at once (`provideDateValidity`), which refuses to save or confirm while any of its date fields is unreadable.
+ * A date and time typed in the site's time zone; the model is an ISO instant or null.
+ * Unreadable text leaves the model alone and blocks the save of a form that uses
+ * `provideDateValidity`.
  */
 const model = defineModel<string | null>({ required: true });
 const props = withDefaults(defineProps<DateTimeFieldProps>(), {
@@ -59,7 +55,10 @@ reportUnreadableDate(isTextUnreadable, showModel);
 const zone = computed(() =>
   zoneLabel(props.timeZone, model.value ? new Date(model.value) : new Date()),
 );
-/** The zone sits in the hint under the box: the default hint is the zone alone, a custom one gets it appended (an empty one stays empty). */
+/**
+ * The zone sits in the hint under the box: the default hint is the zone alone, a custom one gets it
+ * appended (an empty one stays empty).
+ */
 const zoneHint = computed(() => t('admin.form.dateTime.zoneHint', { zone: zone.value }));
 const shownHint = computed(() => {
   if (props.hint === undefined) return zoneHint.value;
@@ -159,7 +158,8 @@ function setNow() {
             >
               <CalendarDays aria-hidden="true" />
             </InputGroupButton>
-            <!-- The browser's picker, set to the site's wall clock and read back through the same parser as the typed box. -->
+            <!-- The browser's picker, set to the site's wall clock and read back through the same
+                 parser as the typed box. -->
             <input
               ref="picker"
               :type="dateOnly ? 'date' : 'datetime-local'"

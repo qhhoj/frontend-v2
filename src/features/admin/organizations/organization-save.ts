@@ -32,9 +32,8 @@ async function sendSave(request: SaveRequest): Promise<OrganizationDetail> {
 }
 
 /**
- * The write of the editor. A saved organization becomes the new baseline and is handed to `onSaved` (the page moves to a
- * new slug) BEFORE every `['organizations', …]` query is refreshed: refreshing first would refetch the old slug, whose 404
- * replaces the page (and the editor) before it could move.
+ * `onSaved` runs before the queries refresh. A refresh first would refetch the old slug, and its
+ * 404 would replace the editor before the page moves.
  */
 export function useOrganizationSave(
   { seed, adoptSaved }: Pick<OrganizationFormState, 'seed' | 'adoptSaved'>,

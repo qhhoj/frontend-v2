@@ -47,5 +47,5 @@ export function routeQueryFromFilters(filters: TicketListQuery): LocationQueryRa
   };
 }
 
-/** The first six hex digits of the id, behind a hash sign: the form the board shows. */
+/** The short form of a ticket id: a hash sign and its first six hex digits. */
 export const shortTicketId = (id: string) => `#${id.replaceAll('-', '').slice(0, 6)}`;

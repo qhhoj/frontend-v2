@@ -5,12 +5,12 @@ import type { BitLook } from '@/mascot/bit-sprite';
 import { usePeriodicBlink } from '@/mascot/use-periodic-blink';
 
 /**
- * Bit as a page placement: a fixed square box (16 pixels wide and tall, so a blink never shifts the layout) around BitSprite.
- * The pixel size is the CSS variable `--bit-px`, set by the caller's classes (`[--bit-px:5px] sm:[--bit-px:8px]`).
- * With a `label` it is an image; without one it is decorative and hidden from assistive technology.
+ * Bit in a fixed square box, so a blink never shifts the layout. The caller sets the pixel size
+ * with `--bit-px`.
  */
 const props = defineProps<{
   look: BitLook;
+  /** Makes the sprite a named image; without it the sprite is hidden from assistive tech. */
   label?: string;
   /** Eyes shut for good (asleep, sad). */
   closedEyes?: boolean;

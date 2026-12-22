@@ -16,7 +16,10 @@ import RuntimeTiles from './RuntimeTiles.vue';
 import { runtimeTotals } from './runtimes-model';
 import { useRuntimesQuery } from './runtimes.queries';
 
-/** Public: is the judging alive, and which compiler version runs each language (one strip of figures, the judges as rows, then an expanding table). */
+/**
+ * Public: is the judging alive, and which compiler version runs each language (one strip of
+ * figures, the judges as rows, then an expanding table).
+ */
 const { data, isPending, error, refetch } = useRuntimesQuery();
 const stats = useSubmissionStatsQuery();
 const session = useSessionStore();

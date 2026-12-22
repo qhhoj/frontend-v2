@@ -16,7 +16,10 @@ import { useAdminMutation } from '@/features/admin/ui/use-admin-mutation';
 import { hasPermission } from '@/lib/permissions';
 import { useSessionStore } from '@/stores/session.store';
 
-/** A post's own actions for its editors: edit, pin (`pin_post`) and delete (`canDelete`, confirmed); they sit in one ⋮ menu at every width (the header keeps no row of buttons beside a 45rem title). */
+/**
+ * A post's own actions for its editors: edit, pin (`pin_post`) and delete (`canDelete`, confirmed);
+ * they sit in one ⋮ menu at every width (the header keeps no row of buttons beside a 45rem title).
+ */
 const props = defineProps<{ post: PostDetail }>();
 const { t } = useI18n();
 const router = useRouter();

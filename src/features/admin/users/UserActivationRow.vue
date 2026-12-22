@@ -11,7 +11,10 @@ import { BUTTON } from '../ui/controls';
 import UserDangerRow from './UserDangerRow.vue';
 import { invalidateUserModeration } from './users.queries';
 
-/** Deactivate (confirmed) or reactivate the account (`auth.change_user`); a banned account is reactivated by the unban. */
+/**
+ * Deactivate (confirmed) or reactivate the account (`auth.change_user`); a banned account is
+ * reactivated by the unban.
+ */
 const props = defineProps<{ user: UserEdit }>();
 const { t } = useI18n();
 const queryClient = useQueryClient();

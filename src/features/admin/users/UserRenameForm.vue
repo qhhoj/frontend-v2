@@ -9,7 +9,10 @@ import AdminField from '../ui/AdminField.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
 import { BUTTON, INPUT } from '../ui/controls';
 
-/** A new username (`auth.change_user`); the drawer moves to the new name, which would drop the edits of its other tabs. */
+/**
+ * A new username (`auth.change_user`); the drawer moves to the new name, which would drop the edits
+ * of its other tabs.
+ */
 const props = defineProps<{ username: string; hasUnsavedEdits: boolean }>();
 const emit = defineEmits<{ renamed: [username: string] }>();
 const { t } = useI18n();

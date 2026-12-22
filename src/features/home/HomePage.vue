@@ -13,10 +13,8 @@ import RunningContestsCard from './RunningContestsCard.vue';
 import TopPerformersCard from './TopPerformersCard.vue';
 
 /**
- * A dashboard: the greeting and one strip of figures (or the sign-up pitch), then the feeds in the main column (what is live,
- * your recent submissions, new posts) beside the short lists. Visitors and signed-in users share every card below the top
- * block. On a phone the feeds come first and the lists last (`asideFirstBelowLg` is off). The page's h1 is the screen-reader-only
- * title of the header: the first visible band is the greeting.
+ * The h1 of a signed-in user's page is for screen readers only, because the greeting is the first
+ * visible band. A phone shows the feeds before the side lists.
  */
 const session = useSessionStore();
 </script>

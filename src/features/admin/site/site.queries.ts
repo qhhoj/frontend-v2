@@ -25,7 +25,10 @@ const updateSite = (queryClient: QueryClient, update: (site: SiteData) => SiteDa
     site ? update(site) : site,
   );
 
-/** A saved value replaces the key's value; `null` (a deleted key) removes it. The answer is written, never refetched. */
+/**
+ * A saved value replaces the key's value; `null` (a deleted key) removes it. The answer is written,
+ * never refetched.
+ */
 export function writeConfig(queryClient: QueryClient, key: string, value: string | null) {
   updateSite(queryClient, (site) => {
     const config = { ...site.config };

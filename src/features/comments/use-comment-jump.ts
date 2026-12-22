@@ -5,8 +5,8 @@ import type { CommentPageType } from '@/api/types/comments';
 import { commentIdFromHash, pageToOpen } from './comment-jump';
 
 /**
- * A `#comment-<id>` link scrolls once, when the list holding it has rendered: a later refetch leaves the reader where they are.
- * A comment on another listing page is located once, and that page opens (`pageQuery`) with the same hash.
+ * A `#comment-<id>` link scrolls only once, so that a refetch leaves the reader in place. For a
+ * comment on another listing page, that page opens first.
  */
 export function useCommentJump(options: {
   type: () => CommentPageType;

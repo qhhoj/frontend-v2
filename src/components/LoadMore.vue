@@ -2,9 +2,8 @@
 import AppButton from '@/components/ui/AppButton.vue';
 
 /**
- * The "Xem thêm" button under a thread read top to bottom (comments): it asks for the next batch and is gone once
- * nothing is left. While the batch loads it keeps its label and focus and shows a spinner (`AppButton loading`).
- * Lists people scan or come back to page through `NumberedPager` instead.
+ * For a thread read from top to bottom. A list that people scan or come back to uses
+ * `NumberedPager`.
  */
 withDefaults(defineProps<{ hasMore: boolean; pending?: boolean; label?: string }>(), {
   pending: false,

@@ -124,7 +124,10 @@ const rows = computed(() => {
   return needle ? all.filter((row) => row.user.username.toLocaleLowerCase().includes(needle)) : all;
 });
 const PODIUM_SKELETON_CELLS = 3;
-/** The board's own problem list once it is known (a cached board), else the contest's: the skeleton has the table's column count. */
+/**
+ * The board's own problem list once it is known (a cached board), else the contest's: the skeleton
+ * has the table's column count.
+ */
 const problemCount = computed(
   () => ranking.value?.problems.length ?? contest.value?.problems?.length ?? 0,
 );
@@ -221,7 +224,8 @@ async function goToMyRow() {
             </AppButton>
           </template>
         </ContestCompactHeader>
-        <!-- One status line: the clock and what the board hides or freezes. Without any of them the line takes no room. -->
+        <!-- One status line: the clock and what the board hides or freezes. Without any of them the
+             line takes no room. -->
         <div
           data-testid="ranking-status"
           class="hidden flex-wrap items-center gap-x-5 gap-y-2 has-[*]:flex"

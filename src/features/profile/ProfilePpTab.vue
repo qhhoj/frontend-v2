@@ -56,7 +56,10 @@ const pointsShown = ({ points, submission }: PpEntry) =>
   submission.casePoints < submission.caseTotal ? scoreCut(points, POINT_DIGITS) : points;
 const isResult = (value: string | null): value is SubmissionResult =>
   value !== null && Object.hasOwn(VERDICT_TONES, value);
-/** The verdict of the submission a PP row counts (a judged row without a known result reads as done); an AC short of its case total reads PC. */
+/**
+ * The verdict of the submission a PP row counts (a judged row without a known result reads as
+ * done); an AC short of its case total reads PC.
+ */
 const verdictFor = (submission: PpSubmission): Verdict =>
   submissionVerdictOf({
     status: 'D',

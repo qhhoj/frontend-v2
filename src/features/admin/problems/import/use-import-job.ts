@@ -6,8 +6,8 @@ import type { PollStop } from './import-job';
 import { ImportPoller } from './import-poller';
 
 /**
- * Polls the job every 2 s until it is completed or failed. A 404, 401/403 or the unknown state stops it at once;
- * network, 429 and 5xx errors are retried with backoff, then it stops as `gaveUp` until `recheck`. Stops on unmount too.
+ * A 404, 401, 403 or unknown state stops the polling at once. Other errors are retried with
+ * backoff, then it gives up until `recheck`.
  */
 export function useImportJob(jobId: Ref<string | null>) {
   const job = ref<ImportJob | null>(null);

@@ -5,7 +5,7 @@ import AppButton from '@/components/ui/AppButton.vue';
 import FormField from '@/components/ui/FormField.vue';
 import TextArea from '@/components/ui/TextArea.vue';
 
-/** The optional reason for a join request (owner decision 2026-10-18): `v-model` holds the text, `submit` fires blank or not. */
+/** `submit` fires even when the reason is blank. */
 const props = defineProps<{ busy: boolean }>();
 const reason = defineModel<string>({ required: true });
 const emit = defineEmits<{ submit: [] }>();

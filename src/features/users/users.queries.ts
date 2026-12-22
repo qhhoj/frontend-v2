@@ -92,7 +92,7 @@ export const useUserPostsQuery = (
   });
 };
 
-/** Keyset pages (E9); only staff reach the page that asks (`USER_COMMENTS_PERMISSION`). */
+/** Keyset pages. Only staff reach the page that asks (`USER_COMMENTS_PERMISSION`). */
 export const useUserCommentsQuery = (username: MaybeRefOrGetter<string>) => {
   const viewer = useViewerId();
   return useInfiniteQuery({

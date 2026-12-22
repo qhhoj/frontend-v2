@@ -13,8 +13,8 @@ import {
 import type { SubmitMessage } from './submit-message';
 
 /**
- * The two files a form takes: an upload for a file-only language (`chooseFile`) and a text file read into the
- * editor (`loadFile`). A refused file keeps what was there before and reports through `report`.
+ * An upload for a file-only language, or a text file read into the editor. A refused file keeps
+ * what was there before.
  */
 export function useSubmitFile(
   language: Ref<Language | null>,

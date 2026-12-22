@@ -36,8 +36,8 @@ export function useSettingRevisionsQuery(
 }
 
 /**
- * Writes one key's answer into every cached settings list, whoever the viewer is, and drops that key's revisions
- * (the write added one). Components never build a setting themselves: the answer is what the server saved.
+ * Writes the server's answer into every cached settings list and drops that key's revisions,
+ * because the write added one.
  */
 export function useStoreSettingAnswer() {
   const queryClient = useQueryClient();

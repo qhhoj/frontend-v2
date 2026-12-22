@@ -23,7 +23,7 @@ export function parseFoldChoices(raw: string | null): FoldChoices {
   }
 }
 
-/** The old list of folded groups as choices, so a viewer's folds survive the new format. */
+/** Reads the list of folded group ids stored under `LEGACY_KEY`, so a viewer's folds survive. */
 export function legacyFoldChoices(raw: string | null): FoldChoices {
   try {
     const value: unknown = JSON.parse(raw ?? '[]');

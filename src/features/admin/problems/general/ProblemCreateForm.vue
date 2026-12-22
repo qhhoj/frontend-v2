@@ -33,8 +33,8 @@ import {
 import type { ProblemForm } from './problem-form';
 
 /**
- * Mock-up 3C, the short create form: owner, code (with the organization prefix), name, limits, points, type, group.
- * Every other setting lives on the editor tabs, where the setup checklist leads next.
+ * The short create form. Every other setting lives on the editor tabs, where the setup checklist
+ * leads next.
  */
 const props = defineProps<{ meta: ProblemEditingMeta }>();
 const router = useRouter();

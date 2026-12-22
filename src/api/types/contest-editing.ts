@@ -9,8 +9,8 @@ export type { ContestFormatName, ContestPhase, LabelStyle, ScoreboardVisibility 
 export type UserSummaryView = UserSummary;
 
 /**
- * backend: `ContestSettingsResponse` (editors only). The id lists are user, organization or judge ids; `users` names the users.
- * The access codes are hashed and never returned: `hasRankingAccessCode` says one is set.
+ * Only editors get it. The server never returns the access codes: `hasRankingAccessCode` says that
+ * one is set.
  */
 export type ContestSettings = Schemas['ContestSettingsResponse'];
 

@@ -21,7 +21,10 @@ export const isUnfinished = (submission: SubmissionDetail) =>
 const hasPassed = (iso: string | null, now: number) =>
   iso !== null && new Date(iso).getTime() <= now;
 
-/** `ready` is the server's flag; a refused flag is `waiting` only where the board draws a wait and the account holds the permission. */
+/**
+ * An action that the server refuses shows as `waiting` when time will allow it and the account
+ * holds the permission.
+ */
 const stateOf = (
   isAllowed: boolean,
   hasPermission: boolean,
@@ -43,7 +46,10 @@ function rejudgeState(submission: SubmissionDetail, can: Can, now: number): Staf
   return stateOf(submission.viewer.canRejudge, hasPermission, isUnfinished(submission));
 }
 
-/** R2 from the server's `viewer.can*` flags (they already hold the permission, edit-rights, lock and status rules) plus the permission list for the waiting looks the board draws. */
+/**
+ * The server's `viewer.can*` flags decide, because they hold the permission, edit rights, lock and
+ * status rules. The permission list is only for the `waiting` and `locked` looks.
+ */
 export function staffActionsFor(submission: SubmissionDetail, can: Can, now: number): StaffActions {
   const { canAbort, canReject } = submission.viewer;
   return {
@@ -56,11 +62,17 @@ export function staffActionsFor(submission: SubmissionDetail, can: Can, now: num
 export const hasAnyStaffAction = (actions: StaffActions) =>
   Object.values(actions).some((state) => state !== 'hidden');
 
-/** Holding one of the staff permissions is what opens the panel: an owner without one never sees it, whatever the abort flag says. */
+/**
+ * Holding one of the staff permissions is what opens the panel: an owner without one never sees it,
+ * whatever the abort flag says.
+ */
 export const holdsAnyStaffPermission = (can: Can) =>
   STAFF_PERMISSIONS.some((permission) => can(permission));
 
-/** The board's line: "bị khóa từ 18:00 · 08/10" once passed, "khóa lúc …" while still ahead; null when the submission never locks. */
+/**
+ * "bị khóa từ 18:00 · 08/10" once locked, "khóa lúc …" before that. Null when the submission never
+ * locks.
+ */
 export function lockLineOf(
   submission: SubmissionDetail,
   now: number,

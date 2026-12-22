@@ -1,8 +1,7 @@
 /**
- * The problem page's frame. Plain: `SplitLayout` (statement left, rail right from `lg`). Inside a contest the contest's own
- * rail sits left of both, so the two columns wait for `xl`; `contest.grid` is `SplitLayout`'s grid with that breakpoint.
- * Below the split the rail stacks under the statement and its comments, and submitting goes through the bottom sheet's
- * bar, not the rail's card (`stacked`). Class names are written out whole so Tailwind finds them.
+ * The problem page's frame. Inside a contest the split waits for `xl`, because the contest rail
+ * needs room.
+ * Class names are written out whole so that Tailwind finds them.
  */
 export const PROBLEM_LAYOUT = {
   plain: {

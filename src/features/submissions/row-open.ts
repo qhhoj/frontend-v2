@@ -5,7 +5,10 @@ const OWN_ACTION = 'a, button, input, label';
 /** A drag that selects text ends in a click too: it must not navigate away from the selection. */
 const isSelectingText = () => (window.getSelection()?.toString() ?? '') !== '';
 
-/** Row click handlers shared by the table and the phone list: click opens the submission, ctrl/cmd or middle click opens a tab. */
+/**
+ * Row click handlers shared by the table and the phone list: click opens the submission, ctrl/cmd
+ * or middle click opens a tab.
+ */
 export function useRowOpen() {
   const router = useRouter();
   const openInTab = (id: string) =>

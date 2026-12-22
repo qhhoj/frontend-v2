@@ -3,18 +3,18 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 
 /**
- * The one sideways-scrolling table frame: a focusable, labelled scroller that says so when it clips.
- * While content hides on a side, that edge carries a soft shade; while more hides to the right, a
- * "swipe" line shows above it on screens below `lg`. Nothing shows when the table fits.
- * Wrap a table in this instead of a bare `overflow-x-auto` div. The scroller is `relative` so a `sr-only` (absolute) header
- * cell far to the right is clipped with it instead of widening the page.
+ * A sideways-scrolling frame for a table, used instead of a bare `overflow-x-auto` div.
+ * The scroller is `relative`, so an `sr-only` header cell cannot widen the page.
  */
 defineProps<{
   label: string;
   hint?: string;
   /** No text line: the edge shades alone say it scrolls (admin tables). */
   noHint?: boolean;
-  /** A loading skeleton's frame: same layout and cue room as the real one, but inert (no region role, no focus) and the hint a placeholder bar. */
+  /**
+   * A loading skeleton's frame: same layout and cue room as the real one, but inert (no region
+   * role, no focus) and the hint a placeholder bar.
+   */
   placeholder?: boolean;
 }>();
 const scroller = ref<HTMLElement | null>(null);

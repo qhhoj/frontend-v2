@@ -59,7 +59,10 @@ export function quickFilterPatch(
   }
 }
 
-/** How many filters only the advanced panel shows: the problem, another user, results no chip stands for, or the final-judging box. */
+/**
+ * How many filters only the advanced panel shows: the problem, another user, results no chip stands
+ * for, or the final-judging box.
+ */
 export function advancedFilterCount(filters: SubmissionFilters, username: string | null): number {
   const resultsByChip =
     filters.results.length === 0 ||

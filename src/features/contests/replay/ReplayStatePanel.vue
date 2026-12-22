@@ -6,7 +6,10 @@ import StateBit from '@/components/StateBit.vue';
 import { REPLAY_BITS } from './replay-bits';
 import type { ReplayPanelState } from './replay-bits';
 
-/** Every replay state that is not a board: Bit (from `REPLAY_BITS`), a heading, a line, and the one action that helps. */
+/**
+ * Every replay state that is not a board: Bit (from `REPLAY_BITS`), a heading, a line, and the one
+ * action that helps.
+ */
 const props = withDefaults(
   defineProps<{ state: ReplayPanelState; contestKey: string; isCompact?: boolean }>(),
   { isCompact: false },

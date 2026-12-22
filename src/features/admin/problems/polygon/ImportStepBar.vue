@@ -2,10 +2,14 @@
 import type { ShownStep, StepStatus } from '../import/import-steps';
 
 /**
- * One segment per step (option B), coloured by its status; `attention` marks the end amber (imported, a file step after
- * the write failed). Decorative: the header says the same in words, the step list behind "Chi tiết các bước" in full.
+ * One segment per import step. It is decorative, because the header and the step list say the same
+ * in words.
  */
-defineProps<{ steps: ShownStep[]; attention?: boolean }>();
+defineProps<{
+  steps: ShownStep[];
+  /** True when the import succeeded but a file step after the write failed. */
+  attention?: boolean;
+}>();
 const FILLS: Record<StepStatus, string> = {
   done: 'bg-positive',
   current: 'bg-primary',

@@ -9,11 +9,7 @@ import { InputGroup, InputGroupAddon, InputGroupTextarea } from '@/components/sh
 import { TEXTAREA_CLASSES } from './FormField.control';
 import Tabs from './Tabs.vue';
 
-/**
- * The one Markdown box: Viết / Xem trước tabs, a textarea (shadcn `InputGroupTextarea`) as tall as its text (never scrolls inside), a live preview through
- * `preview` (the caller's sanitising render call), the hint and character count in the frame's footer, an optional cap. `split` shows both panes side by side
- * from 1024 px (long statements); below that, and without `split`, one pane shows at a time. `#toolbar` sits above the textarea.
- */
+/** The Markdown box with write and preview tabs. `preview` must return sanitized HTML. */
 const text = defineModel<string>({ required: true });
 const props = withDefaults(
   defineProps<{
@@ -30,6 +26,7 @@ const props = withDefaults(
     maxLength?: number;
     /** Least visible rows; the box grows with its text. */
     rows?: number;
+    /** Shows both panes side by side on a wide screen, for long statements. */
     split?: boolean;
     /** Words for a failed preview; defaults to the site's error text. */
     failureText?: (error: unknown) => string;

@@ -4,14 +4,12 @@ import Checkbox from '@/components/ui/Checkbox.vue';
 import { usePermissions } from '@/stores/use-permissions';
 import { needsPermissionText } from '../permission-text';
 
-/**
- * The kit `Checkbox` plus `lockedBy` (a permission codename): it disables the box (native `disabled`) and says which permission in words, tied to the box by `aria-describedby`;
- * superusers see the codename as a tooltip.
- */
+/** A `Checkbox` that a missing permission can lock. */
 const model = defineModel<boolean>({ required: true });
 const props = defineProps<{
   label: string;
   description?: string;
+  /** A permission codename. It disables the box and names the permission. */
   lockedBy?: string;
   inputId?: string;
 }>();

@@ -21,7 +21,10 @@ async function fetchNamesById(): Promise<Map<string, string>> {
   return names;
 }
 
-/** The names of organizations the API gave only as ids (an edit form's `organizations`); read once, only while `isNeeded`. */
+/**
+ * The names of organizations the API gave only as ids (an edit form's `organizations`); read once,
+ * only while `isNeeded`.
+ */
 export function useOrganizationNames(isNeeded: MaybeRefOrGetter<boolean>) {
   const query = useQuery({
     queryKey: ['organizations', 'names-by-id'],

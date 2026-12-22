@@ -20,7 +20,10 @@ const { form, mode, errors, changeCount, savedAt, isPending, failure, submit, di
 const pageFailure = computed(() =>
   failure.value && Object.keys(errors.value).length === 0 ? failureTextOf(failure.value) : null,
 );
-/** The optional text sits behind a disclosure; it opens by itself for a language that has some, or when a refusal names it. */
+/**
+ * The optional text sits behind a disclosure; it opens by itself for a language that has some, or
+ * when a refusal names it.
+ */
 const isContentOpen = ref(
   Boolean(props.language?.template || props.language?.info || props.language?.description),
 );

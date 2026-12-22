@@ -24,11 +24,17 @@ export function useSiteQuery() {
   });
 }
 
-/** Official contest mode for this viewer: on (`isActive`), locking them (`isLocked`), or on but a superuser (`isExempt`). */
+/**
+ * Official contest mode for this viewer: on (`isActive`), locking them (`isLocked`), or on but a
+ * superuser (`isExempt`).
+ */
 export function useOfficialMode() {
   const session = useSessionStore();
   const site = useSiteQuery();
-  /** The site notice reads `/site` for everyone into the same cache: the mode still applies to signed-in viewers only. */
+  /**
+   * The site notice reads `/site` for everyone into the same cache: the mode still applies to
+   * signed-in viewers only.
+   */
   const isActive = computed(() => session.user !== null && site.data.value?.officialMode === true);
   const isSuperuser = computed(() => session.user?.isSuperuser ?? false);
   /** Needs `SiteResponse.officialModeEndsAt` (ISO instant or null). */
@@ -44,7 +50,10 @@ export function useOfficialMode() {
 /** setTimeout cannot wait longer than a signed 32-bit number of milliseconds. */
 const MAX_TIMER_MS = 2 ** 31 - 1;
 
-/** Asks `/site` again the moment the countdown reaches `officialModeEndsAt`, so the locks lift without waiting for the poll. */
+/**
+ * Asks `/site` again the moment the countdown reaches `officialModeEndsAt`, so the locks lift
+ * without waiting for the poll.
+ */
 export function useRefetchWhenOfficialModeEnds() {
   const client = useQueryClient();
   const { endsAt } = useOfficialMode();

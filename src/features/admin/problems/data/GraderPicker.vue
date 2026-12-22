@@ -11,11 +11,6 @@ import DataSourceRow from './DataSourceRow.vue';
 import SourceCheckStatus from './SourceCheckStatus.vue';
 import type { DataForm } from './test-cases';
 
-/**
- * How the submission runs, in the Advanced view: plain, with an interactor, as functions linked to the problem's grader, or
- * as submitted output only. The files each mode needs are uploaded in place; a plain problem's input/output method is in
- * the Basic view (`IoMethodPicker`).
- */
 const form = defineModel<DataForm>({ required: true });
 defineProps<{ code: string; data: ProblemData }>();
 const { t } = useI18n();

@@ -7,7 +7,10 @@ import { ADMIN_SCREENS } from '../../admin-screens';
 import { buttonClass } from '../../ui/controls';
 import AdminNotice from '../../ui/feedback/AdminNotice.vue';
 
-/** No key or secret saved: the list cannot be read. Settings for whoever may change them, the zip import for whoever may use it. */
+/**
+ * No key or secret saved: the list cannot be read. Settings for whoever may change them, the zip
+ * import for whoever may use it.
+ */
 const { can } = usePermissions();
 const session = useSessionStore();
 const canImportZip = computed(() => canUseAdmin(session.user, ADMIN_SCREENS.problemImport));

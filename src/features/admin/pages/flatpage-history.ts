@@ -71,7 +71,10 @@ export function changeLinesOf(changes: Changes): ChangeLine[] {
 export const canLoadOldValues = (revision: Pick<FlatpageRevision, 'action'>) =>
   revision.action === 'edit';
 
-/** The form with each changed field set back to its `before`; a value of the wrong type or an unknown field is ignored. */
+/**
+ * The form with each changed field set back to its `before`; a value of the wrong type or an
+ * unknown field is ignored.
+ */
 export function prefillOf(current: FlatpageBody, changes: Changes): FlatpageBody {
   const next = { ...current };
   for (const [field, { before }] of Object.entries(changes)) {

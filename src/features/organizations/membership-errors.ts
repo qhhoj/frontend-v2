@@ -9,18 +9,24 @@ export interface MembershipErrorCopy {
   body: string;
 }
 
-/** Every membership refusal is a 409 `conflict` (E18), except the `busy` lock, which only asks to retry; the action that failed tells which board card it is. */
+/**
+ * Every refusal is a 409 `conflict`, so the action that failed picks the text. Only the `busy` lock
+ * asks to retry.
+ */
 const CONFLICT_COPY: Partial<Record<MembershipAction, MembershipErrorCopy>> = {
   join: { title: 'orgMembership.joinFailedTitle', body: 'orgMembership.joinFailedBody' },
 };
 
-/** Official contest: the `/site` record can lag up to a minute, so the server's refusal gets the same words as the lock. */
+/**
+ * Official contest: the `/site` record can lag up to a minute, so the server's refusal gets the
+ * same words as the lock.
+ */
 const LOCKED_COPY: MembershipErrorCopy = {
   title: 'officialMode.lockedTitle',
   body: 'officialMode.lockedBody',
 };
 
-/** The last administrator may not leave (owner decision 2026-10-18): they hand over first. */
+/** The last administrator may not leave before handing over. */
 const LAST_ADMIN_COPY: MembershipErrorCopy = {
   title: 'orgMembership.lastAdminTitle',
   body: 'orgMembership.lastAdminBody',

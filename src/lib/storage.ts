@@ -1,4 +1,7 @@
-/** Web storage can throw (privacy modes, quota); a preference is never worth an error. `session` is per browser session. */
+/**
+ * Web storage can throw (privacy modes, quota); a preference is never worth an error. `session` is
+ * per browser session.
+ */
 type Area = 'local' | 'session';
 const storageOf = (area: Area) => (area === 'session' ? sessionStorage : localStorage);
 

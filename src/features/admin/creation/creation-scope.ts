@@ -11,8 +11,9 @@ const NONE: CreationScope = { site: false, organizations: false };
 const FIELD = { problem: 'problemCreation', contest: 'contestCreation' } as const;
 
 /**
- * Where the signed-in viewer may create a problem or a contest, as the backend reports it (`adminCapabilities`); the SPA
- * derives no rule of its own. `canCreate`: a create button is shown at all.
+ * Where the signed-in viewer may create a problem or a contest, as the backend reports it
+ * (`adminCapabilities`); the SPA derives no rule of its own. `canCreate`: a create button is shown
+ * at all.
  */
 export function useCreationScope(kind: CreationKind) {
   const session = useSessionStore();

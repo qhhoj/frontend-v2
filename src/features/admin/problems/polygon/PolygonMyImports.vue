@@ -12,7 +12,10 @@ import { useMyImportsQuery } from './polygon.queries';
 import { myImportStatusOf } from './polygon-my-imports';
 import type { MyImportStatus } from './polygon-my-imports';
 
-/** "Lượt nhập của tôi": the viewer's imports of the last day, each reopening its progress step; hidden while there are none. */
+/**
+ * "Lượt nhập của tôi": the viewer's imports of the last day, each reopening its progress step;
+ * hidden while there are none.
+ */
 const imports = useMyImportsQuery();
 const locale = useLocaleStore();
 const now = useNow(30_000);

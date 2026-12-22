@@ -41,7 +41,10 @@ const create = useAdminMutation<void, CreatedShortLink>({
     expires.value = null;
   },
 });
-/** The backend raises `invalid` with an English message: the SPA text by (field, code); other codes go through `adminIssueText` (`fieldErrors`). */
+/**
+ * The backend raises `invalid` with an English message: the SPA text by (field, code); other codes
+ * go through `adminIssueText` (`fieldErrors`).
+ */
 function refusedText(field: string, refusedKey: string): string | undefined {
   const failure = create.failure.value;
   const isRefused =
@@ -60,7 +63,10 @@ const pageFailure = computed(() => {
   const hasFieldError = Object.keys(create.fieldErrors.value).length > 0;
   return failure && !isConflict(failure) && !hasFieldError ? failureTextOf(failure) : null;
 });
-/** A link that is dead on arrival is a slip: refused here before sending; the backend refuses it too (`invalid` on `expiresAt`). */
+/**
+ * A link that is dead on arrival is a slip: refused here before sending; the backend refuses it too
+ * (`invalid` on `expiresAt`).
+ */
 function isPast(instant: string | null): boolean {
   return instant !== null && new Date(instant).getTime() <= Date.now();
 }

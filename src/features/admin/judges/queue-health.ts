@@ -13,7 +13,10 @@ export interface QueueAlert {
 /** Superseded final-contest rows wait here behind all other work; their age says nothing about a stuck queue. */
 const BACKLOG_PRIORITY = 4;
 
-/** What needs a human: a queued language no usable judge runs, rows pinned to a judge that is away, and a long oldest wait. */
+/**
+ * What needs a human: a queued language no usable judge runs, rows pinned to a judge that is away,
+ * and a long oldest wait.
+ */
 export function queueAlerts(queue: JudgeQueue, now: number): QueueAlert[] {
   const alerts: QueueAlert[] = [
     ...queue.byLanguage

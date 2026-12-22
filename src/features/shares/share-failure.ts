@@ -1,7 +1,10 @@
 import { ApiError } from '@/api/client';
 import { errorMessageKey } from '@/i18n/error-message';
 
-/** Refusals of a create that the dialog names itself (`share.error.<issue>`); the backend sends them as the first issue. */
+/**
+ * Refusals of a create that the dialog names itself (`share.error.<issue>`); the backend sends them
+ * as the first issue.
+ */
 const NAMED_ISSUES = [
   'share_limit',
   'submission_not_shareable',

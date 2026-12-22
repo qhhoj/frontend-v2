@@ -3,7 +3,10 @@ import { nextTick, watch } from 'vue';
 import { OTP_LENGTH, enterDigits, eraseDigit } from '@/lib/otp';
 import type { OtpEdit } from '@/lib/otp';
 
-/** TwoFactorA's six boxes over one string: paste and autofill spread across them, digits advance, backspace walks back, no gaps. */
+/**
+ * TwoFactorA's six boxes over one string: paste and autofill spread across them, digits advance,
+ * backspace walks back, no gaps.
+ */
 const props = withDefaults(
   defineProps<{
     readonly?: boolean;

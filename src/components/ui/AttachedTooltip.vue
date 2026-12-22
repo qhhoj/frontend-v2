@@ -14,10 +14,9 @@ import { useMediaQuery } from '@/lib/use-media-query';
 import { TOOLTIP_PROVIDED } from './tooltip-context';
 
 /**
- * The tooltip of an element that must stay the root of its own component (IconButton: its `$el` is the button, and openers
- * and focus return use it, which a tooltip wrapped around the trigger would turn into a text anchor). Put it inside the element
- * (a `position: relative` one): it adds an invisible anchor that covers its parent and listens on that parent for hover (mouse and
- * pen), keyboard focus and Escape. Nothing on touch, or without a `TooltipProvider`.
+ * A tooltip placed inside its element, so that the element stays its component's root for `$el` and
+ * focus return.
+ * The parent must be `position: relative`.
  */
 const props = withDefaults(
   defineProps<{ label: string; side?: 'top' | 'right' | 'bottom' | 'left' }>(),

@@ -13,8 +13,8 @@ interface SubmitDraftInput {
 }
 
 /**
- * Keeps the typed code in this browser until it is submitted. One text is stored under one language only, so a
- * submitted text leaves no copy behind. The viewer is read once: the page mounts a new form for another account.
+ * Keeps typed code in this browser until it is submitted, under one language only. The viewer is
+ * read once: another account gets a new form.
  */
 export function useSubmitDraft({ problemCode, language, source, hasViewerCode }: SubmitDraftInput) {
   const viewerId = useViewerId().value;

@@ -5,8 +5,8 @@ import ComboBox from '@/components/ui/ComboBox.vue';
 import FormFieldError from '@/components/ui/FormFieldError.vue';
 
 /**
- * The school type-to-search combobox ("Gõ để tìm trường"): the kit `ComboBox` with `filter`. The combobox is labelled by the
- * label's id; `clearable` takes a choice back (`''`).
+ * The school type-to-search combobox ("Gõ để tìm trường"): the kit `ComboBox` with `filter`. The
+ * combobox is labelled by the label's id; `clearable` takes a choice back (`''`).
  */
 defineProps<{ schools: OrganizationListItem[]; error?: string }>();
 const model = defineModel<string>({ required: true });

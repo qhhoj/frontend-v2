@@ -38,7 +38,8 @@ watch(
 </script>
 
 <template>
-  <!-- One full row of the signup grid. No language picker here; new accounts start at C++17 (set above), changed later in the settings or by the submit box, which remembers the last one. -->
+  <!-- One full row of the signup grid. No language picker here; new accounts start at C++17 (set
+       above), changed later in the settings or by the submit box, which remembers the last one. -->
   <div v-if="hasChoices" class="sm:col-span-2">
     <QueryState
       :loading="schools.isPending.value"

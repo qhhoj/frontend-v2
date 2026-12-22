@@ -31,12 +31,9 @@ import { polygonLinkKey, usePolygonLinkQuery } from './polygon.queries';
 import { usePolygonSync } from './use-polygon-sync';
 
 /**
- * The data tab's Polygon card (option C), only for a linked problem (404 `polygon_not_linked` hides it): a status banner
- * with its one action, then the link, the saved options ("Sửa" opens a drawer) and auto-sync on one line each, then the
- * history and unlink. A running sync (started here, or found by its job id after a reload) replaces the action.
- * The sync dialog keeps the settings edited on QHHOJ unless "Ghi đè cả thiết lập…" is ticked (off on every open); a sync
- * that ended here then says which it kept and which it took from the package (the link does not record it).
- * Changing anything needs `judge.sync_polygon_problem`; without it the card only reads.
+ * The Polygon card of a linked problem. A sync keeps settings edited on QHHOJ unless the user asks
+ * to overwrite them.
+ * Changes need `judge.sync_polygon_problem`.
  */
 const props = defineProps<{ code: string }>();
 const viewer = useViewerId();

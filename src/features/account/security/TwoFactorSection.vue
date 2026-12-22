@@ -14,8 +14,8 @@ import TotpEnrollWizard from './TotpEnrollWizard.vue';
 import TotpRow from './TotpRow.vue';
 
 /**
- * Board SetSecurityA "Xác thực hai bước": one row per factor; a flow that needs room opens below as its own card.
- * Only one card is open at a time, and every row is busy while one is.
+ * One row per factor. A flow that needs room opens below as its own card: one at a time, and every
+ * row is busy meanwhile.
  */
 type OpenPanel = 'none' | 'enrol' | 'regenerate' | 'addKey';
 const session = useSessionStore();

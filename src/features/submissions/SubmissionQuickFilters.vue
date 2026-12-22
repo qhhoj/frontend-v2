@@ -8,10 +8,7 @@ import { isQuickFilterOn, quickFilterPatch } from './quick-filters';
 import type { QuickFilter } from './quick-filters';
 import type { SubmissionFilters } from './use-submission-filters';
 
-/**
- * The chips above the list: Của tôi (signed-in viewers), AC, Lỗi, Đang chấm, and the button that opens the filters
- * ("Bộ lọc", which also holds the language). Every chip only edits `filters`, so the URL stays the one source of truth. On a phone the row scrolls sideways.
- */
+/** The quick filter chips. They only edit `filters`, so the URL stays the one source of truth. */
 const props = defineProps<{
   filters: SubmissionFilters;
   /** The signed-in viewer's username; null hides "Của tôi". */

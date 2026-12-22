@@ -10,7 +10,6 @@ defineEmits<{ search: []; menu: [] }>();
 </script>
 
 <template>
-  <!-- One line at every width, nothing wraps: the "Quản trị" label shows from `sm`, the locale switch from `sm`, the staff badge from `xl`; below `lg` the search is an icon button and the back link lives in the nav sheet. -->
   <header
     data-testid="admin-topbar"
     class="flex items-center gap-2 border-b border-border bg-muted px-4 py-2 sm:gap-4 sm:px-6 sm:py-3"

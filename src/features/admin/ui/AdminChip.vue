@@ -3,7 +3,10 @@ import type { Component } from 'vue';
 import Chip from '@/components/ui/Chip.vue';
 import type { ChipTone as UiChipTone } from '@/components/ui/Chip.vue';
 
-/** `positive`/`caution`/`negative` are the old names of `success`/`warning`/`danger` (the vocabulary of Chip and Notice). */
+/**
+ * `positive`, `caution` and `negative` mean the same as `success`, `warning` and `danger`, the
+ * names `Chip` uses.
+ */
 export type ChipTone =
   | 'neutral'
   | 'accent'
@@ -15,10 +18,7 @@ export type ChipTone =
   | 'caution'
   | 'negative';
 
-/**
- * The admin status chip: a small `Chip` (22 px, like everywhere). Deprecated: new code uses `Chip` directly; migrate with the
- * tone map below. Fixed vocabularies are in pages/admin.md.
- */
+/** Deprecated: new code uses `Chip` directly, with the tones mapped as below. */
 withDefaults(defineProps<{ tone?: ChipTone; icon?: Component }>(), {
   tone: 'neutral',
   icon: undefined,

@@ -1,8 +1,4 @@
-/**
- * The user avatar: a Bit generated from the username.
- * Pure functions only: hash, digit picks, the 16x16 pixel grid, and its scaling to a pixel size.
- * The body rows and the outline rule come from bit-sprite.ts; the avatar-only data from avatar-sprites.ts.
- */
+/** The user avatar: a Bit generated from the username, with pure functions only. */
 import { BODY, LEGS_STAND, SPRITE_SIZE, withOutline } from '../bit-sprite';
 import type { PixelRole } from '../bit-sprite';
 import {

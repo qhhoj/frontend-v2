@@ -11,7 +11,10 @@ import { failureTextOf } from '../ui/admin-errors';
 import { BUTTON } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
-/** Under the Polygon block: one `problems.list` call with the saved key, and the setter how-to with the account name. */
+/**
+ * Under the Polygon block: one `problems.list` call with the saved key, and the setter how-to with
+ * the account name.
+ */
 const props = defineProps<{ settings: Setting[] }>();
 const accountName = computed(() => {
   const value = props.settings.find((entry) => entry.key === 'polygon.accountName')?.value;

@@ -14,7 +14,10 @@ const DIGITS = /^\d+$/;
 const ALPHABET = 26;
 const CODE_A = 'A'.charCodeAt(0);
 
-/** The 0-based position a label names: `A`=0 to `Z`=25, `AA`=26 (alpha labels), `1`=0 (numeric labels); null for anything else. */
+/**
+ * The 0-based position a label names: `A`=0 to `Z`=25, `AA`=26 (alpha labels), `1`=0 (numeric
+ * labels); null for anything else.
+ */
 export function labelIndex(label: string): number | null {
   if (DIGITS.test(label)) return Number(label) - 1;
   if (!LETTERS.test(label)) return null;

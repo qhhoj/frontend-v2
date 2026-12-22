@@ -16,9 +16,8 @@ import { useSubmitRequest } from './use-submit-request';
 import { useSubmitResult } from './use-submit-result';
 
 /**
- * State of the submit form, shared by the desktop dock and the phone sheet. Each concern lives in its own
- * composable (language, template, draft, file, request, resubmit); this one only wires them together and gates submit.
- * `contest` is the viewer's contest holding the problem: the result strip then scores on the contest's points.
+ * The submit form's state, shared by the dock and the phone sheet. It wires the composables
+ * together and gates submit.
  */
 export function useSubmitForm(
   problem: Ref<ProblemDetail>,
@@ -72,8 +71,7 @@ export function useSubmitForm(
   );
   const canSubmit = computed(() => isReady.value && !submitting.value);
   /**
-   * Why the submit button is off, for the states that print nothing else: no language, nothing typed, no file picked. A file-only
-   * language without uploads, no attempts left and an over-long source each have their own visible line already.
+   * Why the submit button is off. It is null for cases that already have their own visible line.
    */
   const blockedReason = computed(() => {
     if (submitting.value) return null;

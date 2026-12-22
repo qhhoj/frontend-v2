@@ -26,7 +26,10 @@ import NotificationLoadError from './NotificationLoadError.vue';
 import { DRAWER_QUERY, useNotificationsQuery, useUnreadCountQuery } from './notifications.queries';
 import { useOpenNotification } from './use-open-notification';
 
-/** Page: the status choice and "Bộ lọc" (kind) in one bar, the inbox grouped by day, "Đánh dấu tất cả đã đọc" in the header. */
+/**
+ * Page: the status choice and "Bộ lọc" (kind) in one bar, the inbox grouped by day, "Đánh dấu tất
+ * cả đã đọc" in the header.
+ */
 const route = useRoute();
 const state = computed(() => stateFromQuery(route.query.state));
 const group = computed(() => kindGroupFromQuery(route.query.kind));
@@ -39,7 +42,9 @@ const query = computed(() => ({
 const listQuery = useNotificationsQuery(query);
 const loadError = computed(() => loadErrorOf(listQuery));
 const countQuery = useUnreadCountQuery();
-/** The board's rail counts: all (the drawer's own read, shared), unread (the poll), read = all - unread. */
+/**
+ * Rail counts: all (shared with the drawer), unread (from the poll), and read, which is the rest.
+ */
 const allQuery = useNotificationsQuery(DRAWER_QUERY);
 const opener = useOpenNotification();
 

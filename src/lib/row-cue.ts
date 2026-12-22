@@ -2,9 +2,8 @@
 export type RowCue = 'positive' | 'warning' | 'destructive' | 'info' | 'primary';
 
 /**
- * Literal classes for a table row or a stacked card (`DataTable` `rowAttrs`): a light tint only, never a side bar (owner
- * 2026-11-30: no coloured edge indicators). The ink of the row stays the body colour, so contrast is that of the card. Colour
- * never stands alone: the row also holds a chip, a dot or a word that says the state.
+ * A light tint only, never a coloured side bar. Colour never stands alone: the row also holds a
+ * chip, dot or word that says the state.
  */
 export const ROW_CUE_CLASSES: Record<RowCue, string> = {
   positive: 'bg-positive-bg/40',

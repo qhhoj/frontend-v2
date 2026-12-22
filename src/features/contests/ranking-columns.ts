@@ -1,6 +1,6 @@
 /**
- * Column widths of the ranking board, in rem. The table uses a fixed layout, so a column keeps its width whatever
- * rows, names or cells arrive; the name column takes the rest. The loading skeleton uses the same numbers.
+ * Column widths of the ranking board in rem. The table layout is fixed and the skeleton uses the
+ * same numbers.
  */
 export const RANK_COLUMN_REM = 5;
 export const SCORE_COLUMN_REM = 7;
@@ -18,7 +18,10 @@ export const statsWidthRem = (problemCount: number, hasTimeColumn: boolean) =>
 export const tableMinWidthRem = (problemCount: number, hasTimeColumn: boolean) =>
   RANK_COLUMN_REM + NAME_COLUMN_MIN_REM + statsWidthRem(problemCount, hasTimeColumn);
 
-/** Below `sm` the score moves under the name and the name column is capped, so rank, name and score never scroll away. */
+/**
+ * Below `sm` the score moves under the name and the name column is capped, so rank, name and score
+ * never scroll away.
+ */
 export const NAME_COLUMN_PHONE_REM = 9;
 
 export const phoneMinWidthRem = (problemCount: number) =>

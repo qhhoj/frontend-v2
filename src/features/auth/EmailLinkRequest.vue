@@ -9,8 +9,8 @@ import InboxNotice from './InboxNotice.vue';
 import { useAuthAction } from './use-auth-action';
 
 /**
- * "Email me a link" (resend activation, forgot password): both endpoints answer 204 whatever the address, so the
- * sent card never says whether an account exists. After a send the form gives way to `InboxNotice`.
+ * "Email me a link". The endpoints answer 204 for any address, so the sent card never says whether
+ * an account exists.
  */
 const props = defineProps<{ send: (email: string) => Promise<unknown>; submitText: string }>();
 const emit = defineEmits<{ sent: [] }>();

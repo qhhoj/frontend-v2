@@ -34,8 +34,8 @@ const localeStore = useLocaleStore();
 const { form, saved, writer, remover, fieldErrors, dirtyCount, savedAt } = editor;
 const isConfirmOpen = ref(false);
 /**
- * Picking another page (or a deleted one) from the list only changes the query; it replaces this form's content. The
- * move from "new" to the page's own id right after its create is the save's own navigation, not a leave.
+ * A change of query replaces the form's content, so it counts as leaving. The move from "new" to
+ * the new page's id after a create does not.
  */
 const leavesPage = (to: RouteLocationNormalized, from: RouteLocationNormalized) =>
   !(writer.isDone.value && from.query.page === 'new') &&
@@ -47,7 +47,10 @@ const registrationRequired = computed({
   get: () => form.registrationRequired === true,
   set: (isRequired: boolean) => (form.registrationRequired = isRequired),
 });
-/** Set by "Nạp giá trị cũ": the form holds an old value that is not saved yet, and the note says which version it came from. */
+/**
+ * Set by "Nạp giá trị cũ": the form holds an old value that is not saved yet, and the note says
+ * which version it came from.
+ */
 const loadedAt = ref<string | null>(null);
 const loadedNote = computed(() =>
   loadedAt.value
@@ -65,7 +68,10 @@ async function removePage() {
   isConfirmOpen.value = false;
 }
 
-/** Fills the form with the values before `changes` (not saved); the title gets the focus so the user sees the change. */
+/**
+ * Fills the form with the values before `changes` (not saved); the title gets the focus so the user
+ * sees the change.
+ */
 function loadOldValues(changes: FlatpageRevision['changes'], at: string) {
   Object.assign(form, prefillOf(form, changes));
   loadedAt.value = at;

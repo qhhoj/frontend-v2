@@ -1,6 +1,9 @@
 import type { PostFlagPatch } from '@/api/blog-admin.api';
 
-/** The tabs of the blog moderation screen: two public feeds (`usePostsQuery`) and four moderation queues (`useModerationPostsQuery`). */
+/**
+ * The tabs of the blog moderation screen: two public feeds (`usePostsQuery`) and four moderation
+ * queues (`useModerationPostsQuery`).
+ */
 export const MODERATION_FEEDS = [
   'all',
   'global',

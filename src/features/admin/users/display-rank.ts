@@ -2,7 +2,7 @@ import { translate } from '@/i18n';
 import { RATING_TIERS } from '@/lib/rating-tiers';
 import type { RatingTier } from '@/lib/rating-tiers';
 
-/** Legacy `VNOJ_DISPLAY_RANKS`: the role shown beside a name; `banned` is set by a ban and cleared by the unban. */
+/** The role shown beside a name. A ban sets `banned` and the unban clears it. */
 export const DISPLAY_RANKS = [
   'user',
   'setter',
@@ -26,6 +26,9 @@ export function displayRankLabel(rank: string): string {
   return rank;
 }
 
-/** The users list's role cell for an account without a staff flag: a ban shows in the status column, so it reads as a member. */
+/**
+ * The users list's role cell for an account without a staff flag: a ban shows in the status column,
+ * so it reads as a member.
+ */
 export const memberRoleLabel = (rank: string): string =>
   displayRankLabel(rank === 'banned' ? 'user' : rank);

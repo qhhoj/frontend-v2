@@ -5,10 +5,7 @@ import OrgProblemName from './OrgProblemName.vue';
 import OrgSelectBox from './OrgSelectBox.vue';
 import OrgProblemTags from './OrgProblemTags.vue';
 
-/**
- * The phone layout of `OrgProblemTable` (under 640 px): one card per problem, the name on the full width, then its code
- * and tags, then the administrator's two actions side by side. The tick boxes keep the table's names.
- */
+/** The phone layout of `OrgProblemTable`, one card per problem. */
 defineProps<{
   rows: OrganizationProblem[];
   isAdmin: boolean;

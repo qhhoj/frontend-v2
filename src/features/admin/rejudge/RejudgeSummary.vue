@@ -10,10 +10,6 @@ import type { RejudgeFilter } from './rejudge-filter';
 import { describeRejudgeFilter } from './rejudge-filter';
 import type { RejudgeOutcome } from './use-bulk-rejudge';
 
-/**
- * The page's sticky footer: the last result (when there is one), "Bộ lọc đã chọn" as a one-line summary that opens into the
- * full list, and the three actions, the batch's one primary right-most. It replaces the old side rail.
- */
 const props = defineProps<{
   filter: RejudgeFilter;
   languages: Language[];

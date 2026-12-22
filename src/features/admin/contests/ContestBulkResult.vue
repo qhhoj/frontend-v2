@@ -3,7 +3,10 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AdminStatus from '../ui/AdminStatus.vue';
 
-/** One bulk run's outcome: the counts, then every refused row with why (`reasons.<code>` in `reasonPrefix`, else the raw code). */
+/**
+ * One bulk run's outcome: the counts, then every refused row with why (`reasons.<code>` in
+ * `reasonPrefix`, else the raw code).
+ */
 const props = defineProps<{
   results: { name: string; outcome: string; reason?: string }[];
   reasonPrefix: string;

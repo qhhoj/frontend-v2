@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * The header of a rank-number column: a visible "#" for sighted readers, and the translated word ("Hạng" / "Rank")
- * for screen readers. Put it inside the `<th>` of every ranking table so the column stays narrow.
+ * Shows "#" to sighted readers and `label` to screen readers, so the rank column of a table stays
+ * narrow.
  */
 defineProps<{ label: string }>();
 </script>

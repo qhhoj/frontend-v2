@@ -4,7 +4,10 @@ import type { PasswordOwner } from '@/lib/password-strength';
 import AuthField from './AuthField.vue';
 import NewPasswordField from './NewPasswordField.vue';
 
-/** Two sibling fields (two grid cells on register). Attributes (`@input`) go to the password input; pages block a submit when the two differ. */
+/**
+ * Two sibling fields (two grid cells on register). Attributes (`@input`) go to the password input;
+ * pages block a submit when the two differ.
+ */
 defineOptions({ inheritAttrs: false });
 withDefaults(
   defineProps<{

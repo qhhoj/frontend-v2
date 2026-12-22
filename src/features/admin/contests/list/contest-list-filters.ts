@@ -80,7 +80,10 @@ export function contestFilterQueryOf(
   return next;
 }
 
-/** Midnight of a `YYYY-MM-DD` date in the site time zone, like every admin date, as the ISO instant the backend compares start times with. */
+/**
+ * Midnight of a `YYYY-MM-DD` date in the site time zone, like every admin date, as the ISO instant
+ * the backend compares start times with.
+ */
 export function startOfDay(date: string): string | undefined {
   const [year, month, day] = date.split('-');
   const parsed = parseInZone(`${day}/${month}/${year}`, SITE_TIME_ZONE, true);

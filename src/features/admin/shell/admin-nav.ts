@@ -38,7 +38,10 @@ export interface AdminNavItem extends AdminAccess {
   routeName: string;
   /** The screen's path: the item is current on it and on every page below it. */
   path: string;
-  /** Further sections the item stands for (the comments item: every comment and the locked pages beside the reports). */
+  /**
+   * Further sections the item stands for (the comments item: every comment and the locked pages
+   * beside the reports).
+   */
   alsoPaths: readonly string[];
 }
 /** By object, the rare screens under "Công cụ" (last, folded until opened). Breadcrumbs read the same groups. */
@@ -148,8 +151,8 @@ const isWithin = (basePath: string, routePath: string) =>
 const pathsOf = (item: AdminNavItem) => [item.path, ...item.alsoPaths];
 const NAV_PATHS = ADMIN_NAV.flatMap((navGroup) => navGroup.items.flatMap(pathsOf));
 /**
- * An item is current when the route is its page or inside it, unless a longer item path also holds the route:
- * `/admin/problems/polygon` is the Polygon import item's, not the problems item's, and no list of exceptions is needed.
+ * An item is current on its page and below it, unless a longer item path holds the route:
+ * `/admin/problems/polygon` is not the problems item's.
  */
 export function isCurrentNav(
   itemPath: string,
@@ -181,8 +184,8 @@ export interface AdminCrumb {
 }
 
 /**
- * Every admin header's leading crumbs, taken from the nav so they always match it: the group, then the screen as a link
- * when the page sits below it (an editor, a create form). A group named like its screen ("Contests / Contests") shows once.
+ * The leading crumbs of an admin page, taken from the nav so that they always match it. A group
+ * named like its screen shows once.
  */
 export function navCrumbsOf(routePath: string, translate: (key: string) => string): AdminCrumb[] {
   const place = navPlaceOf(routePath);

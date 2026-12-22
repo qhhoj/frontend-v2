@@ -42,7 +42,10 @@ const props = defineProps<{
 }>();
 /** Rank and name stay while the problem columns scroll (the rank column is `RANK_COLUMN_REM` = 5 rem = `left-20`). */
 const RANK_STICKY = 'sticky left-0 z-10 bg-card';
-/** Name sticks next to the rank at every width; below `sm` the score is printed under it and the score column is hidden. */
+/**
+ * Name sticks next to the rank at every width; below `sm` the score is printed under it and the
+ * score column is hidden.
+ */
 const NAME_STICKY = 'sticky left-20 z-10 bg-card';
 /** The viewer's row keeps its tint over the opaque sticky cells. */
 const stickyBackground = (row: RankingRow) =>
@@ -162,7 +165,8 @@ const scoreHeaderKey = computed(() =>
             </th>
           </tr>
         </thead>
-        <!-- A poll keeps the objects of unchanged rows, so only the rows that moved render. `context` has the locale. -->
+        <!-- A poll keeps the objects of unchanged rows, so only the rows that moved render.
+             `context` has the locale. -->
         <tbody class="font-mono text-sm tabular-nums">
           <tr
             v-for="row in rows"

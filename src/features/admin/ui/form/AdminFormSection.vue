@@ -2,10 +2,8 @@
 import { useId } from 'vue';
 
 /**
- * One section of an admin form card: a 16/600 title, an optional one-line description, then the fields in a grid
- * (two columns from 1024 px, one below, both able to shrink below their content; give a full-width child `lg:col-span-2`). Sections sit inside one card
- * (`CARD` from `../controls`) and are split by hairlines. `danger` is the last section, with a red hairline.
- * `id` is the anchor for a section rail or "Đi tới mục".
+ * One section of an admin form card. `danger` is for the last section, and `id` is the anchor for
+ * the section nav.
  */
 withDefaults(
   defineProps<{

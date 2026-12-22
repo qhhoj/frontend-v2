@@ -26,7 +26,10 @@ import type { FieldErrors } from '@/features/admin/ui/admin-errors';
 import { POST_LIMITS } from './post-form';
 import { usePostEditor } from './use-post-editor';
 
-/** `/blog/new` (personal, or `?organization=<slug>` preselects that organization) and `/blog/:id/edit`: board variant A. */
+/**
+ * `/blog/new` (personal, or `?organization=<slug>` preselects that organization) and
+ * `/blog/:id/edit`.
+ */
 const route = useRoute();
 const session = useSessionStore();
 const { t } = useI18n();
@@ -58,7 +61,10 @@ const previewStyle = computed(() =>
 const isSettingsOpen = ref(false);
 usePageTitle(() => editor.post.value?.title);
 
-/** A new post starts as the `?organization=` one (kept while the options load), else personal, else the first organization. */
+/**
+ * A new post starts as the `?organization=` one (kept while the options load), else personal, else
+ * the first organization.
+ */
 watch(
   [() => route.query.organization, () => options.data.value, postId],
   ([wanted, loaded, id]) => {

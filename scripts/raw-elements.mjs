@@ -1,10 +1,7 @@
-// The raw-element ratchet. The kit (src/components/ui/) has a part for every raw element,
-// old wrapper and retired class the rules in scripts/raw-element-rules.mjs count. Each area of the app (one M lane of
-// the UX plan) has a baseline, scripts/raw-element-baseline/<area>.json: `{ "<path under src>": { "<rule>": count } }`,
-// the uses each file had on 2026-11-10. `npm run lint:tokens` fails when a file has more uses of a rule than its count
-// (an unlisted file has none). A file with fewer uses (or a deleted file) is good news, not a failure: lint:tokens
-// prints a notice, and `npm run raw-elements:shrink` (run by `npm run prepush`) rewrites the baselines down to the real
-// counts; it never raises or adds one.
+// Fails when a file uses more raw elements, old wrappers or retired classes than its baseline
+// allows. An unlisted file gets none.
+// Fix: use the kit part. `npm run raw-elements:shrink` lowers the counts in
+// scripts/raw-element-baseline/ and never raises one.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -130,8 +127,8 @@ export const countUses = (uses) =>
 const where = (rel) => `scripts/raw-element-baseline/${areaOf(rel)}.json`;
 
 /**
- * The lint finding of one file against its baseline counts (`allowed`, `{ rule: count }`): every use of a rule the file
- * has more of than allowed. Fewer uses than allowed is not a finding (see `staleCounts`).
+ * `allowed` is `{ rule: count }`. When a file exceeds the count of a rule, every use of that rule
+ * is reported.
  */
 export function rawElementOffences(source, rel, allowed = {}) {
   const uses = ruleUses(source, rel);
@@ -175,7 +172,10 @@ export function baselineErrors({ merged, sourceOf }) {
 const sorted = (object) =>
   Object.fromEntries(Object.entries(object).sort(([first], [second]) => (first < second ? -1 : 1)));
 
-/** One area baseline lowered to the real counts (`actual`, `{ rel: { rule: count } }`); never raises or adds a count. */
+/**
+ * One area baseline lowered to the real counts (`actual`, `{ rel: { rule: count } }`); never raises
+ * or adds a count.
+ */
 export function shrunk(baseline, actual) {
   const lowered = Object.entries(baseline).map(([rel, counts]) => [
     rel,

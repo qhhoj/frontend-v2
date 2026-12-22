@@ -22,10 +22,7 @@ import {
 } from './ghost-import';
 import { ghostsKey } from './ghosts.queries';
 
-/**
- * Pick a CSV, preview it (`dryRun`, nothing stored), then replace the whole set. A preview must match what is replaced, so a
- * new file or a changed anonymise choice drops it. Replacing a non-empty set confirms and offers the current CSV first.
- */
+/** A preview must match what is replaced, so a new file or a changed anonymise choice drops it. */
 const props = defineProps<{ contestKey: string; currentCount: number }>();
 const viewerId = useViewerId();
 const needsPreviewId = useId();
@@ -60,7 +57,10 @@ const replacing = useAdminMutation({
   },
 });
 const isBusy = computed(() => previewing.isPending.value || replacing.isPending.value);
-/** A refused replace is shown by the confirm dialog while it is open, and here once it closes; a new preview clears it. */
+/**
+ * A refused replace is shown by the confirm dialog while it is open, and here once it closes; a new
+ * preview clears it.
+ */
 const failure = computed(
   () => (isConfirmOpen.value ? null : replacing.failure.value) ?? previewing.failure.value,
 );

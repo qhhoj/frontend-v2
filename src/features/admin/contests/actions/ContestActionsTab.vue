@@ -42,8 +42,7 @@ const locale = useLocaleStore();
 const actionsKey = () => contestActionsKey(props.contest.key, viewer.value);
 
 /**
- * The action states from the status endpoint. Until they have answered the buttons are not offered at all: an "idle" guess
- * could queue a second job. While an action is queued or running the states are polled every 5 s.
+ * The buttons wait for the first status answer, because a guess of "idle" could queue a second job.
  */
 const {
   data: actions,
@@ -68,11 +67,13 @@ async function runAction(start: (key: string) => Promise<unknown>) {
 }
 
 /**
- * The server's own refusal rules, which the status endpoint does not report: final judging is for final-submission
- * contests that have started (`ContestEditingService.judgeFinal`), and rating needs an ended contest whose ranking is not frozen.
+ * The status endpoint does not report the server's refusal rules, so the locks below repeat them.
  */
 const hasEnded = computed(() => props.contest.phase === 'ended');
-/** Final judging may run once a final-submission contest has started; before the end it is early, and the dialog says so. */
+/**
+ * Final judging may run once a final-submission contest has started; before the end it is early,
+ * and the dialog says so.
+ */
 const judgeFinalLock = computed(() =>
   props.contest.formatName === 'final_submission' && props.contest.phase !== 'upcoming'
     ? undefined

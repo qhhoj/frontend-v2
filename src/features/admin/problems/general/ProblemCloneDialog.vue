@@ -11,10 +11,7 @@ import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { PROBLEM_INDEX_KEY, PUBLIC_PROBLEMS_KEY } from '../problem-editing.queries';
 import { PROBLEM_CODE_PATTERN } from '../problem-code';
 
-/**
- * "Nhân bản bài…" from the editor header: the new code in a dialog of its own (never the save form, so Enter clones and
- * never saves). A copy opens at once in the editor; a code the backend would refuse is never sent.
- */
+/** The clone is a dialog of its own, so Enter clones and never saves the problem form. */
 const props = defineProps<{ code: string }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const router = useRouter();

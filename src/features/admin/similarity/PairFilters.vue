@@ -5,10 +5,7 @@ import SelectField from '@/components/ui/SelectField.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import type { PairFilter, ProblemOption } from './similarity-pairs';
 
-/**
- * The pair list's filter row, right under the header: problem, language family and the lowest similarity, with "Đặt lại".
- * The list has no text to search, so this is a plain row of fields (`FilterBar` is built around its search box).
- */
+/** The filter row of the similarity pair list. */
 const props = defineProps<{
   filter: PairFilter;
   problems: ProblemOption[];

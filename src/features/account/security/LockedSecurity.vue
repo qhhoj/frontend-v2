@@ -4,8 +4,8 @@ import Notice from '@/components/ui/Notice.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 
 /**
- * Board SetImpersonation: what the owner could do, each with the reason it is locked. The backend refuses all four while
- * impersonating (403); ending every session of the real user on all their devices is not for a viewer to do (Decision 16).
+ * Actions that are locked while viewing as another user. Ending all of that user's sessions is not
+ * for the viewer to do.
  */
 const LOCKED_ACTIONS = [
   {

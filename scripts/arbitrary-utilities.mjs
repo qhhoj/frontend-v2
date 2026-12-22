@@ -1,14 +1,15 @@
-// Arbitrary values that bypass the named tokens: `text-[13px]`, `rounded-[3px]`, `z-[1200]`.
-// Also `z-50` (the overlay step is z-overlay), `accent-[var(--qh-accent)]` (accent-accent) and `h-[var(--qa-...)]` (min-h-(--qa-...)): the same value through a named token.
-// Use the steps instead: text-tiny|caption|meta|sm|base|title|subtitle|section|display|page|stat|hero, rounded-cell|row|card|pill|control, z-sticky|savebar|header|bit|overlay|toast.
+// Refuses arbitrary classes such as `text-[13px]`, `rounded-[3px]`, `z-50` or
+// `accent-[var(--qh-accent)]`.
+// Fix: use the named step or token, for example `text-meta`, `rounded-control`, `z-overlay` or
+// `accent-accent`.
 import { classTokens, utilityOf } from './class-tokens.mjs';
 
 const ARBITRARY =
   /^(?:text-\[[\d.]+(?:px|r?em)\](?:\/\S+)?|rounded(?:-[a-z]{1,2})?-\[[^\]]+\]|z-\[[^\]]+\]|z-50|accent-\[var\([^\]]+\)\]|(?:min-)?h-\[var\(--qa-[^\]]+\)\])$/;
 
 /**
- * Known exceptions, by file (path under src/) and class. Display sizes off the scale wait for the PageHeader and
- * StatGrid redesigns (phase 3, P8/P11); the tiny radii are marks too small for a role radius.
+ * Allowed uses, by file (path under src/) and class: display sizes off the scale, and radii of
+ * marks too small for a role radius.
  */
 export const ALLOWED = {
   'features/contests/ContestProblemsTable.vue': ['text-[22px]'],
@@ -22,6 +23,9 @@ export const ALLOWED = {
   'features/not-found/NotFoundPage.vue': ['rounded-[4px]'],
 };
 
-/** The arbitrary size, radius and z-index classes in the string literals of one source line, as written; comment lines are ignored. */
+/**
+ * The arbitrary size, radius and z-index classes in the string literals of one source line, as
+ * written; comment lines are ignored.
+ */
 export const arbitraryUtilities = (line) =>
   classTokens(line).filter((token) => ARBITRARY.test(utilityOf(token)));

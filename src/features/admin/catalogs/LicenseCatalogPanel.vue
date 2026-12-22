@@ -10,7 +10,10 @@ import type { AdminColumn } from '../ui/table/table-columns';
 import { useLicensesAdminQuery } from './catalogs.queries';
 import LicenseEditor from './LicenseEditor.vue';
 
-/** Licenses: the rows, each with "Sửa"; create (`creating`, from the page header) and edit open the drawer. Never deleted. */
+/**
+ * Licenses: the rows, each with "Sửa"; create (`creating`, from the page header) and edit open the
+ * drawer. Never deleted.
+ */
 const creating = defineModel<boolean>('creating', { required: true });
 const { t } = useI18n();
 const { data, isPending, error, refetch } = useLicensesAdminQuery();

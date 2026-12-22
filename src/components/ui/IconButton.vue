@@ -4,13 +4,10 @@ import AppButton from './AppButton.vue';
 import AttachedTooltip from './AttachedTooltip.vue';
 import type { ButtonSize, ButtonTone } from './button-classes';
 
-/**
- * A square, icon-only AppButton. `label` names it for assistive tech (`aria-label`) and shows as a tooltip (`AttachedTooltip`, so the button stays the component's root element) on hover and keyboard
- * focus (not on touch; the native `title` is gone, so there is one hint, not two); the icon goes in the slot.
- * An icon without its own `size-*` class is drawn at the icon scale: 16 px, 20 px in `lg`.
- */
+/** A square, icon-only button. The icon goes in the slot. */
 withDefaults(
   defineProps<{
+    /** Names the button for assistive tech and shows as its tooltip. */
     label: string;
     tone?: ButtonTone;
     size?: ButtonSize;

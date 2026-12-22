@@ -14,7 +14,7 @@ export type SettingKind =
   | { kind: 'oauth' }
   | { kind: 'webhooks' };
 
-/** From `libs/settings/src/registry.ts` (2026-10-11). */
+/** Mirrors the backend's settings registry, `libs/settings/src/registry.ts`. */
 export const SETTING_KINDS: Record<SettingKey, SettingKind> = {
   'site.timeZone': { kind: 'timeZone' },
   'contest.officialMode': { kind: 'boolean' },
@@ -51,7 +51,10 @@ export const SETTING_KINDS: Record<SettingKey, SettingKind> = {
   'externalJudge.maxWaitMinutes': { kind: 'integer', min: 1, max: 240 },
 };
 
-/** The page's tabs (`?tab=`), in this order: blocks grouped by topic so one view never holds every block. `public` holds the texts visitors read (the site notice). */
+/**
+ * The page's tabs (`?tab=`), in this order: blocks grouped by topic so one view never holds every
+ * block. `public` holds the texts visitors read (the site notice).
+ */
 export const SETTING_TABS = ['general', 'accounts', 'integrations', 'limits', 'public'] as const;
 export type SettingTab = (typeof SETTING_TABS)[number];
 

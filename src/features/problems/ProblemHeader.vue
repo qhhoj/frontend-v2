@@ -14,13 +14,13 @@ import ProblemMetaChips from './ProblemMetaChips.vue';
 import { useContestProblem } from './use-contest-problem';
 
 /**
- * The page header of a problem: crumbs (back on a phone), the title, the facts as chips (`ProblemMetaChips`), the solve
- * counts as the lead and the edit link; the tabs of the page go in the default slot. Keep `ProblemHeaderSkeleton.vue` in step.
- * `section`: the tab being read; the edit link opens its editor tab.
+ * The page header of a problem. Keep `ProblemHeaderSkeleton.vue` in step.
+ * The default slot holds the page's tabs.
  */
 const props = defineProps<{
   problem: ProblemDetail;
   isSignedIn: boolean;
+  /** The tab being read. The edit link opens the matching editor tab. */
   section?: ProblemSection;
   contest?: ContestDetail | null;
 }>();

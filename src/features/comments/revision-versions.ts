@@ -12,7 +12,10 @@ export interface CommentVersion {
   previous: string | null;
 }
 
-/** Every version newest first, from the revisions (the API lists them newest first; each holds the text before and after its edit). */
+/**
+ * Every version newest first, from the revisions (the API lists them newest first; each holds the
+ * text before and after its edit).
+ */
 export function versionsOf(revisions: readonly CommentRevision[]): CommentVersion[] {
   if (!revisions.length) return [];
   const edits = revisions.map((revision, index) => ({

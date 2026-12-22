@@ -28,14 +28,13 @@ import {
 type Decision = 'A' | 'R';
 
 /**
- * Join requests of one organization or of every one (`withOrganization`): the name, the reason (wrapping) and the time stack
- * in one cell so the table fits a narrow column and the actions stay in view. Pending rows offer "Chấp nhận" and, in the ⋯ menu,
- * "Từ chối"; ticking rows swaps the toolbar for the bulk bar. A refusal shows on its row; a bulk run that partly fails says
- * so above the table. Every decision goes to the request's own organization.
+ * Join requests with their accept and reject actions. Each decision goes to the request's own
+ * organization.
  */
 const props = defineProps<{
   rows: JoinRequest[];
   state: JoinRequestState;
+  /** True when the rows come from every organization. */
   withOrganization: boolean;
   label: string;
   loading: boolean;

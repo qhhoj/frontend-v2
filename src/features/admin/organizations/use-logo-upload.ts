@@ -6,9 +6,8 @@ import { useSessionStore } from '@/stores/session.store';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
 /**
- * The shared logo logic of the admin editor and the organization settings: who may upload (staff or `judge.can_upload_image`,
- * the statement image endpoint's rule), the upload itself (its URL fills `logo`), the broken-image flag and `isUploading`, which
- * the form uses to hold its save so it never saves the old logo under a "Saved".
+ * Staff and holders of `judge.can_upload_image` may upload, as the statement image endpoint
+ * requires. A successful upload fills `logo`.
  */
 export function useLogoUpload(logo: Ref<string>, isUploading: Ref<boolean>) {
   const session = useSessionStore();

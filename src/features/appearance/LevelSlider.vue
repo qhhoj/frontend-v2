@@ -22,8 +22,8 @@ const props = withDefaults(
 );
 const emit = defineEmits<{ input: [value: number]; commit: [] }>();
 /**
- * The native range drawn with tokens: a 24 px accent thumb ringed in the ground colour on a 6 px line that fills with the
- * accent up to the thumb (`--fill`), muted when disabled. Spelled out in full because Tailwind finds a class only as written.
+ * Tailwind only finds a class that is written in full, so the track and thumb classes are spelled
+ * out.
  */
 const SLIDER =
   'mt-2 h-(--qh-control) w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed ' +

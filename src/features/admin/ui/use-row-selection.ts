@@ -8,8 +8,8 @@ export const MAX_BULK_ROWS = 100;
 export const checked = (event: Event) => (event.target as HTMLInputElement).checked;
 
 /**
- * Row selection on the current page of a list, capped at what one bulk run takes; `pageIds` are the rows
- * shown now. A row that leaves the page (a refetch, a filter) leaves the selection too, so nothing unseen is sent.
+ * Selection on the current page. A row that leaves the page also leaves the selection, so nothing
+ * unseen is sent.
  */
 export function useRowSelection(pageIds: Ref<string[]>) {
   const selected = ref<string[]>([]);

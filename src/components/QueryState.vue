@@ -21,13 +21,12 @@ const blockingError = computed(() => {
   const failed = queryCache.getAll().find((query) => query.state.error === props.error);
   return failed?.state.data === undefined ? props.error : null;
 });
-// `loading` is the query's isPending: first data only. Background refetches and kept data never register.
-// `registersWait` is false for data beside a form the viewer can already use (the signup pickers): no Bit.
+// `loading` is true only for the first data, not for a refetch.
+// Set `registersWait` to false for data beside a form the viewer can already use.
 useWaitingWhile(() => props.loading && props.registersWait);
 /**
- * transitions.dev 14 (skeleton reveal): content that replaces the skeleton fades in and un-blurs once. The skeleton and the content
- * never share a box (no wrapper: every caller's layout stays as it is), so the content's own elements get the recipe's
- * `t-skel-reveal` class for the one animation. Content that was there at mount, or a refetch, does not animate.
+ * Content that replaces the skeleton fades in once. The class goes on the content's own elements,
+ * because a wrapper would change the caller's layout.
  */
 const instance = getCurrentInstance();
 watch(
@@ -49,7 +48,8 @@ watch(
 </script>
 
 <template>
-  <!-- `contents`: the skeleton lays out exactly as the content will, with no wrapper box of its own. The shell announces "loading" once. -->
+  <!-- `contents`: the skeleton lays out exactly as the content will, with no wrapper box of its
+       own. The shell announces "loading" once. -->
   <div v-if="loading" class="contents" aria-hidden="true" data-testid="query-skeleton">
     <slot name="skeleton"><SkeletonBlock class="h-24 w-full" /></slot>
   </div>

@@ -11,7 +11,10 @@ import type { ActiveFilter } from '../ui/table/AdminFilterBar.vue';
 import { ACTIVITY_DAY_CHOICES } from './activity';
 import type { ActivityDays, ActivityFilter } from './activity';
 
-/** The log filter row: user search, the 7 / 30 / 90-day switch, and IP and path in the filter panel (shown as chips). */
+/**
+ * The log filter row: user search, the 7 / 30 / 90-day switch, and IP and path in the filter panel
+ * (shown as chips).
+ */
 const props = defineProps<{ filter: ActivityFilter }>();
 const emit = defineEmits<{ change: [filter: ActivityFilter] }>();
 const { t } = useI18n();

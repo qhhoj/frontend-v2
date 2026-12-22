@@ -7,9 +7,8 @@ import { ROUTE_ENTER_ATTRIBUTE } from '@/lib/use-stagger';
 const segments = (path: string) => path.split('/').filter(Boolean);
 
 /**
- * A move between the tabs or sections of one page: the same params, and the paths share everything but their last segment
- * (`/contests/abc` to `/contests/abc/standings`, `/users/x/solved` to `/users/x/pp`, `/settings/profile` to
- * `/settings/security`). The page header stays, so the page does not enter again.
+ * A move between the tabs of one page: same params, and only the last path segment differs. The
+ * header stays, so the page does not animate in.
  */
 export function isSectionSwitch(to: RouteLocationNormalized, from: RouteLocationNormalized) {
   if (JSON.stringify(to.params) !== JSON.stringify(from.params)) return false;
@@ -36,11 +35,8 @@ export function pageElements(
 }
 
 /**
- * Page enter (transitions.dev 08, its entering half): when the path changes (not a query change, not the first load, not a move
- * between tabs of one page) the new page's root elements get `t-page-enter`, a short rise and fade that leaves nothing
- * transformed once it ends. `page()` returns the routed component's instance (App.vue holds it by ref). Scroll restoration,
- * focus on #main and the loading layer are the router's and are not touched. While it plays, <html> carries
- * `data-route-enter` so a PageHeader mounted in it does not stagger on top.
+ * Animates a new page in when the path changes, but not between tabs of one page.
+ * `data-route-enter` on <html> stops a `PageHeader` from staggering on top.
  */
 export function useRouteEnter(page: () => { $: ComponentInternalInstance } | null | undefined) {
   const router = useRouter();

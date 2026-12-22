@@ -5,13 +5,11 @@ import { translate } from '@/i18n';
 import { VERDICT_TONE_VARS } from '@/lib/verdicts';
 import type { Verdict } from '@/lib/verdicts';
 
-/**
- * While grading `progress` fills the ring in the positive colour; a final `verdict` fills it in its own colour, all of it, or
- * up to `share` (a partially correct score's share of the problem's points, shown as a percent in the middle).
- */
+/** A ring that fills with `progress` while grading, then with the verdict's colour. */
 const props = defineProps<{
   progress: RingProgress | null;
   verdict: Verdict;
+  /** A partial score's share of the problem's points, shown as a percent. */
   share?: number | null;
   /** Nothing to measure yet (final-only contest): an empty neutral ring, no points text. */
   isEmpty?: boolean;

@@ -26,11 +26,14 @@ interface AdminMutationOptions<Vars, Result> {
   rendered?: MaybeRefOrGetter<ReadOptions>;
 }
 
-/** Every path a refusal names: all of them count as rendered for the legacy `fieldErrors`. */
+/** Every path a refusal names, so that all of them count as rendered for `fieldErrors`. */
 const namedPaths = (error: ApiError): string[] =>
   error.issues.length > 0 ? error.issues.map((issue) => issue.field) : Object.keys(error.fields);
 
-/** One admin write: pending flag, the failure and its `refusal` (field texts for the rendered paths, the page line for the rest), and cache invalidation. */
+/**
+ * One admin write: pending flag, the failure and its `refusal` (field texts for the rendered paths,
+ * the page line for the rest), and cache invalidation.
+ */
 export function useAdminMutation<Vars, Result>(options: AdminMutationOptions<Vars, Result>) {
   const queryClient = useQueryClient();
   const isPending = ref(false);

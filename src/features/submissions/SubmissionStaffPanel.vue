@@ -32,7 +32,7 @@ interface Outcome {
   text: string;
 }
 
-/** The board redraws the lock line and the waiting looks as the clock moves; once a half minute is enough. */
+/** Redraws the lock line and the waiting looks as the clock moves. Every half minute is enough. */
 const CLOCK_REFRESH_MS = 30_000;
 const CALLS = {
   rejudge: rejudgeSubmission,
@@ -52,7 +52,7 @@ const isVisible = computed(
     holdsAnyStaffPermission(can) &&
     (hasAnyStaffAction(actions.value) || props.submission.viewer.canLock),
 );
-/** The board's order: a judging submission offers abort first, a finished one rejudge first. */
+/** A judging submission offers abort first, a finished one rejudge first. */
 const order = computed<StaffAction[]>(() =>
   isUnfinished(props.submission) ? ['abort', 'rejudge', 'reject'] : ['rejudge', 'reject', 'abort'],
 );
@@ -67,7 +67,10 @@ const outcome = ref<Outcome | null>(null);
 const viewerId = useViewerId();
 const queryClient = useQueryClient();
 
-/** What the row says about its state: an action sent against this state is not sent again while the row still says it. */
+/**
+ * What the row says about its state: an action sent against this state is not sent again while the
+ * row still says it.
+ */
 const stateKey = computed(() =>
   [
     props.submission.status,
@@ -85,7 +88,10 @@ const mutation = useAdminMutation<StaffAction, StaffAction>({
     await CALLS[action](props.submission.id);
     return action;
   },
-  /** The page's row is refetched after a write: the panel shows the new state and the live stream follows a queued row. */
+  /**
+   * The page's row is refetched after a write: the panel shows the new state and the live stream
+   * follows a queued row.
+   */
   onDone: (action) => {
     sent.value = { action, key: stateKey.value };
     void queryClient.invalidateQueries({
@@ -94,7 +100,10 @@ const mutation = useAdminMutation<StaffAction, StaffAction>({
   },
 });
 
-/** A button the account may press now: ready and not already sent for this state. Other buttons stay on screen, `aria-disabled`, and say why. */
+/**
+ * A button the account may press now: ready and not already sent for this state. Other buttons stay
+ * on screen, `aria-disabled`, and say why.
+ */
 const isReady = (action: StaffAction) => actions.value[action] === 'ready' && !isSentFor(action);
 function reasonOf(action: StaffAction): string | null {
   if (isSentFor(action)) return translate('admin.staff.reason.sent');

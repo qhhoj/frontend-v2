@@ -4,10 +4,6 @@ import type { NumberedPageMeta } from '@/api/client';
 import DataTable from '@/components/ui/DataTable.vue';
 import type { AdminColumn } from './table-columns';
 
-/**
- * The admin list table (pages/admin.md, "Data tables"): the shared `DataTable` at admin density, 40 px rows, stacking to
- * one card per row below 768 px. Props, models, events and slots are DataTable's.
- */
 const props = withDefaults(
   defineProps<{
     columns: AdminColumn[];

@@ -7,7 +7,10 @@ import { checklistGroups } from './user-access';
 import { usePermissionLabel } from './use-permission-label';
 import AdminChip from '../ui/AdminChip.vue';
 
-/** Grouped, searchable permissions. The model is the directly granted codenames; `inherited` marks the ones a role grants. Read-only lists only what is held. */
+/**
+ * Grouped, searchable permissions. The model is the directly granted codenames; `inherited` marks
+ * the ones a role grants. Read-only lists only what is held.
+ */
 const selected = defineModel<string[]>({ required: true });
 const props = defineProps<{
   catalog: readonly PermissionEntry[];
@@ -15,7 +18,7 @@ const props = defineProps<{
   readonly?: boolean;
 }>();
 const permissionLabel = usePermissionLabel();
-/** Codenames are developer text: only a superuser sees them, as a tooltip (pages/admin.md, copy rules). */
+/** Codenames are developer text, so only a superuser sees them, as a tooltip. */
 const { isSuperuser } = usePermissions();
 const searchId = useId();
 const search = ref('');

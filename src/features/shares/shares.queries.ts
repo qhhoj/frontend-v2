@@ -42,7 +42,10 @@ export const useMySharesQuery = (page: MaybeRefOrGetter<number>) => {
   });
 };
 
-/** The copies the viewer already made of one submission: the dialog's "already shared". Asked only when the dialog opens. */
+/**
+ * The copies the viewer already made of one submission: the dialog's "already shared". Asked only
+ * when the dialog opens.
+ */
 export const useSubmissionSharesQuery = (
   submissionId: MaybeRefOrGetter<string>,
   isEnabled: MaybeRefOrGetter<boolean>,

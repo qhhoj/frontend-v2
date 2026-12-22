@@ -11,7 +11,10 @@ import { useThemeStore } from '@/theme/theme.store';
 const lookKey = (look: Appearance | null) =>
   JSON.stringify(look && [look.accent, look.glass, look.glow]);
 
-/** The look the latest save sent (as `lookKey`); its answer is the one that may arrive while the user keeps choosing. */
+/**
+ * The look the latest save sent (as `lookKey`); its answer is the one that may arrive while the
+ * user keeps choosing.
+ */
 let latestSentKey: string | undefined;
 
 /**
@@ -28,7 +31,10 @@ export function forgetSentLook() {
   latestSentKey = undefined;
 }
 
-/** The one way the UI changes the look: paint at once, then save it to the account. Mode is not here (`useThemeChoice`). */
+/**
+ * The one way the UI changes the look: paint at once, then save it to the account. Mode is not here
+ * (`useThemeChoice`).
+ */
 export function useAppearanceChoice() {
   const appearance = useAppearanceStore();
   const theme = useThemeStore();
@@ -37,10 +43,16 @@ export function useAppearanceChoice() {
   /** What the controls show: the look when on, else the active theme as designed (its own preset). */
   const shown = computed(() => appearance.look ?? siteLook(theme.theme.accent));
 
-  /** Paints part of the look in this browser; from the site look it turns the look on with nothing visibly changed. Sends nothing. */
+  /**
+   * Paints part of the look in this browser; from the site look it turns the look on with nothing
+   * visibly changed. Sends nothing.
+   */
   const apply = (patch: Partial<Appearance>) => appearance.choose({ ...shown.value, ...patch });
 
-  /** Saves what is painted to the account in one request, plus `extra`; `appearance` is always the painted look. Anonymous visitors keep it in this browser. */
+  /**
+   * Saves what is painted to the account in one request, plus `extra`; `appearance` is always the
+   * painted look. Anonymous visitors keep it in this browser.
+   */
   const save = (extra: Omit<ProfilePatch, 'appearance'> = {}) => {
     latestSentKey = lookKey(appearance.look);
     return saveProfile({ ...extra, appearance: appearance.look });

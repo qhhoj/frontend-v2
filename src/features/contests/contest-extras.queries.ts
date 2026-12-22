@@ -11,7 +11,7 @@ import { useViewerId } from '@/stores/use-viewer-id';
 export const CONTEST_TAGS_KEY = ['contests', 'tags'] as const;
 /** The catalogue changes rarely (admin edits invalidate it): a read lasts five minutes. */
 const CONTEST_TAGS_STALE_MS = 5 * 60_000;
-/** Spec 3.2: the balloon queue is re-read every 10 s; vue-query pauses intervals while the tab is in the background. */
+/** The balloon queue's poll interval. Polling pauses while the tab is in the background. */
 export const BALLOON_POLL_MS = 10_000;
 const MAX_RETRIES = 2;
 

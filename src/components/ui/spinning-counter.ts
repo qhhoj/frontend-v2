@@ -1,9 +1,7 @@
 /* eslint-disable id-length -- ported from the transitions.dev recipe and kept close to its source, so a recipe update diffs cleanly (short names are its maths). */
 /**
- * transitions.dev 26 (spinning counter), the script half, ported from the recipe: every digit is a drum of 0-9 that rolls through
- * the numbers up to its target, the neighbours sitting behind it smaller, fainter and blurrier, and the target landing with an
- * anticipation and a spring past 100%. The CSS half (`t-reel*`, the `--reel-*` tokens) is theme/transitions/spinning-counter.css.
- * AnimatedNumber `variant="spin"` is the one user; it never calls `roll` under reduced motion or in low-power mode.
+ * The script half of the spinning counter; the CSS half is theme/transitions/spinning-counter.css.
+ * Callers must not call `roll` with reduced motion or in low-power mode.
  */
 const STEP = (50 * Math.PI) / 180; // drum angle between two digits
 const ENTER_MS = 120; // rest to rolling
@@ -53,7 +51,10 @@ function token(name: string, fallback: number): number {
   return Number.isNaN(value) ? fallback : value;
 }
 
-/** Lengths are in em (blur is a max() curve on the font size), so they are measured in px on the drum itself and follow the number's size. */
+/**
+ * Lengths are in em (blur is a max() curve on the font size), so they are measured in px on the
+ * drum itself and follow the number's size.
+ */
 function length(el: HTMLElement, name: string, fallbackEm: number): number {
   const probe = document.createElement('span');
   probe.style.cssText = `position:absolute;visibility:hidden;width:var(${name})`;
@@ -116,7 +117,10 @@ const WAVE_TROUGH = (() => {
   return -low;
 })();
 
-/** One column per digit (a hidden sizer for the width plus ten stacked cells); other characters are plain separators. */
+/**
+ * One column per digit (a hidden sizer for the width plus ten stacked cells); other characters are
+ * plain separators.
+ */
 export function buildColumns(el: HTMLElement, text: string): Column[] {
   el.replaceChildren();
   const cols: Column[] = [];
@@ -248,8 +252,8 @@ function landing(
 }
 
 /**
- * Builds the drums for `to` in `el` and rolls them from the digits of `from` (aligned from the right). Returns a function that
- * cancels it (the drums then stay where they are: call `rest` or `buildColumns` again).
+ * Rolls the digits from `from` to `to`, aligned from the right. The returned function cancels and
+ * leaves the drums where they are.
  */
 export function roll(el: HTMLElement, from: string, to: string): () => void {
   const cols = buildColumns(el, to);

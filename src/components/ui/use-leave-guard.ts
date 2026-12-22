@@ -4,8 +4,8 @@ import { onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router';
 import type { RouteLocationNormalized } from 'vue-router';
 
 /**
- * The destination the viewer has agreed to leave for. Shared by every guard of the route: one answer covers every dirty
- * form on the page, and it is cleared once the repeated navigation finishes or is cancelled.
+ * The path the viewer agreed to leave for. All guards of a route share it, so one answer covers
+ * every dirty form.
  */
 let approvedPath: string | null = null;
 
@@ -13,9 +13,8 @@ const isSameParams = (to: RouteLocationNormalized, from: RouteLocationNormalized
   JSON.stringify(to.params) === JSON.stringify(from.params);
 
 /**
- * Leaving the route (or closing the tab) with unsaved changes asks first. In the app the question is `AdminLeaveDialog`
- * (or `AdminLeaveGuard`, which wires both); a reload or close gets the browser's own prompt.
- * `isDirty` is read on every attempt. Leave repeats the navigation once for every dirty form on the route; Stay keeps the changes.
+ * Asks before a route change or tab close loses unsaved changes.
+ * The caller shows the in-app question; a reload or close gets the browser's prompt.
  */
 export function useLeaveGuard(isDirty: MaybeRefOrGetter<boolean>) {
   const router = useRouter();
@@ -37,7 +36,8 @@ export function useLeaveGuard(isDirty: MaybeRefOrGetter<boolean>) {
   }
 
   onBeforeRouteLeave(askBeforeLeaving);
-  // The same component shown for another entity (`:code`, `:key`) is an update, not a leave; a query-only change is not.
+  // The same component shown for another entity (`:code`, `:key`) is an update, not a leave; a
+  // query-only change is not.
   onBeforeRouteUpdate((to, from) => (isSameParams(to, from) ? true : askBeforeLeaving(to)));
 
   function leaveAnyway() {

@@ -14,10 +14,8 @@ import { useContestProblem } from './use-contest-problem';
 import { viewerStatusOf } from './viewer-status';
 
 /**
- * The facts of the problem as the header's `#meta` chips, at every width (the facts card is gone): the group, the three
- * limits (each in its own ink), the file I/O names when the problem uses files, and the viewer's status. Inside the
- * viewer's contest the points are the contest's and the status is the viewer's own cell. The chips of a status say
- * something (solved, tried); the rest are facts.
+ * The problem's facts as header chips. Inside the viewer's contest, the points and the status are
+ * the contest's.
  */
 const props = defineProps<{
   problem: ProblemDetail;

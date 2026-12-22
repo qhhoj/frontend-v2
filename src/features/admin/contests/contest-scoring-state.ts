@@ -2,7 +2,10 @@ import type { ContestPatch } from '@/api/types/contest-editing';
 import type { ContestFormatName } from '@/api/types/contests';
 import { freezesInFormat } from '@/lib/board-freeze';
 
-/** The contest fields whose change makes the backend rescore every participation (`scoringOf` in the editing service). */
+/**
+ * The contest fields whose change makes the backend rescore every participation (`scoringOf` in the
+ * editing service).
+ */
 const SCORING_FIELDS = [
   'formatName',
   'formatConfig',
@@ -28,8 +31,8 @@ export type FreezeState =
   | { kind: 'frozen'; since: Date };
 
 /**
- * The ranking freeze as a state (mirrors backend `frozenTime`): a format that never freezes, no window set, due at a time,
- * or on now. A freeze outlives the end of the contest until the window is set to 0.
+ * Mirrors backend `frozenTime`. A freeze outlives the end of the contest until the window is set to
+ * 0.
  */
 export function freezeStateOf(
   contest: {

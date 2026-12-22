@@ -10,9 +10,8 @@ export interface AdminSection {
 }
 
 /**
- * The section navigation of a long form. `rail`: a sticky "Trên trang này" list beside the form (≥ 1280 px), marking the
- * section in view. `select`: a "Đi tới mục" select above the form (below 1280 px). Both scroll to the section and move
- * focus to it, never through the URL hash (the router would see a navigation).
+ * The section navigation of a long form. It moves focus to the section and never uses the URL hash,
+ * because the router would see a navigation.
  */
 const props = withDefaults(defineProps<{ sections: AdminSection[]; mode?: 'rail' | 'select' }>(), {
   mode: 'rail',

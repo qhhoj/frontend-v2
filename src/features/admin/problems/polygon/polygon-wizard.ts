@@ -24,8 +24,8 @@ export type WizardState =
   | { step: 'link'; link: string }
   | ({ step: 'configure' } & ConfigureSetup)
   /**
-   * After a reload, or once a sync repairs the imported problem, only the job id is known: no body to retry with and
-   * no setup to edit (a sync runs on the link's saved options); a new job can still be followed.
+   * After a reload, or after a sync repairs the problem, only the job id is known, so there is no
+   * body to retry with.
    */
   | {
       step: 'progress';

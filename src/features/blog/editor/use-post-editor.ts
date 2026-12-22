@@ -36,8 +36,8 @@ const isSame = (first: unknown, second: unknown) =>
   JSON.stringify(first) === JSON.stringify(second);
 
 /**
- * The form follows the post on screen: blank for a new post, filled once per post id (the router reuses this page between
- * `/blog/new` and each `/blog/:id/edit`). `baseline` is what the server holds, so a save sends only the changes.
+ * The router reuses the page between posts, so the form fills once per post id. `baseline` is what
+ * the server holds, so a save sends only the changes.
  */
 function usePostFormState(postId: () => string | null, post: () => PostDetail | undefined) {
   const form = reactive<PostForm>(emptyPostForm());
@@ -70,7 +70,10 @@ function usePostFormState(postId: () => string | null, post: () => PostDetail | 
   return { form, baseline, fill, isFilled };
 }
 
-/** `draft` saves as a draft; `publish` makes a draft public now and keeps a chosen schedule; `keep` saves the visibility as chosen. */
+/**
+ * `draft` saves as a draft; `publish` makes a draft public now and keeps a chosen schedule; `keep`
+ * saves the visibility as chosen.
+ */
 export type SaveIntent = 'draft' | 'publish' | 'keep';
 
 const isLive = (post: PostDetail) =>
@@ -103,8 +106,8 @@ function usePublishMode(form: PostForm, baseline: Ref<PostForm | null>, isPostLi
 }
 
 /**
- * The create or edit request; a save that leaves the post live opens it. A draft or scheduled one stays in the editor, and so
- * does one with text typed since it was sent.
+ * The create or edit request; a save that leaves the post live opens it. A draft or scheduled one
+ * stays in the editor, and so does one with text typed since it was sent.
  */
 function usePostWriter(
   postId: () => string | null,
@@ -141,8 +144,8 @@ function usePostWriter(
 }
 
 /**
- * The blog post editor (legacy `BlogPostCreate` / `BlogPostEdit`): `postId` null writes a new post, for the organization
- * chosen in `organization` (a slug; null for a personal post).
+ * `postId` null writes a new post. `organization` is the slug to write for, or null for a personal
+ * post.
  */
 export function usePostEditor(postId: () => string | null, organization: Ref<string | null>) {
   const rights = usePostFieldRights();

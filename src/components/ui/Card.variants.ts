@@ -1,7 +1,6 @@
 /**
- * Card recipes. `card`, the page card, is shadcn-vue's card: card colour, hairline, the smallest shadow.
- * `inset` is a grey tile inside a card. `flat` is a card without the shadow (admin forms and tables). `plain` has no chrome: one
- * section inside a card that another part draws (the blog rail).
+ * `card` is the page card, `inset` a grey tile inside a card, `flat` a card without a shadow, and
+ * `plain` has no chrome.
  */
 export const CARD_VARIANTS = {
   card: 'card-surface rounded-card text-card-foreground',
@@ -12,11 +11,7 @@ export const CARD_VARIANTS = {
 
 export type CardVariant = keyof typeof CARD_VARIANTS;
 
-/**
- * An `interactive` card (a whole card that is a link or opens something): on hover it lifts 2 px and its shadow deepens, over the
- * motion tokens. No tilt (transitions.dev 19 is too much for a list of cards). The lift is left out in low-power mode, where
- * transitions are off, and under reduced motion (`motion-safe`); the shadow still changes.
- */
+/** For a card that is a link or opens something. It lifts on hover, but not with reduced motion. */
 export const CARD_INTERACTIVE =
   'transition-[transform,box-shadow] duration-(--duration-fast) ease-(--ease-smooth-out) hover:shadow-md motion-safe:[:root:not([data-low-power])_&]:hover:-translate-y-0.5';
 

@@ -61,7 +61,10 @@ function setRange(pointsMin: number | null, pointsMax: number | null) {
 }
 const setMin = (value: number | null) => setRange(value, props.max);
 const setMax = (value: number | null) => setRange(props.min, value);
-/** A handle cannot pass the other one; the input is put back where the value is, so the thumb never drifts. A handle at its end of the track means "no bound". */
+/**
+ * A handle cannot pass the other one; the input is put back where the value is, so the thumb never
+ * drifts. A handle at its end of the track means "no bound".
+ */
 function slide(event: Event, edge: 'low' | 'high') {
   const input = event.target as HTMLInputElement;
   const value = Number(input.value);

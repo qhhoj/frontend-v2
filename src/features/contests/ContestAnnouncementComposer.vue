@@ -13,8 +13,8 @@ import AnnouncementPreview from '@/features/admin/contests/announcements/Announc
 import { useAnnouncementComposer } from '@/features/admin/contests/announcements/use-announcement-composer';
 
 /**
- * The organisers' composer at the top of the public Announcements tab: the admin composer's draft and post, in the
- * public look, with the admin one's preview and six rows. Says who it reaches: the contestants when the contest pushes announcements, else nobody until it is turned on.
+ * The organisers' composer on the public Announcements tab. It reaches contestants only when the
+ * contest pushes announcements.
  */
 const props = defineProps<{ contest: ContestDetail }>();
 const { title, description, post, errors, submit } = useAnnouncementComposer(

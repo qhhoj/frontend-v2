@@ -10,7 +10,11 @@ import UserAvatar from '@/mascot/avatar/UserAvatar.vue';
 import { useLocaleStore } from '@/stores/locale.store';
 import type { MemberColumn } from './MemberRows.vue';
 
-/** The members tab's table (the overview card keeps the compact `MemberRows`). Columns after the first hide below `md`: a narrow screen keeps rank, user and the first number. A row opens the profile. */
+/**
+ * The members tab's table (the overview card keeps the compact `MemberRows`). Columns after the
+ * first hide below `md`: a narrow screen keeps rank, user and the first number. A row opens the
+ * profile.
+ */
 const props = defineProps<{ members: OrganizationMember[]; columns: MemberColumn[] }>();
 const { t } = useI18n();
 const locale = useLocaleStore();

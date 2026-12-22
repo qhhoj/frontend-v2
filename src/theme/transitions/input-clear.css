@@ -1,6 +1,6 @@
-/* transitions.dev 13 input clear with dissolve (.claude/skills/transitions-dev/13-input-clear-dissolve.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* Reduced form: a copy of the cleared text (`t-clear-out`) flies down, blurs and fades over the box, which is already empty.
-   No per-word glow or falling placeholder. SearchInput.vue removes the copy after `--clear-out-dur`. */
+/* The transitions.dev input clear recipe, with the motion tokens of theme/motion.css. */
+/* A copy of the cleared text (`t-clear-out`) flies down and fades over the box. SearchInput.vue
+   removes it after `--clear-out-dur`. */
 :root {
   --clear-out-dur: var(--duration-slow);
   --clear-out-fly: var(--distance-medium);

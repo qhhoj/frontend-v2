@@ -4,7 +4,10 @@ import { failureTextOf, hasIssueCode } from '../ui/admin-errors';
 import type { AdminQueryKey } from '../ui/use-admin-mutation';
 import { allJoinRequestsKey } from './join-requests.queries';
 
-/** A decision moves one request out of the pending queue and may add a member, so both the cross-organization queue and that organization's own lists go stale. */
+/**
+ * A decision moves one request out of the pending queue and may add a member, so both the
+ * cross-organization queue and that organization's own lists go stale.
+ */
 export const staleAfterDecision = (slug: string): AdminQueryKey[] => [
   allJoinRequestsKey,
   ['organizations', 'requests', slug],

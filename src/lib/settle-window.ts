@@ -1,7 +1,6 @@
 /**
- * How a burst of events settles:
- * - `trailing`: once no event arrived for the window (tickets, notifications);
- * - `fixed`: the window starts at the first event and does not stretch (the submission list, which a busy feed never lets go quiet).
+ * `trailing` settles when no event arrives for the window. `fixed` starts the window at the first
+ * event, so that a busy feed still settles.
  */
 export type SettleMode = 'trailing' | 'fixed';
 

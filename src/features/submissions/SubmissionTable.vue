@@ -40,7 +40,10 @@ const props = withDefaults(
     highlightIds?: ReadonlySet<string>;
     /** Problem code to the contest letter, shown before the name (contest lists only). */
     problemLabels?: Record<string, string>;
-    /** Rows picked for the diff, in pick order; given only to signed-in viewers of the list page (shows the "Chọn" column). */
+    /**
+     * Rows picked for the diff, in pick order; given only to signed-in viewers of the list page
+     * (shows the "Chọn" column).
+     */
     pickedIds?: readonly string[];
     /** Rank of the first row; given, a leading "#" column numbers the rows (the best-submissions ranking). */
     rankStart?: number;

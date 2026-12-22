@@ -43,7 +43,10 @@ const board = computed(() =>
     ? boardAt(index.value, elapsed.value, context.value, virtualRow.value ? [virtualRow.value] : [])
     : null,
 );
-/** The real board is ranked on its own (1, 2, 3…), as the contest's own ranking; the run's board keeps the merged ranks. */
+/**
+ * The real board is ranked on its own (1, 2, 3…), as the contest's own ranking; the run's board
+ * keeps the merged ranks.
+ */
 const realRows = computed(() =>
   rankRows((board.value?.rows ?? []).filter((row) => row.kind === 'real')),
 );

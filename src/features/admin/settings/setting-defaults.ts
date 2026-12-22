@@ -19,7 +19,10 @@ const SCALAR_KINDS: readonly SettingKind['kind'][] = [
   'url',
 ];
 
-/** A secret's `default` reads `{ set: false }`, and OAuth or webhook values are no single box: only plain settings can be reset. */
+/**
+ * A secret's `default` reads `{ set: false }`, and OAuth or webhook values are no single box: only
+ * plain settings can be reset.
+ */
 export const canResetToDefault = (setting: Setting) =>
   !setting.hasSecret && SCALAR_KINDS.includes(SETTING_KINDS[setting.key].kind);
 

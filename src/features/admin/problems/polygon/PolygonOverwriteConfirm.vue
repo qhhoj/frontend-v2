@@ -5,7 +5,10 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import type { PolygonProblem } from '@/api/types/polygon';
 import { packageRevisionOf } from './polygon-preview';
 
-/** An update import's confirmation, as the panel's "Đồng bộ và ghi đè": what the package replaces in `code` and what is kept. */
+/**
+ * An update import's confirmation, as the panel's "Đồng bộ và ghi đè": what the package replaces in
+ * `code` and what is kept.
+ */
 const props = defineProps<{
   code: string;
   problem: PolygonProblem;

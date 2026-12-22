@@ -10,7 +10,7 @@ import { LOW_POWER_PREFERENCES } from '@/theme/low-power';
 import type { LowPowerPreference } from '@/theme/low-power';
 import { useLowPowerStore } from '@/theme/low-power.store';
 
-/** Board M10C: three cards (each with a small preview), what "on" changes, and where the choice is kept. */
+/** Three choices with a small preview each, what "on" changes, and where the choice is kept. */
 const lowPower = useLowPowerStore();
 const EFFECT_KEYS = ['motion', 'bit', 'replay', 'ranking', 'editor'] as const;
 const machineKey = computed(() => (lowPower.isWeak ? 'lowPower.machineOn' : 'lowPower.machineOff'));

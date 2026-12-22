@@ -13,9 +13,8 @@ export type CreationOwner = Pick<
 >;
 
 /**
- * The organizations the viewer may create this kind in, as `GET /organizations?canCreate=<kind>` lists them (the backend
- * decides: an administrator holding the create right). Idle for a viewer whose session has no organization scope; its
- * `kind` is in the key, as a problem list is not a contest list.
+ * The backend decides which organizations these are. `kind` is in the query key, because the lists
+ * for problems and contests differ.
  */
 export function useCreationOwnersQuery(kind: CreationKind) {
   const viewer = useViewerId();
@@ -29,8 +28,9 @@ export function useCreationOwnersQuery(kind: CreationKind) {
 }
 
 /**
- * The owner a create form starts with: the organization named in the link (`?organization=<slug>`), else the only or first
- * organization for a viewer who cannot create site-wide, else the site (`null`).
+ * The owner a create form starts with: the organization named in the link (`?organization=<slug>`),
+ * else the only or first organization for a viewer who cannot create site-wide, else the site
+ * (`null`).
  */
 export function initialOwner(
   owners: readonly CreationOwner[],

@@ -3,8 +3,9 @@ import { CircleAlert } from '@lucide/vue';
 import { FieldError } from '@/components/shadcn/field';
 
 /**
- * A field's error line (shadcn `FieldError`): icon and text, `id` named by the control's `aria-describedby`. `scale="admin"` is
- * the admin forms' variant, kept until the admin area moves to one line.
+ * A field's error line (shadcn `FieldError`): icon and text, `id` named by the control's
+ * `aria-describedby`. `scale="admin"` is the admin forms' variant, kept until the admin area moves
+ * to one line.
  */
 withDefaults(defineProps<{ id: string; message: string; scale?: 'meta' | 'admin' }>(), {
   scale: 'meta',

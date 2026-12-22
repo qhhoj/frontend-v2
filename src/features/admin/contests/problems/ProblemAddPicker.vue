@@ -10,10 +10,6 @@ import { INPUT } from '../../ui/controls';
 const MIN_SEARCH = 2;
 const RESULTS = 8;
 
-/**
- * Adds a problem from the box above the table: typing searches codes and names among the problems this account may see
- * and lists the matches to pick; Enter still adds the exact code typed. The placeholder says so; the label is for readers.
- */
 const props = defineProps<{
   listedIds: string[];
   isFull: boolean;

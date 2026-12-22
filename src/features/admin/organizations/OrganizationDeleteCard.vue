@@ -13,7 +13,10 @@ import { useAdminMutation } from '../ui/use-admin-mutation';
 /** Superusers only (the backend refuses everyone else): a soft delete, confirmed by typing the slug. */
 const props = defineProps<{
   slug: string;
-  /** The page leaves the editor; awaited before the organization queries refresh, so the deleted slug is never refetched. */
+  /**
+   * The page leaves the editor; awaited before the organization queries refresh, so the deleted
+   * slug is never refetched.
+   */
   onDeleted: () => Promise<unknown>;
 }>();
 const queryClient = useQueryClient();

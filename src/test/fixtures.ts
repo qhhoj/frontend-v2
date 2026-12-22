@@ -326,7 +326,10 @@ export const rankingRow = (
 });
 
 export const SCRATCH_ID = '0192a000-0000-7000-8000-0000000000f2';
-/** A file-only language that takes up to 5 MB of `.sb3`. Not part of `problemMeta()` so existing lists stay as they are. */
+/**
+ * A file-only language that takes up to 5 MB of `.sb3`. Not part of `problemMeta()` so existing
+ * lists stay as they are.
+ */
 export const scratchLanguage = (overrides: Partial<Language> = {}): Language =>
   languageItem(SCRATCH_ID, 'SCRATCH', 'Scratch 3', {
     fileOnly: true,

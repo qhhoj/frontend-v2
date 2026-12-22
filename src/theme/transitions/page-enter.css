@@ -1,5 +1,6 @@
-/* transitions.dev 08 page side-by-side (.claude/skills/transitions-dev/08-page-side-by-side.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* Reduced form: the recipe slides two side-by-side pages; a router view has no second page to slide out, so this is its entering half only (a short rise and fade of the new page, as a keyframe with no fill: nothing stays transformed). useRouteEnter (features/shell/use-route-enter.ts) puts `t-page-enter` on the new page's root elements. The blur is left out: a filter on a whole page is costly and makes it the containing block of fixed children while it runs. */
+/* The transitions.dev page side-by-side recipe, with the motion tokens of theme/motion.css. */
+/* Only the entering half, because a router view has no second page to slide out. No blur: a filter
+   on a whole page is costly and becomes the containing block of fixed children. */
 :root {
   --page-slide-dur: var(--duration-fast);
   --page-slide-distance: var(--distance-base);

@@ -4,7 +4,7 @@ import type { MaybeRefOrGetter } from 'vue';
 import { fetchFlatpage } from '@/api/flatpages.api';
 import { useViewerId } from '@/stores/use-viewer-id';
 
-/** Members-only pages answer per session (E21). */
+/** Members-only pages answer per session. */
 export const useFlatpageQuery = (path: MaybeRefOrGetter<string>) => {
   const viewer = useViewerId();
   return useQuery({

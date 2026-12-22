@@ -15,8 +15,9 @@ import { chooseFormat, COMMON_FORMATS } from '../format-config';
 import ContestBasicTime from './ContestBasicTime.vue';
 
 /**
- * The Basic view ("Cơ bản"): key and name, start and end, the scoring format and the ranking's visibility. Creating shows
- * only key, name and time; "Hiển thị" is the summary's switch, not a field.
+ * The Basic view ("Cơ bản"): key and name, start and end, the scoring format and the ranking's
+ * visibility. Creating shows only key, name and time; "Hiển thị" is the summary's switch, not a
+ * field.
  */
 const form = defineModel<ContestForm>({ required: true });
 const props = defineProps<{

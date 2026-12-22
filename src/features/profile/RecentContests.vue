@@ -6,7 +6,10 @@ import { NO_VALUE, signedScore } from '@/lib/format';
 import { recentContestColumns, recentContests } from './recent-contests';
 import type { RecentContestRow } from './recent-contests';
 
-/** The last contests a viewer may see, newest first; a table from `sm`, cards below it. Renders nothing without history. */
+/**
+ * The last contests a viewer may see, newest first; a table from `sm`, cards below it. Renders
+ * nothing without history.
+ */
 const props = defineProps<{ history: RatingHistoryEntry[] }>();
 const RECENT_COUNT = 5;
 const rows = computed(() => recentContests(props.history, RECENT_COUNT));

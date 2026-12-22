@@ -7,7 +7,10 @@ export type ActivityRequest = Omit<QueryOf<'/admin/user-activity/logs'>, 'page'>
 export const fetchActivityLogs = (request: ActivityRequest & { page: number }) =>
   apiGetPage('/admin/user-activity/logs', { query: { ...request } });
 
-/** A plain download link: the GET carries the session cookie, and the backend streams the CSV (at most 100 000 rows, newest first). */
+/**
+ * A plain download link: the GET carries the session cookie, and the backend streams the CSV (at
+ * most 100 000 rows, newest first).
+ */
 export const activityExportUrl = (request: ActivityRequest) =>
   apiUrl('/admin/user-activity/logs/export', { query: { ...request } });
 

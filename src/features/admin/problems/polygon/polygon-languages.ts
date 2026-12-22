@@ -32,9 +32,8 @@ export function tutorialCandidates(statements: Statement[], choice: LanguageChoi
 }
 
 /**
- * Whether `PolygonLanguageFields` draws the field an error is keyed by (`main`, `others`, `other:<language>`, `tutorial`):
- * none for fewer than two statements, a statement's select only when the choice has it, the tutorial's only for two or
- * more candidates and only while the tutorial is imported. An error for a field it does not draw belongs on the page line.
+ * Whether `PolygonLanguageFields` draws the field that an error is keyed by. An error for a field
+ * it does not draw belongs on the page line.
  */
 export function isLanguageFieldDrawn(
   field: string,
@@ -72,8 +71,8 @@ export function settleLanguageChoice(
 }
 
 /**
- * The choice with a select for every statement now on offer (a refusal named one new on Polygon): each new one takes its
- * default; the main statement and the tutorial stay as they are, so an empty main still asks to be picked.
+ * Gives each new statement its default. The main statement and the tutorial stay, so an empty main
+ * still asks to be picked.
  */
 export function withEveryStatement(
   statements: Statement[],
@@ -86,7 +85,10 @@ export function withEveryStatement(
   return { ...choice, others };
 }
 
-/** Vietnamese, else English, else the first statement is the main one; English and Vietnamese others become translations. */
+/**
+ * Vietnamese, else English, else the first statement is the main one; English and Vietnamese others
+ * become translations.
+ */
 export function defaultLanguageChoice(statements: Statement[]): LanguageChoice {
   const languages = statements.map(({ language }) => language);
   const main = MAIN_PREFERENCE.find((language) => languages.includes(language)) ?? '';
@@ -106,7 +108,10 @@ export function repeatedLanguages(choice: LanguageChoice): string[] {
     .map(([language]) => language);
 }
 
-/** "Đề khác đã là …" under each statement that repeats a site language, keyed as `PolygonLanguageFields` takes errors. */
+/**
+ * "Đề khác đã là …" under each statement that repeats a site language, keyed as
+ * `PolygonLanguageFields` takes errors.
+ */
 export function repeatedLanguageErrors(choice: LanguageChoice): Record<string, string> {
   const errors: Record<string, string> = {};
   for (const language of repeatedLanguages(choice))

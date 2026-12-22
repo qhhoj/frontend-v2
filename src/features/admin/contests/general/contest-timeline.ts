@@ -27,10 +27,7 @@ export interface TimelineInput {
 const MINUTE_MS = 60_000;
 const timeOf = (iso: string | null) => (iso ? Date.parse(iso) : Number.NaN);
 
-/**
- * The bar above the date fields: registration, start, freeze, end and judging lock placed by time between the earliest and
- * the latest of them. Null until start and end are both set, with end after start.
- */
+/** Null until both start and end are set, with the end after the start. */
 export function timelineOf(input: TimelineInput): Timeline | null {
   const start = timeOf(input.startTime);
   const end = timeOf(input.endTime);

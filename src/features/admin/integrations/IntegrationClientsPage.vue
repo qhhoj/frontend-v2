@@ -60,8 +60,8 @@ function askToRevoke(client: IntegrationClient) {
 const confirmRevoke = () => pending.value && void revoke.run(pending.value);
 const tableRegion = () => document.getElementById('integration-table');
 /**
- * The create form lives in a drawer. A minted key closes it; the reveal-once dialog opens once the drawer has gone, so the
- * drawer's focus return does not pull focus out of the dialog.
+ * The create form lives in a drawer. A minted key closes it; the reveal-once dialog opens once the
+ * drawer has gone, so the drawer's focus return does not pull focus out of the dialog.
  */
 const isCreateOpen = ref(false);
 const closeCreate = () => {

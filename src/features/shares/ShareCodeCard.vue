@@ -12,10 +12,7 @@ import { showCode } from '@/components/code-highlight';
 import { formatFileSize } from '@/lib/format';
 import { normalizeNewlines, sourceLineCount } from '@/lib/source';
 
-/**
- * The code of a share: line numbers on the left, the highlighted text (plain first, coloured once the language's parser has
- * loaded). The card header holds the file's facts and the three things to do with it (raw, download, copy).
- */
+/** The code shows as plain text first and is coloured once the language's parser loads. */
 const props = defineProps<{ share: ShareView }>();
 const source = computed(() => normalizeNewlines(props.share.source));
 const block = ref<HTMLElement | null>(null);

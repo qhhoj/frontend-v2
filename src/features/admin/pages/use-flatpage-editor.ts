@@ -39,8 +39,8 @@ interface SaveRequest {
 }
 
 /**
- * The form of the page on screen and the `baseline` it was filled from. Changes are counted and sent against the baseline,
- * so a copy that arrives while something is typed never sends the other fields' old text back; a clean form follows it.
+ * Changes are counted and sent against the `baseline`, so a save never sends old text back for
+ * untouched fields. A clean form follows newer copies.
  */
 function useFollowingForm(pageId: () => string | null, page: Ref<FlatpageAdmin | null>) {
   const form = reactive<FlatpageBody>({ ...BLANK_FORM });

@@ -2,7 +2,10 @@ import { FINISHED_STATUSES } from '@/api/types/submissions';
 import type { CaseStatus, SubmissionResult, SubmissionStatus } from '@/api/types/submissions';
 
 export type VerdictTone = 'ac' | 'pc' | 'wa' | 'tle' | 'rte' | 'ce' | 'pending';
-/** `PC` (partially correct) is not a judge status: the frontend derives it from an AC that earned less than its maximum. */
+/**
+ * `PC` (partially correct) is not a judge status: the frontend derives it from an AC that earned
+ * less than its maximum.
+ */
 export const PARTIAL_CODE = 'PC';
 export type VerdictCode = SubmissionResult | SubmissionStatus | typeof PARTIAL_CODE;
 export interface Verdict {
@@ -11,7 +14,6 @@ export interface Verdict {
   labelKey: string;
 }
 
-/** Legacy colour groups (program spec): TLE/MLE amber, RTE/OLE/IR violet, CE and system outcomes slate. */
 /** One tone per code: the single source for verdict colours (badges, chips, result bars). */
 export const VERDICT_TONES: Record<VerdictCode, VerdictTone> = {
   AC: 'ac',
@@ -53,12 +55,18 @@ export const VERDICT_TONE_VARS: Record<VerdictTone, string> = {
   ce: '--qh-verdict-ce',
   pending: '--qh-verdict-pending',
 };
-/** The solid verdict block of a submission row (white text on a saturated fill); pending keeps the soft tint. System outcomes (IE, AB) are the dark `sys` block. */
+/**
+ * The solid verdict block of a submission row (white text on a saturated fill); pending keeps the
+ * soft tint. System outcomes (IE, AB) are the dark `sys` block.
+ */
 export type BlockTone = VerdictTone | 'sys';
 const SYSTEM_CODES: readonly VerdictCode[] = ['IE', 'AB'];
 export const BLOCK_TONE_CLASSES: Record<BlockTone, string> = {
   ac: 'bg-verdict-ac-solid text-on-verdict-solid',
-  /** The partial ink is dark on light themes and pale on dark ones, so the text takes the card colour to stay readable on both. */
+  /**
+   * The partial ink is dark on light themes and pale on dark ones, so the text takes the card
+   * colour to stay readable on both.
+   */
   pc: 'bg-verdict-partial text-card',
   wa: 'bg-verdict-wa-solid text-on-verdict-solid',
   tle: 'bg-verdict-tle-solid text-on-verdict-solid',
@@ -89,8 +97,8 @@ export function verdictOf({
 }
 
 /**
- * The one partial rule: the judge accepted it (AC) but it earned less than its maximum. A test compares its points with
- * its total, a submission its points with the problem's points. Unknown points or maximum are never partial.
+ * Partial means accepted (AC) with less than the maximum. Unknown points or maximum are never
+ * partial.
  */
 export function isPartial(
   code: VerdictCode,
@@ -101,8 +109,8 @@ export function isPartial(
 }
 
 /**
- * The verdict of one submission as shown to people: `verdictOf`, with a partial AC shown as PC. An AC is full only as
- * the backend's `IS_SOLVED` is: its cases earned their whole total too, whatever its points. Not for counts or stats.
+ * A partial AC shows as PC. An AC is full only if its cases earned their whole total, as in the
+ * backend's `IS_SOLVED`. Not for counts or stats.
  */
 export function submissionVerdictOf(row: {
   status: SubmissionStatus;

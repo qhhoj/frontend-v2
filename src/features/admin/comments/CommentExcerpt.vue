@@ -2,7 +2,10 @@
 import type { AdminCommentItem } from '@/api/types/comments';
 import UserName from '@/components/UserName.vue';
 
-/** A moderated comment in a table cell: its author, then two lines of its text; the default slot adds notes under it. */
+/**
+ * A moderated comment in a table cell: its author, then two lines of its text; the default slot
+ * adds notes under it.
+ */
 defineProps<{
   comment: Pick<AdminCommentItem['comment'], 'author' | 'excerpt'>;
 }>();

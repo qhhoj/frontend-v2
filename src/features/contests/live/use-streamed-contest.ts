@@ -6,9 +6,8 @@ import { useCurrentContest } from '../bar/use-current-contest';
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 
 /**
- * The contest whose announcements the app shell streams: the viewer's current contest (`useCurrentContest`) until the
- * contest's own end, when pushes stop (a virtual run goes on after it). A timer turns it null at that end. Contest pages
- * read it to leave that contest's stream to the shell; `isPending` holds while the current contest is unknown.
+ * The contest whose announcements the app shell streams, or null after its end, when pushes stop.
+ * Contest pages leave that stream to the shell.
  */
 export function useStreamedContest() {
   const { current, isPending } = useCurrentContest();

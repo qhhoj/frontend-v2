@@ -30,7 +30,10 @@ export class FakeEventSource {
     this.listeners.get(type)?.forEach((listener) => listener(event));
   }
 
-  /** The connection broke; `retrying` keeps it CONNECTING (browser reconnects), otherwise the browser gave up (refused or closed by the server). */
+  /**
+   * The connection broke; `retrying` keeps it CONNECTING (browser reconnects), otherwise the
+   * browser gave up (refused or closed by the server).
+   */
   fail(retrying = false) {
     this.readyState = retrying ? 0 : FakeEventSource.CLOSED;
     this.emit('error', '', true);

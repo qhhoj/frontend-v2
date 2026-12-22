@@ -13,7 +13,10 @@ import { useRevisionsQuery } from './comments.queries';
 import { unifiedDiff, versionsOf } from './revision-versions';
 import type { CommentVersion } from './revision-versions';
 
-/** A comment's edit history: the versions newest first, and the chosen one as its changes (unified −/+ diff) or its full Markdown. */
+/**
+ * A comment's edit history: the versions newest first, and the chosen one as its changes (unified
+ * −/+ diff) or its full Markdown.
+ */
 const props = defineProps<{ commentId: string }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const { t } = useI18n();

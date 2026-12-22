@@ -13,11 +13,17 @@ export interface AdminViewer extends PermissionHolder {
   adminCapabilities?: Partial<Schemas['AdminCapabilitiesResponse']>;
 }
 
-/** A yes/no right, or a creation scope that opens the screen when it reaches anywhere (site-wide or an organization). */
+/**
+ * A yes/no right, or a creation scope that opens the screen when it reaches anywhere (site-wide or
+ * an organization).
+ */
 const isGranted = (value: boolean | Schemas['CreationScopeResponse'] | undefined): boolean =>
   typeof value === 'object' ? value.site || value.organizations : value === true;
 
-/** What opens an admin screen: any permission of the rule, or the object right (the server still checks each object). */
+/**
+ * What opens an admin screen: any permission of the rule, or the object right (the server still
+ * checks each object).
+ */
 export interface AdminAccess {
   /** `null`: anyone who may enter `/admin`. */
   permission: PermissionRule | null;
@@ -36,8 +42,8 @@ const ENTRY_RULES: AdminAccess[] = Object.values(ADMIN_SCREENS).filter(
 );
 
 /**
- * Who sees `/admin` at all: whoever can use at least one admin screen (an authoring or moderation permission, or
- * an organization to administer). Staff keep the dashboard even without one. The staff flag is not required.
+ * Whoever can use at least one admin screen may enter `/admin`, and staff always may. The staff
+ * flag is not required.
  */
 export const canEnterAdmin = (user: AdminViewer | null): boolean =>
   user !== null && (user.isStaff === true || ENTRY_RULES.some((rule) => canUseAdmin(user, rule)));

@@ -19,10 +19,6 @@ import type { AdminColumn } from '../ui/table/table-columns';
 import CommentExcerpt from './CommentExcerpt.vue';
 import CommentPlace from './CommentPlace.vue';
 
-/**
- * Reported comments, one row per comment with each report's reason as a chip. On the open tab the row's one visible action
- * is "Ẩn và xử lý" (or "Đã xử lý" once hidden); show or hide alone and dismiss sit in its "⋯" menu.
- */
 const props = defineProps<{
   items: CommentReportQueueItem[];
   meta: TotalPageMeta | undefined;

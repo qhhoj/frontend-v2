@@ -27,7 +27,10 @@ export const setDelta = (current: readonly string[], next: readonly string[]) =>
   remove: current.filter((item) => !next.includes(item)),
 });
 
-/** What the form changes, as the add/remove body the backend applies on top of the stored access (so a role granted meanwhile stays). Pure. */
+/**
+ * What the form changes, as the add/remove body the backend applies on top of the stored access (so
+ * a role granted meanwhile stays). Pure.
+ */
 export function accessChangeOf(access: UserAccess, form: AccessForm): UserAccessChange {
   const before = accessFormOf(access);
   const groups = setDelta(before.groups, form.groups);
@@ -53,14 +56,17 @@ export function inheritedFrom(
   return via;
 }
 
-/** Catalog row, or a held legacy codename the catalog no longer lists (category `other`). */
+/** A catalog row, or a held codename that the catalog does not list (category `other`). */
 export interface ChecklistItem {
   codename: string;
   label: string;
   category: PermissionCategory | 'other';
 }
 
-/** The catalog plus held legacy codenames, filtered by `search` (label or codename, case-insensitive) and grouped by category in catalog order. Pure. */
+/**
+ * The catalog plus held codenames it does not list, filtered by label or codename and grouped by
+ * category in catalog order.
+ */
 export function checklistGroups(
   catalog: readonly PermissionEntry[],
   held: readonly string[],

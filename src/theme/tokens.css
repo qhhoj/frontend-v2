@@ -1,44 +1,50 @@
 /* Tokens shared by every theme; a theme file may override any of them. Colours live only in themes/. */
-/* Defaults sit on :root, not on a theme, so every theme and the pre-paint script read one shared fallback. The personal look is written inline on <html> and overrides these. */
+/* Defaults sit on :root, not on a theme, so every theme and the pre-paint script read one shared
+   fallback. The personal look is written inline on <html> and overrides these. */
 :root {
   /* One sans for text and headings: Inter (variable, self-hosted, with the Vietnamese subset), the shadcn default. */
   --qh-font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --qh-font-display: var(--qh-font-body);
   --qh-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  /* Limit chips by meaning: time blue, memory violet, points amber. They reuse the tag colours, so their contrast is the tag pairs' (themes.node.spec.ts). */
+  /* Limit chips reuse the tag colours, so they share the tags' tested contrast. */
   --qh-limit-time: var(--qh-tag-5);
   --qh-limit-time-bg: var(--qh-tag-5-bg);
   --qh-limit-memory: var(--qh-tag-6);
   --qh-limit-memory-bg: var(--qh-tag-6-bg);
   --qh-limit-points: var(--qh-tag-8);
   --qh-limit-points-bg: var(--qh-tag-8-bg);
-  /* Status roles: positive/negative reuse the AC/WA tints (the text colours are per theme), warning the TLE pair, info the tag-5 pair, so every theme has them. */
+  /* Status roles: positive/negative reuse the AC/WA tints (the text colours are per theme), warning
+     the TLE pair, info the tag-5 pair, so every theme has them. */
   --qh-positive-bg: var(--qh-verdict-ac-bg);
   --qh-negative-bg: var(--qh-verdict-wa-bg);
   --qh-warning: var(--qh-verdict-tle);
   --qh-warning-bg: var(--qh-verdict-tle-bg);
   --qh-info: var(--qh-tag-5);
   --qh-info-bg: var(--qh-tag-5-bg);
-  /* The info notice tint (Notice, every look) follows the user's accent (owner pick 2026-11-10); switch both lines together. */
+  /* The info notice follows the user's accent. Change both lines together. */
   --qh-notice-info: var(--qh-accent-soft-text);
   --qh-notice-info-bg: var(--qh-accent-soft);
   --qh-page-max: 80rem;
   --qh-sidebar-width: 20rem;
-  /* Narrower page widths, set with `[--page-width:var(--qh-page-form)]` on a `page-column`: forms and settings 48rem, reading pages 45rem (about 75 characters a line). */
+  /* Narrower page widths, set with `[--page-width:var(--qh-page-form)]` on a `page-column`: forms
+     and settings 48rem, reading pages 45rem (about 75 characters a line). */
   --qh-page-form: 48rem;
   --qh-page-reading: 45rem;
-  /* Radius by role, on shadcn's scale (--radius 10 px, theme/shadcn.css): controls, inputs and code 8, tiles, notices and menus 10, cards and dialogs 14. */
+  /* Radius by role, on shadcn's scale (--radius 10 px, theme/shadcn.css): controls, inputs and code
+     8, tiles, notices and menus 10, cards and dialogs 14. */
   --qh-radius-cell: calc(var(--radius) * 0.8);
   --qh-radius-row: var(--radius);
   --qh-radius-card: calc(var(--radius) * 1.4);
   --qh-radius-pill: 999px;
   --qh-radius-skeleton: calc(var(--radius) * 0.8);
   --qh-radius-control: calc(var(--radius) * 0.8);
-  /* Control heights, shadcn's: md 36 px is the default, sm 32 for rows and the admin area, lg 40. All are 44 px on touch. */
+  /* Control heights, shadcn's: md 36 px is the default, sm 32 for rows and the admin area, lg 40.
+     All are 44 px on touch. */
   --qh-control: 2.25rem;
   --qh-control-sm: 2rem;
   --qh-control-lg: 2.5rem;
-  /* Admin density, global so no size depends on whether the admin chunk has loaded: 40 px rows, 36 px controls, 24 px chips (48, 44, 32 on touch). */
+  /* Admin density, global so no size depends on whether the admin chunk has loaded: 40 px rows, 36
+     px controls, 24 px chips (48, 44, 32 on touch). */
   --qa-row: 2.5rem;
   --qa-control: var(--qh-control-sm);
   /* The admin form column (an editor's cards, a settings page): `max-w-(--qa-form)`. */

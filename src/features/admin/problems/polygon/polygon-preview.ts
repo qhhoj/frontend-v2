@@ -1,17 +1,18 @@
 import type { PolygonProblem } from '@/api/types/polygon';
 
 /**
- * What the setter should know about the package an import takes (`latestPackage`, the newest READY one):
- * - `stale`: Polygon has commits newer than the package (`modified` adds that the working copy has more);
- * - `modified`: the package is current, but the working copy has uncommitted changes;
- * - `standard`: its tests are generated on a judge during the import, which is slower and needs a judge.
+ * Cautions about the package an import takes. `stale`: Polygon has newer commits. `modified`:
+ * uncommitted changes. `standard`: a judge generates the tests, which is slower.
  */
 export type PreviewCaution =
   | { kind: 'stale'; packageRevision: number; revision: number; modified: boolean }
   | { kind: 'modified'; packageRevision: number }
   | { kind: 'standard' };
 
-/** The revision the import takes: the package's, else the problem's (a package always has one; the fallback is defensive). */
+/**
+ * The revision the import takes: the package's, else the problem's (a package always has one; the
+ * fallback is defensive).
+ */
 export const packageRevisionOf = (problem: PolygonProblem) =>
   problem.latestPackage.revision ?? problem.revision;
 

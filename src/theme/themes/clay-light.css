@@ -1,4 +1,4 @@
-/* Light: shadcn neutral (white ground and cards, grey hairlines) with the QHHOJ accent as primary. Every text pair is checked by themes.node.spec.ts. */
+/* Light theme. themes.node.spec.ts checks the contrast of every text pair. */
 :root,
 :root[data-theme='clay-light'] {
   color-scheme: light;
@@ -96,7 +96,7 @@
   --qh-on-coin: #141413;
 }
 
-/* Accent presets, one rule per id in src/theme/appearance.ts; the clay rule repeats the base above. Checked by themes.node.spec.ts. */
+/* One rule per accent id of src/theme/appearance.ts; the clay rule repeats the base above. */
 :root[data-theme='clay-light'][data-accent='clay'],
 :root[data-theme='clay-light'] [data-accent='clay'] {
   --qh-surface-hover: #f5f5f5;

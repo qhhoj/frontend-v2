@@ -1,5 +1,6 @@
-/* transitions.dev 12 error state shake (.claude/skills/transitions-dev/12-error-state-shake.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* Only the shake. The recipe's error border/message tween and its auto-revert are left out (an error here stays until it is fixed; the red border and message are the kit's own). `t-input` goes on the element that owns the visible border (FormField puts it on the control for one run via `is-shaking`; Notice puts `t-shake-once` on its box). The %-stops are cumulative leg durations of 80+80+60+60 ms: recompute them if the leg durations change. */
+/* The transitions.dev error shake recipe, with the motion tokens of theme/motion.css. */
+/* `t-input` goes on the element that owns the visible border. The %-stops are the leg durations of
+   80+80+60+60 ms: recompute them if these change. */
 :root {
   --shake-distance: 6px;
   --shake-overshoot: 4px;

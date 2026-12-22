@@ -2,7 +2,10 @@
 import Chip from '@/components/ui/Chip.vue';
 import type { MembershipState } from './membership-state';
 
-/** The viewer's standing beside the organization's name: member, administrator or a pending request; nothing otherwise. */
+/**
+ * The viewer's standing beside the organization's name: member, administrator or a pending request;
+ * nothing otherwise.
+ */
 defineProps<{ state: MembershipState }>();
 const CHIPS: Partial<
   Record<MembershipState, { tone: 'success' | 'accent' | 'warning'; key: string }>

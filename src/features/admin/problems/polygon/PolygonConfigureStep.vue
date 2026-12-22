@@ -30,9 +30,8 @@ import { packageRevisionOf } from './polygon-preview';
 import type { ConfigureDraft } from './polygon-wizard';
 
 /**
- * Step 2 (configure option A): the import's target, the package's statement languages (selects fed by the preview),
- * judging and sync, then the QHHOJ catalog folded. "Bắt đầu nhập" starts the job; an update first confirms what the
- * package overwrites.
+ * Step 2 of the Polygon import: the options. An update confirms what the package overwrites before
+ * it starts.
  */
 const props = defineProps<{
   link: string;
@@ -114,8 +113,8 @@ const submitLabelOf = (form: ImportForm) =>
     : translate('admin.polygon.form.submit');
 
 /**
- * Field problems show under their fields (`code_taken` on `code`, a language under its select); the rest get the line,
- * and so does a language refusal whose select is not on screen (one statement, one tutorial or none).
+ * Field problems show under their fields. Any other refusal, or one for a select that is not on
+ * screen, gets the page line.
  */
 const refusal = computed(() => {
   if (!failure.value || IMPORT_FORM_FIELDS.some((field) => field in fieldErrors.value)) return null;

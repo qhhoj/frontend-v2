@@ -31,9 +31,8 @@ export const withStatus = (query: TicketListQuery, status: QueueStatus): TicketL
 });
 
 /**
- * The first visit opens ticket staff on the tickets awaiting a reply (`scope=all&open=1&awaiting=1`, 8e's own keys); a problem setter without the
- * ticket right (`isStaff` false) opens on the open tickets about their problems (`about=mine`). A URL that already filters
- * is left alone.
+ * A first visit shows staff the tickets awaiting a reply, and other setters the open tickets about
+ * their problems. A filtered URL is left alone.
  */
 export function seedQueueQuery(query: LocationQuery, isStaff = true): LocationQuery {
   const hasFilter = FILTER_KEYS.some((key) => key in query);
@@ -47,9 +46,8 @@ export function seedQueueQuery(query: LocationQuery, isStaff = true): LocationQu
 }
 
 /**
- * The queue's URL for `filters` with the open ticket kept. When 8e's format writes no filter key (own tickets with both
- * states, or a bare page), `open=all` is written: 8e reads any value but 1 and 0 as both states, and the seed then leaves
- * the URL alone on reload.
+ * When the filters write no key, `open=all` is added, so a reload does not apply the first-visit
+ * filters again.
  */
 export const queueLocation = (
   filters: TicketListQuery,
@@ -104,8 +102,8 @@ function movePatchOf(
 }
 
 /**
- * The one PATCH the "Xử lý" section saves: handlers, notes, title and link, only what differs from the ticket and only
- * what the viewer may change (`can.assign` for handlers, title and link; `can.editNotes` for notes). Null when nothing does.
+ * The PATCH with only the fields that differ and that the viewer may change. Null when nothing
+ * does.
  */
 export function handlingPatchOf(
   ticket: Pick<TicketDetail, 'title' | 'link' | 'notes' | 'assignees' | 'can'>,

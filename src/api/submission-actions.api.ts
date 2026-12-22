@@ -1,7 +1,10 @@
 import { apiGet, apiSend } from './typed';
 import type { RejudgeBody, RescoreBody } from './types/submission-actions';
 
-/** `dryRun: true` only counts and answers `allowed` and a sample; otherwise the answer is how many were queued (403 when over the limit without the lot permission). */
+/**
+ * `dryRun: true` only counts and answers `allowed` and a sample; otherwise the answer is how many
+ * were queued (403 when over the limit without the lot permission).
+ */
 export const rejudgeSubmissions = (body: RejudgeBody) =>
   apiSend('post', '/submissions/rejudge', { body });
 /** Same filter as the bulk rejudge; queues problem (or contest) rescores. */

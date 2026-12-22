@@ -1,7 +1,10 @@
 import type { Announcement } from '@/api/types/contests';
 import { isUnread } from '../announcement-seen';
 
-/** The alert shows the newest announcement while it is unread and newer than the last one closed; older unread ones wait on the tab. */
+/**
+ * The alert shows the newest announcement while it is unread and newer than the last one closed;
+ * older unread ones wait on the tab.
+ */
 export function alertedAnnouncement(
   newestFirst: readonly Announcement[],
   seenId: string,

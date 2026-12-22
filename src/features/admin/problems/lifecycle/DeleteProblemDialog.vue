@@ -8,7 +8,10 @@ import { PROBLEM_INDEX_KEY, PUBLIC_PROBLEMS_KEY } from '../problem-editing.queri
 import { DELETED_PROBLEMS_KEY, SUBMISSIONS_KEY } from './lifecycle.queries';
 import TypedCodeDialog from './TypedCodeDialog.vue';
 
-/** Soft-deletes `code` after its code is typed, with a toast; a refusal stays in the dialog, `deleted` fires once the caches are fresh. */
+/**
+ * Soft-deletes `code` after its code is typed, with a toast; a refusal stays in the dialog,
+ * `deleted` fires once the caches are fresh.
+ */
 const props = defineProps<{ code: string }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ deleted: [code: string] }>();

@@ -22,10 +22,8 @@ import {
 import { NO_VALUE } from '@/lib/format';
 
 /**
- * The foot of the result card (`CasesTable.vue`'s `footer` slot): with subtasks, one row each, one square per test filled by its
- * share of points; then the total with how test points became the score. Squares link to the test's row (`#case-<n>`). Below
- * `sm` the squares hide and each subtask row stacks: name and points, then the verdict and its reason. From `xl` the card is the
- * page's narrow rail, its test rows sit just above, so the squares hide there too and the table needs no minimum width.
+ * The foot of the result card: one row per subtask, then the total and how test points became the
+ * score.
  */
 const props = defineProps<{
   cases: SubmissionCase[] | null;

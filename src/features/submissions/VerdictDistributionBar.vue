@@ -4,7 +4,11 @@ import type { BlockTone } from '@/lib/verdicts';
 import { shareLabel, verdictShares } from './verdict-distribution';
 import type { VerdictCount } from './verdict-distribution';
 
-/** Today's judged submissions by result: one stacked bar (decorative) and its legend, which says the same in text. `compact` keeps the legend for assistive tech only, so the bar fits in a status line. */
+/**
+ * Today's judged submissions by result: one stacked bar (decorative) and its legend, which says the
+ * same in text. `compact` keeps the legend for assistive tech only, so the bar fits in a status
+ * line.
+ */
 const props = defineProps<{ verdicts: readonly VerdictCount[]; compact?: boolean }>();
 const shares = computed(() => verdictShares(props.verdicts));
 

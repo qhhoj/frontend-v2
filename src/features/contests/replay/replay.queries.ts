@@ -11,7 +11,10 @@ import { isReplayRefusal } from './replay-state';
 export const REPLAY_POLL_MS = 5000;
 /** `replay_not_ready` (the build could not be queued) is asked again after 5 s, 10 s, 20 s… up to this. */
 export const NOT_READY_MAX_POLL_MS = 60_000;
-/** 4xx answers are not retried at once (asking again repeats them), except a rebuild during the read; polling decides the rest. */
+/**
+ * 4xx answers are not retried at once (asking again repeats them), except a rebuild during the
+ * read; polling decides the rest.
+ */
 const isRepeatedAnswer = (error: unknown) =>
   error instanceof ApiError &&
   error.status >= 400 &&
@@ -29,8 +32,8 @@ export const notReadyPollMs = (streak: number) =>
   Math.min(REPLAY_POLL_MS * 2 ** Math.max(streak - 1, 0), NOT_READY_MAX_POLL_MS);
 
 /**
- * When to ask again: a replay the server could not queue yet with backoff; a build in progress every 5 s, through a
- * passing network or server failure too; never after any other refusal (asking again repeats it) or once it is ready.
+ * `replay_not_ready` backs off and a build polls through network or server errors. A refusal or a
+ * ready replay stops the polling.
  */
 function nextPollMs(error: unknown, load: ReplayLoad | undefined, notReadyStreak: number) {
   if (isNotReady(error)) return notReadyPollMs(notReadyStreak);

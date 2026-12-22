@@ -24,7 +24,6 @@ const route = useRoute();
 const router = useRouter();
 const { t } = useI18n();
 const { can } = usePermissions();
-/** What the page calls on the editor: the old-values load and the focus after it. */
 interface FlatpageEditorHandle {
   loadOldValues: (changes: FlatpageRevision['changes'], at: string) => void;
   focusTitle: () => void;

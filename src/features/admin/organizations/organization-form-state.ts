@@ -9,8 +9,8 @@ import {
 import type { OrganizationForm } from './organization-form';
 
 /**
- * The form and the last saved state it is compared with. A loaded organization seeds both; a refetch seeds them again only
- * while nothing is typed, so unsaved input is never overwritten.
+ * The form and the last saved state it is compared with. A loaded organization seeds both; a
+ * refetch seeds them again only while nothing is typed, so unsaved input is never overwritten.
  */
 export function useOrganizationFormState(loaded: () => OrganizationDetail | undefined) {
   const baseline = ref<OrganizationForm>(emptyOrganizationForm());

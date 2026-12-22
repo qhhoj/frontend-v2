@@ -9,11 +9,16 @@ import NewPasswordPair from './NewPasswordPair.vue';
 import { useAuthAction } from './use-auth-action';
 
 /**
- * Current password plus the new pair. Once the backend accepted the change (`accepted`: the fields hide, the old password
- * is dead) it runs `afterChange` (reload the session, maybe leave): resolved is `changed`; rejected is `reloadFailed`, and the
- * button, now "Thử lại", re-runs `afterChange` only, never the change. The form does not reset itself: remount it for a new change.
+ * When `afterChange` fails, the button re-runs only `afterChange`, never the password change.
+ * The form does not reset itself: remount it for a new change.
  */
-const props = defineProps<{ afterChange: () => Promise<void> }>();
+const props = defineProps<{
+  /**
+   * Runs after the backend accepts the new password, for example to reload the session or leave the
+   * page.
+   */
+  afterChange: () => Promise<void>;
+}>();
 const emit = defineEmits<{ accepted: []; changed: []; reloadFailed: [] }>();
 const session = useSessionStore();
 const form = reactive({ currentPassword: '', newPassword: '', confirmation: '' });
@@ -26,7 +31,10 @@ const { pending, fieldErrors, summary, run, dismiss, focusFirstInvalid } = useAu
 const owner = computed(() => ({ username: session.user?.username, email: session.user?.email }));
 const passwordsMatch = computed(() => form.newPassword === form.confirmation);
 
-/** A failed reload is not a failed change: the password is already new, so the form must not come back with the old one. */
+/**
+ * A failed reload is not a failed change: the password is already new, so the form must not come
+ * back with the old one.
+ */
 async function finish() {
   try {
     await props.afterChange();

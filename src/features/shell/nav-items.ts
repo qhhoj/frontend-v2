@@ -24,7 +24,10 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { path: '/organizations', labelKey: 'nav.organizations', icon: Building2 },
 ];
 
-/** The section the viewer just asked for; it is lit at once while the page behind it loads. Null when none is pending. */
+/**
+ * The section the viewer just asked for; it is lit at once while the page behind it loads. Null
+ * when none is pending.
+ */
 const pendingPath = ref<string | null>(null);
 
 /** Called when a navigation ends, however it ends (landed, cancelled, failed): the real route is then the truth. */
@@ -38,9 +41,8 @@ const isInSection = (path: string, routePath: string) =>
   path === '/' ? routePath === '/' : routePath === path || routePath.startsWith(`${path}/`);
 
 /**
- * Whether a section is current. It stays current on its sub-pages (`/problems/aplusb` is in Problems), unless the page
- * claims another (`useNavSection`). Between a click and the page landing, the clicked section is current. Before the
- * first navigation lands the route is the start location (`/`): none is.
+ * Sub-pages keep their section current, unless the page claims another with `useNavSection`.
+ * A clicked section is current before its page lands.
  */
 export function useIsNavCurrent() {
   const route = useRoute();
@@ -54,8 +56,8 @@ export function useIsNavCurrent() {
 }
 
 /**
- * Events for a nav link. Pressing the pointer starts downloading the page, ahead of the click's navigation; the click
- * lights the section at once. A modified click (new tab) navigates nowhere here, so it marks nothing.
+ * Pointer down preloads the page and a click lights the section at once. A modified click opens a
+ * new tab, so it marks nothing.
  */
 export function useNavLinkEvents() {
   const router = useRouter();

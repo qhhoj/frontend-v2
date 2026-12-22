@@ -6,8 +6,8 @@ export const SUGGEST_DELAY_MS = 250;
 export type Suggest<Chip> = (typed: string) => Promise<Chip[]>;
 
 /**
- * Suggestions for a chip box: asked `SUGGEST_DELAY_MS` after the last key, only the newest answer shows,
- * chips already picked are left out, and a failure just shows nothing (Enter still does the exact lookup).
+ * Only the newest answer shows, and picked chips are left out. A failure shows nothing, because
+ * Enter still does the exact lookup.
  */
 export function useChipSuggestions<Chip extends { id: string }>(
   typed: Ref<string>,

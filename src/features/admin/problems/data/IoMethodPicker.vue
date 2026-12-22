@@ -9,10 +9,6 @@ import { INPUT } from '../../ui/controls';
 import { setArg, usesFileIo } from './checker-config';
 import type { DataForm } from './test-cases';
 
-/**
- * The Basic view's input/output: keyboard and screen (stdin/stdout) or named files (BAI.INP / BAI.OUT). Only a plain
- * problem reads input this way; another kind of problem says so and points to the Advanced view.
- */
 const form = defineModel<DataForm>({ required: true });
 defineProps<{ errors: FieldErrors }>();
 const { t } = useI18n();
