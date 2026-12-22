@@ -3,7 +3,7 @@ import type { VueWrapper } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import type { ProfileOrganization } from '@/api/types/profile';
 import { useSessionStore } from '@/stores/session.store';
-import { profile, sessionUser, signedIn } from '@/test/fixtures';
+import { profile, sessionUser, signedIn, userPage } from '@/test/fixtures';
 import { fail, mockApi, ok } from '@/test/mock-api';
 import type { MockHandler } from '@/test/mock-api';
 import { mountApp } from '@/test/mount';
@@ -146,5 +146,31 @@ describe('profile settings: another account on the same page', () => {
     await flushPromises();
     await flushPromises();
     expect(wrapper.get<HTMLInputElement>(NAME).element.value).toBe('Minh');
+  });
+});
+
+describe('profile settings: public page', () => {
+  it('shows the saved text on the public page seen just before', async () => {
+    let aboutHtml = '<p>Lời cũ</p>';
+    const { wrapper, router } = await openSettings({
+      'GET /profile': ok(profile({ firstName: 'Lan' })),
+      'GET /users/user_01': () => ok(userPage({ aboutHtml })),
+      'GET /users/user_01/ratings': ok([]),
+      'GET /users/user_01/activity': ok({ since: '', timezone: 'UTC', days: {} }),
+      'PATCH /profile': () => {
+        aboutHtml = '<p>Lời mới</p>';
+        return ok(profile({ firstName: 'Mai' }));
+      },
+    });
+    await router.push('/users/user_01');
+    await flushPromises();
+    expect(wrapper.text()).toContain('Lời cũ');
+    await router.push('/settings');
+    await flushPromises();
+    await wrapper.get(NAME).setValue('Mai');
+    await save(wrapper);
+    await router.push('/users/user_01');
+    await flushPromises();
+    expect(wrapper.text()).toContain('Lời mới');
   });
 });
