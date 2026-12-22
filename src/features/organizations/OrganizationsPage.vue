@@ -9,6 +9,7 @@ import FilterBar from '@/components/ui/FilterBar.vue';
 import { staggerOnMount } from '@/lib/use-stagger';
 import StatePanel from '@/components/StatePanel.vue';
 import { formatNumber } from '@/lib/format';
+import { matchesSearch } from '@/lib/matches-search';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import { usePermissions } from '@/stores/use-permissions';
@@ -52,17 +53,11 @@ const predicates: Record<Filter, (entry: (typeof ranked.value)[number]) => boole
   open: ({ item }) => item.isOpen,
 };
 const search = ref('');
-const visible = computed(() => {
-  const needle = search.value.trim().toLowerCase();
-  return ranked.value
+const visible = computed(() =>
+  ranked.value
     .filter(predicates[filter.value])
-    .filter(
-      ({ item }) =>
-        !needle ||
-        item.name.toLowerCase().includes(needle) ||
-        item.shortName.toLowerCase().includes(needle),
-    );
-});
+    .filter(({ item }) => matchesSearch(search.value, item.name, item.shortName)),
+);
 const stagger = staggerOnMount();
 const count = (key: Filter) =>
   formatNumber(ranked.value.filter(predicates[key]).length, locale.locale);

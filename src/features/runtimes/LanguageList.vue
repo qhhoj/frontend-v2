@@ -6,20 +6,15 @@ import EmptyState from '@/components/EmptyState.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import SearchInput from '@/components/ui/SearchInput.vue';
 import Card from '@/components/ui/Card.vue';
+import { matchesSearch } from '@/lib/matches-search';
 import LanguageRow from './LanguageRow.vue';
 
 const props = defineProps<{ languages: RuntimeLanguage[]; judges: RuntimeJudge[] }>();
 const search = ref('');
 const openKey = ref<string | null>(null);
-const shown = computed(() => {
-  const needle = search.value.trim().toLowerCase();
-  return props.languages.filter(
-    (language) =>
-      !needle ||
-      language.name.toLowerCase().includes(needle) ||
-      language.key.toLowerCase().includes(needle),
-  );
-});
+const shown = computed(() =>
+  props.languages.filter((language) => matchesSearch(search.value, language.name, language.key)),
+);
 const toggle = (key: string) => (openKey.value = openKey.value === key ? null : key);
 </script>
 

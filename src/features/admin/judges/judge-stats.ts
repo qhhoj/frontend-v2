@@ -1,4 +1,5 @@
 import type { Judge } from '@/api/types/judges-admin';
+import { matchesSearch } from '@/lib/matches-search';
 
 export const JUDGE_NAME_PATTERN = /^[\w.-]{1,50}$/;
 /** The backend's `MaxLength(10000)` on a judge description (create and update). */
@@ -61,8 +62,5 @@ const HAS_STATUS: Record<JudgeStatus, (judge: Judge) => boolean> = {
 
 export function matchesJudge(judge: Judge, { status, search }: JudgeListFilter): boolean {
   if (status !== null && !HAS_STATUS[status](judge)) return false;
-  const needle = search.trim().toLowerCase();
-  return (
-    !needle || judge.name.toLowerCase().includes(needle) || (judge.lastIp ?? '').includes(needle)
-  );
+  return matchesSearch(search, judge.name, judge.lastIp ?? '');
 }

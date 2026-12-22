@@ -8,9 +8,9 @@ import {
 import { fetchContests } from '@/api/contests.api';
 import { fetchTickets } from '@/api/tickets.api';
 import type { Locale } from '@/i18n';
+import { matchesSearch } from '@/lib/matches-search';
 import type { AdminAccess } from '../../admin-access';
 import { ADMIN_SCREENS, adminRouteName } from '../../admin-screens';
-import { highlightParts } from '../../search/index-search';
 import { queueLocation } from '../../tickets/ticket-queue';
 import type { AdminNavItem } from '../admin-nav';
 
@@ -32,10 +32,6 @@ export interface PaletteEntry {
 /** Options carry DOM ids so the input can point at the active one (`aria-activedescendant`). */
 export const paletteOptionId = (listboxId: string, key: string) => `${listboxId}-${key}`;
 
-/** A case-insensitive substring of the label (as the lists highlight it) or of the screen's path. */
-export const matchesText = (text: string, term: string): boolean =>
-  highlightParts(text, term).some((part) => part.isHit);
-
 /** Screens whose title or path holds `term`; an empty term lists them all, so the palette doubles as the nav. */
 export function matchScreens(
   items: readonly AdminNavItem[],
@@ -43,7 +39,7 @@ export function matchScreens(
   labelOf: (item: AdminNavItem) => string,
 ): PaletteEntry[] {
   return items
-    .filter((item) => !term || matchesText(labelOf(item), term) || item.path.includes(term))
+    .filter((item) => matchesSearch(term, labelOf(item), item.path))
     .map((item) => ({
       key: `screen-${item.id}`,
       group: 'screens',
