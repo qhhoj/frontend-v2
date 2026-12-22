@@ -19,8 +19,8 @@ import { useScoreScale } from './use-contest-problem';
 import { useSubmitForm } from './use-submit-form';
 
 /**
- * A loaded problem: header with tabs, the panels, the rail and the submit dock. The page keys it by code, so another problem
- * never inherits the typed code, pick or file.
+ * A loaded problem: header with tabs, the panels, the rail and the submit dock. The page keys it by viewer and code, so
+ * another problem or account never inherits the typed code, pick or file.
  */
 const props = defineProps<{
   problem: ProblemDetail;

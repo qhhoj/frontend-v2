@@ -17,6 +17,8 @@ interface SubmitRequestInput {
   /** A contest problem: a submit spends one of its attempts, which the problem detail counts. */
   isContest: Ref<boolean>;
   report: (message: SubmitMessage | null) => void;
+  /** The server took this text; it may no longer be what the editor shows. */
+  onSent: (languageId: string, source: string) => void;
 }
 
 /**
@@ -39,8 +41,11 @@ export function useSubmitRequest(input: SubmitRequestInput) {
     if (submitting.value || !input.isReady.value) return;
     submitting.value = true;
     input.report(null);
+    const sent = { languageId: languageId.value!, source: source.value };
+    const isText = !input.fileMode.value;
     try {
       const { id } = await send();
+      if (isText) input.onSent(sent.languageId, sent.source);
       lastSubmissionId.value = id;
       void queryClient.invalidateQueries({ queryKey: ['users', 'page'] });
       // The new row joins the viewer's lists; in a contest, the attempts left drop.
