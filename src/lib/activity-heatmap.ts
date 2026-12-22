@@ -24,8 +24,8 @@ export const levelOf = (count: number, busiest: number): HeatmapLevel =>
   count === 0 ? 0 : (Math.min(4, Math.ceil((count / busiest) * 4)) as HeatmapLevel);
 
 /**
- * 53 Monday-first weeks ending in the week of `today`. Days after `today` are null, and so are the days up to `since`:
- * the counts start partway through that day, so it would read too low.
+ * 53 Monday-first weeks ending in the week of `today`. Days after `today` are null, and so are the
+ * days up to `since`: the counts start partway through that day.
  */
 export function heatmapWeeks(
   days: Record<string, number>,
