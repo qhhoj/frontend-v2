@@ -21,9 +21,9 @@ import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
 import type { RowMenuItem } from '../ui/table/AdminRowMenu.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 import { organizationHistoryKey } from './organization-history.queries';
 import { memberSearchOf } from './organization-search';
-import { useOrganizationWrite } from './organization-write';
 import { useAdminRole } from './use-admin-role';
 import type { RoleChange } from './use-admin-role';
 
@@ -70,17 +70,16 @@ const section = ref<HTMLElement | null>(null);
 /** The kicked member's row held the opener; the panel is the stable place left. */
 const focusPanel = () => section.value;
 const target = ref<OrganizationMember | null>(null);
-const kick = useOrganizationWrite<OrganizationMember, void>({
-  mutate: (member) => kickMember(props.slug, member.id),
-  onDone: (_result, member) =>
-    void toast.show({
-      text: t('admin.organizations.members.kicked', { username: member.username }),
-    }),
+const kick = useAdminMutation({
+  mutate: (member: OrganizationMember) => kickMember(props.slug, member.id),
+  successText: (_result, member) =>
+    t('admin.organizations.members.kicked', { username: member.username }),
   invalidates: () => [
     ['organizations', 'members', props.slug],
     ['organizations', 'detail', props.slug],
     organizationHistoryKey(props.slug),
   ],
+  onDone: () => (isDialogOpen.value = false),
 });
 
 const rows = computed(() => members.data.value?.items ?? []);
@@ -176,11 +175,8 @@ async function confirmRole() {
   });
 }
 
-async function confirmKick() {
-  if (target.value === null) return;
-  const isKicked = await kick.run(target.value);
-  if (!isKicked) return;
-  isDialogOpen.value = false;
+function confirmKick() {
+  if (target.value !== null) void kick.run(target.value);
 }
 </script>
 

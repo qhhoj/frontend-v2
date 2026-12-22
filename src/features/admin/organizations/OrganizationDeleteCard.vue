@@ -10,7 +10,7 @@ import AdminRefusal from '../ui/AdminRefusal.vue';
 import { CARD, INPUT, buttonClass } from '../ui/controls';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
-import { useOrganizationWrite } from './organization-write';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 
 /** Superusers only (the backend refuses everyone else): a soft delete, confirmed by typing the slug. */
 const props = defineProps<{
@@ -25,7 +25,7 @@ const typedSlug = ref('');
 const isSlugTyped = computed(() => typedSlug.value.trim() === props.slug);
 const toast = useAdminToast();
 
-const remove = useOrganizationWrite({
+const remove = useAdminMutation({
   mutate: deleteOrganization,
   onDone: async () => {
     isConfirmOpen.value = false;

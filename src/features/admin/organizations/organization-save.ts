@@ -1,12 +1,11 @@
-import { useQueryClient } from '@tanstack/vue-query';
 import { createOrganization, updateOrganization } from '@/api/organizations-admin.api';
 import { fetchOrganization } from '@/api/organizations.api';
 import type { OrganizationBody } from '@/api/organizations-admin.api';
 import type { OrganizationDetail } from '@/api/types/organizations';
 import { applyListEdit } from '../ui/form/list-edit';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 import { toOrganizationForm } from './organization-form';
 import type { OrganizationForm } from './organization-form';
-import { useOrganizationWrite } from './organization-write';
 
 /** One write the editor sends: a create with its whole body, or an edit with the fields that changed. */
 export type SaveRequest =
@@ -38,13 +37,13 @@ export function useOrganizationSave(
   seed: (next: OrganizationForm) => void,
   onSaved: (saved: OrganizationDetail) => unknown,
 ) {
-  const queryClient = useQueryClient();
-  return useOrganizationWrite<SaveRequest, OrganizationDetail>({
-    mutate: sendSave,
-    onDone: async (saved) => {
+  return useAdminMutation({
+    mutate: async (request: SaveRequest) => {
+      const saved = await sendSave(request);
       seed(toOrganizationForm(saved));
       await onSaved(saved);
-      await queryClient.invalidateQueries({ queryKey: ['organizations'] });
+      return saved;
     },
+    invalidates: () => [['organizations']],
   });
 }

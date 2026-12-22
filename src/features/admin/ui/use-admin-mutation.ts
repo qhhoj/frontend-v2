@@ -7,7 +7,8 @@ import type { FieldErrors, ReadOptions } from './admin-errors';
 import { useAdminToast } from './feedback/use-admin-toast';
 
 /** The public features whose caches an admin write may refresh (their query keys start with these roots). */
-export type PublicQueryRoot = 'problems' | 'contests' | 'flatpages' | 'submissions' | 'comments';
+export type PublicQueryRoot =
+  'problems' | 'contests' | 'flatpages' | 'submissions' | 'comments' | 'organizations';
 
 /** Every key an admin write invalidates: an admin key (`'admin'`, then the viewer id) or a public feature's prefix. */
 export type AdminQueryKey = readonly ['admin' | PublicQueryRoot, ...unknown[]];
