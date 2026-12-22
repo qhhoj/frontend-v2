@@ -33,13 +33,11 @@ const props = withDefaults(defineProps<DateTimeFieldProps>(), {
   inputId: undefined,
   required: false,
   timeZone: SITE_TIME_ZONE,
-  showNow: undefined,
   dateOnly: false,
   disabled: false,
   scale: 'meta',
 });
 const { t } = useI18n();
-const hasNowButton = computed(() => props.showNow ?? !props.dateOnly);
 const render = (iso: string | null) =>
   formatInZone(iso, props.timeZone, props.dateOnly ? 'date' : 'datetime');
 const parse = (value: string) => parseInZone(value, props.timeZone, props.dateOnly);
@@ -175,7 +173,7 @@ function setNow() {
         </TextInput>
       </div>
       <AppButton
-        v-if="hasNowButton"
+        v-if="!dateOnly"
         tone="secondary"
         :aria-label="$t('admin.form.dateTime.nowLabel', { label })"
         :disabled="disabled"

@@ -30,8 +30,7 @@ export interface MenuEntry {
 /**
  * A popup list of actions, destructive ones last and separated: shadcn-vue's DropdownMenu (Reka UI), opening with the
  * menu-dropdown recipe. The `trigger` slot draws the opener and gets `open` (aria-expanded); the opener is wired as the menu's
- * trigger (click, Enter, Space and the arrow keys open it; Escape and a pick return focus to it), so `toggle` is only kept
- * for old call sites and does nothing. `label` names the list. An item with `to` is a real link (`href`: open in a
+ * trigger (click, Enter, Space and the arrow keys open it; Escape and a pick return focus to it). `label` names the list. An item with `to` is a real link (`href`: open in a
  * new tab, copy the address). A row's "⋯" button is `RowMenu`, which fills the slot.
  */
 const props = defineProps<{ items: MenuEntry[]; label: string }>();
@@ -78,8 +77,7 @@ const entries = computed(() => {
   }));
 });
 
-/** The opener is wired by the trigger itself: `toggle` stays for call sites that still pass it a click, `setOpener` names the element focus returns to. */
-const toggle: (event?: Event) => void = () => undefined;
+/** Names the element focus returns to. */
 const setOpener = (element: HTMLElement | null) => {
   opener = element;
 };
@@ -88,7 +86,7 @@ const setOpener = (element: HTMLElement | null) => {
 <template>
   <DropdownMenu v-model:open="isOpen" :modal="false">
     <DropdownMenuTrigger ref="trigger" as-child>
-      <slot name="trigger" :toggle="toggle" :open="isOpen" :set-opener="setOpener" />
+      <slot name="trigger" :open="isOpen" :set-opener="setOpener" />
     </DropdownMenuTrigger>
     <DropdownMenuContent :aria-label="label" align="start" class="w-auto min-w-48">
       <template v-for="{ item, href, separatorBefore } in entries" :key="item.label">

@@ -13,8 +13,7 @@ import type { SaveBarProps } from './SaveBar.props';
 /**
  * The one save bar of a form: sticky to the bottom of the content column (z-savebar).
  * Left: "3 thay đổi chưa lưu", "Đã lưu lúc 14:02" for 3 s after a save, or why saving is not possible, in a polite live region
- * (the `status` slot replaces it), then `note` (changes elsewhere on the page that the leave guard also counts) and `immediateNote`
- * (what applies at once, without Save). "Hủy thay đổi" asks first when more than one change is pending. A page bar with nothing to say (no change, no save running,
+ * (the `status` slot replaces it), then `note` (changes elsewhere on the page that the leave guard also counts). "Hủy thay đổi" asks first when more than one change is pending. A page bar with nothing to say (no change, no save running,
  * no error, no note) is not rendered at any width: it slides in on the first change and keeps the focused field above itself.
  * `allowClean` forms always show it.
  * Right: optional extra actions, "Hủy thay đổi" (emits `discard`) and the submit button.
@@ -31,7 +30,6 @@ const props = withDefaults(defineProps<SaveBarProps>(), {
   allowClean: false,
   blockedReason: undefined,
   note: undefined,
-  immediateNote: undefined,
   saveLabel: undefined,
   form: undefined,
   variant: 'page',
@@ -57,7 +55,6 @@ const isIdle = computed(
     !savedTime.value &&
     !props.blockedReason &&
     !props.note &&
-    !props.immediateNote &&
     !slots.status,
 );
 
@@ -191,15 +188,6 @@ function keepFocusAbove() {
             >·</span
           >
           <span class="font-semibold">{{ note }}</span>
-        </template>
-        <template v-if="immediateNote">
-          <span
-            v-if="statusText || slots.status || note"
-            aria-hidden="true"
-            class="text-muted-foreground"
-            >·</span
-          >
-          <span class="text-muted-foreground">{{ immediateNote }}</span>
         </template>
       </p>
       <div class="ml-auto flex flex-wrap items-center gap-2">

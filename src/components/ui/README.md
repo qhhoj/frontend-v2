@@ -36,12 +36,12 @@ and adds our sizes, touch areas and states. Read the part for its props. If a jo
 | Added and removed lines                | `DiffLines`                                                  |
 | **Over the page**                      |                                                              |
 | Dialog, side panel                     | `Modal`, `Drawer`                                            |
-| Small panel, hint                      | `Popover`, `Tooltip`                                         |
+| Small panel, hint                      | `Popover`; the tooltip comes with `IconButton`               |
 | **Feedback**                           |                                                              |
 | Message next to its cause              | `Notice`                                                     |
 | Message after a row or bulk action     | `useToast`                                                   |
 | Changing number, success tick          | `AnimatedNumber`, `SuccessCheck`                             |
-| Text that changes, work in progress    | `TextSwap`, `ShimmerText`                                    |
+| Text that changes                      | `TextSwap`                                                   |
 
 One folder up are the parts that know more than a control:
 

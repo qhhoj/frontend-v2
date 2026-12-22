@@ -144,13 +144,12 @@ const CELL = {
     </div>
     <div v-if="hasActions()" data-testid="page-header-actions" :class="CELL.actions">
       <Menu v-if="overflow.length > 0" :items="overflow" :label="$t('common.moreActions')">
-        <template #trigger="{ toggle, open, setOpener }">
+        <template #trigger="{ open, setOpener }">
           <AppButton
             :ref="(el) => setOpener((el as { $el?: HTMLElement } | null)?.$el ?? null)"
             aria-haspopup="menu"
             :aria-expanded="open"
             data-testid="page-header-overflow"
-            @click="toggle"
           >
             <template #icon><Ellipsis aria-hidden="true" class="size-4" /></template>
             {{ $t('nav.more') }}

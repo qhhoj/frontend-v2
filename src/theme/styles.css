@@ -23,7 +23,6 @@
 @import './transitions/error-shake.css' layer(components);
 @import './transitions/input-clear.css' layer(components);
 @import './transitions/success-check.css' layer(components);
-@import './transitions/shimmer-text.css' layer(components);
 @import './transitions/texts-reveal.css' layer(components);
 @import './transitions/like-button.css' layer(components);
 @import './transitions/number-pop.css' layer(components);

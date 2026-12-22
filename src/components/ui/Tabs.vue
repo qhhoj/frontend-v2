@@ -270,7 +270,7 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
         :class="[MORE_CLASS[variant], moreItems.length === 0 && 'invisible']"
       >
         <Menu :items="moreItems" :label="moreName">
-          <template #trigger="{ toggle, open, setOpener }">
+          <template #trigger="{ open, setOpener }">
             <AppButton
               :ref="(el) => setOpener((el as { $el?: HTMLElement } | null)?.$el ?? null)"
               tone="ghost"
@@ -279,7 +279,6 @@ const COUNT_TONE = { neutral: 'neutral', accent: 'solid' } as const;
               :data-testid="moreTestid"
               aria-haspopup="menu"
               :aria-expanded="open"
-              @click="toggle"
             >
               <template #icon><Ellipsis aria-hidden="true" class="size-4" /></template>
               <span class="relative">
