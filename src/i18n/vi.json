@@ -1731,8 +1731,6 @@
       "reason": "Lý do (tối đa 4096 ký tự)",
       "submit": "Cấm {username}",
       "reasonRequired": "Nhập lý do để cấm.",
-      "done": "Đã cấm {username}",
-      "doneBody": "Tài khoản không đăng nhập được và đã rời bảng xếp hạng.",
       "bannedWithReason": "Tài khoản đã bị cấm. Lý do: {reason}",
       "banned": "Tài khoản đã bị cấm.",
       "unban": "Bỏ cấm"
@@ -1790,7 +1788,6 @@
     "admins": "Quản trị viên",
     "topMembers": "Thành viên nổi bật theo điểm PP",
     "allMembers": "Xem tất cả thành viên",
-    "pager": "Trang tổ chức",
     "notFoundTitle": "Không tìm thấy tổ chức",
     "notFoundBody": "Đường dẫn không đúng hoặc tổ chức đã bị xóa.",
     "backToList": "Xem các tổ chức",
