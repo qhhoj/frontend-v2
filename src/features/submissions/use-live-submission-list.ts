@@ -101,6 +101,6 @@ export function useLiveSubmissionList(options: LiveSubmissionListOptions) {
       baseline.reset();
       options.goToFirstPage();
     },
-    reconnect: feed.reconnect,
+    reconnect: () => feed.reconnect(),
   };
 }
