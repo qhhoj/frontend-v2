@@ -60,6 +60,7 @@ const pageFailure = computed(() =>
     ? failureTextOf(create.failure.value)
     : null,
 );
+defineExpose({ isPending: create.isPending });
 function submit() {
   if (!props.isLocked && !hasUnreadableDate.value) void create.run();
 }
