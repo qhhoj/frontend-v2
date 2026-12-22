@@ -9,6 +9,7 @@ import AppButton from '@/components/ui/AppButton.vue';
 import FormField from '@/components/ui/FormField.vue';
 import TextArea from '@/components/ui/TextArea.vue';
 import TextInput from '@/components/ui/TextInput.vue';
+import AdminLeaveGuard from '@/features/admin/ui/form/AdminLeaveGuard.vue';
 import { translate } from '@/i18n';
 import { useNewTicket } from './use-new-ticket';
 import type { TicketDraft } from './ticket-draft';
@@ -19,8 +20,16 @@ const KIND_OPTIONS = [
 ] as const;
 
 const form = ref<HTMLFormElement | null>(null);
-const { draft, problemName, problemMissing, panelFailure, isPending, issueKeyOf, submit } =
-  useNewTicket(form);
+const {
+  draft,
+  dirtyCount,
+  problemName,
+  problemMissing,
+  panelFailure,
+  isPending,
+  issueKeyOf,
+  submit,
+} = useNewTicket(form);
 
 const errorText = (field: keyof TicketDraft) => {
   const key = issueKeyOf(field);
@@ -84,7 +93,12 @@ const trimmedCode = computed(() => draft.problemCode.trim());
             :error="errorText('problemCode')"
             described-by="problem-lookup"
           >
-            <TextInput v-model="draft.problemCode" name="problemCode" autocomplete="off" />
+            <TextInput
+              v-model="draft.problemCode"
+              name="problemCode"
+              :readonly="isPending"
+              autocomplete="off"
+            />
           </FormField>
           <p id="problem-lookup" aria-live="polite" class="min-h-6 text-meta text-muted-foreground">
             <template v-if="problemName">{{
@@ -102,15 +116,27 @@ const trimmedCode = computed(() => draft.problemCode.trim());
           :hint="$t('tickets.new.urlHint')"
           :error="errorText('issueUrl')"
         >
-          <TextInput v-model="draft.issueUrl" name="issueUrl" type="url" autocomplete="off" />
+          <TextInput
+            v-model="draft.issueUrl"
+            name="issueUrl"
+            :readonly="isPending"
+            type="url"
+            autocomplete="off"
+          />
         </FormField>
 
         <FormField input-id="title" :label="$t('tickets.new.title')" :error="errorText('title')">
-          <TextInput v-model="draft.title" name="title" />
+          <TextInput v-model="draft.title" name="title" :readonly="isPending" />
         </FormField>
 
         <FormField input-id="body" :label="$t('tickets.new.body')" :error="errorText('body')">
-          <TextArea v-model="draft.body" name="body" rows="8" class="min-h-40" />
+          <TextArea
+            v-model="draft.body"
+            name="body"
+            :readonly="isPending"
+            rows="8"
+            class="min-h-40"
+          />
         </FormField>
 
         <StatePanel
@@ -127,5 +153,6 @@ const trimmedCode = computed(() => draft.problemCode.trim());
         </div>
       </form>
     </Card>
+    <AdminLeaveGuard :dirty-count="dirtyCount" />
   </div>
 </template>
