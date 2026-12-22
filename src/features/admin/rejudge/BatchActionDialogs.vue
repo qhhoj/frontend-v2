@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { rejudgeSubmissions } from '@/api/submission-actions.api';
 import type { RejudgeBody } from '@/api/types/submission-actions';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
@@ -32,7 +33,11 @@ const isRejudgeOpen = ref(false);
 const isRescoreOpen = ref(false);
 const bulk = useBulkRejudge();
 const rescorer = useBulkRescore();
-const { state: countState, count: countMatching, reset: resetCount } = useRejudgeCount();
+const {
+  state: countState,
+  count: countMatching,
+  reset: resetCount,
+} = useRejudgeCount((body: RejudgeBody) => rejudgeSubmissions({ ...body, dryRun: true }));
 
 const sample = computed(() => (countState.value.kind === 'ready' ? countState.value.sample : []));
 /** The button names what it will do: the counted number once known, "counting" while the server counts. */
