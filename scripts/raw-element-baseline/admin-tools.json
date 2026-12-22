@@ -81,9 +81,6 @@
     "checkbox": 1,
     "controls": 2
   },
-  "features/admin/ui/controls.ts": {
-    "disabled-opacity": 1
-  },
   "features/admin/ui/form/AdminSectionNav.vue": {
     "controls": 1,
     "select": 1,
