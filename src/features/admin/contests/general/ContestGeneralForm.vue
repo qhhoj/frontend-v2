@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n';
 import Chip from '@/components/ui/Chip.vue';
 import Disclosure from '@/components/ui/Disclosure.vue';
 import StatusMark from '@/components/ui/StatusMark.vue';
-import type { CreationOwner } from '../../creation/creation-owners';
 import Card from '@/components/ui/Card.vue';
 import type { FieldErrors } from '../../ui/admin-errors';
 import type { EditorView } from '../../ui/form/editor-view';
@@ -28,15 +27,12 @@ import SectionJumpSelect from './SectionJumpSelect.vue';
 const form = defineModel<ContestForm>({ required: true });
 const props = defineProps<{
   errors: FieldErrors;
-  isCreate: boolean;
   hasCodes: { access: boolean; ranking: boolean };
   view: EditorView;
   errorViews: readonly EditorView[];
-  /** The last saved form (the empty form on create): the Advanced badge counts what differs from it. */
+  /** The last saved form: the Advanced badge counts what differs from it. */
   saved: ContestForm;
   hasRail?: boolean;
-  /** The organization a new contest is created in; it fixes the organization access fields. */
-  owner?: CreationOwner | null;
 }>();
 const emit = defineEmits<{ showView: [view: EditorView] }>();
 const { t } = useI18n();
@@ -80,12 +76,7 @@ const isAdvanced = computed({
           <ContestPeopleSection v-model="form" />
           <ContestTimeSection v-model="form" :errors="errors" />
           <ContestFormatSection v-model="form" :errors="errors" :saved="saved" />
-          <ContestAccessSection
-            v-model="form"
-            :errors="errors"
-            :has-codes="hasCodes"
-            :owner="owner"
-          />
+          <ContestAccessSection v-model="form" :errors="errors" :has-codes="hasCodes" />
           <ContestRatingSection v-model="form" :errors="errors" />
           <ContestOperationsSection v-model="form" :errors="errors" />
         </Card>
