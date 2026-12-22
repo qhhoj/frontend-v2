@@ -1940,6 +1940,7 @@
     "count": "{count} comment | {count} comments",
     "pageOf": "page {page} / {last}",
     "timeOrder": "oldest first",
+    "replySent": "Your reply was sent.",
     "truncatedReplies": "Some replies are hidden.",
     "pager": "Comment pages",
     "permalink": "Link to comment number {number}",
