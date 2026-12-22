@@ -50,8 +50,7 @@ it('forgets the draft once its link exists, but keeps what was typed since', asy
   await wrapper.get('form').trigger('submit');
   await flushPromises();
   await wrapper.get('input').setValue('Mine, second part');
-  release();
-  await flushPromises();
+  await release();
   wrapper.unmount();
   expect(stored()).toMatchObject({ title: 'Mine, second part' });
 });

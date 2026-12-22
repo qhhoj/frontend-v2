@@ -75,8 +75,7 @@ it('keeps the text typed while a draft is being saved', async () => {
   await text(wrapper).setValue('New text');
   await press(wrapper, 'Lưu nháp');
   await text(wrapper).setValue('New text and more');
-  release();
-  await flushPromises();
+  await release();
   expect(text(wrapper).element.value).toBe('New text and more');
 });
 
@@ -91,7 +90,7 @@ it('keeps the text typed while a new draft is being created', async () => {
   await text(wrapper).setValue('One');
   await press(wrapper, 'Lưu nháp');
   await text(wrapper).setValue('One and two');
-  release();
+  await release();
   await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('post-edit'), LAZY);
   await flushPromises();
   expect(text(wrapper).element.value).toBe('One and two');
@@ -108,8 +107,7 @@ it('opens a published post, or stays when more was typed meanwhile', async () =>
   await wrapper.get('form:has(#post-title)').trigger('submit');
   await text(wrapper).setValue('New text and more');
   const push = vi.spyOn(router, 'push');
-  release();
-  await flushPromises();
+  await release();
   expect(push).not.toHaveBeenCalled();
   expect(text(wrapper).element.value).toBe('New text and more');
   await wrapper.get('form:has(#post-title)').trigger('submit');

@@ -102,8 +102,7 @@ it('keeps what is typed while a comment is being sent', async () => {
   await composerText(wrapper).setValue('first');
   await wrapper.get('form').trigger('submit');
   await composerText(wrapper).setValue('first, then more');
-  release();
-  await flushPromises();
+  await release();
   expect(composerText(wrapper).element.value).toBe('first, then more');
 });
 
@@ -130,8 +129,7 @@ it('keeps the edit form open when more is typed while the edit is being saved', 
   await composerText(wrapper).setValue('new text');
   await wrapper.get('form').trigger('submit');
   await composerText(wrapper).setValue('new text and more');
-  release();
-  await flushPromises();
+  await release();
   expect(composerText(wrapper).element.value).toBe('new text and more');
 });
 
