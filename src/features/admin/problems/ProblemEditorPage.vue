@@ -162,12 +162,11 @@ const retry = () => {
         </p>
         <component
           :is="body"
-          v-else-if="body"
+          v-else
           :key="code"
           :problem="problem.data.value"
           :meta="meta.data.value"
         />
-        <p v-else class="text-muted-foreground">{{ $t('admin.shell.placeholder') }}</p>
         <ProblemCloneDialog v-if="canClone" v-model:visible="isCloneOpen" :code="code" />
       </template>
     </QueryState>

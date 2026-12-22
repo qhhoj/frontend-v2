@@ -39,12 +39,15 @@ export function useProblemUpload(kind: ProblemUploadKind, code: () => string) {
       url.value = uploaded;
     },
   });
-  const removal = useAdminMutation({
-    mutate: () => (kind === 'image' ? Promise.resolve() : REMOVERS[kind](code())),
-    invalidates,
-    onDone: () => {
-      url.value = '';
-    },
-  });
+  const remover = kind === 'image' ? null : REMOVERS[kind];
+  const removal =
+    remover &&
+    useAdminMutation({
+      mutate: () => remover(code()),
+      invalidates,
+      onDone: () => {
+        url.value = '';
+      },
+    });
   return { url, mutation, removal };
 }

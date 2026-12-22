@@ -29,6 +29,7 @@ const props = defineProps<{
   currentUrl?: string | null;
 }>();
 const upload = useProblemUpload(props.kind, () => props.code);
+const { removal } = upload;
 const ICONS = { image: Image, pdf: FileText, material: Package } as const;
 const shownUrl = computed(() => upload.url.value || props.currentUrl || '');
 const fileName = computed(() => shownUrl.value.split('/').pop() ?? '');
@@ -38,8 +39,8 @@ const isConfirmShown = ref(false);
 const picker = ref<{ clear: () => void } | null>(null);
 /** A removed file takes the answers to its uploads with it. */
 async function removeFile() {
-  await upload.removal.run(undefined);
-  if (upload.removal.failure.value) return;
+  await removal?.run(undefined);
+  if (removal?.failure.value) return;
   isConfirmShown.value = false;
   upload.mutation.reset();
   picker.value?.clear();
@@ -114,20 +115,20 @@ const buttonKey = computed(() =>
       :text="failureReasonOf(upload.mutation.failure.value)"
     />
     <ConfirmDialog
-      v-if="keepsFile"
+      v-if="removal"
       v-model:visible="isConfirmShown"
       :title="$t('admin.problems.files.removeTitle', { name: fileName })"
       :body="$t('admin.problems.files.removeBody')"
       :confirm-label="$t('admin.problems.files.removeConfirm')"
       tone="danger"
-      :busy="upload.removal.isPending.value"
+      :busy="removal.isPending.value"
       @confirm="removeFile"
     >
       <template #error>
         <AdminStatus
-          v-if="upload.removal.failure.value"
+          v-if="removal.failure.value"
           kind="refused"
-          :text="failureReasonOf(upload.removal.failure.value)"
+          :text="failureReasonOf(removal.failure.value)"
         />
       </template>
     </ConfirmDialog>
