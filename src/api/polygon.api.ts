@@ -1,3 +1,4 @@
+import { nullOn404 } from './client';
 import { apiGet, apiGetPage, apiSend } from './typed';
 import type { PolygonImportBody, PolygonLinkUpdate } from './types/polygon';
 
@@ -18,8 +19,9 @@ export const startPolygonLinkImport = (body: PolygonImportBody) =>
 /** One `problems.list` call with the saved key and secret. */
 export const testPolygonConnection = () => apiSend('post', '/polygon/test');
 
+/** `null` for a problem without a link. */
 export const fetchPolygonLink = (code: string) =>
-  apiGet('/problems/{code}/polygon', { path: { code } });
+  nullOn404(apiGet('/problems/{code}/polygon', { path: { code } }));
 
 /** Keeps the settings edited on QHHOJ since the last import unless `overwriteLocalEdits`; no body then. */
 export const syncPolygonLink = (code: string, overwriteLocalEdits = false) =>

@@ -53,6 +53,13 @@ export class ApiError extends Error {
   }
 }
 
+/** For a read where a 404 is a state (no table, no link yet), not an error. */
+export const nullOn404 = <Result>(promise: Promise<Result>) =>
+  promise.catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  });
+
 export type QueryValue =
   string | number | boolean | null | undefined | readonly (string | number)[];
 export interface RequestOptions {

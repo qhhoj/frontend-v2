@@ -1,4 +1,4 @@
-import { ApiError } from './client';
+import { nullOn404 } from './client';
 import { apiGet, apiGetPage, apiSend, apiUrl } from './typed';
 import type {
   ContestBody,
@@ -33,13 +33,6 @@ export const resendAnnouncement = (key: string, id: string) =>
   apiSend('post', '/contests/{key}/announcements/{id}/resend', { path: { key, id } });
 export const deleteAnnouncement = (key: string, id: string) =>
   apiSend('delete', '/contests/{key}/announcements/{id}', { path: { key, id } });
-
-/** A 404 is a state here (no table, no link yet), not an error. */
-const nullOn404 = <Result>(promise: Promise<Result>) =>
-  promise.catch((error: unknown) => {
-    if (error instanceof ApiError && error.status === 404) return null;
-    throw error;
-  });
 
 export const fetchOfficialRanking = (key: string) =>
   nullOn404(apiGet('/contests/{key}/official-ranking', { path: { key } }));

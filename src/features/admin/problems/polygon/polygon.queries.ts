@@ -29,7 +29,6 @@ export function usePolygonStatusQuery() {
   });
 }
 
-/** A problem without a link answers 404 `polygon_not_linked`: the panel then stays hidden. */
 export function usePolygonLinkQuery(code: MaybeRefOrGetter<string>) {
   const viewer = useViewerId();
   return useQuery({

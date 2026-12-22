@@ -51,3 +51,22 @@ it('still follows a started sync after the panel was left and opened again', asy
   await flushPromises();
   expect(kind()).toBe('running');
 });
+
+it('goes away once the link is removed', async () => {
+  let isLinked = true;
+  mockApi({
+    'GET /problems/hcmus41c/polygon': () =>
+      isLinked ? ok(linkState) : { status: 404, body: { error: { code: 'polygon_not_linked' } } },
+    'DELETE /problems/hcmus41c/polygon': () => {
+      isLinked = false;
+      return { status: 204 };
+    },
+  });
+  const { wrapper } = await mountTab(PolygonLinkPanel, { code: 'hcmus41c' });
+  const card = () => wrapper.find('[data-testid=polygon-link-panel]');
+  expect(card().exists()).toBe(true);
+
+  wrapper.findAllComponents(ConfirmDialog).at(-1)?.vm.$emit('confirm');
+  await flushPromises();
+  expect(card().exists()).toBe(false);
+});
