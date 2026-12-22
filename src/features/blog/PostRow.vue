@@ -1,36 +1,23 @@
 <script setup lang="ts">
-import { useQueryClient } from '@tanstack/vue-query';
 import { computed } from 'vue';
 import UserLink from '@/components/UserLink.vue';
-import { voteDisabledKey } from '@/features/vote/vote-rules';
-import VoteControl from '@/components/VoteControl.vue';
 import Chip from '@/components/ui/Chip.vue';
 import type { PostListItem } from '@/api/types/blog';
-import type { VoteScore } from '@/api/types/votes';
-import { votePost } from '@/api/blog.api';
 import { formatDate } from '@/lib/format-date';
 import { useLocaleStore } from '@/stores/locale.store';
-import { useSessionStore } from '@/stores/session.store';
+import PostVote from './PostVote.vue';
 import { summaryExcerpt } from './post-summary';
 import { postStateOf } from './post-state';
 
 /** One post as a row: a two-line title, a muted two-line excerpt, then author, date and comments with the vote at the end of that line, as on a pinned card. */
 const props = defineProps<{ post: PostListItem }>();
-const session = useSessionStore();
 const locale = useLocaleStore();
-const queryClient = useQueryClient();
-const isAuthor = computed(() =>
-  props.post.authors.some((author) => author.id === session.user?.id),
-);
-const canVote = computed(() => session.user !== null && !isAuthor.value);
 /** Lists that include unpublished posts (an organization's admins, staff) mark them. */
 const unpublished = computed(() => {
   const state = postStateOf(props.post);
   return state === 'live' ? null : state;
 });
 const excerpt = computed(() => summaryExcerpt(props.post.summaryHtml));
-const send = (score: VoteScore) => votePost(props.post.id, score);
-const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] });
 </script>
 
 <template>
@@ -72,16 +59,7 @@ const refreshPosts = () => queryClient.invalidateQueries({ queryKey: ['posts'] }
         >
           {{ $t('blog.comments', { count: post.commentCount }) }}
         </RouterLink>
-        <VoteControl
-          class="ml-auto"
-          orientation="row"
-          :score="post.score"
-          :viewer-vote="post.viewerVote"
-          :can-vote="canVote"
-          :disabled-reason="$t(voteDisabledKey(session.user !== null))"
-          :send="send"
-          @voted="refreshPosts"
-        />
+        <PostVote class="ml-auto" :post="post" />
       </footer>
     </div>
   </article>
