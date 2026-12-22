@@ -60,7 +60,10 @@ const {
 const keepAnswer = useKeepDataAnswer(() => props.problem.code);
 const isAutofillOpen = ref(false);
 const isAutofillAfterUpload = ref(false);
-const chunked = useChunkedUpload(() => props.problem.code);
+const chunked = useChunkedUpload(
+  () => props.problem.code,
+  () => props.problem.id,
+);
 /**
  * An upload only stores the zip: the tests are made from it next, so that dialog opens at once when the zip has pairs.
  * A zip larger than one request goes in chunks (resumable in this tab); a smaller one in a single request.
