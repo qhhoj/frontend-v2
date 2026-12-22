@@ -12,13 +12,13 @@ import { isNotFound } from '../ui/admin-errors';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import AdminLeaveDialog from '../ui/form/AdminLeaveDialog.vue';
 import AdminLeaveGuard from '../ui/form/AdminLeaveGuard.vue';
+import { useQueryLeaveGuard } from '../ui/form/use-query-leave-guard';
 import UserAccessSection from './UserAccessSection.vue';
 import UserAccountPanel from './UserAccountPanel.vue';
 import UserDrawerChips from './UserDrawerChips.vue';
 import UserDrawerSaveBar from './UserDrawerSaveBar.vue';
 import UserProfileForm from './UserProfileForm.vue';
 import UserSecurityPanel from './UserSecurityPanel.vue';
-import { useDrawerCloseGuard } from './use-drawer-close-guard';
 import { useUserDrawerAccess } from './use-user-drawer-access';
 import { userSectionOf } from './users-list';
 import { useUserEditQuery } from './users.queries';
@@ -70,9 +70,9 @@ const dirtyCount = computed(
 );
 
 const isVisible = ref(true);
-const guard = useDrawerCloseGuard(
-  () => props.username,
-  dirtyCount,
+const guard = useQueryLeaveGuard(
+  () => dirtyCount.value > 0,
+  (to) => to.query.user !== props.username,
   () => {
     isVisible.value = false;
   },
