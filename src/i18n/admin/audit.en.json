@@ -66,6 +66,7 @@
     "assign": "Assign",
     "add": "Add",
     "change": "Change",
+    "reject": "Reject",
     "rejudge": "Rejudge",
     "rescore": "Rescore",
     "reset_two_factor": "Reset 2FA",
