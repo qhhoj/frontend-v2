@@ -48,17 +48,22 @@ const isPanelOpen = ref(false);
 const SEARCH_DELAY_MS = 250;
 const typed = ref(search.value);
 let timer: ReturnType<typeof setTimeout> | undefined;
-watch(typed, (text) => {
+function cancelPending() {
   clearTimeout(timer);
+  timer = undefined;
+}
+function onType(text: string) {
+  typed.value = text;
+  cancelPending();
   timer = setTimeout(() => {
     timer = undefined;
     if (text !== search.value) search.value = text;
   }, SEARCH_DELAY_MS);
-});
+}
 watch(search, (text) => {
   if (timer === undefined && text !== typed.value) typed.value = text;
 });
-onBeforeUnmount(() => clearTimeout(timer));
+onBeforeUnmount(cancelPending);
 
 /** The text an Enter is waiting on: `exact` opens once the search has settled on it. Null: nothing waits. */
 let awaitedText: string | null = null;
@@ -83,12 +88,18 @@ function openExact(event: KeyboardEvent) {
     if (props.exact) void router.push(props.exact.to);
     return;
   }
-  clearTimeout(timer);
-  timer = undefined;
+  cancelPending();
   awaitedText = typed.value.trim();
   search.value = typed.value;
 }
 const removeChip = (key: string) => emit('remove', key);
+/** Text not applied yet goes too; whether the applied search is one of the filters is the consumer's call. */
+function clearAll() {
+  cancelPending();
+  cancelAwaited();
+  typed.value = search.value;
+  emit('clear-all');
+}
 </script>
 
 <template>
@@ -96,8 +107,9 @@ const removeChip = (key: string) => emit('remove', key);
     <div class="flex flex-wrap items-center gap-2">
       <div v-if="hasSearch" class="relative min-w-0 flex-1 basis-56">
         <SearchInput
-          v-model="typed"
+          :model-value="typed"
           :label="searchLabel"
+          @update:model-value="onType"
           @input="cancelAwaited"
           @keydown.enter="openExact"
         />
@@ -159,7 +171,7 @@ const removeChip = (key: string) => emit('remove', key);
         </Chip>
       </li>
       <li>
-        <AppButton tone="ghost" size="sm" @click="$emit('clear-all')">
+        <AppButton tone="ghost" size="sm" @click="clearAll">
           {{ $t('common.table.clearAll') }}
         </AppButton>
       </li>
