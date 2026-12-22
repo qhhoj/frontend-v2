@@ -10,7 +10,7 @@ import RecentCommentRow from './RecentCommentRow.vue';
 
 const props = defineProps<{ limit: number; embedded?: boolean }>();
 const { data: home, isPending, error, refetch } = useHomeQuery();
-const now = useNow();
+const now = useNow(60_000);
 const comments = computed(() => (home.value?.recentComments ?? []).slice(0, props.limit));
 </script>
 

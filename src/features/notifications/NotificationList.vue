@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import type { NotificationItem } from '@/api/types/notifications';
+import { useNow } from '@/lib/use-now';
 import NotificationRow from './NotificationRow.vue';
 import { groupByDay } from './notification-days';
 
@@ -12,7 +13,8 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ open: [item: NotificationItem]; markRead: [item: NotificationItem] }>();
 const baseId = useId();
-const groups = computed(() => groupByDay(props.items, new Date()));
+const now = useNow(60_000);
+const groups = computed(() => groupByDay(props.items, new Date(now.value)));
 </script>
 
 <template>
@@ -29,6 +31,7 @@ const groups = computed(() => groupByDay(props.items, new Date()));
           v-for="item in group.items"
           :key="item.id"
           :item="item"
+          :now="now"
           :is-stale="isStale(item.id)"
           :can-mark-read="canMarkRead"
           @open="emit('open', $event)"
