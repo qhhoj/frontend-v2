@@ -65,15 +65,6 @@ export const greetingKey = (hour: number) =>
       ? 'home.greeting.afternoon'
       : 'home.greeting.evening';
 
-export const initials = (name: string) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => Array.from(word)[0] ?? '')
-    .join('')
-    .toLocaleUpperCase();
-
 /** `seconds` with one decimal, two when needed: 1 -> `1.0s`, 0.25 -> `0.25s`. */
 export const formatTimeLimit = (seconds: number) =>
   `${Number.isInteger(seconds * 10) ? seconds.toFixed(1) : seconds.toFixed(2)}s`;
