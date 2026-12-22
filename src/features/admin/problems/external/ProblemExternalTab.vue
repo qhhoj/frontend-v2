@@ -11,6 +11,7 @@ import AdminStatus from '../../ui/AdminStatus.vue';
 import AdminRefusal from '../../ui/AdminRefusal.vue';
 import AdminSwitch from '../../ui/AdminSwitch.vue';
 import { failureTextOf } from '../../ui/admin-errors';
+import AdminLeaveGuard from '../../ui/form/AdminLeaveGuard.vue';
 import { BUTTON, INPUT } from '../../ui/controls';
 import ExternalJudgeNotConnected from './ExternalJudgeNotConnected.vue';
 import ExternalJudgeSearch from './ExternalJudgeSearch.vue';
@@ -21,11 +22,23 @@ import { useExternalJudgeForm } from './use-external-judge-form';
 /** Where a problem is judged on a remote OJ: the link, the language table, Save and Remove. */
 const props = defineProps<{ problem: EditableProblem; meta: ProblemEditingMeta }>();
 const query = useExternalJudgeLinkQuery(() => props.problem.code);
-const { form, remoteLanguages, mapping, duplicates, canVerify, canSave, verify, save, remove } =
-  useExternalJudgeForm(
-    () => props.problem.code,
-    () => query.data.value,
-  );
+const {
+  form,
+  remoteLanguages,
+  mapping,
+  dirtyCount,
+  duplicates,
+  needsLanguage,
+  canVerify,
+  canSave,
+  verify,
+  save,
+  saveMutation,
+  remove,
+} = useExternalJudgeForm(
+  () => props.problem.code,
+  () => query.data.value,
+);
 const isRemoveOpen = ref(false);
 async function confirmRemove() {
   await remove.run(undefined);
@@ -44,7 +57,7 @@ async function confirmRemove() {
     </template>
     <ExternalJudgeNotConnected v-if="query.data.value && !query.data.value.connected" />
     <Card v-else-if="query.data.value" variant="flat" padding="md" class="flex flex-col gap-5">
-      <form class="flex flex-col gap-5" novalidate @submit.prevent="save.run(undefined)">
+      <form class="flex flex-col gap-5" novalidate @submit.prevent="save">
         <AdminSwitch
           v-model="form.isActive"
           :label="$t('admin.externalJudge.active.label')"
@@ -94,12 +107,17 @@ async function confirmRemove() {
           :text="$t('admin.externalJudge.languages.duplicate')"
         />
         <AdminStatus
-          v-if="save.failure.value"
+          v-if="needsLanguage"
           kind="refused"
-          :text="failureTextOf(save.failure.value)"
+          :text="$t('admin.externalJudge.languages.required')"
         />
         <AdminStatus
-          v-else-if="save.isDone.value"
+          v-if="saveMutation.failure.value"
+          kind="refused"
+          :text="failureTextOf(saveMutation.failure.value)"
+        />
+        <AdminStatus
+          v-else-if="saveMutation.isDone.value"
           kind="done"
           :text="$t('admin.externalJudge.saved')"
         />
@@ -108,7 +126,7 @@ async function confirmRemove() {
             type="submit"
             :class="BUTTON.primary"
             :disabled="!canSave"
-            :aria-busy="save.isPending.value || undefined"
+            :aria-busy="saveMutation.isPending.value || undefined"
           >
             {{ $t('common.save') }}
           </button>
@@ -139,4 +157,5 @@ async function confirmRemove() {
       <AdminRefusal :failure="remove.failure.value" />
     </template>
   </ConfirmDialog>
+  <AdminLeaveGuard :dirty-count="dirtyCount" />
 </template>

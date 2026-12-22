@@ -27,7 +27,8 @@
     "site": "Ngôn ngữ của trang",
     "pick": "Ngôn ngữ của trang cho {name}",
     "unused": "Không dùng",
-    "duplicate": "Mỗi ngôn ngữ của trang chỉ dùng cho một ngôn ngữ bên ngoài."
+    "duplicate": "Mỗi ngôn ngữ của trang chỉ dùng cho một ngôn ngữ bên ngoài.",
+    "required": "Khi đang bật, cần ghép ít nhất một ngôn ngữ. Bấm “Xác minh” để lấy danh sách."
   },
   "saved": "Đã lưu. Ngôn ngữ được phép của bài này giờ đúng bằng các ngôn ngữ đã ghép.",
   "remove": {
