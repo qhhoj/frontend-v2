@@ -12,6 +12,7 @@ import { useNavSection } from '@/features/shell/nav-section';
 import { translate } from '@/i18n';
 import { usePageTitle } from '@/router/page-title';
 import { useLocaleStore } from '@/stores/locale.store';
+import { useViewerId } from '@/stores/use-viewer-id';
 import ProblemContent from './ProblemContent.vue';
 import ProblemHeaderSkeleton from './ProblemHeaderSkeleton.vue';
 import ProblemRailSkeleton from './ProblemRailSkeleton.vue';
@@ -23,6 +24,7 @@ const DEFAULT_TAB = 'statement';
 const route = useRoute();
 const router = useRouter();
 const locale = useLocaleStore();
+const viewerId = useViewerId();
 const code = computed(() => String(route.params.code));
 const { data: problem, isPending, error, refetch } = useProblemQuery(code, toRef(locale, 'locale'));
 
@@ -124,7 +126,7 @@ watch(
         </template>
         <ProblemContent
           v-if="problem"
-          :key="problem.code"
+          :key="`${viewerId}:${problem.code}`"
           v-model:tab="tab"
           :problem="problem"
           :tabs="tabs"

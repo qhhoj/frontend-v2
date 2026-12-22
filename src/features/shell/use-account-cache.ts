@@ -3,6 +3,7 @@ import type { QueryClient } from '@tanstack/vue-query';
 import { watch } from 'vue';
 import { clearToasts } from '@/components/ui/toasts';
 import { forgetAllRecentScreens } from '@/features/admin/shell/recent/recent-screens';
+import { forgetSubmitDrafts } from '@/features/problems/submit-drafts';
 import { useSessionStore } from '@/stores/session.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 
@@ -33,9 +34,13 @@ export function useAccountCacheSync() {
   const queryClient = useQueryClient();
   const viewerId = useViewerId();
   watch(
-    () => [session.status, session.user?.id] as const,
-    ([status, userId], [previousStatus, previousUserId]) => {
+    () => [session.status, session.user?.id, session.sessionLostCount] as const,
+    ([status, userId, lostCount], [previousStatus, previousUserId, previousLostCount]) => {
       if (status === 'anonymous') forgetAllRecentScreens();
+      // A session that expired while typing keeps the code for the same account; nobody else gets it.
+      const hasExpired = status === 'anonymous' && lostCount !== previousLostCount;
+      if (!hasExpired && status !== 'partial')
+        forgetSubmitDrafts([userId ?? null, session.impersonatorId]);
       if (previousStatus === 'unknown' || userId === previousUserId) return;
       dropAccountData(queryClient, viewerId.value);
       clearToasts();

@@ -9,6 +9,7 @@ import { useResubmitPrefill } from './use-resubmit-prefill';
 import type { ResubmitPrefill } from './use-resubmit-prefill';
 import { useScoreScale } from './use-contest-problem';
 import { useSourceTemplate } from './use-source-template';
+import { useSubmitDraft } from './use-submit-draft';
 import { useSubmitFile } from './use-submit-file';
 import { useSubmitLanguage } from './use-submit-language';
 import { useSubmitRequest } from './use-submit-request';
@@ -16,7 +17,7 @@ import { useSubmitResult } from './use-submit-result';
 
 /**
  * State of the submit form, shared by the desktop dock and the phone sheet. Each concern lives in its own
- * composable (language, template, file, request, resubmit); this one only wires them together and gates submit.
+ * composable (language, template, draft, file, request, resubmit); this one only wires them together and gates submit.
  * `contest` is the viewer's contest holding the problem: the result strip then scores on the contest's points.
  */
 export function useSubmitForm(
@@ -31,8 +32,14 @@ export function useSubmitForm(
     report(null);
   };
   const languageState = useSubmitLanguage(problem, switchLanguage);
-  const { languageId, language, fileMode, uploadsOff, isPicked, setLanguage } = languageState;
+  const { languageId, language, fileMode, uploadsOff, isPicked } = languageState;
   const { templateRestored, hasViewerCode } = useSourceTemplate(language, source, isPicked);
+  const draft = useSubmitDraft({
+    problemCode: problem.value.code,
+    language,
+    source,
+    hasViewerCode,
+  });
   const { chosenFile, chooseFile, clearFile, loadFile } = useSubmitFile(language, source, report);
 
   const length = computed(() => codePointCount(source.value));
@@ -57,6 +64,7 @@ export function useSubmitForm(
       () => problem.value.contest !== null && problem.value.contest !== undefined,
     ),
     report,
+    onSent: draft.markSubmitted,
   });
   const result = useSubmitResult(
     lastSubmissionId,
@@ -78,17 +86,26 @@ export function useSubmitForm(
   // The viewer's code decides the language: once they have typed, a profile arriving late must not relabel it.
   watch(hasViewerCode, (hasCode) => hasCode && languageState.keepLanguage());
 
+  const draftLanguageId = draft.restore(problem.value.allowedLanguages);
+  if (draftLanguageId) languageState.setLanguage(draftLanguageId, false);
+  function setLanguage(id: string) {
+    languageState.setLanguage(id);
+    draft.followLanguage();
+  }
+
   // The template watcher runs after this tick and sees the prefilled source as the viewer's own code, so it
   // never replaces it, whichever line comes first.
   function prefill(earlier: ResubmitPrefill) {
+    draft.replaceWithSubmitted(earlier.source);
     source.value = earlier.source;
-    if (earlier.languageId) setLanguage(earlier.languageId, false);
+    if (earlier.languageId) languageState.setLanguage(earlier.languageId, false);
   }
   const { resubmitUnavailable } = useResubmitPrefill(resubmitId, prefill);
   watch(source, () => (resubmitUnavailable.value = false));
 
   return {
     ...languageState,
+    setLanguage,
     source,
     chosenFile,
     templateRestored,
