@@ -46,7 +46,8 @@ async function openPage() {
   /** The last button with this text: a dialog's own button comes after the page's. */
   async function press(text: string) {
     const buttons = [...document.body.querySelectorAll('button')];
-    buttons.findLast((button) => button.textContent?.includes(text))!.click();
+    const matches = buttons.filter((button) => button.textContent?.includes(text));
+    matches.at(-1)!.click();
     await flushPromises();
   }
   const dialogText = () => document.body.querySelector('[role="alertdialog"]')?.textContent ?? '';

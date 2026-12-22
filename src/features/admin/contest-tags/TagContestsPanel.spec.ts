@@ -9,7 +9,7 @@ import TagContestsPanel from './TagContestsPanel.vue';
 const tag: ContestTag = {
   slug: 'hcmus',
   name: 'HCMUS',
-  color: 'blue',
+  color: 'tag-1',
   description: '',
   order: 0,
   contestCount: 101,

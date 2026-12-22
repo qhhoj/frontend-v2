@@ -21,7 +21,7 @@ describe('BatchActionDialogs', () => {
       });
       (wrapper.vm as unknown as { open: (name: string) => void }).open(action);
       await flushPromises();
-      await wrapper.setProps({ body: { user: 'other' }, line: 'every' });
+      await wrapper.setProps({ body: { user: 'other' }, line: 'every' } as object);
       const dialog = document.body.querySelector('[role="alertdialog"]')!;
       expect(dialog.textContent).toContain('one');
       dialog.querySelector<HTMLElement>('button[type="submit"]')!.click();
