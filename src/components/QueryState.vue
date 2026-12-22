@@ -18,7 +18,7 @@ const queryCache = useQueryClient().getQueryCache();
 /** A failed refetch keeps the query's data beside its error: that content, and text typed in it, stays on screen. */
 const blockingError = computed(() => {
   if (!props.error) return null;
-  const failed = queryCache.find({ predicate: (query) => query.state.error === props.error });
+  const failed = queryCache.getAll().find((query) => query.state.error === props.error);
   return failed?.state.data === undefined ? props.error : null;
 });
 // `loading` is the query's isPending: first data only. Background refetches and kept data never register.
