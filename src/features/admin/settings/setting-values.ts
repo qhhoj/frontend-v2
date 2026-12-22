@@ -58,7 +58,7 @@ function oauthToSend(setting: Setting, draft: OAuthDraft) {
 
 /**
  * `null` = nothing to send. A sealed part is sent only when the user chose to replace it and typed something: an empty
- * box keeps the stored secret, so "Thay thế" with nothing typed never wipes it (clearing is Task 6c's button).
+ * box keeps the stored secret, so "Thay thế" with nothing typed never wipes it (clearing is `ClearSecretButton`).
  */
 export function valueToSend(setting: Setting, draft: SettingDraft): { value: unknown } | null {
   const { kind } = SETTING_KINDS[setting.key];

@@ -20,7 +20,7 @@ import {
 
 /** One key's history, newest first. Restoring asks first; the server does the restoring and writes a new revision. */
 /** `closable`: the settings page shows a Đóng button that hands focus back to the "Lịch sử" button that opened it. */
-const props = defineProps<{ settingKey: SettingKey; canRestore: boolean; closable?: boolean }>();
+const props = defineProps<{ settingKey: SettingKey; closable?: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 const root = ref<HTMLElement | null>(null);
 const heading = ref<HTMLElement | null>(null);
@@ -109,7 +109,7 @@ function restoreFailureText(failure: ApiError): string {
         <li v-for="revision in items" :key="revision.id">
           <RevisionItem
             :revision="revision"
-            :can-restore="canRestore && !isWholeSecret"
+            :can-restore="!isWholeSecret"
             :restore-label="restoreLabel"
             :is-whole-secret="isWholeSecret"
             @restore="askToRestore"

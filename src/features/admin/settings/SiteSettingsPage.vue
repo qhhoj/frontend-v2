@@ -286,13 +286,7 @@ const SAVE_FORM_ID = 'site-settings-save';
         </section>
       </div>
       <aside v-if="historyKey" class="min-w-0 xl:sticky xl:top-4">
-        <RevisionsPanel
-          ref="panel"
-          :setting-key="historyKey"
-          :can-restore="true"
-          closable
-          @close="closeHistory"
-        />
+        <RevisionsPanel ref="panel" :setting-key="historyKey" closable @close="closeHistory" />
       </aside>
     </div>
     <form :id="SAVE_FORM_ID" novalidate @submit.prevent="saveAll" />

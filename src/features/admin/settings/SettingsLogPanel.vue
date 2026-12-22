@@ -51,7 +51,7 @@ const chosenKey = computed({
       </optgroup>
     </SelectField>
   </div>
-  <RevisionsPanel :setting-key="settingKey" :can-restore="true" />
+  <RevisionsPanel :setting-key="settingKey" />
   <AdminNotice
     :title="t('admin.settings.log.secrets.title')"
     :summary="t('admin.settings.log.secrets.body')"
