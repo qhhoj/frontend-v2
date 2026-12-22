@@ -3,8 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useQueryClient } from '@tanstack/vue-query';
 import { ChevronRight, Link2, Unlink } from 'lucide-vue-next';
 import { ApiError } from '@/api/client';
-import { syncPolygonLink, unlinkPolygon, updatePolygonLink } from '@/api/polygon.api';
-import type { Schemas } from '@/api/schemas';
+import { unlinkPolygon, updatePolygonLink } from '@/api/polygon.api';
 import type { PolygonLink } from '@/api/types/polygon';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -19,10 +18,7 @@ import { failureTextOf } from '../../ui/admin-errors';
 import { SYNC_POLYGON } from '../../admin-screens';
 import { needsPermissionText } from '../../ui/permission-text';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
-import { isFinal } from '../import/import-job';
 import { importRefusalText } from '../import/import-refusal';
-import { useImportJob } from '../import/use-import-job';
-import { PUBLIC_PROBLEMS_KEY } from '../problem-editing.queries';
 import LocalEditsList from './LocalEditsList.vue';
 import PolygonLinkBanner from './PolygonLinkBanner.vue';
 import PolygonLinkOptionsDrawer from './PolygonLinkOptionsDrawer.vue';
@@ -32,6 +28,7 @@ import { bannerActionOf, bannerKindOf } from './polygon-link';
 import type { BannerKind } from './polygon-link';
 import { linkOptionsLineOf } from './polygon-link-options';
 import { polygonLinkKey, usePolygonLinkQuery } from './polygon.queries';
+import { usePolygonSync } from './use-polygon-sync';
 
 /**
  * The data tab's Polygon card (option C), only for a linked problem (404 `polygon_not_linked` hides it): a status banner
@@ -54,32 +51,19 @@ const keepsEditorial = computed(() => state.value?.link.options.importTutorial =
 const putLink = (link: PolygonLink) =>
   queryClient.setQueryData(linkKey(), state.value ? { ...state.value, link } : undefined);
 
-/** The sync started here, else the one the server reports, until it ends (the link is read again then). */
-const startedJobId = ref<string | null>(null);
-const endedJobId = ref<string | null>(null);
-const runningJobId = computed(() => {
-  const reported = state.value?.runningJobId ?? null;
-  return startedJobId.value ?? (reported !== endedJobId.value ? reported : null);
-});
-const syncJob = useImportJob(runningJobId);
-const isRunning = computed(() => {
-  const phase = syncJob.phase.value;
-  return !!runningJobId.value && !syncJob.stop.value && !(phase && isFinal(phase));
-});
-/** What the sync that ended here did with the settings edited on QHHOJ; read before the job id is cleared. */
-const lastLocalEdits = ref<Schemas['LocalEditsResponse'] | null>(null);
-/** A finished sync changed the link's `lastSync*` and maybe every tab of the problem. */
-watch(syncJob.phase, (phase) => {
-  if (!phase || !isFinal(phase)) return;
-  lastLocalEdits.value = syncJob.job.value?.result?.localEdits ?? null;
-  endedJobId.value = runningJobId.value;
-  startedJobId.value = null;
-  void queryClient.invalidateQueries({ queryKey: ['admin'] });
-  void queryClient.invalidateQueries({ queryKey: PUBLIC_PROBLEMS_KEY });
-});
-
 /** Options saved since the last sync: the banner asks for a sync to apply them. */
 const isSaved = ref(false);
+const isSyncOpen = ref(false);
+/** Off on every open: overwriting what was edited on QHHOJ is asked for each time. */
+const isOverwrite = ref(false);
+const { sync, job, isRunning, lastLocalEdits } = usePolygonSync(
+  () => props.code,
+  () => state.value,
+  () => {
+    isSyncOpen.value = false;
+    isSaved.value = false;
+  },
+);
 const lastError = computed(() =>
   importErrorOf(
     state.value?.link.lastSyncErrorCode ?? null,
@@ -107,20 +91,6 @@ const CHIP_TONES: Record<BannerKind, ChipTone> = {
   unknown: 'neutral',
 };
 
-const isSyncOpen = ref(false);
-/** Off on every open: overwriting what was edited on QHHOJ is asked for each time. */
-const isOverwrite = ref(false);
-const sync = useAdminMutation({
-  mutate: (overwrite: boolean) => syncPolygonLink(props.code, overwrite),
-  onDone: ({ jobId }) => {
-    isSyncOpen.value = false;
-    isSaved.value = false;
-    lastLocalEdits.value = null;
-    // One job id per problem and package: the same id as the one followed is polled again.
-    if (jobId === runningJobId.value) syncJob.recheck();
-    startedJobId.value = jobId;
-  },
-});
 function openSync() {
   sync.reset();
   isOverwrite.value = false;
@@ -182,7 +152,7 @@ const isHistoryOpen = ref(false);
     <PolygonLinkBanner
       :kind="banner"
       :state="state"
-      :job="syncJob.job.value"
+      :job="job"
       :error="lastError"
       :action="action"
       :busy="sync.isPending.value"
