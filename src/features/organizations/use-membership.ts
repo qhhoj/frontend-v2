@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query';
 import { ref, toValue } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
 import { joinOrganization, leaveOrganization, requestToJoin } from '@/api/organizations.api';
+import { PROFILE_KEY } from '@/features/account/profile.queries';
 import type { MembershipAction } from './membership-errors';
 
 interface MembershipCommand {
@@ -23,6 +24,7 @@ export function useMembership(
     Promise.all([
       client.invalidateQueries({ queryKey: ['organizations'] }),
       client.invalidateQueries({ queryKey: ['users', 'page'] }),
+      client.invalidateQueries({ queryKey: PROFILE_KEY }),
     ]);
   const runCommand = ({ kind, reason }: MembershipCommand) => {
     action.value = kind;

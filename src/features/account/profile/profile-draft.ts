@@ -121,6 +121,23 @@ export const withRebasedOrganizations = (draft: ProfileDraft, profile: Profile):
   ),
 });
 
+/**
+ * The draft ids over a newer server list: the viewer's order and the removals made since `baseIds` stay, an
+ * organization joined elsewhere is added and one left elsewhere goes. An untouched draft takes the server's order.
+ */
+export function mergedOrganizationIds(
+  draftIds: readonly string[],
+  baseIds: readonly string[],
+  serverIds: readonly string[],
+): string[] {
+  if (same(draftIds, baseIds)) return [...serverIds];
+  const known = new Set([...draftIds, ...baseIds]);
+  return [
+    ...draftIds.filter((id) => serverIds.includes(id)),
+    ...serverIds.filter((id) => !known.has(id)),
+  ];
+}
+
 /** The server's membership list, keeping every other edit. */
 export const withOrganizationsOf = (draft: ProfileDraft, profile: Profile): ProfileDraft => ({
   ...draft,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useQueryClient } from '@tanstack/vue-query';
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -7,6 +8,7 @@ import Notice from '@/components/ui/Notice.vue';
 import TextArea from '@/components/ui/TextArea.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import type { OrganizationDetail } from '@/api/types/organizations';
+import { PROFILE_KEY } from '@/features/account/profile.queries';
 import { useOrganizationEditor } from '@/features/admin/organizations/use-organization-editor';
 import { useSlugFromName } from '@/features/admin/organizations/use-slug-from-name';
 import { failureTextOf } from '@/features/admin/ui/admin-errors';
@@ -18,10 +20,14 @@ import JoinModeField from '../manage/JoinModeField.vue';
  */
 const visible = defineModel<boolean>('visible', { required: true });
 const router = useRouter();
+const queryClient = useQueryClient();
 const editor = useOrganizationEditor(
   () => null,
-  (saved: OrganizationDetail) =>
-    router.push({ name: 'organization-manage', params: { slug: saved.slug } }),
+  (saved: OrganizationDetail) => {
+    // The creator is a member of the new organization.
+    void queryClient.invalidateQueries({ queryKey: PROFILE_KEY });
+    return router.push({ name: 'organization-manage', params: { slug: saved.slug } });
+  },
 );
 const { form, errors, mutation } = editor;
 const slugFill = useSlugFromName(form);
