@@ -26,7 +26,7 @@ const CHECK_POLL_MS = 3000;
 const isChecking = (data: ProblemData | undefined) =>
   Object.values(data?.sourceChecks ?? {}).some((check) => check?.status === 'pending');
 
-/** init.yml is fetched only while its dialog is open. */
+/** init.yml is fetched only while its dialog is open, and again on each opening: any save or upload rewrites it. */
 export function useInitYamlQuery(
   code: MaybeRefOrGetter<string>,
   isOpen: MaybeRefOrGetter<boolean>,
@@ -34,6 +34,8 @@ export function useInitYamlQuery(
   return useQuery({
     queryKey: computed(() => ['admin', 'problem-init', toValue(code)]),
     queryFn: () => fetchInitYaml(toValue(code)),
+    staleTime: 0,
+    refetchOnWindowFocus: false,
     enabled: computed(() => toValue(isOpen)),
   });
 }

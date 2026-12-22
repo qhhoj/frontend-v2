@@ -14,7 +14,7 @@ const init = useInitYamlQuery(
 <template>
   <Modal v-model:visible="isOpen" size="md" :title="$t('admin.problems.data.init.title')">
     <QueryState
-      :loading="init.isPending.value"
+      :loading="init.isFetching.value"
       :error="init.error.value"
       @retry="() => void init.refetch()"
     >
