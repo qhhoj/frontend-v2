@@ -2,6 +2,7 @@
 import { ChevronLeft, EyeOff, X } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { loadErrorOf } from '@/api/load-error';
 import type { OrganizationDetail } from '@/api/types/organizations';
 import { useOrganizationQuery } from '@/features/organizations/organizations.queries';
 import { usePermissions } from '@/stores/use-permissions';
@@ -36,7 +37,7 @@ const { isSuperuser } = usePermissions();
 const detail = props.slug === null ? null : useOrganizationQuery(props.slug);
 const organization = computed(() => detail?.data.value);
 /** The slug names no organization: the detail says so instead of offering an empty form. */
-const isMissing = computed(() => isNotFound(detail?.error.value));
+const isMissing = computed(() => detail !== null && isNotFound(loadErrorOf(detail)));
 const canAdminister = computed(() => organization.value?.viewer?.canAdminister === true);
 const panel = computed<OrganizationPanel>(() =>
   canAdminister.value ? organizationPanelOf(route.query) : 'info',

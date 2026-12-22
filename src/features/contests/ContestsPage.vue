@@ -33,7 +33,11 @@ const isRatedOnly = computed({
   get: () => filters.value.isRatedOnly,
   set: (on: boolean) => update({ isRatedOnly: on }),
 });
-const { data: tags, isPending: isTagsPending, isError: hasTagsFailed } = useContestTagsQuery();
+const {
+  data: tags,
+  isPending: isTagsPending,
+  isLoadingError: hasTagsFailed,
+} = useContestTagsQuery();
 const catalogue = computed(() => (tags.value ? catalogueBySlug(tags.value) : undefined));
 const tagState = computed(() => tagFilterState(filters.value.tag, catalogue.value));
 /** An unknown tag is not sent: the groups list every contest and the row says why. */

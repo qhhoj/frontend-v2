@@ -2,6 +2,7 @@
 import Chip from '@/components/ui/Chip.vue';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { loadErrorOf } from '@/api/load-error';
 import { useQueryClient } from '@tanstack/vue-query';
 import type { UserAccess } from '@/api/types/users-admin';
 import { changeUserAccess } from '@/api/users-admin.api';
@@ -53,9 +54,7 @@ const hasChanges = computed(() => Object.keys(change.value).length > 0);
 const isPending = computed(
   () => accessQuery.isPending.value || rolesQuery.isPending.value || catalogQuery.isPending.value,
 );
-const loadError = computed(
-  () => accessQuery.error.value ?? rolesQuery.error.value ?? catalogQuery.error.value,
-);
+const loadError = computed(() => loadErrorOf(accessQuery, rolesQuery, catalogQuery));
 
 const savedAt = ref<Date | null>(null);
 const save = useAdminMutation({

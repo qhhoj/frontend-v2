@@ -1,5 +1,6 @@
 import { computed } from 'vue';
 import type { Ref } from 'vue';
+import { loadErrorOf } from '@/api/load-error';
 import type { DiffSideInput } from './diff-state';
 import { useSubmissionQuery, useSubmissionSourceQuery } from './submissions.queries';
 
@@ -9,7 +10,7 @@ export function useDiffSide(id: Ref<string>) {
   const source = useSubmissionSourceQuery(id);
   const input = computed<DiffSideInput>(() => ({
     isPending: detail.isPending.value || source.isPending.value,
-    errors: [detail.error.value, source.error.value],
+    errors: [loadErrorOf(detail), loadErrorOf(source)],
     source: source.data.value?.source,
   }));
   const refetch = () => Promise.all([detail.refetch(), source.refetch()]);

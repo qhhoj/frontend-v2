@@ -70,7 +70,7 @@ const verdictFor = (submission: PpSubmission): Verdict =>
 
 <template>
   <StatePanel
-    v-if="error && !isPending"
+    v-if="error && !data"
     kind="error"
     :title="$t('profileTabs.ppErrorTitle')"
     :body="$t('profileTabs.ppErrorBody')"

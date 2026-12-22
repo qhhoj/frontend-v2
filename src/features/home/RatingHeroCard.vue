@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { TrendingDown, TrendingUp } from 'lucide-vue-next';
 import { computed } from 'vue';
+import { loadErrorOf } from '@/api/load-error';
 import BitMascot from '@/components/BitMascot.vue';
 import AnimatedNumber from '@/components/ui/AnimatedNumber.vue';
 import Chip from '@/components/ui/Chip.vue';
@@ -27,6 +28,9 @@ const {
   error: historyError,
   refetch: refetchHistory,
 } = useRatingHistoryQuery(() => props.username);
+const loadError = computed(() =>
+  loadErrorOf({ data: user, error }, { data: history, error: historyError }),
+);
 const locale = useLocaleStore();
 
 const ratings = computed(() =>
@@ -77,7 +81,7 @@ const formatRank = (value: number) => `#${value}`;
   <div data-testid="rating-hero" class="flex flex-col gap-6">
     <QueryState
       :loading="isPending"
-      :error="error || historyError"
+      :error="loadError"
       @retry="
         () => {
           refetch();

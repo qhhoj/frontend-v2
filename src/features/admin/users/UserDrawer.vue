@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { loadErrorOf } from '@/api/load-error';
 import QueryState from '@/components/QueryState.vue';
 import { formatDate } from '@/lib/format-date';
 import { useUserPageQuery } from '@/features/users/users.queries';
@@ -109,14 +110,14 @@ const openRenamed = (username: string) =>
       <AdminTabs :tabs="tabs" :current="current" :label="$t('admin.users.edit.sectionsLabel')" />
     </template>
     <AdminNotice
-      v-if="isNotFound(pageQuery.error.value)"
+      v-if="isNotFound(loadErrorOf(pageQuery))"
       tone="caution"
       :title="$t('admin.users.card.notFound', { name: username })"
     />
     <QueryState
       v-else
       :loading="pageQuery.isPending.value || (access.canEdit.value && editQuery.isPending.value)"
-      :error="pageQuery.error.value ?? editQuery.error.value"
+      :error="loadErrorOf(pageQuery, editQuery)"
       @retry="retry"
     >
       <AdminNotice

@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import type { Router } from 'vue-router';
 import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
+import { loadErrorOf } from '@/api/load-error';
 import QueryState from '@/components/QueryState.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -26,7 +27,11 @@ const id = computed(() => String(route.params.id));
 const { data: ticket, error, isPending, refetch } = useTicketQuery(id);
 const { isLive, announcement } = useTicketStream(id);
 const justSent = takeSentFlag(router);
-const status = computed(() => (error.value instanceof ApiError ? error.value.status : null));
+/** Why there is no ticket to show; an open one stays, with the reply being typed, when a refresh fails. */
+const status = computed(() => {
+  const failure = loadErrorOf({ data: ticket, error });
+  return failure instanceof ApiError ? failure.status : null;
+});
 usePageTitle(() => ticket.value?.title);
 /** Handlers (`can.assign`, the backend's `judge.change_ticket` answer) get the canned-reply picker. */
 const cannedContext = computed(() =>

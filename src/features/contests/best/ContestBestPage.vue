@@ -79,7 +79,10 @@ const isRefused = computed(() => statusOf(error.value) === 403);
 <template>
   <div class="page-column">
     <ContestNotFound v-if="statusOf(contestError) === 404" />
-    <StatePanel v-else-if="contestError" kind="error" :title="$t('contests.best.loadFailed')"
+    <StatePanel
+      v-else-if="contestError && !contest"
+      kind="error"
+      :title="$t('contests.best.loadFailed')"
       ><AppButton @click="refetchContest()">
         {{ $t('common.retry') }}
       </AppButton></StatePanel
