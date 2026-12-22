@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rescoresOn } from './contest-admin';
+import { rescoresOn } from './contest-scoring-state';
 
 describe('rescoresOn', () => {
   it('counts a time limit that is added or removed, not one that only changes', () => {

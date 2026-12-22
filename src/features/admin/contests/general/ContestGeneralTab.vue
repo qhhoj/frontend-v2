@@ -7,7 +7,7 @@ import AdminNotice from '../../ui/feedback/AdminNotice.vue';
 import AdminLeaveGuard from '../../ui/form/AdminLeaveGuard.vue';
 import AdminSaveBar from '../../ui/form/AdminSaveBar.vue';
 import { useEditorView } from '../../ui/form/use-editor-view';
-import { rescoresOn } from '../contest-admin';
+import { rescoresOn } from '../contest-scoring-state';
 import ContestGeneralForm from './ContestGeneralForm.vue';
 import ContestSummaryRail from './ContestSummaryRail.vue';
 import { CONTEST_BASIC_FIELDS } from './contest-views';

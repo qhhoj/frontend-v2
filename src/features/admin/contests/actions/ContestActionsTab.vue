@@ -14,6 +14,7 @@ import PageSection from '@/components/ui/PageSection.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
+import { isBoardFrozen } from '@/lib/board-freeze';
 import { formatNumber } from '@/lib/format';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
@@ -25,7 +26,7 @@ import ContestDeleteCard from './ContestDeleteCard.vue';
 import ContestFreezeLockCard from './ContestFreezeLockCard.vue';
 import ContestProblemOpsCard from './ContestProblemOpsCard.vue';
 import ContestPublishCard from './ContestPublishCard.vue';
-import { isBoardFrozen, isBusy } from './contest-actions';
+import { isBusy } from './contest-actions';
 
 const props = defineProps<{ contest: EditableContest }>();
 /** One block per action card, about as tall as the loaded card so the cards below do not move. */
