@@ -27,7 +27,7 @@ async function submit() {
   await revealErrors();
 }
 /** The save will queue a rescore of every participation (the backend's scoring fields changed). */
-const willRescore = computed(() => rescoresOn(pendingPatch.value));
+const willRescore = computed(() => rescoresOn(pendingPatch.value, seed.value));
 const hasCodes = computed(() => ({
   access: props.contest.requiresAccessCode,
   ranking: props.contest.settings?.hasRankingAccessCode ?? false,
