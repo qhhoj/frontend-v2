@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import Card from '@/components/ui/Card.vue';
+import SourceDiffCode from '@/components/SourceDiffCode.vue';
 import SummaryPill from '@/components/SourceDiffSummaryPill.vue';
 import { diffSummary, foldSameRuns, wordSegments } from '@/lib/line-diff';
 import type { DiffRow, Segment } from '@/lib/line-diff';
+import { COMPACT_LIST_QUERY, useMediaQuery } from '@/lib/use-media-query';
 
 /** Keep `SourceDiffSkeleton.vue` in step: same card, summary row and line font. Colours: only the verdict pairs themes.node.spec.ts checks. */
 const props = defineProps<{ rows: DiffRow[] }>();
 type Side = 'left' | 'right';
 
+/** One table is built, not two with one hidden: a diff can hold thousands of lines. */
+const isPhone = useMediaQuery(COMPACT_LIST_QUERY);
 const blocks = computed(() => foldSameRuns(props.rows));
 const summary = computed(() => diffSummary(props.rows));
 /** Indexes of the folded blocks the viewer opened; a new diff starts folded again. */
@@ -30,10 +34,6 @@ const isChangedOn = (row: DiffRow, side: Side) => row.kind !== 'same' && row[sid
 const TONE = {
   left: 'bg-verdict-wa-bg text-verdict-wa',
   right: 'bg-verdict-ac-bg text-verdict-ac',
-};
-const WORD = {
-  left: 'rounded-cell bg-verdict-wa-bg font-bold text-verdict-wa',
-  right: 'rounded-cell bg-verdict-ac-bg font-bold text-verdict-ac',
 };
 const toneOf = (row: DiffRow, side: Side) =>
   isChangedOn(row, side) ? TONE[side] : 'text-muted-foreground';
@@ -63,7 +63,7 @@ function segmentsOf(row: DiffRow, side: Side): Segment[] {
 const rowKey = (row: DiffRow) => `${row.left?.number ?? '-'}:${row.right?.number ?? '-'}`;
 const SIDES: readonly Side[] = ['left', 'right'];
 
-/** Phone layout (board M6CPhone): one column, so a changed row becomes a removed line then an added line. */
+/** Phone layout: one column, so a changed row becomes a removed line then an added line. */
 interface PhoneLine {
   key: string;
   side: Side;
@@ -130,8 +130,8 @@ const phoneToneOf = (line: PhoneLine) =>
       class="overflow-x-auto bg-muted focus-visible:-outline-offset-2"
     >
       <table
-        data-testid="diff-table-wide"
-        class="hidden w-full min-w-[720px] table-fixed border-collapse font-mono text-meta leading-relaxed sm:table"
+        v-if="!isPhone"
+        class="w-full min-w-[720px] table-fixed border-collapse font-mono text-meta leading-relaxed"
       >
         <caption class="sr-only">
           {{
@@ -194,31 +194,19 @@ const phoneToneOf = (line: PhoneLine) =>
                   class="px-2 align-top break-all whitespace-pre-wrap text-foreground"
                   :class="side === 'right' ? 'border-l border-border' : ''"
                 >
-                  <span
-                    v-for="(part, partIndex) in segmentsOf(row, side)"
-                    :key="partIndex"
-                    :data-word="part.isChanged ? 'changed' : undefined"
-                    :class="part.isChanged ? WORD[side] : ''"
-                    >{{ part.text }}</span
-                  ><span
-                    v-if="row.isMoved && row[side]"
-                    class="ml-2 rounded-pill border border-border px-2 font-body text-caption leading-4 text-muted-foreground"
-                    >{{ $t('sourceDiff.moved') }}</span
-                  ><span
-                    v-if="row.isWhitespaceOnly && side === 'right'"
-                    class="ml-2 rounded-pill border border-border px-2 font-body text-caption leading-4 text-muted-foreground"
-                    >{{ $t('sourceDiff.whitespaceOnly') }}</span
-                  >
+                  <SourceDiffCode
+                    :segments="segmentsOf(row, side)"
+                    :side="side"
+                    :is-moved="row.isMoved && row[side] !== null"
+                    :is-whitespace-only="row.isWhitespaceOnly && side === 'right'"
+                  />
                 </td>
               </template>
             </tr>
           </template>
         </tbody>
       </table>
-      <table
-        data-testid="diff-table-narrow"
-        class="w-full table-fixed border-collapse font-mono text-meta leading-relaxed sm:hidden"
-      >
+      <table v-else class="w-full table-fixed border-collapse font-mono text-meta leading-relaxed">
         <caption class="sr-only">
           {{
             $t('sourceDiff.caption')
@@ -271,21 +259,12 @@ const phoneToneOf = (line: PhoneLine) =>
                 </template>
               </td>
               <td class="px-2 align-top break-all whitespace-pre-wrap text-foreground">
-                <span
-                  v-for="(part, partIndex) in line.segments"
-                  :key="partIndex"
-                  :data-word="part.isChanged ? 'changed' : undefined"
-                  :class="part.isChanged ? WORD[line.side] : ''"
-                  >{{ part.text }}</span
-                ><span
-                  v-if="line.isMoved"
-                  class="ml-2 rounded-pill border border-border px-2 font-body text-caption leading-4 text-muted-foreground"
-                  >{{ $t('sourceDiff.moved') }}</span
-                ><span
-                  v-if="line.isWhitespaceOnly"
-                  class="ml-2 rounded-pill border border-border px-2 font-body text-caption leading-4 text-muted-foreground"
-                  >{{ $t('sourceDiff.whitespaceOnly') }}</span
-                >
+                <SourceDiffCode
+                  :segments="line.segments"
+                  :side="line.side"
+                  :is-moved="line.isMoved"
+                  :is-whitespace-only="line.isWhitespaceOnly"
+                />
               </td>
             </tr>
           </template>
