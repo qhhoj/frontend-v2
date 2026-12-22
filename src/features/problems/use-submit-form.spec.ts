@@ -34,9 +34,9 @@ const { profileData } = await vi.hoisted(async () => {
 vi.mock('@/features/account/profile.queries', () => ({
   useProfileQuery: () => ({ data: profileData }),
 }));
-/** The submit requests only: the router's own `/auth/me` is in `calls` too. */
 /** The result strip reads the new submission. */
 const submittedRow = { 'GET /submissions/sub-9': ok(submissionDetail({ id: 'sub-9' })) };
+/** The submit requests only: the router's own `/auth/me` is in `calls` too. */
 const submitCalls = (calls: ApiCall[]) => calls.filter((call) => call.path.includes('/submit'));
 
 function mountForm(

@@ -4,9 +4,9 @@ import { Label } from '@/components/shadcn/label';
 import { RadioGroup as ShadcnRadioGroup, RadioGroupItem } from '@/components/shadcn/radio-group';
 import { CHOICE_ROW, RADIO_DISABLED } from './choice-classes';
 
-/** One choice among a few short options. Options that need a sentence each use `ChoiceCards`. */
 /** Null while nothing is chosen. */
 const model = defineModel<T | null>({ required: true });
+/** One choice among a few short options. Options that need a sentence each use `ChoiceCards`. */
 defineProps<{
   legend: string;
   name: string;

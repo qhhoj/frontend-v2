@@ -83,8 +83,10 @@ const asksForEmail = computed(() => state.value === 'linkDead' || state.value ==
 // announces it and walks the Bits.
 useWaitingWhile(() => state.value === 'pending');
 
-/** An expired or used key is not a failure to retry: the page offers a new link instead. */
-/** A failure other than a dead link (a throttled or dropped request) keeps the key, so the viewer can try again. */
+/**
+ * An expired or used key gets the offer of a new link. Any other failure, such as a dropped
+ * request, keeps the key, so the viewer can try again.
+ */
 function showFailure(caught: unknown) {
   const linkDead = caught instanceof ApiError && caught.code === 'invalid_token';
   if (linkDead) {
