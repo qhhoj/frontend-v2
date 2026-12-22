@@ -25,7 +25,7 @@ export interface LiveStreamOptions<Path extends StreamPath> {
   cacheKey?: () => QueryKey;
   /** The stream closed (target changed, reconnect, `close` or scope end): drop what it left half done. */
   onClose?: () => void;
-  /** The browser gave up on the stream for good (refused with 403/404/429 or closed by the server). */
+  /** The stream is down for good: refused before it ever opened, or every retry used up. */
   onGiveUp?: () => void;
 }
 
@@ -80,13 +80,14 @@ const parseFrame = (event: Event): object | null => {
   }
 };
 
-/** Waits before each reopen after a network error; once they are used up the stream gives up (the browser alone would retry forever). */
+/** Waits before each reopen of a lost stream; once they are used up it gives up (the browser alone would retry forever). */
 export const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000, 16000];
 
 /**
  * One EventSource on `/api/internal<path>`: each named event goes to its handler as parsed JSON (a malformed frame is dropped), and nothing after `close`.
- * A network error closes the source and reopens it after the next of `RETRY_DELAYS_MS`; a connection that opens again restarts that count.
- * `onGiveUp` fires once the retries are used up, or at once when the server refused the stream (the browser reports it closed).
+ * An error closes the source and reopens it after the next of `RETRY_DELAYS_MS`; a connection that opens again restarts that count.
+ * `onGiveUp` fires once the retries are used up, or at once when the server refused a stream that never opened. A refusal after
+ * that is retried: a restarting server answers a reopen with an error too.
  * `onRecover` fires when a reopened connection opens: frames sent during the outage were missed.
  */
 function connect(
@@ -96,11 +97,12 @@ function connect(
 ) {
   let source: EventSource;
   let isClosed = false;
+  let hasOpened = false;
   let failures = 0;
   let retryTimer: ReturnType<typeof setTimeout> | undefined;
   const onError = (failed: EventSource) => {
     if (isClosed || failed !== source) return;
-    const isRefused = failed.readyState === EventSource.CLOSED;
+    const isRefused = !hasOpened && failed.readyState === EventSource.CLOSED;
     const delay = RETRY_DELAYS_MS[failures];
     failed.close();
     if (isRefused || delay === undefined) return onGiveUp();
@@ -111,6 +113,7 @@ function connect(
     const opened = new EventSource(buildUrl(path));
     source = opened;
     opened.addEventListener('open', () => {
+      hasOpened = true;
       if (failures > 0) onRecover();
       failures = 0;
     });
