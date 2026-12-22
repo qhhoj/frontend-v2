@@ -141,7 +141,9 @@ watch(isOpen, (open) => {
               <LoaderCircle aria-hidden="true" class="size-4 motion-safe:animate-spin" />
               {{ $t('common.loading') }}
             </div>
-            <CommandEmpty>{{ emptyFilterMessage }}</CommandEmpty>
+            <CommandEmpty v-if="!loading">
+              {{ emptyFilterMessage ?? $t('common.noMatch') }}
+            </CommandEmpty>
             <CommandGroup>
               <CommandItem
                 v-for="(option, index) in options"

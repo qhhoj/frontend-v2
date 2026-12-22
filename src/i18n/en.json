@@ -966,6 +966,7 @@
   "common": {
     "clearSearch": "Clear search",
     "clearChoice": "Clear selection",
+    "noMatch": "Nothing matches",
     "scrollHint": "Swipe sideways to see more columns →",
     "retry": "Retry",
     "loading": "Loading…",
