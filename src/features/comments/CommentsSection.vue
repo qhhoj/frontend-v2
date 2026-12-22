@@ -2,7 +2,7 @@
 import { ChevronDown, Lock, LockOpen } from 'lucide-vue-next';
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
 import { loadErrorOf } from '@/api/load-error';
 import type { CommentPageType } from '@/api/types/comments';
@@ -28,7 +28,7 @@ import { commentFailureOf } from './comment-failure';
 import type { CommentFailure } from './comment-failure';
 import { flattenInTimeOrder } from './comment-order';
 import type { NumberedComment } from './comment-order';
-import { quoteOf } from './comment-quote';
+import { commentAnchor, quoteOf } from './comment-quote';
 import { canReplyTo, composerStateOf } from './composer-state';
 import { useCommentPageQuery, useCommentWrites } from './comments.queries';
 import { useCommentJump } from './use-comment-jump';
@@ -53,6 +53,7 @@ const PAGE_QUERY = 'commentPage';
 const MODERATE_PERMISSION = 'judge.change_comment';
 
 const route = useRoute();
+const router = useRouter();
 const { t } = useI18n();
 const session = useSessionStore();
 const isPhone = useMediaQuery(PHONE_QUERY);
@@ -127,15 +128,25 @@ function startReply(entry: NumberedComment) {
   postFailure.value = null;
   void composer.value?.focus();
 }
+/** The reply just sent: a long thread is cut short, so it may be missing from the page. */
+const sentReplyId = ref<string | null>(null);
+const isSentReplyCut = computed(
+  () => sentReplyId.value !== null && !byId.value.has(sentReplyId.value),
+);
 async function sendComment() {
+  const body = draft.value;
+  const parentId = replyToId.value;
   postFailure.value = null;
+  sentReplyId.value = null;
   try {
-    await writes.post.mutateAsync({
-      body: draft.value,
-      ...(replyToId.value ? { parentId: replyToId.value } : {}),
-    });
-    draft.value = '';
-    replyToId.value = null;
+    const sent = await writes.post.mutateAsync({ body, ...(parentId ? { parentId } : {}) });
+    // What was typed while it was being sent stays.
+    if (draft.value === body) draft.value = '';
+    if (replyToId.value === parentId) replyToId.value = null;
+    if (parentId) sentReplyId.value = sent.id;
+    // A new thread opens on the first page.
+    else if (pageNumber.value > 1)
+      await router.replace({ query: route.query, hash: `#${commentAnchor(sent.id)}` });
   } catch (failure) {
     postFailure.value = commentFailureOf(failure);
     if (postFailure.value.refreshesPage) void writes.refresh();
@@ -152,13 +163,15 @@ function startEdit(entry: NumberedComment) {
   editFailure.value = null;
 }
 async function saveEdit() {
-  if (!editingId.value) return;
+  const id = editingId.value;
+  const body = editDraft.value;
+  if (!id) return;
   editFailure.value = null;
   try {
-    await writes.edit.mutateAsync({ id: editingId.value, body: editDraft.value });
-    editingId.value = null;
+    await writes.edit.mutateAsync({ id, body });
+    if (editingId.value === id && editDraft.value === body) editingId.value = null;
   } catch (failure) {
-    editFailure.value = commentFailureOf(failure);
+    if (editingId.value === id) editFailure.value = commentFailureOf(failure);
   }
 }
 /** After a 409 the page is fetched again; the typed text stays, the failure line goes. */
@@ -250,6 +263,7 @@ watch(
     replyToId.value = null;
     editingId.value = null;
     postFailure.value = null;
+    sentReplyId.value = null;
   },
 );
 
@@ -377,6 +391,9 @@ useCommentJump({
             </EmptyState>
             <p v-if="data.truncatedThreads.length" class="text-sm text-muted-foreground">
               {{ $t('comments.truncatedReplies') }}
+            </p>
+            <p v-if="isSentReplyCut" role="status" class="text-sm text-muted-foreground">
+              {{ $t('comments.replySent') }}
             </p>
             <NumberedPager
               :meta="data.pagination"

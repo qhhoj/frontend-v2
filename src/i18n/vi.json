@@ -1940,6 +1940,7 @@
     "count": "{count} bình luận",
     "pageOf": "trang {page} / {last}",
     "timeOrder": "cũ nhất trước",
+    "replySent": "Đã gửi phản hồi của bạn.",
     "truncatedReplies": "Một số phản hồi đã bị ẩn bớt.",
     "pager": "Trang bình luận",
     "permalink": "Liên kết tới bình luận số {number}",

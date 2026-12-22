@@ -31,7 +31,6 @@ export const voteComment = (id: string, score: VoteScore) =>
   apiSend('put', '/comments/{id}/vote', { path: { id }, body: { score } });
 export const setCommentHidden = (id: string, hidden: boolean) =>
   apiSend('post', '/comments/{id}/hidden', { path: { id }, body: { hidden } });
-export const fetchCommentVotes = (id: string) => apiGet('/comments/{id}/votes', { path: { id } });
 export const lockCommentPage = (type: CommentPageType, key: string) =>
   apiSend('put', '/comments/pages/{type}/{key}/lock', { path: { type, key } });
 export const unlockCommentPage = (type: CommentPageType, key: string) =>
