@@ -138,11 +138,7 @@ function clearAll() {
             : $t('common.table.filters')
         }}
       </AppButton>
-      <span
-        v-if="resultText"
-        class="ml-auto text-sm whitespace-nowrap text-muted-foreground"
-        aria-live="polite"
-      >
+      <span v-if="resultText" class="ml-auto text-sm text-muted-foreground" aria-live="polite">
         {{ resultText }}
       </span>
     </div>
