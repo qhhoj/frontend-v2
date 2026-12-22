@@ -17,6 +17,7 @@ import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import StatePanel from '@/components/StatePanel.vue';
 import SubmissionPager from '@/features/submissions/SubmissionPager.vue';
 import { translate } from '@/i18n';
+import { pageFromQuery } from '@/lib/paging';
 import { usePageTitle } from '@/router/page-title';
 import { EXTRAS_BITS } from '../contest-extras-bits';
 import { useBalloonsQuery } from '../contest-extras.queries';
@@ -37,7 +38,7 @@ const route = useRoute();
 const router = useRouter();
 const key = computed(() => String(route.params.key));
 const state = computed(() => balloonStateOf(route.query.state));
-const page = computed(() => Math.max(1, Number(route.query.page) || 1));
+const page = computed(() => pageFromQuery(route.query.page));
 const { data: contest } = useContestQuery(key);
 usePageTitle(() =>
   contest.value ? `${translate('balloons.title')} · ${contest.value.name}` : undefined,
