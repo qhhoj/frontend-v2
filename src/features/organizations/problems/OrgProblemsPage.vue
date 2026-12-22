@@ -12,7 +12,7 @@ import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Drawer from '@/components/ui/Drawer.vue';
 import Chip from '@/components/ui/Chip.vue';
-import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
+import Notice from '@/components/ui/Notice.vue';
 import { useFocusFallback } from '@/lib/use-focus-fallback';
 import { ORG_BITS } from '../org-bits';
 import { useOrganization } from '../use-organization';
@@ -102,12 +102,12 @@ function saveTags(tagIds: string[]) {
     :body="$t('orgProblems.forbiddenBody')"
   />
   <section v-else-if="organization" data-testid="org-problems-tab" class="flex flex-col gap-5">
-    <SettingsNotice v-if="!isAdmin" tone="info">
+    <Notice v-if="!isAdmin" tone="info">
       <Chip tone="info" class="mr-2" data-testid="read-only-badge">{{
         $t('orgProblems.readOnlyBadge')
       }}</Chip>
       {{ $t('orgProblems.memberReadOnly') }}
-    </SettingsNotice>
+    </Notice>
     <div class="flex flex-col gap-6">
       <Card
         ref="listCard"
