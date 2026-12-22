@@ -308,18 +308,18 @@ const offset = computed(() => (props.selectable ? 1 : 0));
           </TableHeader>
           <TableBody>
             <TableRow v-for="index in skeletonRows" :key="index">
-              <td data-slot="table-cell" v-if="selectable" :class="[CELL, 'w-10']">
+              <td v-if="selectable" data-slot="table-cell" :class="[CELL, 'w-10']">
                 <SkeletonBlock class="size-4" />
               </td>
               <td
-                data-slot="table-cell"
                 v-for="column in columns"
                 :key="column.key"
+                data-slot="table-cell"
                 :class="[CELL, alignClass(column), growClass(column), hiddenClass(column)]"
               >
                 <SkeletonBlock text :class="skeletonWidth(column)" />
               </td>
-              <td data-slot="table-cell" v-if="$slots.actions" :class="[CELL, 'w-px']">
+              <td v-if="$slots.actions" data-slot="table-cell" :class="[CELL, 'w-px']">
                 <SkeletonBlock text class="w-6" />
               </td>
             </TableRow>
@@ -539,8 +539,8 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                 @auxclick="openRowInTab(row, $event)"
               >
                 <td
-                  data-slot="table-cell"
                   v-if="selectable"
+                  data-slot="table-cell"
                   :class="[CELL, bodyPin(0)?.class]"
                   :style="bodyPin(0)?.style"
                 >
@@ -551,9 +551,9 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                   />
                 </td>
                 <td
-                  data-slot="table-cell"
                   v-for="(column, index) in columns"
                   :key="column.key"
+                  data-slot="table-cell"
                   :class="[
                     CELL,
                     alignClass(column),
@@ -576,8 +576,8 @@ const offset = computed(() => (props.selectable ? 1 : 0));
                   </slot>
                 </td>
                 <td
-                  data-slot="table-cell"
                   v-if="$slots.actions"
+                  data-slot="table-cell"
                   :class="[CELL, 'w-px whitespace-nowrap']"
                 >
                   <div class="flex items-center justify-end gap-1">
