@@ -24,7 +24,7 @@ export interface ContestListRoute {
 }
 
 export const PHASE_ORDER: readonly ContestPhase[] = ['running', 'upcoming', 'ended'];
-/** List B: every running contest, the next three, the last five. */
+/** The overview: every running contest, the next three, the last five. */
 export const OVERVIEW_PAGE_SIZE: Record<ContestPhase, number> = {
   running: 100,
   upcoming: 3,

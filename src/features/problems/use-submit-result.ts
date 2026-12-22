@@ -54,7 +54,7 @@ export function useSubmitResult(submissionId: Ref<string | null>, scale: Ref<Sco
     return `${format(scoreBelowFull(score, max, SITE_DIGITS))} / ${format(max)}`;
   };
   /** While grading: "Đang chấm · test 4". Finished: the score and where it failed ("0 / 1000 · lỗi ở test 1"); the ring
-   *  carries the verdict code, so the text never repeats it (M-12). */
+   *  carries the verdict code, so the text never repeats it. */
   const text = computed(() => {
     if (!row.value || !isFinished.value) {
       const test = live.currentTestcase || row.value?.currentTestcase || 0;

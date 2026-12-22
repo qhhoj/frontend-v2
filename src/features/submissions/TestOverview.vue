@@ -38,7 +38,7 @@ const props = defineProps<{
   caseTotal: number;
   /** The grading goes on: points are not final yet. */
   running: boolean;
-  /** The hero leads with contest points, so this total is named as the problem's (M-17). */
+  /** The hero leads with contest points, so this total is named as the problem's. */
   inContest?: boolean;
 }>();
 

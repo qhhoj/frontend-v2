@@ -24,7 +24,7 @@ export interface SubmissionFilters {
   /** Contest rail only: the judging-state boxes; the main list shows no control for them. */
   statusGroups: StatusGroup[];
   page: number;
-  /** Live updates (8b); on unless the URL says `live=0`. */
+  /** Live updates; on unless the URL says `live=0`. */
   live: boolean;
 }
 
