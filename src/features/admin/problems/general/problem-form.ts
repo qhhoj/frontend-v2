@@ -328,6 +328,20 @@ export function checkProblemForm(
   return errors;
 }
 
+/** The errors of the changed fields only: a save sends no others, and an older problem may hold a value outside today's rules. */
+export function checkProblemChanges(
+  seed: ProblemForm,
+  form: ProblemForm,
+  can: (permission: string) => boolean,
+): FieldErrors {
+  const changed = changedProblemFields(seed, form);
+  return Object.fromEntries(
+    Object.entries(checkProblemForm(form, can)).filter(
+      ([field]) => field.split('.')[0]! in changed,
+    ),
+  );
+}
+
 /**
  * A problem keeps at least one language to submit in. Only a viewer who can change the list is stopped by it (the others
  * never send it), and only when the list differs from `seed`: a legacy problem with none can still save other edits.
