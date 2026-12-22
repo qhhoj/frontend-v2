@@ -12,7 +12,7 @@ import {
   fetchPublicRanking,
   fetchRanking,
 } from '@/api/contests.api';
-import type { ContestListQuery } from '@/api/types/contests';
+import type { ContestListQuery, Ranking } from '@/api/types/contests';
 import { useLowPowerPainted } from '@/lib/use-low-power-painted';
 import { useViewerId } from '@/stores/use-viewer-id';
 import { keepPreviousForSameViewer } from './keep-previous-for-viewer';
@@ -26,6 +26,18 @@ export const RANKING_POLL_MS = 30_000;
 export const LOW_POWER_RANKING_POLL_MS = 60_000;
 export const rankingPollMs = (isLowPower: boolean) =>
   isLowPower ? LOW_POWER_RANKING_POLL_MS : RANKING_POLL_MS;
+const MINUTE_MS = 60_000;
+/** After the end the last submissions are still judged, and a frozen board waits for its organisers to open it. */
+const SETTLING_POLL_MS = MINUTE_MS;
+const JUDGING_ENDS_AFTER_MS = 10 * MINUTE_MS;
+const UNFREEZE_WAIT_MS = 180 * MINUTE_MS;
+
+/** The slow re-read of an ended contest's board, until nothing more is expected; false before the end. */
+const settlingPollMs = (endTime: string, isFrozen: boolean): number | false => {
+  const sinceEnd = serverNow() - Date.parse(endTime);
+  const waitMs = isFrozen ? UNFREEZE_WAIT_MS : JUDGING_ENDS_AFTER_MS;
+  return sinceEnd >= 0 && sinceEnd < waitMs ? SETTLING_POLL_MS : false;
+};
 
 /** A page of contests per viewer: after backend 4c every row carries the viewer's own state. */
 export const useContestListQuery = (query: Ref<ContestListQuery>) => {
@@ -107,6 +119,7 @@ export const useRankingQuery = (
   key: MaybeRefOrGetter<string>,
   withVirtual: Ref<boolean>,
   running: Ref<boolean>,
+  endTime?: Ref<string | undefined>,
 ) => {
   const viewerId = useViewerId();
   const isLowPower = useLowPowerPainted();
@@ -115,22 +128,27 @@ export const useRankingQuery = (
     queryFn: () => fetchRanking(toValue(key), withVirtual.value),
     /** Switching the virtual toggle keeps the old board on screen (never another contest's or viewer's). */
     placeholderData: computed(() => keepBoardOfContest(viewerId.value, toValue(key))),
-    refetchInterval: computed(() => (running.value ? rankingPollMs(isLowPower.value) : false)),
+    refetchInterval: computed(() => {
+      if (running.value) return rankingPollMs(isLowPower.value);
+      const end = endTime?.value;
+      return (query: { state: { data?: Ranking } }) =>
+        end !== undefined && settlingPollMs(end, query.state.data?.frozen ?? false);
+    }),
     /** A hidden tab does not poll; it refetches when it becomes visible again. */
     refetchIntervalInBackground: false,
   });
 };
 
-/** The board behind a public link: no viewer, so one key per token. A board whose contest has not ended is re-read like the live one. */
+/** The board behind a public link: no viewer, so one key per token. It is re-read like the signed-in one. */
 export const usePublicRankingQuery = (token: MaybeRefOrGetter<string>) => {
   const isLowPower = useLowPowerPainted();
   return useQuery({
     queryKey: computed(() => ['contests', 'public-ranking', toValue(token)]),
     queryFn: () => fetchPublicRanking(toValue(token)),
     retry: false,
-    refetchInterval: (query) =>
-      query.state.data && Date.parse(query.state.data.contest.endTime) <= serverNow()
-        ? false
+    refetchInterval: ({ state: { data } }) =>
+      data && Date.parse(data.contest.endTime) <= serverNow()
+        ? settlingPollMs(data.contest.endTime, data.ranking.frozen)
         : rankingPollMs(isLowPower.value),
     refetchIntervalInBackground: false,
   });
