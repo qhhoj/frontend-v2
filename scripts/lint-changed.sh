@@ -1,10 +1,7 @@
 #!/usr/bin/env bash
-# lint-changed.sh <base sha> [--fix]: ESLint and Prettier on the files changed since <base> (the PR and merge queue
-# check). Both tools judge one file at a time, so this equals a full run for the changed files. A change to a tool's
-# config, the lockfile, the lint scripts or an unknown base lints everything. --fix writes Prettier and ESLint fixes
-# (used by `npm run prepush`).
-# LINT_SHARD=<i>/<n> (CI): this process lints every n-th ESLint file (round robin) and, on shard 1 only, runs Prettier
-# for all files, so n parallel runners together cover exactly what one process would. Unset: everything in one process.
+# lint-changed.sh <base sha> [--fix]: ESLint and Prettier on the files that changed since <base>.
+# A change to a config, the lockfile or a script lints everything, and so does an unknown base.
+# LINT_SHARD=<i>/<n> lints every n-th file, so n runners together cover all of them. Shard 1 also runs Prettier.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 base="${1:-}"
