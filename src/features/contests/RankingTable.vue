@@ -162,10 +162,20 @@ const scoreHeaderKey = computed(() =>
             </th>
           </tr>
         </thead>
+        <!-- A poll keeps the objects of unchanged rows, so only the rows that moved render. `context` has the locale. -->
         <tbody class="font-mono text-sm tabular-nums">
           <tr
             v-for="row in rows"
             :key="row.participationId"
+            v-memo="[
+              row,
+              ranking.problems,
+              context,
+              viewerId,
+              contestKey,
+              ownSubmissionsOnly,
+              hasRatingColumn,
+            ]"
             :data-row-id="row.participationId"
             class="border-t border-border text-center"
             :class="{ 'bg-primary-soft': row.user.id === viewerId }"
