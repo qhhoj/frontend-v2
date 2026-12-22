@@ -1,4 +1,4 @@
-/* transitions.dev 24 learn more hover (.claude/skills/transitions-dev/24-learn-more-hover.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* The transitions.dev learn more hover recipe, with the motion tokens of theme/motion.css. */
 :root {
   --learn-shift: 2px;
   --learn-spread: 8deg;

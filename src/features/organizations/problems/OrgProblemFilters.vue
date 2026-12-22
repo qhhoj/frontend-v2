@@ -10,7 +10,10 @@ import { ARCHIVE_FILTERS } from './org-problem-filters';
 import type { OrgProblemFilters } from './org-problems.queries';
 import { TAG_DOT_CLASSES } from './org-tag-classes';
 
-/** The toolbar (search left, the `actions` slot right: the one create), tag chips and the archive switch; every change goes to the URL through `change`. */
+/**
+ * The toolbar (search left, the `actions` slot right: the one create), tag chips and the archive
+ * switch; every change goes to the URL through `change`.
+ */
 const props = defineProps<{
   filters: OrgProblemFilters;
   tags: ProblemTag[];

@@ -1,6 +1,9 @@
 export type PreviewStatus = 'saved' | 'updating' | 'paused' | 'done';
 
-/** Order matters: the saved page wins; a keystroke after the wait is a new request ("updating") even if the last one was refused. */
+/**
+ * Order matters: the saved page wins; a keystroke after the wait is a new request ("updating") even
+ * if the last one was refused.
+ */
 export function previewStatusOf(input: {
   isUntouched: boolean;
   isUpdating: boolean;

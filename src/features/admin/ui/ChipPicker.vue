@@ -3,8 +3,9 @@ import { computed, ref, useId } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { failureTextOf, isNotFound } from './admin-errors';
 import { needsPermissionText } from './permission-text';
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import TextInput from '@/components/ui/TextInput.vue';
+import { registerChipBox } from './chip-commits';
 import { useChipSuggestions } from './use-chip-suggestions';
 import type { Suggest } from './use-chip-suggestions';
 
@@ -26,7 +27,10 @@ const props = defineProps<{
 }>();
 const id = useId();
 
-/** Only a real `not_found` says the account or organization does not exist; a network drop or a 429 says its own thing. */
+/**
+ * Only a real `not_found` says the account or organization does not exist; a network drop or a 429
+ * says its own thing.
+ */
 function lookupFailureText(error: unknown, typed: string): string {
   if (isNotFound(error)) return props.noSuchText(typed);
   return failureTextOf(error);
@@ -74,7 +78,7 @@ async function lookUp(text: string): Promise<boolean> {
   try {
     const found = await props.lookup(text);
     if (!chips.value.some((chip) => chip.id === found.id)) chips.value = [...chips.value, found];
-    typed.value = '';
+    if (typed.value.trim() === text) typed.value = '';
     return true;
   } catch (error) {
     lookupError.value = lookupFailureText(error, text);
@@ -85,8 +89,8 @@ async function lookUp(text: string): Promise<boolean> {
 }
 
 /**
- * Looks the typed text up and picks it; true when nothing is left typed (picked, or nothing was typed). A lookup already
- * running (started by the blur) is awaited, so a save right after leaving the box still gets its answer.
+ * Looks up the typed text and picks it, and returns true when nothing is left typed. It awaits a
+ * lookup that the blur started, so a save right after gets its answer.
  */
 async function add(): Promise<boolean> {
   if (inflight && !(await inflight)) return false;
@@ -98,10 +102,17 @@ async function add(): Promise<boolean> {
   return done;
 }
 
-/** A form's save calls this first, so text typed but not yet added is never lost; false means it could not be added. */
-defineExpose({ commit: add });
+/** The save of the form above adds the typed text first; a name it cannot add gets the focus. */
+registerChipBox(async () => {
+  const isAdded = await add();
+  if (!isAdded) document.getElementById(id)?.focus();
+  return isAdded;
+});
 
-/** Leaving the box commits what was typed; a click on a suggestion keeps focus (mousedown is prevented), so it never races this. */
+/**
+ * Leaving the box commits what was typed; a click on a suggestion keeps focus (mousedown is
+ * prevented), so it never races this.
+ */
 function onBlur() {
   suggestions.close();
   void add();

@@ -5,14 +5,16 @@ import { useQueryClient } from '@tanstack/vue-query';
 import type { UserEdit } from '@/api/types/users-admin';
 import { updateUserByStaff } from '@/api/users-admin.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import { failureTextOf } from '../ui/admin-errors';
 import { useAdminMutation } from '../ui/use-admin-mutation';
-import AdminStatus from '../ui/AdminStatus.vue';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON } from '../ui/controls';
 import UserDangerRow from './UserDangerRow.vue';
 import { invalidateUserModeration } from './users.queries';
 
-/** Deactivate (confirmed) or reactivate the account (`auth.change_user`); a banned account is reactivated by the unban. */
+/**
+ * Deactivate (confirmed) or reactivate the account (`auth.change_user`); a banned account is
+ * reactivated by the unban.
+ */
 const props = defineProps<{ user: UserEdit }>();
 const { t } = useI18n();
 const queryClient = useQueryClient();
@@ -28,9 +30,6 @@ const activation = useAdminMutation({
     void invalidateUserModeration(queryClient, props.user.username);
   },
 });
-const refusal = computed(() =>
-  activation.failure.value ? failureTextOf(activation.failure.value) : null,
-);
 const stateText = computed(() => {
   if (props.user.isActive) return t('admin.users.edit.account.active');
   return props.user.banReason !== null
@@ -54,7 +53,7 @@ const stateText = computed(() => {
       {{ $t('admin.users.edit.account.activate') }}
     </button>
     <template #status>
-      <AdminStatus v-if="refusal" kind="refused" :text="refusal" />
+      <AdminRefusal :failure="activation.failure.value" />
     </template>
   </UserDangerRow>
   <ConfirmDialog

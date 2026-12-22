@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ellipsis } from 'lucide-vue-next';
+import { Ellipsis } from '@lucide/vue';
 import { computed, ref, useSlots } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -11,12 +11,8 @@ import { navCrumbsOf } from '../shell/admin-nav';
 import type { AdminCrumb } from '../shell/admin-nav';
 
 /**
- * Shim over `PageHeader` (new pages use it directly, with `overflow` items): the breadcrumb is led by the nav's crumbs,
- * and below `md` it becomes one back link: `back`, else the nearest crumb that links somewhere. One primary action per
- * page goes in `#actions` with the secondary ones; the `#overflow` slot (hand-built items, until its pages move to
- * `PageHeader overflow`) opens behind the same "⋯ Thêm" button. `#meta` sits under the title.
- * The rest of `PageHeader` passes through unchanged (`meta`, `overflow` items, `titleClass`, `#start`, `#above`, `#lead`,
- * `#tabs`), so a page can drop this shim without changing look; give either the `overflow` items or the `#overflow` slot, not both.
+ * A wrapper over `PageHeader`, which new pages use directly. The nav leads the breadcrumb. Give
+ * `overflow` items or the `#overflow` slot, not both.
  */
 const props = defineProps<{
   title: string;

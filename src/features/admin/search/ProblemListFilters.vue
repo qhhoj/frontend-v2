@@ -16,10 +16,7 @@ import type { ActiveFilter } from '../ui/table/AdminFilterBar.vue';
 import { filterQueryOf, PROBLEM_STATUS_FILTERS } from './problem-list-filters';
 import type { FilterPatch, ProblemListFilters, ProblemStatusFilter } from './problem-list-filters';
 
-/**
- * The staff problem list's filter row: search (with the exact-code "Mở" row), the status segments, and the "Bộ lọc" panel
- * with group, type and author. Every change lands in the address; active panel filters show as removable chips.
- */
+/** Every change goes to the URL. */
 const props = defineProps<{
   filters: ProblemListFilters;
   meta: ProblemEditingMeta | undefined;

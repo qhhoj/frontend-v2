@@ -32,25 +32,30 @@ const sendTicket = (values: TicketDraft) => {
     : createProblemTicket(values.problemCode.trim(), { title, body });
 };
 
-/** Files the draft, then opens the ticket it made. A corrected problem code clears the server's "no such problem" answer. */
+/** Files the draft, then opens the ticket it made. A corrected code or link clears the server's answer about it. */
 function useFileTicket(draft: TicketDraft) {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const isSent = ref(false);
   const mutation = useMutation({
     mutationFn: sendTicket,
     onSuccess: async (ticket) => {
+      isSent.value = true;
       void queryClient.invalidateQueries({ queryKey: ['tickets'] });
       await router.push({ name: 'ticket', params: { id: ticket.id }, state: { ticketSent: true } });
     },
   });
   watch(
-    () => draft.problemCode,
+    () => [draft.problemCode, draft.issueUrl],
     () => {
-      if (mutation.error.value && submitFailureOf(mutation.error.value, 'problem').kind === 'field')
+      if (
+        mutation.error.value &&
+        submitFailureOf(mutation.error.value, draft.kind).kind === 'field'
+      )
         mutation.reset();
     },
   );
-  return mutation;
+  return { mutation, isSent };
 }
 
 /** The messages a field shows: its own problems once a submit was tried, and the server's answer for a field. */
@@ -63,7 +68,10 @@ const fieldIssuesOf = (
   ...(failure?.kind === 'field' ? [failure.issue] : []),
 ];
 
-/** The new-ticket form: the draft (prefilled from `?problem=`), its problem lookup, and the submit that opens the new ticket. */
+/**
+ * The new-ticket form: the draft (prefilled from `?problem=`), its problem lookup, and the submit
+ * that opens the new ticket.
+ */
 export function useNewTicket(form: Ref<HTMLFormElement | null>) {
   const route = useRoute();
   const draft = reactive<TicketDraft>(draftFromRoute(route.query));
@@ -71,7 +79,13 @@ export function useNewTicket(form: Ref<HTMLFormElement | null>) {
     computed(() => (draft.kind === 'problem' ? draft.problemCode : '')),
   );
   const attempted = ref(false);
-  const mutation = useFileTicket(draft);
+  const { mutation, isSent } = useFileTicket(draft);
+  /** The typed fields that leaving would lose. */
+  const dirtyCount = computed(() =>
+    isSent.value
+      ? 0
+      : [draft.title, draft.body, draft.issueUrl].filter((text) => text.trim() !== '').length,
+  );
 
   const failure = computed<SubmitFailure | null>(() =>
     mutation.error.value ? submitFailureOf(mutation.error.value, draft.kind) : null,
@@ -93,6 +107,7 @@ export function useNewTicket(form: Ref<HTMLFormElement | null>) {
 
   return {
     draft,
+    dirtyCount,
     problemName: lookup.name,
     problemMissing: lookup.isMissing,
     panelFailure,

@@ -1,5 +1,4 @@
 {
-  "chip": "Nhân viên",
   "title": "Thao tác nhân viên",
   "state": {
     "finished": "Chấm lại cần quyền chấm lại trên bài này. Từ chối đặt kết quả RJ khi đã chấm xong.",
@@ -44,7 +43,7 @@
     "reject": "Đã từ chối bài nộp.",
     "abort": "Đã gửi yêu cầu dừng chấm."
   },
-  "conflict": "Bài nộp bị khóa, đang chờ chấm cuối kỳ thi hoặc đang được chấm (409). Chấm lại hàng loạt có tùy chọn “cả bài nộp đã bị khóa”; thao tác từng bài thì không.",
+  "conflict": "Bài nộp bị khóa, đang chờ chấm, chờ chấm cuối kỳ thi hoặc đang được chấm (409). Chấm lại hàng loạt có tùy chọn “cả bài nộp đã bị khóa”; thao tác từng bài thì không.",
   "judgedOn": "Chấm bởi máy {judge}.",
   "lockControl": {
     "lock": "Khóa bài nộp",

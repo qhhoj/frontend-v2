@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import { History, Info, RotateCcw } from 'lucide-vue-next';
+import { History, Info, RotateCcw } from '@lucide/vue';
 import { ref } from 'vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import Popover from '@/components/ui/Popover.vue';
 import { buttonClass } from '../ui/controls';
 
 /**
- * The ⓘ beside a setting: its key, its default, its history and the reset, kept out of the way until asked for.
- * The popover renders in the body like every Popover (inside the row its coordinates would land off by the admin
- * main area). Closing it from one of its own buttons sends focus back to the ⓘ; a target the action focuses afterwards
- * (the history panel's heading) still takes it from there.
+ * The info button beside a setting: its key, default, history and reset. Closing from its own
+ * buttons returns focus to it.
  */
 const props = defineProps<{
   settingKey: string;

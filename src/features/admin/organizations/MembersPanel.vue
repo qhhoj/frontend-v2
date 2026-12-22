@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ShieldCheck, ShieldOff, UserMinus, UserRound } from 'lucide-vue-next';
+import { ShieldCheck, ShieldOff, UserMinus, UserRound } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -13,7 +13,6 @@ import { pageFromQuery } from '@/lib/paging';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import AdminChip from '../ui/AdminChip.vue';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import AdminUserLabel from '../ui/AdminUserLabel.vue';
 import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
@@ -21,9 +20,9 @@ import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
 import type { RowMenuItem } from '../ui/table/AdminRowMenu.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 import { organizationHistoryKey } from './organization-history.queries';
 import { memberSearchOf } from './organization-search';
-import { useOrganizationWrite } from './organization-write';
 import { useAdminRole } from './use-admin-role';
 import type { RoleChange } from './use-admin-role';
 
@@ -70,17 +69,16 @@ const section = ref<HTMLElement | null>(null);
 /** The kicked member's row held the opener; the panel is the stable place left. */
 const focusPanel = () => section.value;
 const target = ref<OrganizationMember | null>(null);
-const kick = useOrganizationWrite<OrganizationMember, void>({
-  mutate: (member) => kickMember(props.slug, member.id),
-  onDone: (_result, member) =>
-    void toast.show({
-      text: t('admin.organizations.members.kicked', { username: member.username }),
-    }),
+const kick = useAdminMutation({
+  mutate: (member: OrganizationMember) => kickMember(props.slug, member.id),
+  successText: (_result, member) =>
+    t('admin.organizations.members.kicked', { username: member.username }),
   invalidates: () => [
     ['organizations', 'members', props.slug],
     ['organizations', 'detail', props.slug],
     organizationHistoryKey(props.slug),
   ],
+  onDone: () => (isDialogOpen.value = false),
 });
 
 const rows = computed(() => members.data.value?.items ?? []);
@@ -176,11 +174,8 @@ async function confirmRole() {
   });
 }
 
-async function confirmKick() {
-  if (target.value === null) return;
-  const isKicked = await kick.run(target.value);
-  if (!isKicked) return;
-  isDialogOpen.value = false;
+function confirmKick() {
+  if (target.value !== null) void kick.run(target.value);
 }
 </script>
 
@@ -254,12 +249,9 @@ async function confirmKick() {
       :confirm-label="$t('admin.organizations.members.kick')"
       tone="danger"
       :busy="kick.isPending.value"
+      :error="kick.refusal.value?.line"
       @confirm="confirmKick"
-    >
-      <template #error>
-        <AdminRefusal :failure="kick.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
     <ConfirmDialog
       v-model:visible="isRoleDialogOpen"
       :return-focus-to="focusPanel"
@@ -267,11 +259,8 @@ async function confirmKick() {
       :body="roleText.body"
       :confirm-label="roleText.confirm"
       :busy="role.write.isPending.value"
+      :error="role.write.refusal.value?.line"
       @confirm="confirmRole"
-    >
-      <template #error>
-        <AdminRefusal :failure="role.write.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

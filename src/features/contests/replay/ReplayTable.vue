@@ -2,7 +2,7 @@
 import Chip from '@/components/ui/Chip.vue';
 import RankColumnHeader from '@/components/RankColumnHeader.vue';
 import RankingProblemHeader from '../RankingProblemHeader.vue';
-import { Ghost } from 'lucide-vue-next';
+import { Ghost } from '@lucide/vue';
 import { computed, ref, toRef, TransitionGroup } from 'vue';
 import UserName from '@/components/UserName.vue';
 import UserAvatar from '@/mascot/avatar/UserAvatar.vue';
@@ -15,11 +15,8 @@ import type { BoardRow, ReplayBoard } from './replay-board';
 import { useReplayRowCells } from './use-replay-row-cells';
 
 /**
- * The board at one second. Rows move with a FLIP transition (`TransitionGroup` move class) only while motion is allowed and
- * the board is small enough: FLIP measures every row on every tick, so bigger boards and reduced motion or low-power get a
- * plain `tbody`. There a row is redrawn only when its rank, its cells (`useReplayRowCells`) or the viewer mark change
- * (`v-memo`; `TransitionGroup` re-creates its children, so small animated boards redraw rows but keep their cell views).
- * Ghosts are muted by colour, an icon and a chip (never opacity); unranked ghosts show "—".
+ * The board at one second. Rows slide only with motion allowed and a small board, because FLIP
+ * measures every row on each tick.
  */
 const props = defineProps<{
   board: ReplayBoard;

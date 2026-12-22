@@ -22,12 +22,8 @@ function codeBlocksWithParser(root: ParentNode) {
 }
 
 /**
- * Colours every fenced `pre > code.language-xxx` under `root` (the backend's Markdown output). A block without
- * a language, or with one we have no parser for, stays plain: nothing is guessed. The block's text never changes,
- * and the plain text is already in its box, so colours arriving later move nothing.
- *
- * The highlighter pulls in the editor's core chunk (about 260 kB), so it is imported only when the content has
- * a block it can colour; a statement without fences fetches no editor code. A chunk that fails to load leaves the blocks plain.
+ * Colours the fenced code blocks under `root` that have a known language.
+ * The highlighter chunk is large (about 260 kB), so it loads only when there is such a block.
  */
 export async function highlightMarkdownBlocks(root: ParentNode) {
   const blocks = codeBlocksWithParser(root);

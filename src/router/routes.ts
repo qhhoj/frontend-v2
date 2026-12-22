@@ -386,7 +386,7 @@ export const routes: RouteRecordRaw[] = [
     meta: { titleKey: 'pages.appearance' },
   },
   ...adminRoutes,
-  /** Links the backend writes into mails, Discord and feeds (backend CONTRIBUTING, SPA contract); the hash is kept. */
+  /** Links the backend writes into mails, Discord and feeds; the hash is kept. */
   {
     path: '/post/:id',
     redirect: (to) => ({ name: 'post', params: { id: to.params.id } }),
@@ -423,7 +423,10 @@ export const routes: RouteRecordRaw[] = [
     path: '/contest/:key',
     redirect: (to) => ({ name: 'contest', params: { key: to.params.key } }),
   },
-  /** Unknown paths try a stored page first; its 404 renders NotFoundPage. Same path as `not-found`: the earlier record wins for a URL, `not-found` stays reachable by name. */
+  /**
+   * Unknown paths try a stored page first; its 404 renders NotFoundPage. Same path as `not-found`:
+   * the earlier record wins for a URL, `not-found` stays reachable by name.
+   */
   {
     path: '/:pathMatch(.*)*',
     name: 'flatpage',

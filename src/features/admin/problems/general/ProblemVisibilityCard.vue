@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useQueryClient } from '@tanstack/vue-query';
-import { Globe, Lightbulb, Lock } from 'lucide-vue-next';
+import { Globe, Lightbulb, Lock } from '@lucide/vue';
 import { updateProblem } from '@/api/problem-editing.api';
 import type { EditableProblem } from '@/api/types/problem-editing';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -11,8 +11,6 @@ import Chip from '@/components/ui/Chip.vue';
 import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
-import AdminStatus from '../../ui/AdminStatus.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { needsPermissionText } from '../../ui/permission-text';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { useProblemDataQuery } from '../data/problem-data.queries';
@@ -25,9 +23,8 @@ import { setupSteps } from '../setup-steps';
 import { EDIT_ALL_PROBLEM } from './field-lock';
 
 /**
- * "Hiện cho thí sinh", the first card of the Basic view: the status, one button that publishes or hides the saved problem
- * on its own (the form's other edits stay unsaved); the setup steps are the notice under the tabs. Publishing
- * with steps missing asks first (a warning, never a block — external judging and output-only problems are valid).
+ * Publishes or hides the saved problem at once, and other form edits stay unsaved. Missing setup
+ * steps only warn, because some problem kinds are valid without them.
  */
 const props = defineProps<{ problem: EditableProblem }>();
 const { can } = usePermissions();
@@ -129,6 +126,7 @@ function openDialog() {
         )
       "
       :busy="mutation.isPending.value"
+      :error="mutation.refusal.value?.line"
       @confirm="mutation.run(!isPublic)"
     >
       <template v-if="isPublic">
@@ -153,13 +151,6 @@ function openDialog() {
           <input v-model="isDateNow" type="checkbox" class="size-5 accent-primary" />
           {{ $t(`${KEY}.publish.dateNow`) }}
         </label>
-      </template>
-      <template #error>
-        <AdminStatus
-          v-if="mutation.failure.value"
-          kind="refused"
-          :text="failureTextOf(mutation.failure.value)"
-        />
       </template>
     </ConfirmDialog>
   </Card>

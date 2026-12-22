@@ -31,9 +31,8 @@ const readChoice = (): BitRoamChoice => {
 };
 
 /**
- * The roaming Bits preference. The signed-in account's choice outranks this browser's (same rule as the look, see
- * `appearance.store.ts`); a user action paints at once and becomes this browser's choice. `resting` is the shoo gesture: the
- * Bits are away until the browser session ends or "Gọi lại".
+ * The roaming Bits preference. The account's choice outranks this browser's. `resting` means that
+ * the user shooed the Bits away for the browser session.
  */
 export const useBitRoamStore = defineStore('bitRoam', () => {
   const browser = ref<BitRoamChoice>(readChoice());

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue';
-import { Copy } from 'lucide-vue-next';
+import { Copy } from '@lucide/vue';
 import type { EditableContest } from '@/api/types/contest-editing';
 import BulkBar from '@/components/ui/BulkBar.vue';
 import AdminStatus from '../../ui/AdminStatus.vue';
@@ -16,11 +16,7 @@ import ContestSummaryRail from '../general/ContestSummaryRail.vue';
 import { isPointsValid, labelFor } from './contest-problems';
 import { useContestProblemRows } from './use-contest-problem-rows';
 
-/**
- * The contest's problem list as one draft: edit rows in place, add by code or copy from another contest (the box and the
- * button above the table), then save the whole list. The contest summary sits beside it from 1280 px, above it below.
- * Rejudging one problem is on the Actions tab.
- */
+/** The problem list is one draft: rows are edited in place and the whole list is saved at once. */
 const props = defineProps<{ contest: EditableContest }>();
 const {
   rows,

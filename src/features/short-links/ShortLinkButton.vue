@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Link } from 'lucide-vue-next';
+import { Check, Link } from '@lucide/vue';
 import { computed } from 'vue';
 import { SHORT_LINK_DAILY_LIMIT } from '@/api/types/short-links';
 import InlineBit from '@/components/InlineBit.vue';
@@ -28,7 +28,10 @@ const labelKey = computed(() =>
     ? LABEL_KEYS[state.value]
     : 'shortLink.copy',
 );
-/** The compact button shows no text, so its name (and tooltip) is the label of the state; the full button is named by its text. */
+/**
+ * The compact button shows no text, so its name (and tooltip) is the label of the state; the full
+ * button is named by its text.
+ */
 const compactName = computed(() => translate(labelKey.value));
 /** Notices stack under the full button; under the icon button they float, so the header row keeps its height. */
 const noticeClass = computed(() =>

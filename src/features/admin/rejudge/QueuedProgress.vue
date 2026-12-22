@@ -7,7 +7,10 @@ import {
   useAdminSubmissionListQuery,
 } from '../submissions/admin-submissions.queries';
 
-/** How many submissions of the batch's scope still wait for a judge, polled, with a link to watch them in the admin list. */
+/**
+ * How many submissions of the batch's scope still wait for a judge, polled, with a link to watch
+ * them in the admin list.
+ */
 const props = defineProps<{ query: Record<string, string> }>();
 const locale = useLocaleStore();
 const { data } = useAdminSubmissionListQuery(

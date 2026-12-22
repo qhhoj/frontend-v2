@@ -6,7 +6,6 @@ import AnimatedNumber from './AnimatedNumber.vue';
 import IconButton from './IconButton.vue';
 import SuccessCheck from './SuccessCheck.vue';
 import TextSwap from './TextSwap.vue';
-import Tooltip from './Tooltip.vue';
 
 const plugins = [createPinia(), i18n];
 
@@ -40,16 +39,8 @@ describe('SuccessCheck', () => {
   });
 });
 
-describe('Tooltip and IconButton', () => {
-  it('render their trigger alone without a provider', () => {
-    const wrapper = mount(Tooltip, {
-      props: { label: 'Gợi ý' },
-      slots: { default: '<button>Nút</button>' },
-    });
-    expect(wrapper.html()).toContain('<button>Nút</button>');
-  });
-
-  it('keep aria-label, drop the native title, and the button stays the root element', () => {
+describe('IconButton', () => {
+  it('keeps aria-label, drops the native title, and the button stays the root element', () => {
     const wrapper = mount(IconButton, { props: { label: 'Đóng' }, global: { plugins } });
     expect(wrapper.element.tagName).toBe('BUTTON');
     expect(wrapper.attributes('aria-label')).toBe('Đóng');

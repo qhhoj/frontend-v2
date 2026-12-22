@@ -18,9 +18,10 @@ export type KeyedCase = TestCase & { key: number };
 
 export interface DataForm {
   checker: ProblemData['checker'];
-  checkerArgsText: string;
+  /** `{}` when there are none; a save sends null for it. */
+  checkerArgs: JsonObject;
   grader: ProblemData['grader'];
-  graderArgsText: string;
+  graderArgs: JsonObject;
   outputPrefix: number | null;
   outputLimit: number | null;
   unicode: boolean;
@@ -69,7 +70,10 @@ const isCount = (value: number | null) =>
   value === null || (Number.isSafeInteger(value) && value >= 0);
 const fileNameOk = (name: string) => name.length <= FILE_NAME_MAX_LENGTH && !name.includes('\0');
 
-/** The byte count the backend sums over every row: generator arguments and the JSON of the checker arguments (`null` is 4). */
+/**
+ * The byte count the backend sums over every row: generator arguments and the JSON of the checker
+ * arguments (`null` is 4).
+ */
 export const argsBytes = (cases: KeyedCase[]) =>
   cases.reduce(
     (total, row) =>
@@ -90,17 +94,17 @@ function caseErrors(row: KeyedCase, index: number): FieldErrors {
   return errors;
 }
 
-/** The unsaved-change snapshot of a form: what a save would send, row keys left out. */
-export const dataSnapshot = (form: DataForm) =>
-  JSON.stringify({ ...form, cases: form.cases.map(caseBody) });
-
 /** What a save would send, as a plain object: row keys left out, so two forms compare by their values. */
-const sentShape = (form: DataForm) => JSON.parse(dataSnapshot(form)) as Record<string, unknown>;
+const sentShape = (form: DataForm) =>
+  JSON.parse(JSON.stringify({ ...form, cases: form.cases.map(caseBody) })) as Record<
+    string,
+    unknown
+  >;
 
 /** A rule and its arguments are one choice (picking Testlib writes both), so each pair counts as one change. */
 function pairedShape(form: DataForm): object {
-  const { checkerArgsText, graderArgsText, checker, grader, ...rest } = sentShape(form);
-  return { ...rest, checker: [checker, checkerArgsText], grader: [grader, graderArgsText] };
+  const { checkerArgs, graderArgs, checker, grader, ...rest } = sentShape(form);
+  return { ...rest, checker: [checker, checkerArgs], grader: [grader, graderArgs] };
 }
 /** How many settings differ between two forms: the "2 thay đổi chưa lưu" count. */
 export const countDataChanges = (current: DataForm, baseline: DataForm) =>
@@ -109,9 +113,9 @@ export const countDataChanges = (current: DataForm, baseline: DataForm) =>
 export function toDataForm(data: ProblemData): DataForm {
   return {
     checker: data.checker,
-    checkerArgsText: argsText(data.checkerArgs),
+    checkerArgs: data.checkerArgs ?? {},
     grader: data.grader,
-    graderArgsText: argsText(data.graderArgs),
+    graderArgs: data.graderArgs ?? {},
     outputPrefix: data.outputPrefix,
     outputLimit: data.outputLimit,
     unicode: data.unicode,
@@ -134,13 +138,12 @@ export function parseArgs(text: string): JsonObject | null | undefined {
   }
 }
 
-/** Every refusal the backend would give for this form, keyed by field (`cases.<row>.<field>` for a test row). Shown live. */
+/**
+ * Every refusal the backend would give for this form, keyed by field (`cases.<row>.<field>` for a
+ * test row). Shown live.
+ */
 export function checkDataForm(form: DataForm): FieldErrors {
   const errors: FieldErrors = {};
-  if (parseArgs(form.checkerArgsText) === undefined)
-    errors.checkerArgs = translate('admin.problems.data.badJson');
-  if (parseArgs(form.graderArgsText) === undefined)
-    errors.graderArgs = translate('admin.problems.data.badJson');
   for (const field of ['outputPrefix', 'outputLimit'] as const)
     if (!isCount(form[field])) errors[field] = translate('admin.problems.data.errors.count');
   form.cases.forEach((row, index) => Object.assign(errors, caseErrors(row, index)));
@@ -149,25 +152,20 @@ export function checkDataForm(form: DataForm): FieldErrors {
   return errors;
 }
 
-/** The request body for a form that passes `checkDataForm`; otherwise the same refusals. */
-export function toDataBody(form: DataForm): { body: ProblemDataBody } | { errors: FieldErrors } {
-  const errors = checkDataForm(form);
-  if (Object.keys(errors).length > 0) return { errors };
-  const checkerArgs = parseArgs(form.checkerArgsText) ?? null;
-  const graderArgs = parseArgs(form.graderArgsText) ?? null;
-  const body: ProblemDataBody = {
-    checker: form.checker,
-    checkerArgs,
-    grader: form.grader,
-    graderArgs,
-    outputPrefix: form.outputPrefix,
-    outputLimit: form.outputLimit,
-    unicode: form.unicode,
-    nobigmath: form.nobigmath,
-    cases: form.cases.map(caseBody),
-  };
-  return { body };
-}
+const argsOrNull = (args: JsonObject) => (Object.keys(args).length > 0 ? args : null);
+
+/** The request body for a form that passes `checkDataForm`. */
+export const toDataBody = (form: DataForm): ProblemDataBody => ({
+  checker: form.checker,
+  checkerArgs: argsOrNull(form.checkerArgs),
+  grader: form.grader,
+  graderArgs: argsOrNull(form.graderArgs),
+  outputPrefix: form.outputPrefix,
+  outputLimit: form.outputLimit,
+  unicode: form.unicode,
+  nobigmath: form.nobigmath,
+  cases: form.cases.map(caseBody),
+});
 
 export const addCase = (cases: KeyedCase[]) => [...cases, keyed(blankCase('C'))];
 /** Single tests (`C`) for these file pairs, with these points, in order. */
@@ -204,6 +202,22 @@ export const removeCase = (cases: KeyedCase[], index: number): KeyedCase[] =>
 
 export const caseCount = (cases: TestCase[]) =>
   cases.filter((testCase) => testCase.type === 'C').length;
+
+/**
+ * Points the judge can award: a batch scores through its `S` row (its cases' own points are
+ * ignored), a lone case through itself.
+ */
+export function scoredCasePoints(cases: readonly TestCase[]): number {
+  let isInBatch = false;
+  let total = 0;
+  for (const testCase of cases) {
+    if (testCase.type === 'S') isInBatch = true;
+    if (testCase.type === 'S' || (testCase.type === 'C' && !isInBatch))
+      total += testCase.points ?? 0;
+    if (testCase.type === 'E') isInBatch = false;
+  }
+  return total;
+}
 
 /** Batch structure: an `E` with no open `S` is stray, an `S` still open at the end is unclosed. */
 function batchWarnings(cases: TestCase[]): ListWarning[] {

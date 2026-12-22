@@ -2,8 +2,7 @@
 import type { SwitcherEntry, SwitcherStatus } from './problem-switcher';
 
 /**
- * The contest's problems beside the statement, while the viewer's participation holds this one. The page decides when
- * it is ready (`useProblemRail`). Below `lg` the contest bar above already names the contest: the strip is the chips alone.
+ * The contest's problems beside the statement. The page decides when to show it (`useProblemRail`).
  */
 const props = defineProps<{
   contestKey: string;
@@ -31,7 +30,7 @@ const LINK =
   <nav
     data-testid="problem-switcher"
     :aria-label="$t('problemSwitcher.title')"
-    class="glass min-w-0 rounded-card p-2 lg:sticky lg:top-20"
+    class="card-surface min-w-0 rounded-card p-2 lg:sticky lg:top-20"
   >
     <RouterLink
       :to="{ name: 'contest', params: { key: contestKey } }"

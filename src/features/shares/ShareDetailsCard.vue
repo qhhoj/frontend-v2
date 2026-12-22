@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ShieldAlert, ShieldCheck, Trash2 } from 'lucide-vue-next';
+import { ShieldAlert, ShieldCheck, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { ShareView } from '@/api/types/shares';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -16,14 +16,10 @@ import ShareLinkBox from './ShareLinkBox.vue';
 import TakedownDialog from './TakedownDialog.vue';
 import { expiryMessage } from './share-expiry';
 import { sizeText } from './paste-size';
-import { shareFailureOf } from './share-failure';
+import { shareFailureKey } from './share-failure';
 import { useDeleteShare, useRestoreShare } from './shares.queries';
 
-/**
- * The rail's details: who and when, the problem (only when the API names it, that is, the viewer may open it), the
- * expiry and the actions by who is looking: delete for the owner, takedown or restore for staff (a reader's "report"
- * is in the page header's menu). Little-used actions come last.
- */
+/** The problem shows only when the API names it, which means that the viewer may open it. */
 const props = defineProps<{ share: ShareView }>();
 const locale = useLocaleStore();
 const router = useRouter();
@@ -43,8 +39,7 @@ async function run(action: () => Promise<unknown>) {
     await action();
     return true;
   } catch (error) {
-    const failure = shareFailureOf(error);
-    failureKey.value = failure.kind === 'other' ? failure.key : 'errors.generic';
+    failureKey.value = shareFailureKey(error);
     return false;
   }
 }

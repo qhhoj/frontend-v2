@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, FileArchive, Upload, Workflow } from 'lucide-vue-next';
+import { ChevronDown, FileArchive, Upload, Workflow } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Menu from '@/components/ui/Menu.vue';

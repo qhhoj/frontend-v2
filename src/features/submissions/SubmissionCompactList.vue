@@ -15,8 +15,8 @@ import { useRowOpen } from './row-open';
 import { NO_VALUE } from '@/lib/format';
 
 /**
- * The submissions list for a narrow card (a phone, a tablet beside the filter rail): the verdict block, then up to four lines:
- * problem; user; age and language; and, once judged, time and memory. Shows the same columns as the table would. Keep `SubmissionTableSkeleton.vue` in step.
+ * The submission list for a narrow card, with the same columns as the table. Keep
+ * `SubmissionTableSkeleton.vue` in step.
  */
 const props = defineProps<{
   submissions: SubmissionListItem[];

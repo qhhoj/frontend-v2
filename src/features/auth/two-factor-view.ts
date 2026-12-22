@@ -1,15 +1,18 @@
-import { Fingerprint, KeyRound, ShieldAlert, ShieldCheck, TriangleAlert } from 'lucide-vue-next';
+import { Fingerprint, KeyRound, ShieldAlert, ShieldCheck, TriangleAlert } from '@lucide/vue';
 import type { SecondFactorMethod } from '@/api/types/auth';
 
 /** What the viewer chose to use; the page starts on the app code when the account has one. */
 export type SecondFactorMode = 'app' | 'backup' | 'key';
 export type TwoFactorView = SecondFactorMode | 'keyUnsupported' | 'sessionChanged';
 
-/** A key is usable when the account has one and this browser can sign with it: the one rule the page and the cards share. */
+/**
+ * A key is usable when the account has one and this browser can sign with it: the one rule the page
+ * and the cards share.
+ */
 export const isKeyUsable = (methods: readonly SecondFactorMethod[], keySupported: boolean) =>
   methods.includes('webauthn') && keySupported;
 
-/** Which card to show (Decision 9): only the account's factors, and only a key the browser can use. */
+/** Which card to show: only the account's factors, and only a key that the browser can use. */
 export function twoFactorView(
   methods: readonly SecondFactorMethod[],
   keySupported: boolean,
@@ -22,7 +25,10 @@ export function twoFactorView(
   return mode === 'key' && !keyUsable ? 'app' : mode;
 }
 
-/** TwoFactorA and TwoFactorStates: title, explanation (with the role a dead end is announced with) and badge, per view. */
+/**
+ * TwoFactorA and TwoFactorStates: title, explanation (with the role a dead end is announced with)
+ * and badge, per view.
+ */
 export const TWO_FACTOR_CARDS = {
   app: {
     titleKey: 'auth.twoFactor.title',

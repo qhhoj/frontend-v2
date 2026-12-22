@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Plus } from 'lucide-vue-next';
+import { Plus } from '@lucide/vue';
 import { useSessionStore } from '@/stores/session.store';
 import { usePermissions } from '@/stores/use-permissions';
 import { canUseAdmin } from '../admin-access';
@@ -10,7 +10,10 @@ import { ADMIN_SCREENS } from '../admin-screens';
 import ProblemImportMenu from './ProblemImportMenu.vue';
 import ProblemsIndexTabs from './lifecycle/ProblemsIndexTabs.vue';
 
-/** `/admin/problems`: header (create, import) with the list tabs under the title, then the filter bar and table in one card. */
+/**
+ * `/admin/problems`: header (create, import) with the list tabs under the title, then the filter
+ * bar and table in one card.
+ */
 const { canAny } = usePermissions();
 const session = useSessionStore();
 </script>

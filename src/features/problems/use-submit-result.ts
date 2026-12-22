@@ -1,5 +1,4 @@
-import { useQueryClient } from '@tanstack/vue-query';
-import { computed, watch } from 'vue';
+import { computed } from 'vue';
 import type { Ref } from 'vue';
 import { FINISHED_STATUSES, IN_PROGRESS_STATUSES } from '@/api/types/submissions';
 import { useLiveSubmission } from '@/features/submissions/use-live-submission';
@@ -15,13 +14,10 @@ import type { ScoreScale } from './submit-result';
 const SITE_DIGITS = 2;
 
 /**
- * The viewer's latest submission on this problem, followed live for as long as the page lives (closing the dock
- * does not stop it), and what the result strip says about it: "0 / 1000 · WA test 1". `scale` is what the score is out of:
- * the problem's points, or the contest's inside the viewer's contest.
+ * Follows the latest submission live for as long as the page lives, even when the dock is closed.
  */
 export function useSubmitResult(submissionId: Ref<string | null>, scale: Ref<ScoreScale>) {
   const locale = useLocaleStore();
-  const queryClient = useQueryClient();
   const id = computed(() => submissionId.value ?? '');
   const { submission, live } = useLiveSubmission(id);
   const row = computed(() => (id.value ? submission.data.value : undefined));
@@ -56,7 +52,7 @@ export function useSubmitResult(submissionId: Ref<string | null>, scale: Ref<Sco
     return `${format(scoreBelowFull(score, max, SITE_DIGITS))} / ${format(max)}`;
   };
   /** While grading: "Đang chấm · test 4". Finished: the score and where it failed ("0 / 1000 · lỗi ở test 1"); the ring
-   *  carries the verdict code, so the text never repeats it (M-12). */
+   *  carries the verdict code, so the text never repeats it. */
   const text = computed(() => {
     if (!row.value || !isFinished.value) {
       const test = live.currentTestcase || row.value?.currentTestcase || 0;
@@ -78,12 +74,6 @@ export function useSubmitResult(submissionId: Ref<string | null>, scale: Ref<Sco
     if (!isFinished.value) return '';
     const label = translate(verdict.value.labelKey);
     return text.value === label ? label : `${label} · ${text.value}`;
-  });
-
-  // A finished grading can change the viewer's status on the problem and its solver count.
-  watch(isFinished, (finished, before) => {
-    if (finished && before === false)
-      void queryClient.invalidateQueries({ queryKey: ['problems', 'detail'] });
   });
 
   return {

@@ -2,7 +2,7 @@ import { ApiError } from '@/api/client';
 import { errorMessageKey } from '@/i18n/error-message';
 import type { DraftIssue, TicketDraft } from './ticket-draft';
 
-/** A refused submit either names a field (the problem code the server does not know) or fills the panel. */
+/** A refused submit either names a field (an unknown problem code, a refused link) or fills the panel. */
 export type SubmitFailure =
   | { kind: 'field'; issue: DraftIssue }
   | { kind: 'panel'; titleKey: string; bodyKey: string; bodyParams?: { seconds: number } };
@@ -26,10 +26,15 @@ const panelFor = (error: unknown): SubmitFailure => {
   return { kind: 'panel', titleKey: FAILED_TITLE, bodyKey: errorMessageKey(error) };
 };
 
-/** 403 is a muted account; 404 on a problem ticket is the problem code; a 429 names its wait; anything else shows the error's own message. */
+/**
+ * 403 is a muted account; 404 on a problem ticket is the problem code; a refused link is its field;
+ * a 429 names its wait; anything else shows the error's own message.
+ */
 export function submitFailureOf(error: unknown, kind: TicketDraft['kind']): SubmitFailure {
   if (error instanceof ApiError && error.status === 403) return MUTED_ACCOUNT;
   if (error instanceof ApiError && error.status === 404 && kind === 'problem')
     return { kind: 'field', issue: { field: 'problemCode', key: 'tickets.new.problemMissing' } };
+  if (error instanceof ApiError && error.fields.issueUrl)
+    return { kind: 'field', issue: { field: 'issueUrl', key: 'tickets.new.urlInvalid' } };
   return panelFor(error);
 }

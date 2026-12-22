@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
-// Same boxes as PostArticle: the title lines at the h1 line height (three on a phone, two from sm), the 28 px byline row, then eight body lines of varied width.
+// Same boxes as PostArticle: the title lines at the h1 line height (three on a phone, two from sm),
+// the 28 px byline row, then eight body lines of varied width.
 const BODY_WIDTHS = ['w-full', 'w-11/12', 'w-full', 'w-4/5', 'w-full', 'w-10/12', 'w-3/4', 'w-1/2'];
 </script>
 

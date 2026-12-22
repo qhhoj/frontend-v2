@@ -12,10 +12,7 @@ import { useInFlightPoll } from './use-in-flight-poll';
 import { fixedUserOf } from './submission-scope';
 import type { SubmissionScope } from './submission-scope';
 
-/**
- * Everything a submission list does besides drawing: the URL's filters, the scope's page, live updates (the feed, plus
- * page reads while rows with a test strip are judged) and the empty text. Every list (the site's, an organization's, a contest's) runs this one copy.
- */
+/** Everything a submission list does besides drawing. Every list uses this one copy. */
 export function useSubmissionList(options: {
   scope: MaybeRefOrGetter<SubmissionScope>;
   enabled: MaybeRefOrGetter<boolean>;

@@ -22,7 +22,10 @@ const end = timeModel(form, 'endTime');
 
 const resetDates = useDateReset();
 const hasUnreadableDate = useHasUnreadableDate();
-/** Does nothing while a box holds text that does not read: it stays as typed, with its error, and the save stays refused. */
+/**
+ * Does nothing while a box holds text that does not read: it stays as typed, with its error, and
+ * the save stays refused.
+ */
 function lastFor(minutes: number) {
   if (hasUnreadableDate.value) return;
   const startMs = Date.parse(form.value.startTime);

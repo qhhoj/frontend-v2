@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { Pencil } from 'lucide-vue-next';
+import { Pencil } from '@lucide/vue';
 import type { RouteLocationRaw } from 'vue-router';
 
-/**
- * "Edit in admin" quick link for a public page's header action row: a small icon-only pencil at every width.
- * `to` is null when the viewer cannot edit the object (see `admin-edit-targets.ts`): nothing renders.
- * The 32 px visual keeps a 44 px touch target through the invisible `before` box.
- */
-defineProps<{ to: RouteLocationRaw | null }>();
+/** The "Edit in admin" link of a public page. */
+defineProps<{
+  /** Null when the viewer cannot edit the object, and then nothing renders. */
+  to: RouteLocationRaw | null;
+}>();
 </script>
 
 <template>

@@ -9,22 +9,17 @@ import type { FieldErrors } from '../../ui/admin-errors';
 import { INPUT } from '../../ui/controls';
 import { numberBoxValue } from '../../ui/form/number-box';
 import {
-  argsOf,
   DEFAULT_PRECISION,
   familyOf,
   FLOAT_CHECKERS,
   MAX_PRECISION,
   parseWeights,
+  setArg,
   setStockChecker,
   STOCK_CHECKERS,
-  withArg,
 } from './checker-config';
 import type { DataForm } from './test-cases';
 
-/**
- * The Advanced view of the checker: the built-in rule and its options, or a testlib checker's percentage flag. The checker
- * type itself is picked in the Basic view. Every control edits one key of the checker's arguments.
- */
 const form = defineModel<DataForm>({ required: true });
 const props = defineProps<{ errors: FieldErrors }>();
 const { t } = useI18n();
@@ -34,31 +29,30 @@ const stockChecker = computed<Checker>({
   get: () => form.value.checker,
   set: (next) => setStockChecker(form.value, next),
 });
-const args = computed(() => argsOf(form.value.checkerArgsText));
-const setArg = (name: string, value: unknown) => {
-  form.value.checkerArgsText = withArg(form.value.checkerArgsText, name, value);
-};
+const args = computed(() => form.value.checkerArgs);
+const setOption = (name: string, value: unknown) => setArg(form.value, 'checkerArgs', name, value);
 
 const precision = computed(() => args.value.precision ?? DEFAULT_PRECISION);
-/** An empty box leaves the default; text the browser cannot read is kept as not-a-number, which the check refuses. */
+/** An empty box leaves the default; unreadable text is null, which the check refuses and the box shows as typed. */
 function setPrecision(event: Event) {
-  setArg('precision', numberBoxValue(event) ?? undefined);
+  const typed = numberBoxValue(event);
+  setOption('precision', Number.isNaN(typed) ? null : (typed ?? undefined));
 }
 const peAllowed = computed({
   get: () => args.value.pe_allowed !== false,
-  set: (on: boolean) => setArg('pe_allowed', on ? undefined : false),
+  set: (on: boolean) => setOption('pe_allowed', on ? undefined : false),
 });
 const filterNewLine = computed({
   get: () => args.value.filter_new_line === true,
-  set: (on: boolean) => setArg('filter_new_line', on ? true : undefined),
+  set: (on: boolean) => setOption('filter_new_line', on ? true : undefined),
 });
 const fillerLines = computed({
   get: () => args.value.filler_lines_required !== false,
-  set: (on: boolean) => setArg('filler_lines_required', on ? undefined : false),
+  set: (on: boolean) => setOption('filler_lines_required', on ? undefined : false),
 });
 const percentage = computed({
   get: () => args.value.treat_checker_points_as_percentage === true,
-  set: (on: boolean) => setArg('treat_checker_points_as_percentage', on ? true : undefined),
+  set: (on: boolean) => setOption('treat_checker_points_as_percentage', on ? true : undefined),
 });
 
 /** The weights box keeps what was typed; only a valid list reaches the arguments. */
@@ -76,7 +70,7 @@ function setWeights(text: string) {
   weightsText.value = text;
   const weights = parseWeights(text);
   weightsInvalid.value = text.trim() !== '' && weights === null;
-  if (weights || text.trim() === '') setArg('point_distribution', weights ?? undefined);
+  if (weights || text.trim() === '') setOption('point_distribution', weights ?? undefined);
 }
 const weightsError = computed(() =>
   weightsInvalid.value
@@ -141,7 +135,7 @@ const weightsError = computed(() =>
           :class="INPUT"
           :aria-describedby="describedBy"
           @change="
-            setArg(
+            setOption(
               'split_on',
               ($event.target as HTMLSelectElement).value === 'lines'
                 ? undefined

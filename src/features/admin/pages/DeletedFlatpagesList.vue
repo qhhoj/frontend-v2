@@ -4,18 +4,21 @@ import { useRoute } from 'vue-router';
 import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
 import { formatDate } from '@/lib/format-date';
+import { pageFromQuery } from '@/lib/paging';
 import { useLocaleStore } from '@/stores/locale.store';
-import { positivePageOf } from './flatpage-route';
 import { useDeletedFlatpagesQuery } from './flatpages.queries';
 
 const props = defineProps<{ openedId: string | null }>();
 const emit = defineEmits<{ open: [id: string] }>();
 const route = useRoute();
 const locale = useLocaleStore();
-/** Closed until asked for (open at once on a deep link to a deleted page or its list page): most staff never look for a deleted page, so the list is not fetched on every visit. */
+/**
+ * Closed until asked for (open at once on a deep link to a deleted page or its list page): most
+ * staff never look for a deleted page, so the list is not fetched on every visit.
+ */
 const isShown = ref(props.openedId !== null || route.query.dp !== undefined);
 const query = useDeletedFlatpagesQuery(
-  computed(() => positivePageOf(route.query.dp)),
+  computed(() => pageFromQuery(route.query.dp)),
   isShown,
 );
 const items = computed(() => query.data.value?.items ?? []);

@@ -7,21 +7,21 @@ import type { FieldControl } from './FormField.control';
 import FormFieldError from './FormFieldError.vue';
 
 /**
- * One labelled field (shadcn `Field`): the label (with `#label-end` on its right), the control in the default slot, `#after` (a
- * meter, a counter), then the hint, or the error in its place. The control gets `id`, `describedBy` and `invalid` as slot props and
- * by inject (`TextInput`, `SelectField`, `TextArea` read them on their own). `required` adds a star and a hidden "bắt buộc";
- * `optional` adds "(tùy chọn)". `describedBy` adds ids of other elements that describe the control.
- * `scale="admin"` keeps the admin forms' smaller hint until that area moves to one size.
+ * One labelled field. The control gets `id`, `describedBy` and `invalid` as slot props and by
+ * inject.
  */
 const props = withDefaults(
   defineProps<{
     label: string;
     hint?: string;
     error?: string;
+    /** A fixed id for the control; one is generated when it is left out. */
     inputId?: string;
     required?: boolean;
     optional?: boolean;
+    /** Ids of other elements that describe the control. */
     describedBy?: string;
+    /** `admin` keeps the smaller hint of the admin forms. */
     scale?: 'meta' | 'admin';
   }>(),
   {
@@ -32,7 +32,10 @@ const props = withDefaults(
     scale: 'meta',
   },
 );
-/** A fixed `inputId` gives a form stable ids (`problem-name`); otherwise the generated one (useId runs unconditionally). */
+/**
+ * A fixed `inputId` gives a form stable ids (`problem-name`); otherwise the generated one (useId
+ * runs unconditionally).
+ */
 const generatedId = useId();
 const id = props.inputId ?? generatedId;
 const hintId = `${id}-hint`;
@@ -48,10 +51,8 @@ const control = computed<FieldControl>(() => {
 provide(FIELD_CONTROL, control);
 
 /**
- * transitions.dev 12 (error state shake): the control shakes once when the error appears or its text changes. The control is found
- * by the id this field owns (the slot's children keep their own widths, so the field wraps nothing); the shake is one keyframe
- * run (`t-input is-shaking`, theme/transitions/error-shake.css) and never loops. An error that is already there when the field
- * mounts does not shake, and nothing moves under reduced motion or in low-power mode.
+ * The control shakes once when an error appears or changes. It is found by id, so that the field
+ * needs no wrapper around the slot.
  */
 const motion = useMotionAllowed();
 const root = useTemplateRef<{ $el: HTMLElement }>('root');
@@ -85,7 +86,8 @@ onBeforeUnmount(() => shaken?.classList.remove('is-shaking'));
 </script>
 
 <template>
-  <!-- `*:w-auto`: a child keeps the width its own class gives it (shadcn's `*:w-full` would fight it); the column stretches the rest. -->
+  <!-- `*:w-auto`: a child keeps the width its own class gives it (shadcn's `*:w-full` would fight
+       it); the column stretches the rest. -->
   <Field ref="root" class="gap-1.5 *:w-auto">
     <div class="flex items-baseline justify-between gap-3">
       <FieldLabel :for="id" class="leading-snug">

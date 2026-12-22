@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { computed } from 'vue';
@@ -42,7 +42,10 @@ const isMissing = computed(
   () => contestError.value instanceof ApiError && contestError.value.status === 404,
 );
 usePageTitle(() => contest.value?.name);
-/** The empty list's next step (M-20): the filtered problem's statement, else the first one; the slot asks only when there is one. */
+/**
+ * The empty list's next step: the filtered problem's statement, else the first one; the slot asks
+ * only when there is one.
+ */
 const emptyNextOf = (code: string): ContestProblem => {
   const problems = contest.value?.problems ?? [];
   return problems.find((problem) => problem.code === code) ?? problems[0]!;
@@ -91,7 +94,11 @@ const emptyNextOf = (code: string): ContestProblem => {
         <template v-if="contest?.problems?.length" #emptyAction="{ filters }">
           <AppButton
             tone="secondary"
-            :to="{ name: 'problem', params: { code: emptyNextOf(filters.problem).code } }"
+            :to="{
+              name: 'problem',
+              params: { code: emptyNextOf(filters.problem).code },
+              query: { contest: key },
+            }"
           >
             {{
               $t('contests.submissions.openProblem', { label: emptyNextOf(filters.problem).label })

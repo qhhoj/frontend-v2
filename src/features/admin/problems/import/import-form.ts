@@ -6,16 +6,19 @@ import type { CreationOwner } from '../../creation/creation-owners';
 import type { CreationScope } from '../../creation/creation-scope';
 import { SYNC_POLYGON } from '../../admin-screens';
 import type { FieldErrors } from '../../ui/admin-errors';
+import { PROBLEM_LIMITS } from '../general/problem-form';
 import { parseLanguageMap } from './import-job';
 
-/** Backend `PROBLEM_LIMITS.points` and the `MaxLength(30)` of the two language names in `PolygonImportQueryDto`. */
-export const POINTS_MIN = 800;
-export const POINTS_MAX = 3500;
+export const { min: POINTS_MIN, max: POINTS_MAX } = PROBLEM_LIMITS.points;
+/** Backend `MaxLength(30)` of the two language names in `PolygonImportQueryDto`. */
 export const LANGUAGE_NAME_MAX = 30;
 
 export const IMPORT_MODES = ['create', 'update'] as const;
 export type ImportMode = (typeof IMPORT_MODES)[number];
-/** Backend `ProblemImportsService.resolveJob`: a site create needs `judge.add_problem` (an organization create its creation rights, see `canCreateFor`); update needs the edit rule (`canEdit`, `edit_own_problem`), and a Polygon link import's update `judge.sync_polygon_problem` too. */
+/**
+ * Mirrors backend `ProblemImportsService.resolveJob`. An organization create needs its creation
+ * rights instead, and a Polygon link update also needs `judge.sync_polygon_problem`.
+ */
 export const IMPORT_MODE_PERMISSION: Record<ImportMode, string> = {
   create: 'judge.add_problem',
   update: 'judge.edit_own_problem',
@@ -41,7 +44,10 @@ export interface ImportForm {
   importTutorial: boolean;
 }
 
-/** The fields `ImportOptionsForm` renders an error under; an issue on any other field (`storage` of a quota refusal) needs the page line. */
+/**
+ * The fields `ImportOptionsForm` renders an error under; an issue on any other field (`storage` of
+ * a quota refusal) needs the page line.
+ */
 export const IMPORT_FORM_FIELDS = [
   'file',
   'code',
@@ -136,19 +142,31 @@ export function importFormErrors(
   };
 }
 
-/** Whether the viewer may create for this owner: an organization needs the organization scope, the site `judge.add_problem` (the session's `problemCreation`). */
+/**
+ * Whether the viewer may create for this owner: an organization needs the organization scope, the
+ * site `judge.add_problem` (the session's `problemCreation`).
+ */
 export const canCreateFor = (owner: CreationOwner | null, scope: CreationScope): boolean =>
   owner ? scope.organizations : scope.site;
 
-/** What an import viewer holds: `edit_own_problem`, whether an update may replace a Polygon link, and the session's problem creation scope. */
+/**
+ * What an import viewer holds: `edit_own_problem`, whether an update may replace a Polygon link,
+ * and the session's problem creation scope.
+ */
 export interface ImportRights {
   canEditOwn: boolean;
-  /** Always true for a zip import (no link); a Polygon link import's update replaces the link and needs `judge.sync_polygon_problem`. */
+  /**
+   * Always true for a zip import (no link); a Polygon link import's update replaces the link and
+   * needs `judge.sync_polygon_problem`.
+   */
   canRelink: boolean;
   scope: CreationScope;
 }
 
-/** The permission a mode lacks for this viewer, or null: create needs a creation scope (site or organization), update `edit_own_problem` (and the sync permission to relink). */
+/**
+ * The permission a mode lacks for this viewer, or null: create needs a creation scope (site or
+ * organization), update `edit_own_problem` (and the sync permission to relink).
+ */
 export function missingForMode(mode: ImportMode, rights: ImportRights): string | null {
   if (mode === 'create')
     return rights.scope.site || rights.scope.organizations ? null : IMPORT_MODE_PERMISSION.create;
@@ -156,7 +174,10 @@ export function missingForMode(mode: ImportMode, rights: ImportRights): string |
   return rights.canRelink ? null : SYNC_POLYGON;
 }
 
-/** The list, or undefined when empty: an empty list in a JSON body would clear the stored authors, curators or types. */
+/**
+ * The list, or undefined when empty: an empty list in a JSON body would clear the stored authors,
+ * curators or types.
+ */
 const nonEmpty = <T>(items: T[]) => (items.length > 0 ? items : undefined);
 
 const optionalText = (text: string) => text.trim() || undefined;

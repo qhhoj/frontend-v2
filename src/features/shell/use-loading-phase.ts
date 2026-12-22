@@ -8,9 +8,8 @@ export const LOADING_TIMING = {
 export type LoadingPhase = 'hidden' | 'walking' | 'fading';
 
 /**
- * hidden -> walking after `showAfterMs` of continuous waiting; walking -> fading once waiting has been over for `settleMs`
- * (a navigation ends a tick before the page's queries start). The content has painted by then, so the Bits stop where they
- * stand and fade out over `fadeMs` (fading -> hidden); none walks across it. A new wait while fading walks again.
+ * Shows after `showAfterMs` of waiting and fades once waiting has been over for `settleMs`, because
+ * a navigation ends before its queries start.
  */
 export function useLoadingPhase(waiting: () => boolean, timing = LOADING_TIMING) {
   const phase = ref<LoadingPhase>('hidden');

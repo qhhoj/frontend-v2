@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogOut, Menu } from 'lucide-vue-next';
+import { LogOut, Menu } from '@lucide/vue';
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -19,11 +19,8 @@ import { useAccountLinks } from './account-links';
 import { NAV_ITEMS, useIsNavCurrent, useNavLinkEvents } from './nav-items';
 
 /**
- * The phone header's menu. A sheet rises from the bottom: the seven sections (the current one marked), then what the
- * desktop row shows beside the navigation: the official-mode pill, the account (who is signed in, its pages in the
- * desktop menu's order and sign-out, or register for a visitor; sign-in and the bell stay in the header), the language
- * and the light/dark mode (the rest of the look is one link away). The drawer traps focus and closes on Esc; any
- * navigation closes it; focus goes back to the menu button (the kit `Drawer`).
+ * The phone header's menu sheet: the sections, the account, the language and the mode. Any
+ * navigation closes it.
  */
 const LANGUAGES: ReadonlyArray<{ value: Locale; label: string }> = [
   { value: 'vi', label: 'Tiếng Việt' },

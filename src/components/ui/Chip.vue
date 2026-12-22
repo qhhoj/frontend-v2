@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue';
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
@@ -16,15 +16,8 @@ export type ChipTone = StatusTone | TagTone | VerdictCode;
 export type ChipSize = 'sm' | 'md';
 
 /**
- * A pill chip: optional dot or icon, then text on a tone's token pair, never wrapping. sm is 22 px with caption text and a 14 px
- * icon, md 28 px with meta text and a 16 px icon; an icon in the `icon` slot without its own `size-*` class gets the same size.
- * The text carries the meaning; colour only repeats it, so give a chip a tone only when the tone means a status.
- *
- * One chip in a set: `pressed` (true/false) makes it a toggle button (`aria-pressed`) and a pressed chip takes the one active look
- * (accent-soft fill, accent border) whatever its tone; `to` makes it a link; `interactive` alone is a plain button. `removable` adds
- * an x button (`removeLabel`, required, is its aria-label) and emits `remove`: an active filter. The chip is then a group of two
- * sibling controls (the chip's own action and the x), never a button inside a button. Interactive chips get a 44 px hit area on
- * coarse pointers. The count badge of Tabs and SegmentedControl is `size="sm"` with `class="font-mono tabular-nums"`.
+ * A pill chip. Colour only repeats the text, so set a tone only when it means a status.
+ * `pressed` makes a toggle, `to` a link, and `removable` adds an x button that needs `removeLabel`.
  */
 interface ChipBase {
   tone?: ChipTone;
@@ -100,7 +93,10 @@ const controlAttrs = computed(() => {
   if (tag.value === 'button') return { type: 'button', 'aria-pressed': props.pressed };
   return {};
 });
-/** The chip box is the control itself, unless it is removable: then the box is a group and the control sits inside it. */
+/**
+ * The chip box is the control itself, unless it is removable: then the box is a group and the
+ * control sits inside it.
+ */
 const outerTag = computed(() => (props.removable ? 'span' : tag.value));
 const outerAttrs = computed(() => (props.removable ? { role: 'group' } : controlAttrs.value));
 const innerTag = computed(() => (props.removable ? tag.value : 'span'));

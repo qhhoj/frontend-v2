@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CornerDownLeft, SlidersHorizontal, X } from 'lucide-vue-next';
+import { CornerDownLeft, SlidersHorizontal, X } from '@lucide/vue';
 import { onBeforeUnmount, ref, useId, watch } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
 import { useRouter } from 'vue-router';
@@ -13,26 +13,21 @@ export interface ActiveFilter {
 }
 
 /**
- * One filter row above a list (pages/admin.md, "Filter bar"): a search box applied 250 ms after typing stops, inline
- * selects (`selects` slot), the view switch (`view` slot, an `AdminFilterTabs`), a "Bộ lọc (2)" button that opens the
- * `filters` panel, and the result count at the right; the row wraps on narrow screens. Active filters show as removable
- * chips under the row, with "clear all" (`clear-all`) after them. `exact` is an exact code or username match: a
- * "Mở hcmus41c ↵" row appears under the box and Enter opens it. `:has-search="false"` drops the box for a bar of selects and a view switch. No apply buttons: the consumer writes every change to the
+ * One filter row above a list. It has no apply button, so the caller writes every change to the
  * query string.
  */
 const props = withDefaults(
   defineProps<{
     searchLabel?: string;
-    /** False for a bar of selects and a view switch only (no search box); `searchLabel` is then not needed. */
-    hasSearch?: boolean;
     resultText?: string;
+    /** An exact code or username match, shown under the box; Enter opens it. */
     exact?: { label: string; to: RouteLocationRaw } | null;
+    /** The active filters, shown as removable chips. */
     chips?: ActiveFilter[];
     filterCount?: number;
   }>(),
   {
     searchLabel: '',
-    hasSearch: true,
     resultText: undefined,
     exact: null,
     chips: () => [],
@@ -48,17 +43,22 @@ const isPanelOpen = ref(false);
 const SEARCH_DELAY_MS = 250;
 const typed = ref(search.value);
 let timer: ReturnType<typeof setTimeout> | undefined;
-watch(typed, (text) => {
+function cancelPending() {
   clearTimeout(timer);
+  timer = undefined;
+}
+function onType(text: string) {
+  typed.value = text;
+  cancelPending();
   timer = setTimeout(() => {
     timer = undefined;
     if (text !== search.value) search.value = text;
   }, SEARCH_DELAY_MS);
-});
+}
 watch(search, (text) => {
   if (timer === undefined && text !== typed.value) typed.value = text;
 });
-onBeforeUnmount(() => clearTimeout(timer));
+onBeforeUnmount(cancelPending);
 
 /** The text an Enter is waiting on: `exact` opens once the search has settled on it. Null: nothing waits. */
 let awaitedText: string | null = null;
@@ -73,8 +73,8 @@ const cancelAwaited = () => (awaitedText = null);
 onBeforeUnmount(cancelAwaited);
 
 /**
- * Enter opens the exact match for the text in the box. While the pause is still pending, `exact` was made from older text:
- * apply the typed text now and open once `exact` follows it. The wait ends at the next key, the next Enter or unmount.
+ * Enter opens the exact match. If the search delay is still running, `exact` is stale, so the text
+ * applies now and the page opens when `exact` follows.
  */
 function openExact(event: KeyboardEvent) {
   event.preventDefault();
@@ -83,21 +83,28 @@ function openExact(event: KeyboardEvent) {
     if (props.exact) void router.push(props.exact.to);
     return;
   }
-  clearTimeout(timer);
-  timer = undefined;
+  cancelPending();
   awaitedText = typed.value.trim();
   search.value = typed.value;
 }
 const removeChip = (key: string) => emit('remove', key);
+/** Text not applied yet goes too; whether the applied search is one of the filters is the consumer's call. */
+function clearAll() {
+  cancelPending();
+  cancelAwaited();
+  typed.value = search.value;
+  emit('clear-all');
+}
 </script>
 
 <template>
   <div class="flex flex-col gap-2">
     <div class="flex flex-wrap items-center gap-2">
-      <div v-if="hasSearch" class="relative min-w-0 flex-1 basis-56">
+      <div class="relative min-w-0 flex-1 basis-56">
         <SearchInput
-          v-model="typed"
+          :model-value="typed"
           :label="searchLabel"
+          @update:model-value="onType"
           @input="cancelAwaited"
           @keydown.enter="openExact"
         />
@@ -131,11 +138,7 @@ const removeChip = (key: string) => emit('remove', key);
             : $t('common.table.filters')
         }}
       </AppButton>
-      <span
-        v-if="resultText"
-        class="ml-auto text-sm whitespace-nowrap text-muted-foreground"
-        aria-live="polite"
-      >
+      <span v-if="resultText" class="ml-auto text-sm text-muted-foreground" aria-live="polite">
         {{ resultText }}
       </span>
     </div>
@@ -159,7 +162,7 @@ const removeChip = (key: string) => emit('remove', key);
         </Chip>
       </li>
       <li>
-        <AppButton tone="ghost" size="sm" @click="$emit('clear-all')">
+        <AppButton tone="ghost" size="sm" @click="clearAll">
           {{ $t('common.table.clearAll') }}
         </AppButton>
       </li>

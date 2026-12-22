@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { CircleAlert } from 'lucide-vue-next';
+import { CircleAlert } from '@lucide/vue';
 
-/**
- * The small mark after a tab or segment label. Shape, not only colour, tells the two apart: `accent` (unsaved edits) is
- * a filled dot, `danger` (something to fix) an alert icon. `label` is read by assistive tech and shown on hover.
- */
-defineProps<{ tone: 'accent' | 'danger'; label: string }>();
+/** The mark after a tab or segment label. The shape, not only the colour, tells the tones apart. */
+defineProps<{
+  /** `accent` is unsaved edits, `danger` is something to fix. */
+  tone: 'accent' | 'danger';
+  /** Read by assistive tech and shown on hover. */
+  label: string;
+}>();
 </script>
 
 <template>

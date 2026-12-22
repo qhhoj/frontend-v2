@@ -16,8 +16,8 @@ export const cssString = (text: string): string =>
   `"${text.replace(/[\\"]/g, '\\$&').replace(/[\r\n\f]+/g, ' ')}"`;
 
 /**
- * The `@page` rule of the "all statements" sheet: A4 with a running header and a numbered footer in the margin boxes
- * (browsers without margin-box support print the pages without them). Applies to `.print-doc` (`page: contest-all`).
+ * The `@page` rule of the "all statements" sheet. Browsers without margin-box support print without
+ * the header and footer.
  */
 export function printPageCss(labels: PrintPageLabels): string {
   const pageNumber = `${cssString(`${labels.pageWord} `)} counter(page) ${cssString(' / ')} counter(pages)`;

@@ -18,12 +18,12 @@ import { takeSignupReturnQuery } from './signup-return';
 import { useNoReferrer } from './use-no-referrer';
 
 type ActivationState = 'pending' | 'activated' | 'linkDead' | 'linkResent' | 'failed';
-/** After a successful activation the address is replaced by this word, so a reload shows the success card and sends nothing. */
-const DONE_KEY = 'done';
 /**
- * The Activation board's cards per state: title, explanation (with the role it is announced with) and the Bit beside
- * it. The pending card has no badge; the done card shows a success check instead of a Bit (see the template).
+ * After a successful activation the address is replaced by this word, so a reload shows the success
+ * card and sends nothing.
  */
+const DONE_KEY = 'done';
+/** The done card shows a success check instead of `bit`. */
 const CARDS: Record<
   ActivationState,
   { titleKey: string; leadKey?: string; leadRole?: 'status' | 'alert'; bit?: BitMood | BitKind }
@@ -49,7 +49,10 @@ useNoReferrer();
 const route = useRoute();
 const router = useRouter();
 const state = ref<ActivationState>(route.params.key === DONE_KEY ? 'activated' : 'pending');
-/** The path the user registered from, so the sign-in after activation lands there (taken once, see `signup-return.ts`). */
+/**
+ * The path the user registered from, so the sign-in after activation lands there (taken once, see
+ * `signup-return.ts`).
+ */
 const returnQuery = ref(state.value === 'activated' ? takeSignupReturnQuery() : {});
 /**
  * How activation left the signup password: `sent` (voided, reset link mailed), `required` (voided, no mail) or none.
@@ -76,11 +79,14 @@ const lead = computed(() => {
   return card.value.leadKey ? translate(card.value.leadKey) : undefined;
 });
 const asksForEmail = computed(() => state.value === 'linkDead' || state.value === 'linkResent');
-// The page shows nothing until the key is checked, so it is waiting on first data: the shell announces it and walks the Bits.
+// The page shows nothing until the key is checked, so it is waiting on first data: the shell
+// announces it and walks the Bits.
 useWaitingWhile(() => state.value === 'pending');
 
-/** An expired or used key is not a failure to retry: the page offers a new link instead. */
-/** A failure other than a dead link (a throttled or dropped request) keeps the key, so the viewer can try again. */
+/**
+ * An expired or used key gets the offer of a new link. Any other failure, such as a dropped
+ * request, keeps the key, so the viewer can try again.
+ */
 function showFailure(caught: unknown) {
   const linkDead = caught instanceof ApiError && caught.code === 'invalid_token';
   if (linkDead) {

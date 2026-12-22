@@ -74,7 +74,7 @@ export function cannedReplySave(reply: CannedReply | null, form: CannedReplyForm
   };
 }
 
-/** 409 is the 100 cap (C10), 404 a reply deleted elsewhere; anything else reads as usual. */
+/** 409 means that the list is full, 404 that the reply was deleted elsewhere. */
 export function cannedReplyRefusal(error: unknown): string {
   if (isConflict(error)) return translate('admin.cannedReplies.full', { max: CANNED_REPLIES_MAX });
   if (isNotFound(error)) return translate('admin.cannedReplies.gone');

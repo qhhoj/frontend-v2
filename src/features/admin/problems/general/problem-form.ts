@@ -13,6 +13,7 @@ import type {
 } from '@/api/types/problem-editing';
 import { translate } from '@/i18n';
 import type { FieldErrors } from '../../ui/admin-errors';
+import { isSameValue } from '../../ui/form/dirty-form';
 import { PROBLEM_CODE_PATTERN } from '../problem-code';
 import { EDIT_ALL_PROBLEM } from './field-lock';
 
@@ -169,10 +170,6 @@ export function emptyProblemForm(meta: ProblemEditingMeta): ProblemForm {
   };
 }
 
-/** A plain copy of the form: `structuredClone` cannot copy the reactive proxy a ref holds. The form is JSON data. */
-export const cloneForm = (form: ProblemForm): ProblemForm =>
-  JSON.parse(JSON.stringify(form)) as ProblemForm;
-
 const idsOf = (chips: unknown) => (chips as { id: string }[]).map((chip) => chip.id);
 
 /** How each form field becomes a DTO value: user chips become ids. */
@@ -187,13 +184,12 @@ const toSent = (key: keyof ProblemForm, value: unknown): unknown => {
   const convert = SEND[key];
   return convert ? convert(value) : value;
 };
-const sameJson = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
 
 /** The PATCH body: only fields whose value changed (omitted = unchanged on the backend). */
 export function changedProblemFields(before: ProblemForm, after: ProblemForm): ProblemPatch {
   const patch: ProblemPatch = {};
   for (const key of Object.keys(after) as (keyof ProblemForm)[]) {
-    if (sameJson(before[key], after[key])) continue;
+    if (isSameValue(before[key], after[key])) continue;
     const sent = toSent(key, after[key]);
     Object.assign(patch, { [key]: sent });
   }
@@ -204,8 +200,8 @@ const isEmptyValue = (value: unknown) =>
   value === '' || value === null || (Array.isArray(value) && value.length === 0);
 
 /**
- * backend `STAFF_FIELDS` (problem editing): a write that changes one of these needs `judge.edit_all_problem`, so a plain
- * `judge.add_problem` or `judge.suggest_new_problem` account gets a 403 for the whole create if the body carries one.
+ * Mirrors backend `STAFF_FIELDS`. These fields need `judge.edit_all_problem`, and a create that
+ * carries one without it gets a 403.
  */
 export const STAFF_ONLY_FIELDS = [
   'authors',
@@ -231,11 +227,11 @@ const isSentOnCreate = (
   form: ProblemForm,
   defaults: ProblemForm,
   canEditAll: boolean,
-) => !isStaffOnly(key) || (canEditAll && !sameJson(form[key], defaults[key]));
+) => !isStaffOnly(key) || (canEditAll && !isSameValue(form[key], defaults[key]));
 
 /**
- * The POST body: required fields always, optional ones only when filled. A staff-only field is sent only for a viewer who may
- * write it AND only when it differs from `defaults`, so an untouched allowed-languages list leaves the backend default.
+ * Optional fields go only when filled. A staff-only field also needs write access and a change from
+ * `defaults`, so the backend default stays.
  */
 export function toProblemBody(
   form: ProblemForm,
@@ -286,7 +282,10 @@ function languageTimeError(timeLimit: number, canHighTime: boolean): string | un
   return undefined;
 }
 
-/** Per-language limits: each box a number, and a time above the cap needs the same permission as the main one (the backend checks both). */
+/**
+ * Per-language limits: each box a number, and a time above the cap needs the same permission as the
+ * main one (the backend checks both).
+ */
 function languageLimitErrors(form: ProblemForm, can: (permission: string) => boolean): FieldErrors {
   const canHighTime = can('judge.high_problem_timelimit');
   const errors: FieldErrors = {};
@@ -329,15 +328,32 @@ export function checkProblemForm(
 }
 
 /**
- * A problem keeps at least one language to submit in. Only a viewer who can change the list is stopped by it (the others
- * never send it), and only when the list differs from `seed`: a legacy problem with none can still save other edits.
+ * The errors of the changed fields only: a save sends no others, and an older problem may hold a
+ * value outside today's rules.
+ */
+export function checkProblemChanges(
+  seed: ProblemForm,
+  form: ProblemForm,
+  can: (permission: string) => boolean,
+): FieldErrors {
+  const changed = changedProblemFields(seed, form);
+  return Object.fromEntries(
+    Object.entries(checkProblemForm(form, can)).filter(
+      ([field]) => field.split('.')[0]! in changed,
+    ),
+  );
+}
+
+/**
+ * A problem keeps at least one language. The check applies only when the viewer can change the list
+ * and has changed it, so imported problems with none still save.
  */
 export function checkAllowedLanguages(
   form: ProblemForm,
   can: (permission: string) => boolean,
   seed?: ProblemForm,
 ): FieldErrors {
-  const isChanged = !seed || !sameJson(form.allowedLanguages, seed.allowedLanguages);
+  const isChanged = !seed || !isSameValue(form.allowedLanguages, seed.allowedLanguages);
   return can(EDIT_ALL_PROBLEM) && isChanged && form.allowedLanguages.length === 0
     ? { allowedLanguages: translate('admin.problems.general.errors.languages') }
     : {};

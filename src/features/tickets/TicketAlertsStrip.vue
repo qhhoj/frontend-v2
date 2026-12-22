@@ -10,7 +10,6 @@ import { useSessionStore } from '@/stores/session.store';
 import { TICKET_BITS } from './ticket-bits';
 import { useTicketSummaryQuery } from './tickets.queries';
 
-/** Spec 3.12 alerts: open tickets assigned to the viewer and, for handlers, tickets whose last message is not staff's. */
 const { can } = usePermissions();
 const session = useSessionStore();
 const locale = useLocaleStore();

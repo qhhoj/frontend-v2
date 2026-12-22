@@ -40,7 +40,10 @@ export function changedProblemCount(saved: ProblemRow[], current: ProblemRow[]):
 const hasUnreadableLimit = (row: ProblemRow) =>
   Number.isNaN(row.outputPrefix) || Number.isNaN(row.maxSubmissions);
 
-/** A row's own refusal first (points cleared or out of range), then the first server message about that row (`problems.<index>.<field>`). */
+/**
+ * A row's own refusal first (points cleared or out of range), then the first server message about
+ * that row (`problems.<index>.<field>`).
+ */
 function rowIssueOf(
   rows: ProblemRow[],
   serverErrors: Record<string, string>,
@@ -54,7 +57,10 @@ function rowIssueOf(
   )?.[1];
 }
 
-/** The contest's ordered problem list as an editor works on it: add, copy, reorder, set points, remove, then one PATCH of the whole list. */
+/**
+ * The contest's ordered problem list as an editor works on it: add, copy, reorder, set points,
+ * remove, then one PATCH of the whole list.
+ */
 export function useContestProblemRows(contest: () => EditableContest) {
   const viewer = useViewerId();
   const queryClient = useQueryClient();

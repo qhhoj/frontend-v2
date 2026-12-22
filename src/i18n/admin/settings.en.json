@@ -72,7 +72,7 @@
     },
     "organization": {
       "title": "Organization admin role",
-      "help": "The role given to every organization admin on becoming one (never taken away). Empty uses the role named \"Org Admin\"."
+      "help": "The role given to whoever creates an organization, taken back once they administer none. Empty uses the role named \"Org Admin\"."
     }
   },
   "fields": {

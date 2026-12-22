@@ -2,7 +2,10 @@ import type { BitMood } from '@/mascot/bit-moods';
 import type { BitKind } from '@/mascot/bit-frames';
 import type { StateKind } from '@/mascot/state-bits';
 
-/** The one place the diff page picks a Bit: each page-sized outcome is a `StatePanel` kind (drawn through STATE_BITS). */
+/**
+ * The one place the diff page picks a Bit: each page-sized outcome is a `StatePanel` kind (drawn
+ * through STATE_BITS).
+ */
 export const DIFF_STATE_PANELS = {
   pick: 'empty',
   forbidden: 'forbidden',

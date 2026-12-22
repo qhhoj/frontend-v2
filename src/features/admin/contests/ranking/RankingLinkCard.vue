@@ -13,6 +13,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import CopyButton from '@/components/CopyButton.vue';
 import QueryState from '@/components/QueryState.vue';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import { failureTextOf } from '../../ui/admin-errors';
 import AdminStatus from '../../ui/AdminStatus.vue';
@@ -147,7 +148,9 @@ async function saveLink() {
           <p class="text-sm text-muted-foreground">
             {{
               $t('admin.contests.ranking.link.regeneratedAt', {
-                time: formatDate(link.regeneratedAt, 'datetime', locale.locale),
+                time: formatDate(link.regeneratedAt, 'datetime', locale.locale, {
+                  timeZone: SITE_TIME_ZONE,
+                }),
               })
             }}
           </p>
@@ -241,13 +244,8 @@ async function saveLink() {
       :confirm-label="$t('admin.contests.ranking.link.regenerateConfirm')"
       tone="danger"
       :busy="regenerate.isPending.value"
+      :error="regenerate.refusal.value?.line"
       @confirm="regenerate.run(undefined)"
-    >
-      <template #error>
-        <p v-if="regenerate.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(regenerate.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

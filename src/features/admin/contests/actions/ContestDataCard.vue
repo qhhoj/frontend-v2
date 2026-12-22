@@ -5,6 +5,7 @@ import { contestDataDownloadUrl, fetchContestData } from '@/api/contest-editing.
 import QueryState from '@/components/QueryState.vue';
 import { formatFileSize } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminBit from '../../shell/AdminBit.vue';
@@ -72,9 +73,13 @@ const isReady = computed(() => status.value?.state === 'ready');
         <p v-if="isReady && status.readyAt" class="text-sm text-muted-foreground">
           {{
             $t('admin.contests.actions.data.readyDetail', {
-              readyAt: formatDate(status.readyAt, 'datetime', locale.locale),
+              readyAt: formatDate(status.readyAt, 'datetime', locale.locale, {
+                timeZone: SITE_TIME_ZONE,
+              }),
               nextPrepareAt: status.nextPrepareAt
-                ? formatDate(status.nextPrepareAt, 'datetime', locale.locale)
+                ? formatDate(status.nextPrepareAt, 'datetime', locale.locale, {
+                    timeZone: SITE_TIME_ZONE,
+                  })
                 : '',
             })
           }}
@@ -102,7 +107,9 @@ const isReady = computed(() => status.value?.state === 'ready');
         >
           {{
             $t('admin.contests.actions.data.waitUntil', {
-              time: formatDate(status.nextPrepareAt, 'datetime', locale.locale),
+              time: formatDate(status.nextPrepareAt, 'datetime', locale.locale, {
+                timeZone: SITE_TIME_ZONE,
+              }),
             })
           }}
         </p>

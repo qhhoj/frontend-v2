@@ -3,7 +3,7 @@ import { computed, reactive, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { updateSetting } from '@/api/settings-admin.api';
 import type { Setting, SettingKey } from '@/api/types/settings-admin';
-import { CircleCheck } from 'lucide-vue-next';
+import { CircleCheck } from '@lucide/vue';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminChip from '../ui/AdminChip.vue';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
@@ -18,13 +18,12 @@ import type { ShownBlock } from './setting-blocks';
 import { checkBlock, sendKeysInOrder } from './setting-save';
 import type { BlockSaveOutcome } from './settings-page';
 import type { Drafts } from './setting-save';
-import { draftOf } from './setting-values';
+import { draftOf, valueToSend } from './setting-values';
 import { useStoreSettingAnswer } from './settings.queries';
 
 /**
- * One titled block of keys. Each key keeps its own draft; a key's draft is rebuilt only when the stored value of that key
- * changes, so an unsaved edit of another key of the block is never lost. The block validates and saves as a unit, but the
- * page's one save bar drives it: it reports its changed keys (`dirty`) and exposes `save` and `discard`.
+ * A titled block of settings. It reports its changed keys through `dirty` and is saved by the
+ * page's one save bar through `save` and `discard`.
  */
 const props = defineProps<{
   block: ShownBlock;
@@ -66,11 +65,11 @@ function seedChangedDrafts(settings: Setting[]) {
 }
 watch(() => props.block.settings, seedChangedDrafts, { immediate: true });
 
-/** Keys whose draft differs from the stored value. */
+/** Keys a save would send. */
 const dirtyCount = computed(
   () =>
     props.block.settings.filter(
-      (setting) => drafts[setting.key] && !isSameValue(drafts[setting.key], draftOf(setting)),
+      (setting) => drafts[setting.key] && valueToSend(setting, drafts[setting.key]!) !== null,
     ).length,
 );
 watch(dirtyCount, (count) => emit('dirty', count), { immediate: true });
@@ -79,7 +78,6 @@ watch(dirtyCount, (count) => {
 });
 
 function discardEdits() {
-  if (dirtyCount.value === 0) return;
   for (const setting of props.block.settings) drafts[setting.key] = draftOf(setting);
   notice.value = null;
 }
@@ -88,7 +86,10 @@ function showRefusal(key: SettingKey, message: string) {
   notice.value = { tone: 'refused', text: t('admin.settings.saveFailed', { key, message }) };
 }
 
-/** The block's answer to a refused key: the field's text when the server named one, else the page line of the failure. */
+/**
+ * The block's answer to a refused key: the field's text when the server named one, else the page
+ * line of the failure.
+ */
 function refusalMessage(key: SettingKey, error: unknown): string {
   const ownText = `admin.settings.badValue.${key.split('.').pop()}`;
   if (hasIssueCode(error, 'invalid') && composer.te(ownText)) return t(ownText);

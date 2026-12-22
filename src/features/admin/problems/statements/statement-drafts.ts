@@ -19,7 +19,11 @@ export interface StatementDraft {
   exists: boolean;
   /** The description as the backend stores it (maybe `\r\n`): sent back while the edit leaves it unchanged. */
   storedDescription: string;
-  /** Whether a holder of `judge.problem_full_markup` trusted the stored text: on a full-markup problem only trusted text renders unsanitized. Changed only by the trust action, never by a save. */
+  /**
+   * Whether a holder of `judge.problem_full_markup` trusted the stored text: on a full-markup
+   * problem only trusted text renders unsanitized. Changed only by the trust action, never by a
+   * save.
+   */
   isMarkupTrusted: boolean;
 }
 
@@ -36,9 +40,8 @@ const storedDraft = (
 });
 
 /**
- * A translation's draft, or the original description (`original`: always exists, its name is on the general tab). A missing
- * translation starts with the problem's name, so writing it never means typing the title again. Descriptions come with the
- * textarea's line breaks, so legacy `\r\n` text is not a change.
+ * A missing translation starts with the problem's name. Line breaks are normalised, so imported
+ * `\r\n` text does not count as a change.
  */
 export function statementDraftOf(problem: EditableProblem, slot: StatementSlot): StatementDraft {
   const editor = problem.editor!;
@@ -61,15 +64,18 @@ export function statementDraftOf(problem: EditableProblem, slot: StatementSlot):
 export const sentDescription = (draft: StatementDraft): string =>
   sentText(draft.description, draft.storedDescription);
 
-/** The slot the tab opens on: the Vietnamese translation when there is one, else the base statement (never an empty "chưa có"). */
+/**
+ * The slot the tab opens on: the Vietnamese translation when there is one, else the base statement
+ * (never an empty "chưa có").
+ */
 export const initialSlotOf = (problem: EditableProblem): StatementSlot =>
   problem.editor!.translations.some((translation) => translation.language === 'vi')
     ? 'vi'
     : 'original';
 
 /**
- * The style the public page renders the slot's stored text with: `problem-full` only for trusted text of a full-markup
- * problem. The viewer's permission only narrows it (the backend refuses `problem-full` without `judge.problem_full_markup`).
+ * `problem-full` is only for trusted text of a full-markup problem. The backend refuses it without
+ * `judge.problem_full_markup`.
  */
 export const previewStyleFor = (
   problem: EditableProblem,
@@ -91,7 +97,7 @@ export function insertImage(text: string, url: string, selectionEnd: number) {
   };
 }
 
-/** The text message for a markdown body the backend would refuse (length, legacy typographic characters), or undefined. */
+/** The message for a Markdown body that the backend would refuse, or undefined. */
 export function markdownError(text: string): string | undefined {
   if (text.length > MARKDOWN_MAX_LENGTH)
     return translate('admin.problems.statements.errors.descriptionLength', {
@@ -103,7 +109,10 @@ export function markdownError(text: string): string | undefined {
     : undefined;
 }
 
-/** A translation's name is 1 to 100 characters; the description follows `markdownError`. The original description has no name. */
+/**
+ * A translation's name is 1 to 100 characters; the description follows `markdownError`. The
+ * original description has no name.
+ */
 export function checkStatementDraft(draft: StatementDraft, slot: StatementSlot): FieldErrors {
   const errors: FieldErrors = {};
   if (
@@ -119,8 +128,8 @@ export function checkStatementDraft(draft: StatementDraft, slot: StatementSlot):
 }
 
 /**
- * The errors on screen: a field's own once its text differs from the saved one, every field's once a save of the slot was
- * tried. An opened but untouched slot (a missing translation's empty name) shows none.
+ * A field's error shows once its text differs from the saved one, and every error shows after a
+ * save attempt. An untouched slot shows none.
  */
 export function visibleStatementErrors(
   errors: FieldErrors,

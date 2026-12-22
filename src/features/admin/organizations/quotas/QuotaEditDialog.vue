@@ -7,7 +7,6 @@ import { formatNumber } from '@/lib/format';
 import { formatMebibytes } from '@/lib/quota';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminField from '../../ui/AdminField.vue';
-import AdminRefusal from '../../ui/AdminRefusal.vue';
 import { INPUT } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import {
@@ -32,13 +31,11 @@ const original = computed<QuotaForm>(() =>
 const form = ref<QuotaForm>({ credits: '', storageMib: '', unlimited: false });
 const errors = ref<{ credits?: string; storageMib?: string }>({});
 const isLoaded = computed(() => detail.data.value !== undefined);
-/**
- * The form starts from the stored values when the dialog opens, for another organization, or when the first data of one arrives.
- * A refetch of the same data (window focus brings new live counters) must not wipe what staff typed.
- */
+/** A refetch of the same data, for example on window focus, must not wipe what staff typed. */
 watch([visible, () => props.slug, isLoaded], ([isOpen]) => {
   if (isOpen) form.value = { ...original.value };
   errors.value = {};
+  save.reset();
 });
 /** A newer stored value reaches a form nobody has edited; an edited form keeps what was typed. */
 watch(original, (next, previous) => {
@@ -81,6 +78,7 @@ function submit() {
     :confirm-label="$t('common.save')"
     :busy="save.isPending.value"
     :can-confirm="isLoaded"
+    :error="save.refusal.value?.line"
     @confirm="submit"
   >
     <AdminField
@@ -128,8 +126,5 @@ function submit() {
         <span class="block text-muted-foreground">{{ $t('admin.quota.unlimitedHint') }}</span>
       </span>
     </label>
-    <template #error>
-      <AdminRefusal :failure="save.failure.value" />
-    </template>
   </ConfirmDialog>
 </template>

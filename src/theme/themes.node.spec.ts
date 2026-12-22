@@ -9,9 +9,7 @@ const FILES: Record<string, string> = { 'clay-light': clayLight, 'clay-dark': cl
 /** What an accent preset sets (the rest of a theme's tokens never follows the accent). */
 const ACCENT_TOKENS = [
   'surface-hover',
-  'line-accent',
   'accent',
-  'accent-2',
   'accent-text',
   'accent-soft',
   'accent-soft-text',

@@ -15,12 +15,11 @@ export type CaseType = TestCase['type'];
 /** The whole configuration and the test list. */
 export type ProblemDataBody = JsonBodyOf<'/problems/{code}/data', 'put'>;
 
-/** The four stored source files of a problem's data: each one is a single upload. */
+/** A source file that can be uploaded. */
 export type SourceFileKind = CallOptions<
   '/problems/{code}/data/files/{kind}',
   'post'
 >['path']['kind'];
-/** Anything the data endpoints store: the archive or one of the source files. */
 export type DataFileKind = CallOptions<
   '/problems/{code}/data/files/{kind}',
   'delete'

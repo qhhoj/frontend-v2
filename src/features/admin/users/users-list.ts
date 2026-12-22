@@ -9,8 +9,8 @@ import { isBannedPage } from '@/lib/user-ban';
 export const STAFF_USERS_MAX_PAGE = 500;
 
 /**
- * Only a superuser may start an impersonation, and never of another superuser, an inactive (never activated) or a banned account. Unknown staff facts
- * (`staff` null) refuse too: the superuser status of the target is then not known, and the backend refuses it anyway.
+ * Only a superuser impersonates, and never a superuser or an inactive or banned account. It also
+ * refuses while the staff facts are unknown.
  */
 export const canImpersonate = (viewerIsSuperuser: boolean, page: UserPage) =>
   viewerIsSuperuser &&
@@ -72,7 +72,10 @@ export const userSectionOf = (query: LocationQuery): UserSection | null => {
   return USER_SECTIONS.find((candidate) => candidate === section) ?? null;
 };
 
-/** Defaults are left out so the plain list keeps the plain URL; `user` and `section` (the open drawer) are not filters and survive. */
+/**
+ * Defaults are left out so the plain list keeps the plain URL; `user` and `section` (the open
+ * drawer) are not filters and survive.
+ */
 export function usersViewToQuery(view: UsersListView, current: LocationQuery): LocationQueryRaw {
   const query: LocationQueryRaw = {};
   const user = singleText(current.user);

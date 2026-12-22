@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Send } from 'lucide-vue-next';
+import { Send } from '@lucide/vue';
 import { nextTick, onBeforeUnmount, onMounted } from 'vue';
 import Card from '@/components/ui/Card.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -12,9 +12,8 @@ import { isOpenDockShortcut } from './submit-shortcuts';
 const DOCK_EDITOR = '#submit-dock-body textarea, #submit-dock-body [contenteditable="true"]';
 
 /**
- * The one way into the submit flow beside the statement (a phone uses the sheet's bar instead). No dock shows on
- * load; the button opens it at the bottom of the page with the editor focused. The `context` slot takes what a caller
- * adds about where the submission goes (a contest's name, its points).
+ * Opens the submit dock beside the statement and focuses the editor. A phone uses the sheet's bar
+ * instead.
  */
 const props = defineProps<{ isSignedIn: boolean }>();
 /** Whether the dock shows. */
@@ -27,7 +26,10 @@ async function openDock() {
   document.querySelector<HTMLElement>(DOCK_EDITOR)?.focus();
 }
 
-/** `s` opens the dock from anywhere on the page but a field or the editor; the card exists only beside the statement. */
+/**
+ * `s` opens the dock from anywhere on the page but a field or the editor; the card exists only
+ * beside the statement.
+ */
 function onKeydown(event: KeyboardEvent) {
   if (!props.isSignedIn || open.value || !isOpenDockShortcut(event)) return;
   event.preventDefault();

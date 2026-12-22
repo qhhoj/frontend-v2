@@ -2,7 +2,10 @@
 import Card from '@/components/ui/Card.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 
-/** The ticket page's shape while it loads: the header card, three message cards, the side card. Each block mirrors the loaded markup's size. */
+/**
+ * The ticket page's shape while it loads: the header card, three message cards, the side card. Each
+ * block mirrors the loaded markup's size.
+ */
 const MESSAGE_ROWS = [0, 1, 2];
 </script>
 

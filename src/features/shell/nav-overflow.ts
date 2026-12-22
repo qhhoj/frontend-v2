@@ -33,11 +33,7 @@ const fittingPrefix = (widths: number[], gap: number, budget: number) => {
 const range = (from: number, to: number) =>
   Array.from({ length: to - from }, (_unused, offset) => from + offset);
 
-/**
- * Decides which nav items stay in the bar. Everything fits: no menu. Otherwise the leading
- * items that fit beside the "More" button stay; when the current page's item would fall
- * into the menu it takes the place of the last item that fits, so it is always in the bar.
- */
+/** Splits the nav into bar and "More" items. The current page's item always stays in the bar. */
 export function splitNavItems(input: NavSplitInput): NavSplit {
   const { widths, available, moreWidth, gap, activeIndex } = input;
   const all = range(0, widths.length);

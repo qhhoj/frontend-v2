@@ -9,9 +9,8 @@ import { editableProblemKey } from '../problem-editing.queries';
 import { PROBLEM_CODE_PATTERN } from '../problem-code';
 
 /**
- * An update import's target, beside the code it names: which problem gets overwritten (its title), or that the viewer
- * has no such problem to edit (403, 404, or one it may only read). Asked once the typed code settles; any other failure
- * says nothing, since the server checks the target again on start.
+ * Says which problem an update overwrites, or that the viewer has none to edit. Other failures stay
+ * silent, because the server checks again on start.
  */
 const props = defineProps<{ code: string }>();
 const SETTLE_MS = 400;

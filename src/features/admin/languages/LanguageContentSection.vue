@@ -8,7 +8,10 @@ import type { FieldErrors } from '../ui/admin-errors';
 import { LANGUAGE_LIMITS, codePointsOf } from './language-form';
 import type { LanguageForm } from './language-form';
 
-/** The optional display text (template, info, description): the fields only; `LanguageForm` puts them in a `Disclosure`. */
+/**
+ * The optional display text (template, info, description): the fields only; `LanguageForm` puts
+ * them in a `Disclosure`.
+ */
 defineProps<{ errors: FieldErrors }>();
 const form = defineModel<LanguageForm>('form', { required: true });
 const locale = useLocaleStore();

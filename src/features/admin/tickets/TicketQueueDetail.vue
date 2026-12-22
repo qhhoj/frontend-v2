@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import { ref, useTemplateRef, watch } from 'vue';
 import type { ComponentPublicInstance } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -24,11 +24,8 @@ import TicketHandlingSection from './TicketHandlingSection.vue';
 import TicketMarkGood from './TicketMarkGood.vue';
 
 /**
- * The open ticket beside the list: claim, close and "good contribution" in the header, the folded "Xử lý"
- * section, the thread, and the reply box kept at the bottom of the screen while the thread scrolls (from tablet width;
- * on a phone it would hide the thread). Pinned, the box is one compact row until used, the page's scroll padding keeps
- * focused fields above it, and opening a ticket scrolls its newest message into view above it. Mounted (keyed) once
- * per open ticket, so its live feed closes with it.
+ * The open ticket beside the list. The parent keys it by ticket, so its live feed closes with it.
+ * The reply box is not pinned on phones, where it would hide the thread.
  */
 const props = defineProps<{ ticketId: string }>();
 const route = useRoute();

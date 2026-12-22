@@ -6,6 +6,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
@@ -31,7 +32,10 @@ const actions = useFeedKeyActions(() => props.contest.key);
 const mode = ref<FeedKeyMode>('frozen-until-release');
 const days = ref(DEFAULT_FEED_KEY_DAYS);
 const pending = ref<FeedAction | null>(null);
-/** Minting, revoking and releasing are session-only and refused while viewing as someone else (403): not offered then. */
+/**
+ * Minting, revoking and releasing are session-only and refused while viewing as someone else (403):
+ * not offered then.
+ */
 const isImpersonating = computed(() => session.impersonatorId !== null);
 const mayRelease = computed(() =>
   status.value ? canRelease(status.value, props.contest, now.value) : false,
@@ -63,7 +67,8 @@ async function confirm() {
   else await MUTATIONS[action].run(undefined);
   if (!MUTATIONS[action].failure.value) pending.value = null;
 }
-const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.locale) : '—');
+const at = (date: string | null) =>
+  date ? formatDate(date, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE }) : '—';
 </script>
 
 <template>
@@ -181,14 +186,9 @@ const at = (date: string | null) => (date ? formatDate(date, 'datetime', locale.
       :confirm-label="pending ? $t(`admin.contestData.feed.confirm.${pending}.label`) : ''"
       :tone="pending === 'mint' ? 'neutral' : 'danger'"
       :busy="pending ? MUTATIONS[pending].isPending.value : false"
+      :error="failure ? failureTextOf(failure) : null"
       @confirm="confirm"
-    >
-      <template #error>
-        <p v-if="failure" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(failure) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
     <FeedKeyRevealDialog
       v-if="actions.minted.value"
       v-model:visible="isRevealOpen"

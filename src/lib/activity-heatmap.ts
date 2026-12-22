@@ -6,13 +6,11 @@ const DAY_MS = 86_400_000;
 const WEEKS = 53;
 const DAYS_PER_WEEK = 7;
 
-/** `YYYY-MM-DD` of `now` in `timezone`. */
-export const todayIn = (timezone: string, now: number) => formatDayKey(now, timezone);
+/** `YYYY-MM-DD` of the moment `at` (epoch ms) in `timezone`. */
+export const dayIn = (timezone: string, at: number) => formatDayKey(at, timezone);
 
-/*
- * Day keys are calendar dates. All arithmetic is in UTC milliseconds of each day's midnight: `new Date('YYYY-MM-DD')` is UTC, but
- * local getters or a local constructor would shift the grid by one day in any zone east or west of UTC.
- */
+/* Day keys are calendar dates, so all arithmetic uses UTC midnight. Local getters or constructors
+   would shift the grid by one day. */
 const keyToUtc = (key: string) =>
   Date.UTC(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, Number(key.slice(8, 10)));
 const utcToKey = (time: number) => new Date(time).toISOString().slice(0, 10);
@@ -23,16 +21,24 @@ const weekdayOf = (time: number) => (new Date(time).getUTCDay() + 6) % 7;
 export const levelOf = (count: number, busiest: number): HeatmapLevel =>
   count === 0 ? 0 : (Math.min(4, Math.ceil((count / busiest) * 4)) as HeatmapLevel);
 
-/** 53 Monday-first weeks ending in the week of `today`; days after `today` are null. */
-export function heatmapWeeks(days: Record<string, number>, today: string): HeatmapCell[][] {
+/**
+ * 53 Monday-first weeks ending in the week of `today`. Days after `today` are null, and so are the
+ * days up to `since`: the counts start partway through that day.
+ */
+export function heatmapWeeks(
+  days: Record<string, number>,
+  since: string,
+  today: string,
+): HeatmapCell[][] {
   const todayTime = keyToUtc(today);
   const thisMonday = todayTime - weekdayOf(todayTime) * DAY_MS;
   const firstMonday = thisMonday - (WEEKS - 1) * DAYS_PER_WEEK * DAY_MS;
+  const sinceTime = keyToUtc(since);
   const busiest = Math.max(1, ...Object.values(days));
   return Array.from({ length: WEEKS }, (_week, column) =>
     Array.from({ length: DAYS_PER_WEEK }, (_day, row): HeatmapCell => {
       const time = firstMonday + (column * DAYS_PER_WEEK + row) * DAY_MS;
-      if (time > todayTime) return null;
+      if (time <= sinceTime || time > todayTime) return null;
       const date = utcToKey(time);
       const count = days[date] ?? 0;
       return { date, count, level: levelOf(count, busiest) };
@@ -40,17 +46,18 @@ export function heatmapWeeks(days: Record<string, number>, today: string): Heatm
   );
 }
 
-/** The column where each month first appears (by the week's Monday), month 1..12. */
+/** The column where each month first appears (by the week's first shown day), month 1..12. */
 export function monthStarts(weeks: HeatmapCell[][]): { column: number; month: number }[] {
   const starts: { column: number; month: number }[] = [];
   let previousMonth = 0;
   weeks.forEach((week, column) => {
-    const month = Number(week[0]?.date.slice(5, 7));
+    const month = Number(week.find((cell) => cell !== null)?.date.slice(5, 7));
     if (month !== previousMonth) starts.push({ column, month });
     previousMonth = month;
   });
   return starts;
 }
 
-export const totalSubmissions = (days: Record<string, number>) =>
-  Object.values(days).reduce((sum, count) => sum + count, 0);
+/** The submissions of the days the grid shows. */
+export const totalSubmissions = (weeks: HeatmapCell[][]) =>
+  weeks.flat().reduce((sum, cell) => sum + (cell?.count ?? 0), 0);

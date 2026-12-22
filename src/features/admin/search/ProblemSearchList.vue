@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Globe, Lock } from 'lucide-vue-next';
+import { Globe, Lock } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';

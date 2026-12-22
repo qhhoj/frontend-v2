@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { rejudgeSubmissions } from '@/api/submission-actions.api';
 import type { RejudgeBody } from '@/api/types/submission-actions';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
@@ -16,8 +17,8 @@ import { canConfirmRescore, useBulkRescore } from './use-bulk-rescore';
 import { canConfirmRejudge, useRejudgeCount } from './use-rejudge-count';
 
 /**
- * The two batch confirms (rejudge, rescore) over one filter body: each opens by counting with a dry run and confirms only a
- * counted, permitted, non-empty batch. Used by the rejudge screen and by the admin submission list's bulk bar.
+ * The rejudge and rescore confirms. Each opens with a dry run and confirms only a counted,
+ * permitted, non-empty batch.
  */
 const props = defineProps<{
   body: RejudgeBody;
@@ -26,11 +27,17 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ outcome: [outcome: RejudgeOutcome] }>();
 const locale = useLocaleStore();
+/** What the open dialog counted: the confirm runs exactly this, whatever the page selects meanwhile. */
+const asked = ref<{ body: RejudgeBody; line: string }>({ body: {}, line: '' });
 const isRejudgeOpen = ref(false);
 const isRescoreOpen = ref(false);
 const bulk = useBulkRejudge();
 const rescorer = useBulkRescore();
-const { state: countState, count: countMatching, reset: resetCount } = useRejudgeCount();
+const {
+  state: countState,
+  count: countMatching,
+  reset: resetCount,
+} = useRejudgeCount((body: RejudgeBody) => rejudgeSubmissions({ ...body, dryRun: true }));
 
 const sample = computed(() => (countState.value.kind === 'ready' ? countState.value.sample : []));
 /** The button names what it will do: the counted number once known, "counting" while the server counts. */
@@ -51,6 +58,7 @@ const rescoreLine = computed(() => {
 });
 
 function open(action: 'rejudge' | 'rescore') {
+  asked.value = { body: props.body, line: props.line };
   if (action === 'rejudge') {
     isRejudgeOpen.value = true;
     void countMatching(props.body);
@@ -64,12 +72,12 @@ watch(isRejudgeOpen, (isOpen) => !isOpen && resetCount());
 watch(isRescoreOpen, (isOpen) => !isOpen && rescorer.reset());
 
 async function confirmRejudge() {
-  await bulk.rejudge(props.body, queuedLinkQuery(props.body));
+  await bulk.rejudge(asked.value.body, queuedLinkQuery(asked.value.body));
   isRejudgeOpen.value = false;
   if (bulk.outcome.value) emit('outcome', bulk.outcome.value);
 }
 async function confirmRescore() {
-  await rescorer.rescore(toRescoreBody(props.body));
+  await rescorer.rescore(toRescoreBody(asked.value.body));
   isRescoreOpen.value = false;
   if (rescorer.outcome.value) emit('outcome', rescorer.outcome.value);
 }
@@ -87,7 +95,7 @@ async function confirmRescore() {
     @confirm="confirmRejudge"
   >
     <RejudgeCountPanel :state="countState" />
-    <p class="text-sm">{{ line }}</p>
+    <p class="text-sm">{{ asked.line }}</p>
     <div v-if="sample.length" class="flex flex-col gap-2">
       <p class="text-sm font-semibold">{{ $t('admin.rejudge.confirm.sample') }}</p>
       <AdminSubmissionTable :items="sample" :label="$t('admin.rejudge.confirm.sample')" />
@@ -108,7 +116,7 @@ async function confirmRescore() {
       :text="rescorer.preview.value.text"
     />
     <p v-else role="status" class="text-sm font-semibold">{{ rescoreLine }}</p>
-    <p class="text-sm">{{ line }}</p>
+    <p class="text-sm">{{ asked.line }}</p>
     <p class="text-sm text-muted-foreground">{{ $t('admin.rejudge.rescore.body') }}</p>
   </ConfirmDialog>
 </template>

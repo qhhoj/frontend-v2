@@ -17,10 +17,6 @@ import type { FieldErrors } from '../ui/admin-errors';
 import { RESULT_PRESETS, isSiteWide } from './rejudge-filter';
 import type { RejudgeFilter, ResultPreset } from './rejudge-filter';
 
-/**
- * The batch's scope in three cards: who and what (codes, user, judge, dates), which languages and results, and the lock
- * option. The verdicts and languages are toggle chips (`Chip pressed`); the actions live in the page's summary bar.
- */
 const props = defineProps<{ languages: Language[]; errors: FieldErrors }>();
 const filter = defineModel<RejudgeFilter>('filter', { required: true });
 

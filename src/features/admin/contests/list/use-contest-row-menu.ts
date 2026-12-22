@@ -1,4 +1,4 @@
-import { TrendingUp, Trophy } from 'lucide-vue-next';
+import { TrendingUp, Trophy } from '@lucide/vue';
 import { useI18n } from 'vue-i18n';
 import type { ContestListItem } from '@/api/types/contests';
 import { usePermissions } from '@/stores/use-permissions';
@@ -7,8 +7,8 @@ import type { RowMenuItem } from '../../ui/table/AdminRowMenu.vue';
 import { deleteBlockedBy } from '../lifecycle/contest-delete';
 
 /**
- * A contest row's "⋯" items, by the admin row contract: Xem · Nhân bản… · (ranking, and the Actions tab where rating runs
- * once a rated contest has ended) · Xóa…, the delete disabled with its reason while the contest is visible.
+ * The rating link shows once a rated contest has ended. Delete stays listed but disabled while the
+ * contest is visible.
  */
 export function useContestRowMenu(open: {
   clone: (contest: ContestListItem) => void;

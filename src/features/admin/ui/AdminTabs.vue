@@ -5,15 +5,15 @@ import type { RouteLocationRaw } from 'vue-router';
 import { useRoute } from 'vue-router';
 import Tabs from '@/components/ui/Tabs.vue';
 import type { TabItem } from '@/components/ui/Tabs.vue';
-import type { TabsVariant } from '@/components/ui/Tabs.classes';
-
-/** A `Tabs` item with its label as an i18n key and a required link: `count`, `countLabel`, `countTone`, `dirty`, `alertLabel`, `icon` and the rest of `TabItem` pass through. */
-export type AdminTab = Omit<TabItem, 'label' | 'to'> & { labelKey: string; to: RouteLocationRaw };
+import type { TabsVariant } from '@/components/ui/tabs-classes';
 
 /**
- * Underlined tabs that switch a page's sections: by route (`key` is the route name, the default `current`) or by query.
- * `Tabs` in its underline look, with the "⋯" menu for tabs out of view. `variant` and `overflow` pass through to `Tabs`.
+ * A `Tabs` item with its label as an i18n key and a required link: `count`, `countLabel`,
+ * `countTone`, `dirty`, `alertLabel`, `icon` and the rest of `TabItem` pass through.
  */
+export type AdminTab = Omit<TabItem, 'label' | 'to'> & { labelKey: string; to: RouteLocationRaw };
+
+/** Underlined tabs that switch a page's sections, by route or by query. */
 const props = defineProps<{
   tabs: AdminTab[];
   label: string;

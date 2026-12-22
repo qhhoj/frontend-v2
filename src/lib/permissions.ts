@@ -7,14 +7,17 @@ export interface PermissionHolder {
   permissions: readonly string[];
 }
 
-/** Superusers hold every permission (Django semantics, which the backend keeps). `/auth/me` sends direct plus group permissions. */
+/** A superuser holds every permission. `/auth/me` sends the direct and the group permissions. */
 export const hasPermission = (user: PermissionHolder | null, code: string): boolean =>
   Boolean(user && (user.isSuperuser || user.permissions.includes(code)));
 
 const asList = (rule: PermissionRule): readonly string[] =>
   typeof rule === 'string' ? [rule] : rule;
 
-/** `null`: no permission needed beyond being signed in (in `/admin`, the router already keeps out whoever may use no screen: `canEnterAdmin`). */
+/**
+ * `null`: no permission needed beyond being signed in (in `/admin`, the router already keeps out
+ * whoever may use no screen: `canEnterAdmin`).
+ */
 export function allowsAny(user: PermissionHolder | null, rule: PermissionRule | null): boolean {
   if (rule === null) return user !== null;
   return asList(rule).some((permission) => hasPermission(user, permission));

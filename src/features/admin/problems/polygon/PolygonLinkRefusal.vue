@@ -7,14 +7,15 @@ import { failureTextOf, formatWait } from '../../ui/admin-errors';
 import { buttonClass } from '../../ui/controls';
 import type { LinkRefusal } from './polygon-problem-link';
 
-/**
- * Why the pasted link cannot be imported, with what to change on Polygon; "Kiểm tra lại" where waiting can help. A refusal
- * of the text itself (`fromText`) is not announced as an alert, so typing a link by hand is not interrupted.
- */
+/** Why the pasted link cannot be imported and what to change on Polygon. */
 const props = defineProps<{
   refusal: LinkRefusal;
   accountName: string;
   isChecking: boolean;
+  /**
+   * True when the typed text itself is refused. It is not announced as an alert, so typing is not
+   * interrupted.
+   */
   fromText: boolean;
   /** Seconds until the step checks a `checking` refusal again by itself; null when it will not. */
   autoRecheckIn: number | null;

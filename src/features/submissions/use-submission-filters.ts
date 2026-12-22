@@ -4,6 +4,7 @@ import type { LocationQuery, LocationQueryRaw } from 'vue-router';
 import { SUBMISSION_RESULT_CODES } from '@/api/types/submissions';
 import type { SubmissionResult, SubmissionStatus } from '@/api/types/submissions';
 import { UUID, valuesOf } from '@/features/problems/use-problem-filters';
+import { pageFromQuery } from '@/lib/paging';
 
 export type StatusGroup = 'grading' | 'final';
 /** The contest rail's "Trạng thái chấm" boxes, as the statuses the API filters by. */
@@ -23,23 +24,17 @@ export interface SubmissionFilters {
   /** Contest rail only: the judging-state boxes; the main list shows no control for them. */
   statusGroups: StatusGroup[];
   page: number;
-  /** Live updates (8b); on unless the URL says `live=0`. */
+  /** Live updates; on unless the URL says `live=0`. */
   live: boolean;
 }
 
 /** Longest values the API accepts; longer ones are cut, so the whole list never answers 400. */
 export const MAX_PROBLEM_CODE_LENGTH = 32;
 export const MAX_USERNAME_LENGTH = 30;
-const MAX_PAGE = 10_000;
 const LIVE_OFF = '0';
 
 const isResult = (value: string): value is SubmissionResult =>
   (SUBMISSION_RESULT_CODES as readonly string[]).includes(value);
-const pageOf = (query: LocationQuery) => {
-  const text = valuesOf(query.page)[0] ?? '';
-  const page = /^\d{1,5}$/.test(text) ? Number(text) : 1;
-  return page >= 1 && page <= MAX_PAGE ? page : 1;
-};
 
 /** The URL is the source of truth (filters survive reload and sharing); values the API would refuse are dropped. */
 export const parseSubmissionFilters = (query: LocationQuery): SubmissionFilters => ({
@@ -48,7 +43,7 @@ export const parseSubmissionFilters = (query: LocationQuery): SubmissionFilters 
   results: valuesOf(query.result).filter(isResult),
   languageIds: valuesOf(query.language).filter((id) => UUID.test(id)),
   statusGroups: valuesOf(query.waiting).filter(isStatusGroup),
-  page: pageOf(query),
+  page: pageFromQuery(query.page),
   live: valuesOf(query.live)[0] !== LIVE_OFF,
 });
 

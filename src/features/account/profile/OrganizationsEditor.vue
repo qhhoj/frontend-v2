@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Card from '@/components/ui/Card.vue';
-import { ArrowDown, ArrowUp, Building2, X } from 'lucide-vue-next';
+import { ArrowDown, ArrowUp, Building2, X } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { ProfileOrganization } from '@/api/types/profile';
 import Chip from '@/components/ui/Chip.vue';
@@ -11,7 +11,7 @@ import { useOfficialLock } from '@/features/official-mode/use-official-lock';
 import { moveItem, withoutItem } from './organization-order';
 import { profileFieldId } from './profile-field-ids';
 
-/** Board SetProfile "Tổ chức": reorder or leave; joining happens on the organization pages. */
+/** Reorder or leave organizations. Joining happens on the organization pages. */
 const props = withDefaults(
   defineProps<{ organizations: ProfileOrganization[]; error?: string }>(),
   {
@@ -135,7 +135,8 @@ function leave(organization: ProfileOrganization) {
     <OfficialLockNote v-if="lock.isLocked.value && rows.length" :id="lock.noteId" />
     <p v-if="error" class="text-meta text-destructive" role="alert">{{ error }}</p>
     <p class="sr-only" aria-live="polite">{{ announcement }}</p>
-    <!-- With no row the anchor sits on this link, so the error summary's link to the organizations always has a target. -->
+    <!-- With no row the anchor sits on this link, so the error summary's link to the organizations
+         always has a target. -->
     <RouterLink
       :id="rows.length ? undefined : profileFieldId('organizations')"
       ref="browseLink"

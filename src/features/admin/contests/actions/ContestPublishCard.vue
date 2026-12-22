@@ -7,6 +7,7 @@ import type { PublishOptions, PublishProblemsResult } from '@/api/types/contest-
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 import AdminStatus from '../../ui/AdminStatus.vue';
@@ -67,7 +68,7 @@ const autoOutcome = computed(() => props.actions?.autoPublish ?? null);
 const autoText = computed(() => {
   const outcome = autoOutcome.value;
   if (!outcome) return null;
-  const at = formatDate(outcome.at, 'datetime', locale.locale);
+  const at = formatDate(outcome.at, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE });
   if (outcome.status === 'published') {
     return translate('admin.contestPublish.auto.published', { ...outcome, at });
   }
@@ -163,13 +164,8 @@ const summaryText = computed(() =>
       :confirm-label="$t('admin.contestPublish.publish')"
       tone="neutral"
       :busy="run.isPending.value"
+      :error="run.refusal.value?.line"
       @confirm="runReal"
-    >
-      <template #error>
-        <p v-if="run.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(run.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

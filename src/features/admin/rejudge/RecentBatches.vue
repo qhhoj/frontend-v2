@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import type { SubmissionBatchLog } from '@/api/types/submission-actions';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
@@ -62,7 +63,7 @@ function filterText(entry: SubmissionBatchLog): string {
       </template>
       <template #cell-createdAt="{ row }">
         <span class="whitespace-nowrap text-muted-foreground">{{
-          formatDate(row.createdAt, 'datetime', locale.locale)
+          formatDate(row.createdAt, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE })
         }}</span>
       </template>
     </AdminDataTable>

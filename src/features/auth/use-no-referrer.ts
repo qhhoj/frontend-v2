@@ -4,11 +4,8 @@ import { onBeforeUnmount } from 'vue';
 const DEFAULT_POLICY = 'strict-origin-when-cross-origin';
 
 /**
- * For pages whose address carries a link credential (`/activate/:key`, `/reset-password/:token`,
- * `/register/social?token=`): no request made while they are open sends the address as `Referer`. The policy is set
- * during setup, not on mount, because child components start their requests before the parent mounts. The backend
- * also redacts these paths in its activity log. The policy in force before is restored when the page unmounts. Requests made before setup (the route chunk, the bootstrap
- * `GET /auth/me`) still use the default policy; they are same-origin and carry no credential.
+ * Stops `Referer` from leaking a credential in the page address. Call in `setup`, not on mount,
+ * because child components send requests before the parent mounts.
  */
 export function useNoReferrer() {
   const existing = document.head.querySelector<HTMLMetaElement>('meta[name="referrer"]');

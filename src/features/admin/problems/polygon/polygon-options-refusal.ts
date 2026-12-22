@@ -9,9 +9,8 @@ import {
 const isOptionCode = (code: string) => (POLYGON_OPTION_CODES as readonly string[]).includes(code);
 
 /**
- * A refusal of the import's options that the server finds before queueing (400, `params` as a job's `errorParams`):
- * the field of `PolygonLanguageFields` it belongs under (`main`, `tutorial`, `others`, `other:<language>`), or null for
- * the page line.
+ * An options refusal that the server finds before it queues the job. `field` is null when the text
+ * belongs on the page line.
  */
 export interface OptionsRefusal {
   field: string | null;

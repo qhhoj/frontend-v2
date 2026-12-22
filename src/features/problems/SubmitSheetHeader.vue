@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, ChevronUp, Maximize2 } from 'lucide-vue-next';
+import { ChevronDown, ChevronUp, Maximize2 } from '@lucide/vue';
 import { ref } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import IconButton from '@/components/ui/IconButton.vue';
@@ -23,7 +23,7 @@ defineExpose({
 
 <template>
   <header v-if="!isExpanded">
-    <!-- The whole collapsed bar opens the sheet: label left, chevron right, 56 px tall (M-06). -->
+    <!-- The whole collapsed bar opens the sheet: label left, chevron right, 56 px tall. -->
     <AppButton
       ref="barButton"
       tone="row"
@@ -37,8 +37,9 @@ defineExpose({
     </AppButton>
   </header>
   <header v-else>
-    <!-- The drag zone is its own strip: pointer capture on the whole header would swallow the button's click. Dragging only
-         collapses, so the collapsed bar has none and stays one 56 px row (M-06). -->
+    <!-- The drag zone is its own strip: pointer capture on the whole header would swallow the
+         button's click. Dragging only collapses, so the collapsed bar has none and stays one 56 px
+         row. -->
     <div
       class="flex h-6 touch-none items-center justify-center"
       @pointerdown="drag.onPointerdown"

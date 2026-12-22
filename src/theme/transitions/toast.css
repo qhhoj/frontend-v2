@@ -1,4 +1,4 @@
-/* transitions.dev 22 toast open / close (.claude/skills/transitions-dev/22-toast.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
+/* The transitions.dev toast recipe, with the motion tokens of theme/motion.css. */
 :root {
   --toast-open: var(--duration-medium);
   --toast-close: var(--duration-fast);
@@ -26,8 +26,8 @@
     transform var(--toast-open) var(--toast-ease),
     filter var(--toast-open) var(--toast-ease);
 }
-/* Vue's TransitionGroup hooks (ToastHost): a toast is always `.t-toast.is-open`; entering starts from the closed look and
-   runs on the open clock, leaving goes back to it on the close clock. */
+/* Vue's TransitionGroup hooks (ToastHost): a toast is always `.t-toast.is-open`; entering starts
+   from the closed look and runs on the open clock, leaving goes back to it on the close clock. */
 .t-toast.t-toast-from {
   opacity: 0;
   transform: translateY(var(--toast-distance)) scale(var(--toast-scale));

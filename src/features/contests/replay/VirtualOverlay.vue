@@ -16,7 +16,7 @@ import type { BoardRow } from './replay-board';
 import { elapsedSeconds } from './virtual-run';
 import { useReplayView } from './use-replay-view';
 
-/** The viewer's running virtual row merged into the replay at the same elapsed time (spec 3.3, "So sánh hai bảng"). */
+/** The viewer's running virtual row merged into the replay at the same elapsed time ("So sánh hai bảng"). */
 const props = defineProps<{ contest: ContestDetail; participation: ParticipationSummary }>();
 const PODIUM_RANK = 3;
 const session = useSessionStore();
@@ -43,7 +43,10 @@ const board = computed(() =>
     ? boardAt(index.value, elapsed.value, context.value, virtualRow.value ? [virtualRow.value] : [])
     : null,
 );
-/** The real board is ranked on its own (1, 2, 3…), as the contest's own ranking; the run's board keeps the merged ranks. */
+/**
+ * The real board is ranked on its own (1, 2, 3…), as the contest's own ranking; the run's board
+ * keeps the merged ranks.
+ */
 const realRows = computed(() =>
   rankRows((board.value?.rows ?? []).filter((row) => row.kind === 'real')),
 );
@@ -73,7 +76,7 @@ const summaryBit = computed(() =>
       <template #skeleton>
         <p
           data-overlay-part="summary"
-          class="glass flex items-center gap-3 rounded-row px-5 py-3.5"
+          class="card-surface flex items-center gap-3 rounded-row px-5 py-3.5"
         >
           <SkeletonBlock class="size-12 shrink-0" />
           <SkeletonBlock text class="w-64 max-w-full" />
@@ -86,7 +89,7 @@ const summaryBit = computed(() =>
       <template v-if="board">
         <p
           data-overlay-part="summary"
-          class="glass flex items-center gap-3 rounded-row px-5 py-3.5"
+          class="card-surface flex items-center gap-3 rounded-row px-5 py-3.5"
         >
           <InlineBit :kind="summaryBit" :data-bit-kind="summaryBit" />
           <span v-if="rank !== null">{{ $t('replay.overlay.summary', { rank, realRank }) }}</span>

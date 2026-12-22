@@ -9,7 +9,7 @@ export const nextVote = (current: VoteScore, pressed: 1 | -1): VoteScore =>
 /** The score once a vote of `from` is replaced by `to`: one vote each way is worth one point. */
 export const scoreAfterVote = (score: number, from: VoteScore, to: VoteScore) => score - from + to;
 
-/** 403 is the interaction gate or one's own text (E13), 429 the vote rate; anything else by its error code. */
+/** 403 means that the viewer may not vote yet, or not on their own text. 429 is the vote rate. */
 export function voteRefusalKey(error: unknown): string {
   if (error instanceof ApiError && error.code === 'forbidden') return 'vote.refusedGate';
   if (error instanceof ApiError && error.code === 'rate_limited') return 'vote.refusedRate';

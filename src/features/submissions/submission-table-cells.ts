@@ -1,4 +1,7 @@
-/** Columns a submission table can show, in table order. The verdict column holds the score; `cost` is "time · memory". */
+/**
+ * Columns a submission table can show, in table order. The verdict column holds the score; `cost`
+ * is "time · memory".
+ */
 export type ColumnKey = 'verdict' | 'problem' | 'user' | 'cost' | 'language' | 'when';
 /** Every column, in table order. */
 export const ALL_COLUMN_KEYS: readonly ColumnKey[] = [
@@ -14,11 +17,8 @@ export const ALL_COLUMN_KEYS: readonly ColumnKey[] = [
 export type ColumnSlot = ColumnKey | 'pick' | 'source';
 
 /**
- * The full table is `table-fixed` and shows columns by the width of its card (a container query, so the filter rail
- * beside it does not matter): verdict, problem, user and source always; "when" from @2xl (42rem), language from
- * @3xl (48rem), cost (time and memory) from @4xl (56rem). Its minimum width is the shown columns plus 10rem for the problem
- * name. A card narrower than the base minimum (`COMPACT_BELOW_PX`: a phone, a tablet beside the filter rail) shows
- * the stacked rows of `SubmissionCompactList.vue` instead, so the list never scrolls sideways.
+ * A fixed table that hides columns by the width of its card. Below `COMPACT_BELOW_PX` the list
+ * shows `SubmissionCompactList.vue`, so it never scrolls sideways.
  */
 export const FULL_TABLE_CLASS =
   'table-fixed min-w-[36.5rem] @2xl:min-w-[40.5rem] @3xl:min-w-[46.5rem] @4xl:min-w-[56rem] [&_td]:break-words';
@@ -29,7 +29,10 @@ export const COMPACT_BELOW_PX = 584;
 /** The width of the card that holds the full table: the container the column tiers above are measured against. */
 export const TABLE_CARD_CLASS = '@container overflow-hidden';
 
-/** Column widths of the full table (a narrowed one stays auto-sized), so a column keeps its width whatever the rows hold; the problem column takes the rest. Shared with the skeleton. */
+/**
+ * Column widths of the full table (a narrowed one stays auto-sized), so a column keeps its width
+ * whatever the rows hold; the problem column takes the rest. Shared with the skeleton.
+ */
 export const COLUMN_WIDTH_CLASS: Record<ColumnSlot, string> = {
   pick: 'w-20',
   verdict: 'w-40',

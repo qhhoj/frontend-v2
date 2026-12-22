@@ -35,7 +35,10 @@ export const isBusy = (error: unknown): boolean =>
   error.status === 409 &&
   error.issues.some((issue) => issue.code === 'busy');
 
-/** A dropped connection (`network_error`; an abort is not one), a server or gateway error, a rate limit or a busy lock can pass on a later try; any other answer will not. */
+/**
+ * A dropped connection (`network_error`; an abort is not one), a server or gateway error, a rate
+ * limit or a busy lock can pass on a later try; any other answer will not.
+ */
 export function isRetryable(error: unknown): boolean {
   if (!(error instanceof ApiError)) return false;
   return (
@@ -43,7 +46,10 @@ export function isRetryable(error: unknown): boolean {
   );
 }
 
-/** The wait before try `attempt + 1`: the backoff, or the server's `Retry-After` when longer; null when that is too long to wait for. */
+/**
+ * The wait before try `attempt + 1`: the backoff, or the server's `Retry-After` when longer; null
+ * when that is too long to wait for.
+ */
 function delayBefore(error: unknown, attempt: number, baseDelayMs: number): number | null {
   const backoff = baseDelayMs * 2 ** (attempt - 1);
   const retryAfter = error instanceof ApiError ? error.retryAfterSeconds : null;
@@ -51,7 +57,10 @@ function delayBefore(error: unknown, attempt: number, baseDelayMs: number): numb
   return retryAfter > MAX_RETRY_AFTER_SECONDS ? null : Math.max(backoff, retryAfter * 1000);
 }
 
-/** Runs `task` until it succeeds, a refusal is final, the tries run out or `signal` aborts (also during a wait); backs off exponentially. */
+/**
+ * Runs `task` until it succeeds, a refusal is final, the tries run out or `signal` aborts (also
+ * during a wait); backs off exponentially.
+ */
 export async function withRetry<Result>(
   task: () => Promise<Result>,
   { attempts, baseDelayMs, signal, wait = abortableWait }: RetryOptions,

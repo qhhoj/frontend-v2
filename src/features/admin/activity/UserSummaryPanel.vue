@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query';
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import { computed, ref, useTemplateRef } from 'vue';
 import { deleteUserActivity, fetchActivitySummary } from '@/api/activity-admin.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -12,7 +12,6 @@ import { formatDate } from '@/lib/format-date';
 import { useRevealOnMount } from '@/lib/use-reveal-on-mount';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useViewerId } from '@/stores/use-viewer-id';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import { CARD, buttonClass, iconButtonClass } from '../ui/controls';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
 import { useAdminMutation } from '../ui/use-admin-mutation';
@@ -167,11 +166,8 @@ const tops = computed(() =>
       :body="$t('admin.activity.confirm.userBody')"
       tone="danger"
       :busy="removal.isPending.value"
+      :error="removal.refusal.value?.line"
       @confirm="removal.run()"
-    >
-      <template #error>
-        <AdminRefusal :failure="removal.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

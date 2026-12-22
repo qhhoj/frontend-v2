@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import { PROBLEM_LIMITS } from '@/features/admin/problems/general/problem-form';
 import { translate } from '@/i18n';
@@ -61,7 +61,10 @@ function setRange(pointsMin: number | null, pointsMax: number | null) {
 }
 const setMin = (value: number | null) => setRange(value, props.max);
 const setMax = (value: number | null) => setRange(props.min, value);
-/** A handle cannot pass the other one; the input is put back where the value is, so the thumb never drifts. A handle at its end of the track means "no bound". */
+/**
+ * A handle cannot pass the other one; the input is put back where the value is, so the thumb never
+ * drifts. A handle at its end of the track means "no bound".
+ */
 function slide(event: Event, edge: 'low' | 'high') {
   const input = event.target as HTMLInputElement;
   const value = Number(input.value);

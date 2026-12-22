@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { problemTypeLabel } from '@/features/problems/problem-type-label';
 import { computed, ref, useId } from 'vue';
-import { Plus } from 'lucide-vue-next';
+import { Plus } from '@lucide/vue';
 import Chip from '@/components/ui/Chip.vue';
 import type { ProblemEditingMeta } from '@/api/types/problem-editing';
 import LanguageLabel from '@/components/language/LanguageLabel.vue';

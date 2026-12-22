@@ -72,10 +72,8 @@ const keepForSameProblem = <Data>(
     : undefined;
 
 /**
- * One problem in one statement language, per viewer (the detail carries the viewer's own status and contest).
- * A language switch keeps the old statement on screen while the other loads; another problem or another
- * viewer never does, so one problem's header never sits under another problem's address.
- * `enabled` lets a page that only knows the code later (a submission's problem) wait for it.
+ * One problem per language and viewer. A language switch keeps the old statement on screen, but
+ * another problem or viewer never does.
  */
 export const useProblemQuery = (
   code: Ref<string>,

@@ -21,8 +21,8 @@ export interface PollerRefs {
 type Answer = { next: ImportJob } | { error: unknown };
 
 /**
- * Polls one job at a time. An answer for an older job id (or an older run) is dropped, so a replaced job can never
- * be overwritten and two loops never run at once. Stops on final states, on the stop reasons of `stopOfError`, and on dispose.
+ * Polls one job at a time and drops answers from an older run, so a replaced job is never
+ * overwritten and two loops never run at once.
  */
 export class ImportPoller {
   private timer: ReturnType<typeof setTimeout> | undefined;

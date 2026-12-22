@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { Eye } from 'lucide-vue-next';
+import { Eye } from '@lucide/vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 import { useSessionStore } from '@/stores/session.store';
 
-/** On top of every page while a staff member views as another user (board SetImpersonation): deep amber, apart from the brand colour, sticky. */
+/**
+ * On top of every page while a staff member views as another user. Deep amber, so that it stands
+ * apart from the brand colour.
+ */
 const session = useSessionStore();
 const { pending, summary, run } = useAuthAction();
 // The account cache is cleared by `useAccountCacheSync` when the user changes; the page refetches as the staff account.

@@ -17,8 +17,8 @@ import {
 import { canSetVisible } from '../contest-form';
 
 /**
- * "Hiển thị": shows or hides the contest at once, outside the tab's form. The state reads in words beside the switch, and
- * a refusal sits under it. Locked like the form field: change_contest_visibility, or create_private_contest on a private contest.
+ * Saves at once. Showing needs `judge.change_contest_visibility`, or `judge.create_private_contest`
+ * for a private contest. Hiding needs neither.
  */
 const props = defineProps<{ contest: EditableContest }>();
 const { can } = usePermissions();
@@ -28,6 +28,7 @@ const KEY = 'admin.contests.general.rail.visibility';
 
 const settings = computed(() => props.contest.settings);
 const lockedBy = computed(() => {
+  if (settings.value?.isVisible) return undefined;
   const privacy = {
     isPrivate: settings.value?.isPrivate ?? false,
     isOrganizationPrivate: settings.value?.isOrganizationPrivate ?? false,

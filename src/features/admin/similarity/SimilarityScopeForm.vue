@@ -9,10 +9,6 @@ import TextInput from '@/components/ui/TextInput.vue';
 import type { SimilarityScope, SimilarityScopeKind } from '@/api/types/similarity';
 import { scopeKindOf, scopeValueOf } from './similarity-runs';
 
-/**
- * The scope picker: a problem or a contest, its code, "Xem". Starting a run is the page header's one primary (it needs only the
- * scope), so this card holds just the choice and, once a scope is picked, the hourly limit as a hint.
- */
 const props = defineProps<{ scope: SimilarityScope | null }>();
 const emit = defineEmits<{ view: [scope: SimilarityScope] }>();
 

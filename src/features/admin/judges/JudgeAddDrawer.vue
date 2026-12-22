@@ -15,8 +15,8 @@ import { JUDGE_DESCRIPTION_MAX, JUDGE_NAME_PATTERN, trimmedDescription } from '.
 import { useJudgesCache } from './judges.queries';
 
 /**
- * Create a judge from the list: a name and a description in a drawer. The auth key comes back once; `created` hands it to the
- * page, which shows it after this drawer has closed.
+ * Create a judge from the list: a name and a description in a drawer. The auth key comes back once;
+ * `created` hands it to the page, which shows it after this drawer has closed.
  */
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ created: [judge: Judge, authKey: string] }>();

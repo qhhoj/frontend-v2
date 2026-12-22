@@ -6,8 +6,8 @@ import type { SubmissionFilters } from './use-submission-filters';
 /** Changes when the list itself is another one (page and Live updates do not count). */
 export const useListFilterKey = (filters: Ref<SubmissionFilters>) =>
   computed(() => {
-    const { problem, user, results, languageIds } = filters.value;
-    return JSON.stringify({ problem, user, results, languageIds });
+    const { problem, user, results, languageIds, statusGroups } = filters.value;
+    return JSON.stringify({ problem, user, results, languageIds, statusGroups });
   });
 
 /** The text of the polite status region. */

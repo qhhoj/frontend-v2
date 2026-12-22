@@ -11,8 +11,6 @@ export type OrganizationProblemQuery = QueryOf<'/organizations/{slug}/problems'>
 export type ProblemTagBody = JsonBodyOf<'/organizations/{slug}/problem-tags', 'post'>;
 export type ProblemTagChanges = JsonBodyOf<'/organizations/{slug}/problem-tags/{tagSlug}', 'patch'>;
 export type BulkBody = JsonBodyOf<'/organizations/{slug}/problems/bulk', 'post'>;
-/** backend: organizations/problems/dto/bulk.dto.ts (enum OrganizationProblemBulkAction) */
-export type BulkAction = Schemas['OrganizationProblemBulkAction'];
 /** backend: organizations/problems/dto/bulk.response.ts (BulkProblemsResponse) */
 export type BulkProblemsResult = Schemas['BulkProblemsResponse'];
 /** backend: organizations/problems/dto/bulk.response.ts (BulkResultResponse) */

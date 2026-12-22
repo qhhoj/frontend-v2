@@ -6,7 +6,10 @@ import type { Announcement, ContestListQuery } from './types/contests';
 export const ANNOUNCEMENT_PAGE_SIZE = 20;
 export const ANNOUNCEMENT_FIRST_PAGE = 1;
 
-/** The code goes only when the viewer typed one (an empty string is a wrong code); the acceptance only when the box was ticked, with the rules revision the viewer read. */
+/**
+ * The code goes only when the viewer typed one (an empty string is a wrong code); the acceptance
+ * only when the box was ticked, with the rules revision the viewer read.
+ */
 export interface RulesAcceptance {
   revision: number;
 }
@@ -48,7 +51,10 @@ export const fetchContestSubmissions = (
   apiGetPage('/contests/{key}/submissions', { path: { key }, query });
 export const fetchContestStats = (key: string) =>
   apiGet('/contests/{key}/stats', { path: { key } });
-/** Each user's best submission on one contest problem, best first (contest submissions only; the ranking's visibility and freeze apply). */
+/**
+ * Each user's best submission on one contest problem, best first (contest submissions only; the
+ * ranking's visibility and freeze apply).
+ */
 export const fetchContestBestSubmissions = (
   key: string,
   code: string,

@@ -21,9 +21,8 @@ import ProblemStatusMark from './ProblemStatusMark.vue';
 import ProblemTierMark from './ProblemTierMark.vue';
 
 /**
- * The problem list: the kit `DataTable` (48 px rows) on a computer, and on a phone compact rows instead of a table
- * that scrolls sideways. Sorting is by the column headers; a third click on one returns to the default order. An empty list
- * under filters offers to clear them.
+ * The problem list: a table on a computer and compact rows on a phone. A third click on a column
+ * header returns to the default order.
  */
 const props = defineProps<{
   problems: ProblemListItem[];

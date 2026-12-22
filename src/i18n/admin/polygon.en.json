@@ -8,7 +8,6 @@
     "notZip": "The package must be a .zip file.",
     "pickedFile": "{name} · {size}",
     "chooseFile": "Choose file",
-    "code": "Problem code",
     "codeInvalid": "Lowercase letters, digits and underscores only (1 to 32 characters).",
     "mode": {
       "label": "Mode",

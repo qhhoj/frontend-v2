@@ -7,13 +7,16 @@ import AdminNotice from '../../ui/feedback/AdminNotice.vue';
 import AdminLeaveGuard from '../../ui/form/AdminLeaveGuard.vue';
 import AdminSaveBar from '../../ui/form/AdminSaveBar.vue';
 import { useEditorView } from '../../ui/form/use-editor-view';
-import { rescoresOn } from '../contest-admin';
+import { rescoresOn } from '../contest-scoring-state';
 import ContestGeneralForm from './ContestGeneralForm.vue';
 import ContestSummaryRail from './ContestSummaryRail.vue';
 import { CONTEST_BASIC_FIELDS } from './contest-views';
 import { useContestForm } from './use-contest-form';
 
-/** The general tab: the form (basics, then the "Nâng cao" disclosure), the summary (a strip above it, a rail from 1280 px), and the save bar with its leave guard. */
+/**
+ * The general tab: the form (basics, then the "Nâng cao" disclosure), the summary (a strip above
+ * it, a rail from 1280 px), and the save bar with its leave guard.
+ */
 const props = defineProps<{ contest: EditableContest }>();
 const { form, seed, errors, dirtyCount, savedAt, pendingPatch, save, discard, mutation } =
   useContestForm(() => props.contest);
@@ -27,7 +30,7 @@ async function submit() {
   await revealErrors();
 }
 /** The save will queue a rescore of every participation (the backend's scoring fields changed). */
-const willRescore = computed(() => rescoresOn(pendingPatch.value));
+const willRescore = computed(() => rescoresOn(pendingPatch.value, seed.value));
 const hasCodes = computed(() => ({
   access: props.contest.requiresAccessCode,
   ranking: props.contest.settings?.hasRankingAccessCode ?? false,
@@ -53,7 +56,6 @@ const pageFailure = computed(() =>
         <ContestGeneralForm
           v-model="form"
           :errors="errors"
-          :is-create="false"
           :has-codes="hasCodes"
           :view="view"
           :error-views="errorViews"

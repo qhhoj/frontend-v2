@@ -13,7 +13,10 @@ const isoOf = (value: string): string | null => {
 };
 const IMAGE_PATTERN = /^(|https?:\/\/[^\s"'<>]+|\/[^\s"'<>]*)$/;
 
-/** The editor's state: `publishOn` is an ISO instant (empty: now), shown and typed in the site's zone by `DateTimeField`. */
+/**
+ * The editor's state: `publishOn` is an ISO instant (empty: now), shown and typed in the site's
+ * zone by `DateTimeField`.
+ */
 export interface PostForm {
   title: string;
   content: string;
@@ -85,8 +88,8 @@ const nextHour = (now: number) =>
   new Date(Math.floor((now + 3_600_000) / 60_000) * 60_000).toISOString();
 
 /**
- * The visibility fields for `mode`. Making a post public keeps the time it went live (`liveSince`, for an edit of a live
- * post) or dates it now (an empty time); scheduling keeps a time ahead or proposes one an hour away.
+ * Publishing keeps the live time of a live post, or else empties the time, which means now.
+ * Scheduling keeps a future time or proposes one an hour ahead.
  */
 export function publishFieldsFor(
   form: PostForm,

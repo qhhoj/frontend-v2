@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { ChevronRight, EyeOff } from 'lucide-vue-next';
+import { ChevronRight, EyeOff } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { voteComment } from '@/api/comments.api';
 import type { VoteScore } from '@/api/types/votes';
 import UserContent from '@/components/UserContent.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -18,13 +17,11 @@ import { useLocaleStore } from '@/stores/locale.store';
 import type { NumberedComment } from './comment-order';
 import { commentAnchor } from './comment-quote';
 import type { CommentQuote } from './comment-quote';
+import { useCommentVote } from './comments.queries';
 
 /**
- * One comment of the flat list (layout C2): author, time, permalink and vote in the header; the quote of the comment it answers;
- * the body (or the edit form, the default slot, while `isEditing`); the actions. A folded comment (low score) is one line until shown.
- * Reply is the one visible action; the rest sit in a "more actions" menu (delete last, in red). Moderators also get hidden comments (a dashed, muted card with a
- * "hidden" badge naming who hid it, a line saying users no longer see it, and Unhide); a deleted comment stays as a placeholder
- * so the replies quoting it keep their context.
+ * One comment of the flat list. A deleted comment stays as a placeholder, so that the replies that
+ * quote it keep their context.
  */
 const props = defineProps<{
   entry: NumberedComment;
@@ -37,6 +34,7 @@ const props = defineProps<{
   moderates: boolean;
   /** Signed in and not the author: may report it (once; the backend says 409 after). */
   canReport: boolean;
+  /** The default slot then holds the edit form in place of the body. */
   isEditing: boolean;
   /** Why the vote arrows are inert for this viewer (signed out, own comment); their tooltip. */
   voteDisabledReason?: string;
@@ -62,9 +60,13 @@ const isFolded = computed(
 );
 const hiderName = computed(() => comment.value.hiddenBy?.username ?? null);
 const authorName = computed(() => comment.value.author?.username ?? t('comments.deletedAccount'));
-const send = (score: VoteScore) => voteComment(comment.value.id, score);
+const vote = useCommentVote();
+const send = (score: VoteScore) => vote(comment.value.id, score);
 
-/** Edit, history (a deleted comment's only for moderators: its history holds the deleted text), report and the moderators' hide or unhide, then delete last. */
+/**
+ * Edit, history (a deleted comment's only for moderators: its history holds the deleted text),
+ * report and the moderators' hide or unhide, then delete last.
+ */
 const menuItems = computed<RowMenuItem[]>(() => {
   const shown = comment.value;
   const items: RowMenuItem[] = [];

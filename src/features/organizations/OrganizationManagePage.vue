@@ -16,10 +16,8 @@ import OrganizationInfoForm from './manage/OrganizationInfoForm.vue';
 import { useOrganization } from './use-organization';
 
 /**
- * "Quản lý" (variant A): legacy `EditOrganization`, the join requests and `KickUserWidgetView` for the organization's own
- * administrators, who need no staff permission. Four in-page tabs (no query parameter): what waits comes first, the join
- * requests, then the members, the profile form and the history. Every panel stays mounted (`v-show`) so unsaved edits in the form
- * survive a tab switch.
+ * The management page for the organization's own administrators, who need no staff permission.
+ * Panels use `v-show`, so unsaved edits survive a tab switch.
  */
 const router = useRouter();
 const { slug, query } = useOrganization();

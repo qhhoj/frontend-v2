@@ -1,4 +1,7 @@
-/** Device-local low-power preference (board M10C). Keep `index.html`'s pre-paint script in step; prepaint.spec.ts checks it. */
+/**
+ * Device-local low-power preference. Keep the pre-paint script of index.html in step;
+ * prepaint.spec.ts checks it.
+ */
 export const LOW_POWER_PREFERENCES = ['auto', 'on', 'off'] as const;
 export type LowPowerPreference = (typeof LOW_POWER_PREFERENCES)[number];
 export const DEFAULT_LOW_POWER: LowPowerPreference = 'auto';

@@ -19,7 +19,10 @@ export interface LanguageRow extends LanguageAdmin {
 /** A connected judge a blocked or disabled flag keeps from taking work does not count as coverage. */
 const isUsableOnline = (judge: Judge) => judge.online && !judge.isBlocked && !judge.isDisabled;
 
-/** One line per judge: a judge reporting several runtimes for the language (e.g. CPython and PyPy) lists them together. */
+/**
+ * One line per judge: a judge reporting several runtimes for the language (e.g. CPython and PyPy)
+ * lists them together.
+ */
 const versionsOf = (judges: Judge[], languageKey: string): JudgeVersion[] =>
   judges.flatMap((judge) => {
     const runtimes = judge.runtimes
@@ -53,7 +56,10 @@ export const withCoverage = (languages: LanguageAdmin[], judges: Judge[] | null)
 export const singleJudgeLanguages = (rows: LanguageRow[]) =>
   rows.filter((row) => row.judges?.length === 1);
 
-/** A language problems offer that no usable judge runs right now: its submissions wait in the queue (the real outage). */
+/**
+ * A language problems offer that no usable judge runs right now: its submissions wait in the queue
+ * (the real outage).
+ */
 export const unservedLanguages = (rows: LanguageRow[]) =>
   rows.filter((row) => row.includeInProblem && row.onlineJudges?.length === 0);
 

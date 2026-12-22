@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BookOpen, ExternalLink, Flag, ListChecks, Trophy } from 'lucide-vue-next';
+import { BookOpen, ExternalLink, Flag, ListChecks, Trophy } from '@lucide/vue';
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
@@ -12,9 +12,8 @@ import { useSessionStore } from '@/stores/session.store';
 import PdfLink from './PdfLink.vue';
 
 /**
- * Where else this problem leads: a titled card whose header holds the actions (the PDF link, the copy-link icon) and whose rows
- * are the links, each led by a Lucide icon. The viewer's own submissions have their card above (its "xem tất cả" is that link).
- * One PDF control: the uploaded statement when there is one, else the rendered text statement.
+ * The links of a problem. It shows one PDF control: the uploaded statement, or else the rendered
+ * text statement.
  */
 const props = defineProps<{ problem: ProblemDetail; hasEditorial: boolean }>();
 const route = useRoute();

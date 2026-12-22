@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Card from '@/components/ui/Card.vue';
 import { computed } from 'vue';
-import { ChevronRight, Plus } from 'lucide-vue-next';
+import { ChevronRight, Plus } from '@lucide/vue';
 import InlineBit from '@/components/InlineBit.vue';
 import type { OrganizationDetail } from '@/api/types/organizations';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -11,9 +11,8 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { useJoinRequestsQuery } from './organizations.queries';
 
 /**
- * Mock-up 1B: the "Quản lý tổ chức" card of the overview, for administrators. The create buttons show only with the
- * matching backend flag (`viewer.canCreateProblem` / `canCreateContest`); the shortcuts lead to the organization's problems,
- * contests and join requests.
+ * The administrators' card on the overview. The create buttons follow the `viewer.canCreate*`
+ * flags.
  */
 const props = defineProps<{ organization: OrganizationDetail }>();
 const locale = useLocaleStore();

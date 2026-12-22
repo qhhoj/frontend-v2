@@ -1,6 +1,6 @@
-/* Motion tokens: the transitions.dev scale (.claude/skills/transitions-dev, _root.css). Every transition in the app reads these.
-   Pick a token by what the motion does (the usage comment), not by its number. Reduced motion and low-power mode zero the
-   durations below, so a recipe needs no guard of its own for timing; a recipe that moves or blurs still ships its own. */
+/* Motion tokens for every transition: pick one by what the motion does. Reduced motion zeroes the
+   durations, and low-power mode turns all animation off.
+   A recipe that moves or blurs needs its own guard. */
 :root {
   /* Durations */
   --duration-stagger: 40ms; /* per-item stagger offset */
@@ -21,10 +21,8 @@
   --ease-out: ease-out; /* tooltip open / close */
   --ease-linear: linear; /* shimmer, skeleton pulse, spinner */
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1); /* badge pop open */
-  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1); /* bouncy hover-out (avatar return) */
   /* Distances */
   --distance-micro: 4px; /* text swap */
-  --distance-small: 6px; /* error shake (small segment) */
   --distance-base: 8px; /* badge diagonal reveal, page slide, error shake (large segment) */
   --distance-medium: 12px; /* text reveal */
   --distance-large: 30px; /* check badge appear */

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { OrganizationDetail } from '@/api/types/organizations';
@@ -17,11 +17,9 @@ import OrganizationAvatarField from './OrganizationAvatarField.vue';
 import OrganizationSettingsSection from './OrganizationSettingsSection.vue';
 
 /**
- * Legacy `OrganizationForm` for the organization's own administrators: logo, name, address, about and join mode, in a two-column
- * settings card (section title left, controls right), folded until opened (the join requests come first, the
- * profile is edited rarely), then the save bar. The heading sits above the fold, so heading navigation finds it closed;
- * the fold stays open while edits are unsaved, so the save bar cannot be hidden with changes pending: save stays aria-disabled until something changed. The staff
- * fields (short name, places, unlisted) stay on the admin editor, linked for `judge.edit_all_organization` holders.
+ * The profile form for the organization's administrators. Unsaved edits keep the fold open, so the
+ * save bar cannot be hidden.
+ * Staff fields stay on the admin editor.
  */
 const props = defineProps<{ slug: string }>();
 const emit = defineEmits<{ saved: [organization: OrganizationDetail] }>();

@@ -1,9 +1,9 @@
-/* transitions.dev 03 notification badge (.claude/skills/transitions-dev/03-notification-badge.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* The badge is keyframes with no resting hidden state, so nothing stays hidden under low power: the wrapper (`t-badge is-new`) slides in diagonally once, and the dot (`t-badge-dot`) pops. Key the dot by its text and a changed count pops it again, without the slide. The trigger never moves; position stays the caller's classes. */
+/* The transitions.dev notification badge recipe, with the motion tokens of theme/motion.css. */
+/* The keyframes have no hidden resting state, so nothing stays hidden under low power. Key the dot
+   by its text, so that a new count pops it again. */
 :root {
   --badge-slide-dur: var(--duration-fast);
   --badge-pop-dur: var(--duration-very-slow);
-  --badge-fade-dur: var(--duration-slow);
   --badge-blur: var(--blur-small);
   --badge-offset-x: -8.2px;
   --badge-offset-y: 12.4px;

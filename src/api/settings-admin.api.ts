@@ -15,15 +15,18 @@ export const fetchSettingRevisions = (key: SettingKey, page: number) =>
   });
 
 /**
- * The server restores the old value itself: it keeps a partly sealed key's stored secret and answers 409
- * `secret_unrestorable` for a whole secret.
+ * The server keeps the stored secret of a partly sealed key, and answers 409 `secret_unrestorable`
+ * for a whole secret.
  */
 export const restoreSettingRevision = (key: SettingKey, revisionId: string) =>
   apiSend('post', '/admin/settings/{key}/revisions/{revisionId}/restore', {
     path: { key, revisionId },
   });
 
-/** Backend `DiscordWebhooksAdminController`: one row per slot (`default` and each event), the URL masked to host and last 4 characters. */
+/**
+ * Backend `DiscordWebhooksAdminController`: one row per slot (`default` and each event), the URL
+ * masked to host and last 4 characters.
+ */
 export const fetchDiscordWebhooks = () => apiGet('/admin/discord-webhooks');
 /** Sets one slot, keeping the others (the setting merges it in its write transaction); answers every row. */
 export const setDiscordWebhook = (event: DiscordWebhookSlot, url: string) =>

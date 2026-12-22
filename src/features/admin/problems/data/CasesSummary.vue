@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { ListChecks } from 'lucide-vue-next';
-import { scoredCasePoints } from '../general/publish-readiness';
-import { caseCount } from './test-cases';
+import { ListChecks } from '@lucide/vue';
+import { caseCount, scoredCasePoints } from './test-cases';
 import type { KeyedCase } from './test-cases';
 
-/** The Basic view's line about the test list: how many tests and their total points; the rows are edited in Advanced. */
+/**
+ * The Basic view's line about the test list: how many tests and their total points; the rows are
+ * edited in Advanced.
+ */
 const props = defineProps<{ cases: KeyedCase[] }>();
 const count = computed(() => caseCount(props.cases));
 const points = computed(() => scoredCasePoints(props.cases));

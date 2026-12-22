@@ -2,13 +2,11 @@
 import { computed, watch } from 'vue';
 import AdminField from '../../ui/AdminField.vue';
 
-/**
- * The problem code. With an organization `prefix` the prefix is a fixed part in front of the input and the code is
- * prefix + what is typed; the rule is said under the field. Switching owners keeps the typed part.
- */
+/** The problem code input. Switching owners keeps the typed part. */
 const code = defineModel<string>({ required: true });
 const props = withDefaults(
   defineProps<{
+    /** The organization's fixed start of the code. The value is this prefix plus the typed text. */
     prefix: string;
     error?: string;
     inputId?: string;

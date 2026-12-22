@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, ChevronUp } from 'lucide-vue-next';
+import { ChevronDown, ChevronUp } from '@lucide/vue';
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useMotionAllowed } from '@/lib/use-motion-allowed';
 import type { VoteResponse, VoteScore } from '@/api/types/votes';
@@ -28,9 +28,8 @@ const press = async (pressed: 1 | -1) => {
   if (await vote.cast(pressed)) emit('voted');
 };
 /**
- * transitions.dev 23 (like button) on the up-vote: when the viewer's vote turns on, the arrow pops once and eight small dots fly out
- * of it. Only on the way in (taking the vote back or voting down shows nothing), once per vote, and never under reduced motion or
- * in low-power mode.
+ * The up-vote arrow bursts once, only when the viewer's vote turns on, and never with reduced
+ * motion or in low-power mode.
  */
 const motion = useMotionAllowed();
 const burst = ref(false);

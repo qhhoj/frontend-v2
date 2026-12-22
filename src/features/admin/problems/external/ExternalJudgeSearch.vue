@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Search } from 'lucide-vue-next';
+import { Search } from '@lucide/vue';
 import { searchExternalJudge } from '@/api/external-judge.api';
 import type { ExternalJudgeSearchItem } from '@/api/types/external-judge';
 import AdminStatus from '../../ui/AdminStatus.vue';

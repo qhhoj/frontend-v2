@@ -12,7 +12,10 @@ interface PurgeCommand {
   confirmCode: string;
 }
 
-/** Restore and purge-now for the deleted list: success is a toast, a refused restore is the page's one `refusal` line. */
+/**
+ * Restore and purge-now for the deleted list: success is a toast, a refused restore is the page's
+ * one `refusal` line.
+ */
 export function useDeletedActions() {
   const queryClient = useQueryClient();
   const refusal = ref('');

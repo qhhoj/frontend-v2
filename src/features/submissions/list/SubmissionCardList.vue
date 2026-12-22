@@ -19,10 +19,8 @@ import ScoreRing from './ScoreRing.vue';
 import TestStrip from './TestStrip.vue';
 
 /**
- * From md, the list's roomy rows as cards: score ring; problem, then submitter and age, then the per-test strip; verdict and
- * time, memory and language in a fixed-width right column, so every card's strip has the same width. Below md a
- * ledger of 56 px rows in one card: ring, problem over "age · user · run time · language", the verdict code and the source link. `columns`
- * hides what the table would hide. A row without `testSummary` (hidden from this viewer, or an older backend) has no strip.
+ * The list as cards from `md`, and as compact rows below. A row without `testSummary` has no test
+ * strip.
  */
 const props = defineProps<{
   submissions: SubmissionListItem[];
@@ -56,14 +54,20 @@ type PhoneMetaPart =
   | { kind: 'user' }
   | { kind: 'time'; text: string }
   | { kind: 'language'; key: string; name: string };
-/** The phone's second line: the age first, then the submitter (never dropped: its name ellipsizes in its rating colour), then the run time and language as far as the row has room. */
+/**
+ * The phone's second line: the age first, then the submitter (never dropped: its name ellipsizes in
+ * its rating colour), then the run time and language as far as the row has room.
+ */
 const phoneMeta = (row: SubmissionListItem): PhoneMetaPart[] => [
   ...(isShown('when') ? [{ kind: 'when' as const }] : []),
   ...(isShown('user') && row.user ? [{ kind: 'user' as const }] : []),
   ...(hasCost(row) ? [{ kind: 'time' as const, text: formatCaseTime(row.time!) }] : []),
   ...(isShown('language') && row.language ? [{ kind: 'language' as const, ...row.language }] : []),
 ];
-/** On md+ each chip fills a fixed slot with right-aligned tabular figures, so time, memory and language line up across cards. */
+/**
+ * On md+ each chip fills a fixed slot with right-aligned tabular figures, so time, memory and
+ * language line up across cards.
+ */
 const PILL =
   'rounded-pill bg-muted px-2.5 py-0.5 font-mono text-caption leading-4 font-semibold whitespace-nowrap text-muted-foreground tabular-nums md:text-right';
 </script>
@@ -117,7 +121,8 @@ const PILL =
               :title="formatDate(row.date, 'datetime', locale.locale)"
               >{{ formatAgoCompact(row.date, now, locale.locale) }}</time
             >
-            <!-- The name is the one part that shrinks (ellipsis, rating colour kept): the line never drops the submitter. -->
+            <!-- The name is the one part that shrinks (ellipsis, rating colour kept): the line
+                 never drops the submitter. -->
             <UserLink
               v-else-if="part.kind === 'user'"
               class="shrink-[2] !min-w-32"

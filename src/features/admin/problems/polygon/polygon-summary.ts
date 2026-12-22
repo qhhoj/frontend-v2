@@ -26,8 +26,8 @@ const keptNote = (polygon: string | null) =>
   polygon ? translate(`${LINK}.summary.kept`, { polygon }) : translate(`${LINK}.localEdits.kept`);
 
 /**
- * The checker as stored: kept by a sync, or mapped from the package. An interactive problem's checker runs on what the
- * interactor wrote, unless a sync kept a local grader without one (`checkerIgnored`): then the interactor alone decides.
+ * An interactive problem's checker reads what the interactor wrote. A sync can keep a local grader
+ * without a checker (`checkerIgnored`), and then the interactor alone decides.
  */
 function checkerRow(summary: Summary, isKept: boolean): SummaryRow {
   if (summary.checkerIgnored) {
@@ -63,7 +63,8 @@ function limitRow(
 }
 
 /**
- * "Khác gì so với Polygon": the checker mapping, the tests as judged, and each limit with its clamp; a setting in `kept`
+ * "Khác gì so với Polygon": the checker mapping, the tests as judged, and each limit with its
+ * clamp; a setting in `kept`
  * (a sync kept it as edited on QHHOJ) says so instead.
  */
 export const summaryRowsOf = (
@@ -90,7 +91,10 @@ export interface LocalEditsRow {
   names: string;
 }
 
-/** What a sync did with the settings a setter may edit on QHHOJ: kept, then taken from the package; an empty list has no row. */
+/**
+ * What a sync did with the settings a setter may edit on QHHOJ: kept, then taken from the package;
+ * an empty list has no row.
+ */
 export function localEditsRowsOf(localEdits: Schemas['LocalEditsResponse']): LocalEditsRow[] {
   const namesOf = (settings: readonly SyncedSetting[]) =>
     SETTING_ORDER.filter((setting) => settings.includes(setting))

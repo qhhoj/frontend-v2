@@ -12,10 +12,9 @@ export function usePreloadAfterSignIn() {
 }
 
 /**
- * The step every sign-in ends with (password, social signup, second factor). It only routes: the shell's
- * `useAccountCacheSync` drops the previous account's data when the user id changes. Goes to the safe `redirect`
- * or, while a second factor is pending, to the 2FA page carrying it. `resumeSocial`: a page a social sign-in lands on,
- * which has no `redirect` of its own and takes the path kept before the provider round trip.
+ * Routes after any sign-in, to `redirect` or to the 2FA page.
+ * `resumeSocial` is for a social sign-in landing page, which takes the path kept before the
+ * provider round trip.
  */
 export function useAfterSignIn(resumeSocial = false) {
   const session = useSessionStore();

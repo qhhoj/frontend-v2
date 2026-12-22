@@ -1,7 +1,10 @@
 import { usePermissions } from '@/stores/use-permissions';
 import { needsPermissionText } from '../../ui/permission-text';
 
-/** Which controls the account may change: a locked one names the permission it needs (in words), an open one nothing. */
+/**
+ * Which controls the account may change: a locked one names the permission it needs (in words), an
+ * open one nothing.
+ */
 export function usePermissionLocks() {
   const { can } = usePermissions();
   return {

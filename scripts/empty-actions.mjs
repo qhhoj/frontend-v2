@@ -1,18 +1,22 @@
-// An empty state offers one next step (docs/design-language.md, Rules): every `<EmptyState>` fills its `#action` slot (a
-// filtered list: "Xóa bộ lọc"; a list the viewer can add to: "Tạo <đối tượng>"; else a way on, such as "Xem tất cả").
-// BASELINE counts, per file, the empty states that had none when the rule was added (2026-11-07): a file may not go above
-// its count, and scripts/empty-actions.spec.ts fails when a count is higher than the file's real number (lower it) or when
-// the counts add up to more than on that day, so the list only shrinks. An empty state that rightly has no next step goes
-// in EXCEPTIONS with the reason.
+// Every `<EmptyState>` offers a next step in its `#action` slot, such as “Xóa bộ lọc” to clear a
+// filter.
+// Fix: fill the slot, or list the file in `EXCEPTIONS` with the reason. `BASELINE` holds the older
+// gaps and only shrinks.
 
-/** An opening EmptyState tag (PascalCase or kebab-case), over lines; a `>` inside a quoted attribute value does not end it. */
+/**
+ * An opening EmptyState tag (PascalCase or kebab-case), over lines; a `>` inside a quoted attribute
+ * value does not end it.
+ */
 const OPEN_TAG = /<(EmptyState|empty-state)\b(?:"[^"]*"|'[^']*'|[^>"'])*>/g;
 const COMMENT = /<!--[\s\S]*?-->/g;
 /** An `action` slot template: self-closing, or its content up to the first closing template tag. */
 const ACTION_TEMPLATE =
   /<template\b(?:"[^"]*"|'[^']*'|[^>"'])*?(?:#|v-slot:)action\b(?:"[^"]*"|'[^']*'|[^>"'])*?(\/>|>([\s\S]*?)<\/template>)/g;
 
-/** Actionless empty states per file (path under src/) on 2026-11-07. Only ever lower a count or drop a line. */
+/**
+ * Allowed number of empty states without an action, per file (path under src/). Only lower a count
+ * or drop a line.
+ */
 export const BASELINE = {
   'features/account/security/SecurityKeys.vue': 1,
   'features/admin/contests/announcements/ContestAnnouncementsTab.vue': 1,

@@ -6,16 +6,17 @@ import { useOrganizationQuery } from '@/features/organizations/organizations.que
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../ui/AdminField.vue';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import { CARD, INPUT, buttonClass } from '../ui/controls';
-import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
-import { useOrganizationWrite } from './organization-write';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 
 /** Superusers only (the backend refuses everyone else): a soft delete, confirmed by typing the slug. */
 const props = defineProps<{
   slug: string;
-  /** The page leaves the editor; awaited before the organization queries refresh, so the deleted slug is never refetched. */
+  /**
+   * The page leaves the editor; awaited before the organization queries refresh, so the deleted
+   * slug is never refetched.
+   */
   onDeleted: () => Promise<unknown>;
 }>();
 const queryClient = useQueryClient();
@@ -23,20 +24,23 @@ const detail = useOrganizationQuery(() => props.slug);
 const isConfirmOpen = ref(false);
 const typedSlug = ref('');
 const isSlugTyped = computed(() => typedSlug.value.trim() === props.slug);
-const toast = useAdminToast();
 
-const remove = useOrganizationWrite({
+/** The delete also unlinks problems, contests and posts, releases members and leaves the quota overview. */
+async function leaveThenRefresh() {
+  await props.onDeleted();
+  await Promise.all(
+    ['organizations', 'admin', 'problems', 'contests', 'users', 'posts'].map((root) =>
+      queryClient.invalidateQueries({ queryKey: [root] }),
+    ),
+  );
+}
+
+const remove = useAdminMutation({
   mutate: deleteOrganization,
-  onDone: async () => {
+  successText: () => translate('admin.organizations.delete.done', { slug: props.slug }),
+  onDone: () => {
     isConfirmOpen.value = false;
-    toast.show({ text: translate('admin.organizations.delete.done', { slug: props.slug }) });
-    await props.onDeleted();
-    // The delete also unlinks problems, contests and posts, releases members and leaves the quota overview.
-    await Promise.all(
-      ['organizations', 'admin', 'problems', 'contests', 'users', 'posts'].map((root) =>
-        queryClient.invalidateQueries({ queryKey: [root] }),
-      ),
-    );
+    void leaveThenRefresh();
   },
 });
 
@@ -84,6 +88,7 @@ function open() {
       :busy="remove.isPending.value"
       :can-confirm="isSlugTyped"
       :return-focus-to="listFocusTarget"
+      :error="remove.refusal.value?.line"
       @confirm="remove.run(slug)"
     >
       <AdminField
@@ -100,9 +105,6 @@ function open() {
           />
         </template>
       </AdminField>
-      <template #error>
-        <AdminRefusal :failure="remove.failure.value" />
-      </template>
     </ConfirmDialog>
   </div>
 </template>

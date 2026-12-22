@@ -1,4 +1,4 @@
-import { ClipboardPaste, LifeBuoy, Settings, Shield, UserRound } from 'lucide-vue-next';
+import { ClipboardPaste, LifeBuoy, Settings, Shield, UserRound } from '@lucide/vue';
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
@@ -11,10 +11,7 @@ export interface AccountLink {
   to: RouteLocationRaw;
 }
 
-/**
- * The account's pages, for the desktop user menu and the phone menu sheet alike (sign-out is each one's own button):
- * the viewer's public profile first, then "Dán mã", support tickets, settings, then administration for staff.
- */
+/** The account's pages for the desktop and phone menus. Each menu has its own sign-out. */
 export function useAccountLinks() {
   const session = useSessionStore();
   return computed<AccountLink[]>(() => [

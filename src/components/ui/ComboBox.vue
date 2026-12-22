@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends object">
-import { Check, ChevronDown, LoaderCircle, X } from 'lucide-vue-next';
+import { Check, ChevronDown, LoaderCircle, X } from '@lucide/vue';
 import { computed, ref, useAttrs, watch } from 'vue';
 import {
   Command,
@@ -13,13 +13,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn/pop
 import { INPUT_LOOK, useFieldControl } from './FormField.control';
 
 /**
- * A long pick-list: a button framed like a `TextInput` (44 px tall on touch, 16 px text) that opens shadcn-vue's Popover
- * with a Command list (Reka UI), growing from the button with the menu-dropdown recipe. `options` are `{ value, label }`
- * (`optionLabel` / `optionValue` rename the keys); `filter` adds the search box in the list (its `@filter` event carries
- * `{ value }`, the text, for a server-side search; the list is also narrowed by the typed text), `loading` shows a fetch in
- * progress, `clearable` lets the choice be taken back (the model becomes null). Slots `#value` (`{ value, placeholder }`) and
- * `#option` (`{ option, index }`) draw a custom choice. Inside a `FormField` it takes the field's id and description; otherwise
- * name it with `aria-label` or `aria-labelledby`. `class` goes to the frame, other attributes to the button.
+ * A long pick-list in a popover. `class` goes to the frame and other attributes go to the button.
+ * Outside a `FormField`, name it with `aria-label` or `aria-labelledby`.
  */
 defineOptions({ inheritAttrs: false });
 const model = defineModel<string | number | null>();
@@ -29,6 +24,7 @@ const props = withDefaults(
     optionLabel?: string;
     optionValue?: string;
     placeholder?: string;
+    /** Adds a search box; `@filter` carries the typed text for a server-side search. */
     filter?: boolean;
     filterPlaceholder?: string;
     emptyFilterMessage?: string;
@@ -37,6 +33,7 @@ const props = withDefaults(
     /** Ids of elements that describe the box (an error line), when it is not inside a `FormField`. */
     describedBy?: string;
     loading?: boolean;
+    /** Lets the viewer clear the choice, which sets the model to null. */
     clearable?: boolean;
     invalid?: boolean;
   }>(),
@@ -78,7 +75,10 @@ function clear() {
   model.value = null;
 }
 
-/** The typed text goes to `@filter`; when the list closes the search starts over, so the next opening is not stuck on it. */
+/**
+ * The typed text goes to `@filter`; when the list closes the search starts over, so the next
+ * opening is not stuck on it.
+ */
 let lastFilter = '';
 function onFilter(value: string | number) {
   lastFilter = String(value);
@@ -141,7 +141,9 @@ watch(isOpen, (open) => {
               <LoaderCircle aria-hidden="true" class="size-4 motion-safe:animate-spin" />
               {{ $t('common.loading') }}
             </div>
-            <CommandEmpty>{{ emptyFilterMessage }}</CommandEmpty>
+            <CommandEmpty v-if="!loading">
+              {{ emptyFilterMessage ?? $t('common.noMatch') }}
+            </CommandEmpty>
             <CommandGroup>
               <CommandItem
                 v-for="(option, index) in options"

@@ -2,7 +2,7 @@
 import AppButton from '@/components/ui/AppButton.vue';
 import Checkbox from '@/components/ui/Checkbox.vue';
 import { useIsFetching } from '@tanstack/vue-query';
-import { ArrowLeft, Printer } from 'lucide-vue-next';
+import { ArrowLeft, Printer } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -18,7 +18,10 @@ import ContestPrintProblem from './ContestPrintProblem.vue';
 import { usePrintPageRules } from './print-page-css';
 import './contest-print.css';
 
-/** `/contests/:key/all`: every statement of the contest on one page, for printing or saving as PDF. Shown only where the problems tab shows its table. */
+/**
+ * `/contests/:key/all`: every statement of the contest on one page, for printing or saving as PDF.
+ * Shown only where the problems tab shows its table.
+ */
 const route = useRoute();
 const { t } = useI18n();
 const locale = useLocaleStore();
@@ -76,7 +79,7 @@ const printSheet = () => window.print();
         <template v-else>
           <div
             :aria-label="$t('contests.print.toolbar')"
-            class="glass sticky top-[calc(var(--contest-bar-height,0px)+0.5rem)] z-10 flex flex-wrap items-center gap-3 rounded-row px-3.5 py-2.5 print:hidden"
+            class="card-surface sticky top-[calc(var(--contest-bar-height,0px)+0.5rem)] z-10 flex flex-wrap items-center gap-3 rounded-row px-3.5 py-2.5 print:hidden"
           >
             <AppButton :to="{ name: 'contest', params: { key } }">
               <template #icon><ArrowLeft class="size-4" aria-hidden="true" /></template>

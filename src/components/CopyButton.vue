@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue';
-import { Check, Copy } from 'lucide-vue-next';
+import { Check, Copy } from '@lucide/vue';
 import { buttonClasses } from '@/components/ui/button-classes';
 import TextSwap from '@/components/ui/TextSwap.vue';
 import { COPIED_FEEDBACK_MS, clipboardAvailable, copyText } from '@/lib/clipboard';
 
-/** A secondary button; its copy icon swaps to a check (transitions.dev 09) and "Đã sao chép" swaps in (04). `iconOnlyOnPhone` drops the visible word below `sm`; the label stays for assistive tech. */
+/**
+ * A secondary button; its copy icon swaps to a check (transitions.dev 09) and "Đã sao chép" swaps
+ * in (04). `iconOnlyOnPhone` drops the visible word below `sm`; the label stays for assistive tech.
+ */
 const props = defineProps<{ text: string; label: string; iconOnlyOnPhone?: boolean }>();
 const copied = ref(false);
 const BUTTON = buttonClasses({ tone: 'secondary' });

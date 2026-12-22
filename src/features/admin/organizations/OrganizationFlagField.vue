@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * One yes/no setting of the organization form, saved with the form (so a checkbox, not a switch): the label, then a line on
- * what it does, or the permission it needs when it is locked.
+ * One yes/no setting of the organization form, saved with the form (so a checkbox, not a switch):
+ * the label, then a line on what it does, or the permission it needs when it is locked.
  */
 defineProps<{ label: string; hint: string; inputId: string; disabled?: boolean }>();
 const checked = defineModel<boolean>({ required: true });

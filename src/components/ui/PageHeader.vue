@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, Ellipsis } from 'lucide-vue-next';
+import { ChevronLeft, Ellipsis } from '@lucide/vue';
 import { useSlots } from 'vue';
 import { staggerOnMount } from '@/lib/use-stagger';
 import type { RouteLocationRaw } from 'vue-router';
@@ -23,23 +23,19 @@ export interface PageCrumb {
 }
 
 /**
- * A page's header and the only place an H1 is written: breadcrumb (from `md`), the one H1 at the page step (`page-title`,
- * 26 px, for every page, admin included), a 13 px meta line, an optional one-line lead, the actions and the page's tabs
- * under it all. The actions sit on the title's row from `md` (whatever the lead or meta under it) and below the title on
- * a phone; `overflow` adds a "⋯ Thêm" menu left of them for a third action or more (destructive items last), so the
- * primary stays the right-most button.
- * `crumbs` is the trail (shadcn's Breadcrumb); below `md` it gives way to `back` (the phone's way up). A `back` without crumbs shows at every
- * width. `meta` strings are joined by "·"; the `#meta` slot adds chips or a status to the same line. `#start` is the
- * page's Bit, logo or avatar: always left of the title, on the phone too (a page Bit never goes in `#actions`).
- * `#above` is a kicker line over the title (a code, chips, a summary) and `#lead` a lead that holds more than a string.
+ * A page's header and the only place that writes an H1.
+ * The page's Bit, logo or avatar goes in `#start`, never in `#actions`.
  */
 const props = withDefaults(
   defineProps<{
     title: string;
     lead?: string;
     crumbs?: PageCrumb[];
+    /** The way up on a phone, and at every width when there are no crumbs. */
     back?: { to: RouteLocationRaw; label: string; ariaLabel?: string } | null;
+    /** Short facts on one line under the title. */
     meta?: string[];
+    /** Actions behind a menu, for a third action or more. */
     overflow?: MenuEntry[];
     /** Extra classes on the h1, for a title that carries a colour (a user's rating tier). */
     titleClass?: string;
@@ -62,14 +58,16 @@ defineSlots<{
   tabs?: () => unknown;
 }>();
 const slots = useSlots();
-/** transitions.dev 18: breadcrumb, title, meta and lead, actions and tabs enter in order the first time the header mounts (not while a page change is already entering). */
+/**
+ * transitions.dev 18: breadcrumb, title, meta and lead, actions and tabs enter in order the first
+ * time the header mounts (not while a page change is already entering).
+ */
 const stagger = staggerOnMount();
 const hasActions = () => Boolean(slots.actions) || props.overflow.length > 0;
 
 /**
- * Rows: trail, kicker, title, meta + lead, actions (phone only), tabs. Columns: `#start`, the text, and from `md` the
- * actions, top-aligned with the title and spanning the meta row so a tall action never pushes the lead down. Empty rows
- * and an empty start column take no space (no grid gaps; spacing is margins).
+ * The actions span the title and meta rows, so a tall action never pushes the lead down. Spacing is
+ * margins, so empty rows take no space.
  */
 const CELL = {
   start: 'col-start-1 row-start-2 row-end-5 mr-3 self-center',
@@ -144,13 +142,12 @@ const CELL = {
     </div>
     <div v-if="hasActions()" data-testid="page-header-actions" :class="CELL.actions">
       <Menu v-if="overflow.length > 0" :items="overflow" :label="$t('common.moreActions')">
-        <template #trigger="{ toggle, open, setOpener }">
+        <template #trigger="{ open, setOpener }">
           <AppButton
             :ref="(el) => setOpener((el as { $el?: HTMLElement } | null)?.$el ?? null)"
             aria-haspopup="menu"
             :aria-expanded="open"
             data-testid="page-header-overflow"
-            @click="toggle"
           >
             <template #icon><Ellipsis aria-hidden="true" class="size-4" /></template>
             {{ $t('nav.more') }}

@@ -1,12 +1,15 @@
-// A page's h1 is the kit `PageHeader` (one size, the `page-title` step; docs/design-language.md, Rules). So no raw `<h1` in a .vue file outside
-// PageHeader. A page that cannot use the header (a centred error state, the auth card, a print sheet) is listed in ALLOWED with the reason, and its
-// h1 still takes the `page-title` class: the size stays one. A dynamic `<component :is="... 'h1' ...">` is an h1 too.
+// Refuses a raw `<h1>`, also through `<component :is>`, so that all pages have one title size.
+// Fix: use `PageHeader`. A page that cannot use it goes in `ALLOWED` with the reason, and its h1
+// takes the `page-title` class.
 import { classTokens } from './class-tokens.mjs';
 
 const PAGE_HEADER = 'components/ui/PageHeader.vue';
 /** An opening h1 tag, over lines; a `>` inside a quoted attribute value does not end it. */
 const H1_TAG = /<h1\b(?:"[^"]*"|'[^']*'|[^>"'])*>/g;
-/** A dynamic component tag whose `is` can be `h1`: `:is="open ? 'h1' : 'h2'"`, `v-bind:is="'h1'"` or a static `is="h1"`. */
+/**
+ * A dynamic component tag whose `is` can be `h1`: `:is="open ? 'h1' : 'h2'"`, `v-bind:is="'h1'"` or
+ * a static `is="h1"`.
+ */
 const COMPONENT_TAG = /<component\b(?:"[^"]*"|'[^']*'|[^>"'])*>/g;
 const IS_H1 =
   /(?::|v-bind:)is\s*=\s*(?:"[^"]*['`]h1['`][^"]*"|'[^']*["`]h1["`][^']*')|\bis\s*=\s*["']h1["']/;
@@ -29,7 +32,10 @@ export const ALLOWED = {
 
 const lineOf = (source, index) => source.slice(0, index).split('\n').length;
 
-/** The h1 tags of one file that break the rule, as `{ line, text }`: a raw h1 outside PageHeader and the allowed list, or an allowed one without `page-title`. */
+/**
+ * The h1 tags of one file that break the rule, as `{ line, text }`: a raw h1 outside PageHeader and
+ * the allowed list, or an allowed one without `page-title`.
+ */
 export function rawHeadings(source, rel) {
   if (rel === PAGE_HEADER || !rel.endsWith('.vue')) return [];
   const dynamic = [...source.matchAll(COMPONENT_TAG)].filter((match) => IS_H1.test(match[0]));

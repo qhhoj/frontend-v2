@@ -1,8 +1,7 @@
-// The Vietnamese copy convention (docs/decisions.md), checked by scripts/check-vi-copy.mjs over every src/i18n/**/vi.json:
-// - In an open oa/oe/uy syllable the tone mark sits on the main vowel: hóa, hòa, xóa, khỏe, hủy, tùy, thủy (never hoá, hoà, xoá, khoẻ, huỷ, tuỳ, thuỷ).
-//   The pattern needs the pair at the end of the word, so a syllable with a final consonant (hoàn, toán, thuyền) keeps its mark on the second
-//   vowel, and it never matches after q, so qu- syllables (quý, quỳ, quả) keep theirs too.
-// - A quotation uses “ ”, never the ASCII double quote.
+// The Vietnamese copy rules for src/i18n:
+// - At the end of a word, write the tone mark of oa, oe and uy on the first vowel: hóa, khỏe, hủy.
+//   Syllables after q, such as quý, are exempt.
+// - Quote with “ ”, never with the ASCII double quote.
 
 /** A word-final oa/oe/uy whose tone mark sits on the second vowel, not after q. Run it on NFC text. */
 export const SECOND_VOWEL_MARK = /(?<!q)(?:o[áàảãạéèẻẽẹ]|u[ýỳỷỹỵ])(?!\p{L})/giu;

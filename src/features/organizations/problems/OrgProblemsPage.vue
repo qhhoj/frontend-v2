@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Plus, Tags } from 'lucide-vue-next';
+import { Plus, Tags } from '@lucide/vue';
 import { openWhileSet } from '@/lib/open-while-set';
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -12,7 +12,7 @@ import StatePanel from '@/components/StatePanel.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Drawer from '@/components/ui/Drawer.vue';
 import Chip from '@/components/ui/Chip.vue';
-import SettingsNotice from '@/features/account/settings/SettingsNotice.vue';
+import Notice from '@/components/ui/Notice.vue';
 import { useFocusFallback } from '@/lib/use-focus-fallback';
 import { ORG_BITS } from '../org-bits';
 import { useOrganization } from '../use-organization';
@@ -56,11 +56,14 @@ const filteredTagName = computed(
   () =>
     tagList.value.find((tag) => tag.slug === filters.value.tag)?.name ?? filters.value.tag ?? '',
 );
-/** Codes the admin ticked on the current page (Task 8's bulk bar acts on them). */
+/** Codes that the admin ticked on the current page, for the bulk actions. */
 const selected = ref<string[]>([]);
 const actions = useOrgProblemActions(slug);
 const bulk = useOrgBulk(slug, selected);
-/** A selection belongs to the page and organization it was ticked on: neither a pager link nor a move to another organization keeps it. */
+/**
+ * A selection belongs to the page and organization it was ticked on: neither a pager link nor a
+ * move to another organization keeps it.
+ */
 watch([slug, filters], () => (selected.value = []));
 const listCard = ref<{ $el: HTMLElement } | null>(null);
 const listElement = () => listCard.value?.$el;
@@ -102,12 +105,12 @@ function saveTags(tagIds: string[]) {
     :body="$t('orgProblems.forbiddenBody')"
   />
   <section v-else-if="organization" data-testid="org-problems-tab" class="flex flex-col gap-5">
-    <SettingsNotice v-if="!isAdmin" tone="info">
+    <Notice v-if="!isAdmin" tone="info">
       <Chip tone="info" class="mr-2" data-testid="read-only-badge">{{
         $t('orgProblems.readOnlyBadge')
       }}</Chip>
       {{ $t('orgProblems.memberReadOnly') }}
-    </SettingsNotice>
+    </Notice>
     <div class="flex flex-col gap-6">
       <Card
         ref="listCard"

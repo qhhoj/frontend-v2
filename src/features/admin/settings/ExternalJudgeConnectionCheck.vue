@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Activity } from 'lucide-vue-next';
+import { Activity } from '@lucide/vue';
 import { testExternalJudgeConnection } from '@/api/external-judge.api';
 import type { ExternalJudgeTestResult } from '@/api/types/external-judge';
 import type { Setting } from '@/api/types/settings-admin';

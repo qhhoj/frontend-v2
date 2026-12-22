@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n';
 import Chip from '@/components/ui/Chip.vue';
 import Disclosure from '@/components/ui/Disclosure.vue';
 import StatusMark from '@/components/ui/StatusMark.vue';
-import type { CreationOwner } from '../../creation/creation-owners';
 import Card from '@/components/ui/Card.vue';
 import type { FieldErrors } from '../../ui/admin-errors';
 import type { EditorView } from '../../ui/form/editor-view';
@@ -21,22 +20,22 @@ import { contestAdvancedCount } from './contest-views';
 import SectionJumpSelect from './SectionJumpSelect.vue';
 
 /**
- * The general form: the basics in one card, and the rest ("Nâng cao") in a disclosure under it, closed by default and bound
- * to `?view=advanced` by the parent (`view`, `show-view`). Open, "Đi tới mục" sits above the sections, except from 1280 px
- * when `hasRail` (the tab's side rail lists the sections instead).
+ * The contest's general form: the basics first, then the advanced fields, which the parent shows
+ * through `view`.
  */
 const form = defineModel<ContestForm>({ required: true });
 const props = defineProps<{
   errors: FieldErrors;
-  isCreate: boolean;
   hasCodes: { access: boolean; ranking: boolean };
   view: EditorView;
   errorViews: readonly EditorView[];
-  /** The last saved form (the empty form on create): the Advanced badge counts what differs from it. */
+  /** The last saved form: the Advanced badge counts what differs from it. */
   saved: ContestForm;
+  /**
+   * True when the tab's side rail lists the sections, so the form hides its jump select on wide
+   * screens.
+   */
   hasRail?: boolean;
-  /** The organization a new contest is created in; it fixes the organization access fields. */
-  owner?: CreationOwner | null;
 }>();
 const emit = defineEmits<{ showView: [view: EditorView] }>();
 const { t } = useI18n();
@@ -50,7 +49,7 @@ const isAdvanced = computed({
 <template>
   <div class="flex min-w-0 flex-col gap-2">
     <Card as="div" variant="flat" class="flex min-w-0 flex-col">
-      <ContestBasicForm v-model="form" :errors="errors" :is-create="isCreate" :owner="owner" />
+      <ContestBasicForm v-model="form" :errors="errors" :is-create="false" :saved="saved" />
     </Card>
     <Disclosure
       v-model:open="isAdvanced"
@@ -79,13 +78,8 @@ const isAdvanced = computed({
           <ContestInfoSection v-model="form" :errors="errors" />
           <ContestPeopleSection v-model="form" />
           <ContestTimeSection v-model="form" :errors="errors" />
-          <ContestFormatSection v-model="form" :errors="errors" />
-          <ContestAccessSection
-            v-model="form"
-            :errors="errors"
-            :has-codes="hasCodes"
-            :owner="owner"
-          />
+          <ContestFormatSection v-model="form" :errors="errors" :saved="saved" />
+          <ContestAccessSection v-model="form" :errors="errors" :has-codes="hasCodes" />
           <ContestRatingSection v-model="form" :errors="errors" />
           <ContestOperationsSection v-model="form" :errors="errors" />
         </Card>

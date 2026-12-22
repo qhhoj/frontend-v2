@@ -2,7 +2,7 @@
 import { formatLabel } from '@/lib/contest-format';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import type { ContestFormatName } from '@/api/types/contest-editing';
 import type { CreationOwner } from '../../creation/creation-owners';
 import AdminField from '../../ui/AdminField.vue';
@@ -15,13 +15,16 @@ import { chooseFormat, COMMON_FORMATS } from '../format-config';
 import ContestBasicTime from './ContestBasicTime.vue';
 
 /**
- * The Basic view ("Cơ bản"): key and name, start and end, the scoring format and the ranking's visibility. Creating shows
- * only key, name and time; "Hiển thị" is the summary's switch, not a field.
+ * The Basic view ("Cơ bản"): key and name, start and end, the scoring format and the ranking's
+ * visibility. Creating shows only key, name and time; "Hiển thị" is the summary's switch, not a
+ * field.
  */
 const form = defineModel<ContestForm>({ required: true });
-defineProps<{
+const props = defineProps<{
   errors: FieldErrors;
   isCreate: boolean;
+  /** The last saved form; none while creating. */
+  saved?: ContestForm;
   owner?: CreationOwner | null;
 }>();
 const { t } = useI18n();
@@ -40,7 +43,7 @@ const isCommonFormat = computed(() =>
 );
 const format = computed<ContestFormatName>({
   get: () => form.value.formatName,
-  set: (name) => chooseFormat(form.value, name),
+  set: (name) => chooseFormat(form.value, name, props.saved),
 });
 </script>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Ban } from 'lucide-vue-next';
+import { Ban } from '@lucide/vue';
 import type { NumberedPageMeta } from '@/api/client';
 import type { IntegrationClient, IntegrationScope } from '@/api/types/integration-clients';
 import { formatDate } from '@/lib/format-date';

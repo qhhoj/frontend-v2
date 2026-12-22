@@ -8,8 +8,8 @@ export const participationKind = (virtual: number): ParticipationKind => {
 };
 
 /**
- * The participation the viewer is taking part in at `now`: started (not merely registered) and not yet over. A
- * finished one stays in the cache until the next refetch, so the clock decides rather than the server's answer alone.
+ * The participation that is started and not over at `now`. The clock decides, because a finished
+ * one stays cached until the next refetch.
  */
 export function activeParticipation(
   current: CurrentParticipation | null | undefined,

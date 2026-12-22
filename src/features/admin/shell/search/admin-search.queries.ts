@@ -12,8 +12,7 @@ import type { PaletteEntry } from './admin-search';
 const SEARCH_STALE_MS = 60_000;
 
 /**
- * The record kinds this viewer may open, each looked up once `term` (already debounced) is long enough.
- * A kind whose screen the viewer cannot open is never asked for, so a limited staff member sees no 403.
+ * A record kind whose screen the viewer cannot open is never queried, so limited staff see no 403.
  */
 export function useAdminRecordSearch(term: Ref<string>) {
   const session = useSessionStore();

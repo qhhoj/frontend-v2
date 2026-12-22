@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ban, CircleCheck, CircleOff, PowerOff } from 'lucide-vue-next';
+import { Ban, CircleCheck, CircleOff, PowerOff } from '@lucide/vue';
 import type { Component } from 'vue';
 import type { Judge } from '@/api/types/judges-admin';
 import AdminChip from '../ui/AdminChip.vue';

@@ -25,7 +25,10 @@ import {
 } from './canned-reply-form';
 import type { CannedReplyForm, CannedReplySave } from './canned-reply-form';
 
-/** Add (`reply` null) or edit one canned reply in a side drawer; the page keeps it mounted and it resets each time it opens. */
+/**
+ * Add (`reply` null) or edit one canned reply in a side drawer; the page keeps it mounted and it
+ * resets each time it opens.
+ */
 const props = defineProps<{ reply: CannedReply | null }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ saved: [reply: CannedReply]; gone: [] }>();
@@ -50,7 +53,10 @@ const save = useAdminMutation({
   },
 });
 
-/** Nothing changed: close without a request. A refused save keeps the dialog open; a vanished reply reloads the list. */
+/**
+ * Nothing changed: close without a request. A refused save keeps the dialog open; a vanished reply
+ * reloads the list.
+ */
 async function submit() {
   localErrors.value = checkCannedReplyForm(form.value);
   if (Object.keys(localErrors.value).length > 0) return;

@@ -6,30 +6,21 @@ import AdminFormSection from '../../ui/form/AdminFormSection.vue';
 import ChoiceCards from '../../ui/form/ChoiceCards.vue';
 import type { FieldErrors } from '../../ui/admin-errors';
 import { INPUT } from '../../ui/controls';
-import { argsOf, usesFileIo, withArg } from './checker-config';
+import { setArg, usesFileIo } from './checker-config';
 import type { DataForm } from './test-cases';
 
-/**
- * The Basic view's input/output: keyboard and screen (stdin/stdout) or named files (BAI.INP / BAI.OUT). Only a plain
- * problem reads input this way; another kind of problem says so and points to the Advanced view.
- */
 const form = defineModel<DataForm>({ required: true });
 defineProps<{ errors: FieldErrors }>();
 const { t } = useI18n();
 const key = 'admin.problems.data.config';
-const args = computed(() => argsOf(form.value.graderArgsText));
-const setArg = (name: string, value: unknown) => {
-  form.value.graderArgsText = withArg(form.value.graderArgsText, name, value);
-};
+const setOption = (name: string, value: unknown) => setArg(form.value, 'graderArgs', name, value);
 
 type IoMethod = 'standard' | 'file';
 const ioMethod = computed<IoMethod>({
   get: () => (usesFileIo(form.value) ? 'file' : 'standard'),
   set: (next) => {
-    if (next === 'file') return setArg('io_method', 'file');
-    let text = withArg(form.value.graderArgsText, 'io_method', undefined);
-    text = withArg(text, 'io_input_file', undefined);
-    form.value.graderArgsText = withArg(text, 'io_output_file', undefined);
+    if (next === 'file') return setOption('io_method', 'file');
+    for (const name of ['io_method', 'io_input_file', 'io_output_file']) setOption(name, undefined);
   },
 });
 const ioOptions = computed(() =>
@@ -39,8 +30,10 @@ const ioOptions = computed(() =>
     description: t(`${key}.io.${value}.description`),
   })),
 );
-const fileName = (name: 'io_input_file' | 'io_output_file') =>
-  typeof args.value[name] === 'string' ? args.value[name] : '';
+const fileName = (name: 'io_input_file' | 'io_output_file') => {
+  const stored = form.value.graderArgs[name];
+  return typeof stored === 'string' ? stored : '';
+};
 </script>
 
 <template>
@@ -71,7 +64,7 @@ const fileName = (name: 'io_input_file' | 'io_output_file') =>
             spellcheck="false"
             :aria-describedby="describedBy"
             :aria-invalid="invalid ? 'true' : undefined"
-            @input="setArg(name, ($event.target as HTMLInputElement).value.trim())"
+            @input="setOption(name, ($event.target as HTMLInputElement).value.trim())"
           />
         </AdminField>
       </div>

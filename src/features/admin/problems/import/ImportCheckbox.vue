@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
 
-/**
- * An import option saved with the form: a checkbox, its label and an optional one-line description; a longer `help`
- * stays behind a "?" button (`helpLabel` names it for screen readers). The `danger` tone is for a choice that loses work:
- * its box and description take the negative colour.
- */
+/** A checkbox for one import option. */
 const model = defineModel<boolean>({ required: true });
 defineProps<{
   label: string;
   description?: string;
+  /** A longer explanation, shown behind a "?" button. */
   help?: string;
+  /** The screen reader name of the "?" button. */
   helpLabel?: string;
   tone?: 'default' | 'danger';
 }>();

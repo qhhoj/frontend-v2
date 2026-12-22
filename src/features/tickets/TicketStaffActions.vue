@@ -4,6 +4,7 @@ import type { TicketDetail } from '@/api/types/tickets';
 import Card from '@/components/ui/Card.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import TextInput from '@/components/ui/TextInput.vue';
+import { parseUsernames } from './ticket-filters';
 import { useTicketPatch } from './use-ticket-patch';
 
 /** The backend's `TICKET_ASSIGNEES_MAX`. */
@@ -11,22 +12,19 @@ const ASSIGNEES_MAX = 20;
 const props = defineProps<{ ticket: TicketDetail }>();
 const currentNames = () => props.ticket.assignees.map((assignee) => assignee.username).join(', ');
 const assigneesText = ref(currentNames());
-/** Set by typing, cleared once a save is accepted: a refetch never overwrites a list being edited. */
+/** Set by typing, cleared once a save of this very list is accepted: a refetch never overwrites a list being edited. */
 const isEdited = ref(false);
 watch(currentNames, (names) => {
   if (!isEdited.value) assigneesText.value = names;
 });
 const { isPending, failureKey, patch } = useTicketPatch(props.ticket.id);
-const assigneeNames = computed(() => splitUsernames(assigneesText.value));
+const assigneeNames = computed(() => parseUsernames(assigneesText.value, ASSIGNEES_MAX + 1));
 const isOverLimit = computed(() => assigneeNames.value.length > ASSIGNEES_MAX);
 
-/** Usernames typed separated by commas or spaces, each once; unlike the list filter, the limit is the backend's 20. */
-function splitUsernames(text: string): string[] {
-  return [...new Set(text.split(/[\s,]+/).filter(Boolean))];
-}
 const saveAssignees = () => {
   if (isOverLimit.value) return;
-  patch({ assignees: assigneeNames.value }, () => (isEdited.value = false));
+  const sent = assigneesText.value;
+  patch({ assignees: assigneeNames.value }, () => (isEdited.value = assigneesText.value !== sent));
 };
 const markGood = () => patch({ isContributive: !props.ticket.isContributive });
 </script>

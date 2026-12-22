@@ -1,26 +1,22 @@
 name: CI
 
 on:
-  # main deploys qhhoj.com, staging deploys staging.qhhoj.com (deploy.yml): both are checked the same way.
   push:
     branches: [main, staging]
   pull_request: { branches: [main, staging] }
-  # Merge queue: the same checks on the queued merge commit, against the queue's base.
   merge_group:
   schedule:
     - cron: '23 3 * * *'
   workflow_dispatch:
 
-# Third-party actions are pinned by commit SHA (the comment names the tag). `npm ci --ignore-scripts`: no dependency's
-# install script runs (none is needed: vue-demi's postinstall only re-selects the Vue 3 build it ships by default).
+# Actions are pinned by commit, and the comment names the tag. No package runs its install script; none needs to.
 env:
   BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'merge_group' && github.event.merge_group.base_sha || github.event.before }}
-  # Pull requests and the merge queue check only what the diff touches; main, the nightly run and manual runs check everything.
+  # Pull requests and the merge queue lint only the changed files. Every other run lints everything.
   DIFF_ONLY: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
 
 jobs:
-  # Pushes that touch only docs or deploy scripts skip the heavy jobs below; a skipped job counts as a
-  # pass, so the run (and the deploy gate waiting on it) stays green. scripts always runs.
+  # A change to docs or deploy scripts alone skips the slow jobs. `check` counts a skipped job as passed.
   changes:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -32,10 +28,10 @@ jobs:
           fetch-depth: 0
       - id: diff
         env:
-          CI_LIGHT_PATHS: '^(.*[.]md|docs/.*|scripts/deploy/.*)$'
+          CI_LIGHT_PATHS: '^(.*[.]md|scripts/deploy/.*)$'
         run: bash scripts/deploy/code-changed.sh "$BASE" >> "$GITHUB_OUTPUT"
 
-  # Deploy-script tests, always.
+  # The tests of the deploy scripts.
   scripts:
     needs: changes
     runs-on: ubuntu-24.04
@@ -44,10 +40,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: bash scripts/deploy/ci-scripts.test.sh
 
-  # lint, typecheck and test run in parallel; each skips (a pass) on docs-only pushes.
-  # ESLint and Prettier: only the changed files on pull requests and in the merge queue (both judge one file at a time;
-  # a tooling or scripts/ change lints everything, see scripts/lint-changed.sh), everything on main and nightly.
-  # Four parallel shards: each lints every fourth file (type-aware ESLint is the slow part); shard 1 also runs Prettier.
+  # ESLint reads types and is slow, so each shard lints every fourth file. Shard 1 also runs Prettier.
   lint:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -71,7 +64,7 @@ jobs:
           LINT_SHARD: ${{ matrix.shard }}/4
         run: bash scripts/lint-changed.sh "$([ "$DIFF_ONLY" = true ] && echo "$BASE")"
 
-  # The repo's own lint rules (lint:tokens, palette, copy, dates, plan-codes), in parallel with ESLint.
+  # Our own rules, in scripts/lint-rules.sh.
   lint-rules:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -98,7 +91,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      # vue-tsc --build is incremental: the newest build info for these dependencies and configs skips unchanged files.
+      # vue-tsc skips the files that did not change since this build info.
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .tsbuild
@@ -106,7 +99,6 @@ jobs:
           restore-keys: tsbuild-${{ hashFiles('package-lock.json', 'tsconfig*.json') }}-
       - run: npm run typecheck
 
-  # The unit tests (time, score and rating math, verdict mapping, the submit path): one runner, all specs.
   test:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -121,8 +113,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
 
-  # Contract with backend-v2: every inline script of the built index.html (what deploys) has its hash in the CSP of
-  # backend main's deploy/nginx/qhhoj.conf. A changed pre-paint script needs its hash merged there first.
+  # nginx blocks an inline script of index.html unless deploy/nginx/qhhoj.conf in backend-v2 holds its hash. A changed
+  # script needs its new hash merged there first.
   csp:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -142,9 +134,9 @@ jobs:
           sparse-checkout: deploy/nginx
       - run: node scripts/deploy/check-csp-hash.mjs dist/index.html backend/deploy/nginx/qhhoj.conf
 
-  # The required status check: green when lint, lint-rules, typecheck, test and csp passed or were skipped.
+  # The one required check: every job above passed or was skipped.
   check:
-    needs: [changes, lint, lint-rules, typecheck, test, csp]
+    needs: [changes, scripts, lint, lint-rules, typecheck, test, csp]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5

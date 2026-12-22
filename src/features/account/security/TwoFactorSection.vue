@@ -2,19 +2,20 @@
 import Card from '@/components/ui/Card.vue';
 import Notice from '@/components/ui/Notice.vue';
 import Chip from '@/components/ui/Chip.vue';
-import { computed, nextTick, ref } from 'vue';
+import { computed, ref } from 'vue';
 import type { SecurityKey } from '@/api/types/account';
 import { translate } from '@/i18n';
 import { useSessionStore } from '@/stores/session.store';
 import AddSecurityKeyForm from './AddSecurityKeyForm.vue';
+import { focusCardHeading } from './focus-card-heading';
 import RegenerateCodesCard from './RegenerateCodesCard.vue';
 import SecurityKeys from './SecurityKeys.vue';
 import TotpEnrollWizard from './TotpEnrollWizard.vue';
 import TotpRow from './TotpRow.vue';
 
 /**
- * Board SetSecurityA "Xác thực hai bước": one row per factor; a flow that needs room opens below as its own card.
- * Only one card is open at a time, and every row is busy while one is.
+ * One row per factor. A flow that needs room opens below as its own card: one at a time, and every
+ * row is busy meanwhile.
  */
 type OpenPanel = 'none' | 'enrol' | 'regenerate' | 'addKey';
 const session = useSessionStore();
@@ -41,15 +42,9 @@ function totpDisabled() {
 }
 /** The wizard's codes step is gone once it closes: the focus goes to this card's heading, not the body. */
 const card = ref<{ $el: HTMLElement } | null>(null);
-/** The card's `h2` takes the focus, so a screen reader reads the heading, not the whole card. */
-function focusHeading() {
-  const heading = card.value?.$el.querySelector<HTMLElement>('h2');
-  heading?.setAttribute('tabindex', '-1');
-  heading?.focus();
-}
 function enrolled() {
   panel.value = 'none';
-  void nextTick(() => focusHeading());
+  void focusCardHeading(card);
 }
 </script>
 

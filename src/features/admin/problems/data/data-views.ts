@@ -1,13 +1,16 @@
 import type { JsonObject } from '@/api/types/problem-data';
 import { advancedChangeCount } from '../../ui/form/editor-view';
-import { argsOf, familyOf } from './checker-config';
+import { familyOf } from './checker-config';
 import { caseBody } from './test-cases';
 import type { DataForm } from './test-cases';
 
 /** Error keys shown in the Basic view: the file names of file input/output (`graderArgs.io_input_file`). */
 export const DATA_BASIC_FIELDS = ['graderArgs'] as const;
 
-/** The checker and grader argument keys the Advanced view edits; others (a custom checker's `type`, file I/O) are Basic or hidden. */
+/**
+ * The checker and grader argument keys the Advanced view edits; others (a custom checker's `type`,
+ * file I/O) are Basic or hidden.
+ */
 const CHECKER_OPTION_KEYS = [
   'precision',
   'split_on',
@@ -19,18 +22,16 @@ const CHECKER_OPTION_KEYS = [
 ];
 const GRADER_OPTION_KEYS = ['allow_main'];
 
-const pickArgs = (text: string, keys: readonly string[]): JsonObject => {
-  const args = argsOf(text);
-  return Object.fromEntries(keys.filter((key) => key in args).map((key) => [key, args[key]]));
-};
+const pickArgs = (args: JsonObject, keys: readonly string[]): JsonObject =>
+  Object.fromEntries(keys.filter((key) => key in args).map((key) => [key, args[key]]));
 
 /** The values the Advanced view edits, each in the shape it is compared in. */
 function advancedValues(form: DataForm) {
   return {
     rule: familyOf(form) === 'stock' ? form.checker : 'standard',
-    checkerOptions: pickArgs(form.checkerArgsText, CHECKER_OPTION_KEYS),
+    checkerOptions: pickArgs(form.checkerArgs, CHECKER_OPTION_KEYS),
     grader: form.grader,
-    graderOptions: pickArgs(form.graderArgsText, GRADER_OPTION_KEYS),
+    graderOptions: pickArgs(form.graderArgs, GRADER_OPTION_KEYS),
     outputLimit: form.outputLimit,
     outputPrefix: form.outputPrefix,
     unicode: form.unicode,

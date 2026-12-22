@@ -3,7 +3,10 @@ import AppButton from '@/components/ui/AppButton.vue';
 import InlineBit from '@/components/InlineBit.vue';
 import { isAnnouncementStreamPaused, reconnectAnnouncementStream } from './use-announcement-feed';
 
-/** "Live updates paused" with a reconnect, while the open announcements stream of `contestKey` (whoever owns it) has given up. */
+/**
+ * "Live updates paused" with a reconnect, while the open announcements stream of `contestKey`
+ * (whoever owns it) has given up.
+ */
 defineProps<{ contestKey: string }>();
 </script>
 

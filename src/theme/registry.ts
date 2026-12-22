@@ -12,10 +12,9 @@ export interface ThemeDefinition {
 }
 
 /**
- * The single source of themes; the first theme of a scheme is that scheme's default. Add a theme: a CSS file in themes/, its import in styles.css, an entry here, its label in both locale files.
- * A new theme also goes into `grounds` in the pre-paint script of index.html; as the default for its scheme it is also listed first here and replaces the fallback id there.
- * A new theme's CSS file also defines every accent preset, and its entry names its own preset in `accent` (see CONTRIBUTING, Add a theme).
- * The ids keep the `clay-` prefix because accounts and browsers store them.
+ * Every theme; the first of a scheme is its default. Ids are stored, so never change one.
+ * To add one: a themes/<id>.css, an import in styles.css, an entry here, both labels, and `grounds`
+ * in index.html (its CSP hash changes).
  */
 export const THEMES: readonly ThemeDefinition[] = [
   { id: 'clay-light', labelKey: 'theme.light', scheme: 'light', accent: 'clay' },
@@ -23,12 +22,13 @@ export const THEMES: readonly ThemeDefinition[] = [
 ];
 
 /**
- * A preference is what the browser or the account's `siteTheme` stores (the backend takes any `^[a-z][a-z0-9-]{0,31}$`):
+ * A preference is what the browser or the account's `siteTheme` stores (the backend takes any
+ * `^[a-z][a-z0-9-]{0,31}$`):
  * a theme id, or `auto`, which follows the device scheme.
  */
 export const AUTO_THEME = 'auto';
 
-/** Values saved before the shadcn look: `light` and `dark` (the first Clay), and the retired Glass themes (2026-11-30). They mean the light, dark or automatic theme. */
+/** Other stored values, mapped to a current theme or to automatic. */
 const LEGACY_PREFERENCES: Record<string, string> = {
   light: 'clay-light',
   dark: 'clay-dark',

@@ -4,7 +4,6 @@
   "note": "“Delete logs of …” (in a person’s summary) removes every row and session of that person. “Delete guest logs” (in the More menu) removes every guest row. Logs are kept for at most 90 days; a CSV export holds at most 100,000 rows, newest first.",
   "anonymousDelete": "Delete guest logs",
   "filters": {
-    "user": "User",
     "ip": "IP (prefix)",
     "ipPlaceholder": "For example 27.69",
     "path": "Path contains",

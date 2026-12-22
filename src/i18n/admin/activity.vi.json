@@ -4,7 +4,6 @@
   "note": "“Xóa nhật ký của …” (trong bảng tóm tắt của một người) xóa mọi dòng và phiên đăng nhập của người đó. “Xóa nhật ký khách” (trong menu Thêm) xóa toàn bộ dòng của khách. Nhật ký giữ tối đa 90 ngày; tệp CSV có tối đa 100 000 dòng, mới nhất trước.",
   "anonymousDelete": "Xóa nhật ký khách",
   "filters": {
-    "user": "Người dùng",
     "ip": "IP (tiền tố)",
     "ipPlaceholder": "Ví dụ 27.69",
     "path": "Đường dẫn chứa",

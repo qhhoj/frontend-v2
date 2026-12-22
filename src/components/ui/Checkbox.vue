@@ -5,15 +5,19 @@ import CheckDraw from './CheckDraw.vue';
 import { CHECKBOX_DISABLED, CHOICE_ROW } from './choice-classes';
 
 /**
- * A yes/no field of a form saved later (a switch is for settings that apply at once): shadcn's `Checkbox`, its label and an optional
- * one-line description, in one 44 px row on touch. Without `label` the box stands alone (a table cell, a bulk select) and
- * the caller names it with `aria-label`. `disabled` cannot toggle or submit, with the muted pair. Extra attributes (`name`,
- * `value`, `required`, `aria-*`) go to the box; `change` fires with the new state after `v-model` updates.
+ * For a yes or no field of a form saved later; a setting that applies at once uses a switch.
+ * Extra attributes go to the box.
  */
 defineOptions({ name: 'UiCheckbox', inheritAttrs: false });
 const model = defineModel<boolean>({ required: true });
 const props = withDefaults(
-  defineProps<{ label?: string; description?: string; disabled?: boolean; inputId?: string }>(),
+  defineProps<{
+    /** Without it, the caller names the box with `aria-label`. */
+    label?: string;
+    description?: string;
+    disabled?: boolean;
+    inputId?: string;
+  }>(),
   { label: undefined, description: undefined, disabled: false, inputId: undefined },
 );
 const emit = defineEmits<{ change: [checked: boolean] }>();
@@ -27,7 +31,8 @@ function update(value: boolean | 'indeterminate') {
 </script>
 
 <template>
-  <!-- The whole row is the label, so the 44 px touch row clicks; a box without text grows 12 px of label padding (not an overlay, so it never covers a neighbour). -->
+  <!-- The whole row is the label, so the 44 px touch row clicks; a box without text grows 12 px of
+       label padding (not an overlay, so it never covers a neighbour). -->
   <label
     :class="[
       CHOICE_ROW,

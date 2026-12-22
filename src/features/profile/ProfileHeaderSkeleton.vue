@@ -2,8 +2,8 @@
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 
 /**
- * Shaped like the loaded header: the avatar, the title, the tier chip and the joined line, then the tabs. Organization chips and
- * own or staff actions are data-dependent and are not drawn.
+ * Shaped like the loaded header: the avatar, the title, the tier chip and the joined line, then the
+ * tabs. Organization chips and own or staff actions are data-dependent and are not drawn.
  */
 const TAB_COUNT = 5;
 </script>

@@ -34,9 +34,9 @@ const { profileData } = await vi.hoisted(async () => {
 vi.mock('@/features/account/profile.queries', () => ({
   useProfileQuery: () => ({ data: profileData }),
 }));
-/** The submit requests only: the router's own `/auth/me` is in `calls` too. */
 /** The result strip reads the new submission. */
 const submittedRow = { 'GET /submissions/sub-9': ok(submissionDetail({ id: 'sub-9' })) };
+/** The submit requests only: the router's own `/auth/me` is in `calls` too. */
 const submitCalls = (calls: ApiCall[]) => calls.filter((call) => call.path.includes('/submit'));
 
 function mountForm(
@@ -344,6 +344,15 @@ describe('resubmit prefill', () => {
     await flushPromises();
     expect(form.languageId.value).toBe(PY3_ID);
     expect(form.source.value).toBe('print(42)\n'); // not replaced by Python's template
+  });
+  it('leaves code typed while the earlier submission was loading', async () => {
+    mockApi(resubmitRoutes(PY3_ID));
+    const { form } = mountForm(problemDetail(), 'sub-1');
+    form.source.value = 'int typed;';
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    await flushPromises();
+    expect(form.source.value).toBe('int typed;');
+    expect(form.languageId.value).toBe(CPP17_ID);
   });
   it('keeps the default language when the old one is no longer allowed, and still shows the code', async () => {
     mockApi(resubmitRoutes('0192a000-0000-7000-8000-0000000000aa'));

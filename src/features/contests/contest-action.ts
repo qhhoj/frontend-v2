@@ -55,7 +55,10 @@ function upcomingAction(facts: ActionFacts): ContestAction {
   return action(facts.registration === 'closed' ? 'registrationClosed' : 'opensLater');
 }
 
-/** Backend `join`: an existing row re-enters (no code), a registered row joins (no code), a new one needs the window and the code. */
+/**
+ * Backend `join`: an existing row re-enters (no code), a registered row joins (no code), a new one
+ * needs the window and the code.
+ */
 function runningAction(facts: ActionFacts): ContestAction {
   if (facts.canSpectate) return action('spectate', newRowNeedsCode(facts));
   if (facts.liveStatus === 'participating') return action('rejoin');
@@ -66,7 +69,10 @@ function runningAction(facts: ActionFacts): ContestAction {
   return action('join', facts.requiresAccessCode);
 }
 
-/** The backend ends a spectating row with the contest, so "Theo dõi" after the end would change nothing: it is only said. */
+/**
+ * The backend ends a spectating row with the contest, so "Theo dõi" after the end would change
+ * nothing: it is only said.
+ */
 function endedAction(facts: ActionFacts): ContestAction {
   if (facts.canSpectate) return action('endedForStaff');
   if (facts.disallowVirtual) return action('virtualDisallowed');
@@ -149,8 +155,7 @@ const LIST_BADGES: Partial<Record<ContestActionKind, string>> = {
 };
 
 /**
- * A list row's button: the detail's action for the same facts, as a link to the detail (a row never joins by itself).
- * A visitor gets the signed-in label: the detail asks them to sign in where the action needs it.
+ * The button of a list row only links to the contest page.
  * `canSpectate` is false because the list does not carry the editor or tester role.
  */
 export function listCallToAction(item: ContestListItem, now: number): ListCallToAction {
@@ -167,7 +172,7 @@ export function listCallToAction(item: ContestListItem, now: number): ListCallTo
   });
   return {
     labelKey: LIST_LABELS[kind],
-    // One primary per view (M-14): only the viewer's current contest; joining or re-entering another stays outline.
+    // One primary per view: only the viewer's current contest; joining or re-entering another stays outline.
     isPrimary: item.viewer?.isCurrent ?? false,
     badgeKey: LIST_BADGES[kind] ?? null,
   };

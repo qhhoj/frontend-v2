@@ -1,7 +1,6 @@
 import type { Schemas } from '../schemas';
 import type { JsonBodyOf } from '../typed';
 
-export type PolygonStatus = Schemas['PolygonStatusResponse'];
 export type PolygonProblem = Schemas['PolygonProblemResponse'];
 export type PolygonPackageState = Schemas['PolygonPackageState'];
 export type PolygonPackageType = Schemas['PolygonPackageType'];

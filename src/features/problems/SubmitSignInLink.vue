@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LogIn } from 'lucide-vue-next';
+import { LogIn } from '@lucide/vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { safeRedirect } from '@/router/safe-redirect';

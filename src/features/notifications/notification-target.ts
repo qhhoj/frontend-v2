@@ -29,7 +29,7 @@ export function probeOf(path: string): (() => Promise<unknown>) | null {
   return () => probe(key);
 }
 
-/** 403 and 404: the viewer can no longer open the target, so the row reads "Thông báo cũ". */
+/** 403 and 404 mean that the viewer cannot open the target. */
 export const isGoneError = (error: unknown): boolean =>
   error instanceof ApiError && (error.status === 403 || error.status === 404);
 

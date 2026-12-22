@@ -16,13 +16,14 @@ import { formatClock, formatDate } from '@/lib/format-date';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 
-/**
- * `virtualRun`: the viewer's running virtual run of this ended contest; the big clock counts its time left.
- * `liveRun`: the viewer's running live participation; its own window (a timed contest) can close before the contest does.
- */
 const props = defineProps<{
   contest: ContestDetail;
+  /** The viewer's running virtual run of this ended contest. The clock counts its time left. */
   virtualRun?: ParticipationSummary | null;
+  /**
+   * The viewer's running live participation. In a timed contest its window can close before the
+   * contest does.
+   */
   liveRun?: ParticipationSummary | null;
 }>();
 const emit = defineEmits<{ elapsed: [] }>();

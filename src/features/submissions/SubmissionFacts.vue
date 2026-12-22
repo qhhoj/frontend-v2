@@ -13,7 +13,10 @@ import { NO_VALUE } from '@/lib/format';
 /** "3 minutes ago" only needs a fresh clock once a minute. */
 const CLOCK_REFRESH_MS = 60_000;
 
-/** The aside card: problem, author, time, language and judge (order in `summary-facts.ts`). Keep `SubmissionFactsSkeleton.vue` in step. */
+/**
+ * The aside card: problem, author, time, language and judge (order in `summary-facts.ts`). Keep
+ * `SubmissionFactsSkeleton.vue` in step.
+ */
 defineProps<{
   submission: SubmissionDetail;
   /** The problem's name when it is readable; the row's own name is the fallback. */

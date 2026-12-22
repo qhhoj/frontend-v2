@@ -9,7 +9,10 @@ const ISSUE_TEXT_KEYS: Record<string, string> = {
   slug_taken: 'orgProblems.errors.slugTaken',
 };
 
-/** The text of a failed organization-problems write: its issue code first, then the generic refusal text with any wait. */
+/**
+ * The text of a failed organization-problems write: its issue code first, then the generic refusal
+ * text with any wait.
+ */
 export function orgFailureText(error: unknown): string {
   const code = Object.keys(ISSUE_TEXT_KEYS).find((candidate) => hasIssueCode(error, candidate));
   return code ? translate(ISSUE_TEXT_KEYS[code]!) : failureTextOf(error);

@@ -17,10 +17,7 @@ import { ROW_CUE_CLASSES } from '@/lib/row-cue';
 import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 
-/**
- * Two running contests at most, as rows with a green start edge (a live contest is a gain: `positive`); the bar and the time
- * left move every 30 s, which is a minute's precision. With none running the card is not drawn: an empty feed is noise on the home page.
- */
+/** The card is not drawn when no contest runs, because an empty feed is noise on the home page. */
 const { data, isPending, error, refetch } = useRunningContestsQuery(2);
 const contests = computed(() => data.value?.items ?? []);
 const now = useNow(30_000);
@@ -40,7 +37,7 @@ const timeLeftOf = (contest: ContestListItem) =>
     :title="$t('home.anon.running')"
   >
     <template #actions>
-      <Chip size="md" class="tabular-nums">{{ contests.length }}</Chip>
+      <Chip size="md" class="tabular-nums">{{ data?.meta.total ?? 0 }}</Chip>
       <SeeAllLink :to="{ name: 'contests' }">{{ $t('home.anon.allContests') }}</SeeAllLink>
     </template>
     <QueryState :loading="isPending" :error="error" @retry="refetch()">

@@ -47,7 +47,10 @@ watch(
 
 const rows = computed(() => logs.data.value?.items ?? []);
 const hasNext = computed(() => !!logs.data.value?.meta.hasMore && page.value < MAX_ACTIVITY_PAGE);
-/** The time and the address sit under the user and the path, so three columns carry five facts and the table never scrolls sideways. */
+/**
+ * The time and the address sit under the user and the path, so three columns carry five facts and
+ * the table never scrolls sideways.
+ */
 const columns = computed<AdminColumn[]>(() => [
   {
     key: 'user',

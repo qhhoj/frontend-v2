@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Copy, Pencil, Trash2 } from 'lucide-vue-next';
+import { Copy, Pencil, Trash2 } from '@lucide/vue';
 import { computed, nextTick, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import type { ShareListItem } from '@/api/types/shares';
@@ -20,11 +20,14 @@ import { useLocaleStore } from '@/stores/locale.store';
 import SettingsLayout from '@/features/account/settings/SettingsLayout.vue';
 import EditShareDialog from './EditShareDialog.vue';
 import { expiryMessage } from './share-expiry';
-import { shareFailureOf } from './share-failure';
+import { shareFailureKey } from './share-failure';
 import { shareUrl } from './share-url';
 import { useDeleteShare, useMySharesQuery } from './shares.queries';
 
-/** `/settings/shares` ("Liên kết của tôi"): the viewer's links, newest first; the row opens the share, "Sửa" (in the row menu) changes title and expiry. */
+/**
+ * `/settings/shares` ("Liên kết của tôi"): the viewer's links, newest first; the row opens the
+ * share, "Sửa" (in the row menu) changes title and expiry.
+ */
 const route = useRoute();
 const locale = useLocaleStore();
 const toast = useToast();
@@ -32,7 +35,10 @@ const page = computed(() => pageFromQuery(route.query.page));
 const { data, isPending, error, refetch } = useMySharesQuery(page);
 const rows = computed(() => data.value?.items ?? []);
 const editing = ref<ShareListItem | null>(null);
-/** The row menu button that led to the dialog: it takes focus back when the dialog closes (the dialog is unmounted by then). */
+/**
+ * The row menu button that led to the dialog: it takes focus back when the dialog closes (the
+ * dialog is unmounted by then).
+ */
 let editOpener: HTMLElement | null = null;
 function openEdit(share: ShareListItem) {
   editOpener = document.querySelector<HTMLElement>(
@@ -89,8 +95,7 @@ async function removeShare() {
     await remove.mutateAsync(deleting.value.code);
     toast.show({ text: translate('share.delete.done') });
   } catch (failure) {
-    const reason = shareFailureOf(failure);
-    failureKey.value = reason.kind === 'other' ? reason.key : 'errors.generic';
+    failureKey.value = shareFailureKey(failure);
   }
   deleting.value = null;
 }

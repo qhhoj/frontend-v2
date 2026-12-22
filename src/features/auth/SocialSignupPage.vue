@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UserRoundPlus } from 'lucide-vue-next';
+import { UserRoundPlus } from '@lucide/vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
@@ -39,8 +39,8 @@ const router = useRouter();
 const session = useSessionStore();
 const afterSignIn = useAfterSignIn(true);
 /**
- * The callback redirects here with the pending signup token (`/register/social?token=`). It is held in memory only:
- * on mount it leaves the address bar, so history and the Referer of later pages never carry it.
+ * The pending signup token from the callback. It stays in memory only and leaves the address bar on
+ * mount, so history and `Referer` never carry it.
  */
 const token = typeof route.query.token === 'string' ? route.query.token : '';
 const form = reactive({
@@ -50,7 +50,8 @@ const form = reactive({
   languageId: undefined as string | undefined,
 });
 const formElement = ref<HTMLFormElement | null>(null);
-// The email and the language have no input: their issues (`email_taken`, a language gone meanwhile) land in the summary.
+// The email and the language have no input: their issues (`email_taken`, a language gone meanwhile)
+// land in the summary.
 const { pending, error, fieldErrors, summary, run, dismiss, focusFirstInvalid } = useAuthAction(
   formElement,
   ['username', 'password', 'organizationId'],
@@ -65,7 +66,10 @@ const emailTaken = () =>
   error.value instanceof ApiError &&
   error.value.issues.some(({ field, code }) => field === 'email' && code === 'email_taken');
 
-/** A refused token and a linked identity are final (the token is spent); so is the provider's address, which this page cannot change. */
+/**
+ * A refused token and a linked identity are final (the token is spent); so is the provider's
+ * address, which this page cannot change.
+ */
 const endReason = computed<EndReason | null>(() => {
   if (!token || failedWith('invalid_token')) return 'token';
   if (failedWith('conflict') && !hasIssueCode(error.value, 'busy')) return 'linked';

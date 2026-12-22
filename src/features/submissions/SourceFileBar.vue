@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Download, ExternalLink } from 'lucide-vue-next';
+import { Download, ExternalLink } from '@lucide/vue';
 import { computed } from 'vue';
 import { API_BASE } from '@/api/client';
 import CopyButton from '@/components/CopyButton.vue';
@@ -8,7 +8,10 @@ import AppButton from '@/components/ui/AppButton.vue';
 import { formatFileSize } from '@/lib/format';
 import { sourceLineCount } from '@/lib/source';
 
-/** The file under the code (kept when the code is folded): its name, language, size and the three things to do with the file. */
+/**
+ * The file under the code (kept when the code is folded): its name, language, size and the three
+ * things to do with the file.
+ */
 const props = defineProps<{
   /** The submission whose source this is. */
   id: string;

@@ -13,8 +13,10 @@ function showValue(value: unknown): string {
   return typeof value === 'string' ? value : JSON.stringify(value);
 }
 
-/** A scalar key keeps its one value under `value`; a multi-field key keeps a map of its fields. */
-/** A sealed side has no fields to show: its one `set` answers every field, such as the event names of webhooks. */
+/**
+ * A scalar key keeps its one value under `value`; a multi-field key keeps a map of its fields. A
+ * sealed side has no fields to show: its one `set` answers every field.
+ */
 const fieldOf = (side: unknown, field: string) =>
   isSealed(side) || field === 'value' ? side : (side as Record<string, unknown> | null)?.[field];
 

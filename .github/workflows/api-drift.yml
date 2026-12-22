@@ -1,11 +1,7 @@
 name: API drift
 
-# The snapshot in src/api/generated must equal the openapi.json of some backend release among the last 30
-# (newest first): the frontend may never use API shapes that no released backend has. A new release does not
-# turn open PRs red; a snapshot older than the latest release only prints a notice. Red here means the
-# snapshot matches no recent release: it is unreleased or hand-edited. Check out a release tag in
-# ../backend-v2, run `npm run api:gen` and fix the typecheck. A PR that needs unreleased backend changes
-# waits for that release.
+# src/api/generated/openapi.json must equal the one of a recent backend release, so the frontend never uses an API
+# that is not released. If this fails: check out a release tag in ../backend-v2, run `npm run api:gen`, fix the types.
 
 on:
   pull_request: { branches: [main, staging] }

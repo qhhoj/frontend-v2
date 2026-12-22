@@ -1,9 +1,8 @@
 import { DEFAULT_LOCALE, i18n, translate } from '@/i18n';
 
 /**
- * The backend stores each notification title already rendered in Vietnamese (libs/community/src/ticket-notifications.ts,
- * notifications/notification-draft.ts, quota-warning.notifier.ts). Until it sends structured data, the SPA recognises the
- * title of each kind and rebuilds it from `notifications.titles.<name>` in the reader's language.
+ * The backend stores each title in Vietnamese. The SPA recognises each kind and rebuilds the title
+ * in the reader's language.
  */
 const TITLE_PATTERNS: ReadonlyArray<{ kind: string; pattern: RegExp; name: string }> = [
   { kind: 'ticket-new', pattern: /^Phiếu hỗ trợ mới: (?<name>.+)$/su, name: 'ticketNew' },
@@ -42,7 +41,10 @@ const TITLE_PATTERNS: ReadonlyArray<{ kind: string; pattern: RegExp; name: strin
   },
 ];
 
-/** The `notifications.titles.<name>` key and `{name}` parameter that rebuild a stored Vietnamese title; null when the title is not one this build knows. */
+/**
+ * The `notifications.titles.<name>` key and `{name}` parameter that rebuild a stored Vietnamese
+ * title; null when the title is not one this build knows.
+ */
 export function titleTemplateOf(
   kind: string,
   title: string,
@@ -55,7 +57,10 @@ export function titleTemplateOf(
   return null;
 }
 
-/** The title in the reader's language: as stored in Vietnamese, or rebuilt from its template in English (a title this build does not know stays as stored). */
+/**
+ * The title in the reader's language: as stored in Vietnamese, or rebuilt from its template in
+ * English (a title this build does not know stays as stored).
+ */
 export function localizedTitle(item: { kind: string; title: string }): string {
   if (i18n.global.locale.value === DEFAULT_LOCALE) return item.title;
   const template = titleTemplateOf(item.kind, item.title);

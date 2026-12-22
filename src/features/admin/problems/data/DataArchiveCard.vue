@@ -2,14 +2,17 @@
 import { computed, ref } from 'vue';
 import { problemDataFileUrl } from '@/api/problem-data.api';
 import type { ProblemData } from '@/api/types/problem-data';
-import { Eye } from 'lucide-vue-next';
+import { Eye } from '@lucide/vue';
 import { buttonClass } from '../../ui/controls';
 import AdminChip from '../../ui/AdminChip.vue';
 import AdminFormSection from '../../ui/form/AdminFormSection.vue';
 import InitYamlDialog from './InitYamlDialog.vue';
 import { ARCHIVE_PREVIEW_COUNT } from './test-cases';
 
-/** The data card's first section: the archive, its init.yml and file names, and the upload; sections after it come in the slot. */
+/**
+ * The data card's first section: the archive, its init.yml and file names, and the upload; sections
+ * after it come in the slot.
+ */
 const props = defineProps<{ code: string; data: ProblemData }>();
 const isInitShown = ref(false);
 const previewFiles = computed(() => props.data.archiveFiles.slice(0, ARCHIVE_PREVIEW_COUNT));

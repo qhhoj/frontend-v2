@@ -8,10 +8,16 @@ import AdminStatus from '../ui/AdminStatus.vue';
 import { BUTTON } from '../ui/controls';
 
 const props = defineProps<{ username: string; email: string }>();
-/** Without an address there is nowhere to send the link: the button stays focusable but inert, and the note above says why. */
+/**
+ * Without an address there is nowhere to send the link: the button stays focusable but inert, and
+ * the note above says why.
+ */
 const noEmail = computed(() => !props.email);
 const send = useAdminMutation({ mutate: () => sendUserResetLink(props.username) });
-/** An inactive account or a missing address carries an issue code; anything else (mail off, too many links) its error text. */
+/**
+ * An inactive account or a missing address carries an issue code; anything else (mail off, too many
+ * links) its error text.
+ */
 const refusal = computed(() => {
   const error = send.failure.value;
   if (error === null) return null;

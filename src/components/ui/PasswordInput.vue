@@ -1,13 +1,10 @@
 <script setup lang="ts">
-import { Eye, EyeOff } from 'lucide-vue-next';
+import { Eye, EyeOff } from '@lucide/vue';
 import { ref } from 'vue';
 import { InputGroupButton } from '@/components/shadcn/input-group';
 import TextInput from './TextInput.vue';
 
-/**
- * A `TextInput` for a password with the "show" eye at its right (an `InputGroupButton`, `aria-pressed`, 44 px on touch). Extra
- * attributes (`autocomplete`, `name`, `required`) go to the input; inside a `FormField` it takes the field's id and description.
- */
+/** A `TextInput` for a password with a show button. Extra attributes go to the input. */
 defineOptions({ inheritAttrs: false });
 const model = defineModel<string>({ required: true });
 const isShown = ref(false);

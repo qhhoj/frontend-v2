@@ -4,7 +4,10 @@ import { useSessionStore } from '@/stores/session.store';
 import { canUseAdmin } from '../admin-access';
 import { auditObjectLink } from './audit';
 
-/** Where an entry's object opens, only when the viewer may open that admin screen: otherwise it shows as plain text, never a link to the forbidden page. */
+/**
+ * Where an entry's object opens, only when the viewer may open that admin screen: otherwise it
+ * shows as plain text, never a link to the forbidden page.
+ */
 export function useAuditLinkOf() {
   const router = useRouter();
   const session = useSessionStore();

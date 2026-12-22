@@ -5,6 +5,7 @@ import type { MintedFeedKey } from '@/api/types/contest-ops';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import CopyButton from '@/components/CopyButton.vue';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import AdminBit from '../../shell/AdminBit.vue';
 import { absoluteUrl } from './feed-key';
@@ -55,7 +56,9 @@ const rows = computed(() => [
       {{
         $t('admin.contestData.feed.reveal.meta', {
           mode: $t(`admin.contestData.feed.modes.${minted.mode}`),
-          expiresAt: formatDate(minted.expiresAt, 'datetime', locale.locale),
+          expiresAt: formatDate(minted.expiresAt, 'datetime', locale.locale, {
+            timeZone: SITE_TIME_ZONE,
+          }),
         })
       }}
     </p>

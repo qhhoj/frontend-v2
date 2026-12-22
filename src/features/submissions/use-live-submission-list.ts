@@ -7,6 +7,7 @@ import { useViewerId } from '@/stores/use-viewer-id';
 import { createFrameSummary } from './frame-summary';
 import { useAnnouncer, useListFilterKey, useNewRowBaseline } from './live-list-state';
 import { createListPasses } from './live-passes';
+import { scopeApiQuery, scopeQueryKey } from './list/submission-scope';
 import type { SubmissionScope } from './list/submission-scope';
 import type { SubmissionFilters } from './use-submission-filters';
 
@@ -34,7 +35,7 @@ type FrameSummaryTally = ReturnType<typeof createFrameSummary>;
  * `forgetPendingWork` drops the tally and the window; a closed stream does it too.
  */
 function useSettledFeed(
-  enabled: Ref<boolean>,
+  { enabled, scope, filters }: Pick<LiveSubmissionListOptions, 'enabled' | 'scope' | 'filters'>,
   frames: FrameSummaryTally,
   hooks: { pass: () => Promise<void>; onForget: () => void },
 ) {
@@ -51,14 +52,17 @@ function useSettledFeed(
     enabled.value ? { route: '/events/submissions' as const, viewer: viewer.value } : null;
   const feed = useLiveStream(target, {
     frames: { queued: onFrame, processing: onFrame, 'grading-begin': onFrame, done: onFrame },
+    /** Frames were missed (an outage, or the server dropped some): the shown page is read again. */
+    cacheKey: () =>
+      scopeQueryKey(scope.value, viewer.value, scopeApiQuery(scope.value, filters.value)),
     onClose: forgetPendingWork,
   });
   return { feed, forgetPendingWork };
 }
 
 /**
- * Keeps the submission list current from the public feed (it only says ids and status, so a pass reads the list).
- * Page 1 takes new rows in place; a later page only learns how many rows arrived above it (`newCount`).
+ * Keeps the list current from the public feed. Page 1 takes new rows in place, and a later page
+ * only counts them in `newCount`.
  */
 export function useLiveSubmissionList(options: LiveSubmissionListOptions) {
   const { filters, rows } = options;
@@ -78,7 +82,7 @@ export function useLiveSubmissionList(options: LiveSubmissionListOptions) {
     currentGeneration: () => generation,
   });
 
-  const { feed, forgetPendingWork } = useSettledFeed(options.enabled, frames, {
+  const { feed, forgetPendingWork } = useSettledFeed(options, frames, {
     pass: () => passes.run(frames.take()),
     onForget: () => (generation += 1),
   });
@@ -97,9 +101,6 @@ export function useLiveSubmissionList(options: LiveSubmissionListOptions) {
       baseline.reset();
       options.goToFirstPage();
     },
-    reconnect() {
-      feed.reconnect();
-      void options.refetchRows();
-    },
+    reconnect: () => feed.reconnect(),
   };
 }

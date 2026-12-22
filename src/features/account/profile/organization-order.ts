@@ -1,4 +1,7 @@
-/** A copy of `items` with the item at `index` swapped with its neighbour (`-1` up, `+1` down); unchanged at either end. */
+/**
+ * A copy of `items` with the item at `index` swapped with its neighbour (`-1` up, `+1` down);
+ * unchanged at either end.
+ */
 export function moveItem<Item>(items: readonly Item[], index: number, offset: -1 | 1): Item[] {
   const moved = [...items];
   const target = index + offset;

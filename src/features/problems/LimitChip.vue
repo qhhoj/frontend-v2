@@ -2,10 +2,7 @@
 import type { Component } from 'vue';
 import { BADGE_CLASSES } from '@/components/ui/badge-classes';
 
-/**
- * A limit of the problem (time, memory, points) as a pill in the limit's own tone. Same shape as `Chip size="md"`; the kit chip
- * has no limit tones, so this one wears the limit token pairs itself. The icon and the value say it; colour repeats it.
- */
+/** A limit of the problem as a pill in its own colour. The kit `Chip` has no tones for limits. */
 type Kind = 'time' | 'memory' | 'points';
 defineProps<{ kind: Kind; icon: Component }>();
 const TONES: Record<Kind, string> = {

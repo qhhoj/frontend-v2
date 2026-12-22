@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MessageSquareText } from 'lucide-vue-next';
+import { MessageSquareText } from '@lucide/vue';
 import { computed, ref, useId } from 'vue';
 import type { CannedReply } from '@/api/types/tickets';
 import EmptyState from '@/components/EmptyState.vue';

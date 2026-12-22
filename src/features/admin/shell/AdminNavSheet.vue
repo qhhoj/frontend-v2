@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { House, X } from 'lucide-vue-next';
+import { House, X } from '@lucide/vue';
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 import LocaleToggle from '@/features/shell/LocaleToggle.vue';
 import AdminNav from './AdminNav.vue';

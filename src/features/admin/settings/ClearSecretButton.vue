@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Trash2 } from 'lucide-vue-next';
+import { Trash2 } from '@lucide/vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { updateSetting } from '@/api/settings-admin.api';
 import type { Setting } from '@/api/types/settings-admin';
-import { failureTextOf } from '../ui/admin-errors';
 import { BUTTON } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import { clearConsequences, clearValueOf } from './setting-clear';
@@ -45,6 +44,7 @@ function open() {
         : t('admin.settings.clear.confirm', { name })
     "
     :busy="clearing.isPending.value"
+    :error="clearing.refusal.value?.line"
     @confirm="clearing.run()"
   >
     <p>{{ t('admin.settings.clear.lead', { key: setting.key }) }}</p>
@@ -53,10 +53,5 @@ function open() {
         {{ t(`admin.settings.clear.consequences.${id}`) }}
       </li>
     </ul>
-    <template #error>
-      <p v-if="clearing.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(clearing.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

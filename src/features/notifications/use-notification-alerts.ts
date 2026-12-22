@@ -12,13 +12,15 @@ export const unreadBadge = (count: number, locale: Locale): string => {
   return count > BADGE_MAX ? `${BADGE_MAX}+` : formatNumber(count, locale);
 };
 
-/** The gap between emptying and refilling the region: shorter than a frame and browsers merge the two, so an identical text goes unread. */
+/**
+ * The gap between emptying and refilling the region: shorter than a frame and browsers merge the
+ * two, so an identical text goes unread.
+ */
 const REANNOUNCE_GAP_MS = 100;
 
 /**
- * What the page hears about notifications, whichever control shows them (the bell from `md`, the menu sheet on a phone):
- * the tab's live stream, the unread count, and a polite "2 thông báo mới" when the count rises (counts only, never per
- * row). Mounted once, by the header.
+ * The live stream, the unread count and a polite announcement when the count rises. Mount it once,
+ * in the header.
  */
 export function useNotificationAlerts() {
   useNotificationStream();

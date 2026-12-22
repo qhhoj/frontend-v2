@@ -1,7 +1,5 @@
-/*
- * Admin layout sizes. The density tokens (--qa-row, --qa-control, --qa-chip, --qa-gap) live in theme/tokens.css so they exist
- * before this lazy chunk loads; this file keeps what only the admin shell needs.
- */
+/* Sizes that only the admin shell needs. The density tokens live in `theme/tokens.css`, so they
+   exist without this lazy chunk. */
 :root {
   --qa-sidebar: 248px;
   /* The content column's side padding; a sticky bar bleeds to the edges with -mx-(--qa-gutter) px-(--qa-gutter). */
@@ -15,7 +13,7 @@
 }
 
 /*
- * Admin scope for the shared control tokens (docs/design-language.md): 12 px control corners and the small control height.
+ * Admin scope for the shared control tokens: 12 px control corners and the small control height.
  * AdminShell puts the class on <html> while it is mounted, so teleported dialogs are inside the scope.
  */
 .qh-admin {

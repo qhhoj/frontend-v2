@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Plus } from 'lucide-vue-next';
+import { Plus } from '@lucide/vue';
 import EmptyState from '@/components/EmptyState.vue';
 import Card from '@/components/ui/Card.vue';
 import SearchInput from '@/components/ui/SearchInput.vue';
@@ -11,10 +11,7 @@ import { PHASE_ORDER, useContestListFilters } from '@/features/contests/use-cont
 import { useDebouncedText } from '@/lib/use-debounced-text';
 import { useOrganization } from './use-organization';
 
-/**
- * The organization's contests: the /contests groups, narrowed by the API to this organization. Whoever may create contests
- * for it gets "Tạo kỳ thi", also in the empty state; the rows carry a pencil on the contests the viewer edits.
- */
+/** The /contests groups, filtered by the API to this organization. */
 const { slug, query: organizationQuery } = useOrganization();
 const organizationId = computed(() => organizationQuery.data.value?.id);
 const canCreate = computed(() => organizationQuery.data.value?.viewer?.canCreateContest === true);

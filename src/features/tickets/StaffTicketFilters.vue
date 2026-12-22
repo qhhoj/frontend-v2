@@ -6,22 +6,26 @@ import FormField from '@/components/ui/FormField.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { parseUsernames, routeQueryFromFilters } from './ticket-filters';
 
-/** Creator and assignee filters, the panel of `TicketFilterNav` for holders of `judge.change_ticket`; they apply on Enter and on blur. */
+/**
+ * Creator and assignee filters, the panel of `TicketFilterNav` for holders of
+ * `judge.change_ticket`; a changed one applies on Enter and on blur.
+ */
 const props = defineProps<{ filters: TicketListQuery }>();
 const router = useRouter();
 const creatorText = ref(props.filters.user.join(', '));
 const assigneeText = ref(props.filters.assignee.join(', '));
 
-const apply = () =>
-  router.push({
+function apply() {
+  const user = parseUsernames(creatorText.value);
+  const assignee = parseUsernames(assigneeText.value);
+  const isUnchanged =
+    user.join() === props.filters.user.join() && assignee.join() === props.filters.assignee.join();
+  if (isUnchanged) return;
+  void router.push({
     name: 'tickets',
-    query: routeQueryFromFilters({
-      ...props.filters,
-      user: parseUsernames(creatorText.value),
-      assignee: parseUsernames(assigneeText.value),
-      page: 1,
-    }),
+    query: routeQueryFromFilters({ ...props.filters, user, assignee, page: 1 }),
   });
+}
 </script>
 
 <template>

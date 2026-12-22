@@ -1,5 +1,5 @@
-/* transitions.dev 36 number subtle change (.claude/skills/transitions-dev/36-number-subtle-change.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* As recipe; `both` fill is `backwards`/`forwards` so the digits have no hidden resting state, and low power hides the old digit. */
+/* The transitions.dev subtle number change recipe, with the motion tokens of theme/motion.css. */
+/* The digits have no hidden resting state, and low power hides the old digit. */
 :root {
   --subtle-dur: 455ms;
   --subtle-distance: 0.14em;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { ANNOUNCEMENT_FIRST_PAGE } from '@/api/contests.api';
@@ -15,10 +15,8 @@ import { alertedAnnouncement } from './announcement-alert';
 import { useStreamedContest } from './use-streamed-contest';
 
 /**
- * The announcements of the contest the viewer is in reach every page. The app shell owns that contest's stream (its
- * contest pages leave it to the shell, `useStreamedContest`) and shows the newest unread announcement in a polite live
- * region: a toast at the bottom right on a computer, a one-row banner under the contest bar on a phone. It goes once read
- * (the Announcements tab marks it) or closed; a close is kept in storage like the read mark.
+ * Shows the newest unread announcement of the viewer's contest on every page, until it is read or
+ * closed. The close is kept in storage.
  */
 const streamed = useStreamedContest();
 const route = useRoute();
@@ -64,9 +62,8 @@ const announcementsTab = computed(() => ({
 </script>
 
 <template>
-  <!-- One polite region, there before anything arrives: the alert and the paused notice are spoken as they appear, and on the
-       Announcements tab (no alert there) the new title is. Nothing in it times out. On a computer the region is the corner
-       where the notice stacks above the toast. -->
+  <!-- The live region exists before anything arrives, so that the alert, the paused notice and new
+       titles are spoken. -->
   <div
     v-if="streamed.contest.value"
     data-testid="contest-announcement-live"

@@ -1,16 +1,7 @@
 /**
- * "Tạo test từ gói zip": pairs the archive's input files with its output files, one test per pair.
- *
- * Naming rules (by the file's own name, case-insensitive; the folder path is kept and must match):
- * - input: the name ends in `.in` or `.inp`, or starts with `input`;
- * - output: the name ends in `.out`, `.ans` or `.ok`, or starts with `output`;
- * - an extension decides first (`output.in` is an input), the `input`/`output` prefix only when no listed extension;
- * - the pairing key is the folder plus the name without its last extension and without a leading `input`/`output`
- *   (`1.in` ↔ `1.out`, `test01/bai.inp` ↔ `test01/bai.out`, `input1.txt` ↔ `output1.txt`, `input1.in` ↔ `output1.out`,
- *   `test01/input.txt` ↔ `test01/output.txt`), compared case-insensitively;
- * - two files of one side on one key: the first in `.in`, `.inp`, `input*` (inputs) or `.out`, `.ans`, `.ok`, `output*`
- *   (outputs) order wins, the other is left unpaired;
- * - `__MACOSX/` entries and dot files are ignored; every other file is listed as unpaired or as an other file.
+ * Pairs the archive's input and output files into tests, by folder and name without the extension
+ * and the `input`/`output` prefix. Case does not matter.
+ * An extension (`.in`, `.inp`, `.out`, `.ans`, `.ok`) decides the side before the prefix does.
  */
 
 export interface FilePair {

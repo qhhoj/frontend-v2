@@ -4,9 +4,8 @@ import type { JsonBodyOf, QueryOf, StreamData } from '../typed';
 export type SubmissionStatus = Schemas['SubmissionStatus'];
 export type SubmissionResult = Schemas['SubmissionResult'];
 /**
- * The phase of every status, so a status the backend adds is a type error until it is placed: `judging` is still being
- * judged; `waiting` (`PD`, a final-only contest) waits for the final judging and emits no events; `finished` never
- * changes again on its own.
+ * A status that the backend adds is a type error until it is placed here. `waiting` waits for the
+ * final judging and emits no events.
  */
 const STATUS_PHASE: Record<SubmissionStatus, 'judging' | 'waiting' | 'finished'> = {
   QU: 'judging',
@@ -30,8 +29,6 @@ export type SubmissionListItem = Schemas['SubmissionListItemResponse'];
 export type SubmissionDetail = Schemas['SubmissionDetailResponse'];
 /** Whether the source endpoint answers this viewer: `granted`, else why not. */
 export type SourceAccess = SubmissionDetail['sourceAccess'];
-/** The action flags for the signed-in viewer. */
-export type SubmissionViewer = Schemas['SubmissionViewerResponse'];
 
 /** Contest lists repeat `status` with QU/P/G (being judged) and PD (waiting for the final judging). */
 export type SubmissionListQuery = QueryOf<'/submissions'>;
@@ -49,7 +46,6 @@ export type SubmissionFeedEvent = StreamData<'/events/submissions', 'queued'>;
 export type SubmissionCase = Schemas['SubmissionCaseResponse'];
 export type CaseStatus = SubmissionCase['status'];
 export type SubmissionBatch = Schemas['SubmissionBatchResponse'];
-export type SubmissionSource = Schemas['SubmissionSourceResponse'];
 export type SubmissionStats = Schemas['SubmissionStatsResponse'];
 
 /** Every result in display order, so a result the backend adds is a type error until it is listed. */

@@ -6,11 +6,11 @@ import { eslintImportBlocks } from './scripts/wrapper-imports.mjs';
 
 export default defineConfigWithVueTs(
   {
-    // src/components/shadcn/ is shadcn-vue's generated source: kept as the CLI writes it, so `shadcn-vue diff` stays readable.
+    // src/components/shadcn/ is shadcn-vue's generated source: kept as the CLI writes it, so
+    // `shadcn-vue diff` stays readable.
     ignores: [
       'dist/',
       'coverage/',
-      'docs/',
       'src/api/generated/',
       'src/components/shadcn/',
       '.superpowers/',
@@ -28,7 +28,7 @@ export default defineConfigWithVueTs(
       'vue/multi-word-component-names': ['error', { ignores: ['App'] }],
     },
   },
-  // Old wrappers: a file may keep the imports its raw-element baseline counts (docs/wrapper-migration.md).
+  // Old wrappers: a file may keep the imports its raw-element baseline counts.
   ...eslintImportBlocks(readBaselines().merged),
   skipFormatting,
 );

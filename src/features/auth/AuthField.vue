@@ -18,7 +18,10 @@ const props = withDefaults(
     hint?: string;
     /** Ids of extra elements that describe the input (a strength meter, the username line). */
     describedBy?: string;
-    /** A verdict that is not an error text: the username line's free (positive) or taken (negative). Colour only, so the caller's text must say which. */
+    /**
+     * A verdict that is not an error text: the username line's free (positive) or taken (negative).
+     * Colour only, so the caller's text must say which.
+     */
     tone?: 'positive' | 'negative';
     /** The input's id, when a page links to it (the profile's error summary); generated when left out. */
     id?: string;
@@ -44,7 +47,10 @@ const invalid = computed(() => Boolean(props.error) || props.tone === 'negative'
 const extraDescribedBy = computed(
   () => [props.hint && hintId, props.describedBy].filter(Boolean).join(' ') || undefined,
 );
-/** A free or taken username line colours the frame (`!` beats the kit's own border colour); a plain error is the kit's. */
+/**
+ * A free or taken username line colours the frame (`!` beats the kit's own border colour); a plain
+ * error is the kit's.
+ */
 const TONE_BORDERS = { positive: 'border-positive!', negative: 'border-destructive!' } as const;
 const toneClass = computed(() => (props.tone ? TONE_BORDERS[props.tone] : undefined));
 </script>

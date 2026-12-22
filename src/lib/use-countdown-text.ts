@@ -24,10 +24,7 @@ export function daysHoursText(
   );
 }
 
-/**
- * Time left, one way for every countdown: days and hours from 48 hours, `HH:MM:SS` below. Ranking cells use
- * the same wording from 100 hours instead (ranking-cells.ts): their `H:MM:SS` fits the cell up to 99:59:59.
- */
+/** Days and hours from 48 hours, `HH:MM:SS` below. Ranking cells switch at 100 hours instead. */
 export function useCountdownText() {
   const { t } = useI18n();
   return (seconds: number): string => {

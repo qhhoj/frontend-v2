@@ -2,7 +2,8 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { ArrowUpRight, Check, Copy, Globe, Lightbulb, Lock, Minus, Users } from 'lucide-vue-next';
+import { ArrowUpRight, Check, Copy, Globe, Lightbulb, Lock, Minus, Users } from '@lucide/vue';
+import { loadErrorOf } from '@/api/load-error';
 import type { EditableProblem } from '@/api/types/problem-editing';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
@@ -32,12 +33,15 @@ const problem = useEditableProblemQuery(code);
 const meta = useProblemEditingMetaQuery();
 const tab = computed(() => problemTabOf(route.name));
 const body = computed(() => problemTabComponent(tab.value.id));
-const isMissing = computed(() => isNotFound(problem.error.value));
+const isMissing = computed(() => isNotFound(loadErrorOf(problem)));
 const canEdit = computed(() => Boolean(problem.data.value?.canEdit && problem.data.value.editor));
 const canClone = computed(() => canEdit.value && can('judge.clone_problem'));
 const isCloneOpen = ref(false);
 
-/** The header's status chip: public (or shown to organization members only), a suggestion still under review, or private. */
+/**
+ * The header's status chip: public (or shown to organization members only), a suggestion still
+ * under review, or private.
+ */
 function statusOf(detail: EditableProblem): { key: string; tone: ChipTone; icon: typeof Globe } {
   if (detail.isPublic && detail.isOrganizationPrivate) {
     return { key: 'members', tone: 'success', icon: Users };
@@ -68,7 +72,10 @@ const previousPaddingTop = root.style.scrollPaddingTop;
 onMounted(() => (root.style.scrollPaddingTop = '3.5rem'));
 onBeforeUnmount(() => (root.style.scrollPaddingTop = previousPaddingTop));
 
-/** The trail leads with the nav's group and screen, then the problem's code; below `md` the nearest link is the back link. */
+/**
+ * The trail leads with the nav's group and screen, then the problem's code; below `md` the nearest
+ * link is the back link.
+ */
 const crumbs = computed(() => [...navCrumbsOf(route.path, t), { label: code.value, mono: true }]);
 const back = computed(() => {
   const target = crumbs.value.filter((crumb) => 'to' in crumb && crumb.to).at(-1);
@@ -99,7 +106,7 @@ const retry = () => {
     <QueryState
       v-else
       :loading="problem.isPending.value || meta.isPending.value"
-      :error="problem.error.value ?? meta.error.value"
+      :error="loadErrorOf(problem, meta)"
       @retry="retry"
     >
       <template #skeleton>
@@ -161,12 +168,11 @@ const retry = () => {
         </p>
         <component
           :is="body"
-          v-else-if="body"
+          v-else
           :key="code"
           :problem="problem.data.value"
           :meta="meta.data.value"
         />
-        <p v-else class="text-muted-foreground">{{ $t('admin.shell.placeholder') }}</p>
         <ProblemCloneDialog v-if="canClone" v-model:visible="isCloneOpen" :code="code" />
       </template>
     </QueryState>

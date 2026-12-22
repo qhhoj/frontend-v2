@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Smartphone } from 'lucide-vue-next';
+import { Smartphone } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -8,7 +8,10 @@ import { useSessionStore } from '@/stores/session.store';
 import DisableTotpDialog from './DisableTotpDialog.vue';
 import { useScratchCodesRemainingQuery } from './security.queries';
 
-/** The authenticator-app row of "Xác thực hai bước" (boards SetSecurityA and B). `busy`: a wizard or the regenerate card is open. */
+/**
+ * The authenticator-app row of the two-factor section. `busy`: a wizard or the regenerate card is
+ * open.
+ */
 defineProps<{ busy: boolean }>();
 const emit = defineEmits<{ enable: []; regenerate: []; disabled: [] }>();
 const session = useSessionStore();

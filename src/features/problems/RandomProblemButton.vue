@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { toRef } from 'vue';
-import { Zap } from 'lucide-vue-next';
+import { Zap } from '@lucide/vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import type { ProblemFilters } from './use-problem-filters';
 import { useRandomProblem } from './use-random-problem';
 
-/** A rare pick: a ghost icon at the end of the filter bar, so the search and the list keep the eye (one solid button per screen). */
+/**
+ * A rare pick: a ghost icon at the end of the filter bar, so the search and the list keep the eye
+ * (one solid button per screen).
+ */
 const props = defineProps<{ filters: ProblemFilters }>();
 const { open, pending, missing, failed } = useRandomProblem(toRef(props, 'filters'));
 </script>

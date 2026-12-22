@@ -5,6 +5,7 @@ import type {
   UserAccess,
   UserAccessChange,
 } from '@/api/types/users-admin';
+import { matchesSearch } from '@/lib/matches-search';
 
 /** The access form: role ids, direct codenames and the two flags. */
 export interface AccessForm {
@@ -27,7 +28,10 @@ export const setDelta = (current: readonly string[], next: readonly string[]) =>
   remove: current.filter((item) => !next.includes(item)),
 });
 
-/** What the form changes, as the add/remove body the backend applies on top of the stored access (so a role granted meanwhile stays). Pure. */
+/**
+ * What the form changes, as the add/remove body the backend applies on top of the stored access (so
+ * a role granted meanwhile stays). Pure.
+ */
 export function accessChangeOf(access: UserAccess, form: AccessForm): UserAccessChange {
   const before = accessFormOf(access);
   const groups = setDelta(before.groups, form.groups);
@@ -53,14 +57,17 @@ export function inheritedFrom(
   return via;
 }
 
-/** Catalog row, or a held legacy codename the catalog no longer lists (category `other`). */
+/** A catalog row, or a held codename that the catalog does not list (category `other`). */
 export interface ChecklistItem {
   codename: string;
   label: string;
   category: PermissionCategory | 'other';
 }
 
-/** The catalog plus held legacy codenames, filtered by `search` (label or codename, case-insensitive) and grouped by category in catalog order. Pure. */
+/**
+ * The catalog plus held codenames it does not list, filtered by label or codename and grouped by
+ * category in catalog order.
+ */
 export function checklistGroups(
   catalog: readonly PermissionEntry[],
   held: readonly string[],
@@ -74,13 +81,7 @@ export function checklistGroups(
       .filter((code) => !known.has(code))
       .map((codename) => ({ codename, label: codename, category: 'other' as const })),
   ];
-  const needle = search.trim().toLowerCase();
-  const shown = needle
-    ? items.filter(
-        (item) =>
-          item.label.toLowerCase().includes(needle) || item.codename.toLowerCase().includes(needle),
-      )
-    : items;
+  const shown = items.filter((item) => matchesSearch(search, item.label, item.codename));
   const groups = new Map<ChecklistItem['category'], ChecklistItem[]>();
   for (const item of shown) groups.set(item.category, [...(groups.get(item.category) ?? []), item]);
   return [...groups].map(([category, grouped]) => ({ category, items: grouped }));

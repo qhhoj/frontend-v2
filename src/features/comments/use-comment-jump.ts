@@ -5,9 +5,8 @@ import type { CommentPageType } from '@/api/types/comments';
 import { commentIdFromHash, pageToOpen } from './comment-jump';
 
 /**
- * A `#comment-<id>` link scrolls once the list holding it has rendered (the router's own scroll runs before the fetch ends).
- * A comment that is not on the page shown is located once; when it sits on another listing page of this commented page, that
- * page opens (`pageQuery`) with the same hash, which scrolls on arrival.
+ * A `#comment-<id>` link scrolls only once, so that a refetch leaves the reader in place. For a
+ * comment on another listing page, that page opens first.
  */
 export function useCommentJump(options: {
   type: () => CommentPageType;
@@ -19,6 +18,7 @@ export function useCommentJump(options: {
   const route = useRoute();
   const router = useRouter();
   const located = new Set<string>();
+  let scrolledHash = '';
 
   async function openPageOf(id: string) {
     if (located.has(id)) return;
@@ -41,9 +41,11 @@ export function useCommentJump(options: {
   watch(
     () => [options.shownIds(), route.hash] as const,
     async ([shown, hash]) => {
+      if (hash !== scrolledHash) scrolledHash = '';
       const id = commentIdFromHash(hash);
-      if (!shown || !id) return;
+      if (!shown || !id || scrolledHash) return;
       if (!shown.has(id)) return openPageOf(id);
+      scrolledHash = hash;
       await nextTick();
       document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
     },

@@ -13,17 +13,19 @@ import type { BitKind } from '@/mascot/bit-frames';
 import type { BitMood } from '@/mascot/bit-moods';
 import { PLACEMENT_LOOKS } from '@/mascot/bit-sprite';
 
-/**
- * The one "nothing here" block of every list (shadcn's Empty): Bit asleep in a nightcap above the message (default slot), then its next
- * step (`action` slot).
- * `compact` is the small one inside a card: the same 48 px Bit as InlineBit, decorative because the message beside it already
- * says the list is empty. `kind` picks that small Bit (asleep by default; `security` for the security page's key list). The full
- * block carries a label since it stands alone, and always sleeps.
- */
-withDefaults(defineProps<{ compact?: boolean; kind?: BitMood | BitKind }>(), {
-  compact: false,
-  kind: 'asleep',
-});
+/** The "nothing here" block of a list: the message in the default slot, then the `action` slot. */
+withDefaults(
+  defineProps<{
+    /** The small form inside a card, with a decorative Bit. */
+    compact?: boolean;
+    /** The small Bit of the compact form; the full block always shows the sleeping one. */
+    kind?: BitMood | BitKind;
+  }>(),
+  {
+    compact: false,
+    kind: 'asleep',
+  },
+);
 /** transitions.dev 18: Bit, the message and the action rise in order on mount. */
 const stagger = staggerOnMount();
 </script>

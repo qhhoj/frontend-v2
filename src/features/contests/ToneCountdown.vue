@@ -4,10 +4,7 @@ import { COUNTDOWN_TONE_CLASSES, countdownUrgency } from '@/lib/contest-time';
 import { useCountdownText } from '@/lib/use-countdown-text';
 import { useNow } from '@/lib/use-now';
 
-/**
- * The time left of a running contest, as `CountdownTimer` shows it (same words, same clock), coloured by how little is left:
- * amber under 15 minutes, red under 5. The digits still say it; colour only adds. Only for a countdown to an end.
- */
+/** The time left of a running contest, coloured by urgency. Only for a countdown to an end. */
 const props = defineProps<{ until: string }>();
 const emit = defineEmits<{ elapsed: [] }>();
 const countdownText = useCountdownText();

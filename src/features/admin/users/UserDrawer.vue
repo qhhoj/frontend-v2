@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { loadErrorOf } from '@/api/load-error';
 import QueryState from '@/components/QueryState.vue';
 import { formatDate } from '@/lib/format-date';
 import { useUserPageQuery } from '@/features/users/users.queries';
@@ -11,20 +12,20 @@ import { isNotFound } from '../ui/admin-errors';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import AdminLeaveDialog from '../ui/form/AdminLeaveDialog.vue';
 import AdminLeaveGuard from '../ui/form/AdminLeaveGuard.vue';
+import { useQueryLeaveGuard } from '../ui/form/use-query-leave-guard';
 import UserAccessSection from './UserAccessSection.vue';
 import UserAccountPanel from './UserAccountPanel.vue';
 import UserDrawerChips from './UserDrawerChips.vue';
 import UserDrawerSaveBar from './UserDrawerSaveBar.vue';
 import UserProfileForm from './UserProfileForm.vue';
 import UserSecurityPanel from './UserSecurityPanel.vue';
-import { useDrawerCloseGuard } from './use-drawer-close-guard';
 import { useUserDrawerAccess } from './use-user-drawer-access';
 import { userSectionOf } from './users-list';
 import { useUserEditQuery } from './users.queries';
 
 /**
- * The staff editor of one account (pages/admin.md, "Users and the edit drawer"), open while `?user=` names it. Tabs Hồ sơ,
- * Quyền, Bảo mật and Tài khoản (`?section=`) stay mounted, so a draft survives a tab switch; the footer saves the open tab.
+ * The staff editor of one account, open while `?user=` names it. The tabs stay mounted, so a draft
+ * survives a tab switch.
  */
 const props = defineProps<{ username: string }>();
 const route = useRoute();
@@ -69,9 +70,9 @@ const dirtyCount = computed(
 );
 
 const isVisible = ref(true);
-const guard = useDrawerCloseGuard(
-  () => props.username,
-  dirtyCount,
+const guard = useQueryLeaveGuard(
+  () => dirtyCount.value > 0,
+  (to) => to.query.user !== props.username,
   () => {
     isVisible.value = false;
   },
@@ -109,14 +110,14 @@ const openRenamed = (username: string) =>
       <AdminTabs :tabs="tabs" :current="current" :label="$t('admin.users.edit.sectionsLabel')" />
     </template>
     <AdminNotice
-      v-if="isNotFound(pageQuery.error.value)"
+      v-if="isNotFound(loadErrorOf(pageQuery))"
       tone="caution"
       :title="$t('admin.users.card.notFound', { name: username })"
     />
     <QueryState
       v-else
       :loading="pageQuery.isPending.value || (access.canEdit.value && editQuery.isPending.value)"
-      :error="pageQuery.error.value ?? editQuery.error.value"
+      :error="loadErrorOf(pageQuery, editQuery)"
       @retry="retry"
     >
       <AdminNotice
@@ -150,6 +151,7 @@ const openRenamed = (username: string) =>
           v-show="current === 'account'"
           :page="page"
           :edit="user"
+          :has-unsaved-edits="dirtyCount > 0"
           @renamed="openRenamed"
         />
       </div>

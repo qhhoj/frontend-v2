@@ -30,7 +30,10 @@ export class FakeEventSource {
     this.listeners.get(type)?.forEach((listener) => listener(event));
   }
 
-  /** The connection broke; `retrying` keeps it CONNECTING (browser reconnects), otherwise the browser gave up (refused or closed by the server). */
+  /**
+   * The connection broke; `retrying` keeps it CONNECTING (browser reconnects), otherwise the
+   * browser gave up (refused or closed by the server).
+   */
   fail(retrying = false) {
     this.readyState = retrying ? 0 : FakeEventSource.CLOSED;
     this.emit('error', '', true);
@@ -41,9 +44,3 @@ export function installFakeEventSource() {
   FakeEventSource.instances = [];
   vi.stubGlobal('EventSource', FakeEventSource);
 }
-
-const USER_STREAM_SUFFIX = '/events/user';
-const isUserStream = (source: FakeEventSource) => source.url.endsWith(USER_STREAM_SUFFIX);
-/** Every stream but the bell's per-user one, which each signed-in public page holds: page tests count these. */
-export const pageStreams = () =>
-  FakeEventSource.instances.filter((source) => !isUserStream(source));

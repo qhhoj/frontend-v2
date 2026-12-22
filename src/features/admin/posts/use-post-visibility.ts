@@ -7,8 +7,8 @@ import type { PostFlags } from './moderation';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 
 /**
- * One flag of one post (shown, pinned, global): one write at a time, and a post that changes leaves the public lists and
- * the moderation queues stale.
+ * One flag of one post (shown, pinned, global): one write at a time, and a post that changes leaves
+ * the public lists and the moderation queues stale.
  */
 export function usePostVisibility() {
   const queryClient = useQueryClient();

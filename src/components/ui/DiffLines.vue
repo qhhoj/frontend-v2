@@ -5,10 +5,7 @@ export interface DiffLine {
   text: string;
 }
 
-/**
- * Removed and added lines of text, one per row: a sign column, the text wrapped in mono. The sign is also said to screen readers,
- * so colour is never the only cue. `meta` is the dense size for history lists, `sm` the readable one.
- */
+/** Each line shows a sign that screen readers also read, so colour is never the only cue. */
 withDefaults(defineProps<{ lines: DiffLine[]; size?: 'sm' | 'meta' }>(), { size: 'sm' });
 defineOptions({ name: 'UiDiffLines' });
 

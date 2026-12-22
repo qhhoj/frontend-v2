@@ -5,7 +5,10 @@ import AuthField from '@/features/auth/AuthField.vue';
 import OtpInput from '@/features/auth/OtpInput.vue';
 import { normalizeBackupCode } from '@/lib/otp';
 
-/** The app's six digits, or a backup code typed as printed (`K7QM-2XRA-…`): the model is always what the backend accepts. */
+/**
+ * The app's six digits, or a backup code typed as printed (`K7QM-2XRA-…`): the model is always what
+ * the backend accepts.
+ */
 withDefaults(defineProps<{ label: string; error?: string }>(), { error: undefined });
 const code = defineModel<string>({ required: true });
 const backupMode = ref(false);

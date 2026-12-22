@@ -2,7 +2,10 @@ import type { ContestDetail } from '@/api/types/contests';
 
 const MS_PER_SECOND = 1000;
 
-/** How long one participation lasts on the replay clock: the window when set, else the contest's length, never before the last event. */
+/**
+ * How long one participation lasts on the replay clock: the window when set, else the contest's
+ * length, never before the last event.
+ */
 export function replayDurationSeconds(
   contest: Pick<ContestDetail, 'startTime' | 'endTime' | 'timeLimit'>,
   lastEventSeconds = 0,

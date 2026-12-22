@@ -19,7 +19,6 @@ import { COMMENT_STATES, apiQueryOf, filtersFromQuery, queryOfFilters } from './
 import type { CommentFilters } from './admin-comments';
 import { useAdminCommentsQuery, useBulkHide } from './admin-comments.queries';
 
-/** Legacy `CommentAdmin`: every comment of the site (`judge.change_comment`), searched and hidden or shown in bulk. */
 const { t } = useI18n();
 const toast = useAdminToast();
 const route = useRoute();
@@ -28,7 +27,10 @@ const filters = computed(() => filtersFromQuery(route.query));
 const { data, isPending, error, refetch } = useAdminCommentsQuery(() => apiQueryOf(route.query));
 const items = computed(() => data.value?.items ?? []);
 
-/** Every filter lives in the URL, so a search can be shared and the back button undoes it; a change starts at page 1. */
+/**
+ * Every filter lives in the URL, so a search can be shared and the back button undoes it; a change
+ * starts at page 1.
+ */
 function applyFilters(patch: Partial<CommentFilters>) {
   void router.push({
     name: adminRouteName('comments'),
@@ -100,12 +102,14 @@ async function setHidden(ids: string[], hidden: boolean) {
   selected.value = new Set();
 }
 /** A deleted comment has nothing to hide or show: it is left out of a bulk run. */
-const selectedLive = () =>
+const selectedLive = computed(() =>
   items.value
     .filter((item) => selected.value.has(item.comment.id) && !item.comment.deleted)
-    .map((item) => item.comment.id);
+    .map((item) => item.comment.id),
+);
+const isBulkBlocked = computed(() => bulk.isPending.value || selectedLive.value.length === 0);
 const runBulk = (hidden: boolean) => {
-  if (!bulk.isPending.value) void setHidden(selectedLive(), hidden);
+  if (!isBulkBlocked.value) void setHidden(selectedLive.value, hidden);
 };
 
 const editingId = ref<string | null>(null);
@@ -212,7 +216,7 @@ const resultText = computed(() => {
         <button
           type="button"
           :class="buttonClass('secondary', 'sm')"
-          :aria-disabled="bulk.isPending.value || undefined"
+          :aria-disabled="isBulkBlocked || undefined"
           @click="runBulk(true)"
         >
           {{ $t('admin.comments.all.bulk.hide') }}
@@ -220,7 +224,7 @@ const resultText = computed(() => {
         <button
           type="button"
           :class="buttonClass('secondary', 'sm')"
-          :aria-disabled="bulk.isPending.value || undefined"
+          :aria-disabled="isBulkBlocked || undefined"
           @click="runBulk(false)"
         >
           {{ $t('admin.comments.all.bulk.show') }}

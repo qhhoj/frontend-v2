@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { computed, useSlots } from 'vue';
 import { toolbarControlClass } from './toolbar-classes';
 
 /**
- * A native select (keyboard and screen readers for free) dressed as a toolbar button with a visible prefix. The select
- * itself covers the whole control, border included, invisible, so a tap anywhere on it opens the list and it is as tall as the
- * control (a touch target); the chosen text is drawn under it, in a box as wide as the longest option so the control keeps its width. A `chosen-icon` slot (e.g. the chosen language's
- * icon) is drawn inside that box, which then reserves its 16 px and gap for every option, chosen or not.
+ * A native select that looks like a toolbar button. The invisible select covers the whole control,
+ * so a tap anywhere opens it.
+ * The width fits the longest option.
  */
 const props = defineProps<{
   label: string;

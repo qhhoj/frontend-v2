@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { KeyRound, ShieldCheck, Trophy } from 'lucide-vue-next';
+import { KeyRound, ShieldCheck, Trophy } from '@lucide/vue';
 import type { UserPage } from '@/api/types/users';
 import type { UserEdit } from '@/api/types/users-admin';
 import { isBannedPage } from '@/lib/user-ban';

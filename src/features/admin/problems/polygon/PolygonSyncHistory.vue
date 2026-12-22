@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleCheck, CircleX } from 'lucide-vue-next';
+import { CircleCheck, CircleX } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -15,11 +15,11 @@ import type { AdminColumn } from '../../ui/table/table-columns';
 import { importErrorOf } from '../import/import-errors';
 import { usePolygonSyncsQuery } from './polygon.queries';
 
-/**
- * The finished imports and syncs, newest first: one problem's (`code`), or every problem's (`code` null, with a Bài column).
- * Rows carry `data-run-result`; a failed run says where it stopped and why. The page lives in `?syncPage=`.
- */
-const props = defineProps<{ code: string | null }>();
+/** Finished imports and syncs, newest first. The page lives in `?syncPage=`. */
+const props = defineProps<{
+  /** Null lists every problem's runs. */
+  code: string | null;
+}>();
 const PAGE_KEY = 'syncPage';
 const route = useRoute();
 const locale = useLocaleStore();

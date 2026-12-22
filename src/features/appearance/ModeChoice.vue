@@ -19,7 +19,7 @@ const modeOptions = computed(() =>
   })),
 );
 
-/** A theme id (legacy `light`/`dark` and the retired Glass ids included) is that theme's scheme; `auto` and anything unknown follow the device. */
+/** A theme id counts as its scheme. `auto` and unknown values follow the device. */
 const mode = computed<Mode>(
   () =>
     THEMES.find((entry) => entry.id === canonicalPreference(theme.preference))?.scheme ?? 'auto',

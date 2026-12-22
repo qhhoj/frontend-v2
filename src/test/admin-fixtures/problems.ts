@@ -128,6 +128,7 @@ export const testCase = (overrides: Partial<TestCase>): TestCase => ({
 
 export const problemData = (overrides: Partial<ProblemData> = {}): ProblemData => ({
   archive: 'hcmus41c.zip',
+  isMissingTests: false,
   generator: 'gen.cpp',
   customChecker: null,
   customGrader: null,

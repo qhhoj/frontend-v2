@@ -3,14 +3,13 @@ import { useQueryClient } from '@tanstack/vue-query';
 import { ref, watch } from 'vue';
 import { disableTotp } from '@/api/account.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import AuthError from '@/features/auth/AuthError.vue';
 import { useAuthAction } from '@/features/auth/use-auth-action';
 import { OTP_LENGTH } from '@/lib/otp';
 import { useSessionStore } from '@/stores/session.store';
 import SecondFactorCodeField from './SecondFactorCodeField.vue';
 import { SCRATCH_CODES_REMAINING_KEY } from './security.queries';
 
-/** Board SetSecurityD "Tắt xác thực hai bước?": a code (or backup code) proves the viewer holds the factor. */
+/** A code or a backup code proves that the viewer holds the factor. */
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ disabled: [] }>();
 const session = useSessionStore();
@@ -43,9 +42,9 @@ async function turnOff() {
     :confirm-label="$t('settings.totp.disableConfirm')"
     :busy="pending"
     :can-confirm="code.length >= OTP_LENGTH"
+    :error="summary"
     @confirm="turnOff"
   >
     <SecondFactorCodeField v-model="code" :label="$t('settings.totp.disableCode')" />
-    <template #error><AuthError :text="summary" /></template>
   </ConfirmDialog>
 </template>

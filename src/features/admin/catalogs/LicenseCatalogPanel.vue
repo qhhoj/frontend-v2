@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pencil } from 'lucide-vue-next';
+import { Pencil } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { LicenseAdmin } from '@/api/types/problem-catalogs';
@@ -10,7 +10,10 @@ import type { AdminColumn } from '../ui/table/table-columns';
 import { useLicensesAdminQuery } from './catalogs.queries';
 import LicenseEditor from './LicenseEditor.vue';
 
-/** Licenses: the rows, each with "Sửa"; create (`creating`, from the page header) and edit open the drawer. Never deleted. */
+/**
+ * Licenses: the rows, each with "Sửa"; create (`creating`, from the page header) and edit open the
+ * drawer. Never deleted.
+ */
 const creating = defineModel<boolean>('creating', { required: true });
 const { t } = useI18n();
 const { data, isPending, error, refetch } = useLicensesAdminQuery();

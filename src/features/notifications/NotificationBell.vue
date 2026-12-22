@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bell } from 'lucide-vue-next';
+import { Bell } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import type { NotificationItem } from '@/api/types/notifications';
 import EmptyState from '@/components/EmptyState.vue';
@@ -26,8 +26,8 @@ import { unreadBadge } from './use-notification-alerts';
 import { useOpenNotification } from './use-open-notification';
 
 /**
- * The bell beside the user menu (from `md`; a phone reaches notifications from the menu sheet); its drawer shows the
- * latest five rows. The live stream and the arrival announcements are the header's (`useNotificationAlerts`).
+ * The bell and its drawer, from `md` up. The header runs the live stream and announcements with
+ * `useNotificationAlerts`.
  */
 const session = useSessionStore();
 const locale = useLocaleStore();
@@ -63,7 +63,8 @@ const readAllFailureKey = ref<string | null>(null);
       @click="isOpen = !isOpen"
     >
       <Bell aria-hidden="true" class="size-5" />
-      <!-- transitions.dev 03: the wrapper slides in once; the dot is keyed by its text, so a changed count pops it again. -->
+      <!-- transitions.dev 03: the wrapper slides in once; the dot is keyed by its text, so a
+           changed count pops it again. -->
       <span
         v-if="badge"
         aria-hidden="true"

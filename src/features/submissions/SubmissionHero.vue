@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Send } from 'lucide-vue-next';
+import { Send } from '@lucide/vue';
 import { computed } from 'vue';
 import { FINISHED_STATUSES, IN_PROGRESS_STATUSES } from '@/api/types/submissions';
 import type { SubmissionDetail } from '@/api/types/submissions';
@@ -25,9 +25,7 @@ import VerdictRing from './VerdictRing.vue';
 const SCORE_FRACTION_DIGITS = 2;
 
 /**
- * The score card: the 128 px ring, the verdict, the score and the Bit mascot, then the failing test, passed count, time,
- * memory and language, and what to do now: "Nộp lại" for the author, "Về đề bài" for everyone (the primary action when
- * there is nothing to resubmit). The default slot is the footer of the same card (staff actions). Keep
+ * The score card. The default slot is its footer, for staff actions. Keep
  * `SubmissionHeroSkeleton.vue` in step.
  */
 const props = defineProps<{
@@ -73,7 +71,10 @@ const partialShare = computed(() => {
   if (props.verdict.code !== PARTIAL_CODE || !max || props.submission.points === null) return null;
   return props.submission.points / max;
 });
-/** Only a finished submission has a final verdict worth a crown or a sweat drop; until then the hourglass Bit judges. */
+/**
+ * Only a finished submission has a final verdict worth a crown or a sweat drop; until then the
+ * hourglass Bit judges.
+ */
 const bit = computed(() => {
   const mood = isFinished.value ? verdictBitMood(props.verdict) : null;
   return mood ? BIT_MOODS[mood] : null;
@@ -81,10 +82,7 @@ const bit = computed(() => {
 const contestOutOf = computed(() =>
   props.contestScore ? translate('submission.contest.outOf', { max: props.contestScore.max }) : '',
 );
-/**
- * The score card's headline and its muted "out of": the contest's points in a contest, else the problem's. The "out of"
- * is one unbreakable piece: it stays on the headline's line while there is room and wraps whole when there is not.
- */
+/** The headline score and its "out of": contest points in a contest, else problem points. */
 const scoreText = computed(() =>
   props.contestScore
     ? { value: props.contestScore.points, outOf: contestOutOf.value }

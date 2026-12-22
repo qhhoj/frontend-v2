@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Ban, KeyRound, PanelRight, Trash2, Unplug } from 'lucide-vue-next';
+import { Ban, KeyRound, PanelRight, Trash2, Unplug } from '@lucide/vue';
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';

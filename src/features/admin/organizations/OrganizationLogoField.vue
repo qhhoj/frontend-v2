@@ -7,7 +7,8 @@ import { INPUT } from '../ui/controls';
 import { useLogoUpload } from './use-logo-upload';
 
 /**
- * The logo path or URL with a live thumbnail, so admins see whether it loads before saving. Who may upload images can also pick a file: its URL fills the box, saved with the form.
+ * The logo path or URL with a live thumbnail, so admins see whether it loads before saving. Who may
+ * upload images can also pick a file: its URL fills the box, saved with the form.
  */
 const logo = defineModel<string>({ required: true });
 /** True while an upload runs: the editor holds its save, so it never saves the old logo under a "Saved". */

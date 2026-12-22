@@ -1,14 +1,17 @@
 /** A good reading is taken again this often, so a device clock fixed meanwhile is followed. */
 export const CLOCK_REFRESH_MS = 10 * 60_000;
-/** Waits after the 1st, 2nd, 3rd and later failed readings; until one succeeds the offset stays 0 (the device clock). */
+/**
+ * Waits after the 1st, 2nd, 3rd and later failed readings; until one succeeds the offset stays 0
+ * (the device clock).
+ */
 export const CLOCK_RETRY_MS = [5_000, 30_000, 120_000] as const;
 /** A tab shown again (or back online) reads again when its last good reading is older than this. */
 const STALE_MS = 60_000;
 
 /**
- * Keeps the server-clock offset fresh: `read` (a `no-store` request, whose answer `syncServerClock` reads) runs at once, again
- * every `CLOCK_REFRESH_MS`, after a failure with backoff, and when the tab is shown again or comes back online with a stale
- * reading. Returns a stop function. Call once, at boot.
+ * Reads the server clock now, then every `CLOCK_REFRESH_MS`, with backoff after a failure. `read`
+ * must be a `no-store` request.
+ * Call once, at boot.
  */
 export function keepServerClockSynced(read: () => Promise<unknown>): () => void {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -33,7 +36,8 @@ export function keepServerClockSynced(read: () => Promise<unknown>): () => void 
       isReading = false;
     }
   }
-  // Date.now(), not a monotonic clock: a device clock that jumped since the last reading is exactly what needs a new one.
+  // Date.now(), not a monotonic clock: a device clock that jumped since the last reading is exactly
+  // what needs a new one.
   const readIfStale = () => {
     if (document.visibilityState === 'visible' && Math.abs(Date.now() - lastReadAt) > STALE_MS)
       void run();

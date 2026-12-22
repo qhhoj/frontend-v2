@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EyeOff } from 'lucide-vue-next';
+import { EyeOff } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -20,8 +20,9 @@ import { seatsText } from './org-seats';
 import { PER_ORGANIZATION_RESET } from './organization-search';
 
 /**
- * The organization list: search, the open / listed filters, and a table whose name links to `?org=<slug>`. `compact` (an
- * organization is open beside the list) keeps the name and state columns only.
+ * The organization list: search, the open / listed filters, and a table whose name links to
+ * `?org=<slug>`. `compact` (an organization is open beside the list) keeps the name and state
+ * columns only.
  */
 const props = defineProps<{
   items: OrganizationListItem[];

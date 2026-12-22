@@ -11,7 +11,10 @@ function lookupFailureText(error: unknown, code: string): string {
   return failureTextOf(error);
 }
 
-/** Adds a problem typed by its code to the end of the list: a missing code, a listed one and a full list each say so. */
+/**
+ * Adds a problem typed by its code to the end of the list: a missing code, a listed one and a full
+ * list each say so.
+ */
 export function useAddProblem(rows: Ref<ProblemRow[]>) {
   const addError = ref('');
   const isAdding = ref(false);

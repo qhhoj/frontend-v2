@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { formatLabel } from '@/lib/contest-format';
-import { Lock, TrendingUp } from 'lucide-vue-next';
+import { Lock, TrendingUp } from '@lucide/vue';
 import { computed } from 'vue';
 import type { ContestSummary } from '@/api/types/contests';
 import Chip from '@/components/ui/Chip.vue';
@@ -22,7 +22,10 @@ const tagChips = computed(() => {
   const bySlug = catalogueBySlug(catalogue.value ?? []);
   return props.contest.tags.map((slug) => tagChipOf(slug, bySlug));
 });
-/** The restricting organizations lead the tags; the plain "organization only" chip stands in where they are not shown. */
+/**
+ * The restricting organizations lead the tags; the plain "organization only" chip stands in where
+ * they are not shown.
+ */
 const showOrganizations = computed(() => props.withTags && props.contest.organizations.length > 0);
 </script>
 

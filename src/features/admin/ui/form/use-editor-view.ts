@@ -17,8 +17,8 @@ async function focusFirstInvalid() {
 }
 
 /**
- * The Basic/Advanced view of an editor form, kept in the URL (`?view=advanced`) so a link or a reload opens the same view.
- * `revealErrors()` (call it after a save attempt) switches to the view that holds the errors when the current one holds none.
+ * The view is kept in the URL. Call `revealErrors()` after a save attempt: it switches to the view
+ * that holds the errors.
  */
 export function useEditorView(errors: () => FieldErrors, basicFields: readonly string[]) {
   const route = useRoute();

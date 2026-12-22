@@ -3,14 +3,17 @@ import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vitest/config';
-import { exemptFromRocketLoader } from './scripts/exempt-rocket-loader';
+import { exemptFromRocketLoader } from './scripts/exempt-rocket-loader.ts';
 
-/** The api the dev server proxies `/api` to; same origin keeps the session cookie and the Origin check (`SITE_URL=http://localhost:5173`). */
+/**
+ * The api the dev server proxies `/api` to; same origin keeps the session cookie and the Origin
+ * check (`SITE_URL=http://localhost:5173`).
+ */
 const apiOrigin = process.env.API_ORIGIN ?? 'http://localhost:3000';
 
 /**
- * The editor's chunks are named for what they are (`code-lang-python`, `code-editor-core`), not the bundler's
- * `dist-<hash>`, so a network tab tells them apart; the other chunks keep the default. All stay lazy.
+ * Names the editor's lazy chunks, such as `code-lang-python`, so that a network tab tells them
+ * apart.
  */
 function chunkFileName(chunk: { moduleIds: string[] }) {
   const pack = chunk.moduleIds
@@ -59,13 +62,12 @@ export default defineConfig({
   server: { port: 5173, strictPort: true, proxy: { '/api': { target: apiOrigin } } },
   preview: { port: 4173, strictPort: true, proxy: { '/api': { target: apiOrigin } } },
   test: {
-    // Vitest returns '' for CSS ids by default; problem-tier.node.spec reads the theme files with `?raw`.
+    // Vitest returns '' for CSS ids by default, but the theme specs read CSS files with `?raw`.
     css: { include: /\.css\?raw$/ },
     // Greetings and relative dates depend on the local hour.
     env: { TZ: 'UTC' },
     restoreMocks: true,
     unstubGlobals: true,
-    // Unit tests only for time, score/rating math, verdict mapping and the submit path (docs/decisions.md).
     projects: [
       // No DOM and no setup.ts: about three times faster per file than jsdom.
       {
@@ -77,6 +79,8 @@ export default defineConfig({
         test: {
           name: 'dom',
           environment: 'jsdom',
+          // The first test of a file also loads the page's lazy parts, which takes over 5 s on a busy machine.
+          testTimeout: 20_000,
           setupFiles: ['src/test/setup.ts'],
           include: ['src/**/*.spec.ts'],
           exclude: ['src/**/*.node.spec.ts'],

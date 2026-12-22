@@ -4,7 +4,10 @@ const SECONDS_PER_MINUTE = 60;
 const MINUTES_PER_HOUR = 60;
 const HOURS_PER_DAY = 24;
 
-/** The version most online judges run (an asleep judge's old compiler does not vote); ties go to the one seen first. Null when no online judge has the language. */
+/**
+ * The version most online judges run (an asleep judge's old compiler does not vote); ties go to the
+ * one seen first. Null when no online judge has the language.
+ */
 export function commonVersion(language: RuntimeLanguage, judges: RuntimeJudge[]): string | null {
   const online = new Set(judges.filter((judge) => judge.online).map((judge) => judge.name));
   const counts = new Map<string, number>();

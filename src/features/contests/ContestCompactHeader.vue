@@ -7,16 +7,16 @@ import ContestChips from './ContestChips.vue';
 import ContestTabs from './ContestTabs.vue';
 import PhasePill from './PhasePill.vue';
 
-/**
- * The header of a contest's sub-page (announcements, submissions, stats, a problem's best list): the same block as the
- * contest page, so the title comes first and the tabs sit under it. `title` names a page that is about something inside
- * the contest (the contest then becomes a crumb and the way back); `current` lights a tab on a page that is not a tab's
- * own route; `#meta` adds chips to the phase and format; `#actions` holds the page's one primary.
- */
+/** The header of a contest's sub-page. `#actions` holds the page's one primary button. */
 const props = defineProps<{
   contest: ContestSummary;
+  /**
+   * Set for a page about something inside the contest. The contest then becomes a crumb and the way
+   * back.
+   */
   title?: string;
   lead?: string;
+  /** The tab to light on a page that is not a tab's own route. */
   current?: string;
 }>();
 const { t } = useI18n();

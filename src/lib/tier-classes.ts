@@ -13,7 +13,10 @@ export const TIER_TEXT_CLASSES: Record<TierColor, string> = {
   grandmaster: 'text-tier-grandmaster',
 };
 
-/** SVG fill of each tier. Written out in full so Tailwind sees every class; a built `fill-tier-${name}` is never generated. */
+/**
+ * SVG fill of each tier. Written out in full so Tailwind sees every class; a built
+ * `fill-tier-${name}` is never generated.
+ */
 export const TIER_FILL_CLASSES: Record<TierColor, string> = {
   none: 'fill-tier-none',
   newbie: 'fill-tier-newbie',
@@ -35,6 +38,9 @@ export const TIER_STROKE_CLASSES: Record<TierColor, string> = {
   master: 'stroke-tier-master',
   grandmaster: 'stroke-tier-grandmaster',
 };
-/** Colour class of a username: undefined rating (not known) keeps the body colour, null (unrated) the unrated tier colour. */
+/**
+ * Colour class of a username: undefined rating (not known) keeps the body colour, null (unrated)
+ * the unrated tier colour.
+ */
 export const ratingTextClass = (rating: number | null | undefined): string =>
   rating === undefined ? 'text-foreground' : TIER_TEXT_CLASSES[tierColor(ratingTier(rating))];

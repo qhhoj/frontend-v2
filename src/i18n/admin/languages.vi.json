@@ -7,10 +7,7 @@
     "single": "Chỉ một máy chạy {keys}: bài nộp sẽ chờ nếu máy đó tắt hoặc bị chặn."
   },
   "table": {
-    "key": "Mã",
-    "name": "Tên",
     "extension": "Đuôi tệp",
-    "inProblem": "Bài mới",
     "coverage": "Máy chấm",
     "judgesCount": "{count} / {total}",
     "showJudges": "Xem máy",
@@ -65,7 +62,6 @@
     "sealed": "Cố định",
     "required": "Trường có dấu * là bắt buộc. Mã ngôn ngữ không đổi được sau khi tạo.",
     "create": "Tạo ngôn ngữ",
-    "saved": "Đã lưu.",
     "savedToast": "Đã lưu ngôn ngữ {key}.",
     "createdToast": "Đã tạo ngôn ngữ {key}.",
     "errors": {

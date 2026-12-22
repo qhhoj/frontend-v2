@@ -13,8 +13,7 @@ import SecondFactorCodeField from './SecondFactorCodeField.vue';
 import { SCRATCH_CODES_REMAINING_KEY } from './security.queries';
 
 /**
- * Board SetSecurityC "Tạo lại mã dự phòng": a code, then the new codes shown once; the remaining count is read again.
- * The codes live only in this component: closing the card or leaving the page unmounts them.
+ * The new codes live only in this component, so closing the card or leaving the page drops them.
  */
 const emit = defineEmits<{ close: [] }>();
 const session = useSessionStore();

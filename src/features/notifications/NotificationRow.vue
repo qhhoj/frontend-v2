@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Chip from '@/components/ui/Chip.vue';
-import { Check } from 'lucide-vue-next';
+import { Check } from '@lucide/vue';
 import { computed } from 'vue';
 import type { NotificationItem } from '@/api/types/notifications';
 import IconButton from '@/components/ui/IconButton.vue';
@@ -11,7 +11,12 @@ import { kindIcon } from './notification-kinds';
 import { localizedTitle } from './notification-title';
 
 /** One inbox row: the row opens its target; the check button marks it read without leaving. */
-const props = defineProps<{ item: NotificationItem; isStale: boolean; canMarkRead: boolean }>();
+const props = defineProps<{
+  item: NotificationItem;
+  isStale: boolean;
+  canMarkRead: boolean;
+  now: number;
+}>();
 const emit = defineEmits<{ open: [item: NotificationItem]; markRead: [item: NotificationItem] }>();
 const locale = useLocaleStore();
 const title = computed(() =>
@@ -21,7 +26,7 @@ const body = computed(() =>
   props.isStale ? translate('notifications.staleBody') : props.item.body,
 );
 const icon = computed(() => kindIcon(props.item.kind));
-const when = computed(() => formatAgo(props.item.lastActivityAt, Date.now(), locale.locale));
+const when = computed(() => formatAgo(props.item.lastActivityAt, props.now, locale.locale));
 const hasChips = computed(() => !props.isStale);
 </script>
 

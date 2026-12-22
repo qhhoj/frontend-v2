@@ -1,4 +1,3 @@
-/** Legacy `judge/ratings.py` RATING_CLASS and RATING_VALUES. */
 export const RATING_TIERS = [
   'newbie',
   'pupil',
@@ -29,7 +28,6 @@ export const ratingTier = (rating: number | null): RatingTier | null =>
     ? null
     : RATING_TIERS[TIER_LOWER_BOUNDS.filter((bound) => rating >= bound).length]!;
 
-/** Legacy ranks.scss gives the master and grandmaster variants one colour each. */
 export function tierColor(tier: RatingTier | null): TierColor {
   if (!tier) return 'none';
   if (tier === 'international-master') return 'master';

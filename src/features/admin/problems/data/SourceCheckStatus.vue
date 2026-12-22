@@ -4,7 +4,10 @@ import { useI18n } from 'vue-i18n';
 import type { SourceCheck } from '@/api/types/problem-data';
 import AdminStatus from '../../ui/AdminStatus.vue';
 
-/** The judge's compile check of an uploaded checker or interactor; a check about another file than the stored one is not shown. */
+/**
+ * The judge's compile check of an uploaded checker or interactor; a check about another file than
+ * the stored one is not shown.
+ */
 const props = defineProps<{ check: SourceCheck | null; storedName: string | null }>();
 const { t } = useI18n();
 const key = 'admin.problems.data.config.compile';

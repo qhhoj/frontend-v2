@@ -31,10 +31,7 @@ export interface RankingContext {
   showsTime: boolean;
 }
 
-/**
- * Which formats print a time in their cells (backend libs/contests/src/formats): ioi only with `cumtime` or
- * `lastScoreAltering`; ioi16 and final_submission store `time: 0` on every cell; the rest always.
- */
+/** Mirrors the backend formats: `ioi16` and `final_submission` store time 0 on every cell. */
 export function showsCellTime(
   formatName: ContestFormatName,
   formatConfig: Record<string, number | boolean>,
@@ -48,7 +45,10 @@ const roundTo = (value: number, precision: number) => {
   const scale = 10 ** precision;
   return Math.round(value * scale) / scale;
 };
-/** Full points up to float noise (99.99999999999999 of 100), not up to display rounding (99.5 is partial). Zero points never solve, even on a 0-point problem. */
+/**
+ * Full points up to float noise (99.99999999999999 of 100), not up to display rounding (99.5 is
+ * partial). Zero points never solve, even on a 0-point problem.
+ */
 const isFullPoints = (points: number, problem: RankingProblem) =>
   points > 0 && points >= problem.points - 1e-9 * Math.max(1, problem.points);
 
@@ -57,8 +57,8 @@ const NO_CUMTIME_FORMATS = new Set<ContestFormatName>(['ioi16', 'final_submissio
 export const showsCumtime = (formatName: ContestFormatName) => !NO_CUMTIME_FORMATS.has(formatName);
 
 /**
- * From 100 hours a cell's clock (`2735:36:42`, or `2735:36` on penalty boards) no longer reads at a glance, nor fits
- * the cell: it says `113 ng 23 g` instead. Below that, `H:MM:SS` fits up to 99:59:59.
+ * From this many seconds a cell shows days and hours, because a clock such as `2735:36:42` does not
+ * fit or read well.
  */
 const LONG_CELL_SECONDS = 100 * 3600;
 /** A cell's solve time: shown short, and in full words for screen readers. */
@@ -98,7 +98,10 @@ const pointsText = (points: number, { pointsPrecision, locale }: RankingContext)
 /** The backend stores points at 3 decimals; sums are compared there so float noise (0.1 + 0.2) is not a shortfall. */
 const STORED_POINTS_DIGITS = 3;
 
-/** A row's total, on every board the score the backend ranks by: short of the problems' sum stays short once rounded (like the cells), never printing as full. */
+/**
+ * A row's total, on every board the score the backend ranks by: short of the problems' sum stays
+ * short once rounded (like the cells), never printing as full.
+ */
 export function totalScoreText(
   score: number,
   problems: readonly RankingProblem[],
@@ -244,7 +247,7 @@ export function rankingCell(
   context: RankingContext,
 ): RankingCellView {
   if (!cell) return EMPTY;
-  // A first solve needs a time to be first by; ioi16 can name one with time 0.
+  // A first solve needs a time to be first by.
   const isFirst = problem.firstSolve === participationId && context.showsTime;
   return isPenaltyFormat(context.formatName)
     ? penaltyCell(cell, problem, isFirst, context)

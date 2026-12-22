@@ -2,7 +2,10 @@
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import type { MessageRef } from '@/lib/contest-time';
 
-/** A virtual run or a windowed participation has a personal clock that starts on the request, so the viewer is asked once. */
+/**
+ * A virtual run or a windowed participation has a personal clock that starts on the request, so the
+ * viewer is asked once.
+ */
 defineProps<{ span: MessageRef; confirmLabel: string }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ confirm: [] }>();

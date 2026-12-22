@@ -5,7 +5,6 @@ import type {
   ContestListViewer,
   ContestViewer,
   ProblemCell,
-  ProblemViewerResult,
   RankingRow,
 } from '../api/types/contests';
 import type { Language, ProblemDetail, ProblemMeta } from '../api/types/problems';
@@ -13,9 +12,8 @@ import type {
   SubmissionCase,
   SubmissionDetail,
   SubmissionListItem,
-  SubmissionStats,
 } from '../api/types/submissions';
-import type { RatingHistoryEntry, UserPage } from '../api/types/users';
+import type { UserPage } from '../api/types/users';
 import type { SessionResponse, SessionUser } from '../api/types/auth';
 import type { Profile } from '../api/types/profile';
 
@@ -136,42 +134,6 @@ export const userPage = (overrides: Partial<UserPage> = {}): UserPage => ({
   ...overrides,
 });
 
-/** Out of order on purpose: the client sorts by end time. */
-export const ratingHistory = (): RatingHistoryEntry[] => [
-  {
-    contestKey: 'r41',
-    contestName: 'Round 41',
-    endTime: '2026-09-20T10:00:00Z',
-    rating: 2018,
-    rank: 12,
-    performance: 2200,
-  },
-  {
-    contestKey: 'r40',
-    contestName: 'Round 40',
-    endTime: '2026-09-01T10:00:00Z',
-    rating: 1950,
-    rank: 20,
-    performance: 2000,
-  },
-  {
-    contestKey: null,
-    contestName: null,
-    endTime: '2026-09-10T10:00:00Z',
-    rating: null,
-    rank: null,
-    performance: null,
-  },
-  {
-    contestKey: 'r42',
-    contestName: 'Round 42',
-    endTime: '2026-10-01T10:00:00Z',
-    rating: 2104,
-    rank: 4,
-    performance: 2300,
-  },
-];
-
 export const submissionItem = (
   overrides: Partial<SubmissionListItem> = {},
 ): SubmissionListItem => ({
@@ -220,7 +182,6 @@ export const contestItem = (overrides: Partial<ContestListItem> = {}): ContestLi
 
 export const RANKING_PROBLEM_IDS = ['prob-a', 'prob-b', 'prob-c'] as const;
 
-export const CONTEST_PROBLEM_IDS = RANKING_PROBLEM_IDS;
 const CONTEST_PROBLEM_NAMES = [
   'Dãy số đẹp',
   'Trò chơi trên cây',
@@ -231,7 +192,7 @@ export const contestProblem = (
   index: number,
   overrides: Partial<ContestProblem> = {},
 ): ContestProblem => ({
-  problemId: CONTEST_PROBLEM_IDS[index]!,
+  problemId: RANKING_PROBLEM_IDS[index]!,
   code: `r42${'abc'[index]}`,
   name: CONTEST_PROBLEM_NAMES[index]!,
   label: 'ABC'[index]!,
@@ -243,16 +204,6 @@ export const contestProblem = (
   memoryLimit: null,
   solverCount: null,
   viewerResult: null,
-  ...overrides,
-});
-
-export const viewerResult = (
-  overrides: Partial<ProblemViewerResult> = {},
-): ProblemViewerResult => ({
-  cell: null,
-  isSolved: false,
-  attempts: 0,
-  hasPendingSubmission: false,
   ...overrides,
 });
 
@@ -327,7 +278,10 @@ export const rankingRow = (
 });
 
 export const SCRATCH_ID = '0192a000-0000-7000-8000-0000000000f2';
-/** A file-only language that takes up to 5 MB of `.sb3`. Not part of `problemMeta()` so existing lists stay as they are. */
+/**
+ * A file-only language that takes up to 5 MB of `.sb3`. Not part of `problemMeta()` so existing
+ * lists stay as they are.
+ */
 export const scratchLanguage = (overrides: Partial<Language> = {}): Language =>
   languageItem(SCRATCH_ID, 'SCRATCH', 'Scratch 3', {
     fileOnly: true,
@@ -441,28 +395,3 @@ export const submissionDetail = (overrides: Partial<SubmissionDetail> = {}): Sub
   waitingReason: null,
   ...overrides,
 });
-
-export const submissionStats = (overrides: Partial<SubmissionStats> = {}): SubmissionStats => ({
-  judgedToday: 1284,
-  acceptedToday: 526,
-  verdictsToday: [
-    { result: 'AC', count: 526 },
-    { result: 'WA', count: 470 },
-    { result: 'TLE', count: 160 },
-    { result: 'RTE', count: 80 },
-    { result: 'CE', count: 48 },
-  ],
-  queueLength: 3,
-  judgesOnline: 4,
-  judgesTotal: 4,
-  ...overrides,
-});
-
-/** What `GET /home` counts for the login screen's counts line. */
-export const HOME_COUNTS = {
-  users: 905,
-  problems: 412,
-  submissions: 90210,
-  contests: 7,
-  languages: 12,
-};

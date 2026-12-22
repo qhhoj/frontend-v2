@@ -16,7 +16,7 @@ const props = defineProps<{ role?: Role; catalog: readonly PermissionEntry[] }>(
 const emit = defineEmits<{ done: []; cancel: [] }>();
 const name = ref(props.role?.name ?? '');
 const permissions = ref<string[]>([...(props.role?.permissions ?? [])]);
-/** Backend `OrganizationMembersRepository.grantGroup` finds this role by name (docs/decisions.md, roles). */
+/** Backend `OrganizationMembersRepository.grantGroup` finds this role by name. */
 const ORG_ADMIN_ROLE = 'Org Admin';
 const NO_INHERITED = new Map<string, string[]>();
 const delta = computed(() => setDelta(props.role?.permissions ?? [], permissions.value));

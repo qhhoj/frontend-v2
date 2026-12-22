@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FileText } from 'lucide-vue-next';
+import { FileText } from '@lucide/vue';
 import type { ProblemDetail } from '@/api/types/problems';
 import AppButton from '@/components/ui/AppButton.vue';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -7,8 +7,8 @@ import PdfButton from './PdfButton.vue';
 import { hasTextStatement } from './statement-presence';
 
 /**
- * The problem's one PDF control: the uploaded statement as a link when there is one, else the button that renders the text
- * statement on request. Nothing when the problem has neither.
+ * The problem's one PDF control: the uploaded statement as a link when there is one, else the
+ * button that renders the text statement on request. Nothing when the problem has neither.
  */
 defineProps<{ problem: ProblemDetail }>();
 const locale = useLocaleStore();

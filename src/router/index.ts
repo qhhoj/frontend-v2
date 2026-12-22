@@ -19,21 +19,26 @@ import { pageTitle } from './page-title';
 import { preloadRouteComponents } from './preload';
 import { routes } from './routes';
 
-/** Back/forward restores the saved position; a hash scrolls to its element; a query-only change (a tab, a filter) keeps the position; a new page starts at the top. */
+/**
+ * Back/forward restores the saved position; a hash scrolls to its element; a query-only change (a
+ * tab, a filter) keeps the position; a new page starts at the top.
+ */
 export const scrollOnNavigation: RouterScrollBehavior = (to, from, saved) => {
   if (saved) return saved;
   if (to.hash) return { el: to.hash };
   return to.path === from.path ? false : { top: 0 };
 };
 
-/** Another path is a new page: focus must not stay on a control of the old one (it is gone, and focus falls to the body). The first load and query-only changes (tabs, filters, the sheet) keep their own focus handling. */
+/**
+ * A new path is a new page, so focus must leave the old one. The first load and query-only changes
+ * keep their own focus handling.
+ */
 export const isNewPage = (to: RouteLocationNormalized, from: RouteLocationNormalized) =>
   from !== START_LOCATION && to.path !== from.path;
 
 /**
- * One loading source per navigation, shared along a redirect chain: a redirect starts a new navigation and never
- * reaches afterEach for the original, while a cancelled slow navigation must not end the source of the one that
- * replaced it.
+ * A redirect chain shares one loading source, because the original navigation never reaches
+ * `afterEach`. A cancelled one must not end its replacement's source.
  */
 function installNavigationLoading(router: Router) {
   const navigationSources = new WeakMap<object, symbol>();
@@ -63,9 +68,8 @@ function installNavigationLoading(router: Router) {
 }
 
 /**
- * A request refused with a gate (a second factor required, or a password change: set on another device, or by a
- * breach check during this session): reload the session and apply the navigation rules to where the viewer is, as
- * a navigation there would. Several refused requests at once share one reload.
+ * A request refused by a gate reloads the session and applies the navigation rules again. Refused
+ * requests at the same time share one reload.
  */
 function installGateSync(router: Router) {
   const reloadAndApplyRules = async () => {
@@ -83,8 +87,8 @@ function installGateSync(router: Router) {
 }
 
 /**
- * The session ended without the viewer asking (expired, or signed out in another tab): apply the navigation rules to the
- * page they are on, so a page that needs a session sends them to sign-in and brings them back (`redirect`) afterwards.
+ * When the session ends without the viewer asking, a page that needs one sends them to sign-in and
+ * brings them back afterwards.
  */
 export function installLostSessionRedirect(router: Router) {
   let watching = false;
@@ -104,9 +108,8 @@ export function installLostSessionRedirect(router: Router) {
 }
 
 /**
- * A social sign-in lands on `/` signed in, as the app's first page (the provider round trip is a full page load): go on to
- * the page the viewer came from (kept by `rememberSocialReturn`). An in-app move to `/` never takes it. It runs after the
- * session guard, so the session is loaded.
+ * A social sign-in lands on `/` after a full page load, so this goes back to the page the viewer
+ * came from. It must run after the session guard.
  */
 function installSocialReturn(router: Router) {
   router.beforeEach((to, from) => {

@@ -5,14 +5,13 @@ import { deleteContest } from '@/api/contest-admin.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../../ui/AdminField.vue';
-import { failureTextOf } from '../../ui/admin-errors';
 import { INPUT } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { CONTEST_INDEX_KEY } from '../contest-editing.queries';
 
 /**
- * "Xóa kỳ thi…" from the row menu, the editor header and the Actions tab: deletes once the key is typed again. Callers
- * offer it only for a hidden contest; the rated and still-judging refusals come back from the server, inside the dialog.
+ * Deletes once the key is typed again. Callers offer it only for a hidden contest, and the server's
+ * other refusals show inside the dialog.
  */
 const props = defineProps<{ contestKey: string }>();
 const visible = defineModel<boolean>('visible', { required: true });
@@ -51,6 +50,7 @@ watch(visible, (isOpen) => {
     tone="danger"
     :busy="mutation.isPending.value"
     :can-confirm="typedKey.trim() === contestKey"
+    :error="mutation.refusal.value?.line"
     @confirm="mutation.run(undefined)"
   >
     <p class="text-muted-foreground">{{ $t(`${KEY}.confirmBody`) }}</p>
@@ -66,10 +66,5 @@ watch(visible, (isOpen) => {
         />
       </template>
     </AdminField>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

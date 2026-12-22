@@ -5,6 +5,7 @@ import Card from '@/components/ui/Card.vue';
 import UserName from '@/components/UserName.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import { formatAgo } from '@/lib/format-date';
+import { useNow } from '@/lib/use-now';
 import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import { useTicketPatch } from './use-ticket-patch';
@@ -12,7 +13,7 @@ import { useTicketPatch } from './use-ticket-patch';
 const props = defineProps<{ ticket: TicketDetail }>();
 const session = useSessionStore();
 const locale = useLocaleStore();
-const now = Date.now();
+const now = useNow(60_000);
 const { isPending, failureKey, patch } = useTicketPatch(props.ticket.id);
 /** Creators close and reopen their own tickets; staff (`can.assign`) may do it on any they can read. */
 const canToggle = computed(

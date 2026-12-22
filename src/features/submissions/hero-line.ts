@@ -11,9 +11,8 @@ export type HeroPart =
 type HeroSource = Pick<SubmissionDetail, 'cases' | 'totalCases' | 'time' | 'memory'>;
 
 /**
- * The line under the verdict: the first failing test, how many tests passed with full points (as in the overview), then
- * time and memory, each only when known (the hero ends the line with the language and its icon). Hidden case results
- * (`cases` null) leave out the test parts.
+ * The line under the verdict: first failed test, tests passed, time and memory. Hidden case results
+ * leave out the test parts.
  */
 export function heroParts(row: HeroSource): HeroPart[] {
   const parts: HeroPart[] = [];

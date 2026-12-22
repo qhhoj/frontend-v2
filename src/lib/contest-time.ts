@@ -79,7 +79,10 @@ export function countdownTarget(
   return null;
 }
 
-/** Where a live participant's clock ends: their own window when it closes before the contest does, else the contest's end. */
+/**
+ * Where a live participant's clock ends: their own window when it closes before the contest does,
+ * else the contest's end.
+ */
 export function ownEndTime(contestEnd: string, liveRun?: { endTime: string } | null): string {
   return liveRun && Date.parse(liveRun.endTime) < Date.parse(contestEnd)
     ? liveRun.endTime
@@ -88,7 +91,10 @@ export function ownEndTime(contestEnd: string, liveRun?: { endTime: string } | n
 
 const DAY_MS = 86_400_000;
 
-/** Calendar days from the viewer-zone day of `from` to that of `to`: 0 the same day, 1 the next day (the `(+1)` label). */
+/**
+ * Calendar days from the viewer-zone day of `from` to that of `to`: 0 the same day, 1 the next day
+ * (the `(+1)` label).
+ */
 export function localDayOffset(from: string, to: string): number {
   const dayOf = (iso: string) => {
     const date = new Date(iso);
@@ -124,7 +130,10 @@ export const daysHoursOf = (seconds: number): { days: number; hours: number } =>
   hours: Math.floor((seconds % 86_400) / 3600),
 });
 
-/** Time left, said one way on the hero, the contest bar, the ranking pill and the list: `13 ngày 21 giờ`, then `HH:MM:SS`. */
+/**
+ * Time left, said one way on the hero, the contest bar, the ranking pill and the list:
+ * `13 ngày 21 giờ`, then `HH:MM:SS`.
+ */
 export function countdownView(seconds: number): CountdownView {
   const left = Math.max(0, Math.floor(seconds));
   if (left < LONG_COUNTDOWN_SECONDS) return { kind: 'clock', text: formatDuration(left) };
@@ -133,7 +142,10 @@ export function countdownView(seconds: number): CountdownView {
 
 const WARNING_SECONDS = 15 * 60;
 const URGENT_SECONDS = 5 * 60;
-/** Literal classes of the urgency of a running contest's time left: amber under 15 minutes, red under 5, plain otherwise. */
+/**
+ * Literal classes of the urgency of a running contest's time left: amber under 15 minutes, red
+ * under 5, plain otherwise.
+ */
 export const COUNTDOWN_TONE_CLASSES = {
   urgent: 'text-destructive',
   soon: 'text-warning',

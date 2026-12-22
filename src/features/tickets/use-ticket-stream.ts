@@ -17,8 +17,8 @@ function describeBurst(ticketId: string | null, lastStatus: boolean | null, coun
 }
 
 /**
- * Live ticket updates (E20): ids only, so each burst refetches the tickets once and is announced once.
- * The feed follows the ticket id (null: the list) and the viewer: a change closes the old stream and opens a new one.
+ * Live events carry only ids, so each burst refetches the tickets once and is announced once. A new
+ * ticket id or viewer opens a new stream.
  */
 export function useTicketStream(ticketId: MaybeRefOrGetter<string | null>) {
   const viewer = useViewerId();

@@ -12,7 +12,10 @@ export const JUDGE_SEARCH_ID = 'judge-search';
 export const judgesKey = ['admin', 'judges'] as const;
 const judgesKeyOf = (viewer: string) => [...judgesKey, viewer] as const;
 
-/** `enabled` lets a page without `judge.change_judge` skip the request (the languages page shows no coverage then); `pollMs` keeps load, ping and online fresh while staff watch (TanStack skips hidden tabs). */
+/**
+ * `enabled` lets a viewer without `judge.change_judge` skip the request. `pollMs` keeps load, ping
+ * and online status fresh.
+ */
 export function useJudgesQuery(
   options: { enabled?: MaybeRefOrGetter<boolean>; pollMs?: number } = {},
 ) {
@@ -26,8 +29,8 @@ export function useJudgesQuery(
 }
 
 /**
- * Writes put the server's judge into the list the board already holds, so no refetch is needed. A list that is not cached yet
- * stays uncached (the board fetches it when it opens).
+ * Writes put the server's judge into the list the board already holds, so no refetch is needed. A
+ * list that is not cached yet stays uncached (the board fetches it when it opens).
  */
 export function useJudgesCache() {
   const queryClient = useQueryClient();

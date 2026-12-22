@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQueryClient } from '@tanstack/vue-query';
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { NumberedPageMeta } from '@/api/client';
@@ -16,25 +16,25 @@ import { useAdminToast } from '../ui/feedback/use-admin-toast';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 import { useBulkDecisions } from './join-request-bulk';
 import {
   decisionFailureText,
   invalidateAfterDecision,
   isAlreadyDecided,
+  staleAfterDecision,
 } from './join-request-decision';
-import { useOrganizationWrite } from './organization-write';
 
 type Decision = 'A' | 'R';
 
 /**
- * Join requests of one organization or of every one (`withOrganization`): the name, the reason (wrapping) and the time stack
- * in one cell so the table fits a narrow column and the actions stay in view. Pending rows offer "Chấp nhận" and, in the ⋯ menu,
- * "Từ chối"; ticking rows swaps the toolbar for the bulk bar. A refusal shows on its row; a bulk run that partly fails says
- * so above the table. Every decision goes to the request's own organization.
+ * Join requests with their accept and reject actions. Each decision goes to the request's own
+ * organization.
  */
 const props = defineProps<{
   rows: JoinRequest[];
   state: JoinRequestState;
+  /** True when the rows come from every organization. */
   withOrganization: boolean;
   label: string;
   loading: boolean;
@@ -54,19 +54,19 @@ const toast = useAdminToast();
 const bulk = useBulkDecisions(() => props.rows);
 const failedId = ref<string | null>(null);
 
-const decision = useOrganizationWrite<{ request: JoinRequest; next: Decision }, JoinRequest>({
-  mutate: ({ request, next }) => decideJoinRequest(request.organizationSlug, request.id, next),
-  onDone: (_result, { request, next }) => {
-    toast.show({ text: t(`admin.organizations.queue.toast.${next}`, { name: request.username }) });
-    return invalidateAfterDecision(queryClient, request.organizationSlug);
-  },
+const decision = useAdminMutation({
+  mutate: ({ request, next }: { request: JoinRequest; next: Decision }) =>
+    decideJoinRequest(request.organizationSlug, request.id, next),
+  successText: (_result, { request, next }) =>
+    t(`admin.organizations.queue.toast.${next}`, { name: request.username }),
+  invalidates: ({ request }) => staleAfterDecision(request.organizationSlug),
 });
 
 async function decide(request: JoinRequest, next: Decision) {
   if (decision.isPending.value || bulk.isBusy.value) return;
   failedId.value = request.id;
-  const done = await decision.run({ request, next });
-  if (!done && isAlreadyDecided(decision.failure.value))
+  await decision.run({ request, next });
+  if (isAlreadyDecided(decision.failure.value))
     await invalidateAfterDecision(queryClient, request.organizationSlug);
 }
 

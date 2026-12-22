@@ -1,4 +1,5 @@
 import type { DataExportStatus } from '@/api/types/account';
+import { serverNow } from '@/lib/server-clock';
 
 export type ExportFile =
   | { kind: 'none' }
@@ -25,7 +26,7 @@ export type RequestRule =
   | { kind: 'wait'; until: string }
   | { kind: 'dailyLimit' };
 
-/** Why a request is not possible now. The backend only says `canPrepare` and the once-a-day time (Decision 11). */
+/** Why a request is not possible now. The backend says only `canPrepare` and `nextPrepareAt`. */
 export function requestRuleOf(status: DataExportStatus): RequestRule {
   if (status.canPrepare) return { kind: 'allowed' };
   if (status.state === 'preparing') return { kind: 'preparing' };
@@ -45,7 +46,10 @@ export function timeLeft(until: string, now: number): { hours: number; minutes: 
 export const daysLeft = (until: string, now: number) =>
   Math.max(0, Math.ceil((Date.parse(until) - now) / DAY_MS));
 
-/** The gaps doc keeps progress indeterminate: poll while the job runs, then stop. */
-export const DATA_EXPORT_POLL_MS = 5000;
-export const pollInterval = (status: DataExportStatus | undefined): number | false =>
-  status?.state === 'preparing' ? DATA_EXPORT_POLL_MS : false;
+const DATA_EXPORT_POLL_MS = 5000;
+/** When to ask again: often while the job runs, and once the wait for the next request ends. */
+export function pollInterval(status: DataExportStatus | undefined): number | false {
+  if (status?.state === 'preparing') return DATA_EXPORT_POLL_MS;
+  if (!status?.nextPrepareAt) return false;
+  return Math.max(DATA_EXPORT_POLL_MS, Date.parse(status.nextPrepareAt) - serverNow());
+}

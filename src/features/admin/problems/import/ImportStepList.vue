@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Check, X } from 'lucide-vue-next';
+import { Check, X } from '@lucide/vue';
 import type { ImportJob } from '@/api/types/problem-imports';
 import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { downloadProgressOf, downloadTextOf } from './import-steps';

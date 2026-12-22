@@ -9,8 +9,11 @@ import AdminField from '../ui/AdminField.vue';
 import AdminStatus from '../ui/AdminStatus.vue';
 import { BUTTON, INPUT } from '../ui/controls';
 
-/** A new username (`auth.change_user`); the drawer moves to the new name. */
-const props = defineProps<{ username: string }>();
+/**
+ * A new username (`auth.change_user`); the drawer moves to the new name, which would drop the edits
+ * of its other tabs.
+ */
+const props = defineProps<{ username: string; hasUnsavedEdits: boolean }>();
 const emit = defineEmits<{ renamed: [username: string] }>();
 const { t } = useI18n();
 const queryClient = useQueryClient();
@@ -33,7 +36,7 @@ const refusal = computed(() =>
 );
 function submit() {
   const name = newName.value.trim();
-  if (name !== '' && !isUnchanged.value) void rename.run(name);
+  if (name !== '' && !isUnchanged.value && !props.hasUnsavedEdits) void rename.run(name);
 }
 </script>
 
@@ -42,7 +45,13 @@ function submit() {
     <AdminField
       v-slot="{ id, describedBy, invalid }"
       :label="$t('admin.users.edit.account.rename')"
-      :hint="$t('admin.users.edit.account.renameHint')"
+      :hint="
+        $t(
+          hasUnsavedEdits
+            ? 'admin.users.edit.account.renameUnsaved'
+            : 'admin.users.edit.account.renameHint',
+        )
+      "
       :error="rename.fieldErrors.value.username"
       input-id="edit-username"
     >
@@ -59,7 +68,7 @@ function submit() {
         <button
           type="submit"
           :class="BUTTON.secondary"
-          :aria-disabled="isUnchanged || rename.isPending.value || undefined"
+          :aria-disabled="isUnchanged || hasUnsavedEdits || rename.isPending.value || undefined"
           :aria-busy="rename.isPending.value || undefined"
         >
           {{ $t('admin.users.edit.account.renameSubmit') }}

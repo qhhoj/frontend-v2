@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { RotateCw } from 'lucide-vue-next';
+import { RotateCw } from '@lucide/vue';
 import { ref } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import AuthError from './AuthError.vue';
 import { useAuthAction } from './use-auth-action';
 import { useCooldown } from './use-cooldown';
 
-/** The "Kiểm tra hộp thư" body: where the mail went (one status) and a resend button that cools down after each send. */
+/**
+ * The "Kiểm tra hộp thư" body: where the mail went (one status) and a resend button that cools down
+ * after each send.
+ */
 const props = defineProps<{ resend: () => Promise<unknown> }>();
 const { coolingDown, remainingText, start } = useCooldown();
 const { pending, summary, run } = useAuthAction();

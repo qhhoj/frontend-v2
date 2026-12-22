@@ -9,7 +9,7 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import type { FlatpageRevision } from '@/api/types/flatpages-admin';
 import AdminField from '../ui/AdminField.vue';
-import AdminStatus from '../ui/AdminStatus.vue';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON, CARD, INPUT } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import AdminFormSection from '../ui/form/AdminFormSection.vue';
@@ -17,7 +17,6 @@ import AdminLeaveDialog from '../ui/form/AdminLeaveDialog.vue';
 import AdminLeaveGuard from '../ui/form/AdminLeaveGuard.vue';
 import AdminSaveBar from '../ui/form/AdminSaveBar.vue';
 import { useQueryLeaveGuard } from '../ui/form/use-query-leave-guard';
-import { failureTextOf } from '../ui/admin-errors';
 import FlatpagePreview from './FlatpagePreview.vue';
 import { prefillOf } from './flatpage-history';
 import { useFlatpageEditor } from './use-flatpage-editor';
@@ -32,11 +31,11 @@ const editor = useFlatpageEditor({
   onDeleted: () => emit('deleted'),
 });
 const localeStore = useLocaleStore();
-const { form, saved, writer, remover, fieldErrors, dirtyCount } = editor;
+const { form, saved, writer, remover, fieldErrors, dirtyCount, savedAt } = editor;
 const isConfirmOpen = ref(false);
 /**
- * Picking another page (or a deleted one) from the list only changes the query; it replaces this form's content. The
- * move from "new" to the page's own id right after its create is the save's own navigation, not a leave.
+ * A change of query replaces the form's content, so it counts as leaving. The move from "new" to
+ * the new page's id after a create does not.
  */
 const leavesPage = (to: RouteLocationNormalized, from: RouteLocationNormalized) =>
   !(writer.isDone.value && from.query.page === 'new') &&
@@ -48,7 +47,10 @@ const registrationRequired = computed({
   get: () => form.registrationRequired === true,
   set: (isRequired: boolean) => (form.registrationRequired = isRequired),
 });
-/** Set by "Nạp giá trị cũ": the form holds an old value that is not saved yet, and the note says which version it came from. */
+/**
+ * Set by "Nạp giá trị cũ": the form holds an old value that is not saved yet, and the note says
+ * which version it came from.
+ */
 const loadedAt = ref<string | null>(null);
 const loadedNote = computed(() =>
   loadedAt.value
@@ -57,23 +59,7 @@ const loadedNote = computed(() =>
       })
     : '',
 );
-/** "Đã lưu lúc 14:02" in the save bar, for the page on screen (kept when a new page opens at its id after its create). */
-const savedAt = ref<Date | null>(null);
-watch(
-  () => props.pageId,
-  (_id, previousId) => {
-    loadedAt.value = null;
-    if (previousId !== null) savedAt.value = null;
-  },
-);
-watch(
-  () => writer.isDone.value,
-  (isDone) => {
-    if (!isDone) return;
-    loadedAt.value = null;
-    savedAt.value = new Date();
-  },
-);
+watch([() => props.pageId, savedAt], () => (loadedAt.value = null));
 const canDelete = computed(() => props.pageId !== null && can('flatpages.delete_flatpage'));
 const isLoading = computed(() => props.pageId !== null && editor.pageQuery.isPending.value);
 
@@ -82,7 +68,10 @@ async function removePage() {
   isConfirmOpen.value = false;
 }
 
-/** Fills the form with the values before `changes` (not saved); the title gets the focus so the user sees the change. */
+/**
+ * Fills the form with the values before `changes` (not saved); the title gets the focus so the user
+ * sees the change.
+ */
 function loadOldValues(changes: FlatpageRevision['changes'], at: string) {
   Object.assign(form, prefillOf(form, changes));
   loadedAt.value = at;
@@ -177,11 +166,7 @@ defineExpose({ loadOldValues, focusTitle });
       </div>
 
       <AdminNotice v-if="loadedNote" :title="loadedNote" />
-      <AdminStatus
-        v-if="writer.failure.value && !fieldErrors.url"
-        kind="refused"
-        :text="failureTextOf(writer.failure.value)"
-      />
+      <AdminRefusal v-if="!fieldErrors.url" :failure="writer.failure.value" />
 
       <AdminSaveBar
         class="mx-0! rounded-b-row px-4!"
@@ -226,13 +211,8 @@ defineExpose({ loadOldValues, focusTitle });
       :body="t('admin.pages.delete.body')"
       :confirm-label="t('admin.pages.delete.confirm')"
       :busy="remover.isPending.value"
+      :error="remover.refusal.value?.line"
       @confirm="removePage"
-    >
-      <template #error>
-        <p v-if="remover.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(remover.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </QueryState>
 </template>

@@ -10,7 +10,10 @@ const INPUT_MAX_LENGTH = 200;
 const router = useRouter();
 const username = ref('');
 
-/** A blank box does nothing; any other name (`@name` and a pasted profile link included) opens that exact profile (an unknown one shows the profile's 404). */
+/**
+ * A blank box does nothing; any other name (`@name` and a pasted profile link included) opens that
+ * exact profile (an unknown one shows the profile's 404).
+ */
 const openProfile = () => {
   const trimmed = usernameFromInput(username.value);
   if (trimmed) void router.push({ name: 'user', params: { username: trimmed } });

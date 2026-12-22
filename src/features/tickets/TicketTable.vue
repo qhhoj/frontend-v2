@@ -14,7 +14,10 @@ import TicketLinkChip from './TicketLinkChip.vue';
 import TicketStatusPill from './TicketStatusPill.vue';
 import { shortTicketId } from './ticket-filters';
 
-/** The ticket list: the kit `DataTable`; a row opens the ticket. Below 640 px each row is a card (title, status, facts). */
+/**
+ * The ticket list: the kit `DataTable`; a row opens the ticket. Below 640 px each row is a card
+ * (title, status, facts).
+ */
 defineProps<{
   tickets: TicketListItem[];
   loading?: boolean;
@@ -31,7 +34,12 @@ const now = useNow(60_000);
 const columns = computed<DataTableColumn[]>(() => [
   { key: 'title', label: t('tickets.columns.title'), priority: 'primary' },
   { key: 'status', label: t('tickets.columns.status'), priority: 'badge' },
-  { key: 'assignees', label: t('tickets.columns.assignees'), hideBelow: 'md' },
+  {
+    key: 'assignees',
+    label: t('tickets.columns.assignees'),
+    hideBelow: 'md',
+    cellClass: 'min-w-36',
+  },
   { key: 'messages', label: t('tickets.columns.messages'), align: 'end', hideBelow: 'md' },
   { key: 'updated', label: t('tickets.columns.updated'), cellClass: 'whitespace-nowrap' },
 ]);

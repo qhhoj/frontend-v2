@@ -11,7 +11,10 @@ import { useSlidingPill } from './use-sliding-pill';
 export interface SegmentOption<V extends string | number = string> {
   value: V;
   label: string;
-  /** A link segment (the choice lives in the URL, `aria-current="page"`); otherwise a toggle button (`aria-pressed`). */
+  /**
+   * A link segment (the choice lives in the URL, `aria-current="page"`); otherwise a toggle button
+   * (`aria-pressed`).
+   */
   to?: RouteLocationRaw;
   /** A count chip after the label; hidden at 0. */
   count?: number;
@@ -35,15 +38,15 @@ export interface SegmentDot {
 }
 
 /**
- * One choice out of a few, as pills inside one pill frame. `md` fills its width with equal segments (settings);
- * `sm` is the admin chip density (a 44 px segment on a coarse pointer) and wraps on a narrow phone instead of being clipped, the
- * current segment scrolled into view when the row still overflows. Links make it a `nav`; buttons a `group` of `aria-pressed` toggles.
+ * One choice out of a few, as pills. Segments with `to` make it a `nav`, and others are toggle
+ * buttons.
  */
 const props = withDefaults(
   defineProps<{
     label: string;
     options: ReadonlyArray<SegmentOption<Value>>;
     modelValue: Value | null;
+    /** `md` fills the width with equal segments; `sm` is the admin chip size. */
     size?: 'md' | 'sm';
     disabled?: boolean;
   }>(),
@@ -81,9 +84,8 @@ function stateOf(option: SegmentOption<Value>) {
 }
 
 /**
- * The ToggleGroup look (src/components/shadcn/toggle-group): one hairline frame, segments on `toggleVariants`. The chosen segment's
- * muted fill is the sliding pill (transitions.dev 16), so a segment itself stays clear while it is on. `group-data` selectors of
- * shadcn's items need Reka's context and a segment can be a link, so the item classes come from `toggleVariants`.
+ * A segment can be a link and has no Reka context, so the classes come from `toggleVariants`. The
+ * sliding pill draws the chosen fill.
  */
 const FRAME = {
   md: 'relative flex rounded-control border border-input',
@@ -120,7 +122,7 @@ const segments = computed(() => props.options.map((option) => ({ option, dot: do
     :aria-label="label"
     :class="FRAME[size]"
   >
-    <span aria-hidden="true" class="t-tabs-pill rounded-control bg-muted" ref="pill" />
+    <span ref="pill" aria-hidden="true" class="t-tabs-pill rounded-control bg-muted" />
     <component
       :is="option.to ? RouterLink : 'button'"
       v-for="{ option, dot } in segments"

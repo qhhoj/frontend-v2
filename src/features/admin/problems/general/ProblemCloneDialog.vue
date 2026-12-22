@@ -5,17 +5,13 @@ import { cloneProblem } from '@/api/problem-editing.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import AdminField from '../../ui/AdminField.vue';
-import AdminStatus from '../../ui/AdminStatus.vue';
 import { failureTextOf } from '../../ui/admin-errors';
 import { INPUT } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 import { PROBLEM_INDEX_KEY, PUBLIC_PROBLEMS_KEY } from '../problem-editing.queries';
 import { PROBLEM_CODE_PATTERN } from '../problem-code';
 
-/**
- * "Nhân bản bài…" from the editor header: the new code in a dialog of its own (never the save form, so Enter clones and
- * never saves). A copy opens at once in the editor; a code the backend would refuse is never sent.
- */
+/** The clone is a dialog of its own, so Enter clones and never saves the problem form. */
 const props = defineProps<{ code: string }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const router = useRouter();
@@ -62,6 +58,7 @@ function submit() {
     :confirm-label="$t('admin.problems.clone.submit')"
     :busy="clone.isPending.value"
     :can-confirm="newCode.length > 0"
+    :error="pageFailure"
     @confirm="submit"
   >
     <AdminField
@@ -82,8 +79,5 @@ function submit() {
         spellcheck="false"
       />
     </AdminField>
-    <template #error>
-      <AdminStatus v-if="pageFailure" kind="refused" :text="pageFailure" />
-    </template>
   </ConfirmDialog>
 </template>

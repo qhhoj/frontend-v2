@@ -78,7 +78,10 @@ export function checkUploadFile(
   return { ok: true };
 }
 
-/** `<field>.<issue code>` of the submit routes to a message. A code the table does not know falls through to the top-level code. */
+/**
+ * `<field>.<issue code>` of the submit routes to a message. A code the table does not know falls
+ * through to the top-level code.
+ */
 const ISSUE_KEYS: Readonly<Record<string, string>> = {
   'file.file_wrong_extension': 'submit.errors.fileWrongExtension',
   'file.scratch_project_invalid': 'submit.errors.scratchInvalid',
@@ -94,9 +97,8 @@ const ISSUE_KEYS: Readonly<Record<string, string>> = {
 const issueKey = ({ field, code }: FieldIssue) => ISSUE_KEYS[`${field}.${code}`];
 
 /**
- * The one place a refused submit (text or file) becomes a message: issue codes first, then the distinct top-level codes
- * (`banned_from_problem`, `contest_submission_limit`, `unfinished_submission_limit`, `rate_limited`, `conflict`,
- * `file_too_large`) through `errors.<code>`. A new backend code needs a row here or an `errors.*` message, nothing else.
+ * Turns a refused submit into a message: issue codes first, then the listed top-level codes. A new
+ * backend code needs a row here or an `errors.*` message.
  */
 export function submitErrorKey(error: unknown): { key: string; params?: Record<string, unknown> } {
   if (!(error instanceof ApiError)) return { key: 'errors.generic' };

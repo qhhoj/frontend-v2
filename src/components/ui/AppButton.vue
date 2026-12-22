@@ -3,31 +3,32 @@ import { Comment, Text, computed, h, ref, useAttrs, useId, useSlots } from 'vue'
 import type { VNode } from 'vue';
 import { RouterLink } from 'vue-router';
 import type { RouteLocationRaw } from 'vue-router';
-import { LoaderCircle } from 'lucide-vue-next';
+import { LoaderCircle } from '@lucide/vue';
 import { buttonClasses } from './button-classes';
 import type { ButtonSize, ButtonTone } from './button-classes';
 import TextSwap from './TextSwap.vue';
 
 /**
- * The site button (docs/design-language.md). `to` renders a RouterLink, `href` a plain link, otherwise a `<button>`. Disabled and
- * loading keep focus (`aria-disabled`, never the native attribute) and swallow the click; loading shows a spinner in place of the
- * icon and keeps the label. `iconOnly` is IconButton's square shape. `pressed` makes it a toggle (`aria-pressed`, the accent-soft
- * pair while on). `tone="link"` is an inline text action with a 44 px hit area. `disabledReason` shows, beside a disabled button,
- * why it cannot be used (and names it for assistive tech): a disabled button never has to guess.
+ * The site button. Disabled and loading use `aria-disabled`, so the button keeps focus, and they
+ * swallow the click.
  */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{
     tone?: ButtonTone;
     size?: ButtonSize;
+    /** Renders a RouterLink. */
     to?: RouteLocationRaw;
+    /** Renders a plain link. */
     href?: string;
     type?: 'button' | 'submit' | 'reset';
     loading?: boolean;
     disabled?: boolean;
     block?: boolean;
     iconOnly?: boolean;
+    /** Makes the button a toggle. */
     pressed?: boolean;
+    /** Shown beside the disabled button and read as its description. */
     disabledReason?: string;
   }>(),
   {
@@ -78,8 +79,8 @@ function press(event: MouseEvent, navigate?: (event: MouseEvent) => unknown) {
 const spinner = () =>
   h(LoaderCircle, { 'aria-hidden': 'true', class: 'size-4 motion-safe:animate-spin' });
 /**
- * The label: a lone text node swaps in place when it changes ("Nộp bài" to "Đang nộp…", transitions.dev 04); a label with elements
- * in it (a count, a mark) is rendered as it is.
+ * The label: a lone text node swaps in place when it changes ("Nộp bài" to "Đang nộp…",
+ * transitions.dev 04); a label with elements in it (a count, a mark) is rendered as it is.
  */
 function label() {
   const nodes = (slots.default?.() ?? []).filter((node) => node.type !== Comment);
@@ -91,9 +92,9 @@ function label() {
 /** Icon (or the spinner while loading), then the label. */
 const ButtonContent = () => [props.loading ? spinner() : slots.icon?.(), label()];
 /**
- * A button that may get a reason is always wrapped (the reason only appears while disabled), so toggling `disabled` never
- * re-creates the `<button>` and focus stays. Button and reason are one inline unit, so a flex toolbar gives them one gap. Without
- * `disabledReason` the root is the button (or link) itself, so `$el` and template refs reach the element.
+ * A button that may get a reason is always wrapped, so toggling `disabled` never re-creates it and
+ * focus stays.
+ * Without `disabledReason`, `$el` is the button itself.
  */
 const WithReason = (_props: object, { slots }: { slots: { default?: () => VNode[] } }) =>
   props.disabledReason === undefined

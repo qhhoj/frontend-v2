@@ -5,10 +5,12 @@ import type { BulkContestResult } from '@/api/types/contest-editing';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import { CONTEST_INDEX_KEY, PUBLIC_CONTESTS_KEY } from '../contest-editing.queries';
-import { failureTextOf } from '../../ui/admin-errors';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
 
-/** Confirms showing (`isVisible`) or hiding `keys`; hiding is reversible, so neither is a danger action. `done` hands the per-key results to the list. */
+/**
+ * Confirms showing (`isVisible`) or hiding `keys`; hiding is reversible, so neither is a danger
+ * action. `done` hands the per-key results to the list.
+ */
 const props = defineProps<{ keys: string[]; isVisible: boolean }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const emit = defineEmits<{ done: [result: BulkContestResult] }>();
@@ -34,6 +36,7 @@ const verb = computed(() => (props.isVisible ? 'show' : 'hide'));
     tone="neutral"
     :busy="mutation.isPending.value"
     size="sm"
+    :error="mutation.refusal.value?.line"
     @confirm="mutation.run(undefined)"
   >
     <div class="flex flex-col gap-3 text-sm">
@@ -42,10 +45,5 @@ const verb = computed(() => (props.isVisible ? 'show' : 'hide'));
         {{ keys.join(', ') }}
       </p>
     </div>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

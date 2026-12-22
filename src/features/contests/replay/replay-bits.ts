@@ -5,7 +5,8 @@ export type ReplayPanelState =
   'building' | 'notReady' | 'notEnded' | 'unsupported' | 'frozen' | 'forbidden' | 'error' | 'empty';
 
 /**
- * REPLACEABLE HOOK: which Bit each replay state shows (user rule: Bit wherever it fits). Drawn only by `ReplayStatePanel`
+ * REPLACEABLE HOOK: which Bit each replay state shows (user rule: Bit wherever it fits). Drawn only
+ * by `ReplayStatePanel`
  * through `StateBit`; a new variant changes a line here, never a component.
  */
 export const REPLAY_BITS: Record<ReplayPanelState, { variant: BitVariant; labelKey: string }> = {

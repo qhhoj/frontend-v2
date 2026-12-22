@@ -1,7 +1,7 @@
-// Contract with backend-v2's nginx CSP: every inline <script> of the built index.html must have its 'sha256-...' source
-// in a Content-Security-Policy(-Report-Only) header line of backend-v2 deploy/nginx/qhhoj.conf (comments do not count).
+// Fails when an inline script of the built index.html has no sha256 source in the CSP of
+// backend-v2's deploy/nginx/qhhoj.conf.
 // Usage: node scripts/deploy/check-csp-hash.mjs <dist/index.html> <qhhoj.conf>
-// A changed inline script lands its new hash in backend-v2 first (keeping the old one until this repo deploys).
+// Fix: add the new hash there, and keep the old one until this repo deploys.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 

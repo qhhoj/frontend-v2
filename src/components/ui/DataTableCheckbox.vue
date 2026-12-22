@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { Minus } from 'lucide-vue-next';
+import { Minus } from '@lucide/vue';
 import { Checkbox } from '@/components/shadcn/checkbox';
 import CheckDraw from './CheckDraw.vue';
 
-/**
- * The selection box of a DataTable row or header (shadcn `Checkbox`; `indeterminate` shows a dash): 16 px to the eye, 44 px to a
- * finger on a coarse pointer. The label around it is the hit area, and its negative margin hands the extra size back: a row never grows.
- */
+/** The label is the larger touch target, and its negative margin keeps the row from growing. */
 defineProps<{ checked: boolean; indeterminate?: boolean; label: string }>();
 defineEmits<{ change: [checked: boolean] }>();
 </script>

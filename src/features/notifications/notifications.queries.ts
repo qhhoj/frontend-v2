@@ -12,7 +12,10 @@ import { useSessionStore } from '@/stores/session.store';
 import { useViewerId } from '@/stores/use-viewer-id';
 import { keepPreviousForSameViewer } from '@/features/contests/keep-previous-for-viewer';
 
-/** Spec 3.1: the bell catches up every minute and on window focus (announcements send no nudge). */
+/**
+ * The bell polls at this interval (ms) and on window focus, because announcements send no live
+ * nudge.
+ */
 export const UNREAD_POLL_MS = 60_000;
 /** The drawer shows the newest rows of the page's first "all" page: one key for both. */
 export const LATEST_ROWS = 5;
@@ -62,7 +65,10 @@ export function useInvalidateNotifications() {
   return () => client.invalidateQueries({ queryKey: notificationsKey(viewer.value) });
 }
 
-/** Lists only (drawer, page, banner): the bell calls it when the polled count rises with no nudge, e.g. a contest announcement. */
+/**
+ * Lists only (drawer, page, banner): the bell calls it when the polled count rises with no nudge,
+ * e.g. a contest announcement.
+ */
 export function useInvalidateNotificationLists() {
   const client = useQueryClient();
   const viewer = useViewerId();

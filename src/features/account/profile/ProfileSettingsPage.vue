@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Notice from '@/components/ui/Notice.vue';
-import { UserRound } from 'lucide-vue-next';
+import { UserRound } from '@lucide/vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
 import { computed, nextTick, ref } from 'vue';
@@ -77,7 +77,10 @@ const fieldSummary = computed(() => {
 const saveErrorSentence = computed(() =>
   error.value && !invalidFields.value.length ? saveErrorText(error.value) : null,
 );
-/** After a failed save that named fields, the bar says what to fix (saving stays possible: a server error clears only on the next save). */
+/**
+ * After a failed save that named fields, the bar says what to fix (saving stays possible: a server
+ * error clears only on the next save).
+ */
 const fixText = computed(() =>
   attempted.value && invalidFields.value.length
     ? translate('settings.profile.fixToSave', { count: invalidFields.value.length })
@@ -152,7 +155,8 @@ async function submit() {
           :organizations="profile.organizations"
           :error="fieldErrors.organizations"
         />
-        <!-- The save result lives here and only here. The bar's edges follow the layout's gutters (the nav sits beside it from lg). -->
+        <!-- The save result lives here and only here. The bar's edges follow the layout's gutters
+             (the nav sits beside it from lg). -->
         <SaveBar
           class="[--qa-gutter:1rem] md:[--qa-gutter:2rem] lg:rounded-t-card lg:[--qa-gutter:0px] lg:px-5"
           :dirty-count="changedCount"

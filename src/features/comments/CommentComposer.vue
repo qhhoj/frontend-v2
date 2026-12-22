@@ -13,9 +13,8 @@ import type { CommentFailure } from './comment-failure';
 import type { CommentQuote } from './comment-quote';
 
 /**
- * The comment form: a new comment (optionally a reply, with a banner naming the comment it answers) or an edit. The draft is
- * the caller's (`v-model`), so a refused send keeps it. `startCollapsed` (phone) shows one "Write a comment…" button until tapped.
- * "Write" and "Preview" tabs: the preview is the backend's rendering, fetched only while its tab is open.
+ * The form for a new comment, a reply or an edit.
+ * The caller holds the draft (`v-model`), so that a refused send keeps it.
  */
 const props = withDefaults(
   defineProps<{
@@ -24,6 +23,7 @@ const props = withDefaults(
     busy: boolean;
     failure: CommentFailure | null;
     placeholderKey?: string;
+    /** Shows one button until tapped, for phones. */
     startCollapsed?: boolean;
   }>(),
   {

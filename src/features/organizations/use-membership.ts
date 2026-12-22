@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query';
 import { ref, toValue } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
 import { joinOrganization, leaveOrganization, requestToJoin } from '@/api/organizations.api';
+import { PROFILE_KEY } from '@/features/account/profile.queries';
 import type { MembershipAction } from './membership-errors';
 
 interface MembershipCommand {
@@ -10,8 +11,8 @@ interface MembershipCommand {
 }
 
 /**
- * Join, leave and request; each refreshes the organization and the viewer's own organization list, then calls `onDone`
- * with what succeeded. `onDone` runs even when the caller left the page meanwhile (a member's menu goes once they leave).
+ * Refreshes the organization and the viewer's data, then calls `onDone`, even when the caller has
+ * left the page meanwhile.
  */
 export function useMembership(
   slug: MaybeRefOrGetter<string>,
@@ -23,6 +24,7 @@ export function useMembership(
     Promise.all([
       client.invalidateQueries({ queryKey: ['organizations'] }),
       client.invalidateQueries({ queryKey: ['users', 'page'] }),
+      client.invalidateQueries({ queryKey: PROFILE_KEY }),
     ]);
   const runCommand = ({ kind, reason }: MembershipCommand) => {
     action.value = kind;

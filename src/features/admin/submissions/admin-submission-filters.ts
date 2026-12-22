@@ -75,8 +75,8 @@ export const listQueryOf = (filters: AdminSubmissionFilters): SubmissionListQuer
 });
 
 /**
- * What a bulk action sends. A selection sends its ids (with the problem filter, so a problem editor's batch stays in their
- * scope); "every match" sends the filter itself. The status filter has no batch equivalent: rejudges skip running rows anyway.
+ * Selected ids keep the problem filter, so a problem editor's batch stays in their scope. The
+ * status filter has no batch equivalent.
  */
 export function batchBodyOf(
   filters: AdminSubmissionFilters,
@@ -96,9 +96,8 @@ export function batchBodyOf(
 const LISTABLE_BATCH_FIELDS = new Set(['problem', 'user', 'force']);
 
 /**
- * The admin list filtered to the queued rows of a rejudge's scope: where staff watch it drain. `undefined` when the batch
- * was narrowed by something the list cannot filter on (contest, judge, dates, ids, verdicts), since the link would then
- * count the whole scope's queue as the batch's.
+ * A link to the queued rows of a rejudge. It is undefined when the list cannot filter like the
+ * batch did, because it would count too many rows.
  */
 export function queuedLinkQuery(body: RejudgeBody): Record<string, string> | undefined {
   if (Object.keys(body).some((field) => !LISTABLE_BATCH_FIELDS.has(field))) return undefined;

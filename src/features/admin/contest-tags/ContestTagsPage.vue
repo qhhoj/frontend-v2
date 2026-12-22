@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link2, Pencil, Plus, Trash2 } from 'lucide-vue-next';
+import { Link2, Pencil, Plus, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CONTEST_TAG_PAGE_SIZE, deleteContestTag } from '@/api/contest-tags.api';
@@ -10,7 +10,6 @@ import Chip from '@/components/ui/Chip.vue';
 import { CONTEST_TAGS_KEY, useContestTagsQuery } from '@/features/contests/contest-extras.queries';
 import { translate } from '@/i18n';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
-import { failureTextOf } from '../ui/admin-errors';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
@@ -159,13 +158,8 @@ const menuOf = (tag: ContestTag): RowMenuItem[] => [
       :confirm-label="$t('admin.contestTags.removeConfirm', { name: removing?.name ?? '' })"
       tone="danger"
       :busy="removal.isPending.value"
+      :error="removal.refusal.value?.line"
       @confirm="removing && removal.run(removing)"
-    >
-      <template #error>
-        <p v-if="removal.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(removal.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </div>
 </template>

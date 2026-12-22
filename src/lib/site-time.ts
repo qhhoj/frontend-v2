@@ -31,7 +31,10 @@ export function zoneLabel(zone: string, instant: Date = new Date()): string {
   return `GMT${sign}${hours}${minutes ? `:${pad(minutes)}` : ''}`;
 }
 
-/** An API instant as `dd/mm/yyyy hh:mm` (or `dd/mm/yyyy` for `preset` date) in `zone`; null or an unreadable value is empty. */
+/**
+ * An API instant as `dd/mm/yyyy hh:mm` (or `dd/mm/yyyy` for `preset` date) in `zone`; null or an
+ * unreadable value is empty.
+ */
 export function formatInZone(
   iso: string | null,
   zone: string = SITE_TIME_ZONE,
@@ -63,9 +66,8 @@ function readWallTime(text: string, isDayOnly: boolean): WallTime | null {
 export type ParsedTime = { ok: true; iso: string | null } | { ok: false };
 
 /**
- * Typed text read as a wall clock in `zone`: empty is null, a malformed or impossible date (31/02) is not ok.
- * The offset is checked twice, so a zone with daylight saving lands on the right side of the change.
- * With `isDayOnly` only a date reads, as the start of that day.
+ * Reads text as a wall clock in `zone`. Empty text is null, and an impossible date is not ok.
+ * The offset is checked twice, so that daylight saving changes come out right.
  */
 export function parseInZone(
   text: string,
@@ -82,7 +84,10 @@ export function parseInZone(
   return { ok: true, iso: new Date(instant).toISOString() };
 }
 
-/** A box text `dd/mm/yyyy[ hh:mm]` as the value of a native picker (`yyyy-mm-dd[Thh:mm]`); text that is not that is empty. */
+/**
+ * A box text `dd/mm/yyyy[ hh:mm]` as the value of a native picker (`yyyy-mm-dd[Thh:mm]`); text that
+ * is not that is empty.
+ */
 export function pickerValueOf(text: string): string {
   const match = /^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2}))?$/.exec(text.trim());
   if (!match) return '';

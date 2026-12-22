@@ -12,7 +12,10 @@ function patchFailureKey(failure: unknown): string {
   return isConflict(failure) ? 'ticket.conflictReloaded' : errorMessageKey(failure);
 }
 
-/** One PATCH of a ticket by its viewer (status, notes, good contribution, assignees); the tickets refetch once it lands. */
+/**
+ * One PATCH of a ticket by its viewer (status, notes, good contribution, assignees); the tickets
+ * refetch once it lands.
+ */
 export function useTicketPatch(ticketId: string) {
   const client = useQueryClient();
   const { isPending, error, mutate } = useMutation({

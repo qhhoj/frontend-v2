@@ -33,8 +33,8 @@ export interface BoardRow extends BoardRowIdentity {
   /** Keyed by problem id. */
   cells: Record<string, ProblemCell>;
   /**
-   * Compared by identity: the same object while the row's cells and totals are unchanged (the last event applied, the track
-   * before any, the ranking row of a virtual row). Lets the table skip redrawing a row that did not move.
+   * The same object while the row's cells and totals are unchanged, so the table can compare by
+   * identity and skip the redraw.
    */
   revision: object;
 }
@@ -52,7 +52,7 @@ export interface ReplayBoard {
   rows: BoardRow[];
 }
 
-/** Inside a tie: real rows, then the viewer's virtual row (spec 3.3), then ghosts (real before ghost). */
+/** Inside a tie: real rows, then the viewer's virtual row, then ghosts (real before ghost). */
 const KIND_ORDER: Record<BoardRowKind, number> = { real: 0, virtual: 1, ghost: 2 };
 
 function realTracks(replay: LoadedReplay): ReplayTrack[] {
@@ -156,7 +156,10 @@ function problemsAt(
   }));
 }
 
-/** The whole board at `seconds` (from each participation's own start), plus rows from elsewhere (the live virtual row). */
+/**
+ * The whole board at `seconds` (from each participation's own start), plus rows from elsewhere (the
+ * live virtual row).
+ */
 export function boardAt(
   index: ReplayIndex,
   seconds: number,

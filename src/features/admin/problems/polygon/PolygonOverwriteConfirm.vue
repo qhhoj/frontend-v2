@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { ArrowRight } from 'lucide-vue-next';
+import { ArrowRight } from '@lucide/vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import type { PolygonProblem } from '@/api/types/polygon';
 import { packageRevisionOf } from './polygon-preview';
 
-/** An update import's confirmation, as the panel's "Đồng bộ và ghi đè": what the package replaces in `code` and what is kept. */
+/**
+ * An update import's confirmation, as the panel's "Đồng bộ và ghi đè": what the package replaces in
+ * `code` and what is kept.
+ */
 const props = defineProps<{
   code: string;
   problem: PolygonProblem;
@@ -50,6 +53,5 @@ const items = computed(() =>
       <p class="text-muted-foreground">{{ $t('admin.polygonLink.configure.confirm.kept') }}</p>
       <p>{{ $t('admin.polygonLink.configure.confirm.lost') }}</p>
     </div>
-    <template #error><slot name="error" /></template>
   </ConfirmDialog>
 </template>

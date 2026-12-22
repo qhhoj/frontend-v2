@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useQueryClient } from '@tanstack/vue-query';
 import { computed, watch } from 'vue';
 import type { ContestPhase } from '@/api/types/contests';
 import Card from '@/components/ui/Card.vue';
@@ -19,6 +20,7 @@ import RunningContestCard from './RunningContestCard.vue';
 import UpcomingContestRow from './UpcomingContestRow.vue';
 import { PHASE_PAGE_SIZE, groupQuery, toContestListLocation } from './use-contest-list-filters';
 import type { ContestListFilters, ContestListRoute } from './use-contest-list-filters';
+import { usePhaseCatchUp } from './use-phase-catch-up';
 
 const props = defineProps<{
   phase: ContestPhase;
@@ -34,6 +36,7 @@ const listPage = computed<ContestListRoute>(() => props.listRoute ?? { name: 'co
 const emit = defineEmits<{ page: [page: number] }>();
 const locale = useLocaleStore();
 const { t } = useI18n();
+const queryClient = useQueryClient();
 const query = computed(() => groupQuery(props.filters, props.phase, props.organizationId));
 const { data: list, isPending, error, refetch } = useContestListQuery(query);
 const contests = computed(() => list.value?.items ?? []);
@@ -42,20 +45,24 @@ const isSingleGroup = computed(() => props.filters.phase === props.phase);
 const isFiltered = computed(() =>
   Boolean(props.filters.search.trim() || props.filters.isRatedOnly || props.filters.tag),
 );
-/** A running contest's card counts the seconds: the group follows it to the second, so a card never sits at 00:00:00. */
-const now = useNow(props.phase === 'running' ? 1000 : 15_000);
-/** A running contest leaves the list the moment its end passes, before the server answers. */
+/** To the second: a card never sits at 00:00:00, and a contest leaves "upcoming" the moment it starts. */
+const now = useNow();
+/** Running and upcoming contests leave the group by the clock, before the server answers. */
 const shownContests = computed(() =>
-  contests.value.filter(
-    (contest) => props.phase !== 'running' || phaseAt(contest, now.value) === 'running',
-  ),
+  props.phase === 'ended'
+    ? contests.value
+    : contests.value.filter((contest) => phaseAt(contest, now.value) === props.phase),
 );
 /** One running contest spans the column; two columns only from two on. */
 const isSoleRunning = computed(() => shownContests.value.length === 1);
-const hasRunEnded = computed(() => shownContests.value.length < contests.value.length);
-/** Then the server is asked once for the list without it. */
-watch(hasRunEnded, (isNowEnded) => {
-  if (isNowEnded) void refetch();
+const leftCount = computed(() => contests.value.length - shownContests.value.length);
+/** Every group is read again: the contest that left this one belongs in the next. */
+const rereadGroups = usePhaseCatchUp(
+  () => leftCount.value > 0,
+  () => queryClient.invalidateQueries({ queryKey: ['contests', 'list'] }),
+);
+watch(leftCount, (count) => {
+  if (count > 0) rereadGroups();
 });
 /** The overview shows "5 of 31" when the group lists fewer than it holds. */
 const countText = computed(() =>

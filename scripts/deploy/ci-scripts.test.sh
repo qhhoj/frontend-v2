@@ -5,7 +5,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 bin="$(mktemp -d)"; repo="$(mktemp -d)"; trap 'rm -rf "$bin" "$repo"' EXIT
 fail() { echo "FAIL: $*" >&2; exit 1; }
-printf '#!/usr/bin/env bash\ntrue\n' > "$bin/sleep"; chmod +x "$bin/sleep"
+printf '#!/usr/bin/env bash\necho "$1" >> "%s/sleeps"\n' "$bin" > "$bin/sleep"; chmod +x "$bin/sleep"
 
 git -C "$repo" init -q; git -C "$repo" -c user.email=t@t -c user.name=t -c commit.gpgSign=false commit -q --allow-empty -m one
 git -C "$repo" -c tag.gpgSign=false tag v2.0.0; git -C "$repo" -c user.email=t@t -c user.name=t -c commit.gpgSign=false commit -q --allow-empty -m two
@@ -44,7 +44,7 @@ gh_answers "completed cancelled"; wait_ci >/dev/null 2>&1 && fail "cancelled mus
 
 ssh_codes() { printf '%s\n' "$@" > "$bin/codes"; : > "$bin/ssh-calls"; cat > "$bin/ssh" <<EOT
 #!/usr/bin/env bash
-echo "\$*" >> "$bin/ssh-calls"; head -n 1 >> "$bin/ssh-stdin"; code=\$(head -1 "$bin/codes"); sed -i 1d "$bin/codes"; exit "\$code"
+echo "\$*" >> "$bin/ssh-calls"; [ -z "\${SSH_MSG:-}" ] || echo "\$SSH_MSG"; head -n 1 >> "$bin/ssh-stdin"; code=\$(head -1 "$bin/codes"); sed -i 1d "$bin/codes"; exit "\$code"
 EOT
 chmod +x "$bin/ssh"; }
 remote() { PATH="$bin:$PATH" DEPLOY_HOST=h RETRY_INTERVAL=0 RETRY_MAX=3 bash "$here/remote-deploy.sh" "$@" </dev/null; }
@@ -60,15 +60,25 @@ REGISTRY_TOKEN=tok-123 remote backend v2.1.0 >/dev/null || fail "token deploy re
 [ "$(sort -u "$bin/ssh-stdin")" = tok-123 ] || fail "ssh stdin carries only the token"
 grep -q "deploy@h sudo /usr/local/sbin/qhhoj-deploy backend v2.1.0 --token-stdin" "$bin/ssh-calls" || fail "--token-stdin appended"
 ! grep -q tok-123 "$bin/ssh-calls" || fail "token must not appear in ssh argv"
+# a deferral that names the contest's end retries just after it, within [30, RETRY_INTERVAL]
+iso() { date -u -d "@$(( $(date +%s) + $1 ))" +%FT%T.000Z; }
+retry_sleep() { : > "$bin/sleeps"; ssh_codes 75 0; SSH_MSG="deferred: a contest is running; retry after $1" \
+  PATH="$bin:$PATH" DEPLOY_HOST=h RETRY_INTERVAL="$2" RETRY_MAX=3 bash "$here/remote-deploy.sh" backend v2.1.0 </dev/null >/dev/null; head -1 "$bin/sleeps"; }
+d="$(retry_sleep "$(iso 100)" 600)"; { [ "$d" -ge 100 ] && [ "$d" -le 135 ]; } || fail "retry just after the contest end (got $d)"
+[ "$(retry_sleep "$(iso -500)" 600)" = 30 ] || fail "an ended contest retries after the slack"
+[ "$(retry_sleep "$(iso 7200)" 600)" = 600 ] || fail "a far contest end is capped by the interval"
+[ "$(retry_sleep "garbage" 600)" = 600 ] || fail "no readable end waits the interval"
 # code-changed.sh: light-only pushes (docs, deploy scripts) skip the heavy CI jobs
-cc() { (cd "$repo" && CI_LIGHT_PATHS='^(.*[.]md|docs/.*|deploy/.*)$' CI_HEAVY_PATHS='^deploy/container/' bash "$here/code-changed.sh" "$1"); }
+cc() { (cd "$repo" && CI_LIGHT_PATHS='^(.*[.]md|deploy/.*)$' CI_HEAVY_PATHS='^deploy/container/' bash "$here/code-changed.sh" "$1"); }
 commit() { mkdir -p "$repo/$(dirname "$1")"; echo "$RANDOM" >> "$repo/$1"; git -C "$repo" add -A; git -C "$repo" -c user.email=t@t -c user.name=t -c commit.gpgSign=false commit -q -m "$1"; }
-base="$(git -C "$repo" rev-parse HEAD)"; commit docs/guide.md; commit deploy/RUNBOOK.md
-[ "$(cc "$base")" = code=false ] || fail "docs and deploy-only push is light"
+base="$(git -C "$repo" rev-parse HEAD)"; commit README.md; commit deploy/remote.sh
+[ "$(cc "$base")" = code=false ] || fail "a push of Markdown and deploy files is light"
 base="$(git -C "$repo" rev-parse HEAD)"; commit deploy/container/smoke.sh
 [ "$(cc "$base")" = code=true ] || fail "deploy/container is heavy (the image)"
-base="$(git -C "$repo" rev-parse HEAD)"; commit README.md; commit apps/api/main.ts
+base="$(git -C "$repo" rev-parse HEAD)"; commit README.md; commit src/main.ts
 [ "$(cc "$base")" = code=true ] || fail "any code file makes the push heavy"
+base="$(git -C "$repo" rev-parse HEAD)"; git -C "$repo" mv src/main.ts deploy/main.ts; git -C "$repo" -c user.email=t@t -c user.name=t -c commit.gpgSign=false commit -q -m moved
+[ "$(cc "$base")" = code=true ] || fail "a code file moved to a light path makes the push heavy"
 [ "$(cc 0000000000000000000000000000000000000000)" = code=true ] || fail "no base (new branch) runs everything"
 [ "$(cc "")" = code=true ] || fail "empty base runs everything"
 [ "$(cc deadbeefdeadbeefdeadbeefdeadbeefdeadbeef)" = code=true ] || fail "unknown base runs everything"

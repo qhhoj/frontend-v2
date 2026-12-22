@@ -6,7 +6,7 @@ import SplitLayout from '@/components/ui/SplitLayout.vue';
 import type { MenuEntry } from '@/components/ui/Menu.vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CloudDownload, Plus, Trophy } from 'lucide-vue-next';
+import { CloudDownload, Plus, Trophy } from '@lucide/vue';
 import { useSessionStore } from '@/stores/session.store';
 import { canUseAdmin } from '../admin-access';
 import { ADMIN_SCREENS, adminRouteName } from '../admin-screens';
@@ -18,11 +18,6 @@ import OverviewTiles from './overview/OverviewTiles.vue';
 import { useOverviewTiles } from './overview/use-overview-tiles';
 import RecentScreens from './recent/RecentScreens.vue';
 
-/**
- * The admin home (pages/admin.md, "Dashboard"): the greeting with the one staff Bit and one primary action (the other create
- * actions sit in the "Thêm" menu), one strip of the figures that wait for staff, then the newest changes with this account's
- * shortcuts; the figures past the strip are a short card beside them. The sidebar lists every screen, so this page does not.
- */
 const STRIP_SIZE = 4;
 const { t } = useI18n();
 const session = useSessionStore();

@@ -3,14 +3,20 @@ import type { RouteLocationRaw } from 'vue-router';
 import BitSprite from '@/components/BitSprite.vue';
 import type { BitLook } from '@/mascot/bit-sprite';
 
-/** The QHHOJ wordmark: bold text with Bit in place of the "O" (the `o` slot swaps it). Bit stands on the baseline and is as tall as the capitals; his sprite colours are fixed in every theme. One link, the one place the brand text is drawn. */
+/**
+ * The only place that draws the brand text. Bit stands in for the "O", and the `o` slot replaces
+ * it.
+ */
 withDefaults(defineProps<{ to?: RouteLocationRaw; size?: 'sm' | 'md' | 'lg' }>(), {
   to: '/',
   size: 'md',
 });
 const SIZES = { sm: 'text-subtitle', md: 'text-section', lg: 'text-display lg:text-page' } as const;
 const LOOK: BitLook = { headgear: 'none', palette: 'terracotta' };
-/** A 1 px halo in the theme's `--qh-bit-halo` (none on light grounds): on a dark header the sprite's brown outline would otherwise vanish and the mark read "QHHJ". */
+/**
+ * A 1 px halo in the theme's `--qh-bit-halo` (none on light grounds): on a dark header the sprite's
+ * brown outline would otherwise vanish and the mark read "QHHJ".
+ */
 const HALO = ['1px 0', '-1px 0', '0 1px', '0 -1px']
   .map((offset) => `drop-shadow(${offset} 0 var(--qh-bit-halo))`)
   .join(' ');

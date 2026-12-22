@@ -15,7 +15,10 @@ import { useBalloonsQuery } from '../contest-extras.queries';
 import { useContestQuery } from '../contests.queries';
 import { balloonRowId, solvedAtText, swatchClassOf } from './balloon-queue';
 
-/** The runners' sheet: the next ten pending balloons in queue order, large, without the site header (`layout: 'auth'`). */
+/**
+ * The runners' sheet: the next ten pending balloons in queue order, large, without the site header
+ * (`layout: 'auth'`).
+ */
 const route = useRoute();
 const key = computed(() => String(route.params.key));
 const { data: contest } = useContestQuery(key);

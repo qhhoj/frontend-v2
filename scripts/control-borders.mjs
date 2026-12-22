@@ -1,9 +1,7 @@
-// A form control takes the one control border, `border-input` (shadcn's `--input`), so every field and outline button changes together.
-// The hairline tokens `border-border` and `border-border-strong` belong to cards, dividers and menus, never to a field.
-// A control is an `<input>`, `<select>` or `<textarea>`, or an element or string that styles one: a placeholder, a wrapper that shows focus-within
-// or a focused or checked child. Such a variant is `placeholder:`, `focus-within:`, `has-checked:`, `has-focus-visible:`, `has-[...focus|checked...]:`,
-// an arbitrary `[&:focus-within]:` or `[&:has(:checked)]:`, or a `group-`/`peer-` form of those, with or without a breakpoint prefix.
-// On one element the hairline and the variant may sit in different class literals (`class` and `:class`, or the two arms of a ternary): the whole tag counts.
+// A form control, or a wrapper that shows its focus or checked state, takes the border
+// `border-input`, so that all fields change together.
+// Fix: replace `border-border` and `border-border-strong` there. These hairlines belong to cards,
+// dividers and menus.
 import { classLiterals, classTokens } from './class-tokens.mjs';
 
 /** An opening control tag, over lines; a `>` inside a quoted attribute value does not end it. */

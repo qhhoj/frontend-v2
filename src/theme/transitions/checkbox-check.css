@@ -1,7 +1,5 @@
-/* Checkbox check (transitions.dev recipe 25). Used by the kit `Checkbox` and `DataTableCheckbox` (`.t-check` on shadcn's checkbox, whose
-   state is `aria-checked`). The box fills first, then the tick draws itself with stroke-dashoffset.
-   Kit change: shadcn's indicator only exists while checked, so the draw runs as an animation when the tick mounts (a transition has
-   nothing to start from); unchecking removes the tick at once while the box fades back over --check-uncheck. */
+/* Checkbox check for the kit checkboxes. shadcn's indicator exists only while checked, so the tick
+   draws as an animation: a transition has nothing to start from. */
 :root {
   --check-box: 150ms;
   --check-draw: 350ms;

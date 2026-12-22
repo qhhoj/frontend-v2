@@ -8,15 +8,6 @@
     "participants": "Thí sinh",
     "data": "Dữ liệu"
   },
-  "leads": {
-    "general": "Thông tin kỳ thi, thời gian, thể thức, quyền xem, rating.",
-    "problems": "Thứ tự, điểm và cách tính từng bài.",
-    "announcements": "Đăng, gửi lại và xóa thông báo.",
-    "ranking": "Bảng chính thức và liên kết công khai.",
-    "actions": "Tính lại điểm, chấm lần cuối, rating, xuất dữ liệu, nhân bản.",
-    "participants": "Lượt tham gia và loại khỏi bảng.",
-    "data": "Xuất bài nộp và khóa nguồn sự kiện cho công cụ công bố kết quả."
-  },
   "view": "Xem kỳ thi",
   "tabsLabel": "Các phần của kỳ thi",
   "notFound": "Không có kỳ thi {key}.",
@@ -189,7 +180,6 @@
       "rankingCodeSet": "Đã đặt mã. Nhập mã mới để thay; để trống để giữ.",
       "ogImage": "Ảnh hiện khi chia sẻ liên kết kỳ thi (Discord, Facebook). Địa chỉ http(s) hoặc đường dẫn bắt đầu bằng /. Để trống: ảnh chung của trang.",
       "logoOverrideImage": "Hiện cạnh tên kỳ thi ở đầu trang kỳ thi. Địa chỉ http(s) hoặc đường dẫn bắt đầu bằng /. Để trống: không có logo.",
-      "siteZone": "Giờ Việt Nam (UTC+7).",
       "optionalTime": "Không bắt buộc.",
       "lockedAfter": "Bài nộp sau mốc này không được chấm lại.",
       "frozenLastMinutes": "0 là không đóng băng.",
@@ -293,9 +283,6 @@
     "alreadyListed": "Bài {code} đã có trong kỳ thi.",
     "orderLine": "Thứ tự trong bảng là thứ tự trong kỳ thi (tối đa 100 bài). Gõ vị trí mới hoặc dùng nút lên, xuống để đổi.",
     "prefixLine": "Cắt output: để trống là dùng mặc định của máy chấm.",
-    "limitsLine": "Cắt output và số lần nộp tối đa chưa đặt cho bài nào.",
-    "showLimits": "Hiện hai cột này",
-    "hideLimits": "Ẩn hai cột này",
     "rescoreWarning": "Đổi điểm hoặc cách tính khi kỳ thi đã có bài nộp không tự tính lại.",
     "rescoreLink": "Dùng Tính lại điểm ở tab Thao tác.",
     "save": "Lưu bài trong kỳ thi",
@@ -525,7 +512,6 @@
       "too_many_tags": "Kỳ thi đã có 20 nhãn.",
       "unknown_tag": "Nhãn không tồn tại."
     },
-    "selected": "Đã chọn {count}",
     "selectPage": "Chọn cả trang",
     "selectRow": "Chọn {name}"
   },

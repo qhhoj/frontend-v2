@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue';
 import { ghostsCsvUrl, importGhosts } from '@/api/contest-ghosts.api';
-import type { GhostImport } from '@/api/types/contest-ghosts';
+import type { GhostImport, ImportGhostsBody } from '@/api/types/contest-ghosts';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { formatFileSize } from '@/lib/format';
 import { useViewerId } from '@/stores/use-viewer-id';
@@ -22,10 +22,7 @@ import {
 } from './ghost-import';
 import { ghostsKey } from './ghosts.queries';
 
-/**
- * Pick a CSV, preview it (`dryRun`, nothing stored), then replace the whole set. A preview must match what is replaced, so a
- * new file or a changed anonymise choice drops it. Replacing a non-empty set confirms and offers the current CSV first.
- */
+/** A preview must match what is replaced, so a new file or a changed anonymise choice drops it. */
 const props = defineProps<{ contestKey: string; currentCount: number }>();
 const viewerId = useViewerId();
 const needsPreviewId = useId();
@@ -37,14 +34,17 @@ const isConfirmOpen = ref(false);
 const storedCount = ref<number | null>(null);
 watch([csv, isAnonymized], () => (preview.value = null));
 
-const bodyOf = (isDryRun: boolean) => ({
+const bodyOf = (isDryRun: boolean): ImportGhostsBody => ({
   csv: csv.value,
   anonymize: isAnonymized.value,
   dryRun: isDryRun,
 });
 const previewing = useAdminMutation({
-  mutate: () => importGhosts(props.contestKey, bodyOf(true)),
-  onDone: (result: GhostImport) => (preview.value = result),
+  mutate: (body: ImportGhostsBody) => importGhosts(props.contestKey, body),
+  onDone: (result: GhostImport, body) => {
+    const isCurrent = body.csv === csv.value && body.anonymize === isAnonymized.value;
+    if (isCurrent) preview.value = result;
+  },
 });
 const replacing = useAdminMutation({
   mutate: () => importGhosts(props.contestKey, bodyOf(false)),
@@ -57,7 +57,10 @@ const replacing = useAdminMutation({
   },
 });
 const isBusy = computed(() => previewing.isPending.value || replacing.isPending.value);
-/** A refused replace is shown by the confirm dialog while it is open, and here once it closes; a new preview clears it. */
+/**
+ * A refused replace is shown by the confirm dialog while it is open, and here once it closes; a new
+ * preview clears it.
+ */
 const failure = computed(
   () => (isConfirmOpen.value ? null : replacing.failure.value) ?? previewing.failure.value,
 );
@@ -75,7 +78,7 @@ async function onPicked(file: File) {
 }
 function startPreview() {
   replacing.reset();
-  void previewing.run(undefined);
+  void previewing.run(bodyOf(true));
 }
 function startReplace() {
   if (!preview.value) return; // aria-disabled keeps the button focusable, so the click is refused here
@@ -180,6 +183,7 @@ function startReplace() {
       :confirm-label="$t('admin.ghosts.import.confirm')"
       tone="danger"
       :busy="replacing.isPending.value"
+      :error="replacing.refusal.value?.line"
       @confirm="replacing.run(undefined)"
     >
       <p class="text-muted-foreground">
@@ -191,11 +195,6 @@ function startReplace() {
         class="inline-flex min-h-(--qh-control) items-center font-semibold text-primary-text underline"
         >{{ $t('admin.ghosts.import.download') }}</a
       >
-      <template #error>
-        <p v-if="replacing.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(replacing.failure.value) }}
-        </p>
-      </template>
     </ConfirmDialog>
   </section>
 </template>

@@ -54,7 +54,10 @@ async function focusFirstInvalid(fields: (keyof typeof inputs)[]) {
   inputs[fields[0]!]?.value?.focus();
 }
 
-/** The two copies must match before anything is sent; the policy, breach check and the admin's own password are the server's. */
+/**
+ * The two copies must match before anything is sent; the policy, breach check and the admin's own
+ * password are the server's.
+ */
 async function submit() {
   if (!isFilled.value || set.isPending.value) return;
   attempted.value = true;

@@ -64,8 +64,8 @@ const clearFilters = () => (listFilter.value = { status: null, search: '' });
 /** The row writes that need no confirm: Tắt / Bật lại and Bỏ chặn. */
 const writes = useJudgeWrites();
 /**
- * The judge a menu pick is about. The drawer and the dialogs read its fresh copy from the polled list, and keep the picked one
- * once it has left the list (a delete), so a closing dialog does not lose its title.
+ * The drawer and dialogs read the fresh copy from the polled list. They keep the picked one after a
+ * delete, so a closing dialog keeps its title.
  */
 const picked = ref<Judge | null>(null);
 const target = computed(
@@ -86,8 +86,8 @@ const toggleDisabled = (judge: Judge) =>
   writes.patch.run({ name: judge.name, patch: { isDisabled: !judge.isDisabled } });
 
 /**
- * The key shown once after a rotation. It lives here, outside QueryState, so a failed refetch cannot unmount it; it is dropped on
- * close, on route leave, and with this page.
+ * The key shown once after a rotation. It lives here, outside QueryState, so a failed refetch
+ * cannot unmount it; it is dropped on close, on route leave, and with this page.
  */
 const revealed = ref<{ judgeName: string; authKey: string; isNew: boolean } | null>(null);
 onBeforeRouteLeave(() => {

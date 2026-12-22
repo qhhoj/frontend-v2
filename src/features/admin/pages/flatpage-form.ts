@@ -10,7 +10,10 @@ export const FLATPAGE_LIMITS = { url: 200, title: 200, content: 100_000 } as con
 // The backend refuses control characters in a page URL.
 const CONTROL_CHARACTER = /[\u0000-\u001f\u007f]/;
 
-/** Backend `normalizeFlatpageUrl`: not trimmed, empty segments dropped, `null` for no segment, a dot segment, a control character or too long. */
+/**
+ * Backend `normalizeFlatpageUrl`: not trimmed, empty segments dropped, `null` for no segment, a dot
+ * segment, a control character or too long.
+ */
 export function canonicalUrl(raw: string): string | null {
   if (raw.length > FLATPAGE_LIMITS.url || CONTROL_CHARACTER.test(raw)) return null;
   const segments = raw.split('/').filter(Boolean);
@@ -43,7 +46,10 @@ export function changedFlatpageFields(
   return patch;
 }
 
-/** The URL's own refusals from the server, under the URL box: a taken URL (409 `fields.url`) or the `invalid_url` issue. */
+/**
+ * The URL's own refusals from the server, under the URL box: a taken URL (409 `fields.url`) or the
+ * `invalid_url` issue.
+ */
 export function serverUrlError(error: unknown, url: string): string | null {
   if (!(error instanceof ApiError)) return null;
   if (isConflict(error) && error.fields.url) return translate('admin.pages.errors.taken', { url });

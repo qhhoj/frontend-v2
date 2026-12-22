@@ -9,8 +9,8 @@ export const navSectionOverride = computed(
 );
 
 /**
- * Lights another nav section while the calling page lives: a problem the viewer solves inside a contest is part of
- * "Kỳ thi", not "Bài tập". `section` returns a nav path (`/contests`) or null for the page's own section.
+ * Lights another nav section while the calling page lives, such as `/contests` for a problem solved
+ * in a contest. Null keeps the page's own.
  */
 export function useNavSection(section: () => string | null) {
   const id = Symbol('nav-section');

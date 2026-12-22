@@ -19,14 +19,15 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
 /**
- * Line breaks as a `<textarea>` hands them back (`\n`). Legacy text stored with `\r\n` seeded as is would differ from the
- * box's value after any keystroke, so a form counts a change nobody can see: seed multi-line API text through this.
+ * A `<textarea>` hands back `\n`, so seed multi-line API text through this. Imported `\r\n` text
+ * would otherwise count as a change that nobody can see.
  */
 export const normalizeNewlines = (text: string): string => text.replace(/\r\n?/g, '\n');
 
 /**
- * What to send for text seeded through `normalizeNewlines`: the stored original while the edit differs from it only in line
- * breaks, so saving another field never rewrites the text (nor trips a backend check on a changed text).
+ * What to send for text seeded through `normalizeNewlines`: the stored original while the edit
+ * differs from it only in line breaks, so saving another field never rewrites the text (nor trips a
+ * backend check on a changed text).
  */
 export const sentText = (edited: string, stored: string): string =>
   normalizeNewlines(stored) === edited ? stored : edited;
@@ -39,6 +40,12 @@ export function countChanges(current: object, baseline: object): number {
   return [...keys].filter((key) => !isSameValue(now[key], then[key])).length;
 }
 
+/** The fields edited after `sent` was taken: the answer to that save must not overwrite them. */
+export const changedSince = <T extends object>(now: T, sent: T): Partial<T> =>
+  Object.fromEntries(
+    Object.entries(now).filter(([key, value]) => !isSameValue(value, sent[key as keyof T])),
+  ) as Partial<T>;
+
 /** A deep copy of a form value that is safe on Vue proxies (structuredClone refuses them). */
 export function cloneValue<T>(value: T): T {
   const raw = toRaw(value) as unknown;
@@ -48,10 +55,6 @@ export function cloneValue<T>(value: T): T {
   return Object.fromEntries(Object.entries(raw).map(([key, item]) => [key, cloneValue(item)])) as T;
 }
 
-/**
- * A form's draft against its last saved state. `dirtyCount` counts changed top-level fields; `discard()` puts the draft back;
- * `commit(saved?)` makes the saved value (or the draft) the new baseline after a successful save.
- */
 export function useDirtyForm<T extends object>(initial: T) {
   const baseline = ref(cloneValue(initial)) as Ref<T>;
   const draft = ref(cloneValue(initial)) as Ref<T>;

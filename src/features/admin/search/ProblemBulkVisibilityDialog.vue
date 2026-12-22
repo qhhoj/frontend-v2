@@ -4,7 +4,6 @@ import { setProblemsVisibility } from '@/api/admin-index.api';
 import type { BulkVisibilityResult } from '@/api/types/problems';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { usePermissions } from '@/stores/use-permissions';
-import { failureTextOf } from '../ui/admin-errors';
 import { INPUT } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import { PROBLEM_INDEX_KEY, PUBLIC_PROBLEMS_KEY } from '../problems/problem-editing.queries';
@@ -50,6 +49,7 @@ const verb = computed(() => (props.isPublic ? 'publish' : 'unpublish'));
     tone="neutral"
     :busy="mutation.isPending.value"
     size="sm"
+    :error="mutation.refusal.value?.line"
     @confirm="mutation.run(undefined)"
   >
     <div class="flex flex-col gap-4 text-sm">
@@ -72,10 +72,5 @@ const verb = computed(() => (props.isPublic ? 'publish' : 'unpublish'));
         />
       </label>
     </div>
-    <template #error>
-      <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-        {{ failureTextOf(mutation.failure.value) }}
-      </p>
-    </template>
   </ConfirmDialog>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LocateFixed } from 'lucide-vue-next';
+import { LocateFixed } from '@lucide/vue';
 import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -14,6 +14,7 @@ import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { rankingSummary } from './ranking-summary';
 import { ownEndTime } from '@/lib/contest-time';
+import { matchesSearch } from '@/lib/matches-search';
 import { isPenaltyFormat, showsCellTime, showsCumtime } from '@/lib/ranking-cells';
 import type { RankingContext } from '@/lib/ranking-cells';
 import { useNow } from '@/lib/use-now';
@@ -29,6 +30,7 @@ import RankingTable from './RankingTable.vue';
 import { useContestQuery, useCurrentParticipationQuery, useRankingQuery } from './contests.queries';
 import VirtualOverlay from './replay/VirtualOverlay.vue';
 import { virtualRunOf } from './replay/virtual-run';
+import { lagsClock, usePhaseCatchUp } from './use-phase-catch-up';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -42,6 +44,10 @@ const {
   refetch: refetchContest,
 } = useContestQuery(key);
 const now = useNow();
+const onCountdownElapsed = usePhaseCatchUp(
+  () => lagsClock(contest.value),
+  () => refetchContest(),
+);
 const isSignedIn = computed(() => session.user !== null);
 /** Only an ended contest can have a virtual run to compare with, so a running contest never asks. */
 const needsCurrent = computed(
@@ -83,6 +89,7 @@ const {
   withVirtual,
   // The virtual row moves while the run lasts, so its board is re-read like a running one.
   computed(() => running.value || (withVirtual.value && virtualRun.value !== null)),
+  computed(() => contest.value?.endTime),
 );
 
 /** The backend says the full board is closed to this viewer: it answers 403 or shows only their row. */
@@ -112,13 +119,14 @@ const rankingContext = computed<RankingContext>(() => ({
     ? showsCellTime(contest.value.formatName, contest.value.formatConfig)
     : false,
 }));
-const rows = computed(() => {
-  const needle = search.value.trim().toLocaleLowerCase();
-  const all = ranking.value?.rows ?? [];
-  return needle ? all.filter((row) => row.user.username.toLocaleLowerCase().includes(needle)) : all;
-});
+const rows = computed(() =>
+  (ranking.value?.rows ?? []).filter((row) => matchesSearch(search.value, row.user.username)),
+);
 const PODIUM_SKELETON_CELLS = 3;
-/** The board's own problem list once it is known (a cached board), else the contest's: the skeleton has the table's column count. */
+/**
+ * The board's own problem list once it is known (a cached board), else the contest's: the skeleton
+ * has the table's column count.
+ */
 const problemCount = computed(
   () => ranking.value?.problems.length ?? contest.value?.problems?.length ?? 0,
 );
@@ -215,7 +223,8 @@ async function goToMyRow() {
             </AppButton>
           </template>
         </ContestCompactHeader>
-        <!-- One status line: the clock and what the board hides or freezes. Without any of them the line takes no room. -->
+        <!-- One status line: the clock and what the board hides or freezes. Without any of them the
+             line takes no room. -->
         <div
           data-testid="ranking-status"
           class="hidden flex-wrap items-center gap-x-5 gap-y-2 has-[*]:flex"
@@ -227,7 +236,7 @@ async function goToMyRow() {
               :key="ownEndTime(contest.endTime, liveRun)"
               :until="ownEndTime(contest.endTime, liveRun)"
               class="font-mono font-semibold tabular-nums"
-              @elapsed="refetchContest()"
+              @elapsed="onCountdownElapsed"
             />
           </p>
           <RankingFreezeNotice :contest="contest" :is-board-frozen="ranking?.frozen ?? false" />

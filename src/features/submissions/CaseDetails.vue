@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { CaseDetail } from './case-details';
 
-/** The judge text of one test (feedback, extended feedback, output), shared by the result table and the result summary. */
+/**
+ * The judge text of one test (feedback, extended feedback, output), shared by the result table and
+ * the result summary.
+ */
 defineProps<{ details: CaseDetail[] }>();
 </script>
 

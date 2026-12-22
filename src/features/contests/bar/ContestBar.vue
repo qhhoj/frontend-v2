@@ -11,12 +11,8 @@ import { useUnreadAnnouncementCount } from '../announcement-seen';
 import { participationKind } from './current-contest';
 
 /**
- * The one contest bar under the site header on every page while the viewer takes part in a contest. It answers
- * "how long is left", "where do I go back to" and "is there news" without leaving the statement. 48 px, 40 px on a phone,
- * where the status is its dot and only the ranking and the announcements stay as links (M-02, M-06); on a coarse pointer the bar
- * is 44 px and its links fill it, so each is a 44 px target (D-17). On the contest's
- * own pages its tab row is the navigation, so the bar keeps only the status and the clock: one active link and one
- * unread badge per screen (M-01, Q-B). Shown by `AppShell` through `useCurrentContest`.
+ * The contest bar under the site header while the viewer takes part.
+ * On the contest's own pages it hides its links, because the tab row already navigates.
  */
 const props = defineProps<{ current: CurrentParticipation }>();
 const { t } = useI18n();
@@ -62,7 +58,7 @@ const isOnContestPage = computed(() => route.params.key === contestKey.value);
 const currentLink = computed(() =>
   navSectionOverride.value === '/contests' ? (CLAIMED_BY[String(route.name ?? '')] ?? null) : null,
 );
-/** 44 px targets on a coarse pointer at every width (M-02, D-17): the link is as tall as the bar, at least as wide. */
+/** 44 px targets on a coarse pointer at every width: the link is as tall as the bar, at least as wide. */
 const COARSE_TARGET = 'touch:h-11 touch:min-w-11';
 const LINK = [
   'inline-flex h-8 items-center justify-center gap-1.5 rounded-control border border-transparent px-2.5 text-meta md:px-3 font-semibold whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-card aria-[current=page]:text-primary-soft-foreground',
@@ -88,7 +84,7 @@ const LINK = [
         ]"
       >
         <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-primary" />
-        <!-- A phone shows the dot; the status stays the link's name (M-02). -->
+        <!-- A phone shows the dot; the status stays the link's name. -->
         <span class="truncate max-md:sr-only">{{ statusText }} · {{ current.contest.name }}</span>
       </RouterLink>
       <p class="shrink-0 font-semibold text-foreground">

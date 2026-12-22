@@ -37,8 +37,7 @@
       "createdAt": "Created",
       "duration": "Duration",
       "groups": "Groups",
-      "pairs": "Pairs",
-      "detail": "Details"
+      "pairs": "Pairs"
     },
     "duration": "{minutes} min {seconds} s",
     "running": "running",
@@ -97,7 +96,6 @@
     "lead": "Run {id} · finished at {finishedAt}",
     "backToSummary": "Run summary",
     "filters": {
-      "heading": "Filters",
       "problem": "Problem",
       "allProblems": "All ({count})",
       "language": "Language family",
@@ -149,8 +147,6 @@
     "pane": {
       "points": "{points} points",
       "deleted": "This submission was deleted",
-      "oddFragment": "Odd fragment",
-      "evenFragment": "Even fragment",
       "left": "Left",
       "right": "Right",
       "code": "Source code, {side} side"

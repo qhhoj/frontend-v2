@@ -11,7 +11,10 @@ export interface OverviewRow {
   /** The subtask number; null for the row of tests outside any subtask (every test when the problem has none). */
   batch: number | null;
   cases: SubmissionCase[];
-  /** The first failing status, else PC when a test earned part of its points, else AC (or SC when every test was skipped). */
+  /**
+   * The first failing status, else PC when a test earned part of its points, else AC (or SC when
+   * every test was skipped).
+   */
   verdict: CaseStatus | typeof PARTIAL_CODE;
   /** How the row adds its tests up: a subtask takes its lowest test's points, a plain list sums them. */
   rule: 'min' | 'sum';
@@ -61,7 +64,10 @@ export function pendingPositions(
 }
 
 const isSkipped = (testCase: SubmissionCase) => testCase.status === SKIPPED_STATUS;
-/** The tone of a test's square or tile: dashed when skipped, outlined when partial (the caller fills it), else solid by verdict. */
+/**
+ * The tone of a test's square or tile: dashed when skipped, outlined when partial (the caller fills
+ * it), else solid by verdict.
+ */
 export function caseTileClass(testCase: SubmissionCase): string {
   if (isSkipped(testCase)) return 'border border-dashed border-border-strong';
   const { code, tone } = caseVerdictOf(testCase);
@@ -78,7 +84,10 @@ export const isFullCase = (testCase: SubmissionCase) =>
 const sumOf = (cases: SubmissionCase[], field: 'points' | 'total') =>
   cases.reduce((sum, testCase) => sum + testCase[field], 0);
 
-/** A subtask scores its smallest case points out of its largest case total, the rule the backend's batch summary uses. */
+/**
+ * A subtask scores its smallest case points out of its largest case total, the rule the backend's
+ * batch summary uses.
+ */
 function subtaskPoints(
   batch: number,
   cases: SubmissionCase[],
@@ -145,9 +154,8 @@ function groupBySubtask(cases: SubmissionCase[]) {
 }
 
 /**
- * One row per subtask in order of number, or a single row holding every test when the problem has no subtasks. Tests
- * outside any subtask next to subtasks get a summed row of their own (the backend adds their points too), placed before the
- * subtasks when its first test comes first, else after.
+ * One row per subtask. Tests outside any subtask get their own summed row, first or last by the
+ * position of their first test.
  */
 export function buildOverviewRows(
   cases: SubmissionCase[] | null,
@@ -177,7 +185,10 @@ export interface ReasonPart {
   values: Record<string, number | string>;
 }
 
-/** Why the row scored what it did, e.g. "15 correct · 5 partially correct"; the failing test's verdict is the caller's to name. */
+/**
+ * Why the row scored what it did, e.g. "15 correct · 5 partially correct"; the failing test's
+ * verdict is the caller's to name.
+ */
 export function reasonParts(row: OverviewRow): ReasonPart[] {
   if (row.failedPosition === null && row.skippedCount === 0 && row.partialCount === 0)
     return [{ key: 'allPassed', values: { passed: row.passedCount, total: row.cases.length } }];
@@ -196,9 +207,8 @@ export function reasonParts(row: OverviewRow): ReasonPart[] {
 const SCORE_TOLERANCE = 1e-3;
 
 /**
- * How test points became the score, for the explanation line: `casePoints / caseTotal × problemPoints`. Null when there is
- * nothing to explain (full marks, no tests) or when that formula does not give the stored points, e.g. a problem without
- * partial scoring, which gives 0 unless every test is full.
+ * `casePoints / caseTotal × problemPoints`. Null at full marks or when the formula does not give
+ * the stored points, as without partial scoring.
  */
 export function scoreConversion(
   casePoints: number,

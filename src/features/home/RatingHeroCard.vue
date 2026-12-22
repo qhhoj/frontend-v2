@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { TrendingDown, TrendingUp } from 'lucide-vue-next';
+import { TrendingDown, TrendingUp } from '@lucide/vue';
 import { computed } from 'vue';
+import { loadErrorOf } from '@/api/load-error';
 import BitMascot from '@/components/BitMascot.vue';
 import AnimatedNumber from '@/components/ui/AnimatedNumber.vue';
 import Chip from '@/components/ui/Chip.vue';
@@ -16,9 +17,8 @@ import { useLocaleStore } from '@/stores/locale.store';
 import ContinueButton from './ContinueButton.vue';
 
 /**
- * The signed-in viewer's top of the home page: a greeting with the one primary ("Tiếp tục"), then one strip of figures
- * (rating, solved, points, rank). The strip is the only place the numbers live; the recent submissions are a card of
- * their own in the page's main column.
+ * The signed-in viewer's greeting and figures at the top of the home page. An unrated user gets no
+ * rating tile.
  */
 const props = defineProps<{ username: string }>();
 const { data: user, isPending, error, refetch } = useUserPageQuery(() => props.username);
@@ -27,6 +27,9 @@ const {
   error: historyError,
   refetch: refetchHistory,
 } = useRatingHistoryQuery(() => props.username);
+const loadError = computed(() =>
+  loadErrorOf({ data: user, error }, { data: history, error: historyError }),
+);
 const locale = useLocaleStore();
 
 const ratings = computed(() =>
@@ -40,7 +43,10 @@ const delta = computed(() =>
 );
 const tier = computed(() => ratingTier(user.value?.rating ?? null));
 const greeting = greetingKey(new Date().getHours());
-/** An unrated student has no rating tile: the strip starts with the problems solved, a number that can grow every day. */
+/**
+ * An unrated student has no rating tile: the strip starts with the problems solved, a number that
+ * can grow every day.
+ */
 const isRated = computed(() => tier.value !== null);
 const RATING_LABEL = translate('home.rating');
 const POINTS_LABEL = translate('home.points');
@@ -77,7 +83,7 @@ const formatRank = (value: number) => `#${value}`;
   <div data-testid="rating-hero" class="flex flex-col gap-6">
     <QueryState
       :loading="isPending"
-      :error="error || historyError"
+      :error="loadError"
       @retry="
         () => {
           refetch();

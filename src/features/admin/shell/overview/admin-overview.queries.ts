@@ -15,8 +15,8 @@ import {
 import type { AdminNavId } from '../admin-nav';
 
 /**
- * The report and join-request badges share their screens' first-page queries, which do not poll themselves; refresh them
- * on the ticket count's interval while the tab is visible (a hidden tab waits, as `refetchInterval` does).
+ * These badge queries do not poll themselves, so they are refreshed on the ticket count's interval
+ * while the tab is visible.
  */
 function pollWhileVisible(refresh: () => void) {
   const timer = setInterval(() => {
@@ -30,8 +30,8 @@ export const isMakerOf = (can: (permission: string) => boolean) =>
   can(PROBLEM_EDIT) || can(CONTEST_EDIT_OWN);
 
 /**
- * What waits for staff: `null` where the viewer cannot act on it (or the count has not arrived), never a 0 they cannot use.
- * Each count is the first page its own screen reads (same query, same cache), so acting there updates the badge too.
+ * Null where the viewer cannot act or the count has not arrived. Each count uses its screen's own
+ * first-page query, so acting there updates the badge.
  */
 export function useAdminCounts() {
   const { can, canAny } = usePermissions();
@@ -52,7 +52,10 @@ export function useAdminCounts() {
     awaitingTickets: computed(() =>
       canTickets.value ? (tickets.data.value?.awaitingStaff ?? null) : null,
     ),
-    /** Open tickets about the viewer's problems and contests (the setter tile, and the badge for makers without the ticket right). */
+    /**
+     * Open tickets about the viewer's problems and contests (the setter tile, and the badge for
+     * makers without the ticket right).
+     */
     aboutMineTickets: computed(() =>
       isMaker.value ? (tickets.data.value?.aboutMineOpen ?? null) : null,
     ),
@@ -69,7 +72,10 @@ export function useAdminCounts() {
   };
 }
 
-/** A nav badge: the count, and whether it waits for staff (attention colour) or only informs (the judge queue drains by itself). */
+/**
+ * A nav badge: the count, and whether it waits for staff (attention colour) or only informs (the
+ * judge queue drains by itself).
+ */
 export interface NavCount {
   value: number | null;
   needsAction: boolean;
@@ -90,7 +96,10 @@ export function useNavCounts() {
   }));
 }
 
-/** How many problems the viewer may edit are public and how many are not (the setter tiles); `isEnabled` for problem editors. */
+/**
+ * How many problems the viewer may edit are public and how many are not (the setter tiles);
+ * `isEnabled` for problem editors.
+ */
 export function useEditableProblemCounts(isEnabled: () => boolean) {
   const viewer = useViewerId();
   const countOf = (visibility: 'public' | 'private') =>
@@ -105,7 +114,7 @@ export function useEditableProblemCounts(isEnabled: () => boolean) {
   /** The count, `—` when the request failed (the tile still links to the list), null while loading. */
   const totalOf = (query: typeof unpublished) =>
     computed(() => {
-      if (query.isError.value) return '—';
+      if (query.isLoadingError.value) return '—';
       const meta = query.data.value?.meta;
       return meta && 'total' in meta ? meta.total : null;
     });

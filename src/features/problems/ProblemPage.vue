@@ -2,6 +2,7 @@
 import { computed, ref, toRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
+import { loadErrorOf } from '@/api/load-error';
 import QueryState from '@/components/QueryState.vue';
 import SplitLayout from '@/components/ui/SplitLayout.vue';
 import ContestProblemSwitcher from '@/features/contests/ContestProblemSwitcher.vue';
@@ -11,6 +12,7 @@ import { useNavSection } from '@/features/shell/nav-section';
 import { translate } from '@/i18n';
 import { usePageTitle } from '@/router/page-title';
 import { useLocaleStore } from '@/stores/locale.store';
+import { useViewerId } from '@/stores/use-viewer-id';
 import ProblemContent from './ProblemContent.vue';
 import ProblemHeaderSkeleton from './ProblemHeaderSkeleton.vue';
 import ProblemRailSkeleton from './ProblemRailSkeleton.vue';
@@ -22,6 +24,7 @@ const DEFAULT_TAB = 'statement';
 const route = useRoute();
 const router = useRouter();
 const locale = useLocaleStore();
+const viewerId = useViewerId();
 const code = computed(() => String(route.params.code));
 const { data: problem, isPending, error, refetch } = useProblemQuery(code, toRef(locale, 'locale'));
 
@@ -45,9 +48,11 @@ const isReadOnlyContest = computed(() => liveContestKey.value === null);
 /** A problem of a contest (live or opened from an ended one) belongs to "Kỳ thi" in the nav. */
 useNavSection(() => (contest.value && railEntries.value ? '/contests' : null));
 
-const isNotFound = computed(
-  () => error.value instanceof ApiError && error.value.code === 'not_found',
-);
+/** A problem already open stays, with the code typed beside it, when a refresh no longer finds it. */
+const isNotFound = computed(() => {
+  const failure = loadErrorOf({ data: problem, error });
+  return failure instanceof ApiError && failure.code === 'not_found';
+});
 
 usePageTitle(() => (isNotFound.value ? translate('pages.notFound') : problem.value?.name));
 
@@ -121,7 +126,7 @@ watch(
         </template>
         <ProblemContent
           v-if="problem"
-          :key="problem.code"
+          :key="`${viewerId}:${problem.code}`"
           v-model:tab="tab"
           :problem="problem"
           :tabs="tabs"

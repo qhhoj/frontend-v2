@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { formatLabel } from '@/lib/contest-format';
-import { ArrowUpRight, Copy, Trash2, Users } from 'lucide-vue-next';
+import { ArrowUpRight, Copy, Trash2, Users } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
+import { loadErrorOf } from '@/api/load-error';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { formatNumber } from '@/lib/format';
@@ -32,7 +33,7 @@ const route = useRoute();
 const locale = useLocaleStore();
 const key = computed(() => String(route.params.key));
 const { data: contest, error, isPending, refetch } = useEditableContestQuery(key);
-const isMissing = computed(() => isNotFound(error.value));
+const isMissing = computed(() => isNotFound(loadErrorOf({ data: contest, error })));
 const isEditable = computed(() =>
   Boolean(contest.value?.viewer.canEdit && contest.value.settings !== null),
 );

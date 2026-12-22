@@ -4,7 +4,10 @@ import type { PolygonImportBody, PolygonLinkUpdate } from './types/polygon';
 /** Whether the key and secret are set, and the account name setters share with; no call to Polygon. */
 export const fetchPolygonStatus = () => apiGet('/polygon/status');
 
-/** Checks a pasted problem link (its `p…` token against the newest package) and previews the problem; limited per user. */
+/**
+ * Checks a pasted problem link (its `p…` token against the newest package) and previews the
+ * problem; limited per user.
+ */
 export const resolvePolygonLink = (link: string) =>
   apiSend('post', '/polygon/resolve', { body: { link } });
 

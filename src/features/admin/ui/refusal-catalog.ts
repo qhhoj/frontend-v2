@@ -43,8 +43,8 @@ export const POLYGON_OPTION_CODES = [
 ] as const;
 
 /**
- * The field of `PolygonLanguageFields` a refusal of the options belongs under (`main`, `tutorial`, `others`,
- * `other:<language>`), or null for the page line. Also reads a job's last failure, which has a code and params but no ApiError.
+ * The `PolygonLanguageFields` field a refusal belongs under, or null for the page line. It takes
+ * code and params, so it also reads a job's last failure.
  */
 export function optionsFieldOf(code: string, params: Params): string | null {
   switch (code) {
@@ -69,7 +69,10 @@ const isQuotaRefusal = (value: unknown): value is QuotaRefusal => {
   );
 };
 
-/** A 403 `quota_exceeded` names the meter in `details`: storage in MiB, credits as a count; the generic text without valid details. */
+/**
+ * A 403 `quota_exceeded` names the meter in `details`: storage in MiB, credits as a count; the
+ * generic text without valid details.
+ */
 function quotaText(refusal: ApiError): string {
   const details = refusal.extra.details;
   if (!isQuotaRefusal(details)) return translate(errorMessageKey(refusal));

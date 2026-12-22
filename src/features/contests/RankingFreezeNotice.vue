@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMutation, useQueryClient } from '@tanstack/vue-query';
-import { Sparkles } from 'lucide-vue-next';
+import { Sparkles } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { updateContest } from '@/api/contest-editing.api';
 import type { ContestDetail } from '@/api/types/contests';
@@ -12,10 +12,8 @@ import { isFrozenAt, phaseAt } from '@/lib/contest-time';
 import { useNow } from '@/lib/use-now';
 
 /**
- * The ranking freeze, said for the moment it is read. While the contest runs: the last minutes show "?".
- * After the end the board stays frozen until the organisers publish it, so the notice says who is waited for, and editors
- * (who see the live board) get "Công bố kết quả": the existing unfreeze (`frozenLastMinutes: 0`), which rescores and opens
- * the board to everyone.
+ * The freeze notice. After the end the board stays frozen until an editor publishes it, which sets
+ * `frozenLastMinutes` to 0.
  */
 const props = defineProps<{ contest: ContestDetail; isBoardFrozen: boolean }>();
 const now = useNow();
@@ -81,12 +79,7 @@ const ask = () => {
     :body="$t('ranking.awaitingPublish.confirmBody')"
     :confirm-label="$t('ranking.awaitingPublish.button')"
     :busy="publish.isPending.value"
+    :error="publish.error.value ? $t(errorMessageKey(publish.error.value)) : null"
     @confirm="publish.mutate()"
-  >
-    <template #error>
-      <p v-if="publish.error.value" role="alert" class="text-sm text-destructive">
-        {{ $t(errorMessageKey(publish.error.value)) }}
-      </p>
-    </template>
-  </ConfirmDialog>
+  />
 </template>

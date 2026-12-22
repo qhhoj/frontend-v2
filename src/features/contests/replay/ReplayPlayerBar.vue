@@ -2,7 +2,7 @@
 import SegmentedControl from '@/components/ui/SegmentedControl.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
-import { Pause, Play } from 'lucide-vue-next';
+import { Pause, Play } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { formatDuration } from '@/lib/format';
 import type { SolveMark } from './replay-timeline';
@@ -10,8 +10,8 @@ import { REPLAY_SPEEDS } from './use-replay-player';
 import type { ReplaySpeed } from './use-replay-player';
 
 /**
- * Player as one strip: play/pause, clock, the scrub track with first-solve dots and the speeds on one row (the track wraps to
- * its own line on a phone), then the legend.
+ * Player as one strip: play/pause, clock, the scrub track with first-solve dots and the speeds on
+ * one row (the track wraps to its own line on a phone), then the legend.
  */
 const props = defineProps<{
   seconds: number;
@@ -30,7 +30,10 @@ const emit = defineEmits<{
 const clock = computed(() => formatDuration(props.seconds));
 const total = computed(() => formatDuration(props.durationSeconds));
 const togglePlay = () => (props.isPlaying ? emit('pause') : emit('play'));
-/** While the thumb is held, it stays where the hand put it: the running clock must not drag it away (x300 moves 75 s a tick). */
+/**
+ * While the thumb is held, it stays where the hand put it: the running clock must not drag it away
+ * (x300 moves 75 s a tick).
+ */
 const heldSecond = ref<number | null>(null);
 const thumbSecond = computed(() => heldSecond.value ?? Math.floor(props.seconds));
 const release = () => (heldSecond.value = null);

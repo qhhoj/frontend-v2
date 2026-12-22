@@ -18,7 +18,6 @@
     "format": "prettier --write .",
     "test": "npm run api:types && vitest run",
     "api:gen": "node scripts/api-gen.mjs",
-    "api:check": "node scripts/api-gen.mjs --check",
     "api:types": "node scripts/api-gen.mjs --types",
     "check": "npm run lint && npm run typecheck && npm test"
   },
@@ -48,13 +47,12 @@
     "cn": "0.5.2",
     "diff": "9.0.0",
     "katex": "0.18.9",
-    "lucide-vue-next": "1.0.0",
     "pinia": "4.0.3",
     "reka-ui": "2.12.0",
     "tw-animate-css": "1.4.0",
     "uqr": "0.1.3",
     "vue": "3.5.43",
-    "vue-i18n": "11.4.13",
+    "vue-i18n": "11.4.24",
     "vue-router": "5.4.0"
   },
   "devDependencies": {
@@ -72,8 +70,7 @@
     "prettier": "3.9.9",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.71.1",
-    "vite": "8.3.3",
+    "vite": "8.3.8",
     "vitest": "5.0.3",
     "vue-tsc": "3.3.12"
   },

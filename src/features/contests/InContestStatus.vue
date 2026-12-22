@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Trophy } from 'lucide-vue-next';
+import { Trophy } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import type { ContestDetail } from '@/api/types/contests';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -7,11 +7,7 @@ import AppButton from '@/components/ui/AppButton.vue';
 import { formatClock } from '@/lib/format-date';
 import type { ParticipationKind } from './bar/current-contest';
 
-/**
- * The hero's line while the viewer takes part: who they are here and since when, then leaving as a text link.
- * The note that used to stand under a red button is in the confirm dialog, worded per participation (live, virtual,
- * spectating). A virtual run also points at its board ("Gồm thi ảo").
- */
+/** The viewer's participation line in the contest header, with the link to leave. */
 const props = defineProps<{
   contest: ContestDetail;
   kind: ParticipationKind;

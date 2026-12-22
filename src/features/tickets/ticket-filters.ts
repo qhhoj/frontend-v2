@@ -4,9 +4,9 @@ import { pageFromQuery } from '@/lib/paging';
 
 const MAX_USERNAMES = 10;
 
-/** Usernames typed separated by commas or spaces: trimmed, each once, at most ten. */
-export const parseUsernames = (text: string): string[] =>
-  [...new Set(text.split(/[\s,]+/).filter(Boolean))].slice(0, MAX_USERNAMES);
+/** Usernames typed separated by commas or spaces: trimmed, each once, at most `limit`. */
+export const parseUsernames = (text: string, limit = MAX_USERNAMES): string[] =>
+  [...new Set(text.split(/[\s,]+/).filter(Boolean))].slice(0, limit);
 
 const singleValue = (value: LocationQueryValue | LocationQueryValue[] | undefined): string =>
   (Array.isArray(value) ? value[0] : value) ?? '';
@@ -47,5 +47,5 @@ export function routeQueryFromFilters(filters: TicketListQuery): LocationQueryRa
   };
 }
 
-/** The first six hex digits of the id, behind a hash sign: the form the board shows. */
+/** The short form of a ticket id: a hash sign and its first six hex digits. */
 export const shortTicketId = (id: string) => `#${id.replaceAll('-', '').slice(0, 6)}`;

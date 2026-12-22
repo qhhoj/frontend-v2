@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { getCurrentInstance, nextTick, watch } from 'vue';
+import { useQueryClient } from '@tanstack/vue-query';
+import { computed, getCurrentInstance, nextTick, watch } from 'vue';
 import { errorMessageKey } from '@/i18n/error-message';
 import { useWaitingWhile } from '@/stores/use-waiting-while';
 import InlineBit from './InlineBit.vue';
@@ -13,13 +14,19 @@ const props = withDefaults(
   },
 );
 defineEmits<{ retry: [] }>();
-// `loading` is the query's isPending: first data only. Background refetches and kept data never register.
-// `registersWait` is false for data beside a form the viewer can already use (the signup pickers): no Bit.
+const queryCache = useQueryClient().getQueryCache();
+/** A failed refetch keeps the query's data beside its error: that content, and text typed in it, stays on screen. */
+const blockingError = computed(() => {
+  if (!props.error) return null;
+  const failed = queryCache.getAll().find((query) => query.state.error === props.error);
+  return failed?.state.data === undefined ? props.error : null;
+});
+// `loading` is true only for the first data, not for a refetch.
+// Set `registersWait` to false for data beside a form the viewer can already use.
 useWaitingWhile(() => props.loading && props.registersWait);
 /**
- * transitions.dev 14 (skeleton reveal): content that replaces the skeleton fades in and un-blurs once. The skeleton and the content
- * never share a box (no wrapper: every caller's layout stays as it is), so the content's own elements get the recipe's
- * `t-skel-reveal` class for the one animation. Content that was there at mount, or a refetch, does not animate.
+ * Content that replaces the skeleton fades in once. The class goes on the content's own elements,
+ * because a wrapper would change the caller's layout.
  */
 const instance = getCurrentInstance();
 watch(
@@ -41,18 +48,19 @@ watch(
 </script>
 
 <template>
-  <!-- `contents`: the skeleton lays out exactly as the content will, with no wrapper box of its own. The shell announces "loading" once. -->
+  <!-- `contents`: the skeleton lays out exactly as the content will, with no wrapper box of its
+       own. The shell announces "loading" once. -->
   <div v-if="loading" class="contents" aria-hidden="true" data-testid="query-skeleton">
     <slot name="skeleton"><SkeletonBlock class="h-24 w-full" /></slot>
   </div>
   <div
-    v-else-if="error"
+    v-else-if="blockingError"
     role="alert"
     class="flex flex-wrap items-center justify-center gap-3 py-6 text-center"
   >
     <!-- The message beside it says what happened, so the sweating Bit is decoration. -->
     <InlineBit kind="sweat" data-testid="bit" />
-    <span>{{ $t(errorMessageKey(error)) }}</span>
+    <span>{{ $t(errorMessageKey(blockingError)) }}</span>
     <AppButton @click="$emit('retry')">{{ $t('common.retry') }}</AppButton>
   </div>
   <slot v-else />

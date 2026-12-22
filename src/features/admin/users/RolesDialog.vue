@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { loadErrorOf } from '@/api/load-error';
 import type { Role } from '@/api/types/users-admin';
 import QueryState from '@/components/QueryState.vue';
 import Modal from '@/components/ui/Modal.vue';
@@ -10,7 +11,7 @@ import { usePermissionLabel } from './use-permission-label';
 import { usePermissionCatalogQuery, useRolesQuery } from './users.queries';
 import AdminChip from '../ui/AdminChip.vue';
 
-/** Roles (legacy groups): everyone with the users screen reads them; a superuser creates and edits them. */
+/** Everyone with the users screen reads the roles, and only a superuser creates and edits them. */
 const visible = defineModel<boolean>('visible', { required: true });
 const { isSuperuser } = usePermissions();
 const rolesQuery = useRolesQuery();
@@ -29,7 +30,7 @@ const labelOf = (code: string) =>
   <Modal v-model:visible="visible" size="lg" :title="$t('admin.users.roles.title')">
     <QueryState
       :loading="rolesQuery.isPending.value || catalogQuery.isPending.value"
-      :error="rolesQuery.error.value ?? catalogQuery.error.value"
+      :error="loadErrorOf(rolesQuery, catalogQuery)"
       @retry="retry"
     >
       <RoleEditor

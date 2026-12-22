@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ExternalLink, Trash2 } from 'lucide-vue-next';
+import { ExternalLink, Trash2 } from '@lucide/vue';
 import type { NumberedPageMeta } from '@/api/client';
 import type { ShortLink } from '@/api/types/short-links';
 import { formatNumber } from '@/lib/format';

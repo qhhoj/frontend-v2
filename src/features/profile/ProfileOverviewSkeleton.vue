@@ -3,11 +3,7 @@ import DataTable from '@/components/ui/DataTable.vue';
 import { recentContestColumns } from './recent-contests';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 
-/**
- * The body of one overview card, sized like the loaded body (the heading row stays outside the query state):
- * the chart's lead line, its latest-change line and its 300 px plot (280 on a phone), the heatmap's line and its 739 x 115 grid, or the recent-contests table
- * itself in its loading state (five rows).
- */
+/** The loading body of one overview card, sized like the loaded body. */
 defineProps<{ part: 'chart' | 'heatmap' | 'contests' }>();
 const CONTEST_ROWS = 5;
 </script>

@@ -20,6 +20,6 @@ const offences = viFiles(i18nDir).flatMap((path) =>
 );
 
 if (offences.length) {
-  console.error(`Vietnamese copy convention (docs/decisions.md):\n${offences.join('\n')}`);
+  console.error(`Vietnamese copy convention (scripts/vi-copy.mjs):\n${offences.join('\n')}`);
   process.exit(1);
 }

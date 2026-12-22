@@ -12,10 +12,6 @@ import type { ActiveFilter } from '../ui/table/AdminFilterBar.vue';
 import { STAFF_STATUSES } from './admin-submission-filters';
 import type { AdminSubmissionFilters } from './admin-submission-filters';
 
-/**
- * The list's filter row: the search box takes a problem code; "Bộ lọc" holds the user, the language and the two code groups.
- * Every change is emitted at once (the page writes it to the URL); the user box applies on Enter or when it loses focus.
- */
 const props = defineProps<{
   filters: AdminSubmissionFilters;
   languages: Language[];

@@ -8,7 +8,6 @@
   "filters": {
     "label": "Filter the log",
     "actor": "Changed by",
-    "actorPlaceholder": "Exact username",
     "type": "Object type",
     "anyType": "Any type",
     "from": "From",
@@ -42,7 +41,11 @@
     "blogPost": "Post",
     "comment": "Comment",
     "flatpage": "Static page",
-    "setting": "Setting"
+    "setting": "Setting",
+    "judge": "Judge",
+    "share": "Share link",
+    "ticket": "Ticket",
+    "miscConfig": "Site text"
   },
   "actions": {
     "create": "Create",
@@ -63,6 +66,7 @@
     "assign": "Assign",
     "add": "Add",
     "change": "Change",
+    "reject": "Reject",
     "rejudge": "Rejudge",
     "rescore": "Rescore",
     "reset_two_factor": "Reset 2FA",
@@ -71,7 +75,26 @@
     "staff_rename": "Rename",
     "staff_set_password": "Set password",
     "staff_send_reset_link": "Send reset link",
-    "staff_set_access": "Change access"
+    "staff_set_access": "Change access",
+    "suggest": "Suggest",
+    "takedown": "Take down",
+    "override_score": "Override score",
+    "kick": "Remove member",
+    "rename": "Rename",
+    "block": "Block",
+    "unblock": "Unblock",
+    "disable": "Disable",
+    "enable": "Enable",
+    "rotate_key": "Rotate key",
+    "disconnect": "Disconnect",
+    "force_disconnect": "Force disconnect",
+    "ban": "Ban",
+    "unban": "Unban",
+    "impersonate_start": "Start viewing as",
+    "impersonate_stop": "Stop viewing as",
+    "delete_activity": "Delete activity",
+    "delete_anonymous_activity": "Delete anonymous activity",
+    "staff_remove_social_links": "Remove social links"
   },
   "loadFailed": "Could not load more. Try again.",
   "verbs": {
@@ -101,7 +124,26 @@
     "staff_rename": "renamed",
     "staff_set_password": "set the password of",
     "staff_send_reset_link": "sent a reset link to",
-    "staff_set_access": "changed the access of"
+    "staff_set_access": "changed the access of",
+    "suggest": "suggested",
+    "takedown": "took down",
+    "override_score": "overrode the score of",
+    "kick": "removed a member from",
+    "rename": "renamed",
+    "block": "blocked",
+    "unblock": "unblocked",
+    "disable": "disabled",
+    "enable": "enabled",
+    "rotate_key": "rotated the key of",
+    "disconnect": "disconnected",
+    "force_disconnect": "force-disconnected",
+    "ban": "banned",
+    "unban": "unbanned",
+    "impersonate_start": "started viewing as",
+    "impersonate_stop": "stopped viewing as",
+    "delete_activity": "deleted the activity of",
+    "delete_anonymous_activity": "deleted the anonymous activity as",
+    "staff_remove_social_links": "removed the social links of"
   },
   "nouns": {
     "problem": "problem",
@@ -119,7 +161,11 @@
     "blogPost": "post",
     "comment": "comment",
     "flatpage": "page",
-    "setting": "setting"
+    "setting": "setting",
+    "judge": "judge",
+    "share": "share link",
+    "ticket": "ticket",
+    "miscConfig": "site text"
   },
   "sentence": "{actor} {verb} {noun} {object}"
 }

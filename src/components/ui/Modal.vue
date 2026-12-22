@@ -1,4 +1,4 @@
-<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
+<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role. -->
 <script setup lang="ts">
 import { cn } from 'cn';
 import { computed, useAttrs } from 'vue';
@@ -15,23 +15,18 @@ import type { ModalSize } from './dialog-support';
 export type { ModalSize };
 
 /**
- * The one dialog: shadcn-vue's Dialog (Reka UI), modal, with a labelled close button and Escape to close, opening with the
- * transitions.dev modal recipe (theme/transitions/modal.css). Focus is trapped while it is open. On open, focus goes to the
- * first meaningful control (the first field in the body, else the first enabled footer button), never to the close button; the
- * close button and Escape give focus back to the element that opened it, unless the caller already moved it elsewhere.
- * `size` picks a width (sm 480, md 640, lg 760 px, never wider than the viewport minus 2 rem); `lg` fills the screen below
- * 640 px, sm and md stay a centred card; without it the dialog is 448 px at every width. A tall body scrolls under a fixed header
- * and footer. `closable` false hides the close button and ignores Escape and outside clicks (a busy step). An outside click
- * does not close the dialog unless `dismissable` (a quick-search palette).
- * Slots: default (body), `header` (in place of `title`), `footer`. Other attributes (`class`, `data-testid`, `aria-describedby`)
- * go to the dialog panel.
+ * The one dialog. On open, focus goes to the first field or footer button, never to the close
+ * button.
  */
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{
     title?: string;
+    /** Without it the dialog keeps its default width; `lg` fills the screen on a phone. */
     size?: ModalSize;
+    /** False hides the close button and ignores Escape and outside clicks, for a busy step. */
     closable?: boolean;
+    /** Lets an outside click close the dialog. */
     dismissable?: boolean;
   }>(),
   { title: undefined, size: undefined, closable: true, dismissable: false },

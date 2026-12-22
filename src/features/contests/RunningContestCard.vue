@@ -18,9 +18,13 @@ import PhasePill from './PhasePill.vue';
 import { useSpanText } from './use-span-text';
 import ViewerBadge from './ViewerBadge.vue';
 
-/** `wide`: the only running contest spans the column, with the time left and the button in a right-hand column. */
-/** `withEdit`: an organization's list, where its administrators get a pencil on the contests they edit. */
-const props = defineProps<{ contest: ContestListItem; wide?: boolean; withEdit?: boolean }>();
+const props = defineProps<{
+  contest: ContestListItem;
+  /** The only running contest: it spans the column, with the time left and the button on the right. */
+  wide?: boolean;
+  /** An organization's list, where its administrators get a pencil on the contests they edit. */
+  withEdit?: boolean;
+}>();
 const locale = useLocaleStore();
 const spanText = useSpanText();
 /** The button and the bar move slowly (the time left is CountdownTimer's own clock): a tick every 15 s is enough. */

@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { useId } from 'vue';
 import Chip from './Chip.vue';
 
 /**
- * Shows or hides a block behind one 44 px line: the label, an optional count and a chevron. `#summary` follows the label (a "set"
- * dot, a short value). The block stays in the DOM while closed so a form inside keeps its values; closed, it is `inert` (out of
- * the tab order and the accessibility tree). The look is shadcn's Accordion trigger (medium text, underlined on hover); the
- * motion is transitions.dev 21 (the panel's height grows on a grid row, the chevron flips). Reka's Collapsible hides its content
- * with `hidden`, which a height tween cannot animate, so the open state is the model here.
+ * The closed block stays in the DOM, so a form inside keeps its values, and it is `inert`.
+ * Reka's Collapsible uses `hidden`, which cannot animate the height.
  */
 const open = defineModel<boolean>('open', { default: false });
 defineProps<{ label: string; count?: number | string | null }>();

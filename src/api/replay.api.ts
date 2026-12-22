@@ -66,7 +66,10 @@ async function loadBuild(key: string): Promise<ReplayLoad> {
   return { state: 'ready', replay: joinChunks(first, first.buildId, rest) };
 }
 
-/** Every chunk of the current build. A rebuild during the read restarts it once from chunk 0; a second one is an error. */
+/**
+ * Every chunk of the current build. A rebuild during the read restarts it once from chunk 0; a
+ * second one is an error.
+ */
 export async function loadReplay(key: string): Promise<ReplayLoad> {
   try {
     return await loadBuild(key);

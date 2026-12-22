@@ -1,4 +1,4 @@
-<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
+<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role. -->
 <script setup lang="ts">
 import type { Component } from 'vue';
 import { computed, ref, useTemplateRef } from 'vue';
@@ -28,11 +28,8 @@ export interface MenuEntry {
 }
 
 /**
- * A popup list of actions, destructive ones last and separated: shadcn-vue's DropdownMenu (Reka UI), opening with the
- * menu-dropdown recipe. The `trigger` slot draws the opener and gets `open` (aria-expanded); the opener is wired as the menu's
- * trigger (click, Enter, Space and the arrow keys open it; Escape and a pick return focus to it), so `toggle` is only kept
- * for old call sites and does nothing. `label` names the list. An item with `to` is a real link (`href`: open in a
- * new tab, copy the address). A row's "⋯" button is `RowMenu`, which fills the slot.
+ * A popup list of actions with the destructive ones last. The `trigger` slot draws the opener, and
+ * `label` names the list.
  */
 const props = defineProps<{ items: MenuEntry[]; label: string }>();
 const router = useRouter();
@@ -41,8 +38,8 @@ const trigger = useTemplateRef<{ $el: HTMLElement }>('trigger');
 let opener: HTMLElement | null = null;
 
 /**
- * Focus goes back to the opener before the item runs. A mouse pick otherwise leaves focus on the closing menu list, so a
- * confirm dialog the item opens would return focus to nothing.
+ * Focus goes back to the opener before the item runs. A mouse pick otherwise leaves focus on the
+ * closing menu list, so a confirm dialog the item opens would return focus to nothing.
  */
 function runItem(item: MenuEntry) {
   (opener ?? trigger.value?.$el)?.focus();
@@ -50,7 +47,10 @@ function runItem(item: MenuEntry) {
   else item.run?.();
 }
 
-/** A ctrl, cmd or shift click on a link item is the browser's (a new tab or window); the menu does not also navigate. */
+/**
+ * A ctrl, cmd or shift click on a link item is the browser's (a new tab or window); the menu does
+ * not also navigate.
+ */
 const isModified = (event?: Event) => {
   const click = event as MouseEvent | undefined;
   return Boolean(click && (click.ctrlKey || click.metaKey || click.shiftKey));
@@ -78,8 +78,7 @@ const entries = computed(() => {
   }));
 });
 
-/** The opener is wired by the trigger itself: `toggle` stays for call sites that still pass it a click, `setOpener` names the element focus returns to. */
-const toggle: (event?: Event) => void = () => undefined;
+/** Names the element focus returns to. */
 const setOpener = (element: HTMLElement | null) => {
   opener = element;
 };
@@ -88,7 +87,7 @@ const setOpener = (element: HTMLElement | null) => {
 <template>
   <DropdownMenu v-model:open="isOpen" :modal="false">
     <DropdownMenuTrigger ref="trigger" as-child>
-      <slot name="trigger" :toggle="toggle" :open="isOpen" :set-opener="setOpener" />
+      <slot name="trigger" :open="isOpen" :set-opener="setOpener" />
     </DropdownMenuTrigger>
     <DropdownMenuContent :aria-label="label" align="start" class="w-auto min-w-48">
       <template v-for="{ item, href, separatorBefore } in entries" :key="item.label">

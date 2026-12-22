@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useTemplateRef } from 'vue';
 import { openWhileSet } from '@/lib/open-while-set';
 import { onBeforeRouteLeave, useRoute } from 'vue-router';
 import { revokeIntegrationClient } from '@/api/integration-clients.api';
 import type { CreatedIntegrationClient, IntegrationClient } from '@/api/types/integration-clients';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
+import { pageFromQuery } from '@/lib/paging';
 import { useSessionStore } from '@/stores/session.store';
 import AdminBit from '../shell/AdminBit.vue';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import AdminDrawer from '../ui/AdminDrawer.vue';
-import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON } from '../ui/controls';
 import AdminNotice from '../ui/feedback/AdminNotice.vue';
 import RevealKeyDialog from '../ui/RevealKeyDialog.vue';
@@ -23,13 +23,18 @@ const route = useRoute();
 const session = useSessionStore();
 /** Minting is session-only and never impersonated (backend `@NoImpersonation()`): lock the screen's writes. */
 const isLocked = computed(() => session.impersonatorId !== null);
-const page = computed(() => Math.max(1, Number(route.query.page) || 1));
+const page = computed(() => pageFromQuery(route.query.page));
 const { data, isPending, error, refetch } = useIntegrationClientsQuery(page);
 const clients = computed(() => data.value?.items ?? []);
 /** The key shown once lives here, outside QueryState, so a refetch cannot unmount it; dropped on close and on leave. */
 const revealed = ref<CreatedIntegrationClient | null>(null);
+const createForm = useTemplateRef<InstanceType<typeof IntegrationClientForm>>('createForm');
+/** The key is shown once, by this page: neither the drawer nor the page closes while it is being minted. */
+const isMinting = computed(() => createForm.value?.isPending ?? false);
 onBeforeRouteLeave(() => {
+  if (isMinting.value) return false;
   revealed.value = null;
+  return true;
 });
 const keyTexts = computed(() => ({
   warning: translate('admin.integrations.key.warning'),
@@ -55,10 +60,13 @@ function askToRevoke(client: IntegrationClient) {
 const confirmRevoke = () => pending.value && void revoke.run(pending.value);
 const tableRegion = () => document.getElementById('integration-table');
 /**
- * The create form lives in a drawer. A minted key closes it; the reveal-once dialog opens once the drawer has gone, so the
- * drawer's focus return does not pull focus out of the dialog.
+ * The create form lives in a drawer. A minted key closes it; the reveal-once dialog opens once the
+ * drawer has gone, so the drawer's focus return does not pull focus out of the dialog.
  */
 const isCreateOpen = ref(false);
+const closeCreate = () => {
+  if (!isMinting.value) isCreateOpen.value = false;
+};
 let minted: CreatedIntegrationClient | null = null;
 function onCreated(client: CreatedIntegrationClient) {
   minted = client;
@@ -108,14 +116,16 @@ function onDrawerHidden() {
       </template>
     </IntegrationClientsTable>
     <AdminDrawer
-      v-model:visible="isCreateOpen"
+      :visible="isCreateOpen"
       :title="$t('admin.integrations.form.title')"
+      @update:visible="(open) => open || closeCreate()"
       @hide="onDrawerHidden"
     >
       <IntegrationClientForm
+        ref="createForm"
         :is-locked="isLocked"
         @created="onCreated"
-        @cancel="isCreateOpen = false"
+        @cancel="closeCreate"
       />
     </AdminDrawer>
     <ConfirmDialog
@@ -126,12 +136,9 @@ function onDrawerHidden() {
       :confirm-label="$t('admin.integrations.confirm.confirm')"
       :busy="revoke.isPending.value"
       :return-focus-to="tableRegion"
+      :error="revoke.refusal.value?.line"
       @confirm="confirmRevoke"
-    >
-      <template #error>
-        <AdminRefusal :failure="revoke.failure.value" />
-      </template>
-    </ConfirmDialog>
+    />
     <RevealKeyDialog
       :visible="revealed !== null"
       :header="$t('admin.integrations.key.title', { name: revealed?.name ?? '' })"

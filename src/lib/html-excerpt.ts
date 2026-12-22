@@ -1,14 +1,23 @@
-/** Parts of sanitized HTML that are not running prose: headings, code, scripts, styles, embedded media and KaTeX's MathML twin (its text repeats the visible formula). */
+/**
+ * Parts of sanitized HTML that are not running prose: headings, code, scripts, styles, embedded
+ * media and KaTeX's MathML twin (its text repeats the visible formula).
+ */
 const NON_PROSE = 'h1,h2,h3,h4,h5,h6,pre,script,style,img,figure,table,iframe,svg,.katex-mathml';
 /** Never text a reader would read, in any excerpt. */
 const NEVER_TEXT = 'script,style,img,figure,table,iframe,svg,.katex-mathml';
 const BLOCKS = 'p,li,div,br,blockquote,ul,ol';
 
-/** Plain text of backend-sanitized HTML's prose: no tags, no headings, no code, whitespace collapsed, cut at a word after `maxLength`. */
+/**
+ * Plain text of backend-sanitized HTML's prose: no tags, no headings, no code, whitespace
+ * collapsed, cut at a word after `maxLength`.
+ */
 export const htmlExcerpt = (html: string, maxLength: number): string =>
   plainText(html, maxLength, NON_PROSE);
 
-/** Every word of sanitized HTML as one line (headings and code included, so a comment that is only code still shows), cut at a word after `maxLength`. */
+/**
+ * Every word of sanitized HTML as one line (headings and code included, so a comment that is only
+ * code still shows), cut at a word after `maxLength`.
+ */
 export const htmlPlainText = (html: string, maxLength: number): string =>
   plainText(html, maxLength, NEVER_TEXT);
 

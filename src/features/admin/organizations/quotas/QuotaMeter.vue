@@ -3,13 +3,14 @@ import { computed } from 'vue';
 import ProgressBar from '@/components/ui/ProgressBar.vue';
 import { meterPercent } from '@/lib/quota';
 
-/** Above this share a meter turns warning (pages/admin.md, "Quotas"); at 100 % and over it turns danger. */
+/** The meter turns to warning at this percentage, and to danger at 100 %. */
 const WARNING_PERCENT = 80;
 const FULL_PERCENT = 100;
 
 /**
- * One quota meter in a table cell: "164 / 200 · 82 %" over a thin bar. The text carries the state; the bar's colour only
- * repeats it. An unlimited organization shows "164 / Không giới hạn" and no bar.
+ * One quota meter in a table cell: "164 / 200 · 82 %" over a thin bar. The text carries the state;
+ * the bar's colour only repeats it. An unlimited organization shows "164 / Không giới hạn" and no
+ * bar.
  */
 const props = defineProps<{
   used: number;

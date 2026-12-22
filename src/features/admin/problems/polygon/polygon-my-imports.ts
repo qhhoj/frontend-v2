@@ -6,7 +6,10 @@ import type { ImportPhase } from '../import/import-job';
 export const polygonImportsOf = (jobs: ImportJob[]): ImportJob[] =>
   jobs.filter((job) => job.purpose !== null);
 
-/** A row's status in "Lượt nhập của tôi": the job's phase, or `attention` for an import that landed but needs a repair. */
+/**
+ * A row's status in "Lượt nhập của tôi": the job's phase, or `attention` for an import that landed
+ * but needs a repair.
+ */
 export type MyImportStatus = ImportPhase | 'attention';
 
 export function myImportStatusOf(job: ImportJob): MyImportStatus {

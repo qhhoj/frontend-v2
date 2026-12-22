@@ -48,7 +48,8 @@ const startsInText = computed(() =>
       <span class="text-caption font-semibold">{{ dayTile.month }}</span>
       <span v-if="dayTile.year" class="text-tiny leading-none">{{ dayTile.year }}</span>
     </span>
-    <!-- On a phone the name takes the rest of the day chip's line (basis 0 let the times share it, one word a line). -->
+    <!-- On a phone the name takes the rest of the day chip's line (basis 0 let the times share it,
+         one word a line). -->
     <div class="min-w-0 flex-1 basis-[calc(100%-5rem)] sm:basis-0">
       <h3 class="text-subtitle leading-7 font-semibold tracking-tight">
         <RouterLink

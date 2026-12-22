@@ -3,7 +3,10 @@ import { computed } from 'vue';
 import { SPRITE_SIZE, bitFrame, spriteCells } from '@/mascot/bit-sprite';
 import type { BitLook } from '@/mascot/bit-sprite';
 
-/** Draws Bit as a CSS grid of filled pixels; a step swaps the leg cells and bobs the sprite one pixel down by transform, so cell keys stay stable. The size of one pixel is the CSS variable `--bit-px` (default 4px). */
+/**
+ * A step moves the sprite down by transform, so cell keys stay stable. `--bit-px` sets the pixel
+ * size.
+ */
 const props = defineProps<{ look: BitLook; step?: boolean; blinking?: boolean; tears?: boolean }>();
 const cells = computed(() =>
   spriteCells(

@@ -5,8 +5,8 @@ import Notice from '@/components/ui/Notice.vue';
 import type { LanguageRow } from './languages';
 
 /**
- * One standing notice for the languages the judges cover badly: those no usable judge runs (their submissions wait, the real
- * outage: danger) and those only one judge runs (a single point of failure: warning). Each kind is one line listing the keys.
+ * Languages that no usable judge runs are a danger, because their submissions wait. Languages that
+ * only one judge runs are a warning.
  */
 const props = defineProps<{ unserved: LanguageRow[]; singles: LanguageRow[] }>();
 const { t } = useI18n();

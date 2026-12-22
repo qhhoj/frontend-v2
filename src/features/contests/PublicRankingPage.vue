@@ -6,7 +6,9 @@ import EmptyState from '@/components/EmptyState.vue';
 import Card from '@/components/ui/Card.vue';
 import FilterBar from '@/components/ui/FilterBar.vue';
 import QueryState from '@/components/QueryState.vue';
+import StatePanel from '@/components/StatePanel.vue';
 import { ApiError } from '@/api/client';
+import { matchesSearch } from '@/lib/matches-search';
 import { showsCellTime } from '@/lib/ranking-cells';
 import type { RankingContext } from '@/lib/ranking-cells';
 import { useLocaleStore } from '@/stores/locale.store';
@@ -18,11 +20,9 @@ const route = useRoute();
 const locale = useLocaleStore();
 const { data, isPending, error, refetch } = usePublicRankingQuery(() => String(route.params.token));
 const search = ref('');
-const rows = computed(() => {
-  const needle = search.value.trim().toLocaleLowerCase();
-  const all = data.value?.ranking.rows ?? [];
-  return needle ? all.filter((row) => row.user.username.toLocaleLowerCase().includes(needle)) : all;
-});
+const rows = computed(() =>
+  (data.value?.ranking.rows ?? []).filter((row) => matchesSearch(search.value, row.user.username)),
+);
 const isMissing = computed(() => error.value instanceof ApiError && error.value.status === 404);
 const context = computed<RankingContext | null>(() => {
   const contest = data.value?.contest;
@@ -38,12 +38,13 @@ const context = computed<RankingContext | null>(() => {
 
 <template>
   <div class="page-column">
-    <Card v-if="isMissing" as="div">
-      <EmptyState data-testid="public-ranking-missing">
-        <strong class="block text-foreground">{{ $t('ranking.public.notFoundTitle') }}</strong>
-        {{ $t('ranking.public.notFoundBody') }}
-      </EmptyState>
-    </Card>
+    <StatePanel
+      v-if="isMissing"
+      kind="notFound"
+      :title="$t('ranking.public.notFoundTitle')"
+      :body="$t('ranking.public.notFoundBody')"
+      is-page-heading
+    />
     <QueryState v-else :loading="isPending" :error="error" @retry="refetch()">
       <template #skeleton><RankingSkeleton :problem-count="4" :has-time-column="false" /></template>
       <template v-if="data && context">

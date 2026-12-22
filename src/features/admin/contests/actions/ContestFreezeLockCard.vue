@@ -8,13 +8,13 @@ import type { ContestPatch, EditableContest } from '@/api/types/contest-editing'
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import { translate } from '@/i18n';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { useLocaleStore } from '@/stores/locale.store';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
-import { failureTextOf } from '../../ui/admin-errors';
 import { CARD, INPUT, buttonClass } from '../../ui/controls';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
-import { freezeStateOf, isLockedNow } from '../contest-admin';
+import { freezeStateOf, isLockedNow } from '../contest-scoring-state';
 import {
   CONTEST_INDEX_KEY,
   editableContestKey,
@@ -22,16 +22,18 @@ import {
 } from '../contest-editing.queries';
 
 /**
- * The ranking freeze and the submission lock as explicit actions over the same fields the General tab edits
- * (`frozenLastMinutes`, `lockedAfter`). Each change is confirmed: a freeze change rescores and re-rates, a lock is copied onto
- * every live submission.
+ * Each change is confirmed: a freeze change rescores and re-rates, and a lock is copied onto every
+ * live submission.
  */
 const props = defineProps<{ contest: EditableContest }>();
 const locale = useLocaleStore();
 const viewer = useViewerId();
 const queryClient = useQueryClient();
 const { can } = usePermissions();
-/** The clock the states are read against, moved on every half minute so a scheduled freeze or lock turns on in place. */
+/**
+ * The clock the states are read against, moved on every half minute so a scheduled freeze or lock
+ * turns on in place.
+ */
 const now = ref(serverNow());
 const clock = setInterval(() => (now.value = serverNow()), 30_000);
 onBeforeUnmount(() => clearInterval(clock));
@@ -73,16 +75,24 @@ const freezeLine = computed(() => {
   const state = freeze.value;
   const key = `admin.contestOps.freezeLock.freezeState.${state.kind}`;
   if (state.kind === 'scheduled')
-    return translate(key, { time: formatDate(state.at.toISOString(), 'datetime', locale.locale) });
+    return translate(key, {
+      time: formatDate(state.at.toISOString(), 'datetime', locale.locale, {
+        timeZone: SITE_TIME_ZONE,
+      }),
+    });
   if (state.kind === 'frozen')
     return translate(key, {
-      time: formatDate(state.since.toISOString(), 'datetime', locale.locale),
+      time: formatDate(state.since.toISOString(), 'datetime', locale.locale, {
+        timeZone: SITE_TIME_ZONE,
+      }),
     });
   return translate(key);
 });
 const lockLine = computed(() => {
   if (lockedAfter.value === null) return translate('admin.contestOps.freezeLock.lockState.off');
-  const time = formatDate(lockedAfter.value, 'datetime', locale.locale);
+  const time = formatDate(lockedAfter.value, 'datetime', locale.locale, {
+    timeZone: SITE_TIME_ZONE,
+  });
   return translate(
     `admin.contestOps.freezeLock.lockState.${isLocked.value ? 'locked' : 'scheduled'}`,
     { time },
@@ -170,13 +180,8 @@ const isFreezeValid = computed(
       :confirm-label="pending?.label ?? ''"
       tone="neutral"
       :busy="mutation.isPending.value"
+      :error="mutation.refusal.value?.line"
       @confirm="pending && mutation.run(pending.patch)"
-    >
-      <template #error>
-        <p v-if="mutation.failure.value" role="alert" class="text-sm text-destructive">
-          {{ failureTextOf(mutation.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

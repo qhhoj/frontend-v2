@@ -17,8 +17,8 @@ import { UNCATEGORIZED_TYPE_NAME, problemTypeLabel } from './problem-type-label'
 
 const DEFAULT_TAB = 'statement';
 /**
- * The main column of a problem: the statement card (the statement, its authors and the problem types), the comments, and
- * the editorial panel (mounted only while its tab is selected, so the request is lazy). The tabs themselves sit in the header.
+ * The main column of a problem. The editorial mounts only while its tab is selected, so its request
+ * is lazy.
  */
 const props = defineProps<{
   problem: ProblemDetail;
@@ -27,7 +27,10 @@ const props = defineProps<{
   hasEditorial: boolean;
 }>();
 defineEmits<{ gone: [] }>();
-/** The catch-all type says nothing (the group chip in the header already shows the kind), so only named types are listed. */
+/**
+ * The catch-all type says nothing (the group chip in the header already shows the kind), so only
+ * named types are listed.
+ */
 const types = computed(() =>
   props.problem.types.filter((type) => type.name !== UNCATEGORIZED_TYPE_NAME),
 );

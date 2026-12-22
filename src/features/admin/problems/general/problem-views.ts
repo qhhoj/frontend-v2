@@ -14,8 +14,7 @@ export const PROBLEM_BASIC_FIELDS = [
 ] as const satisfies readonly (keyof ProblemForm)[];
 
 /**
- * Not counted on the Advanced badge: set by the server or always filled (the creator as author, an organization problem's
- * members-only access, the type a problem must have, the publish date set on publishing).
+ * Left out of the Advanced badge, because the server sets these fields or they are always filled.
  */
 const UNCOUNTED: readonly (keyof ProblemForm)[] = [
   'authors',

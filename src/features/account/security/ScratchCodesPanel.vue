@@ -14,7 +14,10 @@ import { formatScratchCode, scratchCodesText } from './totp-setup';
 /** Not an AppButton: while the box is unticked a click still reminds and moves focus to it. */
 const DONE_BUTTON = buttonClasses({ tone: 'primary' });
 
-/** The backup codes, shown once (enrolment and regeneration). Leaving before ticking the box asks first, in the shared dialog. */
+/**
+ * The backup codes, shown once (enrolment and regeneration). Leaving before ticking the box asks
+ * first, in the shared dialog.
+ */
 const props = defineProps<{ codes: string[]; username: string; notice: string }>();
 const emit = defineEmits<{ done: [] }>();
 const router = useRouter();
@@ -42,11 +45,13 @@ function download() {
     download: `qhhoj-${props.username}-backup-codes.txt`,
   });
   link.click();
-  // Revoked after the click has been handled: Safari and older Firefox abort a download whose URL goes in the same tick.
+  // Revoked after the click has been handled: Safari and older Firefox abort a download whose URL
+  // goes in the same tick.
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 /**
- * `window.print` can return before the print is rendered (iOS Safari, Chrome for Android), so the scope lasts until `afterprint`.
+ * `window.print` can return before the print is rendered (iOS Safari, Chrome for Android), so the
+ * scope lasts until `afterprint`.
  * Unmounting clears it too, in case `afterprint` never fires.
  */
 function print() {
@@ -63,7 +68,10 @@ function finish() {
   reminded.value = true;
   checkbox.value?.$el.querySelector<HTMLElement>('[role="checkbox"]')?.focus();
 }
-/** Leaving is held back until the viewer answers the dialog. Leave repeats the navigation once: a Back goes back, anything else pushes. */
+/**
+ * Leaving is held back until the viewer answers the dialog. Leave repeats the navigation once: a
+ * Back goes back, anything else pushes.
+ */
 function leaveAnyway() {
   leaveOpen.value = false;
   const destination = pendingLeave;

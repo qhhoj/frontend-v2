@@ -16,8 +16,8 @@ export interface ApiCall {
 export type MockHandler = MockResponse | ((call: ApiCall) => MockResponse);
 
 /**
- * The shell's own reads on every signed-in page (bell, high-priority banner, official mode, ticket alerts, admin badges). A test that does
- * not route them gets these answers, and the calls are not recorded, so `calls` stays the page's own; route one to test it.
+ * Default answers for the shell's own requests. These calls are not recorded, so `calls` holds only
+ * the page's own. Route one to test it.
  */
 export const SHELL_DEFAULTS: Readonly<Record<string, MockResponse>> = {
   'GET /site': {
@@ -62,7 +62,10 @@ export const takeUnmatchedRequests = () => {
   return taken;
 };
 
-/** Stubs `fetch` with routes keyed `"<METHOD> <path>"`, path without `/api/internal` and query. Returns the calls in order. */
+/**
+ * Stubs `fetch` with routes keyed `"<METHOD> <path>"`, path without `/api/internal` and query.
+ * Returns the calls in order.
+ */
 export function mockApi(routes: Record<string, MockHandler>): ApiCall[] {
   const calls: ApiCall[] = [];
   vi.stubGlobal(
@@ -143,13 +146,4 @@ export function invalid(...issues: FieldIssue[]): MockResponse {
   const fields: Record<string, string[]> = {};
   for (const { field, message } of issues) (fields[field] ??= []).push(message);
   return fail(400, 'validation_failed', fields, issues);
-}
-/** After `mockApi`: requests whose URL contains none of `allowed` never answer, so a screen stays in its loading state. */
-export function hangRequestsExcept(allowed: string[]) {
-  const answer = globalThis.fetch;
-  vi.stubGlobal('fetch', (input: string, init?: RequestInit) =>
-    allowed.some((fragment) => String(input).includes(fragment))
-      ? answer(input, init)
-      : new Promise<Response>(() => {}),
-  );
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-vue-next';
+import { ChevronDown, CircleAlert, CircleCheck, Info, TriangleAlert, X } from '@lucide/vue';
 import { computed, ref, useId, useSlots } from 'vue';
 import { Alert } from '@/components/shadcn/alert';
 import InlineBit from '@/components/InlineBit.vue';
@@ -17,24 +17,21 @@ interface NoticeLook {
 }
 
 /**
- * Feedback beside its cause: an icon (or Bit, any `InlineBit` kind), an optional title, the body (default slot: text or a
- * list), an optional long explanation behind a "Chi tiết" disclosure (`details` slot) and an `action` slot. It owns its surface.
- * The default look tints the whole box and puts the action on the right, or under the text when the
- * text would get less than 12rem beside it (a sign-in link on a phone); `compact` (admin) keeps content-coloured text on a
- * tinted box with a tinted icon and puts the action under the text; `inline` is one line with no box (icon and text in the
- * tone's ink, the field-error look) for a failure right under the control that caused it. `dismissible` adds a close button
- * that emits `dismiss`. The box is shadcn's `Alert` (its radius, hairline and padding) laid out as the kit's flex row, with the tone's
- * role in place of its fixed `role="alert"` (a notice that mounts as an alert shakes once, transitions.dev 12, `t-shake-once`); the inline look has no box, so it is a plain row. Role: a failure always interrupts (`alert`, whatever `role` says), a success is announced politely
- * (`status`), standing advice has none; `role` overrides the last two (`null` = none).
+ * Feedback beside its cause. A `danger` notice always has the `alert` role, whatever `role` says.
  */
 const props = withDefaults(
   defineProps<{
     tone?: NoticeTone;
     title?: string;
+    /** The admin look, with the action under the text. */
     compact?: boolean;
+    /** One line without a box, for a failure right under the control that caused it. */
     inline?: boolean;
+    /** Adds a close button that emits `dismiss`. */
     dismissible?: boolean;
+    /** Shows this Bit in place of the icon. */
     bit?: BitMood | BitKind;
+    /** Overrides the role of a notice that is not `danger`; `null` means none. */
     role?: NoticeRole | null;
   }>(),
   {
@@ -62,7 +59,10 @@ const DEFAULT_ROLES: Record<NoticeTone, NoticeRole | undefined> = {
 };
 /** One icon per tone in every look. */
 const ICONS = { info: Info, success: CircleCheck, warning: TriangleAlert, danger: CircleAlert };
-/** One status tint per tone in every look; info is the `notice-info` pair (theme/tokens.css), the one place to switch it. */
+/**
+ * One status tint per tone in every look; info is the `notice-info` pair (theme/tokens.css), the
+ * one place to switch it.
+ */
 const INKS: Record<NoticeTone, string> = {
   info: 'text-notice-info',
   success: 'text-positive',

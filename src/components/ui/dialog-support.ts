@@ -1,9 +1,8 @@
 export type ModalSize = 'sm' | 'md' | 'lg';
 
-/*
- * Every class is written out in full: Tailwind generates only the class names it can read in the source, so a name built from a
- * template string (a width or a variant prefix) is never emitted and the dialog silently loses it.
- */
+/* Every class is written out in full: Tailwind generates only the class names it can read in the
+   source, so a name built from a template string (a width or a variant prefix) is never emitted and
+   the dialog silently loses it. */
 const FULL_SCREEN_PLAIN =
   'max-sm:h-dvh max-sm:max-h-dvh max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:ring-0 max-sm:top-0 max-sm:left-0 max-sm:translate-x-0 max-sm:translate-y-0';
 const FULL_SCREEN_ALERT =
@@ -26,10 +25,8 @@ const CLASSES = {
 } as const;
 
 /**
- * The width classes of a dialog (Modal, ConfirmDialog): sm 480, md 640, lg 760 px, never wider than the viewport minus 2 rem
- * (shadcn's own caps are replaced, since tailwind-merge only drops a cap of the same variant). Without a size the dialog keeps
- * shadcn's 448 px. `lg` fills the screen below 640 px; sm and md stay a centred card. `alert` is AlertDialog, whose content
- * wears its width under the `data-[size=default]:` variant.
+ * The width classes of a dialog. They replace shadcn's caps, because tailwind-merge only drops a
+ * cap of the same variant.
  */
 export function dialogWidthClass(size: ModalSize | undefined, alert = false): string {
   return CLASSES[alert ? 'alert' : 'plain'][size ?? 'none'];
@@ -40,9 +37,8 @@ const FIRST_FIELD = '[autofocus], input:not([type=hidden]):not(:disabled), selec
 const FIRST_FOOTER_BUTTON = 'button:not(:disabled):not([aria-disabled=true])';
 
 /**
- * The open-auto-focus handler of a dialog: focus starts on the first field of the body (`[data-dialog-body]`), else on the first
- * enabled footer button (`[data-dialog-footer]`), never on the close button. With neither, Reka's own first focusable runs.
- * A plain `focus()`, so a mouse- or touch-opened dialog shows no focus ring (`:focus-visible` decides).
+ * Focus starts on the first field of the body, else the first footer button, never the close
+ * button.
  */
 export function focusFirstControl(event: Event) {
   const content = event.target as HTMLElement | null;

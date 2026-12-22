@@ -21,7 +21,10 @@ const TYPE_KEYS: Readonly<Record<TicketTimelineType, string>> = {
   'unmarked-good': 'unmarkedGood',
 };
 
-/** "Đóng góp tốt" rows are staff-only; the backend already omits them for readers who may not mark good, this guards the view. */
+/**
+ * "Đóng góp tốt" rows are staff-only; the backend already omits them for readers who may not mark
+ * good, this guards the view.
+ */
 const isShown = (entry: TicketTimelineEntry, canSeeGood: boolean) =>
   canSeeGood || entry.event === null || !GOOD_TYPES.includes(entry.event.type);
 
@@ -30,7 +33,10 @@ const rowOfRun = (run: TicketTimelineEvent[]): ThreadRow =>
     ? { kind: 'event', key: run[0]!.id, event: run[0]! }
     : { kind: 'events', key: run[0]!.id, events: run };
 
-/** Messages one by one; two or more consecutive events fold into one row, a lone event stays a divider. Server order kept. */
+/**
+ * Messages one by one; two or more consecutive events fold into one row, a lone event stays a
+ * divider. Server order kept.
+ */
 export function threadRows(
   timeline: readonly TicketTimelineEntry[],
   canSeeGood: boolean,

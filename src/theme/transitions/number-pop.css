@@ -1,5 +1,6 @@
-/* transitions.dev 02 number pop-in (.claude/skills/transitions-dev/02-number-pop-in.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* The digit keyframes are the recipe's, with one change: `both` fill is `backwards`, so a digit has no hidden resting state (low power shows the number at once). The old digit (`t-digit-old`) is `aria-hidden` and only exists while animating. */
+/* The transitions.dev number pop-in recipe, with the motion tokens of theme/motion.css. */
+/* The fill is `backwards`, not `both`, so that a digit has no hidden resting state and low power
+   shows the number at once. */
 :root {
   --digit-dur: 600ms;
   --digit-exit-dur: 155ms;
@@ -44,8 +45,7 @@
 .t-digit-group.is-animating [data-stagger='2'] {
   --digit-i: 2;
 }
-/* Digits that did not change (the leading ones the old and new number
-   share) stay still; only the digits that changed swap. */
+/* Only the digits that changed swap. */
 .t-digit-group.is-animating .t-digit[data-same] {
   animation: none;
 }
@@ -246,7 +246,7 @@
   }
 }
 
-/* The old digit exists only for the exit: where animations are off it must not sit over the new one. */
+/* Where animations are off, the old digit must not sit over the new one. */
 :root[data-low-power] .t-digit-old {
   display: none;
 }

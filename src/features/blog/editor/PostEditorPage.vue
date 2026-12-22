@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -11,6 +11,7 @@ import FormField from '@/components/ui/FormField.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import { provideDateValidity } from '@/components/ui/date-validity';
 import PageHeader from '@/components/ui/PageHeader.vue';
+import { provideChipCommits } from '@/features/admin/ui/chip-commits';
 import AdminLeaveGuard from '@/features/admin/ui/form/AdminLeaveGuard.vue';
 import { hasPermission } from '@/lib/permissions';
 import { PHONE_QUERY, useMediaQuery } from '@/lib/use-media-query';
@@ -25,7 +26,10 @@ import type { FieldErrors } from '@/features/admin/ui/admin-errors';
 import { POST_LIMITS } from './post-form';
 import { usePostEditor } from './use-post-editor';
 
-/** `/blog/new` (personal, or `?organization=<slug>` preselects that organization) and `/blog/:id/edit`: board variant A. */
+/**
+ * `/blog/new` (personal, or `?organization=<slug>` preselects that organization) and
+ * `/blog/:id/edit`.
+ */
 const route = useRoute();
 const session = useSessionStore();
 const { t } = useI18n();
@@ -44,7 +48,9 @@ const errors = computed<FieldErrors>(() => ({
     ? { publishOn: t('admin.form.dateTime.invalid') }
     : {}),
 }));
-function save(intent: Parameters<typeof editor.save>[0]) {
+const commitChips = provideChipCommits();
+async function save(intent: Parameters<typeof editor.save>[0]) {
+  if (!(await commitChips())) return;
   isSaveRefused.value = hasUnreadableDate.value;
   if (!isSaveRefused.value) editor.save(intent);
 }
@@ -55,7 +61,10 @@ const previewStyle = computed(() =>
 const isSettingsOpen = ref(false);
 usePageTitle(() => editor.post.value?.title);
 
-/** A new post starts as the `?organization=` one (kept while the options load), else personal, else the first organization. */
+/**
+ * A new post starts as the `?organization=` one (kept while the options load), else personal, else
+ * the first organization.
+ */
 watch(
   [() => route.query.organization, () => options.data.value, postId],
   ([wanted, loaded, id]) => {
@@ -112,8 +121,8 @@ const fixedAuthor = computed(() =>
     />
     <QueryState
       v-else
-      :loading="postId !== null && editor.query.isPending.value"
-      :error="postId ? editor.query.error.value : null"
+      :loading="!editor.isFilled.value && !editor.query.error.value"
+      :error="editor.isFilled.value ? null : editor.query.error.value"
       @retry="editor.query.refetch()"
     >
       <template #skeleton><SkeletonBlock class="h-96 w-full" /></template>

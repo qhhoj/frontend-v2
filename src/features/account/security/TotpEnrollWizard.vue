@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Card from '@/components/ui/Card.vue';
-import { Check } from 'lucide-vue-next';
+import { Check } from '@lucide/vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { TotpEnrollment } from '@/api/types/account';
 import InlineBit from '@/components/InlineBit.vue';

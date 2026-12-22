@@ -12,10 +12,9 @@ import {
 import { useSplitAttrs } from './split-attrs';
 
 /**
- * A text input (shadcn `Input`), a control tall (36 px, 32 in admin, 44 on touch), 16 px text on touch. Inside a `FormField` it
- * takes the field's id and description. `#prefix` and `#suffix` sit inside the frame (a `InputGroup`: a unit like "MB", a slug start
- * like "qhhoj.com/", an icon, a button); a tap on them focuses the input. Extra attributes (`type`, `min`, `inputmode`) go to the
- * input; `class` too, or to the frame when there is a prefix or suffix.
+ * A text input that takes the id and description of its `FormField`. `#prefix` and `#suffix` sit
+ * inside the frame.
+ * `class` goes to the frame when there is one.
  */
 defineOptions({ inheritAttrs: false });
 const model = defineModel<string | number>();
@@ -33,7 +32,8 @@ const grouped = computed(() => ({ ...input.value, ...wiring.value }));
 <template>
   <Input v-if="!$slots.prefix && !$slots.suffix" v-bind="bare" v-model="model" />
   <InputGroup v-else v-bind="frame" :class="GROUP_CLASSES">
-    <!-- py-0: the addon's own padding plus a 32 px button would make the frame 44 px tall, taller than every other control. -->
+    <!-- py-0: the addon's own padding plus a 32 px button would make the frame 44 px tall, taller
+         than every other control. -->
     <InputGroupAddon v-if="$slots.prefix" align="inline-start" class="py-0"
       ><slot name="prefix"
     /></InputGroupAddon>

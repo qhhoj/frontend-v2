@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown } from '@lucide/vue';
 import { computed } from 'vue';
 import Menu from '@/components/ui/Menu.vue';
 import type { MenuEntry } from '@/components/ui/Menu.vue';
 import { NAV_ITEM_CLASS } from './nav-overflow';
 
 /**
- * The "More" button of the nav: a menu listing the items that do not fit in the bar. The trigger keeps the nav item's own
- * shape (`NAV_ITEM_CLASS`, which `AppNav` measures), so it is a plain button, not an `AppButton`.
+ * A plain button, not an `AppButton`, because it must keep the nav item's shape that `AppNav`
+ * measures.
  */
 const props = defineProps<{ items: Array<{ path: string; label: string }> }>();
 const model = computed<MenuEntry[]>(() =>
@@ -17,7 +17,7 @@ const model = computed<MenuEntry[]>(() =>
 
 <template>
   <Menu :items="model" :label="$t('nav.more')">
-    <template #trigger="{ toggle, open, setOpener }">
+    <template #trigger="{ open, setOpener }">
       <button
         :ref="(el) => setOpener(el as HTMLElement | null)"
         type="button"
@@ -25,7 +25,6 @@ const model = computed<MenuEntry[]>(() =>
         :class="[NAV_ITEM_CLASS, 'gap-1 text-muted-foreground hover:text-foreground']"
         aria-haspopup="menu"
         :aria-expanded="open"
-        @click="toggle"
       >
         {{ $t('nav.more') }}
         <ChevronDown aria-hidden="true" class="size-4" />

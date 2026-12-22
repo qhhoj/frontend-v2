@@ -13,8 +13,8 @@ export interface BulkOutcome {
 }
 
 /**
- * Legacy approval formset, one request at a time: approvals of one organization queue on its lock (parallel ones would be
- * refused as `busy`), and a refusal (a full organization, a request someone else decided) never stops the rest.
+ * One request at a time, because parallel approvals of one organization are refused as `busy`. A
+ * refusal does not stop the rest.
  */
 export async function decideInTurn<Item>(
   items: readonly Item[],
@@ -36,8 +36,8 @@ export async function decideInTurn<Item>(
 }
 
 /**
- * The ticked requests of the visible page (`ticked` is the table's selection model); a page change or a refresh drops ticks
- * on rows that are gone, and only pending requests count.
+ * The ticked requests of the visible page (`ticked` is the table's selection model); a page change
+ * or a refresh drops ticks on rows that are gone, and only pending requests count.
  */
 export function useJoinRequestSelection(rows: () => readonly JoinRequest[]) {
   const ticked = ref<Set<string>>(new Set());
@@ -54,7 +54,10 @@ export const decideSelected = (requests: readonly JoinRequest[], next: 'A' | 'R'
     decideJoinRequest(request.organizationSlug, request.id, next),
   );
 
-/** A panel's bulk decisions: the selection, one run at a time, its outcome, and the refresh of every organization touched. */
+/**
+ * A panel's bulk decisions: the selection, one run at a time, its outcome, and the refresh of every
+ * organization touched.
+ */
 export function useBulkDecisions(rows: () => readonly JoinRequest[]) {
   const queryClient = useQueryClient();
   const selection = useJoinRequestSelection(rows);

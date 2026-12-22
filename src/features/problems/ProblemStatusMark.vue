@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { ViewerStatus } from '@/api/types/problems';
 
-/** Filled check = solved, half-filled circle = attempted, empty ring = not tried. The label names it for screen readers. */
+/**
+ * Filled check = solved, half-filled circle = attempted, empty ring = not tried. The label names it
+ * for screen readers.
+ */
 defineProps<{ status: ViewerStatus }>();
 </script>
 

@@ -8,11 +8,12 @@ import ContestPhaseChip from '../list/ContestPhaseChip.vue';
 import ContestVisibilitySwitch from './ContestVisibilitySwitch.vue';
 import { CONTEST_SECTION_KEYS, contestSectionLabel, jumpToSection } from './contest-sections';
 
-/**
- * The contest at a glance on the general and problems tabs: phase, the "Hiển thị" switch and the counts. A strip above the
- * tab below 1280 px, a sticky right rail from there; on the Advanced view the rail also links to the form's sections.
- */
-const props = defineProps<{ contest: EditableContest; hasSections?: boolean }>();
+/** The contest at a glance, beside the general and problems tabs. */
+const props = defineProps<{
+  contest: EditableContest;
+  /** True on the Advanced view, where the rail also links to the form's sections. */
+  hasSections?: boolean;
+}>();
 const locale = useLocaleStore();
 const stats = computed(() => [
   {

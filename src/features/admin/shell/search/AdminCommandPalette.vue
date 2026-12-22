@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Search } from 'lucide-vue-next';
+import { Search } from '@lucide/vue';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
@@ -15,10 +15,6 @@ import type { PaletteEntry } from './admin-search';
 import { useAdminRecordSearch } from './admin-search.queries';
 import PaletteResults from './PaletteResults.vue';
 
-/**
- * The admin search (Ctrl+K, ⌘K or `/`): screens the viewer may open match as they type, and once the text is long enough
- * the problems, contests, users and organizations they may edit. A combobox over a grouped listbox; arrows move, Enter opens.
- */
 const visible = defineModel<boolean>('visible', { required: true });
 const router = useRouter();
 const { t } = useI18n();

@@ -7,7 +7,7 @@ import {
   MessageSquareWarning,
   Server,
   UserPlus,
-} from 'lucide-vue-next';
+} from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSubmissionStatsQuery } from '@/features/submissions/submissions.queries';
@@ -24,11 +24,7 @@ const LABEL = 'admin.shell.overview';
 const AWAITING_QUEUE = { scope: 'all', open: '1', awaiting: '1' };
 const ABOUT_MINE_QUEUE = { scope: 'all', open: '1', about: 'mine' };
 
-/**
- * The dashboard's figures for this viewer, the ones that need attention first (the order settles once every figure
- * has loaded, see `useFrozenTileOrder`). Each tile links to its filtered list; a figure the viewer cannot act on is left
- * out, and its query never runs.
- */
+/** A figure the viewer cannot act on is left out, and its query never runs. */
 export function useOverviewTiles() {
   const counts = useAdminCounts();
   const judging = useJudgingTiles();

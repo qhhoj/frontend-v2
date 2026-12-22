@@ -19,8 +19,11 @@ import {
 } from './settings.queries';
 
 /** One key's history, newest first. Restoring asks first; the server does the restoring and writes a new revision. */
-/** `closable`: the settings page shows a Đóng button that hands focus back to the "Lịch sử" button that opened it. */
-const props = defineProps<{ settingKey: SettingKey; canRestore: boolean; closable?: boolean }>();
+const props = defineProps<{
+  settingKey: SettingKey;
+  /** Shows a close button; the page then gives focus back to the button that opened the panel. */
+  closable?: boolean;
+}>();
 const emit = defineEmits<{ close: [] }>();
 const root = ref<HTMLElement | null>(null);
 const heading = ref<HTMLElement | null>(null);
@@ -32,7 +35,10 @@ watch(
   () => (page.value = 1),
 );
 
-/** Brings the panel into view and moves focus to its heading, so a phone user sees it open and a screen reader hears it. */
+/**
+ * Brings the panel into view and moves focus to its heading, so a phone user sees it open and a
+ * screen reader hears it.
+ */
 function revealPanel() {
   root.value?.scrollIntoView({ block: 'start' });
   heading.value?.focus();
@@ -109,7 +115,7 @@ function restoreFailureText(failure: ApiError): string {
         <li v-for="revision in items" :key="revision.id">
           <RevisionItem
             :revision="revision"
-            :can-restore="canRestore && !isWholeSecret"
+            :can-restore="!isWholeSecret"
             :restore-label="restoreLabel"
             :is-whole-secret="isWholeSecret"
             @restore="askToRestore"
@@ -150,13 +156,8 @@ function restoreFailureText(failure: ApiError): string {
       :body="t('admin.settings.revisions.confirmBody')"
       :confirm-label="t('admin.settings.revisions.restore')"
       :busy="restore.isPending.value"
+      :error="restore.failure.value ? restoreFailureText(restore.failure.value) : null"
       @confirm="restoreTarget && restore.run(restoreTarget)"
-    >
-      <template #error>
-        <p v-if="restore.failure.value" role="alert" class="text-sm text-destructive">
-          {{ restoreFailureText(restore.failure.value) }}
-        </p>
-      </template>
-    </ConfirmDialog>
+    />
   </section>
 </template>

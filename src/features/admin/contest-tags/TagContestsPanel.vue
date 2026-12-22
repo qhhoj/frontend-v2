@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query';
 import { computed, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { tagContests } from '@/api/contest-admin.api';
 import { fetchContests } from '@/api/contests.api';
 import type { BulkContestResult } from '@/api/types/contest-editing';
 import type { ContestTag } from '@/api/types/contest-tags';
+import NumberedPager from '@/components/NumberedPager.vue';
 import QueryState from '@/components/QueryState.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
+import { fallbackPageOf, pageFromQuery, queryWithPage } from '@/lib/paging';
 import { useViewerId } from '@/stores/use-viewer-id';
 import ContestBulkResult from '../contests/ContestBulkResult.vue';
 import { CONTEST_INDEX_KEY, PUBLIC_CONTESTS_KEY } from '../contests/contest-editing.queries';
@@ -17,13 +20,42 @@ import { INPUT, buttonClass } from '../ui/controls';
 import { useAdminMutation } from '../ui/use-admin-mutation';
 import { checked, MAX_BULK_ROWS, useRowSelection } from '../ui/use-row-selection';
 
-/** A drawer with the contests carrying `tag` that the viewer may edit: add more by key, or take the tag off ticked ones. */
+/**
+ * A drawer with the contests carrying `tag` that the viewer may edit: add more by key, or take the
+ * tag off ticked ones.
+ */
 const props = defineProps<{ tag: ContestTag }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const viewerId = useViewerId();
+const route = useRoute();
+const router = useRouter();
+const PAGE_KEY = 'tagPage';
+const pageNumber = computed(() => pageFromQuery(route.query[PAGE_KEY]));
 const { data, isPending, error, refetch } = useQuery({
-  queryKey: computed(() => [...CONTEST_INDEX_KEY, viewerId.value, 'tag', props.tag.slug]),
-  queryFn: () => fetchContests({ tag: props.tag.slug, editable: true, pageSize: MAX_BULK_ROWS }),
+  queryKey: computed(() => [
+    ...CONTEST_INDEX_KEY,
+    viewerId.value,
+    'tag',
+    props.tag.slug,
+    pageNumber.value,
+  ]),
+  queryFn: () =>
+    fetchContests({
+      tag: props.tag.slug,
+      editable: true,
+      page: pageNumber.value,
+      pageSize: MAX_BULK_ROWS,
+    }),
+});
+const showPage = (page: number) =>
+  router.replace({ query: queryWithPage(route.query, PAGE_KEY, page) });
+/** Taking the tag off the last page's contests empties that page: go to the last one left. */
+watch(data, (list) => {
+  const fallback = list && fallbackPageOf(list.meta, list.items.length);
+  if (fallback) void showPage(fallback);
+});
+watch(visible, (isOpen) => {
+  if (!isOpen && pageNumber.value !== 1) void showPage(1);
 });
 const tagged = computed(() => data.value?.items ?? []);
 const selection = useRowSelection(computed(() => tagged.value.map((contest) => contest.key)));
@@ -146,6 +178,13 @@ const resultRows = computed(() =>
             </label>
           </li>
         </ul>
+        <NumberedPager
+          v-if="data"
+          :meta="data.meta"
+          :query-key="PAGE_KEY"
+          :label="$t('admin.contests.list.pager')"
+          compact
+        />
       </div>
     </QueryState>
     <template v-if="tagged.length > 0" #footer>

@@ -5,7 +5,10 @@ export const API_BASE = '/api/internal';
 
 /** A numbered list with a `total` (problems, contests, submissions, users, ...): the default `Page` meta. */
 export type TotalPageMeta = Schemas['PageMetaResponse'];
-/** Numbered lists: `total` (problems, contests, submissions, users) or `hasMore` instead (pp-breakdown, the admin activity logs). */
+/**
+ * Numbered lists: `total` (problems, contests, submissions, users) or `hasMore` instead
+ * (pp-breakdown, the admin activity logs).
+ */
 export type NumberedPageMeta = TotalPageMeta | Schemas['HasMorePageMetaResponse'];
 /** Every `meta` the backend sends; the keyset list of a user's comments has a cursor instead of a page number. */
 export type PageMeta = TotalPageMeta | Schemas['CursorPageMetaResponse'];
@@ -18,8 +21,8 @@ export interface Page<Item, Meta = TotalPageMeta> {
 export type FieldIssue = Schemas['FieldIssueResponse'];
 
 /**
- * A failed request: the backend's `{ error: { code, message, fields?, issues?, ...extra } }`, or `network_error` / `invalid_response`.
- * `extra` holds the members `AppError` merges next to `code` and `message` (`banReason` of a banned login).
+ * `code` is the backend's error code, or `network_error` or `invalid_response`. `extra` holds other
+ * members of the error, such as `banReason` of a banned login.
  */
 export interface ApiErrorDetails {
   fields?: Record<string, string[]>;
@@ -71,14 +74,17 @@ export const setCsrfToken = (token: string | null) => void (csrfToken = token);
 
 let refreshCsrf: (() => Promise<boolean>) | null = null;
 /**
- * The session store installs this: it reloads `/auth/me` so a retried request carries a fresh token, and resolves true only when the
- * session still belongs to the account that sent the request (another tab may have signed in as someone else).
+ * The handler reloads `/auth/me` for a fresh CSRF token. It resolves true only if the session is
+ * still the sender's account, because another tab may sign in as someone else.
  */
 export const onCsrfFailed = (handler: (() => Promise<boolean>) | null) =>
   void (refreshCsrf = handler);
 
 let refreshing: Promise<boolean> | null = null;
-/** Parallel `csrf_failed` answers share one refresh; a failing refresh allows no retry, so the request's own error surfaces. */
+/**
+ * Parallel `csrf_failed` answers share one refresh; a failing refresh allows no retry, so the
+ * request's own error surfaces.
+ */
 const refreshOnce = (): Promise<boolean> => {
   refreshing ??= (refreshCsrf?.() ?? Promise.resolve(false))
     .catch(() => false)
@@ -91,7 +97,10 @@ let handleUnauthorized: (() => void) | null = null;
 export const onUnauthorized = (handler: (() => void) | null) => void (handleUnauthorized = handler);
 
 let handleGate: (() => void) | null = null;
-/** The router installs this: a request answered `two_factor_required` or `password_change_required` means the session needs a step this page did not know about. */
+/**
+ * The router installs this: a request answered `two_factor_required` or `password_change_required`
+ * means the session needs a step this page did not know about.
+ */
 export const onGateRequired = (handler: (() => void) | null) => void (handleGate = handler);
 const GATE_CODES = ['two_factor_required', 'password_change_required'];
 
@@ -161,7 +170,10 @@ async function errorOf(response: Response): Promise<ApiError> {
   );
 }
 
-/** An expired session (`unauthorized`, except on `/auth/me` itself) and a gate both mean the session needs another look. */
+/**
+ * An expired session (`unauthorized`, except on `/auth/me` itself) and a gate both mean the session
+ * needs another look.
+ */
 function notifySessionHooks(error: ApiError, path: string) {
   if (error.code === 'unauthorized' && path !== '/auth/me') handleUnauthorized?.();
   if (GATE_CODES.includes(error.code)) handleGate?.();

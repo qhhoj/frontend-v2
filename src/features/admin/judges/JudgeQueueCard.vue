@@ -19,7 +19,7 @@ import { ADMIN_SCREENS, adminRouteName } from '../admin-screens';
 import { priorityKey, queueAlerts } from './queue-health';
 import { JUDGE_POLL_MS, useJudgeQueueQuery } from './queue.queries';
 
-/** Legacy judge status page, folded behind one line: what waits, at which priority, and whether a judge can drain it. */
+/** What waits in the judge queue, at which priority, and whether a judge can take it. */
 const { data, isPending, error, refetch } = useJudgeQueueQuery();
 const { t } = useI18n();
 const locale = useLocaleStore();

@@ -3,12 +3,12 @@ import { computed, useId } from 'vue';
 import type { Schemas } from '@/api/schemas';
 import { localEditsRowsOf } from './polygon-summary';
 
-/**
- * "Thiết lập chấm": what a sync did with the limits, partial scoring, checker and grader — kept as edited on QHHOJ,
- * or taken from the package. Nothing is drawn when the package left them all as they were. `isLastSync` titles it as the
- * sync that just ended, where it sits beside the current settings (the link panel).
- */
-const props = defineProps<{ localEdits: Schemas['LocalEditsResponse']; isLastSync?: boolean }>();
+/** Which judging settings a sync kept as edited on QHHOJ and which it took from the package. */
+const props = defineProps<{
+  localEdits: Schemas['LocalEditsResponse'];
+  /** True to title the list as the sync that just ended. */
+  isLastSync?: boolean;
+}>();
 const rows = computed(() => localEditsRowsOf(props.localEdits));
 const titleId = useId();
 </script>

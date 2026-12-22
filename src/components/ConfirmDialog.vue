@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, useId, watch } from 'vue';
 import AppButton from '@/components/ui/AppButton.vue';
+import Notice from '@/components/ui/Notice.vue';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -14,36 +15,34 @@ import type { ModalSize } from '@/components/ui/dialog-support';
 import { cn } from 'cn';
 
 /**
- * One confirm step for the destructive or irreversible choices: shadcn-vue's AlertDialog (role `alertdialog`, opened with the
- * modal recipe). An outside click never closes it; Escape does, unless busy. There is no close button: Cancel is the way out.
- * `confirm` only says the user chose it: the consumer closes the dialog (set `visible` false) once its request is done.
- * The cancel button says "Hủy" (`common.cancel`) and a `neutral` confirm "Xác nhận" (`common.confirm`). A `danger` confirm names
- * verb + object ("Xóa thẻ", "Gỡ liên kết Polygon", "Cấm bitcoder"): pass `confirmLabel`, never a bare "Xóa" or "OK" (the bare
- * `common.delete` is only the fallback). Pass `cancelLabel` only for an action with a name of its own ("Rời trang").
- * Busy blocks Cancel and Escape, and a second confirm, until the consumer clears it.
- * `canConfirm` is false while a required input in the body (a code, a password) is still empty: the confirm button turns
- * `aria-disabled` (focus is kept) and neither it nor Enter confirms.
- * The body is a `<form>` and the confirm button (in the footer, outside it) submits it by id, so Enter in an input and a click
- * each emit once. Focus starts on the first field of the body (else Cancel) and returns to the element that opened it when the dialog hides.
- * `returnFocusTo` names where focus lands when the dialog closes after a confirm (not after Cancel, Escape or the close button):
- * pass it when the opener row disappears with the confirmed action, so there is nothing to return focus to.
- * The body is `body` or the default slot; the `error` slot shows a failed confirm inside the dialog.
- * `size` (sm 480, md 640, lg 760 px; lg is full screen on a phone) widens the dialog past the default 448 px, for a body with a form.
- * `blockedReason` says under the body why the confirm is blocked while `canConfirm` is false ("Nhập đúng mã để xác nhận").
- * A `<button>` in the body needs `type="button"`, or it submits the form and confirms.
+ * One confirm step for a destructive or irreversible choice.
+ * `confirm` only says that the user chose it: the caller closes the dialog after its request.
+ * A `<button>` in the body needs `type="button"`, or it confirms.
  */
 const props = withDefaults(
   defineProps<{
     title: string;
+    /** The text of the body; the default slot can hold more, such as inputs. */
     body?: string;
+    /**
+     * A `danger` confirm needs a verb and an object, because the fallback is only the bare word for
+     * delete.
+     */
     confirmLabel?: string;
+    /** Only for a cancel action with a name of its own, such as leaving a page. */
     cancelLabel?: string;
     tone?: 'neutral' | 'danger';
+    /** Blocks Cancel, Escape and a second confirm until the caller clears it. */
     busy?: boolean;
     size?: ModalSize;
+    /** Shown under the body while `canConfirm` is false. */
     blockedReason?: string;
+    /** False while a required input in the body is still empty. */
     canConfirm?: boolean;
+    /** Where focus lands after a confirm, for an opener that disappears with the action. */
     returnFocusTo?: () => HTMLElement | null | undefined;
+    /** The text of a failed confirm; the `error` slot takes one that needs more than a line. */
+    error?: string | null;
   }>(),
   {
     body: undefined,
@@ -55,6 +54,7 @@ const props = withDefaults(
     blockedReason: undefined,
     canConfirm: true,
     returnFocusTo: undefined,
+    error: undefined,
   },
 );
 const visible = defineModel<boolean>('visible', { required: true });
@@ -81,7 +81,10 @@ function confirm() {
   emit('confirm');
 }
 
-/** The consumer closes (or unmounts) the dialog once the confirmed request is done: focus then goes to the named target. */
+/**
+ * The consumer closes (or unmounts) the dialog once the confirmed request is done: focus then goes
+ * to the named target.
+ */
 function returnFocus() {
   if (!isConfirmed) return;
   isConfirmed = false;
@@ -113,7 +116,9 @@ const describedBy = computed(() => (props.body ? {} : { 'aria-describedby': unde
             body
           }}</AlertDialogDescription>
           <slot />
-          <slot name="error" />
+          <slot name="error">
+            <Notice v-if="error" tone="danger" inline>{{ error }}</Notice>
+          </slot>
           <p v-if="showReason" :id="reasonId" class="m-0 text-sm text-muted-foreground">
             {{ blockedReason }}
           </p>

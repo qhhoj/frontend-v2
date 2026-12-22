@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Maximize2, Minimize2, X } from 'lucide-vue-next';
+import { Maximize2, Minimize2, X } from '@lucide/vue';
 import { computed, nextTick, ref } from 'vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import type { ProblemDetail } from '@/api/types/problems';
@@ -16,9 +16,8 @@ import {
 const BODY_ID = 'submit-dock-body';
 const RAIL_SUBMIT_BUTTON = '[data-testid="rail-submit"] button';
 /**
- * Where the rail stacks under the statement (`usesSheet`: phones, tablets) a bottom sheet, beside it the pinned dock; both share the form state the page owns. The
- * dock shows only once opened (the rail's "Nộp bài"), and closes away entirely; after a submit it carries the live
- * result strip.
+ * A bottom sheet where the rail stacks under the statement, else a pinned dock. The page owns the
+ * form state that both use.
  */
 const props = defineProps<{
   problem: ProblemDetail;

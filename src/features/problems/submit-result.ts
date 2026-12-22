@@ -2,8 +2,8 @@ import type { SubmissionCase } from '@/api/types/submissions';
 import { isFailed } from '@/features/submissions/test-overview';
 
 /**
- * The test the result strip names after the verdict ("WA test 3"): the first failing test by position, or null when every
- * test passed or the viewer may not see the tests.
+ * The test the result strip names after the verdict ("WA test 3"): the first failing test by
+ * position, or null when every test passed or the viewer may not see the tests.
  */
 export function firstFailedTest(cases: readonly SubmissionCase[] | null): number | null {
   const failed = (cases ?? []).filter(isFailed).map((testCase) => testCase.position);
@@ -11,8 +11,8 @@ export function firstFailedTest(cases: readonly SubmissionCase[] | null): number
 }
 
 /**
- * What the strip's score is out of: the problem's points, or inside the viewer's contest the contest's, written
- * with the contest's decimals. The key tells the rail whether a row was submitted in that contest.
+ * What the strip's score is out of: the problem's points, or the contest's inside the viewer's
+ * contest.
  */
 export interface ScoreScale {
   problemPoints: number;
@@ -26,9 +26,8 @@ export interface ScoredSubmission {
 }
 
 /**
- * A submission's score on the strip's scale. A submission made in the scale's contest shows the contest points the API gives
- * it, as the scoreboard counts them (a final-submission contest scores every problem partially). Otherwise, in a contest the
- * share of the problem's points carries over to the contest's, and a problem without partial scores pays only a full score.
+ * Uses the API's contest points when it has them. Otherwise it scales the problem score, and a
+ * problem without partial scores pays only a full score.
  */
 export function scoreOnScale(
   submission: ScoredSubmission,

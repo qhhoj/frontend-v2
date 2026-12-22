@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ChevronDown, Lock, LockOpen } from 'lucide-vue-next';
+import { ChevronDown, Lock, LockOpen } from '@lucide/vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { ApiError } from '@/api/client';
+import { loadErrorOf } from '@/api/load-error';
 import type { CommentPageType } from '@/api/types/comments';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -27,20 +28,19 @@ import { commentFailureOf } from './comment-failure';
 import type { CommentFailure } from './comment-failure';
 import { flattenInTimeOrder } from './comment-order';
 import type { NumberedComment } from './comment-order';
-import { quoteOf } from './comment-quote';
+import { commentAnchor, quoteOf } from './comment-quote';
 import { canReplyTo, composerStateOf } from './composer-state';
 import { useCommentPageQuery, useCommentWrites } from './comments.queries';
 import { useCommentJump } from './use-comment-jump';
 
 /**
- * The comments of one page, layout C2 ("flat, with quotes"): one list in time order, a reply quoting the comment it answers,
- * the composer (or why there is none, from the backend's `postBlock`) below; delete, report, and moderators' lock, hide and unhide
- * (moderators also get the hidden comments). `contestKey` links the announcements of the viewer's running contest.
+ * The comments of one page, as one list in time order where a reply quotes the comment it answers.
  */
 const props = withDefaults(
   defineProps<{
     type: CommentPageType;
     pageKey: string;
+    /** The viewer's running contest, to link its announcements. */
     contestKey?: string | null;
     placeholderKey?: string;
     /** A page without comments shows one "Bình luận (0)" row that opens the section (the problem page). */
@@ -52,6 +52,7 @@ const PAGE_QUERY = 'commentPage';
 const MODERATE_PERMISSION = 'judge.change_comment';
 
 const route = useRoute();
+const router = useRouter();
 const { t } = useI18n();
 const session = useSessionStore();
 const isPhone = useMediaQuery(PHONE_QUERY);
@@ -69,10 +70,13 @@ const writes = useCommentWrites(
 
 const isSignedIn = computed(() => session.user !== null);
 const moderates = computed(() => hasPermission(session.user, MODERATE_PERMISSION));
-const isOfficialClosed = computed(
-  () => error.value instanceof ApiError && error.value.code === 'forbidden',
-);
-const isUnreadable = computed(() => error.value instanceof ApiError && error.value.status === 404);
+/** Comments already on screen stay, with the draft, when a refresh is refused. */
+const refusal = computed(() => {
+  const failure = loadErrorOf({ data, error });
+  return failure instanceof ApiError ? failure : null;
+});
+const isOfficialClosed = computed(() => refusal.value?.code === 'forbidden');
+const isUnreadable = computed(() => refusal.value?.status === 404);
 const isContestHidden = computed(() => data.value?.postBlock?.reason === 'contest');
 const composerState = computed(() => data.value && composerStateOf(isSignedIn.value, data.value));
 
@@ -102,7 +106,10 @@ const quoteFor = (entry: NumberedComment) =>
 const lastPage = computed(() => (data.value ? lastPageOf(data.value.pagination) : 1));
 const canReplyToEntry = (entry: NumberedComment) =>
   canReplyTo(entry.comment.createdAt, now.value, moderates.value);
-/** Why the arrows of a comment are inert, said in their tooltip; null where they are live or the comment cannot be voted on. */
+/**
+ * Why the arrows of a comment are inert, said in their tooltip; null where they are live or the
+ * comment cannot be voted on.
+ */
 const voteReasonOf = (entry: NumberedComment) =>
   entry.comment.deleted ||
   entry.comment.hidden ||
@@ -123,15 +130,25 @@ function startReply(entry: NumberedComment) {
   postFailure.value = null;
   void composer.value?.focus();
 }
+/** The reply just sent: a long thread is cut short, so it may be missing from the page. */
+const sentReplyId = ref<string | null>(null);
+const isSentReplyCut = computed(
+  () => sentReplyId.value !== null && !byId.value.has(sentReplyId.value),
+);
 async function sendComment() {
+  const body = draft.value;
+  const parentId = replyToId.value;
   postFailure.value = null;
+  sentReplyId.value = null;
   try {
-    await writes.post.mutateAsync({
-      body: draft.value,
-      ...(replyToId.value ? { parentId: replyToId.value } : {}),
-    });
-    draft.value = '';
-    replyToId.value = null;
+    const sent = await writes.post.mutateAsync({ body, ...(parentId ? { parentId } : {}) });
+    // What was typed while it was being sent stays.
+    if (draft.value === body) draft.value = '';
+    if (replyToId.value === parentId) replyToId.value = null;
+    if (parentId) sentReplyId.value = sent.id;
+    // A new thread opens on the first page.
+    else if (pageNumber.value > 1)
+      await router.replace({ query: route.query, hash: `#${commentAnchor(sent.id)}` });
   } catch (failure) {
     postFailure.value = commentFailureOf(failure);
     if (postFailure.value.refreshesPage) void writes.refresh();
@@ -148,13 +165,15 @@ function startEdit(entry: NumberedComment) {
   editFailure.value = null;
 }
 async function saveEdit() {
-  if (!editingId.value) return;
+  const id = editingId.value;
+  const body = editDraft.value;
+  if (!id) return;
   editFailure.value = null;
   try {
-    await writes.edit.mutateAsync({ id: editingId.value, body: editDraft.value });
-    editingId.value = null;
+    await writes.edit.mutateAsync({ id, body });
+    if (editingId.value === id && editDraft.value === body) editingId.value = null;
   } catch (failure) {
-    editFailure.value = commentFailureOf(failure);
+    if (editingId.value === id) editFailure.value = commentFailureOf(failure);
   }
 }
 /** After a 409 the page is fetched again; the typed text stays, the failure line goes. */
@@ -246,6 +265,7 @@ watch(
     replyToId.value = null;
     editingId.value = null;
     postFailure.value = null;
+    sentReplyId.value = null;
   },
 );
 
@@ -374,6 +394,9 @@ useCommentJump({
             <p v-if="data.truncatedThreads.length" class="text-sm text-muted-foreground">
               {{ $t('comments.truncatedReplies') }}
             </p>
+            <p v-if="isSentReplyCut" role="status" class="text-sm text-muted-foreground">
+              {{ $t('comments.replySent') }}
+            </p>
             <NumberedPager
               :meta="data.pagination"
               :label="$t('comments.pager')"
@@ -417,12 +440,9 @@ useCommentJump({
       :body="$t('comments.hide.body')"
       :confirm-label="$t('comments.hide.confirm')"
       :busy="writes.hide.isPending.value"
+      :error="hideFailed ? $t('comments.hide.failed') : null"
       @confirm="confirmHide"
-    >
-      <template #error>
-        <Notice v-if="hideFailed" tone="danger" inline>{{ $t('comments.hide.failed') }}</Notice>
-      </template>
-    </ConfirmDialog>
+    />
     <ConfirmDialog
       v-model:visible="isDeleteOpen"
       tone="danger"
@@ -430,12 +450,9 @@ useCommentJump({
       :body="$t('comments.delete.body')"
       :confirm-label="$t('comments.delete.confirm')"
       :busy="writes.remove.isPending.value"
+      :error="deleteFailed ? $t('comments.delete.failed') : null"
       @confirm="confirmDelete"
-    >
-      <template #error>
-        <Notice v-if="deleteFailed" tone="danger" inline>{{ $t('comments.delete.failed') }}</Notice>
-      </template>
-    </ConfirmDialog>
+    />
     <CommentReportDialog
       v-if="reportTarget"
       v-model:visible="isReportOpen"

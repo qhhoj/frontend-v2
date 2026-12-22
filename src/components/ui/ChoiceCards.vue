@@ -11,10 +11,9 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/shadcn/radio-group';
 
 /**
- * One choice among a few, each with a one-line explanation: a fieldset of shadcn radio cards (`FieldLabel` around a `Field`: the whole
- * card clickable, 44 px or taller, the checked card framed in the accent). For short labels use `RadioGroup`; for long lists a select.
- * The optional `extra` slot (gets the `option`) adds a line under the description, such as a small preview; `legendHidden` hides
- * the legend visually when a heading above already names the group.
+ * One choice among a few, each with a line of explanation. Short labels use `RadioGroup`, and long
+ * lists use a select.
+ * The `extra` slot adds a line to a card.
  */
 const model = defineModel<T>({ required: true });
 defineProps<{

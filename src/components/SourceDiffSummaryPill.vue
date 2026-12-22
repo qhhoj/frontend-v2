@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Full label from `sm` up; a short one on phones (board M6CPhone), with the full text kept for screen readers. */
+/** Full label from `sm` up; a short one on phones, with the full text kept for screen readers. */
 defineProps<{ full: string; short: string }>();
 </script>
 

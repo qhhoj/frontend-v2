@@ -3,35 +3,16 @@ import Card from '@/components/ui/Card.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { ref } from 'vue';
 import { regenerateApiToken } from '@/api/account.api';
-import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import CopyButton from '@/components/CopyButton.vue';
 import AppButton from '@/components/ui/AppButton.vue';
-import AuthError from '@/features/auth/AuthError.vue';
-import AuthField from '@/features/auth/AuthField.vue';
-import { useAuthAction } from '@/features/auth/use-auth-action';
+import PasswordConfirmDialog from './PasswordConfirmDialog.vue';
 
-/** The new token lives in this component only: leaving the page drops it for good (board SetSecurityA). */
+/** The new token lives in this component only: leaving the page drops it for good. */
 const token = ref<string | null>(null);
 const confirming = ref(false);
-const password = ref('');
-/** A wrapper around the field, so a refused password gets the focus (the dialog's own form is not reachable from here). */
-const fieldsElement = ref<HTMLElement | null>(null);
-const { pending, fieldErrors, summary, run, dismiss, reset } = useAuthAction(fieldsElement, [
-  'currentPassword',
-]);
 
-function open() {
-  reset();
-  password.value = '';
-  confirming.value = true;
-}
-async function regenerate() {
-  const created = await run(async () => {
-    token.value = (await regenerateApiToken(password.value)).token;
-  });
-  if (!created) return;
-  password.value = '';
-  confirming.value = false;
+async function regenerate(password: string) {
+  token.value = (await regenerateApiToken(password)).token;
 }
 </script>
 
@@ -43,7 +24,7 @@ async function regenerate() {
     :lead="$t('settings.token.lead')"
   >
     <template #actions>
-      <AppButton @click="open">
+      <AppButton @click="confirming = true">
         {{ $t('settings.token.create') }}
       </AppButton>
     </template>
@@ -58,27 +39,12 @@ async function regenerate() {
       </div>
     </template>
     <p class="text-meta leading-normal text-muted-foreground">{{ $t('settings.token.risk') }}</p>
-    <ConfirmDialog
+    <PasswordConfirmDialog
       v-model:visible="confirming"
       :title="$t('settings.token.confirmTitle')"
       :body="$t('settings.token.confirmBody')"
       :confirm-label="$t('settings.token.create')"
-      :busy="pending"
-      :can-confirm="password !== ''"
-      @confirm="regenerate"
-    >
-      <div ref="fieldsElement">
-        <AuthField
-          v-model="password"
-          type="password"
-          name="tokenPassword"
-          autocomplete="current-password"
-          :label="$t('auth.changePassword.currentPassword')"
-          :error="fieldErrors.currentPassword"
-          @input="dismiss('currentPassword')"
-        />
-      </div>
-      <template #error><AuthError :text="summary" /></template>
-    </ConfirmDialog>
+      :action="regenerate"
+    />
   </Card>
 </template>

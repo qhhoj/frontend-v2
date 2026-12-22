@@ -53,9 +53,8 @@ function failureLanguages({ code, params }: OptionsFailure): string[] {
 }
 
 /**
- * The statements the drawer offers, without a preview of the package: the ones the saved options name, plus the ones the
- * failures named (the last sync's, the refusals of a save: a statement new on Polygon). A tutorial is known only where it
- * was chosen or listed by a `tutorial_language_required` failure: elsewhere the server ignores the choice anyway.
+ * Without a preview, the statements come from the saved options and the failures. The server
+ * ignores a tutorial choice for any other statement.
  */
 export function linkStatementsOf(options: Options, failures: OptionsFailure[]): Statement[] {
   const named = [options.mainStatementLanguage ?? '', ...Object.keys(savedPairs(options))];
@@ -71,10 +70,7 @@ export function linkStatementsOf(options: Options, failures: OptionsFailure[]): 
   }));
 }
 
-/**
- * Whether the choice already answers a failure of the options: the main statement or the tutorial is one it listed, the
- * statement it named has a choice, no site language is taken twice. Its fix then no longer belongs under the field.
- */
+/** Whether the choice already answers the failure, so its fix no longer belongs under the field. */
 export function isFailureAnswered({ code, params }: OptionsFailure, choice: LanguageChoice) {
   switch (code) {
     case 'statement_language_required':

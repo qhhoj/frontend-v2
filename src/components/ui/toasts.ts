@@ -1,6 +1,6 @@
 import { readonly, shallowReactive } from 'vue';
 
-/** The status tones a toast can take; `error` is the old name of `danger`, kept until its callers move. */
+/** `error` means the same as `danger`. */
 export type ToastTone = 'success' | 'danger' | 'info' | 'error';
 
 export interface ToastInput {

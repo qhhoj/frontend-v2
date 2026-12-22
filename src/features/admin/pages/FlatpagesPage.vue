@@ -9,6 +9,7 @@ import AppButton from '@/components/ui/AppButton.vue';
 import Card from '@/components/ui/Card.vue';
 import Chip from '@/components/ui/Chip.vue';
 import type { FlatpageRevision } from '@/api/types/flatpages-admin';
+import { pageFromQuery } from '@/lib/paging';
 import { usePermissions } from '@/stores/use-permissions';
 import AdminPageHeader from '../ui/AdminPageHeader.vue';
 import AdminFilterBar from '../ui/table/AdminFilterBar.vue';
@@ -16,7 +17,6 @@ import DeletedFlatpagesList from './DeletedFlatpagesList.vue';
 import FlatpageEditor from './FlatpageEditor.vue';
 import FlatpageEditorTabs from './FlatpageEditorTabs.vue';
 import FlatpageHistoryPanel from './FlatpageHistoryPanel.vue';
-import { positivePageOf } from './flatpage-route';
 import { useFlatpageRevisionsQuery } from './flatpage-revisions.queries';
 import { useFlatpagesQuery } from './flatpages.queries';
 
@@ -24,13 +24,12 @@ const route = useRoute();
 const router = useRouter();
 const { t } = useI18n();
 const { can } = usePermissions();
-/** What the page calls on the editor: the old-values load and the focus after it. */
 interface FlatpageEditorHandle {
   loadOldValues: (changes: FlatpageRevision['changes'], at: string) => void;
   focusTitle: () => void;
 }
 const editor = ref<FlatpageEditorHandle | null>(null);
-const listPage = computed(() => positivePageOf(route.query.lp));
+const listPage = computed(() => pageFromQuery(route.query.lp));
 /** `?ps=`: the list's search, kept beside the open page so a pick does not clear it. */
 const listSearch = computed(() => (typeof route.query.ps === 'string' ? route.query.ps : ''));
 const list = useFlatpagesQuery(listPage, listSearch);

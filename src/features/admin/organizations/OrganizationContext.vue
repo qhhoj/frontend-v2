@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ExternalLink, RefreshCw } from 'lucide-vue-next';
+import { ExternalLink, RefreshCw } from '@lucide/vue';
 import { computed } from 'vue';
 import { recalculateOrganization } from '@/api/organizations-admin.api';
 import type { OrganizationDetail } from '@/api/types/organizations';
@@ -10,16 +10,14 @@ import { usePermissions } from '@/stores/use-permissions';
 import { translate } from '@/i18n';
 import AdminRefusal from '../ui/AdminRefusal.vue';
 import { buttonClass } from '../ui/controls';
-import { useAdminToast } from '../ui/feedback/use-admin-toast';
+import { useAdminMutation } from '../ui/use-admin-mutation';
 import { seatsText } from './org-seats';
-import { useOrganizationWrite } from './organization-write';
 
 /** What an edit is about: the counts the form's limits act on, where the organization lives, and the staff repair. */
 const props = defineProps<{ organization: OrganizationDetail }>();
 const locale = useLocaleStore();
 const { can } = usePermissions();
 const canEditAll = computed(() => can('judge.edit_all_organization'));
-const toast = useAdminToast();
 const number = (value: number) => formatNumber(value, locale.locale);
 
 const seats = computed(() => seatsText(props.organization, number));
@@ -46,9 +44,9 @@ const LINKS = [
   { route: 'organization-quota', labelKey: 'admin.organizations.context.quota' },
 ] as const;
 
-const recalculation = useOrganizationWrite<string, void>({
+const recalculation = useAdminMutation({
   mutate: recalculateOrganization,
-  onDone: () => toast.show({ text: translate('admin.organizations.context.recalculateQueued') }),
+  successText: () => translate('admin.organizations.context.recalculateQueued'),
 });
 </script>
 

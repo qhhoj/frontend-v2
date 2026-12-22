@@ -12,14 +12,20 @@ withDefaults(
     /** A state card's explanation is the message itself: `status` for a success, `alert` for a dead end. */
     leadRole?: 'status' | 'alert';
     width?: 'narrow' | 'medium' | 'wide' | 'double';
-    /** The boards centre the heading of the cards with a badge. */
+    /** Centres the heading, for a card with a badge. */
     centered?: boolean;
-    /** Sign-in and sign-up split the page with the brand panel from xl (the two-column signup needs the room), a band above the form below it. */
+    /**
+     * Sign-in and sign-up split the page with the brand panel from xl (the two-column signup needs
+     * the room), a band above the form below it.
+     */
     brand?: boolean;
   }>(),
   { lead: undefined, leadRole: undefined, width: 'narrow', centered: false, brand: false },
 );
-/** Board widths: state cards, login and 2FA 460, forced change 480, social signup 520, register (two columns) 660. */
+/**
+ * `narrow`: state cards, sign-in and 2FA. `medium`: forced password change. `wide`: social signup.
+ * `double`: register, in two columns.
+ */
 const WIDTHS = {
   narrow: 'max-w-[460px]',
   medium: 'max-w-[480px]',

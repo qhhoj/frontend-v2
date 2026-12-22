@@ -4,6 +4,7 @@ import Card from '@/components/ui/Card.vue';
 import Notice from '@/components/ui/Notice.vue';
 import { formatNumber } from '@/lib/format';
 import { formatDate } from '@/lib/format-date';
+import { SITE_TIME_ZONE } from '@/lib/site-time';
 import { translate } from '@/i18n';
 import { useLocaleStore } from '@/stores/locale.store';
 import type { SimilarityRun } from '@/api/types/similarity';
@@ -19,7 +20,7 @@ const hasFailedGroup = computed(() => props.run.groups.some((group) => group.fai
 const count = (value: number) => formatNumber(value, locale.locale);
 const instantOrNotYet = (instant: string | null) =>
   instant
-    ? formatDate(instant, 'datetime', locale.locale)
+    ? formatDate(instant, 'datetime', locale.locale, { timeZone: SITE_TIME_ZONE })
     : translate('admin.similarity.summary.notYet');
 </script>
 

@@ -1,6 +1,6 @@
-// The app sources the lint scripts read (scripts/check-tokens.mjs, scripts/raw-elements.mjs): .vue, .ts and .css under
-// src/, without specs, the machine-written `src/api/generated/`, the theme files (the one home of colour literals) and
-// Bit's sprite data (image-like palettes Bit keeps in every theme).
+// The sources that the lint scripts read: .vue, .ts and .css under src/.
+// Specs, the generated API, the theme files and Bit's sprite data are left out, because colour
+// literals belong there.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 

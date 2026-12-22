@@ -3,12 +3,12 @@ import { reactive } from 'vue';
 import VerdictRing from '@/features/submissions/VerdictRing.vue';
 import type { SubmitResult } from './use-submit-result';
 
-/**
- * The strip on top of the submit form (dock, sheet, full screen): a small ring with the verdict, the score and the failing test, and a link to
- * the full result. Screen readers hear the final result once, not every test.
- */
-/** `submissionId` is `null` while the request is on its way: the strip shows a "sending" state at once. */
-const props = defineProps<{ result: SubmitResult; submissionId: string | null }>();
+/** The result strip of the submit form. Screen readers hear the final result once, not every test. */
+const props = defineProps<{
+  result: SubmitResult;
+  /** Null while the request is on its way: the strip shows a "sending" state at once. */
+  submissionId: string | null;
+}>();
 const result = reactive(props.result);
 </script>
 

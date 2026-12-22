@@ -9,7 +9,10 @@ import { useStaleNotificationsStore } from './stale-notifications';
 
 export type OpenOutcome = 'opened' | 'stale' | 'busy';
 
-/** Opening a row: probe its target, mark it read (never while viewing as someone else), then go there or keep it as old. */
+/**
+ * Opening a row: probe its target, mark it read (never while viewing as someone else), then go
+ * there or keep it as old.
+ */
 export function useOpenNotification() {
   const router = useRouter();
   const session = useSessionStore();

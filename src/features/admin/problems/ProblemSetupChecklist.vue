@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Check } from 'lucide-vue-next';
+import { Check } from '@lucide/vue';
 import type { EditableProblem } from '@/api/types/problem-editing';
 import AppButton from '@/components/ui/AppButton.vue';
 import Notice from '@/components/ui/Notice.vue';
@@ -8,10 +8,6 @@ import { useProblemDataQuery } from './data/problem-data.queries';
 import { isSetupOpen, nextStep, setupSteps } from './setup-steps';
 import type { SetupStep } from './setup-steps';
 
-/**
- * While a problem is private, one `Notice` under the tabs: the progress ("4/6"), the next step with its button
- * ("Tiếp theo: Tải test lên") and the full step list behind the notice's "Chi tiết"; shown while `isSetupOpen`.
- */
 const props = defineProps<{ problem: EditableProblem }>();
 // A public problem shows no checklist, so its test data is not read here.
 const data = useProblemDataQuery(

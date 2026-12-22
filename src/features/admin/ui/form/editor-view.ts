@@ -2,8 +2,8 @@ import type { FieldErrors } from '../admin-errors';
 import { isSameValue } from './dirty-form';
 
 /**
- * An editor form split in two views: "Cơ bản" (the few fields most problems/contests need) and "Nâng cao" (the rest).
- * Each form lists its Basic field names; every other field is Advanced. One save bar saves both views.
+ * An editor form split into a Basic and an Advanced view. Each form lists its Basic fields, and one
+ * save bar saves both.
  */
 export type EditorView = 'basic' | 'advanced';
 
@@ -32,8 +32,8 @@ export function viewToReveal(current: EditorView, errorViews: readonly EditorVie
 }
 
 /**
- * The Advanced tab's badge: how many of its values differ from the defaults or from the last save. Each argument is the
- * same projection of a form (only the Advanced values, keyed by field), so a field counts once.
+ * Counts the Advanced values that differ from the defaults or the last save. Each argument holds
+ * only the Advanced values, keyed by field.
  */
 export function advancedChangeCount(current: object, saved: object, defaults: object): number {
   const now = current as Record<string, unknown>;

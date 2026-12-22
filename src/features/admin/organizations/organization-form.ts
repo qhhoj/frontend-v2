@@ -2,11 +2,15 @@ import type { OrganizationBody } from '@/api/organizations-admin.api';
 import type { UserChip } from '@/api/types/admin-common';
 import type { OrganizationDetail } from '@/api/types/organizations';
 import { translate } from '@/i18n';
+import { foldText } from '@/lib/matches-search';
 import type { FieldErrors } from '../ui/admin-errors';
 
 export const ORGANIZATION_SLUG_PATTERN = /^[A-Za-z][\w-]{0,127}$/;
 const LOGO_PATTERN = /^(|https?:\/\/[^\s"'<>]+|\/[^\s"'<>]*)$/;
-/** Backend `STAFF_FIELDS`: any of these in a create or an update body is a 403 without `judge.edit_all_organization`. */
+/**
+ * Backend `STAFF_FIELDS`: any of these in a create or an update body is a 403 without
+ * `judge.edit_all_organization`.
+ */
 const STAFF_FIELDS: readonly string[] = ['isUnlisted', 'slots', 'shortName'];
 export const MAX_ORGANIZATION_ADMINS = 20;
 const SHORT_NAME_MAX_LENGTH = 20;
@@ -55,15 +59,11 @@ const SLUG_MAX_LENGTH = 128;
 const RESERVED_SLUGS = ['usage'];
 
 /**
- * Legacy `prepopulated_fields`: an address typed for the name. Vietnamese marks are dropped (đ becomes d), every other run
- * of characters becomes one hyphen, and a name that does not start with a letter gets the `org-` prefix the pattern needs.
+ * Suggests an address from the name. A name that does not start with a letter gets the `org-`
+ * prefix, because the slug pattern needs a letter.
  */
 export function slugFromName(name: string): string {
-  const plain = name
-    .normalize('NFD')
-    .replace(/\p{M}+/gu, '')
-    .replace(/[đĐ]/g, 'd')
-    .toLowerCase()
+  const plain = foldText(name)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   if (!plain) return '';
@@ -76,7 +76,10 @@ export function slugFromName(name: string): string {
 const wireFieldOf = (key: keyof OrganizationForm, form: OrganizationForm): [string, unknown] =>
   key === 'admins' ? ['adminIds', form.admins.map((chip) => chip.id)] : [key, form[key]];
 
-/** On an edit, only the fields that differ from the loaded organization; staff fields only for a viewer who may write them. */
+/**
+ * On an edit, only the fields that differ from the loaded organization; staff fields only for a
+ * viewer who may write them.
+ */
 export function changedOrganizationFields(
   before: OrganizationForm,
   after: OrganizationForm,
@@ -100,7 +103,10 @@ function staffFieldsOf(form: OrganizationForm): Partial<OrganizationBody> {
   return staff;
 }
 
-/** The POST body: the required fields and whatever was filled; the staff fields only for a viewer who may write them. */
+/**
+ * The POST body: the required fields and whatever was filled; the staff fields only for a viewer
+ * who may write them.
+ */
 export function toOrganizationBody(form: OrganizationForm, canEditAll: boolean): OrganizationBody {
   const body: OrganizationBody = { name: form.name.trim(), slug: form.slug, isOpen: form.isOpen };
   if (form.about) body.about = form.about;

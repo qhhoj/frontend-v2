@@ -4,13 +4,15 @@ import { formatFileSize } from '@/lib/format';
 import { buttonClasses } from './button-classes';
 
 /**
- * A file picker drawn as a secondary button (the kit's shadcn button recipe, shadcn's focus ring while the hidden input has focus). Checks the size locally and refuses a pick while an upload runs (said in words, never dropped silently).
- * Server answers (413, 429) belong to the consumer, which shows them through `failureTextOf`.
+ * A file picker drawn as a button. It checks the size and refuses a pick during an upload.
+ * The caller shows server errors such as 413 and 429.
  */
 const props = defineProps<{
   label: string;
   accept?: string;
+  /** A larger file is refused with a message. */
   maxBytes?: number;
+  /** True while an upload runs. */
   isPending?: boolean;
   /** A fixed id, so another element (an avatar tile) can be a `<label for>` of the same file input. */
   inputId?: string;

@@ -11,9 +11,8 @@ export interface ReplayRowCells {
   score: string;
   cumtime: string;
   /**
-   * What the cells were built from: the revision by identity, the context by value. The first-solve star needs no key of its own: whether a row holds
-   * it at a second depends only on when that row solved (anyone earlier is already on the board), so it changes with the
-   * row's own `revision`.
+   * The first-solve star needs no key: it depends only on when this row solved, and that changes
+   * `revision`.
    */
   source: { revision: object; context: RankingContext };
 }
@@ -45,8 +44,8 @@ const isSameSource = (kept: ReplayRowCells['source'], row: BoardRow, context: Ra
   kept.revision === row.revision && isSameContext(kept.context, context);
 
 /**
- * Each row's printed cells, by row id. A tick on a big board changes a few rows: every other row keeps its object, so the
- * table's `v-memo` and `RankingCell` skip it. The map of the previous tick is the only state kept between ticks.
+ * An unchanged row keeps its object between ticks, so the table's `v-memo` and `RankingCell` skip
+ * it.
  */
 export function useReplayRowCells(board: Ref<ReplayBoard>, context: Ref<RankingContext>) {
   let previous = new Map<string, ReplayRowCells>();

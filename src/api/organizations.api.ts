@@ -5,19 +5,14 @@ import type { SubmissionListQuery } from './types/submissions';
 
 /** The backend's largest page (`OrganizationListQueryDto`). */
 const ORGANIZATION_PAGE_SIZE = 100;
-const isJoinable = (organization: OrganizationListItem) =>
-  organization.isOpen && !organization.isUnlisted;
 
 type MemberQueryParams = QueryOf<'/organizations/{slug}/members'>;
 /** Sort and paging always sent; `search` (a username substring) only when filtering. */
 export type MemberQuery = Required<Omit<MemberQueryParams, 'search'>> &
   Pick<MemberQueryParams, 'search'>;
 
-/** `search` is a literal, case-insensitive substring over name, short name and slug; blank (after trimming) sends nothing. */
-export const fetchOrganizations = (page: number, search?: string) =>
-  apiGetPage('/organizations', {
-    query: { page, pageSize: ORGANIZATION_PAGE_SIZE, search: search?.trim() },
-  });
+export const fetchOrganizations = (page: number) =>
+  apiGetPage('/organizations', { query: { page, pageSize: ORGANIZATION_PAGE_SIZE } });
 export const fetchOrganization = (slug: string) =>
   apiGet('/organizations/{slug}', { path: { slug } });
 export const fetchMembers = (slug: string, query: MemberQuery) =>
@@ -60,9 +55,5 @@ export async function fetchEveryOrganization(
   }
 }
 
-/**
- * The organizations a signup may join: open and listed (registration refuses any other with `organization_unavailable`).
- * The list is sorted by name and has no `open` filter (ask A2), so every page is read and filtered here.
- */
-export const fetchOpenOrganizations = async (): Promise<OrganizationListItem[]> =>
-  (await fetchEveryOrganization()).filter(isJoinable);
+/** The organizations a signup may join: registration refuses any that is not both open and listed. */
+export const fetchOpenOrganizations = () => fetchEveryOrganization({ open: true, unlisted: false });

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, CircleHelp, Clock, LoaderCircle, TriangleAlert, X } from 'lucide-vue-next';
+import { Check, CircleHelp, Clock, LoaderCircle, TriangleAlert, X } from '@lucide/vue';
 import type { Component } from 'vue';
 import type { OutcomeKind } from '../import/import-reading';
 

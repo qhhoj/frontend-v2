@@ -1,11 +1,14 @@
-// A table header is sentence case, muted, 13 px: the DataTable recipe `text-meta font-semibold text-muted-foreground` (docs/design-language.md, Rules).
-// So no `uppercase` on a `<th>`, `<thead>` or `<tr>` class, nor in a header recipe (a constant named *HEAD* or *HEADER*, e.g. `ENDED_HEAD_ROW_CLASS`).
-// Section labels outside a table may stay uppercase: this reads table headers only.
+// Refuses `uppercase` on `<th>`, `<thead>`, `<tr>` and on constants named `*HEAD*` or `*HEADER*`,
+// because table headers are sentence case.
+// Fix: use `text-meta font-semibold text-muted-foreground`.
 import { classTokens } from './class-tokens.mjs';
 
 /** An opening header tag, over lines; a `>` inside a quoted attribute value does not end it. */
 const HEADER_TAG = /<(?:th|thead|tr)\b(?:"[^"]*"|'[^']*'|[^>"'])*>/g;
-/** `const HEAD = '...'`, `export const ENDED_HEAD_ROW_CLASS =\n  '...'`: an upper-case constant with the word HEAD or HEADER in its name. */
+/**
+ * `const HEAD = '...'`, `export const ENDED_HEAD_ROW_CLASS =\n  '...'`: an upper-case constant with
+ * the word HEAD or HEADER in its name.
+ */
 const HEADER_RECIPE =
   /\b(?:[A-Z][A-Z0-9]*_)*(?:HEAD|HEADER)(?:_[A-Z][A-Z0-9]*)*\s*(?::[^=\n]+)?=\s*(['"`])((?:(?!\1)[^\n])*)\1/g;
 

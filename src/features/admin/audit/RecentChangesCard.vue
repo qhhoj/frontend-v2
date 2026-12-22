@@ -14,11 +14,6 @@ import { auditSentence } from './audit-sentence';
 import { useRecentChangesQuery } from './audit.queries';
 import { useAuditLinkOf } from './use-audit-link';
 
-/**
- * The dashboard's activity feed: the five newest changes as short sentences ("bitcoder đã sửa bài tập trash_02"),
- * for viewers who may open the change log, where the field names and notes are. An object link is 40 px tall; on a
- * coarse pointer its `::after` reaches 2 px past it, for a 44 px hit area.
- */
 const RECENT_LIMIT = 5;
 const session = useSessionStore();
 const locale = useLocaleStore();

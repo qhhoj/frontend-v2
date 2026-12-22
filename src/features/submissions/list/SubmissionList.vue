@@ -10,7 +10,7 @@ import { useLocaleStore } from '@/stores/locale.store';
 import { useSessionStore } from '@/stores/session.store';
 import DiffSelectionBar from '../DiffSelectionBar.vue';
 import LiveToggle from '../LiveToggle.vue';
-import { GitCompareArrows } from 'lucide-vue-next';
+import { GitCompareArrows } from '@lucide/vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import SubmissionQuickFilters from '../SubmissionQuickFilters.vue';
 import SubmissionStatsStrip from '../SubmissionStatsStrip.vue';
@@ -28,12 +28,7 @@ import { fixedUserOf } from './submission-scope';
 import type { SubmissionScope } from './submission-scope';
 import { useSubmissionList } from './use-submission-list';
 
-/**
- * The one submission list: status line (stats, live, compare), quick filters, "Bộ lọc", live notices, the list, its one pager at the foot, and its loading,
- * empty and error states. A page passes only its scope and what differs there: the problem box's choices, the
- * judging-state boxes, the columns and the unfiltered empty text. A contest's problem box also gives the rows their
- * letters and contest scores. The contest tab drops the site-wide stats (`showStats`); the live pill moves beside the chips.
- */
+/** The one submission list. A page passes only its scope and what differs there. */
 const props = withDefaults(
   defineProps<{
     scope: SubmissionScope;
@@ -102,7 +97,7 @@ const mineTotal = computed(() => {
   const meta = isPlaceholderData.value ? undefined : list.value?.meta;
   return isAllMine && meta && 'total' in meta ? meta.total : null;
 });
-/** The panel's filters, the language included (it no longer has a place on the bar). */
+/** The count of set panel filters, the language included. */
 const advancedCount = computed(
   () =>
     advancedFilterCount(filters.value, chipUsername.value) +

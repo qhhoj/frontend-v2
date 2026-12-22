@@ -7,18 +7,13 @@ import { safeRedirect } from './safe-redirect';
 type SessionStore = ReturnType<typeof useSessionStore>;
 
 /**
- * `redirect` is always an in-app path (`safeRedirect`), never a URL typed into the query. API-level gates
- * (`two_factor_required`, `password_change_required` answered to a request) re-run these rules through
- * `onGateRequired` (`router/index.ts`).
- */
-/**
- * A link credential (`/activate/:key`, `/reset-password/:token`, and the social signup page whose `?token=` is the
- * credential) is never copied into `redirect`: the gate is reached without it, so the key stays out of query strings,
- * history entries and any page without `no-referrer`.
+ * A link credential is never copied into `redirect`, so that the key stays out of query strings,
+ * history and pages without `no-referrer`.
  */
 const LINK_CREDENTIAL_ROUTES = new Set<unknown>(['activate', 'reset-password', 'register-social']);
 /** By matched route name, not by path: the router also matches other letter cases and a trailing slash. */
 const isLinkCredential = (to: RouteLocationNormalized) => LINK_CREDENTIAL_ROUTES.has(to.name);
+/** `redirect` is always an in-app path from `safeRedirect`. */
 const withRedirect = (to: RouteLocationNormalized) =>
   isLinkCredential(to) ? {} : { redirect: safeRedirect(to.fullPath) };
 const toLogin = (to: RouteLocationNormalized): RouteLocationRaw => ({
@@ -97,7 +92,10 @@ const RULES: readonly Rule[] = [
   accessRule,
 ];
 
-/** Session-dependent routing rules, in order; spec "Routing". */
+/**
+ * Runs the rules that depend on the session, in their order. A request that an API gate refuses
+ * runs them again through `onGateRequired`.
+ */
 export async function resolveNavigation(
   to: RouteLocationNormalized,
   session: SessionStore,
@@ -105,7 +103,8 @@ export async function resolveNavigation(
   try {
     await session.ensureLoaded();
   } catch {
-    // Without a session the admin-area and password rules cannot run: send those routes to sign-in rather than skip them.
+    // Without a session the admin-area and password rules cannot run: send those routes to sign-in
+    // rather than skip them.
     if (to.meta.notFoundWithout) return notFound(to);
     return to.meta.requiresAuth || to.meta.adminArea ? toLogin(to) : true;
   }

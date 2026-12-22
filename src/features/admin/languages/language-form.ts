@@ -6,7 +6,10 @@ import type {
 import { translate } from '@/i18n';
 import type { FieldErrors } from '../ui/admin-errors';
 
-/** The backend's limits (`language-admin.dto.ts`); the form checks them before sending, so a refusal is never the first news. */
+/**
+ * The backend's limits (`language-admin.dto.ts`); the form checks them before sending, so a refusal
+ * is never the first news.
+ */
 export const LANGUAGE_LIMITS = {
   keyPattern: /^[A-Za-z0-9_+#.-]{1,10}$/,
   extensionPattern: /^[a-z0-9]{1,10}$/,

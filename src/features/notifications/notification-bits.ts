@@ -2,8 +2,8 @@ import type { BitKind } from '@/mascot/bit-frames';
 import type { BitMood } from '@/mascot/bit-moods';
 
 /**
- * Which Bit each notification and official-mode placement shows (spec rule "Bit wherever possible and fitting").
- * A placement names a kind here once; components never name a kind themselves.
+ * Which Bit each notification and official-mode placement shows. Components name a placement, never
+ * a Bit kind.
  */
 export const NOTIFICATION_BITS = {
   /** The envelope beside the `/notifications` heading. */

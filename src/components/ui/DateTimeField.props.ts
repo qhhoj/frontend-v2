@@ -6,7 +6,6 @@ export interface DateTimeFieldProps {
   inputId?: string;
   required?: boolean;
   timeZone?: string;
-  showNow?: boolean;
   dateOnly?: boolean;
   disabled?: boolean;
   scale?: 'meta' | 'admin';

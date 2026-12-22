@@ -7,23 +7,24 @@ import {
   deleteComment,
   editComment,
   fetchCommentPage,
-  fetchCommentVotes,
   fetchRevisions,
   lockCommentPage,
   postComment,
   setCommentHidden,
   unlockCommentPage,
+  voteComment,
 } from '@/api/comments.api';
 import type { CommentDraft } from '@/api/comments.api';
-import type { CommentPageType } from '@/api/types/comments';
+import type { CommentPageType, CommentThreadPage } from '@/api/types/comments';
+import type { VoteScore } from '@/api/types/votes';
 
 /** Every cached page number (and viewer) of one comment page. */
 export const commentPageKey = (type: CommentPageType, key: string) =>
   ['comments', 'page', type, key] as const;
 
 /**
- * After a write on a page: its comment pages, and what counts its comments (a blog post's `commentCount`, the home and
- * profile lists of recent comments). `editedId` also drops that comment's cached history.
+ * Refreshes the comment pages and the lists and counts that show comments. `editedId` also drops
+ * that comment's cached history.
  */
 export function invalidateCommentPage(
   queryClient: QueryClient,
@@ -58,17 +59,32 @@ export const useRevisionsQuery = (
     enabled: computed(() => toValue(isEnabled)),
   });
 
-export const useCommentVotesQuery = (
-  id: MaybeRefOrGetter<string>,
-  isEnabled: MaybeRefOrGetter<boolean>,
-) =>
-  useQuery({
-    queryKey: computed(() => ['comments', 'votes', toValue(id)]),
-    queryFn: () => fetchCommentVotes(toValue(id)),
-    enabled: computed(() => toValue(isEnabled)),
-  });
+/**
+ * Sends a vote and puts the answer in the cached pages, so a comment shown again has its new score
+ * without a refetch.
+ */
+export function useCommentVote() {
+  const queryClient = useQueryClient();
+  return async (id: string, score: VoteScore) => {
+    const answer = await voteComment(id, score);
+    queryClient.setQueriesData<CommentThreadPage>({ queryKey: ['comments', 'page'] }, (page) =>
+      page?.comments.some((comment) => comment.id === id)
+        ? {
+            ...page,
+            comments: page.comments.map((comment) =>
+              comment.id === id ? { ...comment, ...answer } : comment,
+            ),
+          }
+        : page,
+    );
+    return answer;
+  };
+}
 
-/** The writes of one comment page; each refreshes the page once it lands (and on a refusal, which may mean the page changed). */
+/**
+ * The writes of one comment page; each refreshes the page once it lands (and on a refusal, which
+ * may mean the page changed).
+ */
 export function useCommentWrites(
   type: MaybeRefOrGetter<CommentPageType>,
   key: MaybeRefOrGetter<string>,

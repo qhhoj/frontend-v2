@@ -33,7 +33,10 @@ let isUnmounted = false;
 let languageRequestCount = 0;
 // setDoc fires the editor's change listener; without this guard an external value would be echoed back.
 let isApplyingExternalValue = false;
-/** Low-power keeps the plain textarea (no CodeMirror chunk); there Tab indents, and Escape then Tab leaves (no keyboard trap). */
+/**
+ * Low-power keeps the plain textarea (no CodeMirror chunk); there Tab indents, and Escape then Tab
+ * leaves (no keyboard trap).
+ */
 const isLowPower = useLowPowerPainted();
 const hintId = useId();
 let isTabReleased = false;
@@ -45,7 +48,10 @@ const lineNumbers = computed(() =>
   Array.from({ length: lineCount.value }, (_unused, index) => index + 1),
 );
 
-/** Where the user's caret is in the textarea, if they are in it, so the editor can take over without losing their place. */
+/**
+ * Where the user's caret is in the textarea, if they are in it, so the editor can take over without
+ * losing their place.
+ */
 function readTextareaFocus() {
   const field = textarea.value;
   if (!field || document.activeElement !== field) return undefined;
@@ -150,7 +156,10 @@ function onTextareaKeydown(event: KeyboardEvent) {
 onMounted(() => {
   if (!isLowPower.value) void loadEditor();
 });
-/** Low-power switched with the editor open: the textarea takes over (the text lives in v-model), or the editor comes back. */
+/**
+ * Low-power switched with the editor open: the textarea takes over (the text lives in v-model), or
+ * the editor comes back.
+ */
 watch(isLowPower, (isOn) => (isOn ? unloadEditor() : void loadEditor()));
 onBeforeUnmount(() => {
   isUnmounted = true;

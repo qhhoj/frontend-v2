@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { History } from 'lucide-vue-next';
+import { History } from '@lucide/vue';
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useSessionStore } from '@/stores/session.store';
@@ -9,10 +9,6 @@ import { shortcutsOf, useRecentScreens } from './recent-screens';
 const router = useRouter();
 const session = useSessionStore();
 const { recent } = useRecentScreens();
-/**
- * "Lối tắt": the pages this account opens most, from this browser's visits. A shortcut whose screen the viewer can no
- * longer open (permissions change) is left out, not offered as a dead end.
- */
 const openable = computed(() =>
   shortcutsOf(recent.value).filter((entry) => {
     const target = router.resolve(entry.path);

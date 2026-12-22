@@ -8,7 +8,10 @@ import type { CodeEntry } from './refusal-catalog';
 
 export type FieldErrors = Record<string, string>;
 
-/** The class-validator codes: they say a value is off, not why, so a page line prefers the specific refusal beside them. */
+/**
+ * The class-validator codes: they say a value is off, not why, so a page line prefers the specific
+ * refusal beside them.
+ */
 const GENERIC_VALIDATOR_CODES: ReadonlySet<string> = new Set([
   'max',
   'min',
@@ -56,7 +59,10 @@ interface KnownIssue {
   params: Record<string, string>;
 }
 
-/** The SPA text key of an issue: its own code when the catalog has it, else the code its English message stands for; null when the SPA has no text. */
+/**
+ * The SPA text key of an issue: its own code when the catalog has it, else the code its English
+ * message stands for; null when the SPA has no text.
+ */
 function knownIssueOf(issue: FieldIssue): KnownIssue | null {
   if (hasIssueText(issue.code)) return { code: issue.code, params: {} };
   for (const { pattern, code } of MESSAGE_PATTERNS) {
@@ -68,8 +74,8 @@ function knownIssueOf(issue: FieldIssue): KnownIssue | null {
 }
 
 /**
- * The reader's text of an issue: `admin.ui.issues.<code>` when the SPA has one; else the server's own message in the
- * English UI; else a Vietnamese line. A Vietnamese reader never sees the server's English.
+ * A known issue code gets the SPA's text. Else the English UI shows the server's message, and a
+ * Vietnamese reader never sees the server's English.
  */
 export function adminIssueText(issue: FieldIssue): string {
   const known = knownIssueOf(issue);
@@ -78,8 +84,8 @@ export function adminIssueText(issue: FieldIssue): string {
 }
 
 /**
- * The text of a server message the SPA has no code for: a message already in Vietnamese (it has non-ASCII letters) as it
- * is; an English one in the English UI as it is; any other English one a Vietnamese line.
+ * A server message with non-ASCII letters counts as Vietnamese and shows as it is. An English one
+ * shows only in the English UI.
  */
 export function unmappedMessageText(message: string): string {
   const code = CODE_BY_MESSAGE[message];
@@ -98,11 +104,17 @@ export const isKnownIssue = (issue: FieldIssue): boolean => knownIssueOf(issue) 
 export const hasIssueText = (code: string): boolean =>
   i18n.global.te(`admin.ui.issues.${code}`, DEFAULT_LOCALE);
 
-/** Whether a refusal carries this issue code (`error.issues[].code`); the codes, not the English messages, name a refusal. */
+/**
+ * Whether a refusal carries this issue code (`error.issues[].code`); the codes, not the English
+ * messages, name a refusal.
+ */
 export const hasIssueCode = (error: unknown, code: string): error is ApiError =>
   error instanceof ApiError && error.issues.some((issue) => issue.code === code);
 
-/** An issue on field `''` (rate limit, forbidden, conflict) names no field: it is the page-line refusal, not a field error. */
+/**
+ * An issue on field `''` (rate limit, forbidden, conflict) names no field: it is the page-line
+ * refusal, not a field error.
+ */
 const fromIssues = (issues: FieldIssue[]): FieldErrors => {
   const errors: FieldErrors = {};
   for (const issue of issues.filter((item) => item.field !== ''))
@@ -154,7 +166,10 @@ interface Reason {
   readonly path: string;
   /** The text under a field. */
   readonly text: string;
-  /** The text in the page line; null when the reason is generic or the SPA has no text for it (the wrapper text stands in). */
+  /**
+   * The text in the page line; null when the reason is generic or the SPA has no text for it (the
+   * wrapper text stands in).
+   */
   readonly specific: string | null;
 }
 
@@ -169,7 +184,10 @@ const segmentsMatch = (pattern: string, path: string): boolean => {
   );
 };
 
-/** The rendered path a server path lands on: an alias, else the longest prefix (the path itself first) a rendered path matches; null when none. */
+/**
+ * The rendered path a server path lands on: an alias, else the longest prefix (the path itself
+ * first) a rendered path matches; null when none.
+ */
 function routeOf(path: string, rendered: RenderedFields): string | null {
   if (path === '') return null;
   for (const [pattern, target] of Object.entries(rendered.aliases ?? {}))
@@ -208,7 +226,10 @@ function reasonsOf(error: ApiError, entry: CodeEntry | undefined): Reason[] {
   return reasons;
 }
 
-/** The line of a wrapper (or unknown) code: each unrouted reason's specific text once, then the code's own text when a reason has none. */
+/**
+ * The line of a wrapper (or unknown) code: each unrouted reason's specific text once, then the
+ * code's own text when a reason has none.
+ */
 function wrapperLineOf(error: ApiError, unrouted: readonly Reason[]): string {
   const parts = new Set(unrouted.flatMap((reason) => (reason.specific ? [reason.specific] : [])));
   const needsWrapper = unrouted.length === 0 || unrouted.some((reason) => !reason.specific);
@@ -254,15 +275,13 @@ export function readRefusal(error: unknown, options: ReadOptions = {}): Refusal 
 export const failureTextOf = (error: unknown): string =>
   readRefusal(error).line ?? translate('errors.generic');
 
-/**
- * The record does not exist. Every backend 404 carries code `not_found` (AppError and the filter's HttpException map)
- * except the participation refusal `not_in_contest`, which is not a missing record; so the code decides, not the status.
- */
+/** The code decides, not the status, because the 404 `not_in_contest` is not a missing record. */
 export const isNotFound = (error: unknown): error is ApiError =>
   error instanceof ApiError && error.code === 'not_found';
 
 /**
- * The write clashes with the stored state. Every backend 409 is a conflict, whatever its own code, so the status decides;
+ * The write clashes with the stored state. Every backend 409 is a conflict, whatever its own code,
+ * so the status decides;
  * the `busy` lock refusal is only "try again", not a clash.
  */
 export const isConflict = (error: unknown): error is ApiError =>

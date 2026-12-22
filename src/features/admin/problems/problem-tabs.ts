@@ -41,8 +41,7 @@ export const PROBLEM_TABS = [
 ] as const;
 export type ProblemTabId = (typeof PROBLEM_TABS)[number]['id'];
 
-/** One line per tab; Tasks 5-9 each replace their own `null`. A `null` tab shows the "not built yet" line. */
-const TAB_COMPONENTS: Record<ProblemTabId, Component | null> = {
+const TAB_COMPONENTS: Record<ProblemTabId, Component> = {
   general: defineAsyncComponent(() => import('./general/ProblemGeneralTab.vue')),
   statements: defineAsyncComponent(() => import('./statements/ProblemStatementsTab.vue')),
   editorial: defineAsyncComponent(() => import('./editorial/ProblemEditorialTab.vue')),

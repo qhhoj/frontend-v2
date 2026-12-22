@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useQueryClient } from '@tanstack/vue-query';
 import { resetUserTwoFactor } from '@/api/users-admin.api';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
-import { failureTextOf } from '../ui/admin-errors';
 import { useAdminMutation } from '../ui/use-admin-mutation';
-import AdminStatus from '../ui/AdminStatus.vue';
+import AdminRefusal from '../ui/AdminRefusal.vue';
 import { BUTTON } from '../ui/controls';
 import { invalidateUserModeration } from './users.queries';
 
@@ -23,7 +22,6 @@ const reset = useAdminMutation({
     void invalidateUserModeration(queryClient, props.username);
   },
 });
-const refusal = computed(() => (reset.failure.value ? failureTextOf(reset.failure.value) : null));
 </script>
 
 <template>
@@ -41,7 +39,7 @@ const refusal = computed(() => (reset.failure.value ? failureTextOf(reset.failur
     >
       {{ $t('admin.users.edit.account.twoFactor') }}
     </button>
-    <AdminStatus v-if="refusal" kind="refused" :text="refusal" />
+    <AdminRefusal :failure="reset.failure.value" />
     <ConfirmDialog
       v-model:visible="isConfirmOpen"
       :title="$t('admin.users.edit.account.twoFactorDialog.title', { username })"

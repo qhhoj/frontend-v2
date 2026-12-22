@@ -7,7 +7,10 @@ export function commentIdFromHash(hash: string): string | null {
   return hash.startsWith(prefix) && hash.length > prefix.length ? hash.slice(prefix.length) : null;
 }
 
-/** The listing page to open so a located comment shows: null when it is on the page shown, or lives under another page. */
+/**
+ * The listing page to open so a located comment shows: null when it is on the page shown, or lives
+ * under another page.
+ */
 export function pageToOpen(
   location: CommentLocation,
   shown: { type: CommentPageType; key: string; page: number },

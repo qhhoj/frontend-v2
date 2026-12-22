@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { createLanguage, updateLanguage } from '@/api/languages-admin.api';
 import type { LanguageAdmin } from '@/api/types/languages-admin';
 import { translate } from '@/i18n';
+import { META_KEYS } from '../catalogs/catalogs.queries';
 import { isConflict } from '../ui/admin-errors';
 import type { FieldErrors } from '../ui/admin-errors';
 import { useAdminMutation } from '../ui/use-admin-mutation';
@@ -28,7 +29,7 @@ function useLanguageSave(
       stored.value
         ? updateLanguage(stored.value.id, patchOf(stored.value, form))
         : createLanguage(createBodyOf(form)),
-    invalidates: () => [languagesAdminKey],
+    invalidates: () => [languagesAdminKey, ...META_KEYS],
     successText: (answer) =>
       translate(
         stored.value ? 'admin.languages.form.savedToast' : 'admin.languages.form.createdToast',

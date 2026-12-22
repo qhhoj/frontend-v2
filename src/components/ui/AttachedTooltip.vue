@@ -1,3 +1,8 @@
+<script lang="ts">
+/** Shared by every tooltip, so the next one along a toolbar knows the last one just closed. */
+let lastClosedAt = 0;
+</script>
+
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue';
 import {
@@ -9,10 +14,9 @@ import { useMediaQuery } from '@/lib/use-media-query';
 import { TOOLTIP_PROVIDED } from './tooltip-context';
 
 /**
- * The tooltip of an element that must stay the root of its own component (IconButton: its `$el` is the button, and openers
- * and focus return use it, which a tooltip wrapped around the trigger would turn into a text anchor). Put it inside the element
- * (a `position: relative` one): it adds an invisible anchor that covers its parent and listens on that parent for hover (mouse and
- * pen), keyboard focus and Escape. Same look and motion as `Tooltip`; nothing on touch, or without a `TooltipProvider`.
+ * A tooltip placed inside its element, so that the element stays its component's root for `$el` and
+ * focus return.
+ * The parent must be `position: relative`.
  */
 const props = withDefaults(
   defineProps<{ label: string; side?: 'top' | 'right' | 'bottom' | 'left' }>(),
@@ -21,7 +25,6 @@ const props = withDefaults(
 const HOVER_DELAY_MS = 300;
 /** A tooltip closed this recently lets the next one open at once, as when moving along a toolbar. */
 const SKIP_DELAY_MS = 400;
-let lastClosedAt = 0;
 
 const provided = inject(TOOLTIP_PROVIDED, false);
 const noHover = useMediaQuery('(hover: none)');

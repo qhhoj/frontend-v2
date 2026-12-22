@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
-import { Check, Eye, X } from 'lucide-vue-next';
+import { Check, Eye, X } from '@lucide/vue';
 import type { ShareReport, ShareReportOutcome, ShareReportQueue } from '@/api/types/shares';
 import type { ChipTone } from '@/components/ui/Chip.vue';
 import UserLink from '@/components/UserLink.vue';
@@ -23,7 +23,10 @@ import AdminFilterTabs from '../ui/AdminFilterTabs.vue';
 import type { AdminFilterTab } from '../ui/AdminFilterTabs.vue';
 import { adminRouteName } from '../admin-screens';
 
-/** The queue of reported shares (`judge.manage_share`): open reports newest first; a report is settled as acted on or dismissed. */
+/**
+ * The queue of reported shares (`judge.manage_share`): open reports newest first; a report is
+ * settled as acted on or dismissed.
+ */
 const { t } = useI18n();
 const route = useRoute();
 const locale = useLocaleStore();

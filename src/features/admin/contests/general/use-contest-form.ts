@@ -5,6 +5,7 @@ import type { ContestPatch, EditableContest } from '@/api/types/contest-editing'
 import { translate } from '@/i18n';
 import { useViewerId } from '@/stores/use-viewer-id';
 import { provideDateValidity } from '@/components/ui/date-validity';
+import { provideChipCommits } from '../../ui/chip-commits';
 import { cloneValue } from '../../ui/form/dirty-form';
 import { useSeededDraft } from '../../ui/form/seeded-draft';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
@@ -19,15 +20,18 @@ import {
 const hasKeys = (object: object) => Object.keys(object).length > 0;
 
 /**
- * The general tab's form over one contest: a PATCH carries only the changed members, the answer re-seeds the form, and an
- * unsaved form is never overwritten by a background refetch.
+ * The general tab's form over one contest: a PATCH carries only the changed members, the answer
+ * re-seeds the form, and an unsaved form is never overwritten by a background refetch.
  */
 export function useContestForm(contest: () => EditableContest) {
   const viewer = useViewerId();
   const queryClient = useQueryClient();
   const seed = ref<ContestForm>(toContestForm(contest()));
   const form = ref<ContestForm>(toContestForm(contest()));
-  /** Local checks gate the save; the server's field errors are shown beside their fields and cleared by the next save. */
+  /**
+   * Local checks gate the save; the server's field errors are shown beside their fields and cleared
+   * by the next save.
+   */
   const localErrors = computed(() => checkContestForm(form.value));
   const pendingPatch = computed(() => changedContestFields(seed.value, form.value));
   /** The save bar's "3 thay đổi chưa lưu": one per member the PATCH would carry. */
@@ -59,8 +63,10 @@ export function useContestForm(contest: () => EditableContest) {
     },
   });
 
+  const commitChips = provideChipCommits();
   /** The PATCH goes to the contest the form was filled from, and nowhere while the page shows another one. */
   async function save() {
+    if (!(await commitChips())) return;
     const key = target();
     if (!key || hasKeys(localErrors.value) || hasUnreadableDate.value) return;
     const patch = changedContestFields(seed.value, form.value);

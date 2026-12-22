@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import AdminChip from '../ui/AdminChip.vue';
 import AdminField from '../ui/AdminField.vue';
 import { BUTTON, INPUT } from '../ui/controls';
 import type { SecretDraft } from './setting-values';
 
-/** A sealed value: only "set" or "not set" is ever shown. Typing is a replacement, and an empty box keeps the stored value. */
+/**
+ * A sealed value: only "set" or "not set" is ever shown. Typing is a replacement, and an empty box
+ * keeps the stored value.
+ */
 defineProps<{ label: string; hint: string }>();
 const part = defineModel<SecretDraft>({ required: true });
 const { t } = useI18n();

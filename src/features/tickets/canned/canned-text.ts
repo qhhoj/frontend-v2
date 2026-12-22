@@ -11,8 +11,9 @@ const NAME_PLACEHOLDER = '{tên}';
 const PROBLEM_PLACEHOLDER = '{bài}';
 
 /**
- * Spec 3.12: the SPA fills the placeholders when it inserts the text (the server stores them verbatim). A general ticket has
- * no problem, so `{bài}` stays for the handler to see and edit. Replacers are functions, so `$&` in a name stays literal.
+ * The SPA fills the placeholders, because the server stores them as written. A general ticket keeps
+ * the problem placeholder.
+ * The replacers are functions, so that `$&` in a name stays literal.
  */
 export function fillPlaceholders(body: string, context: CannedContext): string {
   const named = body.replaceAll(NAME_PLACEHOLDER, () => context.creator);

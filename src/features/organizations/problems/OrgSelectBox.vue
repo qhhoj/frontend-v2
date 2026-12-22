@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * A 44 px tick box for one row, or for the whole page in the header; `label` is its screen-reader name. Text in the
- * default slot sits beside the box inside the same label, so tapping it ticks the box too.
+ * A tick box for one row or the whole page. Text in the default slot is inside the label, so a tap
+ * on it ticks the box.
  */
 defineProps<{ checked: boolean; label: string }>();
 defineEmits<{ change: [] }>();

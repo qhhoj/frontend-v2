@@ -1,7 +1,6 @@
-/* transitions.dev 14 skeleton loader and reveal (.claude/skills/transitions-dev/14-skeleton-reveal.md): the recipe CSS with the motion tokens (theme/motion.css) in place of its literals. */
-/* The skeleton and the content never share a box in QueryState (a wrapper would change every caller's layout), so the reveal is
-   the content side of the recipe as a keyframe: QueryState puts `t-skel-reveal` on the loaded content's elements once, and they
-   fade in and un-blur over the reveal clock. The skeleton pulse is `t-skel-pulse` below (SkeletonBlock). */
+/* The transitions.dev skeleton reveal recipe, with the motion tokens of theme/motion.css. */
+/* The skeleton and the content never share a box, because a wrapper would change every caller's
+   layout. So the reveal is a keyframe on the loaded content. */
 :root {
   --pulse-dur: 1000ms;
   --pulse-min: 0.5;
@@ -19,7 +18,7 @@
     filter: blur(0);
   }
 }
-/* The pulse half of the recipe (the placeholder's own breathing): `SkeletonBlock` carries `t-skel-pulse`. One cycle is `--pulse-dur`; a placeholder that stays on screen keeps breathing (the recipe's count of 1 is for a demo that reveals after one pulse). */
+/* The placeholder keeps pulsing as long as it is on screen. */
 @keyframes t-skel-pulse {
   0%,
   100% {

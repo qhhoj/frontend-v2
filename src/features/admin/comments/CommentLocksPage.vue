@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
-import { LockOpen } from 'lucide-vue-next';
+import { LockOpen } from '@lucide/vue';
 import type { CommentPageLink } from '@/api/types/comments';
 import { commentPageRoute } from '@/lib/comment-links';
 import { pageFromQuery } from '@/lib/paging';
@@ -15,7 +15,6 @@ import AdminDataTable from '../ui/table/AdminDataTable.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
 import { useCommentLocksQuery, useUnlockPage } from './comment-locks.queries';
 
-/** Legacy `CommentLockAdmin` (`judge.change_comment`): every page whose comments are locked, newest lock first; unlock from here. */
 const { t } = useI18n();
 const toast = useAdminToast();
 const route = useRoute();

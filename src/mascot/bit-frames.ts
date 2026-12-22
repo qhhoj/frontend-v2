@@ -1,8 +1,6 @@
 /**
- * Bit's approved motion frames (design-system/qhhoj/mascot.md, Motion): one loop per picked variant, copied from the
- * preview's data (.superpowers/designs/bitmotion/index.html). Each frame is rows of role characters: uppercase roles
- * use the terracotta palette, lowercase the charcoal twin, P the podium (see bit-sprite.ts). Frame 0 is the still.
- * Generated once from the preview; edit the preview and regenerate rather than hand-editing a frame.
+ * Bit's motion frames. Each frame is rows of role characters: uppercase uses the terracotta
+ * palette, lowercase the charcoal one, P the podium. Frame 0 is the still.
  */
 export type BitKind =
   | 'judging'

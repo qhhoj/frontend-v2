@@ -5,7 +5,7 @@ import FormField from '@/components/ui/FormField.vue';
 import Modal from '@/components/ui/Modal.vue';
 import Notice from '@/components/ui/Notice.vue';
 import TextArea from '@/components/ui/TextArea.vue';
-import { shareFailureOf } from './share-failure';
+import { shareFailureKey } from './share-failure';
 import { useTakedownShare } from './shares.queries';
 
 /** Staff take a share down with a reason the owner reads in their list; reversible with "Khôi phục". */
@@ -31,8 +31,7 @@ async function submit() {
     await takedown.mutateAsync({ code: props.code, reason: text });
     visible.value = false;
   } catch (error) {
-    const failure = shareFailureOf(error);
-    failureKey.value = failure.kind === 'other' ? failure.key : 'errors.generic';
+    failureKey.value = shareFailureKey(error);
   }
 }
 </script>
@@ -42,7 +41,12 @@ async function submit() {
     <form :id="`${id}-form`" class="flex flex-col gap-5" @submit.prevent="submit">
       <p class="m-0 text-sm text-muted-foreground">{{ $t('share.takedown.body') }}</p>
       <FormField :label="$t('share.takedown.reasonLabel')" required :input-id="`${id}-reason`">
-        <TextArea v-model="reason" rows="3" :maxlength="REASON_MAX" />
+        <TextArea
+          v-model="reason"
+          rows="3"
+          :maxlength="REASON_MAX"
+          :readonly="takedown.isPending.value"
+        />
       </FormField>
       <Notice v-if="failureKey" tone="danger" inline>{{ $t(failureKey) }}</Notice>
     </form>

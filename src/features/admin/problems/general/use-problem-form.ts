@@ -7,6 +7,7 @@ import { translate } from '@/i18n';
 import { usePermissions } from '@/stores/use-permissions';
 import { useViewerId } from '@/stores/use-viewer-id';
 import type { FieldErrors } from '../../ui/admin-errors';
+import { provideChipCommits } from '../../ui/chip-commits';
 import { provideDateValidity } from '@/components/ui/date-validity';
 import { useSeededDraft } from '../../ui/form/seeded-draft';
 import { useAdminMutation } from '../../ui/use-admin-mutation';
@@ -15,11 +16,11 @@ import {
   PROBLEM_INDEX_KEY,
   PUBLIC_PROBLEMS_KEY,
 } from '../problem-editing.queries';
+import { cloneValue } from '../../ui/form/dirty-form';
 import {
   changedProblemFields,
   checkAllowedLanguages,
-  checkProblemForm,
-  cloneForm,
+  checkProblemChanges,
   toProblemForm,
 } from './problem-form';
 import type { ProblemForm } from './problem-form';
@@ -27,19 +28,20 @@ import type { ProblemForm } from './problem-form';
 /** The form the user edits, and the seed it is compared with: what the server last said. */
 function useFormSeed(problem: () => EditableProblem, meta: () => ProblemEditingMeta) {
   const seed = ref<ProblemForm>(toProblemForm(problem(), meta()));
-  const form = ref<ProblemForm>(cloneForm(seed.value));
+  const form = ref<ProblemForm>(cloneValue(seed.value));
   const dirtyCount = computed(
     () => Object.keys(changedProblemFields(seed.value, form.value)).length,
   );
   const isDirty = computed(() => dirtyCount.value > 0);
-  // A clean form follows the server: the seed and the form move together, so a later save never sends the old values back.
+  // A clean form follows the server: the seed and the form move together, so a later save never
+  // sends the old values back.
   const { target, reseed } = useSeededDraft(problem, {
     idOf: (stored) => stored.code,
     routeParam: 'code',
     isDirty: () => isDirty.value,
     refill: (stored) => {
       seed.value = toProblemForm(stored, meta());
-      form.value = cloneForm(seed.value);
+      form.value = cloneValue(seed.value);
     },
   });
   return { seed, form, dirtyCount, isDirty, target, reseed };
@@ -81,14 +83,16 @@ export function useProblemForm(problem: () => EditableProblem, meta: () => Probl
 
   /** Puts the form back to what the server last said. */
   function discard() {
-    form.value = cloneForm(seed.value);
+    form.value = cloneValue(seed.value);
     changeMessage.value = '';
     resetDates();
   }
 
+  const commitChips = provideChipCommits();
   async function save() {
+    if (!(await commitChips())) return;
     localErrors.value = {
-      ...checkProblemForm(form.value, can),
+      ...checkProblemChanges(seed.value, form.value, can),
       ...checkAllowedLanguages(form.value, can, seed.value),
     };
     // The PATCH goes to the problem the form was filled from, and nowhere while the page shows another one.

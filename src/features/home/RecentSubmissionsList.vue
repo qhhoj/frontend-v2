@@ -26,7 +26,10 @@ const {
 } = useRecentSubmissionsQuery(() => props.username);
 const locale = useLocaleStore();
 const now = useNow(60_000);
-/** A light tint by outcome (accepted green, wrong red, queued or judging amber); the verdict badge in the row says it in words. */
+/**
+ * A light tint by outcome (accepted green, wrong red, queued or judging amber); the verdict badge
+ * in the row says it in words.
+ */
 const CUE_OF_TONE: Partial<Record<VerdictTone, string>> = {
   ac: ROW_CUE_CLASSES.positive,
   wa: ROW_CUE_CLASSES.destructive,

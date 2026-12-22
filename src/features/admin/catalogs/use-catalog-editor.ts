@@ -24,7 +24,10 @@ interface CatalogEditorOptions<Row, Form extends object> {
   onDone: () => void;
 }
 
-/** Create-or-edit form of one catalog row: local checks after the first try, the PATCH sends only changed fields, a toast on success. */
+/**
+ * Create-or-edit form of one catalog row: local checks after the first try, the PATCH sends only
+ * changed fields, a toast on success.
+ */
 export function useCatalogEditor<Row, Form extends object>(
   options: CatalogEditorOptions<Row, Form>,
 ) {

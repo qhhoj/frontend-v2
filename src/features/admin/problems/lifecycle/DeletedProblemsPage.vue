@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Trash2 } from 'lucide-vue-next';
+import { Trash2 } from '@lucide/vue';
 import { openWhileSet } from '@/lib/open-while-set';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';

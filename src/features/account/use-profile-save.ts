@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/vue-query';
+import type { QueryClient } from '@tanstack/vue-query';
 import { updateProfile } from '@/api/profile.api';
 import type { Profile, ProfilePatch } from '@/api/types/profile';
 import { useSessionStore } from '@/stores/session.store';
@@ -10,7 +11,18 @@ import { profileKey } from './profile.queries';
  */
 let latestRequest = 0;
 
-/** Saves part of the signed-in viewer's profile, caches the answer unless a newer save or another account moved on, and returns it. Throws the failure. */
+/** The public pages that show what a save changed: the viewer's own page, and member lists and counts. */
+function refreshPublicPages(client: QueryClient, patch: ProfilePatch) {
+  const { firstName, about, organizations } = patch;
+  if (firstName !== undefined || about !== undefined || organizations)
+    void client.invalidateQueries({ queryKey: ['users', 'page'] });
+  if (organizations) void client.invalidateQueries({ queryKey: ['organizations'] });
+}
+
+/**
+ * Saves part of the signed-in viewer's profile, caches the answer unless a newer save or another
+ * account moved on, and returns it. Throws the failure.
+ */
 export function useProfileUpdate() {
   const session = useSessionStore();
   const queryClient = useQueryClient();
@@ -22,6 +34,7 @@ export function useProfileUpdate() {
       // A newer save, or a different account, already moved on: this answer is stale.
       if (request === latestRequest && session.user?.id === userId)
         queryClient.setQueryData(profileKey(userId), saved);
+      refreshPublicPages(queryClient, patch);
       return saved;
     } catch (error) {
       // An older answer may have been dropped above while this save failed: the server is the source, so refetch.
@@ -31,7 +44,10 @@ export function useProfileUpdate() {
   };
 }
 
-/** The theme and look savers: anonymous visitors send nothing, and a failure is swallowed (this browser keeps the choice). */
+/**
+ * The theme and look savers: anonymous visitors send nothing, and a failure is swallowed (this
+ * browser keeps the choice).
+ */
 export function useProfileSave() {
   const session = useSessionStore();
   const update = useProfileUpdate();

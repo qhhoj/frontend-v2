@@ -1,4 +1,4 @@
-/* The "all statements" sheet (`/contests/:key/all`). On screen it is a card with a dashed marker where a printed page would break; printed, the site chrome is gone (print:hidden in AppShell) and it is black on white. */
+/* The "all statements" sheet. Printed, it is black on white and the break markers are hidden. */
 .print-doc .break-hint {
   display: flex;
   align-items: center;

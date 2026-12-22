@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, X } from 'lucide-vue-next';
+import { Check, X } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import type { ShareExpiry, ShareSummary } from '@/api/types/shares';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -23,9 +23,8 @@ import {
 } from './shares.queries';
 
 /**
- * "Chia sẻ" on a submission, one dialog with five states: the list of what becomes public with the expiry (form), the new link
- * (created), the link made before with "take a new snapshot" (existing), and the two refusals: a running contest and a setter's
- * source rule (blocked). The backend refuses a contest problem when the person tries, so "blocked" is an answer, not a precheck.
+ * The share dialog of a submission. The backend refuses a contest problem only on the attempt, so
+ * the blocked state is an answer, not a precheck.
  */
 const props = defineProps<{ submissionId: string }>();
 const visible = defineModel<boolean>('visible', { required: true });

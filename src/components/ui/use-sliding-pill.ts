@@ -14,13 +14,9 @@ interface SlidingOptions {
 }
 
 /**
- * transitions.dev 16 (tabs sliding), the JS half: writes the active segment's offset and size onto the pill element, and the CSS
- * (theme/transitions/tabs-sliding.css) tweens it. `container` must be positioned (the segments' offsetParent). The first position
- * and every resize are written without a transition. A wrapped row (two lines of segments) works because the pill moves on
- * both axes. With no active segment the pill stays hidden.
- * `mode: 'bar'` is the underline variant: the element is a 2 px bar that slides along the bottom edge of the active segment (it
- * writes the offset and the width, not the height). `remember` (a key) keeps the last position for 2 s across a remount, so a
- * strip of link tabs, which a click rebuilds on the next page, still slides from the previous tab to the new one.
+ * Writes the active segment's offset and size to the pill, and CSS animates it. `container` must be
+ * positioned.
+ * `remember` keeps the position across a remount for a short time.
  */
 export function useSlidingPill(
   container: Ref<HTMLElement | null | undefined>,

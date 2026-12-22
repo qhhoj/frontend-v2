@@ -13,13 +13,18 @@ import type { CannedContext } from './canned/canned-text';
 
 /** Same limit as the backend's `NewTicketMessageDto`: 8192 characters, counted as code points. */
 const MESSAGE_MAX_CODE_POINTS = 8192;
-/**
- * `cannedContext`: set for handlers (`can.assign`), it brings the canned-reply picker. The `options` slot sits beside Send.
- * `compact` (a box pinned under a thread): one row, "Trả lời…" and Send, until it takes focus or holds text; then the
- * full box, so it never covers the thread it answers.
- */
+/** The reply box of a ticket. */
 const props = withDefaults(
-  defineProps<{ ticketId: string; cannedContext?: CannedContext | null; compact?: boolean }>(),
+  defineProps<{
+    ticketId: string;
+    /** Set for handlers: it adds the canned-reply picker. */
+    cannedContext?: CannedContext | null;
+    /**
+     * For a box pinned under a thread: one row until it takes focus or holds text, so it never
+     * covers the thread.
+     */
+    compact?: boolean;
+  }>(),
   { cannedContext: null, compact: false },
 );
 const emit = defineEmits<{ sent: [] }>();
@@ -33,8 +38,9 @@ const canSend = computed(
 );
 const { isPending, error, mutate } = useMutation({
   mutationFn: (body: string) => postTicketMessage(props.ticketId, body),
-  onSuccess: () => {
-    draft.value = '';
+  onSuccess: (_answer, sent) => {
+    // What was typed while the reply was being sent stays.
+    if (text.value === sent) draft.value = '';
     insertedText.value = '';
     emit('sent');
     return client.invalidateQueries({ queryKey: ['tickets'] });
@@ -54,7 +60,10 @@ const onFocusOut = (event: FocusEvent) => {
     next instanceof Element && (form.contains(next) || next.closest('[role="dialog"]') !== null);
 };
 
-/** `conflict` is the message cap and `forbidden` a muted account (the backend's one `forbidden` here); anything else (429 included) shows its own message. */
+/**
+ * `conflict` is the message cap and `forbidden` a muted account (the backend's one `forbidden`
+ * here); anything else (429 included) shows its own message.
+ */
 const REPLY_FAILURE_KEYS: Readonly<Record<string, string>> = {
   conflict: 'ticket.messageCap',
   forbidden: 'ticket.muted',

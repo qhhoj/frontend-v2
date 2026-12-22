@@ -12,7 +12,7 @@ import { requiredNumberValue } from '../../ui/form/number-box';
 import { textOf } from './input-values';
 
 const form = defineModel<ContestForm>({ required: true });
-defineProps<{ errors: FieldErrors }>();
+const props = defineProps<{ errors: FieldErrors; saved: ContestForm }>();
 const FORMAT_NAMES: ContestFormatName[] = [
   'default',
   'icpc',
@@ -34,7 +34,8 @@ const OPTIONS = [
 ] as const;
 const optionLabel = (field: string) => (field === 'pushAnnouncements' ? 'pushLabel' : field);
 
-const pickFormat = (event: Event) => chooseFormat(form.value, textOf(event) as ContestFormatName);
+const pickFormat = (event: Event) =>
+  chooseFormat(form.value, textOf(event) as ContestFormatName, props.saved);
 </script>
 
 <template>

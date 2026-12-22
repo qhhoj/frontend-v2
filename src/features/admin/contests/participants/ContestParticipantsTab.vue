@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query';
-import { UserPlus } from 'lucide-vue-next';
+import { UserPlus } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -79,8 +79,9 @@ const chips = computed(() =>
 );
 const isFiltered = computed(() => query.value.search !== '' || activeFilters.value.length > 0);
 /**
- * The result line. Unfiltered it also splits the total into the contest's own counts (live and virtual), the numbers the
- * header, the tab chip and the summary show, so the four places read as one.
+ * The result line. Unfiltered it also splits the total into the contest's own counts (live and
+ * virtual), the numbers the header, the tab chip and the summary show, so the four places read as
+ * one.
  */
 const resultText = computed(() => {
   const number = (value: number) => formatNumber(value, locale.locale);

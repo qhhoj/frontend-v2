@@ -13,7 +13,10 @@ import StateBit from '@/components/StateBit.vue';
 import { STATE_BITS } from '@/mascot/state-bits';
 import type { StateKind } from '@/mascot/state-bits';
 
-/** A page-sized state, shadcn's Empty (empty, error, 401, 403, 404, success, sent): Bit, a heading, a line, then the actions (default slot). */
+/**
+ * A page-sized state, shadcn's Empty (empty, error, 401, 403, 404, success, sent): Bit, a heading,
+ * a line, then the actions (default slot).
+ */
 const props = withDefaults(
   defineProps<{ kind: StateKind; title: string; body?: string; isPageHeading?: boolean }>(),
   { body: undefined, isPageHeading: false },

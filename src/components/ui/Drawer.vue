@@ -1,6 +1,6 @@
-<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role (docs/design-language.md). -->
+<!-- eslint-disable vue/multi-word-component-names -- the kit names primitives by role. -->
 <script setup lang="ts">
-import { X } from 'lucide-vue-next';
+import { X } from '@lucide/vue';
 import { computed, useSlots, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {
@@ -13,19 +13,20 @@ import {
 import IconButton from './IconButton.vue';
 
 /**
- * The one side panel (edit a record, a menu sheet, a notification list): shadcn-vue's Sheet (Reka UI). `side` right (default) /
- * left / bottom; `size` sm 400, md 560 or lg 720 px from 768 px up; below 768 px it fills the screen (a bottom sheet fills the
- * width and caps its height). It slides in with the motion tokens (the panel-reveal recipe is for panels inside a card, not for a
- * sheet on the page edge). `role="dialog"` and `aria-modal`, named by its title; focus is trapped; Escape (only while the drawer
- * is the topmost modal: a confirm dialog opened over it takes the key alone) and a scrim click close it, and focus returns to the
- * opener. On open, focus goes to the first `[autofocus]` element, else to the title.
- * Slots: `meta` (chips under the title), `tabs` (fixed under the header), default (the scrolling body), `footer` (fixed,
- * e.g. a `SaveBar variant="footer"`).
+ * The side panel for editing a record, a menu or a list. It fills the screen on a phone.
+ * On open, focus goes to the first `[autofocus]` element, else to the title.
  */
 export type DrawerSide = 'right' | 'left' | 'bottom';
 export type DrawerSize = 'sm' | 'md' | 'lg';
 const props = withDefaults(
-  defineProps<{ title: string; subtitle?: string; side?: DrawerSide; size?: DrawerSize }>(),
+  defineProps<{
+    title: string;
+    subtitle?: string;
+    /** The edge it slides from. */
+    side?: DrawerSide;
+    /** The width on a wide screen. */
+    size?: DrawerSize;
+  }>(),
   { subtitle: undefined, side: 'right', size: 'md' },
 );
 const visible = defineModel<boolean>('visible', { required: true });
@@ -35,7 +36,10 @@ const { t } = useI18n();
 const body = useTemplateRef<HTMLElement>('body');
 const heading = useTemplateRef<{ $el: HTMLElement }>('heading');
 
-/** Written out in full (Tailwind reads class names from the source). shadcn caps a side sheet at 3/4 of the screen and 384 px; both are replaced. */
+/**
+ * Written out in full (Tailwind reads class names from the source). shadcn caps a side sheet at 3/4
+ * of the screen and 384 px; both are replaced.
+ */
 const WIDTHS: Record<'right' | 'left', Record<DrawerSize, string>> = {
   right: {
     sm: 'data-[side=right]:md:w-[25rem]',
@@ -59,11 +63,7 @@ const sideClass = computed(() =>
 /** The slide uses the motion tokens (open 250 ms, close 150 ms, smooth-out) in place of shadcn's 200 ms ease-in-out. */
 const MOTION =
   'gap-0 duration-(--duration-fast) ease-(--ease-smooth-out) data-closed:duration-(--duration-quick)';
-/**
- * The content reveal (transitions.dev 18, a shorter run of the texts reveal; 07 panel reveal is for panels inside a region, so it
- * does not fit a sheet that already slides): header, tabs, body and footer rise in one after the other while the sheet settles.
- * It plays on open only and does not touch the slide.
- */
+/** The header, tabs, body and footer rise in one after another on open, while the sheet slides. */
 const REVEAL =
   't-stagger [--stagger-dur:var(--duration-medium)] [--stagger-distance:var(--distance-base)] [--stagger-blur:var(--blur-small)]';
 

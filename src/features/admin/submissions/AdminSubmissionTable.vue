@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Copy, ExternalLink } from 'lucide-vue-next';
+import { Copy, ExternalLink } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { NumberedPageMeta } from '@/api/client';
@@ -22,11 +22,6 @@ import AdminRowMenu from '../ui/table/AdminRowMenu.vue';
 import type { RowMenuItem } from '../ui/table/AdminRowMenu.vue';
 import type { AdminColumn } from '../ui/table/table-columns';
 
-/**
- * Staff columns of the old changelist (time, memory, points, language); cards below 768 px. The verdict opens the submission
- * and the ⋯ menu copies its id; the id itself is not a column. With `selectable`, the checkbox
- * column drives `selected` and the `bulk` slot replaces the toolbar while rows are picked.
- */
 defineProps<{
   items: SubmissionListItem[];
   label: string;
@@ -86,7 +81,10 @@ const columns = computed<AdminColumn[]>(() => [
     priority: 'meta',
   },
 ]);
-/** A submission the judge could not finish is tinted red, one still waiting or being judged amber; its verdict chip says it in words. */
+/**
+ * A submission the judge could not finish is tinted red, one still waiting or being judged amber;
+ * its verdict chip says it in words.
+ */
 const rowAttrs = (item: SubmissionListItem) => ({
   class:
     item.status === 'IE'

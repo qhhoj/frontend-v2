@@ -8,13 +8,10 @@ import Notice from '@/components/ui/Notice.vue';
 import TextInput from '@/components/ui/TextInput.vue';
 import ShareExpiryPicker from './ShareExpiryPicker.vue';
 import { expiryMessage } from './share-expiry';
-import { shareFailureOf } from './share-failure';
+import { shareFailureKey } from './share-failure';
 import { useEditShare } from './shares.queries';
 
-/**
- * "Sửa liên kết": the title and the expiry. A new expiry counts from now, so with none picked the current one stays
- * (the hint says when it is). Saved with the dialog's own footer button; the dialog closes on success.
- */
+/** A new expiry counts from now, so the current one stays when none is picked. */
 const props = defineProps<{ share: ShareListItem }>();
 const visible = defineModel<boolean>('visible', { required: true });
 const id = useId();
@@ -44,8 +41,7 @@ async function save() {
     });
     visible.value = false;
   } catch (error) {
-    const failure = shareFailureOf(error);
-    failureKey.value = failure.kind === 'other' ? failure.key : 'errors.generic';
+    failureKey.value = shareFailureKey(error);
   }
 }
 </script>
@@ -54,7 +50,7 @@ async function save() {
   <Modal v-model:visible="visible" size="sm" :title="$t('share.edit.title')">
     <form :id="`${id}-form`" class="flex flex-col gap-5" @submit.prevent="save">
       <FormField :label="$t('share.paste.titleLabel')" optional :input-id="`${id}-title`">
-        <TextInput v-model="title" maxlength="100" />
+        <TextInput v-model="title" maxlength="100" :readonly="edit.isPending.value" />
       </FormField>
       <ShareExpiryPicker
         v-model="expiry"

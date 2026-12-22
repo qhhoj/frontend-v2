@@ -1,7 +1,6 @@
 import { ref } from 'vue';
 import { ApiError } from '@/api/client';
-import { rejudgeSubmissions } from '@/api/submission-actions.api';
-import type { RejudgeBody } from '@/api/types/submission-actions';
+import type { RejudgeResult } from '@/api/types/submission-actions';
 import type { SubmissionListItem } from '@/api/types/submissions';
 import { failureTextOf } from '../ui/admin-errors';
 
@@ -25,24 +24,24 @@ export const canConfirmRejudge = (state: RejudgeCountState): boolean =>
   state.kind === 'ready' && state.allowed && state.count > 0;
 
 /**
- * The dry run behind the confirm. Each `count` replaces the state; an answer that a later `count` or a `reset` has overtaken is
- * dropped, so closing and reopening the dialog never shows the earlier count.
+ * A later `count` or `reset` drops an earlier answer, so a reopened dialog never shows an old
+ * count.
  */
-export function useRejudgeCount(now: () => Date = () => new Date()) {
+export function useRejudgeCount<Scope>(dryRun: (scope: Scope) => Promise<RejudgeResult>) {
   const state = ref<RejudgeCountState>({ kind: 'idle' });
   let latest = 0;
 
-  async function count(body: RejudgeBody): Promise<void> {
+  async function count(scope: Scope): Promise<void> {
     const mine = ++latest;
     state.value = { kind: 'counting' };
     try {
-      const result = await rejudgeSubmissions({ ...body, dryRun: true });
+      const result = await dryRun(scope);
       if (mine !== latest) return;
       state.value = {
         kind: 'ready',
         count: result.count,
         allowed: result.allowed,
-        countedAt: now().toISOString(),
+        countedAt: new Date().toISOString(),
         sample: result.sample,
       };
     } catch (error) {

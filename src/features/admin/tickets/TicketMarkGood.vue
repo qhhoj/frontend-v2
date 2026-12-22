@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { CircleHelp, Star } from 'lucide-vue-next';
+import { CircleHelp, Star } from '@lucide/vue';
 import { ref, useId } from 'vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import { TOGGLE } from '../ui/controls';
 
 /**
- * "Đánh dấu đóng góp tốt": a pressed toggle, with a "?" that explains what it does (contribution points for the sender),
- * since the label alone does not say.
+ * "Đánh dấu đóng góp tốt": a pressed toggle, with a "?" that explains what it does (contribution
+ * points for the sender), since the label alone does not say.
  */
 defineProps<{ isContributive: boolean; busy: boolean }>();
 defineEmits<{ toggle: [] }>();

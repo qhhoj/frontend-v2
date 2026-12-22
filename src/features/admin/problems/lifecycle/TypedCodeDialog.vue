@@ -2,12 +2,11 @@
 import { computed, ref, watch } from 'vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import AdminField from '../../ui/AdminField.vue';
-import AdminStatus from '../../ui/AdminStatus.vue';
 import { INPUT } from '../../ui/controls';
 
 /**
- * Type-the-code confirm for an irreversible step (delete, purge now): the confirm stays `aria-disabled` and Enter does
- * nothing until the typed text is exactly `code` (no trimming, case counts). A refusal shows inside the dialog.
+ * Confirm stays disabled until the typed text equals `code` exactly, with no trimming and with
+ * case. A refusal shows inside the dialog.
  */
 const props = withDefaults(
   defineProps<{
@@ -38,6 +37,7 @@ watch(visible, (isOpen) => {
     tone="danger"
     :busy="busy"
     :can-confirm="isExact"
+    :error="failureText"
     @confirm="emit('confirm', typed)"
   >
     <AdminField
@@ -55,8 +55,5 @@ watch(visible, (isOpen) => {
         spellcheck="false"
       />
     </AdminField>
-    <template #error>
-      <AdminStatus v-if="failureText" kind="refused" :text="failureText" />
-    </template>
   </ConfirmDialog>
 </template>

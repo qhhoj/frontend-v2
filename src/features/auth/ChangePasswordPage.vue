@@ -1,7 +1,10 @@
 <script setup lang="ts">
-/** Only for a viewer whose password is in a breach list: the guard sends them here from every page until it is changed. The voluntary change lives in the security settings. */
+/**
+ * Only for a viewer whose password is in a breach list: the guard sends them here from every page
+ * until it is changed. The voluntary change lives in the security settings.
+ */
 import Notice from '@/components/ui/Notice.vue';
-import { LogOut } from 'lucide-vue-next';
+import { LogOut } from '@lucide/vue';
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import AppButton from '@/components/ui/AppButton.vue';
@@ -18,7 +21,10 @@ const session = useSessionStore();
 const passwordChanged = ref(false);
 const sessionStale = ref(false);
 
-/** The form's `afterChange`: reload the session (the guard reads the breach flag from it). A failure rejects, so the form stays "accepted" and says so through `reloadFailed`. */
+/**
+ * The form's `afterChange`: reload the session (the guard reads the breach flag from it). A failure
+ * rejects, so the form stays "accepted" and says so through `reloadFailed`.
+ */
 async function reloadSession() {
   sessionStale.value = false;
   await session.refresh();
@@ -26,7 +32,10 @@ async function reloadSession() {
 /** Back to where the guard took the viewer from. */
 const returnToPage = () => router.push(safeRedirect(route.query.redirect));
 
-/** Straight to sign-in: the default first sends a viewer on an account page home, a page this screen then leaves at once. */
+/**
+ * Straight to sign-in: the default first sends a viewer on an account page home, a page this screen
+ * then leaves at once.
+ */
 const signOut = useLogout(() => router.push({ name: 'login' }));
 </script>
 

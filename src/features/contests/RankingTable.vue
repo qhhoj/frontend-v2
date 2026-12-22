@@ -2,7 +2,7 @@
 import Chip from '@/components/ui/Chip.vue';
 import UserLink from '@/components/UserLink.vue';
 import RankColumnHeader from '@/components/RankColumnHeader.vue';
-import { Star } from 'lucide-vue-next';
+import { Star } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { focusTableRow } from '@/lib/focus-table-row';
 import { medalClass } from '@/lib/medal';
@@ -42,7 +42,10 @@ const props = defineProps<{
 }>();
 /** Rank and name stay while the problem columns scroll (the rank column is `RANK_COLUMN_REM` = 5 rem = `left-20`). */
 const RANK_STICKY = 'sticky left-0 z-10 bg-card';
-/** Name sticks next to the rank at every width; below `sm` the score is printed under it and the score column is hidden. */
+/**
+ * Name sticks next to the rank at every width; below `sm` the score is printed under it and the
+ * score column is hidden.
+ */
 const NAME_STICKY = 'sticky left-20 z-10 bg-card';
 /** The viewer's row keeps its tint over the opaque sticky cells. */
 const stickyBackground = (row: RankingRow) =>
@@ -162,10 +165,21 @@ const scoreHeaderKey = computed(() =>
             </th>
           </tr>
         </thead>
+        <!-- A poll keeps the objects of unchanged rows, so only the rows that moved render.
+             `context` has the locale. -->
         <tbody class="font-mono text-sm tabular-nums">
           <tr
             v-for="row in rows"
             :key="row.participationId"
+            v-memo="[
+              row,
+              ranking.problems,
+              context,
+              viewerId,
+              contestKey,
+              ownSubmissionsOnly,
+              hasRatingColumn,
+            ]"
             :data-row-id="row.participationId"
             class="border-t border-border text-center"
             :class="{ 'bg-primary-soft': row.user.id === viewerId }"

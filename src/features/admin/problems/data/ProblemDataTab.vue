@@ -12,8 +12,9 @@ import StatusMark from '@/components/ui/StatusMark.vue';
 import SkeletonBlock from '@/components/SkeletonBlock.vue';
 import { translate } from '@/i18n';
 import AdminStatus from '../../ui/AdminStatus.vue';
-import AdminLeaveGuard from '../../ui/form/AdminLeaveGuard.vue';
+import AdminLeaveDialog from '../../ui/form/AdminLeaveDialog.vue';
 import AdminSaveBar from '../../ui/form/AdminSaveBar.vue';
+import { useDirtyGuard } from '../../ui/form/use-dirty-guard';
 import { useEditorView } from '../../ui/form/use-editor-view';
 import UploadButton from '@/components/ui/UploadButton.vue';
 import { UPLOAD_LIMITS } from '../../ui/upload-limits';
@@ -37,11 +38,7 @@ import { toDataForm } from './test-cases';
 import { useDataForm } from './use-data-form';
 import { pairArchiveFiles } from './zip-autofill';
 
-/**
- * The checker's complaints, the Basic/Advanced switch, then per view: Basic has the archive (upload, tests from the zip,
- * the test count) and the checker type with the input/output method; Advanced has the Polygon link, the full package, the
- * source files, the checker and grader details and the test list. One save bar saves the judging form of both views.
- */
+/** One save bar saves the judging form of both the Basic and the Advanced view. */
 const props = defineProps<{ problem: EditableProblem; meta: ProblemEditingMeta }>();
 const {
   query,
@@ -59,10 +56,13 @@ const {
 const keepAnswer = useKeepDataAnswer(() => props.problem.code);
 const isAutofillOpen = ref(false);
 const isAutofillAfterUpload = ref(false);
-const chunked = useChunkedUpload(() => props.problem.code);
+const chunked = useChunkedUpload(
+  () => props.problem.code,
+  () => props.problem.id,
+);
 /**
- * An upload only stores the zip: the tests are made from it next, so that dialog opens at once when the zip has pairs.
- * A zip larger than one request goes in chunks (resumable in this tab); a smaller one in a single request.
+ * An upload only stores the zip, so the dialog that makes tests opens at once. A zip over the
+ * single-request limit goes in chunks.
  */
 const archive = useAdminMutation({
   mutate: (file: File) =>
@@ -83,6 +83,10 @@ const archiveFailure = computed(() =>
 /** Only the upload started on this problem is offered to resume here. */
 const interruptedHere = computed(() =>
   chunked.interrupted.value?.code === props.problem.code ? chunked.interrupted.value : null,
+);
+/** Leaving drops a chunked upload, running or kept to resume, so it is asked about like an unsaved change. */
+const { isLeaveOpen, leaveAnyway } = useDirtyGuard(
+  () => dirtyCount.value > 0 || chunked.phase.value !== null || chunked.interrupted.value !== null,
 );
 function resumeArchive() {
   const file = interruptedHere.value?.file;
@@ -274,5 +278,5 @@ async function submit() {
       />
     </div>
   </QueryState>
-  <AdminLeaveGuard :dirty-count="dirtyCount" />
+  <AdminLeaveDialog v-model:visible="isLeaveOpen" :count="dirtyCount" @leave="leaveAnyway" />
 </template>

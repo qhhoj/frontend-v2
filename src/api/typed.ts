@@ -132,7 +132,10 @@ function requestOf(
   return { method, query, body, signal, cache };
 }
 
-/** A GET whose URL, query and `data` come from the backend's OpenAPI document; paginated routes are refused (use `apiGetPage`). */
+/**
+ * A GET whose URL, query and `data` come from the backend's OpenAPI document; paginated routes are
+ * refused (use `apiGetPage`).
+ */
 export const apiGet = <Path extends PlainGetPath>(
   path: Path,
   ...[options]: OptionsArg<Path, GetOf<Path>>
@@ -172,7 +175,10 @@ export type QueryOf<Path extends ApiPath, Method extends MethodOf<Path> = GetOf<
 export type JsonBodyOf<Path extends ApiPath, Method extends MethodOf<Path>> = JsonBody<
   Operation<Path, Method>
 >;
-/** The members of a body a caller must always supply: building it as this type fails typecheck when the backend adds one. */
+/**
+ * The members of a body a caller must always supply: building it as this type fails typecheck when
+ * the backend adds one.
+ */
 export type RequiredPart<Body> = Pick<
   Body,
   { [Key in keyof Body]-?: object extends Pick<Body, Key> ? never : Key }[keyof Body]

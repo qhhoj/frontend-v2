@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FileText, FileUp, X } from 'lucide-vue-next';
+import { FileText, FileUp, X } from '@lucide/vue';
 import { ref, useId } from 'vue';
 import IconButton from '@/components/ui/IconButton.vue';
 import type { Language } from '@/api/types/problems';

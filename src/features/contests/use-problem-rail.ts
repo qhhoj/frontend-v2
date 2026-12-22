@@ -3,7 +3,10 @@ import type { MaybeRefOrGetter } from 'vue';
 import { useContestQuery } from './contests.queries';
 import { switcherEntries } from './problem-switcher';
 
-/** The contest and rail rows for a problem page; `entries` stays null until the contest loaded and lists the problem. */
+/**
+ * The contest and rail rows for a problem page; `entries` stays null until the contest loaded and
+ * lists the problem.
+ */
 export function useProblemRail(
   contestKey: MaybeRefOrGetter<string | null>,
   currentCode: MaybeRefOrGetter<string>,

@@ -22,7 +22,10 @@ export function formatPenalty(cumtime: number, formatName: string, locale: Local
   return translate('admin.contests.participants.penalty', { hours, minutes }, { locale });
 }
 
-/** "bản 3 · 08/10/2026 12:58" (site time), or a dash for a row that accepted nothing (no rules then, or a spectator). */
+/**
+ * "bản 3 · 08/10/2026 12:58" (site time), or a dash for a row that accepted nothing (no rules then,
+ * or a spectator).
+ */
 export function rulesAcceptanceText(row: Participation, locale: Locale): string {
   if (row.rulesAcceptedAt === null || row.rulesAcceptedRevision === null) return '—';
   return translate(

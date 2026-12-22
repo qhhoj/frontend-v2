@@ -1,4 +1,3 @@
-import type { RequiredPart } from '@/api/typed';
 import type { OrganizationChip, UserChip } from '@/api/types/admin-common';
 import type {
   ContestBody,
@@ -50,7 +49,10 @@ export interface ContestForm {
   scoreboardVisibility: ScoreboardVisibility;
   scoreboardCacheTimeout: number;
   viewContestScoreboard: UserChip[];
-  /** Hashed, never returned (`requiresAccessCode` and `settings.hasRankingAccessCode` only say one is set): '' keeps the stored code; `remove…` sends '' (removes it). */
+  /**
+   * Hashed, never returned (`requiresAccessCode` and `settings.hasRankingAccessCode` only say one
+   * is set): '' keeps the stored code; `remove…` sends '' (removes it).
+   */
   accessCode: string;
   removeAccessCode: boolean;
   rankingAccessCode: string;
@@ -74,10 +76,8 @@ export interface ContestForm {
   balloonStaff: UserChip[];
 }
 
-type Part<Keys extends keyof ContestForm> = Pick<ContestForm, Keys>;
-
 /** `RefuseNullFieldsPipe` lets only these be null on PATCH. */
-export const NULLABLE_CONTEST_FIELDS = [
+const NULLABLE_CONTEST_FIELDS = [
   'timeLimit',
   'registrationStart',
   'registrationEnd',
@@ -85,22 +85,6 @@ export const NULLABLE_CONTEST_FIELDS = [
   'ratingFloor',
   'ratingCeiling',
 ] as const;
-/**
- * Fields the backend gates on a permission when a create changes them (C2). A create by an account without the permission leaves the
- * whole group out of the body, so the plain `judge.add_contest` holder never gets a 403 for a default (`rateAll` included).
- */
-export const GATED_CONTEST_FIELDS: Record<string, readonly (keyof ContestForm)[]> = {
-  'judge.contest_rating': ['isRated', 'rateAll', 'rateExclude', 'ratingFloor', 'ratingCeiling'],
-  'judge.lock_contest': ['lockedAfter'],
-  'judge.create_private_contest': [
-    'isPrivate',
-    'privateContestants',
-    'isOrganizationPrivate',
-    'organizations',
-  ],
-  'judge.contest_access_code': ['accessCode', 'rankingAccessCode'],
-  'judge.change_contest_visibility': ['isVisible'],
-};
 const DATE_FIELDS = [
   'startTime',
   'endTime',
@@ -142,21 +126,15 @@ function requireSettings(contest: EditableContest): ContestSettings {
   return contest.settings;
 }
 
-function basicsOf(
-  contest: EditableContest,
-  settings: ContestSettings,
-): Part<
-  | 'key'
-  | 'name'
-  | 'summary'
-  | 'description'
-  | 'ogImage'
-  | 'logoOverrideImage'
-  | 'tags'
-  | 'authors'
-  | 'curators'
-  | 'testers'
-> {
+/**
+ * An API instant in one spelling (`…T06:00:00.000Z`), so a retyped time equal to the stored one is
+ * no change; null is ''.
+ */
+const instantOf = (iso: string | null): string => (iso ? new Date(iso).toISOString() : '');
+
+export function toContestForm(contest: EditableContest): ContestForm {
+  const settings = requireSettings(contest);
+  const chipsOf = (ids: string[]) => chipsFrom(ids, settings.users);
   return {
     key: contest.key,
     name: contest.name,
@@ -166,28 +144,8 @@ function basicsOf(
     logoOverrideImage: contest.logoOverrideImage,
     tags: [...contest.tags],
     authors: nameChips(contest.authors),
-    curators: chipsFrom(settings.curators, settings.users),
-    testers: chipsFrom(settings.testers, settings.users),
-  };
-}
-
-/** An API instant in one spelling (`…T06:00:00.000Z`), so a retyped time equal to the stored one is no change; null is ''. */
-const instantOf = (iso: string | null): string => (iso ? new Date(iso).toISOString() : '');
-
-function timesOf(
-  contest: EditableContest,
-  settings: ContestSettings,
-): Part<
-  | 'startTime'
-  | 'endTime'
-  | 'timeLimit'
-  | 'registrationStart'
-  | 'registrationEnd'
-  | 'lockedAfter'
-  | 'frozenLastMinutes'
-  | 'disallowVirtual'
-> {
-  return {
+    curators: chipsOf(settings.curators),
+    testers: chipsOf(settings.testers),
     startTime: instantOf(contest.startTime),
     endTime: instantOf(contest.endTime),
     timeLimit: contest.timeLimit,
@@ -196,25 +154,6 @@ function timesOf(
     lockedAfter: instantOf(settings.lockedAfter),
     frozenLastMinutes: contest.frozenLastMinutes,
     disallowVirtual: contest.disallowVirtual,
-  };
-}
-
-function formatOf(
-  contest: EditableContest,
-  settings: ContestSettings,
-): Part<
-  | 'formatName'
-  | 'formatConfig'
-  | 'labelStyle'
-  | 'pointsPrecision'
-  | 'runPretestsOnly'
-  | 'hideProblemTags'
-  | 'hideProblemAuthors'
-  | 'showShortDisplay'
-  | 'showSubmissionList'
-  | 'pushAnnouncements'
-> {
-  return {
     formatName: contest.formatName,
     formatConfig: configFor(contest.formatName, contest.formatConfig),
     labelStyle: contest.labelStyle,
@@ -225,105 +164,36 @@ function formatOf(
     showShortDisplay: contest.showShortDisplay,
     showSubmissionList: contest.showSubmissionList,
     pushAnnouncements: settings.pushAnnouncements,
-  };
-}
-
-/** The codes are never shown: both boxes start empty and both removal boxes off. */
-function accessOf(
-  contest: EditableContest,
-  settings: ContestSettings,
-): Part<
-  | 'scoreboardVisibility'
-  | 'scoreboardCacheTimeout'
-  | 'viewContestScoreboard'
-  | 'accessCode'
-  | 'removeAccessCode'
-  | 'rankingAccessCode'
-  | 'removeRankingAccessCode'
-> {
-  return {
     scoreboardVisibility: contest.scoreboardVisibility,
     scoreboardCacheTimeout: settings.scoreboardCacheTimeout,
-    viewContestScoreboard: chipsFrom(settings.viewContestScoreboard, settings.users),
+    viewContestScoreboard: chipsOf(settings.viewContestScoreboard),
     accessCode: '',
     removeAccessCode: false,
     rankingAccessCode: '',
     removeRankingAccessCode: false,
-  };
-}
-
-function visibilityOf(
-  contest: EditableContest,
-  settings: ContestSettings,
-): Part<
-  | 'isVisible'
-  | 'isPrivate'
-  | 'privateContestants'
-  | 'isOrganizationPrivate'
-  | 'organizations'
-  | 'bannedUsers'
-  | 'bannedJudges'
-> {
-  return {
     isVisible: settings.isVisible,
     isPrivate: contest.isPrivate,
-    privateContestants: chipsFrom(settings.privateContestants, settings.users),
+    privateContestants: chipsOf(settings.privateContestants),
     isOrganizationPrivate: contest.isOrganizationPrivate,
     organizations: organizationChips(settings.organizations),
-    bannedUsers: chipsFrom(settings.bannedUsers, settings.users),
+    bannedUsers: chipsOf(settings.bannedUsers),
     bannedJudges: [...settings.bannedJudges],
-  };
-}
-
-function ratingOf(
-  contest: EditableContest,
-  settings: ContestSettings,
-): Part<'isRated' | 'rateAll' | 'rateExclude' | 'ratingFloor' | 'ratingCeiling'> {
-  return {
     isRated: contest.isRated,
     rateAll: settings.rateAll,
-    rateExclude: chipsFrom(settings.rateExclude, settings.users),
+    rateExclude: chipsOf(settings.rateExclude),
     ratingFloor: settings.ratingFloor,
     ratingCeiling: settings.ratingCeiling,
-  };
-}
-
-function operationsOf(
-  contest: EditableContest,
-  settings: ContestSettings,
-): Part<'rules' | 'balloons' | 'balloonStaff'> {
-  return {
     rules: contest.rules,
     balloons: settings.balloons,
-    balloonStaff: chipsFrom(settings.balloonStaff, settings.users),
+    balloonStaff: chipsOf(settings.balloonStaff),
   };
 }
 
-export function toContestForm(contest: EditableContest): ContestForm {
-  const settings = requireSettings(contest);
-  return {
-    ...basicsOf(contest, settings),
-    ...timesOf(contest, settings),
-    ...formatOf(contest, settings),
-    ...accessOf(contest, settings),
-    ...visibilityOf(contest, settings),
-    ...ratingOf(contest, settings),
-    ...operationsOf(contest, settings),
-  };
-}
-
-const emptyIdentity = (): Part<
-  | 'key'
-  | 'name'
-  | 'summary'
-  | 'description'
-  | 'ogImage'
-  | 'logoOverrideImage'
-  | 'tags'
-  | 'authors'
-  | 'curators'
-  | 'testers'
-> => ({
+/**
+ * A new contest as this form starts it. Lettered problems and two decimals are the form's choice,
+ * not the backend's defaults.
+ */
+export const emptyContestForm = (): ContestForm => ({
   key: '',
   name: '',
   summary: '',
@@ -334,17 +204,6 @@ const emptyIdentity = (): Part<
   authors: [],
   curators: [],
   testers: [],
-});
-const emptyTimes = (): Part<
-  | 'startTime'
-  | 'endTime'
-  | 'timeLimit'
-  | 'registrationStart'
-  | 'registrationEnd'
-  | 'lockedAfter'
-  | 'frozenLastMinutes'
-  | 'disallowVirtual'
-> => ({
   startTime: '',
   endTime: '',
   timeLimit: null,
@@ -353,20 +212,6 @@ const emptyTimes = (): Part<
   lockedAfter: '',
   frozenLastMinutes: 0,
   disallowVirtual: false,
-});
-/** The backend's create baseline: the default format, alpha labels, two decimals of points, no switch on. */
-const emptyFormat = (): Part<
-  | 'formatName'
-  | 'formatConfig'
-  | 'labelStyle'
-  | 'pointsPrecision'
-  | 'runPretestsOnly'
-  | 'hideProblemTags'
-  | 'hideProblemAuthors'
-  | 'showShortDisplay'
-  | 'showSubmissionList'
-  | 'pushAnnouncements'
-> => ({
   formatName: 'default',
   formatConfig: {},
   labelStyle: 'alpha',
@@ -377,16 +222,6 @@ const emptyFormat = (): Part<
   showShortDisplay: false,
   showSubmissionList: false,
   pushAnnouncements: false,
-});
-const emptyAccess = (): Part<
-  | 'scoreboardVisibility'
-  | 'scoreboardCacheTimeout'
-  | 'viewContestScoreboard'
-  | 'accessCode'
-  | 'removeAccessCode'
-  | 'rankingAccessCode'
-  | 'removeRankingAccessCode'
-> => ({
   scoreboardVisibility: 'V',
   scoreboardCacheTimeout: 0,
   viewContestScoreboard: [],
@@ -394,16 +229,6 @@ const emptyAccess = (): Part<
   removeAccessCode: false,
   rankingAccessCode: '',
   removeRankingAccessCode: false,
-});
-const emptyVisibility = (): Part<
-  | 'isVisible'
-  | 'isPrivate'
-  | 'privateContestants'
-  | 'isOrganizationPrivate'
-  | 'organizations'
-  | 'bannedUsers'
-  | 'bannedJudges'
-> => ({
   isVisible: false,
   isPrivate: false,
   privateContestants: [],
@@ -411,41 +236,18 @@ const emptyVisibility = (): Part<
   organizations: [],
   bannedUsers: [],
   bannedJudges: [],
-});
-/** `rateAll` starts false: `true` would be a change, and the rating group needs `judge.contest_rating` to send it. */
-const emptyRating = (): Part<
-  'isRated' | 'rateAll' | 'rateExclude' | 'ratingFloor' | 'ratingCeiling'
-> => ({
   isRated: false,
   rateAll: false,
   rateExclude: [],
   ratingFloor: null,
   ratingCeiling: null,
-});
-
-const emptyOperations = (): Part<'rules' | 'balloons' | 'balloonStaff'> => ({
   rules: '',
   balloons: false,
   balloonStaff: [],
 });
 
-export const emptyContestForm = (): ContestForm => ({
-  ...emptyIdentity(),
-  ...emptyTimes(),
-  ...emptyFormat(),
-  ...emptyAccess(),
-  ...emptyVisibility(),
-  ...emptyRating(),
-  ...emptyOperations(),
-});
-
 const sameJson = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
 const isNullable = (key: string) => (NULLABLE_CONTEST_FIELDS as readonly string[]).includes(key);
-const isEmptyValue = (value: unknown): boolean =>
-  value === undefined ||
-  value === null ||
-  value === '' ||
-  (Array.isArray(value) && value.length === 0);
 
 /** A form value as the DTO wants it, or `undefined` when it must not be sent (a non-nullable field left empty). */
 function sentValue(key: keyof ContestForm, value: unknown): unknown {
@@ -470,7 +272,10 @@ function specialFields(before: ContestForm, after: ContestForm): ContestPatch {
   return patch;
 }
 
-/** Only the changed members, with the PATCH meaning of null (a cleared nullable field) and never a null for a field that refuses it. */
+/**
+ * Only the changed members, with the PATCH meaning of null (a cleared nullable field) and never a
+ * null for a field that refuses it.
+ */
 export function changedContestFields(before: ContestForm, after: ContestForm): ContestPatch {
   const patch: Record<string, unknown> = { ...specialFields(before, after) };
   for (const key of Object.keys(after) as (keyof ContestForm)[]) {
@@ -482,69 +287,29 @@ export function changedContestFields(before: ContestForm, after: ContestForm): C
 }
 
 /**
- * Mirrors the backend: `judge.change_contest_visibility` shows any contest; `judge.create_private_contest` only a private or
- * organization-private one (`inOrganization`: a contest created for an organization, which the server makes private).
+ * Mirrors the backend: `judge.change_contest_visibility` shows any contest;
+ * `judge.create_private_contest` only a private or organization-private one.
  */
 export function canSetVisible(
   form: Pick<ContestForm, 'isPrivate' | 'isOrganizationPrivate'>,
   can: (permission: string) => boolean,
-  inOrganization = false,
 ): boolean {
   if (can('judge.change_contest_visibility')) return true;
-  const isPrivately = form.isPrivate || form.isOrganizationPrivate || inOrganization;
+  const isPrivately = form.isPrivate || form.isOrganizationPrivate;
   return isPrivately && can('judge.create_private_contest');
 }
 
-const isGatedOff = (
-  key: keyof ContestForm,
-  form: ContestForm,
-  can: (permission: string) => boolean,
-  inOrganization: boolean,
-) => {
-  if (key === 'isVisible') return !canSetVisible(form, can, inOrganization);
-  return Object.entries(GATED_CONTEST_FIELDS).some(
-    ([permission, fields]) => fields.includes(key) && !can(permission),
-  );
-};
-
-/** The create body's optional members that are filled and that `can` lets through (a gated group needs its permission). */
-function filledFields(
-  form: ContestForm,
-  can: (permission: string) => boolean,
-  inOrganization: boolean,
-): Record<string, unknown> {
-  const fields: Record<string, unknown> = {};
-  for (const key of Object.keys(form) as (keyof ContestForm)[]) {
-    if (SPECIAL.includes(key) || isGatedOff(key, form, can, inOrganization)) continue;
-    const value = sentValue(key, form[key]);
-    if (!isEmptyValue(value)) fields[key] = value;
-  }
-  return fields;
-}
-
-/** The POST body: required fields always, optional ones only when filled, and a permission-gated group only when `can` holds its permission. */
-export function toContestBody(
-  form: ContestForm,
-  can: (permission: string) => boolean,
-  inOrganization = false,
-): ContestBody {
-  const optional = {
-    ...specialFields(emptyContestForm(), form),
-    ...filledFields(form, can, inOrganization),
-  };
-  if (!can('judge.contest_access_code')) {
-    delete optional.accessCode;
-    delete optional.rankingAccessCode;
-  }
-  return { ...optional, ...requiredContestFields(form) };
-}
-
-/** Typed from the generated body: a required member the backend adds is a compile error here until it is listed. */
-const requiredContestFields = (form: ContestForm): RequiredPart<ContestBody> => ({
+/**
+ * The POST body: what the create page asks. The other settings start at the server's defaults and
+ * are edited afterwards.
+ */
+export const toContestBody = (form: ContestForm): ContestBody => ({
   key: form.key,
   name: form.name.trim(),
   startTime: form.startTime,
   endTime: form.endTime,
+  labelStyle: form.labelStyle,
+  pointsPrecision: form.pointsPrecision,
 });
 
 /** A whole number in range; a cleared number box is '' or NaN, and neither may reach the server. */

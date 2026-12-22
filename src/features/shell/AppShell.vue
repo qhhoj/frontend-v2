@@ -32,7 +32,8 @@ const { current: currentContest } = useCurrentContest(
 </script>
 
 <template>
-  <!-- `viewport-fit=cover` lets the page reach under the notch and home bar; the root keeps its content out of the insets. -->
+  <!-- `viewport-fit=cover` lets the page reach under the notch and home bar; the root keeps its
+       content out of the insets. -->
   <div
     class="relative isolate flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] bg-background font-body text-foreground print:bg-white print:text-black"
   >

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Palette } from 'lucide-vue-next';
+import { Palette } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import BitMascot from '@/components/BitMascot.vue';
 import AppButton from '@/components/ui/AppButton.vue';

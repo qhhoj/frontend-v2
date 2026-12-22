@@ -9,13 +9,8 @@ import type { ImportPhase, PollStop } from './import-job';
 import { downloadTextOf } from './import-steps';
 
 /**
- * The one reading of an import job, for every import path (zip, Polygon import, sync): `readImportJob` turns the job, the
- * poll stop and the purpose into the outcome kind, title, cause and fix, status line and the one next action. The views
- * only render it; Polygon-only facts (the conversion summary, the local edits kept) stay in the Polygon view.
- *
- * What the progress view leads with: `waiting` before the first answer, `queued`, `running`, `done`,
- * `attention` (imported, a file step after the write failed), `failed`, `lost` (polling gave up: "Kiểm tra lại"),
- * `gone` (the job cannot be read: expired, someone else's, unknown to the queue).
+ * The one reading of an import job for every import path, and the views only render it. `attention`
+ * means imported, but a later file step failed.
  */
 export type OutcomeKind =
   'waiting' | 'queued' | 'running' | 'done' | 'attention' | 'failed' | 'lost' | 'gone';
@@ -73,7 +68,10 @@ export function runningLineOf(job: ImportJob): string {
 /** The outcome's one primary action; null leaves only "Nhập bài khác". */
 export type OutcomeAction = 'open' | 'resync' | 'retry' | 'edit' | 'syncOptions' | 'recheck' | null;
 
-/** What this page can do for the job: retry it (its body is known), edit its options (its form is), sync the problem. */
+/**
+ * What this page can do for the job: retry it (its body is known), edit its options (its form is),
+ * sync the problem.
+ */
 export interface OutcomeAbilities {
   retry: boolean;
   edit: boolean;
@@ -231,7 +229,10 @@ function hintOf(kind: OutcomeKind, job: ImportJob | null): string {
   return translate(`${LINK}.hint.${job?.step === 'generating' ? 'generating' : 'running'}`);
 }
 
-/** The converter's own words, shown only when the code says nothing specific (`other`, and not the generic `import_failed`). */
+/**
+ * The converter's own words, shown only when the code says nothing specific (`other`, and not the
+ * generic `import_failed`).
+ */
 function detailOf(job: ImportJob | null, kind: ImportErrorKind): string {
   return kind === 'other' && job?.errorCode !== 'import_failed' ? (job?.error ?? '') : '';
 }

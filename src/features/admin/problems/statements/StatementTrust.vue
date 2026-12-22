@@ -5,9 +5,8 @@ import AppButton from '@/components/ui/AppButton.vue';
 import Notice from '@/components/ui/Notice.vue';
 
 /**
- * The trust of the slot on screen: what the public page does with its HTML and, for a holder of
- * `judge.problem_full_markup`, the one way to change it. Trusting first shows the saved source as plain text; both
- * directions confirm, since each changes what readers get.
+ * Whether the public page trusts this slot's HTML, with the action to change it. Both directions
+ * confirm.
  */
 const props = defineProps<{
   isTrusted: boolean;

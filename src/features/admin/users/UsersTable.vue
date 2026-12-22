@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import type { TotalPageMeta } from '@/api/client';
 import type { StaffUser } from '@/api/types/users-admin';
 import AppButton from '@/components/ui/AppButton.vue';

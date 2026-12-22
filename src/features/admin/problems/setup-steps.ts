@@ -1,6 +1,6 @@
 import type { EditableProblem } from '@/api/types/problem-editing';
 import type { TestCase } from '@/api/types/problem-data';
-import { scoredCasePoints } from './general/publish-readiness';
+import { scoredCasePoints } from './data/test-cases';
 
 export type SetupStepId = 'info' | 'statement' | 'tests' | 'scoring' | 'trial' | 'publish';
 
@@ -23,8 +23,8 @@ const hasStatement = (problem: EditableProblem) =>
   (problem.editor?.translations ?? []).some((translation) => isWritten(translation.description));
 
 /**
- * Mock-up 3C: the manual setup of a new problem, in order — information, statement, tests, checker and points, a trial
- * submission, publishing. `cases` is null while the test data is unknown (counted as not done).
+ * The manual setup steps of a new problem, in order. `cases` is null while the test data is
+ * unknown, which counts as not done.
  */
 export function setupSteps(
   problem: EditableProblem,
@@ -52,9 +52,8 @@ export const nextStep = (steps: readonly SetupStep[]): SetupStep | null =>
   steps.find((step) => !step.isDone) ?? null;
 
 /**
- * Whether the checklist is shown: never on a public problem; on a private one while a setup step before publishing is
- * open, or until an organization problem is shown to its members. A finished, tried site problem kept private (a contest
- * problem) shows nothing.
+ * Never shown on a public problem. A private site problem whose earlier steps are done shows
+ * nothing, because it may stay private for a contest.
  */
 export function isSetupOpen(problem: EditableProblem, steps: readonly SetupStep[]): boolean {
   if (problem.isPublic) return false;

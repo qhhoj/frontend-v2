@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { Lock } from 'lucide-vue-next';
+import { Lock } from '@lucide/vue';
 import { computed } from 'vue';
 import { useNow } from '@/lib/use-now';
 import { useOfficialMode } from './official-mode.queries';
 import { remainingText } from './official-until';
 
-/** "Thi chính thức · còn 1:12:40" beside the logo while the mode is on; the countdown needs `officialModeEndsAt`, else just the label. */
+/**
+ * "Thi chính thức · còn 1:12:40" beside the logo while the mode is on; the countdown needs
+ * `officialModeEndsAt`, else just the label.
+ */
 const mode = useOfficialMode();
 const now = useNow();
 const remaining = computed(() =>
